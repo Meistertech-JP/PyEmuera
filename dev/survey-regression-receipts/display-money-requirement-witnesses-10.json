@@ -1,0 +1,447 @@
+{
+  "survey_sha256": "9a9497c5cff98477e17d068d10e06a97f29f0dd2306650d8bd64b3041c943124",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "cases": {
+    "BARHTML_GUARDS_20261116_B_MAX0_E": {
+      "requirements": [
+        {
+          "requirement_id": "REQ1494",
+          "target_lines": [
+            {
+              "line": 12,
+              "text": "ZZBHOUT '= BARSTR(ZZBH0X1(),ZZBH0X2(),ZZBH0X3())"
+            }
+          ]
+        }
+      ],
+      "scope": "bar",
+      "native_and_candidate_markers": [
+        "BEGIN B_MAX0_E",
+        "BEFORE B_MAX0_E",
+        "ARG B_MAX0_E SLOT=1 COUNT=1 ORDER=1",
+        "ARG B_MAX0_E SLOT=2 COUNT=2 ORDER=12",
+        "ARG B_MAX0_E SLOT=3 COUNT=3 ORDER=123"
+      ],
+      "diagnostic": "ERB/MAIN.ERB:12: E_ARGUMENT: BARの最大値が正の値ではありません",
+      "native_and_baseline_bindings": [
+        {
+          "path": "evidence/observation-adapter-183-20261117/data/objects/515baef04901da38d88fbcd72899dff0a829a34ae36e685500902effb33a5ca4",
+          "sha256": "515baef04901da38d88fbcd72899dff0a829a34ae36e685500902effb33a5ca4"
+        },
+        {
+          "path": "evidence/observation-adapter-183-20261117/data/objects/515baef04901da38d88fbcd72899dff0a829a34ae36e685500902effb33a5ca4",
+          "sha256": "515baef04901da38d88fbcd72899dff0a829a34ae36e685500902effb33a5ca4"
+        },
+        {
+          "path": "evidence/observation-adapter-183-20261117/data/objects/66e4ce9f35fa3d414812cd7b115819d90b4ff1a3c178c56bf3e3c81565b21ddc",
+          "sha256": "66e4ce9f35fa3d414812cd7b115819d90b4ff1a3c178c56bf3e3c81565b21ddc"
+        }
+      ],
+      "candidate_stdout_sha256": "c04142d82bd04e218d307982117837db2a165de7a5f558baf699d19bc67335c7",
+      "candidate_stderr_sha256": "a15dc6f342f1f8303f59139fc16952c430275fea8e41675fc122dae73d47f5d6"
+    },
+    "BARHTML_GUARDS_20261116_B_LENNEG_E": {
+      "requirements": [
+        {
+          "requirement_id": "REQ1494",
+          "target_lines": [
+            {
+              "line": 12,
+              "text": "ZZBHOUT '= BARSTR(ZZBH0X1(),ZZBH0X2(),ZZBH0X3())"
+            }
+          ]
+        }
+      ],
+      "scope": "bar",
+      "native_and_candidate_markers": [
+        "BEGIN B_LENNEG_E",
+        "BEFORE B_LENNEG_E",
+        "ARG B_LENNEG_E SLOT=1 COUNT=1 ORDER=1",
+        "ARG B_LENNEG_E SLOT=2 COUNT=2 ORDER=12",
+        "ARG B_LENNEG_E SLOT=3 COUNT=3 ORDER=123"
+      ],
+      "diagnostic": "ERB/MAIN.ERB:12: E_ARGUMENT: BARの長さが正の値ではありません",
+      "native_and_baseline_bindings": [
+        {
+          "path": "evidence/observation-adapter-183-20261117/data/objects/76d5756c5f6f052bf32bcae6d8a2fc3d15e625e84ca1d1707c46bee623e39369",
+          "sha256": "76d5756c5f6f052bf32bcae6d8a2fc3d15e625e84ca1d1707c46bee623e39369"
+        },
+        {
+          "path": "evidence/observation-adapter-183-20261117/data/objects/76d5756c5f6f052bf32bcae6d8a2fc3d15e625e84ca1d1707c46bee623e39369",
+          "sha256": "76d5756c5f6f052bf32bcae6d8a2fc3d15e625e84ca1d1707c46bee623e39369"
+        },
+        {
+          "path": "evidence/observation-adapter-183-20261117/data/objects/c4771a53720d9aa73e2b25b11a7e00ca0d7d7bf7ed29db30ee8bbe9d2fee59f8",
+          "sha256": "c4771a53720d9aa73e2b25b11a7e00ca0d7d7bf7ed29db30ee8bbe9d2fee59f8"
+        }
+      ],
+      "candidate_stdout_sha256": "ff6236d7c11578025e332871ef45ab16e98373ff9ee497c26aeacce35e404241",
+      "candidate_stderr_sha256": "6c6e9ef06d719a4e67ba4775fe88973b88959238192e7e0d5dfa992e93fe67c3"
+    },
+    "BARHTML_GUARDS_20261116_B_MAX0_M": {
+      "requirements": [
+        {
+          "requirement_id": "REQ2304",
+          "target_lines": [
+            {
+              "line": 12,
+              "text": "BARSTR ZZBH0X1(),ZZBH0X2(),ZZBH0X3()"
+            }
+          ]
+        }
+      ],
+      "scope": "bar",
+      "native_and_candidate_markers": [
+        "BEGIN B_MAX0_M",
+        "BEFORE B_MAX0_M",
+        "ARG B_MAX0_M SLOT=1 COUNT=1 ORDER=1",
+        "ARG B_MAX0_M SLOT=2 COUNT=2 ORDER=12",
+        "ARG B_MAX0_M SLOT=3 COUNT=3 ORDER=123"
+      ],
+      "diagnostic": "ERB/MAIN.ERB:12: E_ARGUMENT: BARの最大値が正の値ではありません",
+      "native_and_baseline_bindings": [
+        {
+          "path": "evidence/observation-adapter-183-20261117/data/objects/97ca92a335ef0337ddba178687036f2f17f7dc3072066983f836e092e6e333cf",
+          "sha256": "97ca92a335ef0337ddba178687036f2f17f7dc3072066983f836e092e6e333cf"
+        },
+        {
+          "path": "evidence/observation-adapter-183-20261117/data/objects/97ca92a335ef0337ddba178687036f2f17f7dc3072066983f836e092e6e333cf",
+          "sha256": "97ca92a335ef0337ddba178687036f2f17f7dc3072066983f836e092e6e333cf"
+        },
+        {
+          "path": "evidence/observation-adapter-183-20261117/data/objects/68e27dd577c50a28bd503cabbd72d25603351c36e8e62abaa3fa8aee540d4bea",
+          "sha256": "68e27dd577c50a28bd503cabbd72d25603351c36e8e62abaa3fa8aee540d4bea"
+        }
+      ],
+      "candidate_stdout_sha256": "d9a3f41076ff1e6f63dd8b54383aaf726101a499705d6f9f41a1edecfbdfac7e",
+      "candidate_stderr_sha256": "a15dc6f342f1f8303f59139fc16952c430275fea8e41675fc122dae73d47f5d6"
+    },
+    "BARHTML_GUARDS_20261116_B_LENNEG_M": {
+      "requirements": [
+        {
+          "requirement_id": "REQ2304",
+          "target_lines": [
+            {
+              "line": 12,
+              "text": "BARSTR ZZBH0X1(),ZZBH0X2(),ZZBH0X3()"
+            }
+          ]
+        }
+      ],
+      "scope": "bar",
+      "native_and_candidate_markers": [
+        "BEGIN B_LENNEG_M",
+        "BEFORE B_LENNEG_M",
+        "ARG B_LENNEG_M SLOT=1 COUNT=1 ORDER=1",
+        "ARG B_LENNEG_M SLOT=2 COUNT=2 ORDER=12",
+        "ARG B_LENNEG_M SLOT=3 COUNT=3 ORDER=123"
+      ],
+      "diagnostic": "ERB/MAIN.ERB:12: E_ARGUMENT: BARの長さが正の値ではありません",
+      "native_and_baseline_bindings": [
+        {
+          "path": "evidence/observation-adapter-183-20261117/data/objects/594f29fa236ef42c1b3ae628b007ab81416b3dc4661a0b12efa73f63a1ab8ea3",
+          "sha256": "594f29fa236ef42c1b3ae628b007ab81416b3dc4661a0b12efa73f63a1ab8ea3"
+        },
+        {
+          "path": "evidence/observation-adapter-183-20261117/data/objects/594f29fa236ef42c1b3ae628b007ab81416b3dc4661a0b12efa73f63a1ab8ea3",
+          "sha256": "594f29fa236ef42c1b3ae628b007ab81416b3dc4661a0b12efa73f63a1ab8ea3"
+        },
+        {
+          "path": "evidence/observation-adapter-183-20261117/data/objects/4a67b0553040d0316ab6d2d1f43af792498e35c4b98ba9ce06346ddbfd43a3cb",
+          "sha256": "4a67b0553040d0316ab6d2d1f43af792498e35c4b98ba9ce06346ddbfd43a3cb"
+        }
+      ],
+      "candidate_stdout_sha256": "edec7c85c966a57eb1dc77927dc14519968a85c4d3632804ffc6ac7a6c8e0655",
+      "candidate_stderr_sha256": "6c6e9ef06d719a4e67ba4775fe88973b88959238192e7e0d5dfa992e93fe67c3"
+    },
+    "SKIPDISP_COMMAND_NESTING_NORMAL_NESTED_20261116": {
+      "requirements": [
+        {
+          "requirement_id": "REQ0914",
+          "target_lines": [
+            {
+              "line": 12,
+              "text": "SKIPDISP ZZNESTSW()"
+            },
+            {
+              "line": 30,
+              "text": "SKIPDISP 0"
+            }
+          ]
+        },
+        {
+          "requirement_id": "REQ0924",
+          "target_lines": [
+            {
+              "line": 23,
+              "text": "ENDNOSKIP"
+            },
+            {
+              "line": 48,
+              "text": "ENDNOSKIP"
+            }
+          ]
+        }
+      ],
+      "scope": "skip",
+      "native_and_candidate_markers": [
+        "BEFORE_NORMAL_NESTED",
+        "OUTER_VISIBLE=1",
+        "INNER_VISIBLE=2",
+        "AFTER_OUTER_PROBE=3",
+        "SNAP_NORMAL_NESTED I=0 V=1",
+        "SNAP_NORMAL_NESTED I=1 V=1",
+        "SNAP_NORMAL_NESTED I=2 V=1",
+        "SNAP_NORMAL_NESTED I=3 V=0",
+        "SNAP_NORMAL_NESTED I=4 V=863",
+        "SNAP_NORMAL_NESTED I=5 V=0",
+        "SNAP_NORMAL_NESTED I=6 V=863",
+        "SNAP_NORMAL_NESTED I=7 V=0",
+        "SNAP_NORMAL_NESTED I=8 V=991",
+        "SNAP_NORMAL_NESTED I=9 V=0",
+        "SNAP_NORMAL_NESTED I=10 V=0",
+        "SNAP_NORMAL_NESTED I=11 V=0",
+        "SNAP_NORMAL_NESTED I=12 V=1",
+        "SNAP_NORMAL_NESTED I=13 V=0",
+        "SNAP_NORMAL_NESTED I=14 V=1",
+        "SNAP_NORMAL_NESTED I=15 V=0",
+        "HELP_NORMAL_NESTED A=3 B=1234 H=1",
+        "SENT_NORMAL_NESTED N=431 S=[OWN_NEST_KEEP] R=0 R1=702 RS=[OWN_RESULTS_KEEP]",
+        "AFTER_NORMAL_NESTED",
+        "DONE_NORMAL_NESTED"
+      ],
+      "diagnostic": null,
+      "native_and_baseline_bindings": [
+        {
+          "path": "evidence/skipdisp-nesting-historical/NORMAL_NESTED/native-01/emuera.log",
+          "sha256": "1d53d355517664a4383fe3c2e6fc3a2ae494d71b3653074371f092126b864716"
+        },
+        {
+          "path": "evidence/skipdisp-nesting-historical/NORMAL_NESTED/native-02/emuera.log",
+          "sha256": "1d53d355517664a4383fe3c2e6fc3a2ae494d71b3653074371f092126b864716"
+        },
+        {
+          "path": "evidence/skipdisp-nesting-historical/NORMAL_NESTED/public-01/stdout.bin",
+          "sha256": "b0f5507378e2220aff86ab32fd5f5b3a6af82076f93f149fa810a4ea75b769d2"
+        },
+        {
+          "path": "evidence/skipdisp-nesting-historical/NORMAL_NESTED/public-01/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      ],
+      "candidate_stdout_sha256": "d0a9e8d6f4747d3c06bfed5e352114c4c898fbf3d316ba78ad108647a054d206",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "SKIPDISP_COMMAND_NESTING_BYPASS_PAIRED_END_20261116": {
+      "requirements": [
+        {
+          "requirement_id": "REQ0924",
+          "target_lines": [
+            {
+              "line": 13,
+              "text": "ENDNOSKIP"
+            }
+          ]
+        }
+      ],
+      "scope": "skip",
+      "native_and_candidate_markers": [
+        "BEFORE_BYPASS_PAIRED_END",
+        "SENT_BYPASS_PAIRED_END N=431 S=[OWN_BYPASS_KEEP] R=811 SKIP=0 R1=812 RS=[OWN_BYPASS_RESULTS]",
+        "AFTER_BYPASS_PAIRED_END",
+        "DONE_BYPASS_PAIRED_END"
+      ],
+      "diagnostic": null,
+      "native_and_baseline_bindings": [
+        {
+          "path": "evidence/skipdisp-nesting-historical/BYPASS_PAIRED_END/native-01/emuera.log",
+          "sha256": "9f91b72ca0e98945fe03dc61d93a33b2a5886b272ebd7bf8cbb7f0963ce2654a"
+        },
+        {
+          "path": "evidence/skipdisp-nesting-historical/BYPASS_PAIRED_END/native-02/emuera.log",
+          "sha256": "9f91b72ca0e98945fe03dc61d93a33b2a5886b272ebd7bf8cbb7f0963ce2654a"
+        },
+        {
+          "path": "evidence/skipdisp-nesting-historical/BYPASS_PAIRED_END/public-01/stdout.bin",
+          "sha256": "eb83f2ceafdfa619d5d5dd1cd2c488774cd6f2f00129af6ff9785f0ed6a5a3bc"
+        },
+        {
+          "path": "evidence/skipdisp-nesting-historical/BYPASS_PAIRED_END/public-01/stderr.bin",
+          "sha256": "52608866262b2037392167c61bc47c3fcda871c877bcd9890d5eeab448da7b29"
+        }
+      ],
+      "candidate_stdout_sha256": "72b53088fa71d565d43af26e2409299a0f33b2b45092af9fb96cee470cf39362",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "MONEY_FORMAT_20261116_PEBAD": {
+      "requirements": [
+        {
+          "requirement_id": "REQ1544",
+          "target_lines": [
+            {
+              "line": 13,
+              "text": "ZZMFO '= MONEYSTR(ZZMF0X1(),ZZMF0X2())"
+            }
+          ]
+        }
+      ],
+      "scope": "money",
+      "native_and_candidate_markers": [
+        "CONFIG LABEL=[CR]",
+        "BEFORE PEBAD",
+        "ARG PEBAD SLOT=1 COUNT=1 ORDER=1",
+        "ARG PEBAD SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "diagnostic": "ERB/MAIN.ERB:13: E_ARGUMENT: MONEYSTR関数の第2引数の書式指定が間違っています",
+      "native_and_baseline_bindings": [
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_PEBAD/native-01-native_log.txt",
+          "sha256": "92567c91144b8809e879b9f56c696bb49b06184826e5f3bc7888ef3fe272cb50"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_PEBAD/native-02-native_log.txt",
+          "sha256": "92567c91144b8809e879b9f56c696bb49b06184826e5f3bc7888ef3fe272cb50"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_PEBAD/public-01-stdout.txt",
+          "sha256": "f0b0788398ab9c3215d7d92fd0b3725ed703d44ea99ed2af346236d1836b2f7d"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_PEBAD/public-01-stderr.txt",
+          "sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb"
+        }
+      ],
+      "candidate_stdout_sha256": "6870fba9761f78fa88ec0754736e7abf1bec39ec6c8977ccddb2e2f1b25b4e43",
+      "candidate_stderr_sha256": "189ec760171d4f7ce079fc21e86ece73b42745489be6c48972d627db3200d456"
+    },
+    "MONEY_FORMAT_20261116_PMBAD": {
+      "requirements": [
+        {
+          "requirement_id": "REQ2339",
+          "target_lines": [
+            {
+              "line": 13,
+              "text": "MONEYSTR ZZMF0X1(),ZZMF0X2()"
+            }
+          ]
+        }
+      ],
+      "scope": "money",
+      "native_and_candidate_markers": [
+        "CONFIG LABEL=[CR]",
+        "BEFORE PMBAD",
+        "ARG PMBAD SLOT=1 COUNT=1 ORDER=1",
+        "ARG PMBAD SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "diagnostic": "ERB/MAIN.ERB:13: E_ARGUMENT: MONEYSTR関数の第2引数の書式指定が間違っています",
+      "native_and_baseline_bindings": [
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_PMBAD/native-01-native_log.txt",
+          "sha256": "78e4fdbce4b34661f3066895945d79f1abb35fbb53d069ab4e8bbe61e607daba"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_PMBAD/native-02-native_log.txt",
+          "sha256": "78e4fdbce4b34661f3066895945d79f1abb35fbb53d069ab4e8bbe61e607daba"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_PMBAD/public-01-stdout.txt",
+          "sha256": "fdab1b0ba4acea1231252a7ceb58e9d90485dc029580546e6cd0aaecbd8ab597"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_PMBAD/public-01-stderr.txt",
+          "sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb"
+        }
+      ],
+      "candidate_stdout_sha256": "c31ac3af252a6fccda30d7f3c137b0a5f3fccb63f956ccc747ad9225af784a0a",
+      "candidate_stderr_sha256": "189ec760171d4f7ce079fc21e86ece73b42745489be6c48972d627db3200d456"
+    },
+    "MONEY_FORMAT_20261116_SEBAD": {
+      "requirements": [
+        {
+          "requirement_id": "REQ1544",
+          "target_lines": [
+            {
+              "line": 13,
+              "text": "ZZMFO '= MONEYSTR(ZZMF0X1(),ZZMF0X2())"
+            }
+          ]
+        }
+      ],
+      "scope": "money",
+      "native_and_candidate_markers": [
+        "CONFIG LABEL=[CR]",
+        "BEFORE SEBAD",
+        "ARG SEBAD SLOT=1 COUNT=1 ORDER=1",
+        "ARG SEBAD SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "diagnostic": "ERB/MAIN.ERB:13: E_ARGUMENT: MONEYSTR関数の第2引数の書式指定が間違っています",
+      "native_and_baseline_bindings": [
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_SEBAD/native-01-native_log.txt",
+          "sha256": "a21925d810e068b741cbb9f1bf27f9590d00390d6b20ccaf80cd44c1bdd1207f"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_SEBAD/native-02-native_log.txt",
+          "sha256": "a21925d810e068b741cbb9f1bf27f9590d00390d6b20ccaf80cd44c1bdd1207f"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_SEBAD/public-01-stdout.txt",
+          "sha256": "b185ee30b5d8842742baf19490862f528da152644ca66e3cb7b6b4043f5bd186"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_SEBAD/public-01-stderr.txt",
+          "sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb"
+        }
+      ],
+      "candidate_stdout_sha256": "134b8f290e2e926bfc83047ad7b4624a477439eff8ef80a202def87440ab275a",
+      "candidate_stderr_sha256": "189ec760171d4f7ce079fc21e86ece73b42745489be6c48972d627db3200d456"
+    },
+    "MONEY_FORMAT_20261116_SMBAD": {
+      "requirements": [
+        {
+          "requirement_id": "REQ2339",
+          "target_lines": [
+            {
+              "line": 13,
+              "text": "MONEYSTR ZZMF0X1(),ZZMF0X2()"
+            }
+          ]
+        }
+      ],
+      "scope": "money",
+      "native_and_candidate_markers": [
+        "CONFIG LABEL=[CR]",
+        "BEFORE SMBAD",
+        "ARG SMBAD SLOT=1 COUNT=1 ORDER=1",
+        "ARG SMBAD SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "diagnostic": "ERB/MAIN.ERB:13: E_ARGUMENT: MONEYSTR関数の第2引数の書式指定が間違っています",
+      "native_and_baseline_bindings": [
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_SMBAD/native-01-native_log.txt",
+          "sha256": "7ef772904931931f98c85ee80ef08d506b41d619179306b8346bb4e2bad9449c"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_SMBAD/native-02-native_log.txt",
+          "sha256": "7ef772904931931f98c85ee80ef08d506b41d619179306b8346bb4e2bad9449c"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_SMBAD/public-01-stdout.txt",
+          "sha256": "ee8298d3ce60d552ae1ab58f22b9d1290c9f53368274b21ce5da8628f2141456"
+        },
+        {
+          "path": "evidence/money-format-diagnostics-20261124/MONEY_FORMAT_20261116_SMBAD/public-01-stderr.txt",
+          "sha256": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb"
+        }
+      ],
+      "candidate_stdout_sha256": "5864c8a597c32d7dd65979c10fc9fa936ea199c11dea9a4bc0c6d197bccb2639",
+      "candidate_stderr_sha256": "189ec760171d4f7ce079fc21e86ece73b42745489be6c48972d627db3200d456"
+    }
+  },
+  "comparisons": {
+    "bar": 4,
+    "skip": 2,
+    "money": 4
+  },
+  "scope": "Finite visible markers or pre-fault trace and diagnostic core; no claim about GUI pixels or post-fault state."
+}

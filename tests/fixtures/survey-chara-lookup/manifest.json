@@ -1,0 +1,564 @@
+{
+  "format_version": 1,
+  "source": {
+    "archive_relative_root": "command-coverage-20261111/evidence/chara-lookup-invocation-20261113-164",
+    "observation_members": {
+      "conditions": {
+        "path": "conditions.json",
+        "sha256": "dc4b6537d13c2972b175eaf6e176b310974002d7cc6a881439bb5534314e2167"
+      },
+      "comparison": {
+        "path": "COMPARISON.json",
+        "sha256": "ecc0da6640483d5d2040c1215069b0d32daa42c37fcbddd48ca869a7963f6ab8"
+      }
+    },
+    "native_runs": {
+      "native-01": {
+        "log": "native-01.log",
+        "log_sha256": "5ea935e8544d67b39c9cd31e805d1a877cd4d8ab9b1a0cc98e825e2345174f00",
+        "probe_archive_member": "native-01/probe.json",
+        "probe_sha256": "8b8b57795337d7027b62819adce7278020d7400326a4aa65c788ef70ee3fb151",
+        "process_exited_after_5s": false,
+        "exit_code_observed": false,
+        "cleanup_terminate_ok": true
+      },
+      "native-02": {
+        "log": "native-02.log",
+        "log_sha256": "5ea935e8544d67b39c9cd31e805d1a877cd4d8ab9b1a0cc98e825e2345174f00",
+        "probe_archive_member": "native-02/probe.json",
+        "probe_sha256": "749539b91d55bed5d39cb0e71cc0c0710a1c3515c3461109d60c92511e47e457",
+        "process_exited_after_5s": false,
+        "exit_code_observed": false,
+        "cleanup_terminate_ok": true
+      }
+    },
+    "files": {
+      "inputs/ERB/SEARCHBOUND01.ERB": {
+        "sha256": "a4e53e30e47e131f95fcab53c98a1d09069699e201ce4a4b48c3d521d533c705",
+        "size": 7023,
+        "source_archive_member": "native-01/ERB/SEARCHBOUND01.ERB"
+      },
+      "inputs/emuera.config": {
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "size": 2164,
+        "source_archive_member": "native-01/emuera.config"
+      },
+      "inputs/csv/CHARA10.CSV": {
+        "sha256": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "size": 204,
+        "source_archive_member": "native-01/csv/CHARA10.CSV"
+      },
+      "inputs/csv/CHARA20.CSV": {
+        "sha256": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "size": 204,
+        "source_archive_member": "native-01/csv/CHARA20.CSV"
+      },
+      "native-01.log": {
+        "sha256": "5ea935e8544d67b39c9cd31e805d1a877cd4d8ab9b1a0cc98e825e2345174f00",
+        "size": 2566,
+        "source_archive_member": "native-01/emuera.log"
+      },
+      "native-02.log": {
+        "sha256": "5ea935e8544d67b39c9cd31e805d1a877cd4d8ab9b1a0cc98e825e2345174f00",
+        "size": 2566,
+        "source_archive_member": "native-02/emuera.log"
+      }
+    }
+  },
+  "reference_runner_verification": {
+    "label": "9b15b44",
+    "pyz_sha256": "98f87bdc3b372a9bfa110278c68976fade0925200a5f16ea95bd13195c11cdad",
+    "matched_observations": 22,
+    "exact_native_log_bytes": true,
+    "public_matched_observations": 6,
+    "pre_fix_current_matched_observations": 16,
+    "before_after_sha256": "78d18ebec3a08074a37f1930e04e3decb72394c991f9a96e70884bf73d01ce64"
+  },
+  "selected_runner_verification": {
+    "pyz_sha256_at_fixture_creation": "bf94fc8031b376ba3cda226aaa11003ba101b294292e474c1ea49659ff5026b4",
+    "matched_observations": 22,
+    "exact_native_log_bytes": true
+  },
+  "inputs": {
+    "ERB/SEARCHBOUND01.ERB": "inputs/ERB/SEARCHBOUND01.ERB",
+    "emuera.config": "inputs/emuera.config",
+    "csv/CHARA10.CSV": "inputs/csv/CHARA10.CSV",
+    "csv/CHARA20.CSV": "inputs/csv/CHARA20.CSV"
+  },
+  "native_log_sha256": "5ea935e8544d67b39c9cd31e805d1a877cd4d8ab9b1a0cc98e825e2345174f00",
+  "native_logs_byte_identical": true,
+  "execution_marker_order": [
+    "LOOKUP0",
+    "LOOKUP1",
+    "LOOKUP2",
+    "LOOKUP3",
+    "LOOKUP4",
+    "LOOKUP5",
+    "LOOKUP6",
+    "LOOKUP7",
+    "LOOKUP8",
+    "LOOKUP9",
+    "LOOKUP10",
+    "LOOKUP11",
+    "LOOKUP12",
+    "LOOKUP13",
+    "LOOKUP14",
+    "LOOKUP15",
+    "LOOKUP16",
+    "LOOKUP17",
+    "LOOKUP18",
+    "LOOKUP19",
+    "LOOKUP20",
+    "LOOKUP21"
+  ],
+  "observation_count": 22,
+  "helper_call_count": 52,
+  "replay": {
+    "runner": "selected_pyz",
+    "cli_arguments": [
+      ".",
+      "--no-wait"
+    ],
+    "isolated_subprocess_flags": [
+      "-I",
+      "-X",
+      "utf8",
+      "-B"
+    ],
+    "cli_run_count": 1,
+    "generated_log": ".pyemuera/logs/emuera.log",
+    "log_comparison": "full raw bytes against native-01.log"
+  },
+  "files": {
+    "inputs/ERB/SEARCHBOUND01.ERB": {
+      "sha256": "a4e53e30e47e131f95fcab53c98a1d09069699e201ce4a4b48c3d521d533c705",
+      "size": 7023,
+      "source_archive_member": "native-01/ERB/SEARCHBOUND01.ERB"
+    },
+    "inputs/emuera.config": {
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "size": 2164,
+      "source_archive_member": "native-01/emuera.config"
+    },
+    "inputs/csv/CHARA10.CSV": {
+      "sha256": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+      "size": 204,
+      "source_archive_member": "native-01/csv/CHARA10.CSV"
+    },
+    "inputs/csv/CHARA20.CSV": {
+      "sha256": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+      "size": 204,
+      "source_archive_member": "native-01/csv/CHARA20.CSV"
+    },
+    "native-01.log": {
+      "sha256": "5ea935e8544d67b39c9cd31e805d1a877cd4d8ab9b1a0cc98e825e2345174f00",
+      "size": 2566,
+      "source_archive_member": "native-01/emuera.log"
+    },
+    "native-02.log": {
+      "sha256": "5ea935e8544d67b39c9cd31e805d1a877cd4d8ab9b1a0cc98e825e2345174f00",
+      "size": 2566,
+      "source_archive_member": "native-02/emuera.log"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "CHARLOOKUPINVOKE_GETCHARAEXPR",
+      "function": "GETCHARA",
+      "context": "EXPR",
+      "input_files": [
+        "inputs/ERB/SEARCHBOUND01.ERB",
+        "inputs/emuera.config",
+        "inputs/csv/CHARA10.CSV",
+        "inputs/csv/CHARA20.CSV"
+      ],
+      "native_log": "native-01.log",
+      "native_log_sha256": "5ea935e8544d67b39c9cd31e805d1a877cd4d8ab9b1a0cc98e825e2345174f00",
+      "markers": [
+        "LOOKUP0",
+        "LOOKUP2",
+        "LOOKUP4",
+        "LOOKUP6",
+        "LOOKUP8",
+        "LOOKUP10"
+      ],
+      "observation_count": 6,
+      "expected_helper_call_count": 6,
+      "observations": [
+        {
+          "marker": "LOOKUP0",
+          "arguments": [
+            10
+          ],
+          "return_value": 0,
+          "string_value": "SENTINEL",
+          "helper_call_count": 1,
+          "helper_call_order": "1",
+          "character_count": 3,
+          "native_log_line": "LOOKUP0 INT=0 STR=[SENTINEL] COUNT=1 ORDER=1 CHARS=3"
+        },
+        {
+          "marker": "LOOKUP2",
+          "arguments": [
+            10,
+            0
+          ],
+          "return_value": 0,
+          "string_value": "SENTINEL",
+          "helper_call_count": 1,
+          "helper_call_order": "1",
+          "character_count": 3,
+          "native_log_line": "LOOKUP2 INT=0 STR=[SENTINEL] COUNT=1 ORDER=1 CHARS=3"
+        },
+        {
+          "marker": "LOOKUP4",
+          "arguments": [
+            20
+          ],
+          "return_value": 1,
+          "string_value": "SENTINEL",
+          "helper_call_count": 1,
+          "helper_call_order": "1",
+          "character_count": 3,
+          "native_log_line": "LOOKUP4 INT=1 STR=[SENTINEL] COUNT=1 ORDER=1 CHARS=3"
+        },
+        {
+          "marker": "LOOKUP6",
+          "arguments": [
+            20,
+            0
+          ],
+          "return_value": 1,
+          "string_value": "SENTINEL",
+          "helper_call_count": 1,
+          "helper_call_order": "1",
+          "character_count": 3,
+          "native_log_line": "LOOKUP6 INT=1 STR=[SENTINEL] COUNT=1 ORDER=1 CHARS=3"
+        },
+        {
+          "marker": "LOOKUP8",
+          "arguments": [
+            99
+          ],
+          "return_value": -1,
+          "string_value": "SENTINEL",
+          "helper_call_count": 1,
+          "helper_call_order": "1",
+          "character_count": 3,
+          "native_log_line": "LOOKUP8 INT=-1 STR=[SENTINEL] COUNT=1 ORDER=1 CHARS=3"
+        },
+        {
+          "marker": "LOOKUP10",
+          "arguments": [
+            99,
+            0
+          ],
+          "return_value": -1,
+          "string_value": "SENTINEL",
+          "helper_call_count": 1,
+          "helper_call_order": "1",
+          "character_count": 3,
+          "native_log_line": "LOOKUP10 INT=-1 STR=[SENTINEL] COUNT=1 ORDER=1 CHARS=3"
+        }
+      ]
+    },
+    {
+      "case_id": "CHARLOOKUPINVOKE_GETCHARACMD",
+      "function": "GETCHARA",
+      "context": "CMD",
+      "input_files": [
+        "inputs/ERB/SEARCHBOUND01.ERB",
+        "inputs/emuera.config",
+        "inputs/csv/CHARA10.CSV",
+        "inputs/csv/CHARA20.CSV"
+      ],
+      "native_log": "native-01.log",
+      "native_log_sha256": "5ea935e8544d67b39c9cd31e805d1a877cd4d8ab9b1a0cc98e825e2345174f00",
+      "markers": [
+        "LOOKUP1",
+        "LOOKUP3",
+        "LOOKUP5",
+        "LOOKUP7",
+        "LOOKUP9",
+        "LOOKUP11"
+      ],
+      "observation_count": 6,
+      "expected_helper_call_count": 6,
+      "observations": [
+        {
+          "marker": "LOOKUP1",
+          "arguments": [
+            10
+          ],
+          "return_value": 0,
+          "string_value": "SENTINEL",
+          "helper_call_count": 1,
+          "helper_call_order": "1",
+          "character_count": 3,
+          "native_log_line": "LOOKUP1 INT=0 STR=[SENTINEL] COUNT=1 ORDER=1 CHARS=3"
+        },
+        {
+          "marker": "LOOKUP3",
+          "arguments": [
+            10,
+            0
+          ],
+          "return_value": 0,
+          "string_value": "SENTINEL",
+          "helper_call_count": 1,
+          "helper_call_order": "1",
+          "character_count": 3,
+          "native_log_line": "LOOKUP3 INT=0 STR=[SENTINEL] COUNT=1 ORDER=1 CHARS=3"
+        },
+        {
+          "marker": "LOOKUP5",
+          "arguments": [
+            20
+          ],
+          "return_value": 1,
+          "string_value": "SENTINEL",
+          "helper_call_count": 1,
+          "helper_call_order": "1",
+          "character_count": 3,
+          "native_log_line": "LOOKUP5 INT=1 STR=[SENTINEL] COUNT=1 ORDER=1 CHARS=3"
+        },
+        {
+          "marker": "LOOKUP7",
+          "arguments": [
+            20,
+            0
+          ],
+          "return_value": 1,
+          "string_value": "SENTINEL",
+          "helper_call_count": 1,
+          "helper_call_order": "1",
+          "character_count": 3,
+          "native_log_line": "LOOKUP7 INT=1 STR=[SENTINEL] COUNT=1 ORDER=1 CHARS=3"
+        },
+        {
+          "marker": "LOOKUP9",
+          "arguments": [
+            99
+          ],
+          "return_value": -1,
+          "string_value": "SENTINEL",
+          "helper_call_count": 1,
+          "helper_call_order": "1",
+          "character_count": 3,
+          "native_log_line": "LOOKUP9 INT=-1 STR=[SENTINEL] COUNT=1 ORDER=1 CHARS=3"
+        },
+        {
+          "marker": "LOOKUP11",
+          "arguments": [
+            99,
+            0
+          ],
+          "return_value": -1,
+          "string_value": "SENTINEL",
+          "helper_call_count": 1,
+          "helper_call_order": "1",
+          "character_count": 3,
+          "native_log_line": "LOOKUP11 INT=-1 STR=[SENTINEL] COUNT=1 ORDER=1 CHARS=3"
+        }
+      ]
+    },
+    {
+      "case_id": "CHARLOOKUPINVOKE_FINDLASTCHARAEXPR",
+      "function": "FINDLASTCHARA",
+      "context": "EXPR",
+      "input_files": [
+        "inputs/ERB/SEARCHBOUND01.ERB",
+        "inputs/emuera.config",
+        "inputs/csv/CHARA10.CSV",
+        "inputs/csv/CHARA20.CSV"
+      ],
+      "native_log": "native-01.log",
+      "native_log_sha256": "5ea935e8544d67b39c9cd31e805d1a877cd4d8ab9b1a0cc98e825e2345174f00",
+      "markers": [
+        "LOOKUP12",
+        "LOOKUP14",
+        "LOOKUP16",
+        "LOOKUP18",
+        "LOOKUP20"
+      ],
+      "observation_count": 5,
+      "expected_helper_call_count": 20,
+      "observations": [
+        {
+          "marker": "LOOKUP12",
+          "arguments": [
+            0,
+            7,
+            0,
+            3
+          ],
+          "return_value": 2,
+          "string_value": "SENTINEL",
+          "helper_call_count": 4,
+          "helper_call_order": "1342",
+          "character_count": 3,
+          "native_log_line": "LOOKUP12 INT=2 STR=[SENTINEL] COUNT=4 ORDER=1342 CHARS=3"
+        },
+        {
+          "marker": "LOOKUP14",
+          "arguments": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "return_value": 1,
+          "string_value": "SENTINEL",
+          "helper_call_count": 4,
+          "helper_call_order": "1342",
+          "character_count": 3,
+          "native_log_line": "LOOKUP14 INT=1 STR=[SENTINEL] COUNT=4 ORDER=1342 CHARS=3"
+        },
+        {
+          "marker": "LOOKUP16",
+          "arguments": [
+            0,
+            9,
+            0,
+            3
+          ],
+          "return_value": -1,
+          "string_value": "SENTINEL",
+          "helper_call_count": 4,
+          "helper_call_order": "1342",
+          "character_count": 3,
+          "native_log_line": "LOOKUP16 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1342 CHARS=3"
+        },
+        {
+          "marker": "LOOKUP18",
+          "arguments": [
+            0,
+            7,
+            0,
+            2
+          ],
+          "return_value": 0,
+          "string_value": "SENTINEL",
+          "helper_call_count": 4,
+          "helper_call_order": "1342",
+          "character_count": 3,
+          "native_log_line": "LOOKUP18 INT=0 STR=[SENTINEL] COUNT=4 ORDER=1342 CHARS=3"
+        },
+        {
+          "marker": "LOOKUP20",
+          "arguments": [
+            0,
+            7,
+            1,
+            1
+          ],
+          "return_value": -1,
+          "string_value": "SENTINEL",
+          "helper_call_count": 4,
+          "helper_call_order": "1342",
+          "character_count": 3,
+          "native_log_line": "LOOKUP20 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1342 CHARS=3"
+        }
+      ]
+    },
+    {
+      "case_id": "CHARLOOKUPINVOKE_FINDLASTCHARACMD",
+      "function": "FINDLASTCHARA",
+      "context": "CMD",
+      "input_files": [
+        "inputs/ERB/SEARCHBOUND01.ERB",
+        "inputs/emuera.config",
+        "inputs/csv/CHARA10.CSV",
+        "inputs/csv/CHARA20.CSV"
+      ],
+      "native_log": "native-01.log",
+      "native_log_sha256": "5ea935e8544d67b39c9cd31e805d1a877cd4d8ab9b1a0cc98e825e2345174f00",
+      "markers": [
+        "LOOKUP13",
+        "LOOKUP15",
+        "LOOKUP17",
+        "LOOKUP19",
+        "LOOKUP21"
+      ],
+      "observation_count": 5,
+      "expected_helper_call_count": 20,
+      "observations": [
+        {
+          "marker": "LOOKUP13",
+          "arguments": [
+            0,
+            7,
+            0,
+            3
+          ],
+          "return_value": 2,
+          "string_value": "SENTINEL",
+          "helper_call_count": 4,
+          "helper_call_order": "1342",
+          "character_count": 3,
+          "native_log_line": "LOOKUP13 INT=2 STR=[SENTINEL] COUNT=4 ORDER=1342 CHARS=3"
+        },
+        {
+          "marker": "LOOKUP15",
+          "arguments": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "return_value": 1,
+          "string_value": "SENTINEL",
+          "helper_call_count": 4,
+          "helper_call_order": "1342",
+          "character_count": 3,
+          "native_log_line": "LOOKUP15 INT=1 STR=[SENTINEL] COUNT=4 ORDER=1342 CHARS=3"
+        },
+        {
+          "marker": "LOOKUP17",
+          "arguments": [
+            0,
+            9,
+            0,
+            3
+          ],
+          "return_value": -1,
+          "string_value": "SENTINEL",
+          "helper_call_count": 4,
+          "helper_call_order": "1342",
+          "character_count": 3,
+          "native_log_line": "LOOKUP17 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1342 CHARS=3"
+        },
+        {
+          "marker": "LOOKUP19",
+          "arguments": [
+            0,
+            7,
+            0,
+            2
+          ],
+          "return_value": 0,
+          "string_value": "SENTINEL",
+          "helper_call_count": 4,
+          "helper_call_order": "1342",
+          "character_count": 3,
+          "native_log_line": "LOOKUP19 INT=0 STR=[SENTINEL] COUNT=4 ORDER=1342 CHARS=3"
+        },
+        {
+          "marker": "LOOKUP21",
+          "arguments": [
+            0,
+            7,
+            1,
+            1
+          ],
+          "return_value": -1,
+          "string_value": "SENTINEL",
+          "helper_call_count": 4,
+          "helper_call_order": "1342",
+          "character_count": 3,
+          "native_log_line": "LOOKUP21 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1342 CHARS=3"
+        }
+      ]
+    }
+  ]
+}

@@ -123,7 +123,10 @@ def decode(data, metadata_only=False):
     if version != 1808 or extensions > 1024:
         raise fail('Unsupported native character-data header', 'E_SAVE_FORMAT')
     r.read(extensions * 4)
-    if r.byte() != 3:
+    file_type = r.byte()
+    if file_type > 3:
+        raise fail('ファイルデータ型異常', 'E_SAVE_FORMAT')
+    if file_type != 3:
         raise fail('Expected native CharVar type (3)', 'E_SAVE_FORMAT')
     state = CharaData(r.unpack('q'), r.unpack('q'), r.string(), [])
     # CHKCHARADATA in src1824 only checks header, identity and description.
@@ -250,30 +253,49 @@ def append(vm, state):
         )
 
 
+def save_terms(arg):
+    terms = split_args(arg) if arg.strip() else []
+    if terms and not terms[-1] and arg.rstrip().endswith(','):
+        terms.pop()
+    return terms
+
+
 def execute(vm, spec, arg):
     name = spec['name']
     if name not in ('SAVECHARA', 'LOADCHARA'):
         return False
-    a = vm.args(arg)
     if name == 'SAVECHARA':
-        if len(a) < 3 or len(a) > codec.MAX_CHARS + 2:
+        terms = save_terms(arg)
+        if not 3 <= len(terms) <= codec.MAX_CHARS + 2:
             raise fail(
                 'SAVECHARA requires name, description, one or more registration indices',
                 'E_ARGUMENT',
             )
-        filename = name_check(a[0])
-        if not isinstance(a[1], str):
+        filename = vm.eval(terms[0]) if terms[0] else None
+        description = vm.eval(terms[1]) if terms[1] else None
+        if not isinstance(description, str):
             raise fail('SAVECHARA description must be a string', 'E_TYPE')
-        indices = [integer(x) for x in a[2:]]
-        if any(not 0 <= i < vm.data.character_count for i in indices):
-            raise fail('SAVECHARA registration index outside character list', 'E_INDEX')
-        if len(set(indices)) != len(indices):
-            raise fail('SAVECHARA duplicate character registration index', 'E_ARGUMENT')
+        count = vm.data.character_count
+        indices = []
+        seen = set()
+        for position, term in enumerate(terms[2:], 3):
+            index = integer(vm.eval(term) if term else None)
+            if index < 0:
+                raise fail(f'SAVECHARAの第{position}引数に負の値({index})が指定されました', 'E_INDEX')
+            if index > 0x7fffffff:
+                raise fail(f'SAVECHARAの第{position}引数の値({index})が大きすぎます', 'E_INDEX')
+            if index >= count:
+                raise fail(f'SAVECHARAの第{position}引数の値がキャラ登録番号の範囲を超えています', 'E_INDEX')
+            if index in seen:
+                raise fail(f'同一のキャラ登録番号({index})が複数回指定されました', 'E_ARGUMENT')
+            seen.add(index)
+            indices.append(index)
         path, _ = paths(vm, filename)
-        state = snapshot(vm, indices, a[1])
+        state = snapshot(vm, indices, description)
         vm.saves.atomic_write(path, encode(state))
         # src1824 does not set RESULT on successful SAVECHARA.
     else:
+        a = vm.args(arg)
         if len(a) != 1:
             raise fail('LOADCHARA takes one name', 'E_ARGUMENT')
         vm.set('RESULT', 0)
@@ -299,20 +321,19 @@ def execute(vm, spec, arg):
 def function(vm, name, nodes):
     a = [evaluate(n, vm) for n in nodes]
     if name == 'CHKCHARADATA':
+        from .native_store import check_file, check_error
+
+        private, original = paths(vm, a[0])
         try:
-            state = read(vm, a[0], True)
-            if state is None:
-                code, message = 1, '----'
+            path = private if private.is_file() else original
+            if path.is_file():
+                code, message = check_file(vm, path, 'character')
             else:
-                validate_identity(vm, state.metadata(), 0)
-                code, message = 0, state.description
+                code, message = 1, '----'
         except EraError as exc:
-            if exc.code in ('E_PATH', 'E_TYPE'):
-                raise
-            code = {'E_SAVE_GAME': 2, 'E_SAVE_VERSION': 3}.get(exc.code, 4)
-            message = exc.message
+            code, message = check_error(exc)
         except (OSError, UnicodeError):
-            code, message = 4, 'Character-data read failed'
+            code, message = 4, '読み込み中にエラーが発生しました'
         vm.set('RESULTS', message)
         return code
     if name == 'FIND_CHARADATA':

@@ -1,0 +1,1519 @@
+{
+  "survey_sha256": "61edf167686950760c7da8695df05d0495950170a55b0f8d0daecc6b902ba86e",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "scope": "ERB output checkpoints and diagnostics, excluding rendering pixels",
+  "cases": {
+    "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115": {
+      "requirement_axes": [
+        "REQ0629",
+        "REQ0644"
+      ],
+      "conditions": [
+        {
+          "condition": "packed-color-negative",
+          "invocations": [
+            [
+              2,
+              "SETCOLOR -1"
+            ]
+          ],
+          "native_and_candidate": [
+            "VALUE=16777215",
+            "AFTER"
+          ],
+          "diagnostic": null,
+          "empty_row": null,
+          "old_stderr": [
+            "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.",
+            "ERB/SEARCHBOUND01.ERB:2: E_ARGUMENT: Invalid RGB color",
+            "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:2"
+          ],
+          "has_historical_stdout": false,
+          "inputs": {
+            "Emuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-negative/Emuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "cc58e2664ebe74c7b9b415d620699ed8e9a095de1e847c2577c4c6c425bb1db6"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-negative/Emuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            },
+            "PyEmuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-negative/PyEmuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "cc58e2664ebe74c7b9b415d620699ed8e9a095de1e847c2577c4c6c425bb1db6"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-negative/PyEmuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            }
+          },
+          "native": {
+            "source": "evidence/setcolor-boundaries-20261115/packed-color-negative/native/emuera.log",
+            "file_id": "REC0677",
+            "sha256": "dcdd7a82626d069728d6d504f088e6c1b5748edab55a7434c77d13b61d601db1",
+            "extension": ".log",
+            "path": "evidence/priority-182-readback-20261120/original-outputs/O0119.log",
+            "archive_member_path_sha256": "9aec6285789694de87a806c350697cf23784d6f669db783e3dc27dc01cb84f20",
+            "case_side_links": [
+              {
+                "case_id": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115",
+                "engine": "Emuera",
+                "readback_group_index": 6
+              }
+            ]
+          },
+          "historical_streams": {
+            "stderr": {
+              "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-negative/PyEmuera/stderr.bin",
+              "sha256": "d1840436ad5853dc08831d5576e0bbba6b572cb574ffbc80b1398589071b9d41"
+            }
+          },
+          "candidate_stdout_sha256": "cec44b04664396dfeae1f8cecbc088f9612fb3685817c45c539531f33690b9a1",
+          "candidate_stderr_sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+        },
+        {
+          "condition": "packed-color-overflow",
+          "invocations": [
+            [
+              2,
+              "SETCOLOR 16777216"
+            ]
+          ],
+          "native_and_candidate": [
+            "VALUE=0",
+            "AFTER"
+          ],
+          "diagnostic": null,
+          "empty_row": null,
+          "old_stderr": [
+            "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.",
+            "ERB/SEARCHBOUND01.ERB:2: E_ARGUMENT: Invalid RGB color",
+            "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:2"
+          ],
+          "has_historical_stdout": false,
+          "inputs": {
+            "Emuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-overflow/Emuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "cc4c8e0fd16dd5e1f26213e9b623dcacfe566264a824fb665cc22c54029da91e"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-overflow/Emuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            },
+            "PyEmuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-overflow/PyEmuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "cc4c8e0fd16dd5e1f26213e9b623dcacfe566264a824fb665cc22c54029da91e"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-overflow/PyEmuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            }
+          },
+          "native": {
+            "source": "evidence/setcolor-boundaries-20261115/packed-color-overflow/native/emuera.log",
+            "file_id": "REC0678",
+            "sha256": "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b",
+            "extension": ".log",
+            "path": "evidence/priority-182-readback-20261120/original-outputs/O0120.log",
+            "archive_member_path_sha256": "89f559f7b11e8441d532b4ce7fde78328956d3d0fe2c67c350a860b888ba8ab1",
+            "case_side_links": [
+              {
+                "case_id": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115",
+                "engine": "Emuera",
+                "readback_group_index": 3
+              }
+            ]
+          },
+          "historical_streams": {
+            "stderr": {
+              "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-color-overflow/PyEmuera/stderr.bin",
+              "sha256": "d1840436ad5853dc08831d5576e0bbba6b572cb574ffbc80b1398589071b9d41"
+            }
+          },
+          "candidate_stdout_sha256": "72de81668a1398c2a2a68164b995f1ffef4a8a284ee9272cc814abb739e83629",
+          "candidate_stderr_sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+        },
+        {
+          "condition": "packed-bgcolor-negative",
+          "invocations": [
+            [
+              2,
+              "SETBGCOLOR -1"
+            ]
+          ],
+          "native_and_candidate": [
+            "VALUE=16777215",
+            "AFTER"
+          ],
+          "diagnostic": null,
+          "empty_row": null,
+          "old_stderr": [
+            "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.",
+            "ERB/SEARCHBOUND01.ERB:2: E_ARGUMENT: Invalid RGB color",
+            "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:2"
+          ],
+          "has_historical_stdout": false,
+          "inputs": {
+            "Emuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-negative/Emuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "cf3b0272b5212baf7a1f9ff22fb86b28fbc0131baa47193a32f542d87fcde07c"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-negative/Emuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            },
+            "PyEmuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-negative/PyEmuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "cf3b0272b5212baf7a1f9ff22fb86b28fbc0131baa47193a32f542d87fcde07c"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-negative/PyEmuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            }
+          },
+          "native": {
+            "source": "evidence/setcolor-boundaries-20261115/packed-bgcolor-negative/native/emuera.log",
+            "file_id": "REC0675",
+            "sha256": "dcdd7a82626d069728d6d504f088e6c1b5748edab55a7434c77d13b61d601db1",
+            "extension": ".log",
+            "path": "evidence/priority-182-readback-20261120/original-outputs/O0117.log",
+            "archive_member_path_sha256": "17ee60a982794d1a9ddd0518ae6dba58118dfb68600bc726e6f9a51524b2443a",
+            "case_side_links": [
+              {
+                "case_id": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115",
+                "engine": "Emuera",
+                "readback_group_index": 6
+              }
+            ]
+          },
+          "historical_streams": {
+            "stderr": {
+              "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-negative/PyEmuera/stderr.bin",
+              "sha256": "d1840436ad5853dc08831d5576e0bbba6b572cb574ffbc80b1398589071b9d41"
+            }
+          },
+          "candidate_stdout_sha256": "cec44b04664396dfeae1f8cecbc088f9612fb3685817c45c539531f33690b9a1",
+          "candidate_stderr_sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+        },
+        {
+          "condition": "packed-bgcolor-overflow",
+          "invocations": [
+            [
+              2,
+              "SETBGCOLOR 16777216"
+            ]
+          ],
+          "native_and_candidate": [
+            "VALUE=0",
+            "AFTER"
+          ],
+          "diagnostic": null,
+          "empty_row": null,
+          "old_stderr": [
+            "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.",
+            "ERB/SEARCHBOUND01.ERB:2: E_ARGUMENT: Invalid RGB color",
+            "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:2"
+          ],
+          "has_historical_stdout": false,
+          "inputs": {
+            "Emuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-overflow/Emuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "fa71e4f13081dd886d9880b14eecc724fc5694adb68ecc65960ba85fcc9ca52d"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-overflow/Emuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            },
+            "PyEmuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-overflow/PyEmuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "fa71e4f13081dd886d9880b14eecc724fc5694adb68ecc65960ba85fcc9ca52d"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-overflow/PyEmuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            }
+          },
+          "native": {
+            "source": "evidence/setcolor-boundaries-20261115/packed-bgcolor-overflow/native/emuera.log",
+            "file_id": "REC0676",
+            "sha256": "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b",
+            "extension": ".log",
+            "path": "evidence/priority-182-readback-20261120/original-outputs/O0118.log",
+            "archive_member_path_sha256": "d85522488e32f3ed2505d9f8d579fc9e35fd6d3810969d5497b5e2a8eb9d105e",
+            "case_side_links": [
+              {
+                "case_id": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115",
+                "engine": "Emuera",
+                "readback_group_index": 3
+              }
+            ]
+          },
+          "historical_streams": {
+            "stderr": {
+              "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/packed-bgcolor-overflow/PyEmuera/stderr.bin",
+              "sha256": "d1840436ad5853dc08831d5576e0bbba6b572cb574ffbc80b1398589071b9d41"
+            }
+          },
+          "candidate_stdout_sha256": "72de81668a1398c2a2a68164b995f1ffef4a8a284ee9272cc814abb739e83629",
+          "candidate_stderr_sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+        },
+        {
+          "condition": "rgb-valid-edges",
+          "invocations": [
+            [
+              2,
+              "SETCOLOR 0,0,0"
+            ],
+            [
+              5,
+              "SETCOLOR 255,255,255"
+            ],
+            [
+              8,
+              "SETBGCOLOR 0,0,0"
+            ],
+            [
+              11,
+              "SETBGCOLOR 255,255,255"
+            ]
+          ],
+          "native_and_candidate": [
+            "COLOR_BLACK=0",
+            "COLOR_WHITE=16777215",
+            "BGCOLOR_BLACK=0",
+            "BGCOLOR_WHITE=16777215",
+            "AFTER"
+          ],
+          "diagnostic": null,
+          "empty_row": null,
+          "old_stderr": null,
+          "has_historical_stdout": true,
+          "inputs": {
+            "Emuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/rgb-valid-edges/Emuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "9caee914ec0bcc3a8ca7b88c23162b6b1cca3668a6db46d4d3d50bdf9e1c6355"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/rgb-valid-edges/Emuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            },
+            "PyEmuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/rgb-valid-edges/PyEmuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "9caee914ec0bcc3a8ca7b88c23162b6b1cca3668a6db46d4d3d50bdf9e1c6355"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/rgb-valid-edges/PyEmuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            }
+          },
+          "native": {
+            "source": "evidence/setcolor-boundaries-20261115/rgb-valid-edges/native/emuera.log",
+            "file_id": "REC0679",
+            "sha256": "725ce9ab340f8d2cf50b0f40ed92bd6d90d571e98d9791d524f70b4d90590eab",
+            "extension": ".log",
+            "path": "evidence/priority-182-readback-20261120/original-outputs/O0121.log",
+            "archive_member_path_sha256": "628b205fc7c9d85bac0d14c6ebe93b6fb9c19e4fdd6ff14df0b33859ffa8ee5d",
+            "case_side_links": [
+              {
+                "case_id": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115",
+                "engine": "Emuera",
+                "readback_group_index": 4
+              },
+              {
+                "case_id": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115",
+                "engine": "PyEmuera",
+                "readback_group_index": 5
+              }
+            ]
+          },
+          "historical_streams": {
+            "stdout": {
+              "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/rgb-valid-edges/PyEmuera/stdout.bin",
+              "sha256": "ace2df31a294d999722cdf0c2ed3e565abcb75cc379621a96864e0074e12e5ce"
+            }
+          },
+          "candidate_stdout_sha256": "01fab6b7be2d21db58915cf74b047bd24926a4d327fe51abb801776cf967dab7",
+          "candidate_stderr_sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+        },
+        {
+          "condition": "bgcolor-constant-component-overflow",
+          "invocations": [
+            [
+              2,
+              "SETBGCOLOR 256,0,0"
+            ]
+          ],
+          "native_and_candidate": [
+            "VALUE=0",
+            "AFTER"
+          ],
+          "diagnostic": null,
+          "empty_row": null,
+          "old_stderr": [
+            "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.",
+            "ERB/SEARCHBOUND01.ERB:2: E_ARGUMENT: SETBGCOLORの引数に255を超える値が指定されました",
+            "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:2"
+          ],
+          "has_historical_stdout": false,
+          "inputs": {
+            "Emuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-constant-component-overflow/Emuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "57be0a5db3ed46a7d952d7d14c3471f9f760636f69fcbe463d2e13fe7d1ef780"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-constant-component-overflow/Emuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            },
+            "PyEmuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-constant-component-overflow/PyEmuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "57be0a5db3ed46a7d952d7d14c3471f9f760636f69fcbe463d2e13fe7d1ef780"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-constant-component-overflow/PyEmuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            }
+          },
+          "native": {
+            "source": "evidence/setcolor-boundaries-20261115/bgcolor-constant-component-overflow/native/emuera.log",
+            "file_id": "REC0665",
+            "sha256": "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b",
+            "extension": ".log",
+            "path": "evidence/priority-182-readback-20261120/original-outputs/O0107.log",
+            "archive_member_path_sha256": "fd77977b502e3c4769a684efcfac26be37a96585c8b236ea9d7ba8642d6f3015",
+            "case_side_links": [
+              {
+                "case_id": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115",
+                "engine": "Emuera",
+                "readback_group_index": 3
+              }
+            ]
+          },
+          "historical_streams": {
+            "stderr": {
+              "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-constant-component-overflow/PyEmuera/stderr.bin",
+              "sha256": "16940286e5faf412713d69e02e7d023e65290462cd460a1449b9f9a2198a3e4c"
+            }
+          },
+          "candidate_stdout_sha256": "72de81668a1398c2a2a68164b995f1ffef4a8a284ee9272cc814abb739e83629",
+          "candidate_stderr_sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+        },
+        {
+          "condition": "color-runtime-component-overflow",
+          "invocations": [
+            [
+              5,
+              "SETCOLOR FLAG:0,FLAG:1,FLAG:2"
+            ]
+          ],
+          "native_and_candidate": [],
+          "diagnostic": [
+            5,
+            "SETCOLORの引数に255を超える値が指定されました"
+          ],
+          "empty_row": null,
+          "old_stderr": [
+            "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.",
+            "ERB/SEARCHBOUND01.ERB:5: E_ARGUMENT: SETCOLORの引数に255を超える値が指定されました",
+            "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:5"
+          ],
+          "has_historical_stdout": false,
+          "inputs": {
+            "Emuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-runtime-component-overflow/Emuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "bd7586b2a42b8dd6501c02dcba291c004859f9eeb4f5fecf37aae2834b4bdce4"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-runtime-component-overflow/Emuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            },
+            "PyEmuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-runtime-component-overflow/PyEmuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "bd7586b2a42b8dd6501c02dcba291c004859f9eeb4f5fecf37aae2834b4bdce4"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-runtime-component-overflow/PyEmuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            }
+          },
+          "native": {
+            "source": "evidence/setcolor-boundaries-20261115/color-runtime-component-overflow/native/emuera.log",
+            "file_id": "REC0674",
+            "sha256": "c5406f773946a1d7668f29f065cf68a37aa7c9fd7dcc3c4a54dfd472460a02b3",
+            "extension": ".log",
+            "path": "evidence/priority-182-readback-20261120/original-outputs/O0116.log",
+            "archive_member_path_sha256": "1005fea4625e43c037c862dd11d0da32e3db0b28d7cefb48e3328036a78f95fa",
+            "case_side_links": [
+              {
+                "case_id": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115",
+                "engine": "Emuera",
+                "readback_group_index": 5
+              }
+            ]
+          },
+          "historical_streams": {
+            "stderr": {
+              "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-runtime-component-overflow/PyEmuera/stderr.bin",
+              "sha256": "09e27774177a0a582fe07f8d396f2486e4922f92900abc263807fb44dfb2d49b"
+            }
+          },
+          "candidate_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "candidate_stderr_sha256": "bfac2deea6389bd7ce5b195bfeffad80ef9d0832d750f46c88d1e366a0f94da2"
+        },
+        {
+          "condition": "bgcolor-runtime-component-overflow",
+          "invocations": [
+            [
+              5,
+              "SETBGCOLOR FLAG:0,FLAG:1,FLAG:2"
+            ]
+          ],
+          "native_and_candidate": [],
+          "diagnostic": [
+            5,
+            "SETCOLORの引数に255を超える値が指定されました"
+          ],
+          "empty_row": null,
+          "old_stderr": [
+            "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.",
+            "ERB/SEARCHBOUND01.ERB:5: E_ARGUMENT: SETBGCOLORの引数に255を超える値が指定されました",
+            "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:5"
+          ],
+          "has_historical_stdout": false,
+          "inputs": {
+            "Emuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-runtime-component-overflow/Emuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "c17eabf4eef9ac67cc4e502fa9789de98646022373f909c2d64b37bded6b24b7"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-runtime-component-overflow/Emuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            },
+            "PyEmuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-runtime-component-overflow/PyEmuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "c17eabf4eef9ac67cc4e502fa9789de98646022373f909c2d64b37bded6b24b7"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-runtime-component-overflow/PyEmuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            }
+          },
+          "native": {
+            "source": "evidence/setcolor-boundaries-20261115/bgcolor-runtime-component-overflow/native/emuera.log",
+            "file_id": "REC0669",
+            "sha256": "eeddbdf71f77d673eaff63cd41fd1fa2abcddba1181ba26b9f2f2b9252521a38",
+            "extension": ".log",
+            "path": "evidence/priority-182-readback-20261120/original-outputs/O0111.log",
+            "archive_member_path_sha256": "b17166f570d3420c7dfb06cfa3994d1b996cd535af75192714102afe5027c417",
+            "case_side_links": [
+              {
+                "case_id": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115",
+                "engine": "Emuera",
+                "readback_group_index": 7
+              }
+            ]
+          },
+          "historical_streams": {
+            "stderr": {
+              "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-runtime-component-overflow/PyEmuera/stderr.bin",
+              "sha256": "ddccbb1f99243e0b25d037a60df825fd5f45cb25ddbe2047b2425a2e7ee6c9c8"
+            }
+          },
+          "candidate_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "candidate_stderr_sha256": "bfac2deea6389bd7ce5b195bfeffad80ef9d0832d750f46c88d1e366a0f94da2"
+        },
+        {
+          "condition": "color-evaluate-components-before-range-check",
+          "invocations": [
+            [
+              4,
+              "SETCOLOR FLAG:0,0,FLAG:1/0"
+            ]
+          ],
+          "native_and_candidate": [],
+          "diagnostic": [
+            4,
+            "0による除算が行なわれました"
+          ],
+          "empty_row": null,
+          "old_stderr": [
+            "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.",
+            "ERB/SEARCHBOUND01.ERB:4: E_ARITH: 0による除算が行なわれました",
+            "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:4"
+          ],
+          "has_historical_stdout": false,
+          "inputs": {
+            "Emuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-evaluate-components-before-range-check/Emuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "7c056dfd99116b19897926f6378bfa082af9fe601bf8903f680246187d4330d6"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-evaluate-components-before-range-check/Emuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            },
+            "PyEmuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-evaluate-components-before-range-check/PyEmuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "7c056dfd99116b19897926f6378bfa082af9fe601bf8903f680246187d4330d6"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-evaluate-components-before-range-check/PyEmuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            }
+          },
+          "native": {
+            "source": "evidence/setcolor-boundaries-20261115/color-evaluate-components-before-range-check/native/emuera.log",
+            "file_id": "REC0673",
+            "sha256": "29cdead453b0ef4a353ee65393303d624d1a883133859a6b46cc2358c0aaf25c",
+            "extension": ".log",
+            "path": "evidence/priority-182-readback-20261120/original-outputs/O0115.log",
+            "archive_member_path_sha256": "6b811ed1e0e7b58871843972dbc6e35b9bb3887f158f040075a8c0d362931c56",
+            "case_side_links": [
+              {
+                "case_id": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115",
+                "engine": "Emuera",
+                "readback_group_index": 2
+              }
+            ]
+          },
+          "historical_streams": {
+            "stderr": {
+              "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-evaluate-components-before-range-check/PyEmuera/stderr.bin",
+              "sha256": "17ca7eea1c9a1d59b0957e9fe7d2ac4c836c1080b12483f003044a0a4b6573c2"
+            }
+          },
+          "candidate_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "candidate_stderr_sha256": "93cd7056b435eefd5c5cf3f2ef67f05cc2283797caeb8860979c7d9ba81a0ee9"
+        },
+        {
+          "condition": "bgcolor-evaluate-components-before-range-check",
+          "invocations": [
+            [
+              6,
+              "SETBGCOLOR FLAG:0,FLAG:1,FLAG:2/FLAG:3"
+            ]
+          ],
+          "native_and_candidate": [],
+          "diagnostic": [
+            6,
+            "0による除算が行なわれました"
+          ],
+          "empty_row": null,
+          "old_stderr": [
+            "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.",
+            "ERB/SEARCHBOUND01.ERB:6: E_ARITH: 0による除算が行なわれました",
+            "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:6"
+          ],
+          "has_historical_stdout": false,
+          "inputs": {
+            "Emuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-evaluate-components-before-range-check/Emuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "e5e3e287d6147dfe1b5905a1658cac3bda5cd719c447aded5fc5fc2721a4d71d"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-evaluate-components-before-range-check/Emuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            },
+            "PyEmuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-evaluate-components-before-range-check/PyEmuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "e5e3e287d6147dfe1b5905a1658cac3bda5cd719c447aded5fc5fc2721a4d71d"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-evaluate-components-before-range-check/PyEmuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            }
+          },
+          "native": {
+            "source": "evidence/setcolor-boundaries-20261115/bgcolor-evaluate-components-before-range-check/native/emuera.log",
+            "file_id": "REC0668",
+            "sha256": "0507a75df46d4c1a6ef8ebed7bf48dd6dc55d6b796f7bfd18efcb0f4c7599ea4",
+            "extension": ".log",
+            "path": "evidence/priority-182-readback-20261120/original-outputs/O0110.log",
+            "archive_member_path_sha256": "1fc007437cc51c56fd9b5dfd5f7ed1424f66009b080ce5bbaeb681a6d672ab37",
+            "case_side_links": [
+              {
+                "case_id": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115",
+                "engine": "Emuera",
+                "readback_group_index": 1
+              }
+            ]
+          },
+          "historical_streams": {
+            "stderr": {
+              "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-evaluate-components-before-range-check/PyEmuera/stderr.bin",
+              "sha256": "d13bb5a58344305fb5c5c2f9e2f6668b42b1cd9e69ca0bd7b1668152d2fcef6f"
+            }
+          },
+          "candidate_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "candidate_stderr_sha256": "33634832479be33783218e7e653a019a3aeeba3ed064823e20fdc5096812e598"
+        },
+        {
+          "condition": "color-dynamic-packed-negative",
+          "invocations": [
+            [
+              3,
+              "SETCOLOR FLAG:0"
+            ]
+          ],
+          "native_and_candidate": [
+            "VALUE=16777215",
+            "AFTER"
+          ],
+          "diagnostic": null,
+          "empty_row": null,
+          "old_stderr": [
+            "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.",
+            "ERB/SEARCHBOUND01.ERB:3: E_ARGUMENT: Invalid RGB color",
+            "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3"
+          ],
+          "has_historical_stdout": false,
+          "inputs": {
+            "Emuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-negative/Emuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "bfd98eaa3e401c28b07c0e836ee3a6e0f4a52077552c734a42269c2b78a938ed"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-negative/Emuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            },
+            "PyEmuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-negative/PyEmuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "bfd98eaa3e401c28b07c0e836ee3a6e0f4a52077552c734a42269c2b78a938ed"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-negative/PyEmuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            }
+          },
+          "native": {
+            "source": "evidence/setcolor-boundaries-20261115/color-dynamic-packed-negative/native/emuera.log",
+            "file_id": "REC0671",
+            "sha256": "dcdd7a82626d069728d6d504f088e6c1b5748edab55a7434c77d13b61d601db1",
+            "extension": ".log",
+            "path": "evidence/priority-182-readback-20261120/original-outputs/O0113.log",
+            "archive_member_path_sha256": "73065a164c2091bce2692f04d44f0700ab8bd0df7a2706007f1978432143b2f6",
+            "case_side_links": [
+              {
+                "case_id": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115",
+                "engine": "Emuera",
+                "readback_group_index": 6
+              }
+            ]
+          },
+          "historical_streams": {
+            "stderr": {
+              "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-negative/PyEmuera/stderr.bin",
+              "sha256": "bccd64bd517d3fda941ff10083c55cdcdd5cd56574c89dec0038bbf866812765"
+            }
+          },
+          "candidate_stdout_sha256": "cec44b04664396dfeae1f8cecbc088f9612fb3685817c45c539531f33690b9a1",
+          "candidate_stderr_sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+        },
+        {
+          "condition": "color-dynamic-packed-overflow",
+          "invocations": [
+            [
+              3,
+              "SETCOLOR FLAG:0"
+            ]
+          ],
+          "native_and_candidate": [
+            "VALUE=0",
+            "AFTER"
+          ],
+          "diagnostic": null,
+          "empty_row": null,
+          "old_stderr": [
+            "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.",
+            "ERB/SEARCHBOUND01.ERB:3: E_ARGUMENT: Invalid RGB color",
+            "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3"
+          ],
+          "has_historical_stdout": false,
+          "inputs": {
+            "Emuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-overflow/Emuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "41204af7c6c6d3c7fd86beca6ac008d82bd5bb026b9d9d9bf56bb34a677c4625"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-overflow/Emuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            },
+            "PyEmuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-overflow/PyEmuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "41204af7c6c6d3c7fd86beca6ac008d82bd5bb026b9d9d9bf56bb34a677c4625"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-overflow/PyEmuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            }
+          },
+          "native": {
+            "source": "evidence/setcolor-boundaries-20261115/color-dynamic-packed-overflow/native/emuera.log",
+            "file_id": "REC0672",
+            "sha256": "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b",
+            "extension": ".log",
+            "path": "evidence/priority-182-readback-20261120/original-outputs/O0114.log",
+            "archive_member_path_sha256": "7e456406b1a71a29d793d2dfba1cd2cf4015e9207ff8b93adff96e44207e564e",
+            "case_side_links": [
+              {
+                "case_id": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115",
+                "engine": "Emuera",
+                "readback_group_index": 3
+              }
+            ]
+          },
+          "historical_streams": {
+            "stderr": {
+              "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-dynamic-packed-overflow/PyEmuera/stderr.bin",
+              "sha256": "bccd64bd517d3fda941ff10083c55cdcdd5cd56574c89dec0038bbf866812765"
+            }
+          },
+          "candidate_stdout_sha256": "72de81668a1398c2a2a68164b995f1ffef4a8a284ee9272cc814abb739e83629",
+          "candidate_stderr_sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+        },
+        {
+          "condition": "bgcolor-dynamic-packed-negative",
+          "invocations": [
+            [
+              3,
+              "SETBGCOLOR FLAG:0"
+            ]
+          ],
+          "native_and_candidate": [
+            "VALUE=16777215",
+            "AFTER"
+          ],
+          "diagnostic": null,
+          "empty_row": null,
+          "old_stderr": [
+            "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.",
+            "ERB/SEARCHBOUND01.ERB:3: E_ARGUMENT: Invalid RGB color",
+            "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3"
+          ],
+          "has_historical_stdout": false,
+          "inputs": {
+            "Emuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-negative/Emuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "abccd27025c3fa34ad22512dd3758d039ee900d4249c5e88b948a2fe95bcfd09"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-negative/Emuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            },
+            "PyEmuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-negative/PyEmuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "abccd27025c3fa34ad22512dd3758d039ee900d4249c5e88b948a2fe95bcfd09"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-negative/PyEmuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            }
+          },
+          "native": {
+            "source": "evidence/setcolor-boundaries-20261115/bgcolor-dynamic-packed-negative/native/emuera.log",
+            "file_id": "REC0666",
+            "sha256": "dcdd7a82626d069728d6d504f088e6c1b5748edab55a7434c77d13b61d601db1",
+            "extension": ".log",
+            "path": "evidence/priority-182-readback-20261120/original-outputs/O0108.log",
+            "archive_member_path_sha256": "2abe1130dc586abf134a7fe15f243b4e46344d507e634ece29a1c104ad7eb9e0",
+            "case_side_links": [
+              {
+                "case_id": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115",
+                "engine": "Emuera",
+                "readback_group_index": 6
+              }
+            ]
+          },
+          "historical_streams": {
+            "stderr": {
+              "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-negative/PyEmuera/stderr.bin",
+              "sha256": "bccd64bd517d3fda941ff10083c55cdcdd5cd56574c89dec0038bbf866812765"
+            }
+          },
+          "candidate_stdout_sha256": "cec44b04664396dfeae1f8cecbc088f9612fb3685817c45c539531f33690b9a1",
+          "candidate_stderr_sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+        },
+        {
+          "condition": "bgcolor-dynamic-packed-overflow",
+          "invocations": [
+            [
+              3,
+              "SETBGCOLOR FLAG:0"
+            ]
+          ],
+          "native_and_candidate": [
+            "VALUE=0",
+            "AFTER"
+          ],
+          "diagnostic": null,
+          "empty_row": null,
+          "old_stderr": [
+            "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.",
+            "ERB/SEARCHBOUND01.ERB:3: E_ARGUMENT: Invalid RGB color",
+            "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3"
+          ],
+          "has_historical_stdout": false,
+          "inputs": {
+            "Emuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-overflow/Emuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "075632270a64a13ea86e50d1260362c439c41085aca22175a7b32424531c35b2"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-overflow/Emuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            },
+            "PyEmuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-overflow/PyEmuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "075632270a64a13ea86e50d1260362c439c41085aca22175a7b32424531c35b2"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-overflow/PyEmuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            }
+          },
+          "native": {
+            "source": "evidence/setcolor-boundaries-20261115/bgcolor-dynamic-packed-overflow/native/emuera.log",
+            "file_id": "REC0667",
+            "sha256": "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b",
+            "extension": ".log",
+            "path": "evidence/priority-182-readback-20261120/original-outputs/O0109.log",
+            "archive_member_path_sha256": "0bcce15cdabe885bf0e7e90dd359e356434d43df5e82c31327c87622df0a67b1",
+            "case_side_links": [
+              {
+                "case_id": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115",
+                "engine": "Emuera",
+                "readback_group_index": 3
+              }
+            ]
+          },
+          "historical_streams": {
+            "stderr": {
+              "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/bgcolor-dynamic-packed-overflow/PyEmuera/stderr.bin",
+              "sha256": "bccd64bd517d3fda941ff10083c55cdcdd5cd56574c89dec0038bbf866812765"
+            }
+          },
+          "candidate_stdout_sha256": "72de81668a1398c2a2a68164b995f1ffef4a8a284ee9272cc814abb739e83629",
+          "candidate_stderr_sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+        },
+        {
+          "condition": "color-constant-component-overflow",
+          "invocations": [
+            [
+              2,
+              "SETCOLOR 256,0,0"
+            ]
+          ],
+          "native_and_candidate": [],
+          "diagnostic": [
+            2,
+            "SETCOLORの引数に255を超える値が指定されました"
+          ],
+          "empty_row": null,
+          "old_stderr": [
+            "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.",
+            "ERB/SEARCHBOUND01.ERB:2: E_ARGUMENT: SETCOLORの引数に255を超える値が指定されました",
+            "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:2"
+          ],
+          "has_historical_stdout": false,
+          "inputs": {
+            "Emuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-constant-component-overflow/Emuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "431308e09e4fa4605a175b45abe7662d1aaf42f644166d4e6d339624616cd8f3"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-constant-component-overflow/Emuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            },
+            "PyEmuera": {
+              "ERB/SEARCHBOUND01.ERB": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-constant-component-overflow/PyEmuera/ERB/SEARCHBOUND01.ERB",
+                "sha256": "431308e09e4fa4605a175b45abe7662d1aaf42f644166d4e6d339624616cd8f3"
+              },
+              "emuera.config": {
+                "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-constant-component-overflow/PyEmuera/emuera.config",
+                "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+              }
+            }
+          },
+          "native": {
+            "source": "evidence/setcolor-boundaries-20261115/color-constant-component-overflow/native/emuera.log",
+            "file_id": "REC0670",
+            "sha256": "04e973dcd990214fe6465194526e3b965ed67006a207abf4264b805e722cea4f",
+            "extension": ".log",
+            "path": "evidence/priority-182-readback-20261120/original-outputs/O0112.log",
+            "archive_member_path_sha256": "0181283dcdb0382cb5284ffe2ce3ea9c09ec9dba2387a77237272caa2c06cd60",
+            "case_side_links": [
+              {
+                "case_id": "SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115",
+                "engine": "Emuera",
+                "readback_group_index": 0
+              }
+            ]
+          },
+          "historical_streams": {
+            "stderr": {
+              "path": "evidence/priority-multi-condition-inputs-176/SETCOLOR_SETBGCOLOR_COMPONENT_AND_PACKED_BOUNDARIES_20261115/color-constant-component-overflow/PyEmuera/stderr.bin",
+              "sha256": "c55d77b7366967159fcd9d20db750a74164dc613d6a7f255e25d3bcb2edcbab1"
+            }
+          },
+          "candidate_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "candidate_stderr_sha256": "1620694fd177fb51a55dd5ba24b1df8680dcfe51c407b58a82e234362254df75"
+        }
+      ]
+    },
+    "LINE_PARSER_CUSTOMDRAWLINE_OMITTED_20261115": {
+      "requirement_axes": [
+        "REQ0687"
+      ],
+      "conditions": [
+        {
+          "condition": "original_omitted_rule_argument",
+          "invocations": [
+            [
+              7,
+              "CUSTOMDRAWLINE"
+            ]
+          ],
+          "native_and_candidate": [
+            "LDG_CUSTOMDRAWLINE_BEFORE",
+            "LDG_CUSTOMDRAWLINE_BEFORE_STATE RESULT=701 RESULTS=[sentinel]"
+          ],
+          "diagnostic": [
+            7,
+            "引数が設定されていません"
+          ],
+          "empty_row": null,
+          "old_stderr": [
+            "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+            "ERB/SEARCHBOUND01.ERB:7: E_ARGUMENT: GETLINESTR関数の引数が空文字列です",
+            "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:7"
+          ],
+          "has_historical_stdout": true,
+          "inputs": {
+            "SEARCHBOUND01.ERB": {
+              "path": "evidence/rend-draw-originals-20261115/LINE_PARSER_CUSTOMDRAWLINE_OMITTED_20261115/SEARCHBOUND01.ERB",
+              "sha256": "0af6cca4a4236f8453018105bfa7c2e6092c420fbf5cb8c10c1bd66d06a09a69",
+              "role": "original_fixture",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/line-draw-parser-gaps-20261115/customdrawline-missing/native-01/ERB/SEARCHBOUND01.ERB"
+            },
+            "emuera.config": {
+              "path": "evidence/rend-draw-originals-20261115/LINE_PARSER_CUSTOMDRAWLINE_OMITTED_20261115/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+              "role": "original_settings",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/line-draw-parser-gaps-20261115/customdrawline-missing/native-01/emuera.config"
+            }
+          },
+          "native": {
+            "path": "evidence/rend-draw-originals-20261115/LINE_PARSER_CUSTOMDRAWLINE_OMITTED_20261115/native.log",
+            "sha256": "145e5af4f19794ad1b87e2adf997589cbbe09c86bdb2a8814ecd477e3ae5f00d",
+            "role": "historical_emuera_log",
+            "source": "verified_archived_case",
+            "archive_member": "command-coverage-20261111/evidence/line-draw-parser-gaps-20261115/customdrawline-missing/native-01/emuera.log"
+          },
+          "historical_streams": {
+            "stdout": {
+              "path": "evidence/rend-draw-originals-20261115/LINE_PARSER_CUSTOMDRAWLINE_OMITTED_20261115/public.stdout.bin",
+              "sha256": "a109fe4964e69f02c58e4c6177a4102be428dc03e79daf4b1dd60f7f96224029",
+              "role": "historical_pyemuera_stdout",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/line-draw-parser-gaps-20261115/customdrawline-missing/public-01/verified.stdout.bin"
+            },
+            "stderr": {
+              "path": "evidence/rend-draw-originals-20261115/LINE_PARSER_CUSTOMDRAWLINE_OMITTED_20261115/public.stderr.bin",
+              "sha256": "aa5b683a86c4a354a2750a4a3f283bca161fd23a32169a2cea14ec39bd6c7c09",
+              "role": "historical_pyemuera_stderr",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/line-draw-parser-gaps-20261115/customdrawline-missing/public-01/verified.stderr.bin"
+            }
+          },
+          "candidate_stdout_sha256": "187a91803dda98e9a9c6ee5085d0592176c4f4d1e5ad6873a569e3f0c932cc94",
+          "candidate_stderr_sha256": "4913070c5d449a3d9f694a7581b4ce9395ccfd7e689ada3059358befae16e3c5"
+        }
+      ]
+    },
+    "LINE_PARSER_DRAWLINEFORM_OMITTED_20261115": {
+      "requirement_axes": [
+        "REQ0692"
+      ],
+      "conditions": [
+        {
+          "condition": "original_omitted_rule_argument",
+          "invocations": [
+            [
+              7,
+              "DRAWLINEFORM"
+            ]
+          ],
+          "native_and_candidate": [
+            "LDG_DRAWLINEFORM_BEFORE",
+            "LDG_DRAWLINEFORM_BEFORE_STATE RESULT=701 RESULTS=[sentinel]"
+          ],
+          "diagnostic": [
+            7,
+            "DRAWLINEFORM命令:引数が設定されていません"
+          ],
+          "empty_row": null,
+          "old_stderr": [
+            "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+            "ERB/SEARCHBOUND01.ERB:7: E_ARGUMENT: GETLINESTR関数の引数が空文字列です",
+            "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:7"
+          ],
+          "has_historical_stdout": true,
+          "inputs": {
+            "SEARCHBOUND01.ERB": {
+              "path": "evidence/rend-draw-originals-20261115/LINE_PARSER_DRAWLINEFORM_OMITTED_20261115/SEARCHBOUND01.ERB",
+              "sha256": "9ef0593148579638a895b2892678d82ecc599614fc7648b7a50481891ebc9177",
+              "role": "original_fixture",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/line-draw-parser-gaps-20261115/drawlineform-omitted/native-01/ERB/SEARCHBOUND01.ERB"
+            },
+            "emuera.config": {
+              "path": "evidence/rend-draw-originals-20261115/LINE_PARSER_DRAWLINEFORM_OMITTED_20261115/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+              "role": "original_settings",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/line-draw-parser-gaps-20261115/drawlineform-omitted/native-01/emuera.config"
+            }
+          },
+          "native": {
+            "path": "evidence/rend-draw-originals-20261115/LINE_PARSER_DRAWLINEFORM_OMITTED_20261115/native.log",
+            "sha256": "a0d52fc2b2971aefa68489765a9c8f062675ed3c2b42ac134ff0f96e4c15e2aa",
+            "role": "historical_emuera_log",
+            "source": "verified_archived_case",
+            "archive_member": "command-coverage-20261111/evidence/line-draw-parser-gaps-20261115/drawlineform-omitted/native-01/emuera.log"
+          },
+          "historical_streams": {
+            "stdout": {
+              "path": "evidence/rend-draw-originals-20261115/LINE_PARSER_DRAWLINEFORM_OMITTED_20261115/public.stdout.bin",
+              "sha256": "5078b332f7a519d2cb2ee28c5f4e388f074e12d6f384302194b6ccf2a63e64b9",
+              "role": "historical_pyemuera_stdout",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/line-draw-parser-gaps-20261115/drawlineform-omitted/public-01/verified.stdout.bin"
+            },
+            "stderr": {
+              "path": "evidence/rend-draw-originals-20261115/LINE_PARSER_DRAWLINEFORM_OMITTED_20261115/public.stderr.bin",
+              "sha256": "aa5b683a86c4a354a2750a4a3f283bca161fd23a32169a2cea14ec39bd6c7c09",
+              "role": "historical_pyemuera_stderr",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/line-draw-parser-gaps-20261115/drawlineform-omitted/public-01/verified.stderr.bin"
+            }
+          },
+          "candidate_stdout_sha256": "21627fb83b08ca804e04b9d355e9e56cb6c7a50610bc0759c7e8a5eadcb6ab01",
+          "candidate_stderr_sha256": "9afd948e8350963c721f3b1ecc0dc210d88ee07020f541767b4b6aa543fafcd4"
+        }
+      ]
+    },
+    "COLORRESET253_RESETCOLOR": {
+      "requirement_axes": [
+        "REQ0639"
+      ],
+      "conditions": [
+        {
+          "condition": "original_shared_nondefault_color_config",
+          "invocations": [
+            [
+              5,
+              "RESETCOLOR"
+            ]
+          ],
+          "native_and_candidate": [
+            "BEGIN253",
+            "RESET253 I=0 V=11259375",
+            "RESET253 I=1 V=1122867",
+            "RESET253 I=2 V=1122867",
+            "DONE253"
+          ],
+          "diagnostic": null,
+          "empty_row": null,
+          "old_stderr": [
+            "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.",
+            "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+          ],
+          "has_historical_stdout": true,
+          "inputs": {
+            "SEARCHBOUND01.ERB": {
+              "path": "evidence/color-reset-print-originals/COLORRESET253/SEARCHBOUND01.ERB",
+              "sha256": "a25be0f248a0c9776a0dc511c2be1e42a6e28408852c0ba7d619fab01d869c5e",
+              "role": "original_fixture",
+              "source": "verified_shared_batch"
+            },
+            "emuera.config": {
+              "path": "evidence/color-reset-print-originals/COLORRESET253/emuera.config",
+              "sha256": "eac0acc37b8c717bc1bb7d4592e2cfa3a0615f864ddfccaad5306fbea41d5d20",
+              "role": "original_settings",
+              "source": "verified_shared_batch"
+            }
+          },
+          "native": {
+            "path": "evidence/color-reset-print-originals/COLORRESET253/native.log",
+            "sha256": "cdb0a93e4c10d10b8bc7a8eccac38b755f38ef532e510da0035c989c7efe06c7",
+            "role": "historical_emuera_log",
+            "source": "verified_shared_batch"
+          },
+          "historical_streams": {
+            "stdout": {
+              "path": "evidence/color-reset-print-originals/COLORRESET253/public.stdout.bin",
+              "sha256": "0b7de5f917936ca11929f8dec6ac9efee8f942f446b5f3ddeb73253f63fa3dcc",
+              "role": "stdout",
+              "source": "verified_shared_batch"
+            },
+            "stderr": {
+              "path": "evidence/color-reset-print-originals/COLORRESET253/public.stderr.bin",
+              "sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee",
+              "role": "stderr",
+              "source": "verified_shared_batch"
+            }
+          },
+          "candidate_stdout_sha256": "187013581c7a4491fb593cf7cb29253568765c9deb1e289ed0e876c32c4c6e63",
+          "candidate_stderr_sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+        }
+      ]
+    },
+    "COLORRESET253_RESETBGCOLOR": {
+      "requirement_axes": [
+        "REQ0654"
+      ],
+      "conditions": [
+        {
+          "condition": "original_shared_nondefault_color_config",
+          "invocations": [
+            [
+              10,
+              "RESETBGCOLOR"
+            ]
+          ],
+          "native_and_candidate": [
+            "BEGIN253",
+            "RESET253 I=3 V=4478310",
+            "RESET253 I=4 V=263430",
+            "RESET253 I=5 V=263430",
+            "DONE253"
+          ],
+          "diagnostic": null,
+          "empty_row": null,
+          "old_stderr": [
+            "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.",
+            "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+          ],
+          "has_historical_stdout": true,
+          "inputs": {
+            "SEARCHBOUND01.ERB": {
+              "path": "evidence/color-reset-print-originals/COLORRESET253/SEARCHBOUND01.ERB",
+              "sha256": "a25be0f248a0c9776a0dc511c2be1e42a6e28408852c0ba7d619fab01d869c5e",
+              "role": "original_fixture",
+              "source": "verified_shared_batch"
+            },
+            "emuera.config": {
+              "path": "evidence/color-reset-print-originals/COLORRESET253/emuera.config",
+              "sha256": "eac0acc37b8c717bc1bb7d4592e2cfa3a0615f864ddfccaad5306fbea41d5d20",
+              "role": "original_settings",
+              "source": "verified_shared_batch"
+            }
+          },
+          "native": {
+            "path": "evidence/color-reset-print-originals/COLORRESET253/native.log",
+            "sha256": "cdb0a93e4c10d10b8bc7a8eccac38b755f38ef532e510da0035c989c7efe06c7",
+            "role": "historical_emuera_log",
+            "source": "verified_shared_batch"
+          },
+          "historical_streams": {
+            "stdout": {
+              "path": "evidence/color-reset-print-originals/COLORRESET253/public.stdout.bin",
+              "sha256": "0b7de5f917936ca11929f8dec6ac9efee8f942f446b5f3ddeb73253f63fa3dcc",
+              "role": "stdout",
+              "source": "verified_shared_batch"
+            },
+            "stderr": {
+              "path": "evidence/color-reset-print-originals/COLORRESET253/public.stderr.bin",
+              "sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee",
+              "role": "stderr",
+              "source": "verified_shared_batch"
+            }
+          },
+          "candidate_stdout_sha256": "187013581c7a4491fb593cf7cb29253568765c9deb1e289ed0e876c32c4c6e63",
+          "candidate_stderr_sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+        }
+      ]
+    },
+    "PRINT_DATA_DELTA_MALFORMED_PRINTFORMSW": {
+      "requirement_axes": [
+        "REQ0079"
+      ],
+      "conditions": [
+        {
+          "condition": "original_failed_print_body",
+          "invocations": [
+            [
+              29,
+              "PRINTFORMSW ZZPDMALFORMED()"
+            ]
+          ],
+          "native_and_candidate": [
+            "DERIVED_BEGIN MALFORMED_PRINTFORMSW",
+            "ROLE_BEFORE MALFORMED_PRINTFORMSW SLOT=0 N=1000 S=[ROLE_0_MALFORMED_PRINTFORMSW]",
+            "RNG_CONTROL MALFORMED_PRINTFORMSW PICK=-99 NEXT=14",
+            "INPUT MALFORMED_PRINTFORMSW D=90,99,92 LOCAL=[PLAN_LOCAL_STRING] R=777 R1=776 S=[PLAN_RESULT_STRING] A=0 B=0 NSIZE=64 SSIZE=64",
+            "TARGET_BEFORE MALFORMED_PRINTFORMSW",
+            "ARG MALFORMED COUNT=1 ORDER=7"
+          ],
+          "diagnostic": [
+            29,
+            "'{'が使われましたが対応する'}'が見つかりません"
+          ],
+          "empty_row": null,
+          "old_stderr": null,
+          "has_historical_stdout": false,
+          "inputs": {
+            "MAIN.ERB": {
+              "path": "evidence/color-reset-print-originals/PRINT_DATA_DELTA_MALFORMED_PRINTFORMSW/MAIN.ERB",
+              "sha256": "ecb53c9019cdaf892f876481ea3094e31c2f965431ee1ad366730b8a43d8582f",
+              "role": "original_fixture",
+              "source": "verified_archived_case"
+            },
+            "emuera.config": {
+              "path": "evidence/color-reset-print-originals/PRINT_DATA_DELTA_MALFORMED_PRINTFORMSW/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+              "role": "original_settings",
+              "source": "verified_archived_case"
+            }
+          },
+          "native": {
+            "path": "evidence/color-reset-print-originals/PRINT_DATA_DELTA_MALFORMED_PRINTFORMSW/native.log",
+            "sha256": "ea0e1098b01711fe8cf82804ec6a2c44ce26ef54a587d9df02ad9b5e15502aa5",
+            "role": "historical_emuera_log",
+            "source": "verified_archived_case"
+          },
+          "historical_streams": {
+            "indexed_output": {
+              "path": "evidence/printdata-61-20261117/assets/BATCH060/public-01/stderr.bin",
+              "sha256": "274b04c0c65fecaddcc724d74c8b13a005c94245c6ce0b7891a76629284f5ea7",
+              "role": "indexed_output",
+              "source": "core_run_output_index"
+            }
+          },
+          "candidate_stdout_sha256": "062810dc2827d4283e074b22a1612c2cf5f3230a9d6f774d2f0f4060b1864902",
+          "candidate_stderr_sha256": "b12e9a9bf72021fc4d3f012b17987fa40469da70f98f3cd8b95521303a0aaf2b"
+        }
+      ]
+    },
+    "PRINT_DATA_DELTA_REJECT_PRINTCPERLINE_CONSTANT": {
+      "requirement_axes": [
+        "REQ0857"
+      ],
+      "conditions": [
+        {
+          "condition": "original_failed_print_body",
+          "invocations": [
+            [
+              29,
+              "PRINTCPERLINE 7"
+            ]
+          ],
+          "native_and_candidate": [
+            "DERIVED_BEGIN REJECT_PRINTCPERLINE_CONSTANT",
+            "ROLE_BEFORE REJECT_PRINTCPERLINE_CONSTANT SLOT=0 N=1000 S=[ROLE_0_REJECT_PRINTCPERLINE_CONSTANT]",
+            "RNG_CONTROL REJECT_PRINTCPERLINE_CONSTANT PICK=-99 NEXT=14",
+            "INPUT REJECT_PRINTCPERLINE_CONSTANT D=90,99,92 LOCAL=[PLAN_LOCAL_STRING] R=777 R1=776 S=[PLAN_RESULT_STRING] A=0 B=0 NSIZE=64 SSIZE=64",
+            "TARGET_BEFORE REJECT_PRINTCPERLINE_CONSTANT"
+          ],
+          "diagnostic": [
+            29,
+            "PRINTCPERLINE命令:第1引数に変数以外を指定することはできません"
+          ],
+          "empty_row": null,
+          "old_stderr": null,
+          "has_historical_stdout": false,
+          "inputs": {
+            "MAIN.ERB": {
+              "path": "evidence/color-reset-print-originals/PRINT_DATA_DELTA_REJECT_PRINTCPERLINE_CONSTANT/MAIN.ERB",
+              "sha256": "309ddc44f38a9083e81ebd65b64a6675038776edf5311f7d6933517dddc37cc6",
+              "role": "original_fixture",
+              "source": "verified_archived_case"
+            },
+            "emuera.config": {
+              "path": "evidence/color-reset-print-originals/PRINT_DATA_DELTA_REJECT_PRINTCPERLINE_CONSTANT/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+              "role": "original_settings",
+              "source": "verified_archived_case"
+            }
+          },
+          "native": {
+            "path": "evidence/color-reset-print-originals/PRINT_DATA_DELTA_REJECT_PRINTCPERLINE_CONSTANT/native.log",
+            "sha256": "ce04d3146093beac21be36d58f46271c1856c50bbec9204d626f00abec55643a",
+            "role": "historical_emuera_log",
+            "source": "verified_archived_case"
+          },
+          "historical_streams": {
+            "indexed_output": {
+              "path": "evidence/printdata-61-20261117/assets/BATCH061/public-01/stderr.bin",
+              "sha256": "f911e8f07183ace104d3a78b346913c676fe1ff24dffffb43b954662b22ad7ec",
+              "role": "indexed_output",
+              "source": "core_run_output_index"
+            }
+          },
+          "candidate_stdout_sha256": "57d5f3e73dd73aa04f73922fb07668f4974e1cd4d705e3f82b8fdcc0b12e328b",
+          "candidate_stderr_sha256": "2e0f577e9c20b0c18fcc91f10ae9108d58f8c05ff7a2923f22c4e7733e83fc0c"
+        }
+      ]
+    },
+    "FORM_CURRENT_PRINTFORMSL_COUNTED_SKIP_STATE_20261116": {
+      "requirement_axes": [
+        "REQ0074",
+        "REQ0075"
+      ],
+      "conditions": [
+        {
+          "condition": "counted_form_skip_and_empty",
+          "invocations": [
+            [
+              10,
+              "PRINTFORMSL ZZFORMTEXT(1)"
+            ],
+            [
+              14,
+              "PRINTFORMSL ZZFORMTEXT(9)"
+            ],
+            [
+              19,
+              "PRINTFORMSL ZZFORMTEXT(2)"
+            ],
+            [
+              23,
+              "PRINTFORMSL ZZEMPTY()"
+            ]
+          ],
+          "native_and_candidate": [
+            "BEFORE_FIRST_PRINTFORMSL A=0 C=0 E=0 B=71 R=701 RS=[KEEP]",
+            "PREFIX1[X=11  Y=left  right",
+            "]SUFFIX1",
+            "AFTER_FIRST_PRINTFORMSL A=12 C=1 E=0 B=71 R=701 RS=[KEEP]",
+            "AFTER_SKIP_PRINTFORMSL A=12 C=1 E=0 B=71 R=0 RS=[KEEP]",
+            "BEFORE_SECOND_PRINTFORMSL A=12 C=1 E=0 B=71 R=0 RS=[KEEP]",
+            "PREFIX2[X=13  Y=left  right",
+            "]SUFFIX2",
+            "AFTER_SECOND_PRINTFORMSL A=1234 C=12 E=0 B=71 R=0 RS=[KEEP]",
+            "BEFORE_EMPTY_PRINTFORMSL",
+            "EMPTY_RECORD_END_PRINTFORMSL",
+            "AFTER_EMPTY_PRINTFORMSL A=1234 C=12 E=1 B=71 R=0 RS=[KEEP]",
+            "DONE_PRINTFORMSL_COUNTED_SKIP_STATE"
+          ],
+          "diagnostic": null,
+          "empty_row": {
+            "native": [
+              " "
+            ],
+            "candidate": [
+              ""
+            ],
+            "historical_cli": [
+              ""
+            ]
+          },
+          "old_stderr": [
+            "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+          ],
+          "has_historical_stdout": true,
+          "inputs": {
+            "MAIN.ERB": {
+              "path": "evidence/print-and-transfer-originals-20261116/printformsl-counted-skip-state/fixture/ERB/MAIN.ERB",
+              "sha256": "92187310ac4a3ab2eb0e0fc6a73af2e1964b4565511e5503efe4e62e26b78e7f",
+              "role": "original_fixture",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/printform-four-comparison-20261116/PRINTFORMSL_COUNTED_SKIP_STATE/native-01/ERB/MAIN.ERB"
+            },
+            "emuera.config": {
+              "path": "evidence/print-and-transfer-originals-20261116/printformsl-counted-skip-state/fixture/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+              "role": "original_configuration",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/printform-four-comparison-20261116/PRINTFORMSL_COUNTED_SKIP_STATE/native-01/emuera.config"
+            }
+          },
+          "native": {
+            "path": "evidence/print-and-transfer-originals-20261116/printformsl-counted-skip-state/native.log",
+            "sha256": "7c5995264a5c38715ed9ab9a3dedca4553ba3ed5da642eeae7777c487594b6d1",
+            "role": "native_history_from_two_identical_runs",
+            "source": "verified_archived_case",
+            "archive_member": "command-coverage-20261111/evidence/printform-four-comparison-20261116/PRINTFORMSL_COUNTED_SKIP_STATE/native-01/emuera.log"
+          },
+          "historical_streams": {
+            "stdout": {
+              "path": "evidence/print-and-transfer-originals-20261116/printformsl-counted-skip-state/public.stdout.bin",
+              "sha256": "5f24144a1e3e01ee7c24cac08d328dde473c2f465096506090bfc9733e905f61",
+              "role": "historical_pyemuera_stdout",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/printform-four-comparison-20261116/PRINTFORMSL_COUNTED_SKIP_STATE/public-01/stdout.bin"
+            },
+            "stderr": {
+              "path": "evidence/print-and-transfer-originals-20261116/printformsl-counted-skip-state/public.stderr.bin",
+              "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+              "role": "historical_pyemuera_stderr",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/printform-four-comparison-20261116/PRINTFORMSL_COUNTED_SKIP_STATE/public-01/stderr.bin"
+            }
+          },
+          "candidate_stdout_sha256": "c6dcfd15b8415b96b67a632ba622c4c41c2b0bb8b1c01b8bc8806582a2ce0c96",
+          "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      ]
+    }
+  }
+}

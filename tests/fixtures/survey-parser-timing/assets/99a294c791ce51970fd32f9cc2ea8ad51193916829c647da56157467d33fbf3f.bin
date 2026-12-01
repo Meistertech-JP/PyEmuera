@@ -1,0 +1,8 @@
+{
+  "engine": "baseline-3.1.0-source",
+  "case": "P38CALL01",
+  "returncode": 1,
+  "fixture_sha256": "D21A3F00C899E187D8E15C0EAB9C0A9FFF325D0A185D1E7D897B655C5BB265D0",
+  "stdout": "Now Loading...\r\n",
+  "stderr": "ERB/P38CALL01.ERB:9: E_SYNTAX: Unclosed IF\r\n"
+}

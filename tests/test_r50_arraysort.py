@@ -239,7 +239,8 @@ class ArraySortStateR50(Harness):
         # num<=0 normalization. An empty helper input is a separate API case.
         for string, values in ((True, ['b', 'A', '', 'a']), (False, [9, -2, 3, 1])):
             for order in ('FORWARD', 'BACK'):
-                for start, count in ((0, 0), (2, 0), (4, 0), (0, 1), (3, 1)):
+                for start, count in ((0, 0), (2, 0), (4, 0), (5, 0), (0, 1), (3, 1),
+                                     (1 << 32, 1), (5, 1 << 32)):
                     with self.subTest(string=string, order=order, start=start, count=count):
                         vm = self.arrays(values, string=string)
                         before = snapshot(vm)
@@ -462,7 +463,7 @@ for _plan in (
     ('negative_start', 'ITEMS,FORWARD,-1,1', 'E_INDEX'),
     ('negative_count', 'ITEMS,FORWARD,0,-1', 'E_INDEX'),
     ('end_beyond_bounds', 'ITEMS,FORWARD,2,2', 'E_INDEX'),
-    ('start_beyond_bounds', 'ITEMS,FORWARD,4,0', 'E_INDEX'),
+    ('start_beyond_bounds', 'ITEMS,FORWARD,4,1', 'E_INDEX'),
     ('start_type', 'ITEMS,FORWARD,"0",RAND(7)', 'E_TYPE'),
     ('count_type', 'ITEMS,FORWARD,0,"2"', 'E_TYPE'),
     ('multidimensional', 'MATRIX,FORWARD,A:0++,RAND(7)', 'E_UNSUPPORTED', '#DIMS MATRIX,2,3'),
@@ -490,6 +491,10 @@ def validation_evaluation_order(self):
     self.assertEqual(events, [('ref', 'ITEMS:(A:0++)'), ('eval', '(A:0++)'), ('eval', '(A:0++)')])
     self.assertEqual(vm.get('A:0'), 3)
     self.assertEqual(self.values(vm), ['d', 'b', 'c', 'a', 'e'])
+    with self.assertRaises(EraError) as caught:
+        self.command(vm, 'ITEMS,FORWARD,4294967295,(A:0++)')
+    self.assertEqual(caught.exception.message, 'ARRAYSORTの第３引数が負の値(-1)です')
+    self.assertEqual(vm.get('A:0'), 3)
 
 
 def validation_prior_side_effects_survive_later_range_error(self):

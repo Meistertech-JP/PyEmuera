@@ -1,0 +1,20 @@
+{
+  "cases": {
+    "font-expression": {
+      "case_id": "FONTCLIENT223_font-expression",
+      "files": {
+        "fixture/ERB/SEARCHBOUND01.ERB": "56f640914ad099aebd65cba6fb556ef9352b7d34ce6f6588ef82579f97ccb4e0",
+        "fixture/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "native.log": "90fa0f183bcffb48efd18b6f117f27985e16a30b2287984f60ce579a294c91e6"
+      }
+    },
+    "font-command": {
+      "case_id": "FONTCLIENT223_font-command",
+      "files": {
+        "fixture/ERB/SEARCHBOUND01.ERB": "112e4a51bdc0f93b5203892fec87c1dcfb67606b2ccccfd18d8bccf95d90b1c6",
+        "fixture/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "native.log": "f92a52d6617877f3ba0f72238f83da5f662f0b2c0b54c1b57b4cf06e8647907f"
+      }
+    }
+  }
+}

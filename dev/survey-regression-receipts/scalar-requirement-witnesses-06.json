@@ -1,0 +1,394 @@
+{
+  "survey_sha256": "61edf167686950760c7da8695df05d0495950170a55b0f8d0daecc6b902ba86e",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "cases": {
+    "ABS_STOPPED_20261116_ORIGINAL_ERROR": {
+      "requirement_scope": "REQ2379",
+      "source": [
+        4,
+        "ABS ZZ200MIN()"
+      ],
+      "stop_diagnostic": "符号付き64bit整数の最小値(-9223372036854775808)に対して絶対値を取ることはできません",
+      "observation": {
+        "readout": [
+          0,
+          0,
+          ""
+        ],
+        "old_diagnostic": {
+          "code": "E_ARITH",
+          "file": "ERB/SEARCHBOUND01.ERB",
+          "line": 4,
+          "message": "ABS Int64 overflow"
+        }
+      },
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/abs-stopped-observer-historical/inputs/87073b29e43f5b6b5ab501467f4a36d3fd0a074b3b6d2805ef9ac3e7e3a85d03/SEARCHBOUND01.ERB",
+          "sha256": "87073b29e43f5b6b5ab501467f4a36d3fd0a074b3b6d2805ef9ac3e7e3a85d03"
+        },
+        "emuera.config": {
+          "path": "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "path": "evidence/abs-stopped-observer-historical/ABS_STOPPED_20261116_ORIGINAL_ERROR/native.log",
+          "sha256": "2439c5820f571366d7b924542ec073d0c03d8bb8a0254817d685476a8ce43ca8",
+          "encoding": "utf-16"
+        },
+        "selected-state-readback.json": {
+          "path": "evidence/abs-stopped-observer-historical/ABS_STOPPED_20261116_ORIGINAL_ERROR/selected-state-readback.json",
+          "sha256": "aaf1d941183cbfda79563d6bcc21f762ac3e26e0286dd5f944b9f603fb301e3c",
+          "encoding": "utf-8"
+        }
+      },
+      "candidate_stdout_sha256": "4a4f5a718ddd85a9b5ce3ef8d6760f7ea00458f6ac7243e6fc5dc6728a2d7377",
+      "candidate_stderr_sha256": "8adcd4958987f829839a5c81c69a6d32d68546dc5230776a9b5cb9f7984ee290"
+    },
+    "ABS_STOPPED_20261116_SENTINEL_ERROR": {
+      "requirement_scope": "REQ2379",
+      "source": [
+        7,
+        "ABS ZZ200MIN()"
+      ],
+      "stop_diagnostic": "符号付き64bit整数の最小値(-9223372036854775808)に対して絶対値を取ることはできません",
+      "observation": {
+        "readout": [
+          761116,
+          861116,
+          "ABS_KEEP"
+        ],
+        "old_diagnostic": {
+          "code": "E_ARITH",
+          "file": "ERB/SEARCHBOUND01.ERB",
+          "line": 7,
+          "message": "ABS Int64 overflow"
+        }
+      },
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/abs-stopped-observer-historical/inputs/56182dd0cb2aaeb498996a7827fd1cd4141e609c1200b551c94a8f49b0c5d27a/SEARCHBOUND01.ERB",
+          "sha256": "56182dd0cb2aaeb498996a7827fd1cd4141e609c1200b551c94a8f49b0c5d27a"
+        },
+        "emuera.config": {
+          "path": "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "path": "evidence/abs-stopped-observer-historical/ABS_STOPPED_20261116_SENTINEL_ERROR/native.log",
+          "sha256": "ce4de3ed95b1de4b9876c3b5df1916737128cc1377307741d9081370f5b57c40",
+          "encoding": "utf-16"
+        },
+        "selected-state-readback.json": {
+          "path": "evidence/abs-stopped-observer-historical/ABS_STOPPED_20261116_SENTINEL_ERROR/selected-state-readback.json",
+          "sha256": "02aaf5e05019c191f739c643214caca98e680987f0a9339d022d683690e5afc9",
+          "encoding": "utf-8"
+        }
+      },
+      "candidate_stdout_sha256": "4a4f5a718ddd85a9b5ce3ef8d6760f7ea00458f6ac7243e6fc5dc6728a2d7377",
+      "candidate_stderr_sha256": "840eae51b2d0f1ab9f30a0e72d30643e3fdd0aa3737a1a9244578bc62a038974"
+    },
+    "POWER_EXPR_FOLLOWUP_20261116_RANGE": {
+      "requirement_scope": "REQ1604",
+      "source": [
+        15,
+        "ZZPXR=POWER(ZZPXARG1(),ZZPXARG2())"
+      ],
+      "stop_diagnostic": "累乗結果(9.22337203685478E+18)が64ビット符号付き整数の範囲外です",
+      "observation": {
+        "markers": [
+          "BEGIN RANGE",
+          "BEFORE RANGE RET=-999999 R0=777 R1=778",
+          "ARG RANGE SLOT=1 COUNT=1 ORDER=1",
+          "ARG RANGE SLOT=2 COUNT=2 ORDER=12"
+        ],
+        "old_stderr": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+          "ERB/MAIN.ERB:15: E_ARITH: 累乗結果(9.22337203685478E+18)が64ビット符号付き整数の範囲外です",
+          "  at @SYSTEM_TITLE ERB/MAIN.ERB:15"
+        ]
+      },
+      "inputs": {
+        "ERB/MAIN.ERB": {
+          "path": "evidence/scalar-define-original-historical/inputs/6133aa10da3a7f221b5fafdeb2c7821c3b8c94f5d41de5dc54111069206517f1/MAIN.ERB",
+          "sha256": "6133aa10da3a7f221b5fafdeb2c7821c3b8c94f5d41de5dc54111069206517f1"
+        },
+        "emuera.config": {
+          "path": "evidence/scalar-define-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "path": "evidence/scalar-define-original-historical/POWER_EXPR_FOLLOWUP_20261116_RANGE/native.log",
+          "sha256": "dc9747919e6ed1a590e8967cf9b60f5dd11ff3abb4dcd2217acc68649ba69393",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/scalar-define-original-historical/POWER_EXPR_FOLLOWUP_20261116_RANGE/stdout.bin",
+          "sha256": "2fb71e67d956711f87cb56dfad93a154d890c3af105aab5003d5a874995cc953",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/scalar-define-original-historical/POWER_EXPR_FOLLOWUP_20261116_RANGE/stderr.bin",
+          "sha256": "ea25be857d84e42d6c578bc10db074d86a8f47f0b2d5bcd951387fdf1c0ce462",
+          "encoding": "cp932"
+        },
+        "pyemuera-emuera.log": {
+          "path": "evidence/scalar-define-original-historical/POWER_EXPR_FOLLOWUP_20261116_RANGE/pyemuera-emuera.log",
+          "sha256": "f16b2ab3cda030a9d1f970fabaadb47afb897c61f8cf8c346fd909e597a4b3bf",
+          "encoding": "utf-16"
+        }
+      },
+      "candidate_stdout_sha256": "a969e457fcc3eb1d0970ace8ecb71afe1f031357de63270cc373305765598913",
+      "candidate_stderr_sha256": "0752faf387f17d0ceedf194b8266b85cd13b3b1968b4433b9f6d711f7b59fd00"
+    },
+    "POWER_EXPR_FOLLOWUP_20261116_INFINITY": {
+      "requirement_scope": "REQ1604",
+      "source": [
+        15,
+        "ZZPXR=POWER(ZZPXARG1(),ZZPXARG2())"
+      ],
+      "stop_diagnostic": "累乗結果が無限大です",
+      "observation": {
+        "markers": [
+          "BEGIN INFINITY",
+          "BEFORE INFINITY RET=-999999 R0=777 R1=778",
+          "ARG INFINITY SLOT=1 COUNT=1 ORDER=1",
+          "ARG INFINITY SLOT=2 COUNT=2 ORDER=12"
+        ],
+        "old_stderr": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+          "ERB/MAIN.ERB:15: E_ARITH: 累乗結果が無限大です",
+          "  at @SYSTEM_TITLE ERB/MAIN.ERB:15"
+        ]
+      },
+      "inputs": {
+        "ERB/MAIN.ERB": {
+          "path": "evidence/scalar-define-original-historical/inputs/19d3768f7033885127cad6059eaeb57367bc8827e300fbd7d6982816c68fe03d/MAIN.ERB",
+          "sha256": "19d3768f7033885127cad6059eaeb57367bc8827e300fbd7d6982816c68fe03d"
+        },
+        "emuera.config": {
+          "path": "evidence/scalar-define-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      },
+      "outputs": {
+        "native.log": {
+          "path": "evidence/scalar-define-original-historical/POWER_EXPR_FOLLOWUP_20261116_INFINITY/native.log",
+          "sha256": "a6ba17fe7a43bfbd21bf24af2a9580355cc8ea24bea1244f99d85475501d6332",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/scalar-define-original-historical/POWER_EXPR_FOLLOWUP_20261116_INFINITY/stdout.bin",
+          "sha256": "7bd486853975c891f7b4fbde22fcb78091831c6df8bc4b242d001c48a6c314fc",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/scalar-define-original-historical/POWER_EXPR_FOLLOWUP_20261116_INFINITY/stderr.bin",
+          "sha256": "bc1d8d4932bc409c4aba5450e633aac41a14350ee91f3269c948e22765c6cd4c",
+          "encoding": "cp932"
+        },
+        "pyemuera-emuera.log": {
+          "path": "evidence/scalar-define-original-historical/POWER_EXPR_FOLLOWUP_20261116_INFINITY/pyemuera-emuera.log",
+          "sha256": "d1b0e1d0fed4803172921f0b30b389017e0c6cf932ff58e2749ef386a2a51348",
+          "encoding": "utf-16"
+        }
+      },
+      "candidate_stdout_sha256": "383b5eb8131141694211bafa4e83813fb6c7f20c659ffd2cb850627cb7db8582",
+      "candidate_stderr_sha256": "79981b2508e7c0338489c189bf05b3976dad7c724d31ff010396dc170490dad5"
+    },
+    "NUMLEX05_TOINT_EXPONENT": {
+      "requirement_scope": "REQ1794",
+      "native_and_candidate": [
+        "ZZBATCH_NUMLEX05_TOINT_EXPONENT_BEGIN",
+        "ZZBATCH_NUMLEX05_TOINT_EXPONENT_OBS_value=[100]",
+        "ZZBATCH_NUMLEX05_TOINT_EXPONENT_OBS_result0=[701]",
+        "ZZBATCH_NUMLEX05_TOINT_EXPONENT_OBS_result1=[702]",
+        "ZZBATCH_NUMLEX05_TOINT_EXPONENT_OBS_results=[AUTO_SENT]",
+        "ZZBATCH_NUMLEX05_TOINT_EXPONENT_OBS_helper_count=[1]",
+        "ZZBATCH_NUMLEX05_TOINT_EXPONENT_OBS_helper_order=[1]",
+        "ZZBATCH_NUMLEX05_TOINT_EXPONENT_END"
+      ],
+      "historical_cli": [
+        "ZZBATCH_NUMLEX05_TOINT_EXPONENT_BEGIN",
+        "ZZBATCH_NUMLEX05_TOINT_EXPONENT_OBS_value=[0]",
+        "ZZBATCH_NUMLEX05_TOINT_EXPONENT_OBS_result0=[701]",
+        "ZZBATCH_NUMLEX05_TOINT_EXPONENT_OBS_result1=[702]",
+        "ZZBATCH_NUMLEX05_TOINT_EXPONENT_OBS_results=[AUTO_SENT]",
+        "ZZBATCH_NUMLEX05_TOINT_EXPONENT_OBS_helper_count=[1]",
+        "ZZBATCH_NUMLEX05_TOINT_EXPONENT_OBS_helper_order=[1]",
+        "ZZBATCH_NUMLEX05_TOINT_EXPONENT_END"
+      ],
+      "candidate_stdout_sha256": "528bfd13142f595297f8cc4d6229f774f91aff17ee97dfd0566f768ee6d1585e",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "input_refs": [
+        {
+          "path": "evidence/numeric-lexical-originals-20261125/SEARCHBOUND01.ERB",
+          "role": "original_erb",
+          "sha256": "ca365aab6f73d5e492b421a2aab9b55a2ba55ed426b9e331d5898d69d02c6ed5",
+          "archive_member": "command-coverage-20261111/automation-v2/numeric-lexical-05/runs/3a5e8a830ac3f5558c18b612b1af870adb4844fa8f47a1326aaa46d93e3207b9/attempt-20261114T002049-d9661e89bc84/full-batch/native-01/ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/numeric-lexical-originals-20261125/emuera.config",
+          "role": "original_settings",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "archive_member": "command-coverage-20261111/automation-v2/numeric-lexical-05/runs/3a5e8a830ac3f5558c18b612b1af870adb4844fa8f47a1326aaa46d93e3207b9/attempt-20261114T002049-d9661e89bc84/full-batch/native-01/emuera.config"
+        }
+      ],
+      "output_refs": [
+        {
+          "path": "evidence/numeric-lexical-originals-20261125/native.log",
+          "role": "historical_native_log",
+          "sha256": "7c829ce5f1435ee7e83426003a741d9bb6badb06187a24a681894a02f0665a4b",
+          "archive_member": "command-coverage-20261111/automation-v2/numeric-lexical-05/runs/3a5e8a830ac3f5558c18b612b1af870adb4844fa8f47a1326aaa46d93e3207b9/attempt-20261114T002049-d9661e89bc84/full-batch/native-01/emuera.log",
+          "engine": "Emuera"
+        },
+        {
+          "path": "evidence/numeric-lexical-originals-20261125/historical-py.log",
+          "role": "historical_py_log",
+          "sha256": "cf87bfa6b52a7a42f1ec1c5421398bff0ebc6f6fc0a151ef06f2c522e23f9ae2",
+          "archive_member": "command-coverage-20261111/automation-v2/numeric-lexical-05/runs/3a5e8a830ac3f5558c18b612b1af870adb4844fa8f47a1326aaa46d93e3207b9/attempt-20261114T002049-d9661e89bc84/full-batch/py/.pyemuera/logs/emuera.log",
+          "engine": "PyEmuera"
+        }
+      ]
+    },
+    "METHOD_BOUNDARY_LIMIT_NORMAL_20261115": {
+      "requirement_scope": "REQ2414",
+      "native_and_candidate": [
+        "BEFORE LIMIT_3_4_8",
+        "HELPER LIMIT_3_4_8 SLOT=1 COUNT=1 ORDER=1 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_3_4_8 SLOT=2 COUNT=2 ORDER=12 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_3_4_8 SLOT=3 COUNT=3 ORDER=123 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER LIMIT_3_4_8 COUNT=3 ORDER=123 RESULT=4 RESULTS=[SENTINEL]",
+        "BEFORE LIMIT_4_4_8",
+        "HELPER LIMIT_4_4_8 SLOT=1 COUNT=1 ORDER=1 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_4_4_8 SLOT=2 COUNT=2 ORDER=12 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_4_4_8 SLOT=3 COUNT=3 ORDER=123 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER LIMIT_4_4_8 COUNT=3 ORDER=123 RESULT=4 RESULTS=[SENTINEL]",
+        "BEFORE LIMIT_8_4_8",
+        "HELPER LIMIT_8_4_8 SLOT=1 COUNT=1 ORDER=1 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_8_4_8 SLOT=2 COUNT=2 ORDER=12 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_8_4_8 SLOT=3 COUNT=3 ORDER=123 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER LIMIT_8_4_8 COUNT=3 ORDER=123 RESULT=8 RESULTS=[SENTINEL]",
+        "BEFORE LIMIT_9_4_8",
+        "HELPER LIMIT_9_4_8 SLOT=1 COUNT=1 ORDER=1 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_9_4_8 SLOT=2 COUNT=2 ORDER=12 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_9_4_8 SLOT=3 COUNT=3 ORDER=123 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER LIMIT_9_4_8 COUNT=3 ORDER=123 RESULT=8 RESULTS=[SENTINEL]",
+        "BEFORE LIMIT_3_8_4",
+        "HELPER LIMIT_3_8_4 SLOT=1 COUNT=1 ORDER=1 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_3_8_4 SLOT=2 COUNT=2 ORDER=12 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_3_8_4 SLOT=3 COUNT=3 ORDER=123 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER LIMIT_3_8_4 COUNT=3 ORDER=123 RESULT=8 RESULTS=[SENTINEL]",
+        "BEFORE LIMIT_4_8_4",
+        "HELPER LIMIT_4_8_4 SLOT=1 COUNT=1 ORDER=1 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_4_8_4 SLOT=2 COUNT=2 ORDER=12 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_4_8_4 SLOT=3 COUNT=3 ORDER=123 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER LIMIT_4_8_4 COUNT=3 ORDER=123 RESULT=8 RESULTS=[SENTINEL]",
+        "BEFORE LIMIT_8_8_4",
+        "HELPER LIMIT_8_8_4 SLOT=1 COUNT=1 ORDER=1 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_8_8_4 SLOT=2 COUNT=2 ORDER=12 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_8_8_4 SLOT=3 COUNT=3 ORDER=123 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER LIMIT_8_8_4 COUNT=3 ORDER=123 RESULT=4 RESULTS=[SENTINEL]",
+        "BEFORE LIMIT_9_8_4",
+        "HELPER LIMIT_9_8_4 SLOT=1 COUNT=1 ORDER=1 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_9_8_4 SLOT=2 COUNT=2 ORDER=12 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_9_8_4 SLOT=3 COUNT=3 ORDER=123 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER LIMIT_9_8_4 COUNT=3 ORDER=123 RESULT=4 RESULTS=[SENTINEL]"
+      ],
+      "historical_cli": [
+        "BEFORE LIMIT_3_4_8",
+        "HELPER LIMIT_3_4_8 SLOT=1 COUNT=1 ORDER=1 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_3_4_8 SLOT=2 COUNT=2 ORDER=12 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_3_4_8 SLOT=3 COUNT=3 ORDER=123 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER LIMIT_3_4_8 COUNT=3 ORDER=123 RESULT=4 RESULTS=[SENTINEL]",
+        "BEFORE LIMIT_4_4_8",
+        "HELPER LIMIT_4_4_8 SLOT=1 COUNT=1 ORDER=1 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_4_4_8 SLOT=2 COUNT=2 ORDER=12 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_4_4_8 SLOT=3 COUNT=3 ORDER=123 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER LIMIT_4_4_8 COUNT=3 ORDER=123 RESULT=4 RESULTS=[SENTINEL]",
+        "BEFORE LIMIT_8_4_8",
+        "HELPER LIMIT_8_4_8 SLOT=1 COUNT=1 ORDER=1 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_8_4_8 SLOT=2 COUNT=2 ORDER=12 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_8_4_8 SLOT=3 COUNT=3 ORDER=123 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER LIMIT_8_4_8 COUNT=3 ORDER=123 RESULT=8 RESULTS=[SENTINEL]",
+        "BEFORE LIMIT_9_4_8",
+        "HELPER LIMIT_9_4_8 SLOT=1 COUNT=1 ORDER=1 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_9_4_8 SLOT=2 COUNT=2 ORDER=12 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_9_4_8 SLOT=3 COUNT=3 ORDER=123 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER LIMIT_9_4_8 COUNT=3 ORDER=123 RESULT=8 RESULTS=[SENTINEL]",
+        "BEFORE LIMIT_3_8_4",
+        "HELPER LIMIT_3_8_4 SLOT=1 COUNT=1 ORDER=1 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_3_8_4 SLOT=2 COUNT=2 ORDER=12 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_3_8_4 SLOT=3 COUNT=3 ORDER=123 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER LIMIT_3_8_4 COUNT=3 ORDER=123 RESULT=8 RESULTS=[SENTINEL]",
+        "BEFORE LIMIT_4_8_4",
+        "HELPER LIMIT_4_8_4 SLOT=1 COUNT=1 ORDER=1 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_4_8_4 SLOT=2 COUNT=2 ORDER=12 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_4_8_4 SLOT=3 COUNT=3 ORDER=123 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER LIMIT_4_8_4 COUNT=3 ORDER=123 RESULT=8 RESULTS=[SENTINEL]",
+        "BEFORE LIMIT_8_8_4",
+        "HELPER LIMIT_8_8_4 SLOT=1 COUNT=1 ORDER=1 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_8_8_4 SLOT=2 COUNT=2 ORDER=12 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_8_8_4 SLOT=3 COUNT=3 ORDER=123 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER LIMIT_8_8_4 COUNT=3 ORDER=123 RESULT=8 RESULTS=[SENTINEL]",
+        "BEFORE LIMIT_9_8_4",
+        "HELPER LIMIT_9_8_4 SLOT=1 COUNT=1 ORDER=1 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_9_8_4 SLOT=2 COUNT=2 ORDER=12 RESULT=777 RESULTS=[SENTINEL]",
+        "HELPER LIMIT_9_8_4 SLOT=3 COUNT=3 ORDER=123 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER LIMIT_9_8_4 COUNT=3 ORDER=123 RESULT=8 RESULTS=[SENTINEL]"
+      ],
+      "candidate_stdout_sha256": "4dfae475aaee61660fbb9c66cf7f04ad1fcea16773523e4dafba499ad03faa1f",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "input_refs": [
+        {
+          "file": "inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "relative_name": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "Native configuration only"
+        },
+        {
+          "file": "inputs/ebec44e313b72494dc39f4520efeacd4d7d9e04b94d801eaa698a4915da16058/SEARCHBOUND01.ERB",
+          "relative_name": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "ebec44e313b72494dc39f4520efeacd4d7d9e04b94d801eaa698a4915da16058",
+          "role": "historical Native input ERB/SEARCHBOUND01.ERB"
+        }
+      ],
+      "output_refs": [
+        {
+          "mode": "native-01",
+          "role": "native_emuera_log",
+          "path": "evidence/nine-saved-observations-20261117/raw/f9ac29b8764700f2e606748b9a9f2987a776db12afe1be2b22612d6d26de6239.bin",
+          "sha256": "f9ac29b8764700f2e606748b9a9f2987a776db12afe1be2b22612d6d26de6239"
+        },
+        {
+          "mode": "native-02",
+          "role": "native_emuera_log",
+          "path": "evidence/nine-saved-observations-20261117/raw/f9ac29b8764700f2e606748b9a9f2987a776db12afe1be2b22612d6d26de6239.bin",
+          "sha256": "f9ac29b8764700f2e606748b9a9f2987a776db12afe1be2b22612d6d26de6239"
+        },
+        {
+          "mode": "py",
+          "role": "public_process_stdout",
+          "path": "evidence/nine-saved-observations-20261117/raw/58b874e53b84bf355f766b1bf96827e401d55a4e7bb8c45b1887a4b6608c5779.bin",
+          "sha256": "58b874e53b84bf355f766b1bf96827e401d55a4e7bb8c45b1887a4b6608c5779"
+        },
+        {
+          "mode": "py",
+          "role": "public_process_stderr",
+          "path": "evidence/nine-saved-observations-20261117/raw/59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      ],
+      "supplemental_header": {
+        "path": "evidence/legacy226-restored/assets/S0001.ERH",
+        "sha256": "4dd362dcaf4ff8c57cff979af0fb77108d447a663207b5ef5d3eedb85145add4"
+      }
+    }
+  }
+}

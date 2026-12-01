@@ -1,0 +1,175 @@
+{
+  "pyz_sha256": "1c0c42de6877bc98a4a338b0635a334101068b71354ba1e604ec03af46226819",
+  "survey_sha256": "61f9527bb6a72f657a89456f5dcb229513edb534f445a3729137a78a8822751d",
+  "cases": {
+    "GRAPHICS232_gcreatefromfile-expression-direct-missing": {
+      "fixture_group": "graphics-file-boundary",
+      "fixture_manifest_sha256": "c62dfc0c0c15c43645a1ac54e868696c796aec78ff4f649a4fd2bcf2f8fd33c8",
+      "inputs_sha256": {
+        "ERB/SEARCHBOUND01.ERB": "4cc6a8149e1fc02801d472737f8177ccdf8ad8d93b67b23ccbb6c5de71d4c268",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "streams_sha256": {
+        "native.log": "aaadd14878730fd4a18fc6a1e5481bdc527d5a398cf6fabba8c91fbbf951c42d",
+        "stdout.bin": "966245af4c9dedf2bc861c2c71457485043e7d0e772c12fdbb4324d819234774",
+        "stderr.bin": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      },
+      "exit": 0,
+      "observed_markers": [
+        "OBS_DIRECT",
+        "RET=0",
+        "R=701",
+        "RS=sentinel232",
+        "EVAL=12",
+        "EXISTS=0",
+        "W=0",
+        "H=0",
+        "P00=-1",
+        "P32=-1",
+        "END_DIRECT",
+        "DONE232"
+      ],
+      "native_markers": [
+        "OBS_DIRECT",
+        "RET=0",
+        "R=701",
+        "RS=sentinel232",
+        "EVAL=12",
+        "EXISTS=0",
+        "W=0",
+        "H=0",
+        "P00=-1",
+        "P32=-1",
+        "END_DIRECT",
+        "DONE232"
+      ]
+    },
+    "GRAPHICS232_gcreatefromfile-method-direct-missing": {
+      "fixture_group": "graphics-file-boundary",
+      "fixture_manifest_sha256": "c62dfc0c0c15c43645a1ac54e868696c796aec78ff4f649a4fd2bcf2f8fd33c8",
+      "inputs_sha256": {
+        "ERB/SEARCHBOUND01.ERB": "4d9974d8ea77509bd4f9978d62f99b5ad6be5d5a67ad8f533eff0e3d29bc7df5",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "streams_sha256": {
+        "native.log": "573d3473feef7bc5333dbbe8fdcfa660836d8c8b24130ed2c4378125a63488a6",
+        "stdout.bin": "c2389398644fe1762e6bc4965c3b43c47bfb7bb2f6cb0fa3deabef619f5b5387",
+        "stderr.bin": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      },
+      "exit": 0,
+      "observed_markers": [
+        "OBS_DIRECT",
+        "RET=0",
+        "R=0",
+        "RS=sentinel232",
+        "EVAL=12",
+        "EXISTS=0",
+        "W=0",
+        "H=0",
+        "P00=-1",
+        "P32=-1",
+        "END_DIRECT",
+        "DONE232"
+      ],
+      "native_markers": [
+        "OBS_DIRECT",
+        "RET=0",
+        "R=0",
+        "RS=sentinel232",
+        "EVAL=12",
+        "EXISTS=0",
+        "W=0",
+        "H=0",
+        "P00=-1",
+        "P32=-1",
+        "END_DIRECT",
+        "DONE232"
+      ]
+    },
+    "GRAPHICS232_gload-expression-direct-missing": {
+      "fixture_group": "graphics-file-boundary",
+      "fixture_manifest_sha256": "c62dfc0c0c15c43645a1ac54e868696c796aec78ff4f649a4fd2bcf2f8fd33c8",
+      "inputs_sha256": {
+        "ERB/SEARCHBOUND01.ERB": "45b1ecf29fa7e7f845c148d92068a44fc57e8badee15ea02fd89b3364ed8debe",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "streams_sha256": {
+        "native.log": "da52c048c80ef5e780719bc8c3a6ceb05e11f8565903270f23ac5c0b08e6ac75",
+        "stdout.bin": "52126b994ec7424f3f05ca60e762a6141d133b5d7afdb37cbba9296fcdeb63dd",
+        "stderr.bin": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      },
+      "exit": 0,
+      "observed_markers": [
+        "OBS_DIRECT",
+        "RET=0",
+        "R=701",
+        "RS=sentinel232",
+        "EVAL=12",
+        "EXISTS=0",
+        "W=0",
+        "H=0",
+        "P00=-1",
+        "P32=-1",
+        "END_DIRECT",
+        "DONE232"
+      ],
+      "native_markers": [
+        "OBS_DIRECT",
+        "RET=0",
+        "R=701",
+        "RS=sentinel232",
+        "EVAL=12",
+        "EXISTS=0",
+        "W=0",
+        "H=0",
+        "P00=-1",
+        "P32=-1",
+        "END_DIRECT",
+        "DONE232"
+      ]
+    },
+    "GRAPHICS232_gload-method-direct-missing": {
+      "fixture_group": "graphics-file-boundary",
+      "fixture_manifest_sha256": "c62dfc0c0c15c43645a1ac54e868696c796aec78ff4f649a4fd2bcf2f8fd33c8",
+      "inputs_sha256": {
+        "ERB/SEARCHBOUND01.ERB": "681d303a1b32033fc2ad33738f9266d0013615737305261d297d7c61b6b9a5cf",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "streams_sha256": {
+        "native.log": "a50a4867c4af2068dfdec04148961930814f2ab0be33e6d684beabfd6809d0e2",
+        "stdout.bin": "a7a2a975a7cc265fd77e3303d180767a01f123a4e1c845485794d0a536ad9234",
+        "stderr.bin": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      },
+      "exit": 0,
+      "observed_markers": [
+        "OBS_DIRECT",
+        "RET=0",
+        "R=0",
+        "RS=sentinel232",
+        "EVAL=12",
+        "EXISTS=0",
+        "W=0",
+        "H=0",
+        "P00=-1",
+        "P32=-1",
+        "END_DIRECT",
+        "DONE232"
+      ],
+      "native_markers": [
+        "OBS_DIRECT",
+        "RET=0",
+        "R=0",
+        "RS=sentinel232",
+        "EVAL=12",
+        "EXISTS=0",
+        "W=0",
+        "H=0",
+        "P00=-1",
+        "P32=-1",
+        "END_DIRECT",
+        "DONE232"
+      ]
+    }
+  },
+  "previous_44_receipts_reproduced_exactly": true
+}

@@ -1,0 +1,1405 @@
+{
+  "scope": "Only the recorded invocation and observed boundary; not all branches of every attached requirement.",
+  "survey_sha256": "0cb00c78882f3a8b6496ce81fdb9deff775babb05ed7e6630297373704a5962c",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "requirements_sha256": "dfb37832a1aca187edb0de8948d74da1d1bb3bc365d865445d93155a381bd8ca",
+  "index_sha256": "4f31e5617ef2e22a86b8c49e4ca7f33b97511077883845a020ff821c4d9e9c62",
+  "regression_manifest_sha256": "909aec474f3da22cb30494c4d1acccb3fd6c4f0dc79e44b7faa2e792efbcfd8d",
+  "counts": {
+    "return": 5,
+    "stop": 16
+  },
+  "cases": {
+    "CONVERT_FINAL_CONVERT_EXPR_MINVALUE_20261116": {
+      "scope": "CONVERT_EXPR_MINVALUE",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ1839",
+          "statements": [
+            [
+              9,
+              "RESULTS '= CONVERT(ZZARG1(),ZZARG2())"
+            ]
+          ]
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "difference_observed",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/SLICE_RADIX.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/a5babb91c4bba874739adf33659b2ad5bdc651d5c24be548b5c852fab7d2ea9b/SLICE_RADIX.ERB",
+          "sha256": "a5babb91c4bba874739adf33659b2ad5bdc651d5c24be548b5c852fab7d2ea9b"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_EXPR_MINVALUE_20261116/0/native.log",
+          "sha256": "b1e91fdb1019415f7b02ac7bcef0d9bb1caaaac6421515f3f613df3b1ff59b20",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_EXPR_MINVALUE_20261116/0/stdout.bin",
+          "sha256": "62b9dfc59122f90f1df6a1349d6bdf335fe5f2f6142d88c174f6f6fa050d9a03",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_EXPR_MINVALUE_20261116/0/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "BEFORE CONVERT_EXPR_MINVALUE",
+        "ARG2 COUNT=1 ORDER=2 INT=777 STR=[SENTINEL]",
+        "ARG1 COUNT=2 ORDER=21 INT=777 STR=[SENTINEL]",
+        "AFTER CONVERT_EXPR_MINVALUE COUNT=2 ORDER=21 INT=777 STR=[8000000000000000]"
+      ],
+      "historical_3_0_0_trace": [
+        "BEFORE CONVERT_EXPR_MINVALUE",
+        "ARG1 COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "ARG2 COUNT=2 ORDER=12 INT=777 STR=[SENTINEL]",
+        "AFTER CONVERT_EXPR_MINVALUE COUNT=2 ORDER=12 INT=777 STR=[8000000000000000]"
+      ],
+      "native_diagnostic": null,
+      "candidate_exit_code": 0,
+      "candidate_stdout_sha256": "231617e50489d1005de8ddc3d594487e8780732a7b2116f06ee7894db0b7ccb2",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "CONVERT_FINAL_CONVERT_EXPR_RADIX_1_20261116": {
+      "scope": "CONVERT_EXPR_RADIX_1",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ1839",
+          "statements": [
+            [
+              9,
+              "RESULTS '= CONVERT(ZZARG1(),ZZARG2())"
+            ]
+          ]
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "difference_observed",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/SLICE_RADIX.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/3f18646e484174a19725c9eef43460db03d5dc204160a89cf9f245bb96e5adc9/SLICE_RADIX.ERB",
+          "sha256": "3f18646e484174a19725c9eef43460db03d5dc204160a89cf9f245bb96e5adc9"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_EXPR_RADIX_1_20261116/0/native.log",
+          "sha256": "293e4b9f6a6cbabfa53a07a8847397296733ef028ddd848b102532a7c038d9f4",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_EXPR_RADIX_1_20261116/0/stdout.bin",
+          "sha256": "f75c27b7a23bf69433e7ed3de06c31d4012c1f7f2eeae7fb6e004df4e4124017",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_EXPR_RADIX_1_20261116/0/stderr.bin",
+          "sha256": "74e1d82d9197d6edad60507c61f6470f78850a396333578b199d8a9751f49536",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "BEFORE CONVERT_EXPR_RADIX_1",
+        "ARG2 COUNT=1 ORDER=2 INT=777 STR=[SENTINEL]"
+      ],
+      "historical_3_0_0_trace": [
+        "BEFORE CONVERT_EXPR_RADIX_1",
+        "ARG1 COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "ARG2 COUNT=2 ORDER=12 INT=777 STR=[SENTINEL]"
+      ],
+      "native_diagnostic": [
+        9,
+        "CONVERT関数の第２引数は2, 8, 10, 16のいずれかでなければなりません"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "1ed8acf7e29ea1f2b2040aedd4ffdce533dc609db8f5f68bcec2ea876d57a07a",
+      "candidate_stderr_sha256": "537146ea337207e7818bce7de443953a297b885fe447267a3968cc0fba801aa6"
+    },
+    "CONVERT_FINAL_CONVERT_EXPR_RADIX_37_20261116": {
+      "scope": "CONVERT_EXPR_RADIX_37",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ1839",
+          "statements": [
+            [
+              9,
+              "RESULTS '= CONVERT(ZZARG1(),ZZARG2())"
+            ]
+          ]
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "difference_observed",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/SLICE_RADIX.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/42a43dd83c5ec469601913da1eff858a4b0c3b4efa489f4e7bcaeb6f0ed7c0e5/SLICE_RADIX.ERB",
+          "sha256": "42a43dd83c5ec469601913da1eff858a4b0c3b4efa489f4e7bcaeb6f0ed7c0e5"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_EXPR_RADIX_37_20261116/0/native.log",
+          "sha256": "8b5cbeacdacc73555c0e82e056c389b435f2ddba12c0d21393e8437400c2b541",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_EXPR_RADIX_37_20261116/0/stdout.bin",
+          "sha256": "42139451d8898d0cb938786a54c2e5ce74bc5f5a8c7269615df6ef40255c8999",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_EXPR_RADIX_37_20261116/0/stderr.bin",
+          "sha256": "74e1d82d9197d6edad60507c61f6470f78850a396333578b199d8a9751f49536",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "BEFORE CONVERT_EXPR_RADIX_37",
+        "ARG2 COUNT=1 ORDER=2 INT=777 STR=[SENTINEL]"
+      ],
+      "historical_3_0_0_trace": [
+        "BEFORE CONVERT_EXPR_RADIX_37",
+        "ARG1 COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "ARG2 COUNT=2 ORDER=12 INT=777 STR=[SENTINEL]"
+      ],
+      "native_diagnostic": [
+        9,
+        "CONVERT関数の第２引数は2, 8, 10, 16のいずれかでなければなりません"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "4869413808ff62b5350c29cb031425f716234d8e95ed658e7f633d05cd36bcc4",
+      "candidate_stderr_sha256": "537146ea337207e7818bce7de443953a297b885fe447267a3968cc0fba801aa6"
+    },
+    "CONVERT_FINAL_CONVERT_METHOD_MINVALUE_20261116": {
+      "scope": "CONVERT_METHOD_MINVALUE",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2614",
+          "statements": [
+            [
+              9,
+              "CONVERT ZZARG1(),ZZARG2()"
+            ]
+          ]
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "difference_observed",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/SLICE_RADIX.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/a8b205e7d40fc7ad1f4febaca4dea58879d5346911bbd8ccce3da1bd43882032/SLICE_RADIX.ERB",
+          "sha256": "a8b205e7d40fc7ad1f4febaca4dea58879d5346911bbd8ccce3da1bd43882032"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_METHOD_MINVALUE_20261116/0/native.log",
+          "sha256": "3b1bfff5e2552bff7549b1dc5024dee6f748acf236ee6940abd8fa4162fc0bd7",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_METHOD_MINVALUE_20261116/0/stdout.bin",
+          "sha256": "1dae71c2265dfeb6588cdefe00f158c54d39f51ef3bb7afde318d189da35bd4d",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_METHOD_MINVALUE_20261116/0/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "BEFORE CONVERT_METHOD_MINVALUE",
+        "ARG2 COUNT=1 ORDER=2 INT=777 STR=[SENTINEL]",
+        "ARG1 COUNT=2 ORDER=21 INT=777 STR=[SENTINEL]",
+        "AFTER CONVERT_METHOD_MINVALUE COUNT=2 ORDER=21 INT=777 STR=[8000000000000000]"
+      ],
+      "historical_3_0_0_trace": [
+        "BEFORE CONVERT_METHOD_MINVALUE",
+        "ARG1 COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "ARG2 COUNT=2 ORDER=12 INT=777 STR=[SENTINEL]",
+        "AFTER CONVERT_METHOD_MINVALUE COUNT=2 ORDER=12 INT=777 STR=[8000000000000000]"
+      ],
+      "native_diagnostic": null,
+      "candidate_exit_code": 0,
+      "candidate_stdout_sha256": "053e544665c3e0b5099c90b1b89c9c31f7560c015a03fe815446e4275047d3d2",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "CONVERT_FINAL_CONVERT_METHOD_RADIX_1_20261116": {
+      "scope": "CONVERT_METHOD_RADIX_1",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2614",
+          "statements": [
+            [
+              9,
+              "CONVERT ZZARG1(),ZZARG2()"
+            ]
+          ]
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "difference_observed",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/SLICE_RADIX.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/870cf995b4894875b3a41b496b695407ab440f80a6608b3de5582f0f24fa9c04/SLICE_RADIX.ERB",
+          "sha256": "870cf995b4894875b3a41b496b695407ab440f80a6608b3de5582f0f24fa9c04"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_METHOD_RADIX_1_20261116/0/native.log",
+          "sha256": "5a25842ffa8b5bdc479657b1af190415ea7b4ddb27e9fd92104f29ebed326193",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_METHOD_RADIX_1_20261116/0/stdout.bin",
+          "sha256": "4a2a3d5bc55cfc353395201ee8f90f63a5e6074a2b7a28334dfcd1597967cf84",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_METHOD_RADIX_1_20261116/0/stderr.bin",
+          "sha256": "74e1d82d9197d6edad60507c61f6470f78850a396333578b199d8a9751f49536",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "BEFORE CONVERT_METHOD_RADIX_1",
+        "ARG2 COUNT=1 ORDER=2 INT=777 STR=[SENTINEL]"
+      ],
+      "historical_3_0_0_trace": [
+        "BEFORE CONVERT_METHOD_RADIX_1",
+        "ARG1 COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "ARG2 COUNT=2 ORDER=12 INT=777 STR=[SENTINEL]"
+      ],
+      "native_diagnostic": [
+        9,
+        "CONVERT関数の第２引数は2, 8, 10, 16のいずれかでなければなりません"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "924f7feb3b15f2534e2c16e24721ce7d5daed52ea7cad63245a5fae3e3cd57aa",
+      "candidate_stderr_sha256": "537146ea337207e7818bce7de443953a297b885fe447267a3968cc0fba801aa6"
+    },
+    "CONVERT_FINAL_CONVERT_METHOD_RADIX_37_20261116": {
+      "scope": "CONVERT_METHOD_RADIX_37",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2614",
+          "statements": [
+            [
+              9,
+              "CONVERT ZZARG1(),ZZARG2()"
+            ]
+          ]
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "difference_observed",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/SLICE_RADIX.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/765126f117aabc3e854a7799a1993822aca491ee113d0ced9ee820b94c1a18a0/SLICE_RADIX.ERB",
+          "sha256": "765126f117aabc3e854a7799a1993822aca491ee113d0ced9ee820b94c1a18a0"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_METHOD_RADIX_37_20261116/0/native.log",
+          "sha256": "9fec0f7724145fb1d7f191d736a4a43f4c14aef5369cfea7cfb26d214a6b4520",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_METHOD_RADIX_37_20261116/0/stdout.bin",
+          "sha256": "2d62d4360fe26cdc196d2916a895a81abda8ffa59b2df9001213b327d3598c75",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_METHOD_RADIX_37_20261116/0/stderr.bin",
+          "sha256": "74e1d82d9197d6edad60507c61f6470f78850a396333578b199d8a9751f49536",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "BEFORE CONVERT_METHOD_RADIX_37",
+        "ARG2 COUNT=1 ORDER=2 INT=777 STR=[SENTINEL]"
+      ],
+      "historical_3_0_0_trace": [
+        "BEFORE CONVERT_METHOD_RADIX_37",
+        "ARG1 COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "ARG2 COUNT=2 ORDER=12 INT=777 STR=[SENTINEL]"
+      ],
+      "native_diagnostic": [
+        9,
+        "CONVERT関数の第２引数は2, 8, 10, 16のいずれかでなければなりません"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "ae1316529a9b1623e38968135e6d7ce0e7afe900d1c23b5b5e3c811e16359b79",
+      "candidate_stderr_sha256": "537146ea337207e7818bce7de443953a297b885fe447267a3968cc0fba801aa6"
+    },
+    "CONVERT_FINAL_CONVERT_ROUTING_RADICES_SAFE_MIN_20261116_20261116": {
+      "scope": "CONVERT routing and radices",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ1839",
+          "statements": [
+            [
+              11,
+              "STR:0 '= CONVERT(CVVAL(),CVBASE())"
+            ],
+            [
+              33,
+              "STR:0 '= CONVERT(CVVAL(),CVBASE())"
+            ],
+            [
+              55,
+              "STR:0 '= CONVERT(CVVAL(),CVBASE())"
+            ],
+            [
+              77,
+              "STR:0 '= CONVERT(CVVAL(),CVBASE())"
+            ]
+          ]
+        },
+        {
+          "requirement_id": "REQ2614",
+          "statements": [
+            [
+              22,
+              "CONVERT CVVAL(),CVBASE()"
+            ],
+            [
+              44,
+              "CONVERT CVVAL(),CVBASE()"
+            ],
+            [
+              66,
+              "CONVERT CVVAL(),CVBASE()"
+            ],
+            [
+              88,
+              "CONVERT CVVAL(),CVBASE()"
+            ]
+          ]
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "difference_observed",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/MAIN.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/9073fca1146acd6eecb3edcc7bc7989bc29b80effe80b8bb4ba4551e96ce68ed/MAIN.ERB",
+          "sha256": "9073fca1146acd6eecb3edcc7bc7989bc29b80effe80b8bb4ba4551e96ce68ed"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_ROUTING_RADICES_SAFE_MIN_20261116_20261116/0/native.log",
+          "sha256": "01429516de40ecac361d389ecad4d8c741044015d738453dba1d47e9bd42c0fa",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_ROUTING_RADICES_SAFE_MIN_20261116_20261116/0/stdout.bin",
+          "sha256": "9d54acf48c54690aceaaec16a0cff5265aec935dc9d09bb10ad6e051acb2e0d8",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/CONVERT_FINAL_CONVERT_ROUTING_RADICES_SAFE_MIN_20261116_20261116/0/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "BEFORE_CV0_EXPR",
+        "CV0_EXPR OUT=[1010] R=777 RS=[KEEP] A=2 B=21 C=71",
+        "BEFORE_CV0_METHOD",
+        "CV0_METHOD OUT=[HOLD] R=777 RS=[1010] A=2 B=21 C=71",
+        "BEFORE_CV1_EXPR",
+        "CV1_EXPR OUT=[10] R=777 RS=[KEEP] A=2 B=21 C=71",
+        "BEFORE_CV1_METHOD",
+        "CV1_METHOD OUT=[HOLD] R=777 RS=[10] A=2 B=21 C=71",
+        "BEFORE_CV2_EXPR",
+        "CV2_EXPR OUT=[a] R=777 RS=[KEEP] A=2 B=21 C=71",
+        "BEFORE_CV2_METHOD",
+        "CV2_METHOD OUT=[HOLD] R=777 RS=[a] A=2 B=21 C=71",
+        "BEFORE_CV3_EXPR",
+        "CV3_EXPR OUT=[8000000000000000] R=777 RS=[KEEP] A=2 B=21 C=71",
+        "BEFORE_CV3_METHOD",
+        "CV3_METHOD OUT=[HOLD] R=777 RS=[8000000000000000] A=2 B=21 C=71",
+        "DONE_CONVERT_ROUTING"
+      ],
+      "historical_3_0_0_trace": [
+        "BEFORE_CV0_EXPR",
+        "CV0_EXPR OUT=[1010] R=777 RS=[KEEP] A=2 B=12 C=71",
+        "BEFORE_CV0_METHOD",
+        "CV0_METHOD OUT=[HOLD] R=777 RS=[1010] A=2 B=12 C=71",
+        "BEFORE_CV1_EXPR",
+        "CV1_EXPR OUT=[10] R=777 RS=[KEEP] A=2 B=12 C=71",
+        "BEFORE_CV1_METHOD",
+        "CV1_METHOD OUT=[HOLD] R=777 RS=[10] A=2 B=12 C=71",
+        "BEFORE_CV2_EXPR",
+        "CV2_EXPR OUT=[a] R=777 RS=[KEEP] A=2 B=12 C=71",
+        "BEFORE_CV2_METHOD",
+        "CV2_METHOD OUT=[HOLD] R=777 RS=[a] A=2 B=12 C=71",
+        "BEFORE_CV3_EXPR",
+        "CV3_EXPR OUT=[8000000000000000] R=777 RS=[KEEP] A=2 B=12 C=71",
+        "BEFORE_CV3_METHOD",
+        "CV3_METHOD OUT=[HOLD] R=777 RS=[8000000000000000] A=2 B=12 C=71",
+        "DONE_CONVERT_ROUTING"
+      ],
+      "native_diagnostic": null,
+      "candidate_exit_code": 0,
+      "candidate_stdout_sha256": "6af9be9d311232aaa9725e53a3264c9a96c8b755b0931ed9f2da0b4325682e92",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "FUNCTION276_F276_01": {
+      "scope": "STRLENS expression",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ1754",
+          "statements": [
+            [
+              10,
+              "C=STRLENS(ZZ276TEXT())"
+            ]
+          ]
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "difference_observed",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/FUNCTION276.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/a097c0e7fd3fc966434782fd86f413f49585b9df51eb21d38452ef9400adcb24/FUNCTION276.ERB",
+          "sha256": "a097c0e7fd3fc966434782fd86f413f49585b9df51eb21d38452ef9400adcb24"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/FUNCTION276_F276_01/0/native.log",
+          "sha256": "db648b633ee770b4b98b33c788ff265200ce69909dd14f7bc46b79427f2d2700",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/FUNCTION276_F276_01/0/stdout.bin",
+          "sha256": "c884fd290853863221d20f9a5a6b5a071afbd8a59126611e877987efcefa5111",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/FUNCTION276_F276_01/0/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "F276_01 BEFORE",
+        "F276 HELPER A=1",
+        "F276_01 AFTER A=1 C=2 R0=701 R1=702 RS0=[RS276] RS1=[NEIGHBOR276]",
+        "F276_01 DONE",
+        "F276_02 BEFORE",
+        "F276 HELPER A=1",
+        "F276_02 AFTER A=1 C=2 R0=701 R1=702 RS0=[RS276] RS1=[NEIGHBOR276]",
+        "F276_02 DONE",
+        "F276_03 BEFORE",
+        "F276 HELPER A=1",
+        "F276_03 AFTER A=1 C=907 R0=2 R1=702 RS0=[RS276] RS1=[NEIGHBOR276]",
+        "F276_03 DONE",
+        "F276_04 BEFORE",
+        "F276 HELPER A=1",
+        "F276_04 AFTER A=1 C=907 R0=2 R1=702 RS0=[RS276] RS1=[NEIGHBOR276]",
+        "F276_04 DONE",
+        "F276 ALL_DONE"
+      ],
+      "historical_3_0_0_trace": [
+        "F276_01 BEFORE",
+        "F276 HELPER A=1",
+        "F276_01 AFTER A=1 C=1 R0=701 R1=702 RS0=[RS276] RS1=[NEIGHBOR276]",
+        "F276_01 DONE",
+        "F276_02 BEFORE",
+        "F276 HELPER A=1",
+        "F276_02 AFTER A=1 C=2 R0=701 R1=702 RS0=[RS276] RS1=[NEIGHBOR276]",
+        "F276_02 DONE",
+        "F276_03 BEFORE",
+        "F276 HELPER A=1",
+        "F276_03 AFTER A=1 C=907 R0=1 R1=702 RS0=[RS276] RS1=[NEIGHBOR276]",
+        "F276_03 DONE",
+        "F276_04 BEFORE",
+        "F276 HELPER A=1",
+        "F276_04 AFTER A=1 C=907 R0=2 R1=702 RS0=[RS276] RS1=[NEIGHBOR276]",
+        "F276_04 DONE",
+        "F276 ALL_DONE"
+      ],
+      "native_diagnostic": null,
+      "candidate_exit_code": 0,
+      "candidate_stdout_sha256": "fdce2834c7ba2404dc97e787fd0a2ba71834035d6c4b72c16b234b13b1101c0a",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "FUNCTION276_F276_03": {
+      "scope": "STRLENS method",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2529",
+          "statements": [
+            [
+              34,
+              "STRLENS ZZ276TEXT()"
+            ]
+          ]
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "difference_observed",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/FUNCTION276.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/a097c0e7fd3fc966434782fd86f413f49585b9df51eb21d38452ef9400adcb24/FUNCTION276.ERB",
+          "sha256": "a097c0e7fd3fc966434782fd86f413f49585b9df51eb21d38452ef9400adcb24"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/FUNCTION276_F276_03/0/native.log",
+          "sha256": "db648b633ee770b4b98b33c788ff265200ce69909dd14f7bc46b79427f2d2700",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/FUNCTION276_F276_03/0/stdout.bin",
+          "sha256": "c884fd290853863221d20f9a5a6b5a071afbd8a59126611e877987efcefa5111",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/FUNCTION276_F276_03/0/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "F276_01 BEFORE",
+        "F276 HELPER A=1",
+        "F276_01 AFTER A=1 C=2 R0=701 R1=702 RS0=[RS276] RS1=[NEIGHBOR276]",
+        "F276_01 DONE",
+        "F276_02 BEFORE",
+        "F276 HELPER A=1",
+        "F276_02 AFTER A=1 C=2 R0=701 R1=702 RS0=[RS276] RS1=[NEIGHBOR276]",
+        "F276_02 DONE",
+        "F276_03 BEFORE",
+        "F276 HELPER A=1",
+        "F276_03 AFTER A=1 C=907 R0=2 R1=702 RS0=[RS276] RS1=[NEIGHBOR276]",
+        "F276_03 DONE",
+        "F276_04 BEFORE",
+        "F276 HELPER A=1",
+        "F276_04 AFTER A=1 C=907 R0=2 R1=702 RS0=[RS276] RS1=[NEIGHBOR276]",
+        "F276_04 DONE",
+        "F276 ALL_DONE"
+      ],
+      "historical_3_0_0_trace": [
+        "F276_01 BEFORE",
+        "F276 HELPER A=1",
+        "F276_01 AFTER A=1 C=1 R0=701 R1=702 RS0=[RS276] RS1=[NEIGHBOR276]",
+        "F276_01 DONE",
+        "F276_02 BEFORE",
+        "F276 HELPER A=1",
+        "F276_02 AFTER A=1 C=2 R0=701 R1=702 RS0=[RS276] RS1=[NEIGHBOR276]",
+        "F276_02 DONE",
+        "F276_03 BEFORE",
+        "F276 HELPER A=1",
+        "F276_03 AFTER A=1 C=907 R0=1 R1=702 RS0=[RS276] RS1=[NEIGHBOR276]",
+        "F276_03 DONE",
+        "F276_04 BEFORE",
+        "F276 HELPER A=1",
+        "F276_04 AFTER A=1 C=907 R0=2 R1=702 RS0=[RS276] RS1=[NEIGHBOR276]",
+        "F276_04 DONE",
+        "F276 ALL_DONE"
+      ],
+      "native_diagnostic": null,
+      "candidate_exit_code": 0,
+      "candidate_stdout_sha256": "fdce2834c7ba2404dc97e787fd0a2ba71834035d6c4b72c16b234b13b1101c0a",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "MATHMETHOD_LOG10_negative1_reached_20261116": {
+      "scope": "LOG10_negative1_reached",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2399",
+          "statements": [
+            [
+              10,
+              "LOG10 ZZMM0X0()"
+            ]
+          ]
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "difference_observed",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/ZZMM.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/4a7fb676383afedfda9a8271927e3800ba646fde66c808daf589c2f8bc7e9462/ZZMM.ERB",
+          "sha256": "4a7fb676383afedfda9a8271927e3800ba646fde66c808daf589c2f8bc7e9462"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/MATHMETHOD_LOG10_negative1_reached_20261116/0/native.log",
+          "sha256": "1322445bcf344a2d5b2e76febd93047643d5ce545463a7da2e582944fc0c1ac3",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/MATHMETHOD_LOG10_negative1_reached_20261116/0/stdout.bin",
+          "sha256": "018f0c4a9b29178e55dadb94b9bb62379a9e4ec5e4ef67d4614022eb146a4bbf",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/MATHMETHOD_LOG10_negative1_reached_20261116/0/stderr.bin",
+          "sha256": "285ac0e5bebf4c67ac81f686567be64a95dcafd2c9cb7d58fb43031715a39b67",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "BEGIN LOG10_negative1_reached",
+        "BEFORE R0=761116 R1=861116 S=[MATH_METHOD_UNUSED]",
+        "TRACE GROUP=0 ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[MATH_METHOD_UNUSED]"
+      ],
+      "historical_3_0_0_trace": [
+        "BEGIN LOG10_negative1_reached",
+        "BEFORE R0=761116 R1=861116 S=[MATH_METHOD_UNUSED]",
+        "TRACE GROUP=0 ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[MATH_METHOD_UNUSED]"
+      ],
+      "native_diagnostic": [
+        10,
+        "対数関数の引数に0以下の値が指定されました"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "8aecfe80197c394644657c66fff8c799b31c26f6b7431d08dc361bf490508991",
+      "candidate_stderr_sha256": "a66e68c5e8b1b11f51b2c73338bb131d2395b0dc79f0f89418a9d15f5772a9fc"
+    },
+    "MATHMETHOD_LOG10_zero_reached_20261116": {
+      "scope": "LOG10_zero_reached",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2399",
+          "statements": [
+            [
+              10,
+              "LOG10 ZZMM0X0()"
+            ]
+          ]
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "difference_observed",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/ZZMM.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/2af4655e1751beded0abef6db61371867b4b2540227ed2a705abe541cd569ea0/ZZMM.ERB",
+          "sha256": "2af4655e1751beded0abef6db61371867b4b2540227ed2a705abe541cd569ea0"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/MATHMETHOD_LOG10_zero_reached_20261116/0/native.log",
+          "sha256": "1566d720b93c5281e2594062127dc0ab9ea97c187b1e369061bc350ac2c51b99",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/MATHMETHOD_LOG10_zero_reached_20261116/0/stdout.bin",
+          "sha256": "268523ebe8ee2cea7db3067fb01b94ea6b926044fe2029f4b709615cbfadc507",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/MATHMETHOD_LOG10_zero_reached_20261116/0/stderr.bin",
+          "sha256": "285ac0e5bebf4c67ac81f686567be64a95dcafd2c9cb7d58fb43031715a39b67",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "BEGIN LOG10_zero_reached",
+        "BEFORE R0=761116 R1=861116 S=[MATH_METHOD_UNUSED]",
+        "TRACE GROUP=0 ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[MATH_METHOD_UNUSED]"
+      ],
+      "historical_3_0_0_trace": [
+        "BEGIN LOG10_zero_reached",
+        "BEFORE R0=761116 R1=861116 S=[MATH_METHOD_UNUSED]",
+        "TRACE GROUP=0 ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[MATH_METHOD_UNUSED]"
+      ],
+      "native_diagnostic": [
+        10,
+        "対数関数の引数に0以下の値が指定されました"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "1ea9bd1d9e14f17ba442e68ff5b5f612b985863968005b056c8368b7c92c7352",
+      "candidate_stderr_sha256": "a66e68c5e8b1b11f51b2c73338bb131d2395b0dc79f0f89418a9d15f5772a9fc"
+    },
+    "MATHMETHOD_LOG_negative1_reached_20261116": {
+      "scope": "LOG_negative1_reached",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2394",
+          "statements": [
+            [
+              10,
+              "LOG ZZMM0X0()"
+            ]
+          ]
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "difference_observed",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/ZZMM.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/bb904debb75a655adb103e2af646bc72d362e35493f4614c6dc781243b53eacb/ZZMM.ERB",
+          "sha256": "bb904debb75a655adb103e2af646bc72d362e35493f4614c6dc781243b53eacb"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/MATHMETHOD_LOG_negative1_reached_20261116/0/native.log",
+          "sha256": "390216f053cf5a6ae1a17e2fb53999bfa37ef600fc3aa5c130c6f6c078ccb72b",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/MATHMETHOD_LOG_negative1_reached_20261116/0/stdout.bin",
+          "sha256": "cca3477af4950dce354cd437cbff1a561e200bc0c0537a733e2afb8cec84f6b2",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/MATHMETHOD_LOG_negative1_reached_20261116/0/stderr.bin",
+          "sha256": "285ac0e5bebf4c67ac81f686567be64a95dcafd2c9cb7d58fb43031715a39b67",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "BEGIN LOG_negative1_reached",
+        "BEFORE R0=761116 R1=861116 S=[MATH_METHOD_UNUSED]",
+        "TRACE GROUP=0 ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[MATH_METHOD_UNUSED]"
+      ],
+      "historical_3_0_0_trace": [
+        "BEGIN LOG_negative1_reached",
+        "BEFORE R0=761116 R1=861116 S=[MATH_METHOD_UNUSED]",
+        "TRACE GROUP=0 ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[MATH_METHOD_UNUSED]"
+      ],
+      "native_diagnostic": [
+        10,
+        "対数関数の引数に0以下の値が指定されました"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "05ff31f7b32c362ff45993c39fac4320d766046d6e953a22242ed6e0cea0f94f",
+      "candidate_stderr_sha256": "a66e68c5e8b1b11f51b2c73338bb131d2395b0dc79f0f89418a9d15f5772a9fc"
+    },
+    "MATHMETHOD_LOG_zero_reached_20261116": {
+      "scope": "LOG_zero_reached",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2394",
+          "statements": [
+            [
+              10,
+              "LOG ZZMM0X0()"
+            ]
+          ]
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "difference_observed",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/ZZMM.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/58fa9ad7f6561840a366d61a76125339cd3364fe473d296e801b22ddd77a944d/ZZMM.ERB",
+          "sha256": "58fa9ad7f6561840a366d61a76125339cd3364fe473d296e801b22ddd77a944d"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/MATHMETHOD_LOG_zero_reached_20261116/0/native.log",
+          "sha256": "a60d326e69c9c9b10557cea3cffac183925e0ef990351dddd59d2d81a92361a4",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/MATHMETHOD_LOG_zero_reached_20261116/0/stdout.bin",
+          "sha256": "07947f9470550c09f802701995e547044024294568fc587df92a98ba55532753",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/MATHMETHOD_LOG_zero_reached_20261116/0/stderr.bin",
+          "sha256": "285ac0e5bebf4c67ac81f686567be64a95dcafd2c9cb7d58fb43031715a39b67",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "BEGIN LOG_zero_reached",
+        "BEFORE R0=761116 R1=861116 S=[MATH_METHOD_UNUSED]",
+        "TRACE GROUP=0 ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[MATH_METHOD_UNUSED]"
+      ],
+      "historical_3_0_0_trace": [
+        "BEGIN LOG_zero_reached",
+        "BEFORE R0=761116 R1=861116 S=[MATH_METHOD_UNUSED]",
+        "TRACE GROUP=0 ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[MATH_METHOD_UNUSED]"
+      ],
+      "native_diagnostic": [
+        10,
+        "対数関数の引数に0以下の値が指定されました"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "fd6e97a40c06d74c4fdc80061b4a2f7b3001c25f6f759833210cdf200b334531",
+      "candidate_stderr_sha256": "a66e68c5e8b1b11f51b2c73338bb131d2395b0dc79f0f89418a9d15f5772a9fc"
+    },
+    "STRFORM_INTERP_20261116_INVALID_E": {
+      "scope": "INVALID_E",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ1869",
+          "statements": [
+            [
+              15,
+              "ZZSFO '= STRFORM(ZZSFTEMPLATE())"
+            ]
+          ]
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "difference_observed",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/MAIN.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/823e5916364df011a4617dfacdb2d0dfc1dacbc85c357d44fd7c94dbecc0cd89/MAIN.ERB",
+          "sha256": "823e5916364df011a4617dfacdb2d0dfc1dacbc85c357d44fd7c94dbecc0cd89"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_INVALID_E/0/native.log",
+          "sha256": "f810443d5e0f77cbdcb8a42690612c831f1842ef9a52db5db34ea282eba4287f",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_INVALID_E/0/stdout.bin",
+          "sha256": "ef30e811b25150cc27b84b3b368c0f468460ab4930abf8bd20865b7c4c14a42c",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_INVALID_E/0/stderr.bin",
+          "sha256": "8800e1ad21b3b3bf4e30fcd61ae47d4e07d7aff555056e973a2ce45f3c6ff758",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "BEGIN INVALID_E",
+        "BEFORE INVALID_E",
+        "SUPPLY INVALID_E COUNT=1 ORDER=1"
+      ],
+      "historical_3_0_0_trace": [
+        "BEGIN INVALID_E",
+        "BEFORE INVALID_E",
+        "SUPPLY INVALID_E COUNT=1 ORDER=1"
+      ],
+      "native_diagnostic": [
+        15,
+        "STRFORM関数:文字列\"L{ZZSFGOOD()}R{1+}\"の展開エラー:式が異常です"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "696bb62837d8e37dc01cf615033ce7ba0f0ff7b3187c8a2395b7b690a8a35d22",
+      "candidate_stderr_sha256": "816635872dc03d5a31c86796f53811e3cd5b28bd980ed3926e75304cf29eb5c7"
+    },
+    "STRFORM_INTERP_20261116_INVALID_M": {
+      "scope": "INVALID_M",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2639",
+          "statements": [
+            [
+              15,
+              "STRFORM ZZSFTEMPLATE()"
+            ]
+          ]
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "difference_observed",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/MAIN.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/a3880372f1fee8d2f4a475980b0dc6c69f03eee903026aeebdc05471a5beea7b/MAIN.ERB",
+          "sha256": "a3880372f1fee8d2f4a475980b0dc6c69f03eee903026aeebdc05471a5beea7b"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_INVALID_M/0/native.log",
+          "sha256": "76e0b4b4e545f691c86f42eb4e0fc1ee4aaabe75ac3bfd483723989595dac995",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_INVALID_M/0/stdout.bin",
+          "sha256": "4d19093c065bbc8de2dbab21f27d422e3962e39b60bce51011a54de56c7ce209",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_INVALID_M/0/stderr.bin",
+          "sha256": "8800e1ad21b3b3bf4e30fcd61ae47d4e07d7aff555056e973a2ce45f3c6ff758",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "BEGIN INVALID_M",
+        "BEFORE INVALID_M",
+        "SUPPLY INVALID_M COUNT=1 ORDER=1"
+      ],
+      "historical_3_0_0_trace": [
+        "BEGIN INVALID_M",
+        "BEFORE INVALID_M",
+        "SUPPLY INVALID_M COUNT=1 ORDER=1"
+      ],
+      "native_diagnostic": [
+        15,
+        "STRFORM関数:文字列\"L{ZZSFGOOD()}R{1+}\"の展開エラー:式が異常です"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "9f3c954daa041fcbd11a3d199a5c2977de36a5b84c353c952c8f378a80f4b5c7",
+      "candidate_stderr_sha256": "816635872dc03d5a31c86796f53811e3cd5b28bd980ed3926e75304cf29eb5c7"
+    },
+    "STRFORM_INTERP_20261116_SELECTED_E": {
+      "scope": "SELECTED_E",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ1869",
+          "statements": [
+            [
+              15,
+              "ZZSFO '= STRFORM(ZZSFTEMPLATE())"
+            ]
+          ]
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "difference_observed",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/MAIN.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/5811c993debbffd3f762f7f306dac47c118c17ff367bb322f67a929af9bb2b57/MAIN.ERB",
+          "sha256": "5811c993debbffd3f762f7f306dac47c118c17ff367bb322f67a929af9bb2b57"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_SELECTED_E/0/native.log",
+          "sha256": "794a0d64799eac8f4d48288b2feb7d72c21c113588543d7116c4b841b4b2a644",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_SELECTED_E/0/stdout.bin",
+          "sha256": "d1819819850ad6918bd6c2231bf7df2fa0150f4caa931994b1de7b457b85652f",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_SELECTED_E/0/stderr.bin",
+          "sha256": "10036425cb30b2a45130154af10839c484ce06f657170683fd7d9ae00ed282bc",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "BEGIN SELECTED_E",
+        "BEFORE SELECTED_E",
+        "SUPPLY SELECTED_E COUNT=1 ORDER=1",
+        "FIELD SELECTED_E SLOT=2 COUNT=2 ORDER=12",
+        "FIELD SELECTED_E SLOT=4 COUNT=3 ORDER=124"
+      ],
+      "historical_3_0_0_trace": [
+        "BEGIN SELECTED_E",
+        "BEFORE SELECTED_E",
+        "SUPPLY SELECTED_E COUNT=1 ORDER=1",
+        "FIELD SELECTED_E SLOT=2 COUNT=2 ORDER=12",
+        "FIELD SELECTED_E SLOT=4 COUNT=3 ORDER=124"
+      ],
+      "native_diagnostic": [
+        48,
+        "STRFORM関数:文字列\"L\\@ZZSFCOND()?{ZZSFGOOD()}#{ZZSFBAD()}\\@R\"の展開エラー:0による除算が行なわれました"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "69a6df829ec3faf625a4552d239d9e2880fd1c879bd3daa35aac0582150027f7",
+      "candidate_stderr_sha256": "20923f94a83551f9b1a6e9136a6b79506864c429a480780dd686afa05066e7eb"
+    },
+    "STRFORM_INTERP_20261116_SELECTED_M": {
+      "scope": "SELECTED_M",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2639",
+          "statements": [
+            [
+              15,
+              "STRFORM ZZSFTEMPLATE()"
+            ]
+          ]
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "difference_observed",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/MAIN.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/bcf2f361ae430da132a678f209a0ce30e8992a5c661472a3cd9cc0f2640a4524/MAIN.ERB",
+          "sha256": "bcf2f361ae430da132a678f209a0ce30e8992a5c661472a3cd9cc0f2640a4524"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_SELECTED_M/0/native.log",
+          "sha256": "af606e4e2f886f4feea78a5c60fe650e6e42033d8c2626233a4ee6f5f3dcdd19",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_SELECTED_M/0/stdout.bin",
+          "sha256": "12446e0ec096837181d252eb777c1768aaff3bc9a45fcaa2790d37e99b05c5d3",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_SELECTED_M/0/stderr.bin",
+          "sha256": "10036425cb30b2a45130154af10839c484ce06f657170683fd7d9ae00ed282bc",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "BEGIN SELECTED_M",
+        "BEFORE SELECTED_M",
+        "SUPPLY SELECTED_M COUNT=1 ORDER=1",
+        "FIELD SELECTED_M SLOT=2 COUNT=2 ORDER=12",
+        "FIELD SELECTED_M SLOT=4 COUNT=3 ORDER=124"
+      ],
+      "historical_3_0_0_trace": [
+        "BEGIN SELECTED_M",
+        "BEFORE SELECTED_M",
+        "SUPPLY SELECTED_M COUNT=1 ORDER=1",
+        "FIELD SELECTED_M SLOT=2 COUNT=2 ORDER=12",
+        "FIELD SELECTED_M SLOT=4 COUNT=3 ORDER=124"
+      ],
+      "native_diagnostic": [
+        48,
+        "STRFORM関数:文字列\"L\\@ZZSFCOND()?{ZZSFGOOD()}#{ZZSFBAD()}\\@R\"の展開エラー:0による除算が行なわれました"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "fec72423c9f2eadf1b8662ea3c19f35c55ef156a05b710c6136826e1975dfe2f",
+      "candidate_stderr_sha256": "20923f94a83551f9b1a6e9136a6b79506864c429a480780dd686afa05066e7eb"
+    },
+    "STRFORM_INTERP_20261116_SUPPLIER_E": {
+      "scope": "SUPPLIER_E",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ1869",
+          "statements": [
+            [
+              15,
+              "ZZSFO '= STRFORM(ZZSFTEMPLATE())"
+            ]
+          ]
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": true,
+      "historical_scoped_comparison": "no_difference_in_compared_fields",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/MAIN.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/ff09e586dcca2e66e2c7af5a338ae6348452c926340bc1bb4a9471a4d5e88571/MAIN.ERB",
+          "sha256": "ff09e586dcca2e66e2c7af5a338ae6348452c926340bc1bb4a9471a4d5e88571"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_SUPPLIER_E/0/native.log",
+          "sha256": "a20fdcbd8881dc5e68e29cc8af988b552f48e54f374cffb5d87e29f9b9c008ab",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_SUPPLIER_E/0/stdout.bin",
+          "sha256": "7e69d69630fa4180a054cc4e2a73694a0d526f45c2a9cde048f020ad97822c26",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_SUPPLIER_E/0/stderr.bin",
+          "sha256": "b7a784dc5af4fbb81ab931e72a30550c70bd3f25a5d0ea2612238a2428344385",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "BEGIN SUPPLIER_E",
+        "BEFORE SUPPLIER_E",
+        "SUPPLY SUPPLIER_E COUNT=1 ORDER=1"
+      ],
+      "historical_3_0_0_trace": [
+        "BEGIN SUPPLIER_E",
+        "BEFORE SUPPLIER_E",
+        "SUPPLY SUPPLIER_E COUNT=1 ORDER=1"
+      ],
+      "native_diagnostic": [
+        30,
+        "0による除算が行なわれました"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "59412d7e657b47f376dd45763d9424d0bef042d0a976899611195d60739c0a75",
+      "candidate_stderr_sha256": "b34aaac9ec7186db11e32981187bd601190ca8ef1c24bba35c353125a9a44a07"
+    },
+    "STRFORM_INTERP_20261116_SUPPLIER_M": {
+      "scope": "SUPPLIER_M",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2639",
+          "statements": [
+            [
+              15,
+              "STRFORM ZZSFTEMPLATE()"
+            ]
+          ]
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": true,
+      "historical_scoped_comparison": "no_difference_in_compared_fields",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/MAIN.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/6a89bcbf05ada5dd4a18146fbeb622bbf386ef9b1725d907fc2d5046cbdf8d90/MAIN.ERB",
+          "sha256": "6a89bcbf05ada5dd4a18146fbeb622bbf386ef9b1725d907fc2d5046cbdf8d90"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_SUPPLIER_M/0/native.log",
+          "sha256": "1feae8e750e250d8e709cae0d0b178c0bce7501d78b4a6a76048ba3098b2e9c7",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_SUPPLIER_M/0/stdout.bin",
+          "sha256": "89119c01860e6b1c693a630127ac3eb578a0041821f6bd24d47e0341b35e0d75",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_SUPPLIER_M/0/stderr.bin",
+          "sha256": "b7a784dc5af4fbb81ab931e72a30550c70bd3f25a5d0ea2612238a2428344385",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "BEGIN SUPPLIER_M",
+        "BEFORE SUPPLIER_M",
+        "SUPPLY SUPPLIER_M COUNT=1 ORDER=1"
+      ],
+      "historical_3_0_0_trace": [
+        "BEGIN SUPPLIER_M",
+        "BEFORE SUPPLIER_M",
+        "SUPPLY SUPPLIER_M COUNT=1 ORDER=1"
+      ],
+      "native_diagnostic": [
+        30,
+        "0による除算が行なわれました"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "a58bb7f3416c6e6e508f92512d94c8ce0e1e8a8aa170c4465b75e5e67f7efa3d",
+      "candidate_stderr_sha256": "b34aaac9ec7186db11e32981187bd601190ca8ef1c24bba35c353125a9a44a07"
+    },
+    "STRFORM_INTERP_20261116_UNSEL_INVALID_E": {
+      "scope": "UNSEL_INVALID_E",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ1869",
+          "statements": [
+            [
+              15,
+              "ZZSFO '= STRFORM(ZZSFTEMPLATE())"
+            ]
+          ]
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "difference_observed",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/MAIN.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/b94d0aceb722f6f155b1eecc5a215313b9727c0644a3fc38507d429c48842712/MAIN.ERB",
+          "sha256": "b94d0aceb722f6f155b1eecc5a215313b9727c0644a3fc38507d429c48842712"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_UNSEL_INVALID_E/0/native.log",
+          "sha256": "b757e827f8fd594a8527c220c644383ede781c426b3ad5040a9d81a2f2550722",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_UNSEL_INVALID_E/0/stdout.bin",
+          "sha256": "31b658f5e2725af53a637e829a6155feeb87b746f9e7e7325247bfb9292af9fd",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_UNSEL_INVALID_E/0/stderr.bin",
+          "sha256": "8800e1ad21b3b3bf4e30fcd61ae47d4e07d7aff555056e973a2ce45f3c6ff758",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "BEGIN UNSEL_INVALID_E",
+        "BEFORE UNSEL_INVALID_E",
+        "SUPPLY UNSEL_INVALID_E COUNT=1 ORDER=1"
+      ],
+      "historical_3_0_0_trace": [
+        "BEGIN UNSEL_INVALID_E",
+        "BEFORE UNSEL_INVALID_E",
+        "SUPPLY UNSEL_INVALID_E COUNT=1 ORDER=1"
+      ],
+      "native_diagnostic": [
+        15,
+        "STRFORM関数:文字列\"L\\@ZZSFCOND()?{ZZSFGOOD()}#{1+}\\@R\"の展開エラー:式が異常です"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "85090d7cab4af23d7c3d864a621c1d104fa6c56d2973ca21a78df6ad06139f1f",
+      "candidate_stderr_sha256": "24f30d19922eff4828c5d4464ca33b2e5c73948e35ff4434bd63f6233bd8156d"
+    },
+    "STRFORM_INTERP_20261116_UNSEL_INVALID_M": {
+      "scope": "UNSEL_INVALID_M",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2639",
+          "statements": [
+            [
+              15,
+              "STRFORM ZZSFTEMPLATE()"
+            ]
+          ]
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "difference_observed",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/MAIN.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/3b2abfabe28af70dd2899852974f92e32f766935adb12c5c706048bb586220b6/MAIN.ERB",
+          "sha256": "3b2abfabe28af70dd2899852974f92e32f766935adb12c5c706048bb586220b6"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_UNSEL_INVALID_M/0/native.log",
+          "sha256": "f79841409ffc4001e4c91caa8ef40b979575fb1a16b84f4175d9befdc225b6fc",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_UNSEL_INVALID_M/0/stdout.bin",
+          "sha256": "93f5855a6d34d54d98b0cf3030723cca89351c69e05162d6c745cf4bd26c412d",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/STRFORM_INTERP_20261116_UNSEL_INVALID_M/0/stderr.bin",
+          "sha256": "8800e1ad21b3b3bf4e30fcd61ae47d4e07d7aff555056e973a2ce45f3c6ff758",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "BEGIN UNSEL_INVALID_M",
+        "BEFORE UNSEL_INVALID_M",
+        "SUPPLY UNSEL_INVALID_M COUNT=1 ORDER=1"
+      ],
+      "historical_3_0_0_trace": [
+        "BEGIN UNSEL_INVALID_M",
+        "BEFORE UNSEL_INVALID_M",
+        "SUPPLY UNSEL_INVALID_M COUNT=1 ORDER=1"
+      ],
+      "native_diagnostic": [
+        15,
+        "STRFORM関数:文字列\"L\\@ZZSFCOND()?{ZZSFGOOD()}#{1+}\\@R\"の展開エラー:式が異常です"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "b3c27fb4813c44497488f2b0f0f70af7c92f073bc4f1dc77a56923344549367e",
+      "candidate_stderr_sha256": "24f30d19922eff4828c5d4464ca33b2e5c73948e35ff4434bd63f6233bd8156d"
+    }
+  }
+}

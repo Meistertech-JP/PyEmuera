@@ -1,0 +1,47 @@
+{
+  "scope": "Native prefix, stopping line, diagnostic and post-error character count. The debugger replay was ended by the isolated launcher after observing the count.",
+  "cases": [
+    {
+      "case_id": "ADDCHARA_NOARGS_20261113",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA0.CSV": "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7",
+        "csv/CHARA10.CSV": "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5",
+        "csv/CHARA20.CSV": "03f288443413702a3f013c6b281ad15994557e04f326e10763cbd5ce3600e489",
+        "ERB/SEARCHBOUND01.ERB": "54fa8ba6eef05a535f80ecca65cc3b7e8532e940761ab2c8c7330e3f2aeb263c"
+      },
+      "native_log_sha256": "11a8a246f527527fe7b6d5d9bed1dc3aebfeea7c14cacf7e5f4720bb5c3d5f4e",
+      "public_stderr_sha256": "b8060f5b2e91fae5b8676a71e5fef0b0fedbb267b9755e96950839bed0640907",
+      "post_error_debugger": {
+        "sha256": "4e91060be2999bafc2e9c9cb7161312d15a471d7f3fcf8a2872be61b78feb909",
+        "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "arguments": [
+          "-Debug"
+        ],
+        "isolated_desktop": true,
+        "process_outcome": "forced_termination"
+      }
+    },
+    {
+      "case_id": "ADDCHARA_UNKNOWN_CSV_20261113",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA0.CSV": "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7",
+        "csv/CHARA10.CSV": "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5",
+        "csv/CHARA20.CSV": "03f288443413702a3f013c6b281ad15994557e04f326e10763cbd5ce3600e489",
+        "ERB/SEARCHBOUND01.ERB": "ec1de48427d00c8c168db281ec07394455c73251139b278b7555300f313bcea7"
+      },
+      "native_log_sha256": "ef746464d60e0eb362e614f342dfb44bcc5d59c1d0baa1347b742bc33d507a93",
+      "public_stderr_sha256": "ee18d216c5a935f192111cf4813ce12bd450f17cb4e93413bb05314d6f63e36e",
+      "post_error_debugger": {
+        "sha256": "47e2f00c1e6c4fe112a2bdc62eda5d866abbc7fe4e0b29b55b02bcb069d0a6f2",
+        "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "arguments": [
+          "-Debug"
+        ],
+        "isolated_desktop": true,
+        "process_outcome": "forced_termination"
+      }
+    }
+  ]
+}

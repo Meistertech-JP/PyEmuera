@@ -1,0 +1,20 @@
+{
+  "case_id": "FUNCTION_OPPOSITE_RETURN_STRING",
+  "targets": [
+    {
+      "kind": "declaration",
+      "name": "#FUNCTION"
+    }
+  ],
+  "fixture_sha256": "7d35da5df1368f7fa4b18b5e015627c456a68f8923faa511c4f619c8d15bc769",
+  "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "public_pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+  "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+  "native_runs": 2,
+  "public_pyz_runs": 1,
+  "isolated_native_desktops": true,
+  "synthetic_keyboard_events_sent": false,
+  "verdict": "different_scoped",
+  "comparison_path": "FUNCTION_OPPOSITE_RETURN_STRING/COMPARISON.json",
+  "comparison_sha256": "4d8b0cb39a737d28e98de658c3d58c7a53eb59cc2df3225f3374e3ce17fe34ef"
+}

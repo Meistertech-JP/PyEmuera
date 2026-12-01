@@ -1,0 +1,279 @@
+{
+  "schema": "pyemuera-survey-strfind-range-v1",
+  "evidence_root": "command-coverage-20261111/evidence/strfind-range-20261113-129",
+  "paired_evidence": {
+    "member": "paired.json",
+    "sha256": "e6dbb60dc386c8c8f240c7826de2a7cd91c454ba387e856d85c3698af9e007f1",
+    "source_evidence": "paired.json"
+  },
+  "config": {
+    "member": "emuera.config",
+    "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "source_evidence": "FNEG/native-01/emuera.config"
+  },
+  "case_count": 4,
+  "native_observations": {
+    "runs_per_case": 2,
+    "post_launch_wait_seconds": 5,
+    "process_alive_after_wait": true,
+    "natural_exit_observed": false,
+    "cleanup_terminated_process": true,
+    "limits": [
+      "Native logs are retained observations from two runs per case. The processes remained alive after five seconds and were terminated during evidence cleanup, so native natural return is not established.",
+      "Only four fixed inputs are covered: STRFIND or STRFINDU over abc searching for a, with start index -1 or 4.",
+      "The test establishes CLI natural return for the selected PyEmuera pyz and exact full game-log agreement for these fixtures. It does not characterize other strings, indices, Unicode behavior, evaluation side effects, or native termination behavior."
+    ]
+  },
+  "cases": [
+    {
+      "case_key": "FNEG",
+      "case_id": "SEARCHRANGE_FNEG",
+      "description": "STRFIND negative start",
+      "function": "STRFIND",
+      "comparison": {
+        "member": "comparison/FNEG.json",
+        "sha256": "6d3b2a15125573f1e80cdfa636ed0b068b8e90d3bf8dc95bc442a064ab2371a3",
+        "source_evidence": "FNEG/COMPARISON.json"
+      },
+      "fixture": {
+        "member": "ERB/FNEG/SEARCHBOUND01.ERB",
+        "sha256": "33631b2ba79e4694913ff98fcfd55f47d5ecc3eef4edd83269639c2d4f98b995",
+        "source_evidence": "FNEG/native-01/ERB/SEARCHBOUND01.ERB"
+      },
+      "native_runs": [
+        {
+          "run_id": "native-01",
+          "member": "native/FNEG/native-01.log",
+          "sha256": "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b",
+          "source_evidence": "FNEG/native-01/emuera.log"
+        },
+        {
+          "run_id": "native-02",
+          "member": "native/FNEG/native-02.log",
+          "sha256": "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b",
+          "source_evidence": "FNEG/native-02/emuera.log"
+        }
+      ],
+      "native_log_sha256": "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b",
+      "paired_candidate": {
+        "pyz_sha256": "8b9e19ac552d7bcc62a396da8cc953a442c730056976b11eb508bc88ffa397f2",
+        "exit": 0,
+        "matches_native": true
+      },
+      "paired_public": {
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "matches_native": false
+      },
+      "limits": [
+        "The native process was still alive after five seconds and was terminated during evidence cleanup, so its natural exit code is unknown.",
+        "The fixture covers only the recorded abc/a search with start index -1 or 4 for this case."
+      ]
+    },
+    {
+      "case_key": "FOVER",
+      "case_id": "SEARCHRANGE_FOVER",
+      "description": "STRFIND start past end",
+      "function": "STRFIND",
+      "comparison": {
+        "member": "comparison/FOVER.json",
+        "sha256": "aaf380b6187d1c3934d4737585939ad77027f11a2551efec94e1e0c3fc56dc3a",
+        "source_evidence": "FOVER/COMPARISON.json"
+      },
+      "fixture": {
+        "member": "ERB/FOVER/SEARCHBOUND01.ERB",
+        "sha256": "6fc21ff0f6561c36dad9cc19b15f35fd91c79d0b3750fddbbcd648dfde3d9f37",
+        "source_evidence": "FOVER/native-01/ERB/SEARCHBOUND01.ERB"
+      },
+      "native_runs": [
+        {
+          "run_id": "native-01",
+          "member": "native/FOVER/native-01.log",
+          "sha256": "e79f12eb21089722764fb67c0d9c18928254b099624d75cd4ab9146fb2c547db",
+          "source_evidence": "FOVER/native-01/emuera.log"
+        },
+        {
+          "run_id": "native-02",
+          "member": "native/FOVER/native-02.log",
+          "sha256": "e79f12eb21089722764fb67c0d9c18928254b099624d75cd4ab9146fb2c547db",
+          "source_evidence": "FOVER/native-02/emuera.log"
+        }
+      ],
+      "native_log_sha256": "e79f12eb21089722764fb67c0d9c18928254b099624d75cd4ab9146fb2c547db",
+      "paired_candidate": {
+        "pyz_sha256": "8b9e19ac552d7bcc62a396da8cc953a442c730056976b11eb508bc88ffa397f2",
+        "exit": 0,
+        "matches_native": true
+      },
+      "paired_public": {
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "matches_native": true
+      },
+      "limits": [
+        "The native process was still alive after five seconds and was terminated during evidence cleanup, so its natural exit code is unknown.",
+        "The fixture covers only the recorded abc/a search with start index -1 or 4 for this case."
+      ]
+    },
+    {
+      "case_key": "UNEG",
+      "case_id": "SEARCHRANGE_UNEG",
+      "description": "STRFINDU negative start",
+      "function": "STRFINDU",
+      "comparison": {
+        "member": "comparison/UNEG.json",
+        "sha256": "bf58058d09e5c0ba9155e6c180afcb7357c800043879ff662893d2282d5cc0d1",
+        "source_evidence": "UNEG/COMPARISON.json"
+      },
+      "fixture": {
+        "member": "ERB/UNEG/SEARCHBOUND01.ERB",
+        "sha256": "9e94e5dd92142a901c8845d51229643f687845d7598403f7832552f4c6150e55",
+        "source_evidence": "UNEG/native-01/ERB/SEARCHBOUND01.ERB"
+      },
+      "native_runs": [
+        {
+          "run_id": "native-01",
+          "member": "native/UNEG/native-01.log",
+          "sha256": "e79f12eb21089722764fb67c0d9c18928254b099624d75cd4ab9146fb2c547db",
+          "source_evidence": "UNEG/native-01/emuera.log"
+        },
+        {
+          "run_id": "native-02",
+          "member": "native/UNEG/native-02.log",
+          "sha256": "e79f12eb21089722764fb67c0d9c18928254b099624d75cd4ab9146fb2c547db",
+          "source_evidence": "UNEG/native-02/emuera.log"
+        }
+      ],
+      "native_log_sha256": "e79f12eb21089722764fb67c0d9c18928254b099624d75cd4ab9146fb2c547db",
+      "paired_candidate": {
+        "pyz_sha256": "8b9e19ac552d7bcc62a396da8cc953a442c730056976b11eb508bc88ffa397f2",
+        "exit": 0,
+        "matches_native": true
+      },
+      "paired_public": {
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "matches_native": false
+      },
+      "limits": [
+        "The native process was still alive after five seconds and was terminated during evidence cleanup, so its natural exit code is unknown.",
+        "The fixture covers only the recorded abc/a search with start index -1 or 4 for this case."
+      ]
+    },
+    {
+      "case_key": "UOVER",
+      "case_id": "SEARCHRANGE_UOVER",
+      "description": "STRFINDU start past end",
+      "function": "STRFINDU",
+      "comparison": {
+        "member": "comparison/UOVER.json",
+        "sha256": "961c48596d9ad77081f1901026bad5aed7fc89813c4b6db7a40befc70d88c80f",
+        "source_evidence": "UOVER/COMPARISON.json"
+      },
+      "fixture": {
+        "member": "ERB/UOVER/SEARCHBOUND01.ERB",
+        "sha256": "5c107bbc38cf387c3221ee2313d8736eda8ae0c1f63bd688d7e55c6f2a550cc2",
+        "source_evidence": "UOVER/native-01/ERB/SEARCHBOUND01.ERB"
+      },
+      "native_runs": [
+        {
+          "run_id": "native-01",
+          "member": "native/UOVER/native-01.log",
+          "sha256": "e79f12eb21089722764fb67c0d9c18928254b099624d75cd4ab9146fb2c547db",
+          "source_evidence": "UOVER/native-01/emuera.log"
+        },
+        {
+          "run_id": "native-02",
+          "member": "native/UOVER/native-02.log",
+          "sha256": "e79f12eb21089722764fb67c0d9c18928254b099624d75cd4ab9146fb2c547db",
+          "source_evidence": "UOVER/native-02/emuera.log"
+        }
+      ],
+      "native_log_sha256": "e79f12eb21089722764fb67c0d9c18928254b099624d75cd4ab9146fb2c547db",
+      "paired_candidate": {
+        "pyz_sha256": "8b9e19ac552d7bcc62a396da8cc953a442c730056976b11eb508bc88ffa397f2",
+        "exit": 0,
+        "matches_native": true
+      },
+      "paired_public": {
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "matches_native": false
+      },
+      "limits": [
+        "The native process was still alive after five seconds and was terminated during evidence cleanup, so its natural exit code is unknown.",
+        "The fixture covers only the recorded abc/a search with start index -1 or 4 for this case."
+      ]
+    }
+  ],
+  "files": {
+    "comparison/FNEG.json": {
+      "size": 1063,
+      "sha256": "6d3b2a15125573f1e80cdfa636ed0b068b8e90d3bf8dc95bc442a064ab2371a3"
+    },
+    "comparison/FOVER.json": {
+      "size": 1063,
+      "sha256": "aaf380b6187d1c3934d4737585939ad77027f11a2551efec94e1e0c3fc56dc3a"
+    },
+    "comparison/UNEG.json": {
+      "size": 928,
+      "sha256": "bf58058d09e5c0ba9155e6c180afcb7357c800043879ff662893d2282d5cc0d1"
+    },
+    "comparison/UOVER.json": {
+      "size": 929,
+      "sha256": "961c48596d9ad77081f1901026bad5aed7fc89813c4b6db7a40befc70d88c80f"
+    },
+    "emuera.config": {
+      "size": 2164,
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+    },
+    "ERB/FNEG/SEARCHBOUND01.ERB": {
+      "size": 88,
+      "sha256": "33631b2ba79e4694913ff98fcfd55f47d5ecc3eef4edd83269639c2d4f98b995"
+    },
+    "ERB/FOVER/SEARCHBOUND01.ERB": {
+      "size": 87,
+      "sha256": "6fc21ff0f6561c36dad9cc19b15f35fd91c79d0b3750fddbbcd648dfde3d9f37"
+    },
+    "ERB/UNEG/SEARCHBOUND01.ERB": {
+      "size": 89,
+      "sha256": "9e94e5dd92142a901c8845d51229643f687845d7598403f7832552f4c6150e55"
+    },
+    "ERB/UOVER/SEARCHBOUND01.ERB": {
+      "size": 88,
+      "sha256": "5c107bbc38cf387c3221ee2313d8736eda8ae0c1f63bd688d7e55c6f2a550cc2"
+    },
+    "native/FNEG/native-01.log": {
+      "size": 66,
+      "sha256": "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b"
+    },
+    "native/FNEG/native-02.log": {
+      "size": 66,
+      "sha256": "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b"
+    },
+    "native/FOVER/native-01.log": {
+      "size": 68,
+      "sha256": "e79f12eb21089722764fb67c0d9c18928254b099624d75cd4ab9146fb2c547db"
+    },
+    "native/FOVER/native-02.log": {
+      "size": 68,
+      "sha256": "e79f12eb21089722764fb67c0d9c18928254b099624d75cd4ab9146fb2c547db"
+    },
+    "native/UNEG/native-01.log": {
+      "size": 68,
+      "sha256": "e79f12eb21089722764fb67c0d9c18928254b099624d75cd4ab9146fb2c547db"
+    },
+    "native/UNEG/native-02.log": {
+      "size": 68,
+      "sha256": "e79f12eb21089722764fb67c0d9c18928254b099624d75cd4ab9146fb2c547db"
+    },
+    "native/UOVER/native-01.log": {
+      "size": 68,
+      "sha256": "e79f12eb21089722764fb67c0d9c18928254b099624d75cd4ab9146fb2c547db"
+    },
+    "native/UOVER/native-02.log": {
+      "size": 68,
+      "sha256": "e79f12eb21089722764fb67c0d9c18928254b099624d75cd4ab9146fb2c547db"
+    },
+    "paired.json": {
+      "size": 4189,
+      "sha256": "e6dbb60dc386c8c8f240c7826de2a7cd91c454ba387e856d85c3698af9e007f1"
+    }
+  }
+}

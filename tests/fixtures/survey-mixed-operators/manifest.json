@@ -1,0 +1,149 @@
+{
+  "cases": [
+    {
+      "case_id": "OPISOLATED263_type-mixed-reached",
+      "archive_directory": "evidence/operator-isolated-slice-263-20261113/runs/type-mixed-reached",
+      "historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+        "ERB/REVIEW.ERB": "64120895d76789bb80fefa92dad2224363a66f8929bac3a55013397849caddee.erb",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93.erh"
+      },
+      "native_log": "30ec90701380304daaa1dbe51c08fa7223dc5e5d18acaa0fc66592dee1f7daeb.log"
+    },
+    {
+      "case_id": "OPRETRY267_ternary-mixed-reached",
+      "archive_directory": "evidence/operator-observer-retry-267-20261113/runs/ternary-mixed-reached",
+      "historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+        "ERB/REVIEW.ERB": "1ec50af948f83821b5ec96375cff5e66dfdb77f680aa374821e31e9942ea67b3.erb",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93.erh"
+      },
+      "native_log": "552c2853a8bdc6d1e4e6523b589b18538398dbd0982a76b8e2cfcd5aa4a982bb.log"
+    },
+    {
+      "case_id": "OPSEM272_mixed-nor-reached",
+      "archive_directory": "evidence/operator-remaining-semantic-272-20261113/runs/mixed-nor-reached",
+      "historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+        "ERB/REVIEW.ERB": "71d315046fc77cc7fdf06aa882d12c8140f057e8b8c2d16047336753e97ff49f.erb",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93.erh"
+      },
+      "native_log": "1e57381daa2bb957dad612769686f3f39186e7f185472678191367ce469db77f.log"
+    },
+    {
+      "case_id": "OPSEM272_mixed-nor-uncalled",
+      "archive_directory": "evidence/operator-remaining-semantic-272-20261113/runs/mixed-nor-uncalled",
+      "historical_verdict": "matched_scoped",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+        "ERB/REVIEW.ERB": "a3f93a576069e1577432f0b97703a139603ce9205610497b1aa642330a871b52.erb",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93.erh"
+      },
+      "native_log": "501497833caa2c124abe582ac3c809c8ef67985fa83f5b7089b33d5d6235c367.log"
+    },
+    {
+      "case_id": "OPSEM272_mixed-or-reached",
+      "archive_directory": "evidence/operator-remaining-semantic-272-20261113/runs/mixed-or-reached",
+      "historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+        "ERB/REVIEW.ERB": "236a6fa96bf180912e6346c3dc849ee6d2711fdc1d67a7d29553ab4e09bd29fe.erb",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93.erh"
+      },
+      "native_log": "7c962d3f61a2bbe13b4adc3117afdeb89fd989c18cfeff54a8bab57e8392c413.log"
+    },
+    {
+      "case_id": "OPSEM272_mixed-or-uncalled",
+      "archive_directory": "evidence/operator-remaining-semantic-272-20261113/runs/mixed-or-uncalled",
+      "historical_verdict": "matched_scoped",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+        "ERB/REVIEW.ERB": "0da1e9f2842930e1668ac372017810e7278792985655651096bb8c324866da08.erb",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93.erh"
+      },
+      "native_log": "3ef7e58a8cb8a6d2f55332fc5610484c6e8a8ea4fa2b759e96298c156670a7dd.log"
+    },
+    {
+      "case_id": "OPSEM272_mixed-ternary-false-reached",
+      "archive_directory": "evidence/operator-remaining-semantic-272-20261113/runs/mixed-ternary-false-reached",
+      "historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+        "ERB/REVIEW.ERB": "d1c9d611902fd2fc6d4d02c3a996c07e3a164905c4c9c2c65723048d2e100f53.erb",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93.erh"
+      },
+      "native_log": "7c60d15dfe2dd7b82a7241a91c1f4a2115a49579ac993a4eb164c18aafda3d4e.log"
+    },
+    {
+      "case_id": "OPISOLATED263_type-strstr-reached",
+      "archive_directory": "evidence/operator-isolated-slice-263-20261113/runs/type-strstr-reached",
+      "historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+        "ERB/REVIEW.ERB": "820a89fe4750ed39b4e77897b12da57dc3511919ada2fa9eea2f508cf7a7a652.erb",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93.erh"
+      },
+      "native_log": "23360fbe3ad0ab442462a9edf17d847bdfa1ad979dfa9df7bd2998d5b8393eab.log"
+    },
+    {
+      "case_id": "OPRETRY267_type-strstr-uncalled",
+      "archive_directory": "evidence/operator-observer-retry-267-20261113/runs/type-strstr-uncalled",
+      "historical_verdict": "matched_scoped",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+        "ERB/REVIEW.ERB": "35c0abe65096e8607932bc6fc6977373be7659e6a028f65492a15c83d3f98d1e.erb",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93.erh"
+      },
+      "native_log": "cf8037620b9c02c3831b0d8b6373878fbc0c3e89e5b5783867414702835ecca8.log"
+    },
+    {
+      "case_id": "OPISOLATED263_eager-left-fails",
+      "archive_directory": "evidence/operator-isolated-slice-263-20261113/runs/eager-left-fails",
+      "historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+        "ERB/REVIEW.ERB": "33c60b8f7effbaac9bcc3cce3929c437c679d207b8eda15a03490b2ac48a703c.erb",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93.erh"
+      },
+      "native_log": "a711330458a4c0f0de6ba2681f6fd28f2bc31369a43612d072dee6a6ed6edc4c.log",
+      "cli_error_code": "E_ARITH",
+      "caller_line": 15
+    },
+    {
+      "case_id": "OPISOLATED265_assignment-common-const",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+        "ERB/REVIEW.ERB": "933ead1477570f132bc1b976d5b1ca8441292e5169d2785404897c223e999cb8.erb",
+        "ERB/REVIEW.ERH": "a6256c0fa106838651fd76cf92a159745f6ba38317b969440fd212604552c4df.erh"
+      },
+      "native_log": "5dfdd505d9014648b625239f03471dce53bc780d44742a309bf5d791da034328.log",
+      "historical_verdict": "different_scoped",
+      "archive_directory": "evidence/operator-isolated-slice-265-20261113/runs/assignment-common-const"
+    },
+    {
+      "case_id": "OPISOLATED265_compound-string-trailing",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+        "ERB/REVIEW.ERB": "cc0a83b9882de0a938bd74098bca18dc9096e7b4aea9f9f35730e70d760057f1.erb",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93.erh"
+      },
+      "native_log": "221787a5219a588bc5d7dcffd0c0d216f88366619bf62eca9dbd38843702fd55.log",
+      "historical_verdict": "different_scoped",
+      "archive_directory": "evidence/operator-isolated-slice-265-20261113/runs/compound-string-trailing"
+    },
+    {
+      "case_id": "OPISOLATED265_compound-trailing-comma",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+        "ERB/REVIEW.ERB": "3996183c05d324b4c767c6d19d0e9d97c714725eb4075c4eaa6b758c276e33a0.erb",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93.erh"
+      },
+      "native_log": "bf5201ce38858205d809a9fd9e6cfd3032199ec23ce905f26b232245cca62675.log",
+      "historical_verdict": "different_scoped",
+      "archive_directory": "evidence/operator-isolated-slice-265-20261113/runs/compound-trailing-comma"
+    }
+  ]
+}

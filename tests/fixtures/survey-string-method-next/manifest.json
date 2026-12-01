@@ -1,0 +1,372 @@
+{
+  "families": {
+    "STRCOUNT_normal": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/MAIN.ERB": "11870b5423956e8a4b9717d3edaced59daddfa6b28ca5cdc4f22f3b44db6fa24"
+      },
+      "native_sha256": "ab19179373e3992127e86f0955ce2b33fa91f47c8a59fa98e8a28be0865adc4e",
+      "native_sources": [
+        "evidence/string-method-next-execution-20261116/runs/STRCOUNT_normal/native-01/emuera.log",
+        "evidence/string-method-next-execution-20261116/runs/STRCOUNT_normal/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "STRING_METHOD_NEXT_20261116_STRCOUNT_EMPTY",
+          "marker": "STRCOUNT_EMPTY",
+          "spans": [
+            [
+              39,
+              123
+            ],
+            [
+              155,
+              246
+            ],
+            [
+              246,
+              338
+            ],
+            [
+              338,
+              417
+            ]
+          ],
+          "line": null,
+          "diagnostic": null,
+          "exit": 0
+        },
+        {
+          "case_id": "STRING_METHOD_NEXT_20261116_STRCOUNT_NO_MATCH",
+          "marker": "STRCOUNT_NO_MATCH",
+          "spans": [
+            [
+              449,
+              538
+            ],
+            [
+              570,
+              664
+            ],
+            [
+              664,
+              759
+            ],
+            [
+              759,
+              841
+            ]
+          ],
+          "line": null,
+          "diagnostic": null,
+          "exit": 0
+        },
+        {
+          "case_id": "STRING_METHOD_NEXT_20261116_STRCOUNT_REPEATED",
+          "marker": "STRCOUNT_REPEATED",
+          "spans": [
+            [
+              873,
+              962
+            ],
+            [
+              994,
+              1088
+            ],
+            [
+              1088,
+              1183
+            ],
+            [
+              1183,
+              1265
+            ]
+          ],
+          "line": null,
+          "diagnostic": null,
+          "exit": 0
+        }
+      ]
+    },
+    "TOINT_normal": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/MAIN.ERB": "0e86681dd531dca0a8b21c1f541da31cd9dfa1ae3ad12090c82350e193515fb9"
+      },
+      "native_sha256": "4f28d5313dafe39f10f26329b6956539c8d7fb6a93cd29ff2b2146568d484649",
+      "native_sources": [
+        "evidence/string-method-next-execution-20261116/runs/TOINT_normal/native-01/emuera.log",
+        "evidence/string-method-next-execution-20261116/runs/TOINT_normal/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "STRING_METHOD_NEXT_20261116_TOINT_EXPONENT",
+          "marker": "TOINT_EXPONENT",
+          "spans": [
+            [
+              1266,
+              1350
+            ],
+            [
+              1382,
+              1473
+            ],
+            [
+              1473,
+              1553
+            ]
+          ],
+          "line": null,
+          "diagnostic": null,
+          "exit": 0
+        }
+      ]
+    },
+    "TOINT_overflow": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/MAIN.ERB": "d614e6e1f0f1e58c76049dfd670da46aa45dcde6d34946458ebbbf1b30404498"
+      },
+      "native_sha256": "3ed5303c5ffbd33d509f8e6aa459eee238e1cd5ca406acc7791654ea7454bc54",
+      "native_sources": [
+        "evidence/string-method-next-execution-20261116/runs/TOINT_overflow/native-01/emuera.log",
+        "evidence/string-method-next-execution-20261116/runs/TOINT_overflow/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "STRING_METHOD_NEXT_20261116_TOINT_I64_OVERFLOW",
+          "marker": "TOINT_I64_OVERFLOW",
+          "spans": [
+            [
+              38,
+              128
+            ],
+            [
+              160,
+              255
+            ]
+          ],
+          "line": 11,
+          "diagnostic": "\"9223372036854775808\"は64ビット符号付き整数の範囲を超えています",
+          "exit": 1
+        }
+      ]
+    },
+    "ISNUMERIC_overflow": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/MAIN.ERB": "d9330f19fcdacc340ae0b4675ffe887316fbc70413419061f39e9dfbda455be7"
+      },
+      "native_sha256": "3cc7578bb20e1468f2252a3debf7a4bc97d270b9a9945463872a3431dcfac1d9",
+      "native_sources": [
+        "evidence/string-method-next-execution-20261116/runs/ISNUMERIC_overflow/native-01/emuera.log",
+        "evidence/string-method-next-execution-20261116/runs/ISNUMERIC_overflow/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "STRING_METHOD_NEXT_20261116_ISNUMERIC_I64_OVERFLOW",
+          "marker": "ISNUMERIC_I64_OVERFLOW",
+          "spans": [
+            [
+              42,
+              136
+            ],
+            [
+              168,
+              267
+            ]
+          ],
+          "line": 11,
+          "diagnostic": "\"9223372036854775808\"は64ビット符号付き整数の範囲を超えています",
+          "exit": 1
+        }
+      ]
+    },
+    "REPLACE_compile_vs_helper_fault": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/MAIN.ERB": "5566e7c46d2f2de14b546fa9c840c096253e5fde7ba36eac351c7a33bc906de2"
+      },
+      "native_sha256": "2a7d58ff39f4b13898c38afd0ac425e726d6aa1efbacbf4a4f5a979940588a9a",
+      "native_sources": [
+        "evidence/string-method-next-execution-20261116/runs/REPLACE_compile_vs_helper_fault/native-01/emuera.log",
+        "evidence/string-method-next-execution-20261116/runs/REPLACE_compile_vs_helper_fault/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "STRING_METHOD_NEXT_20261116_REPLACE_BAD_REGEX_REPL_FAULT",
+          "marker": "REPLACE_BAD_REGEX_REPL_FAULT",
+          "spans": [
+            [
+              55,
+              155
+            ],
+            [
+              187,
+              292
+            ],
+            [
+              292,
+              398
+            ]
+          ],
+          "line": 11,
+          "diagnostic": "第２引数が正規表現として不正です：解析中 \"[\" - 未終了の [] セットです。",
+          "exit": 1
+        }
+      ]
+    },
+    "STRJOIN_NEGATIVE_COUNT": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/MAIN.ERB": "163ebe634b9ec3f4e14438e65c7e5981be95e3cd6a8d2b2effb682979acaa120"
+      },
+      "native_sha256": "d68508e669a65fc653782b97665b7f397a70eebae9f79b8a8828624131051fcb",
+      "native_sources": [
+        "evidence/string-method-next-execution-20261116/runs/STRJOIN_NEGATIVE_COUNT/native-01/emuera.log",
+        "evidence/string-method-next-execution-20261116/runs/STRJOIN_NEGATIVE_COUNT/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "STRING_METHOD_NEXT_20261116_STRJOIN_NEGATIVE_COUNT",
+          "marker": "STRJOIN_NEGATIVE_COUNT",
+          "spans": [
+            [
+              46,
+              140
+            ],
+            [
+              172,
+              271
+            ],
+            [
+              271,
+              371
+            ],
+            [
+              371,
+              472
+            ]
+          ],
+          "line": 14,
+          "diagnostic": "STRJOINの第4引数(-1)が負の値になっています",
+          "exit": 1
+        }
+      ]
+    },
+    "STRJOIN_NEGATIVE_START": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/MAIN.ERB": "b04b6e338c6902afb6094db6f0c89e946f39f124fa2b01658e6cb811a1e5dd23"
+      },
+      "native_sha256": "716868dc4419ebc51a9133a9190093dcf41de19f4fb43f43801fbd31e94b6a56",
+      "native_sources": [
+        "evidence/string-method-next-execution-20261116/runs/STRJOIN_NEGATIVE_START/native-01/emuera.log",
+        "evidence/string-method-next-execution-20261116/runs/STRJOIN_NEGATIVE_START/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "STRING_METHOD_NEXT_20261116_STRJOIN_NEGATIVE_START",
+          "marker": "STRJOIN_NEGATIVE_START",
+          "spans": [
+            [
+              46,
+              140
+            ],
+            [
+              172,
+              271
+            ],
+            [
+              271,
+              371
+            ],
+            [
+              371,
+              472
+            ]
+          ],
+          "line": 14,
+          "diagnostic": "STRJOIN命令の第2引数(-1)は配列JJの範囲外です",
+          "exit": 1
+        }
+      ]
+    },
+    "STRJOIN_START_SIZE_PLUS1": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/MAIN.ERB": "91c233c6472e9c7987464b20bbdf889ba1eabc0292b40af6ba64fabb56525ead"
+      },
+      "native_sha256": "607f4e0dda383b3956a940e6c5fccbc5647f915220050dcce97c450c33c4ccaf",
+      "native_sources": [
+        "evidence/string-method-next-execution-20261116/runs/STRJOIN_START_SIZE_PLUS1/native-01/emuera.log",
+        "evidence/string-method-next-execution-20261116/runs/STRJOIN_START_SIZE_PLUS1/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "STRING_METHOD_NEXT_20261116_STRJOIN_START_SIZE_PLUS1",
+          "marker": "STRJOIN_START_SIZE_PLUS1",
+          "spans": [
+            [
+              48,
+              144
+            ],
+            [
+              176,
+              277
+            ],
+            [
+              277,
+              379
+            ],
+            [
+              379,
+              482
+            ]
+          ],
+          "line": 14,
+          "diagnostic": "STRJOIN命令の第2引数(5)は配列JJの範囲外です",
+          "exit": 1
+        }
+      ]
+    },
+    "STRJOIN_END_SIZE_PLUS1": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/MAIN.ERB": "3239378c7bf9c5c81aac3787b7ba9f2352b09eab2f0fcbba773927191acd81d8"
+      },
+      "native_sha256": "5ec5c25d6283d081ac5a35aab9ce9314d96a7b87bc1081d7851e05331148cdd1",
+      "native_sources": [
+        "evidence/string-method-next-execution-20261116/runs/STRJOIN_END_SIZE_PLUS1/native-01/emuera.log",
+        "evidence/string-method-next-execution-20261116/runs/STRJOIN_END_SIZE_PLUS1/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "STRING_METHOD_NEXT_20261116_STRJOIN_END_SIZE_PLUS1",
+          "marker": "STRJOIN_END_SIZE_PLUS1",
+          "spans": [
+            [
+              46,
+              140
+            ],
+            [
+              172,
+              271
+            ],
+            [
+              271,
+              371
+            ],
+            [
+              371,
+              472
+            ]
+          ],
+          "line": 14,
+          "diagnostic": "STRJOIN命令の第3引数(5)は配列JJの範囲外です",
+          "exit": 1
+        }
+      ]
+    }
+  }
+}

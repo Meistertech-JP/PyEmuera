@@ -1,0 +1,151 @@
+{
+  "scope": "Two array range faults in expression and method forms. No observations after the stop.",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "survey_sha256": "0cb00c78882f3a8b6496ce81fdb9deff775babb05ed7e6630297373704a5962c",
+  "cases": {
+    "ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115": {
+      "requirement_scope": "REQ1679",
+      "bounds": "0,5",
+      "statement": "PRINTFORML VALUE MAXARRAY_END_OVERRUN VALUE={MAXARRAY(ZZKEY,0,5)}",
+      "stop_line": 16,
+      "native_log_sha256": "7252fdfa5c640bf2d900eaca899d0cd1709ab29309f6eeec424cd3d469dd9f49",
+      "native_and_candidate_before": "BEFORE MAXARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+      "diagnostic": "ERB/SEARCHBOUND01.ERB:16: E_INDEX: MAXARRAY命令の第3引数(5)は配列ZZKEYの範囲外です",
+      "historical_cli_artifact": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115/stderr.bin",
+      "candidate_stdout_sha256": "0e4a2c74c17cec32b42ac7fc1147d55e91cbbe58a7de76797d1763f3b78d46ba",
+      "candidate_stderr_sha256": "234f28a32d254f9444669829f3a04615bfbbdfaa06d3e4007e3435bd33b5b15a"
+    },
+    "ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115": {
+      "requirement_scope": "REQ1679",
+      "bounds": "-1,4",
+      "statement": "PRINTFORML VALUE MAXARRAY_NEGATIVE_START VALUE={MAXARRAY(ZZKEY,-1,4)}",
+      "stop_line": 16,
+      "native_log_sha256": "d0fdf74acdf558da38196e68eb1066ef9ff861a545b04b8690260d33ac70a485",
+      "native_and_candidate_before": "BEFORE MAXARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+      "diagnostic": "ERB/SEARCHBOUND01.ERB:16: E_INDEX: MAXARRAY命令の第2引数(-1)は配列ZZKEYの範囲外です",
+      "historical_cli_artifact": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115/stderr.bin",
+      "candidate_stdout_sha256": "6433d14c952953a13f175ec6bb07fc41f71affb47d96204e8bbb0b212a21d749",
+      "candidate_stderr_sha256": "1883c0001a889f2d15b9ffe7f9e6798d8f0b5dcba94dd6e2f2ed439f491c8cc7"
+    },
+    "ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115": {
+      "requirement_scope": "REQ1689",
+      "bounds": "0,5",
+      "statement": "PRINTFORML VALUE MINARRAY_END_OVERRUN VALUE={MINARRAY(ZZKEY,0,5)}",
+      "stop_line": 16,
+      "native_log_sha256": "abdc9432f68ffccf5b6b2a1f383ca75563583fd431ea52e790f4b2288e6c84c3",
+      "native_and_candidate_before": "BEFORE MINARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+      "diagnostic": "ERB/SEARCHBOUND01.ERB:16: E_INDEX: MINARRAY命令の第3引数(5)は配列ZZKEYの範囲外です",
+      "historical_cli_artifact": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115/stderr.bin",
+      "candidate_stdout_sha256": "7c7450f4ae5740afe796de4e2d89c20469640f83919973279c2ccd5e0ef00866",
+      "candidate_stderr_sha256": "92f9d81b1cd90d654813af9b0eef0a12242cfbbc0f429c042d33606193f5938c"
+    },
+    "ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115": {
+      "requirement_scope": "REQ1689",
+      "bounds": "-1,4",
+      "statement": "PRINTFORML VALUE MINARRAY_NEGATIVE_START VALUE={MINARRAY(ZZKEY,-1,4)}",
+      "stop_line": 16,
+      "native_log_sha256": "39d4f45c57518b000aa52268f18210c13e6aa462aba5759082f8827a2d113428",
+      "native_and_candidate_before": "BEFORE MINARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+      "diagnostic": "ERB/SEARCHBOUND01.ERB:16: E_INDEX: MINARRAY命令の第2引数(-1)は配列ZZKEYの範囲外です",
+      "historical_cli_artifact": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115/stderr.bin",
+      "candidate_stdout_sha256": "d8edb1107e447d26324ffffd28eba8b0bb542e9f85a80d8463ff8ae5af265d5a",
+      "candidate_stderr_sha256": "4c092d90b158bb34017efe5eb4bf7568820561ffdb734906e834df6a0cec1e51"
+    },
+    "ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115": {
+      "requirement_scope": "REQ1644",
+      "bounds": "0,5",
+      "statement": "PRINTFORML VALUE SUMARRAY_END_OVERRUN VALUE={SUMARRAY(ZZKEY,0,5)}",
+      "stop_line": 16,
+      "native_log_sha256": "d9a5fa5f72882b5b18d0d39e4a70181dd4ef7a838d8199d606fb9ca8768adab9",
+      "native_and_candidate_before": "BEFORE SUMARRAY_END_OVERRUN SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+      "diagnostic": "ERB/SEARCHBOUND01.ERB:16: E_INDEX: SUMARRAY命令の第3引数(5)は配列ZZKEYの範囲外です",
+      "historical_cli_artifact": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115/stderr.bin",
+      "candidate_stdout_sha256": "37ed333fe7e66db62a51d45b9163614325b2d4c6659ed94f6cae7f003f0c773b",
+      "candidate_stderr_sha256": "53b5f85d321700720e72f6c1de94cd38b732fc11739d5c9c9043fc5f05cc7e9d"
+    },
+    "ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115": {
+      "requirement_scope": "REQ1644",
+      "bounds": "-1,4",
+      "statement": "PRINTFORML VALUE SUMARRAY_NEGATIVE_START VALUE={SUMARRAY(ZZKEY,-1,4)}",
+      "stop_line": 16,
+      "native_log_sha256": "742061a5cbead7ab26ff3ff94e645629291ace572e74e96c3ffdb348ea0c4674",
+      "native_and_candidate_before": "BEFORE SUMARRAY_NEGATIVE_START SIZE=4 RESULT=777 RESULTS=[SENTINEL]",
+      "diagnostic": "ERB/SEARCHBOUND01.ERB:16: E_INDEX: SUMARRAY命令の第2引数(-1)は配列ZZKEYの範囲外です",
+      "historical_cli_artifact": "evidence/aggregate-find-original-historical/ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115/stderr.bin",
+      "candidate_stdout_sha256": "68f4b33c0c6c1cacb5f471021514b629a067779e1dab2add828332f7b28ad1cd",
+      "candidate_stderr_sha256": "ecbe038cc4b1ccf3064ff82e623c0dd95cc42536659aed43fc932e7153d9e0c8"
+    },
+    "AGGMETHOD_SUMARRAY_NEGATIVE_START_20261116": {
+      "requirement_scope": "REQ2419",
+      "bounds": "-1,4",
+      "statement": "SUMARRAY ZZKEY,-1,4",
+      "stop_line": 19,
+      "native_log_sha256": "a7ee4607ac9cd1eb4da725d4d4e69f9494c1ba16914104ddefc9601f8c0d2b2d",
+      "native_and_candidate_before": "BEFORE SUMARRAY_NEGATIVE_START SIZE=4 DATA=5,2,8,9 COUNT=0 ORDER=0 C=3 E=0 RESULT=777 RESULTS=[SENTINEL]",
+      "diagnostic": "ERB/CASE.ERB:19: E_INDEX: SUMARRAY命令の第2引数(-1)は配列ZZKEYの範囲外です",
+      "historical_cli_artifact": "evidence/selected-51-20261117/assets/B011/public-01/raw.bin",
+      "candidate_stdout_sha256": "485721193f1baa2ca5d752292fc541b7f7c7a43a8b93ee800664123378415f50",
+      "candidate_stderr_sha256": "52dd89b0c240113bc6b0c9ad9a19295c9d64fffcf9b1753bb7b1cde979444863"
+    },
+    "AGGMETHOD_SUMARRAY_END_OVERRUN_20261116": {
+      "requirement_scope": "REQ2419",
+      "bounds": "0,5",
+      "statement": "SUMARRAY ZZKEY,0,5",
+      "stop_line": 19,
+      "native_log_sha256": "729538ef43682a4e119878ebf2a8dd2ba6d36a2098b20fa0a2514f2339c44a73",
+      "native_and_candidate_before": "BEFORE SUMARRAY_END_OVERRUN SIZE=4 DATA=5,2,8,9 COUNT=0 ORDER=0 C=3 E=0 RESULT=777 RESULTS=[SENTINEL]",
+      "diagnostic": "ERB/CASE.ERB:19: E_INDEX: SUMARRAY命令の第3引数(5)は配列ZZKEYの範囲外です",
+      "historical_cli_artifact": "evidence/selected-51-20261117/assets/B009/public-01/raw.bin",
+      "candidate_stdout_sha256": "1ea8093aea698d7bc2512fd1b1aaca2169ca322ead11374b25321d92b4cad7be",
+      "candidate_stderr_sha256": "ca2d33cad8ea3efd5517ed24b757306eaa2253ee54287b9da0afbfc243ed83a0"
+    },
+    "AGGMETHOD_MAXARRAY_NEGATIVE_START_20261116": {
+      "requirement_scope": "REQ2454",
+      "bounds": "-1,4",
+      "statement": "MAXARRAY ZZKEY,-1,4",
+      "stop_line": 19,
+      "native_log_sha256": "11c99949fc5245a1db4e8afc9f8999324490cde4411c4748193be4128f59a143",
+      "native_and_candidate_before": "BEFORE MAXARRAY_NEGATIVE_START SIZE=4 DATA=5,2,8,9 COUNT=0 ORDER=0 C=3 E=0 RESULT=777 RESULTS=[SENTINEL]",
+      "diagnostic": "ERB/CASE.ERB:19: E_INDEX: MAXARRAY命令の第2引数(-1)は配列ZZKEYの範囲外です",
+      "historical_cli_artifact": "evidence/selected-51-20261117/assets/B003/public-01/raw.bin",
+      "candidate_stdout_sha256": "6f81633d38a9613e7411182702607a9d56743e94679c065cfe3e3fad193ce1d2",
+      "candidate_stderr_sha256": "c944acb9e95866822daead2445e3a1aa122d3700e80df473272537668b67d4be"
+    },
+    "AGGMETHOD_MAXARRAY_END_OVERRUN_20261116": {
+      "requirement_scope": "REQ2454",
+      "bounds": "0,5",
+      "statement": "MAXARRAY ZZKEY,0,5",
+      "stop_line": 19,
+      "native_log_sha256": "5527580851805376f86fe6b9fa9ee2a4cfaf8aefa669957b6542d9273b9e876e",
+      "native_and_candidate_before": "BEFORE MAXARRAY_END_OVERRUN SIZE=4 DATA=5,2,8,9 COUNT=0 ORDER=0 C=3 E=0 RESULT=777 RESULTS=[SENTINEL]",
+      "diagnostic": "ERB/CASE.ERB:19: E_INDEX: MAXARRAY命令の第3引数(5)は配列ZZKEYの範囲外です",
+      "historical_cli_artifact": "evidence/selected-51-20261117/assets/B001/public-01/raw.bin",
+      "candidate_stdout_sha256": "b8837ca79c405cc43f7bafa5a691e2bf3a1f26c61c7a8696bc88048197628a6e",
+      "candidate_stderr_sha256": "b957cfc30c95f20d69038c22621015c1416dfdf5ca0b0d9bce3d666c7cb53162"
+    },
+    "AGGMETHOD_MINARRAY_NEGATIVE_START_20261116": {
+      "requirement_scope": "REQ2464",
+      "bounds": "-1,4",
+      "statement": "MINARRAY ZZKEY,-1,4",
+      "stop_line": 19,
+      "native_log_sha256": "5f5a369cc9082dd0add9899e13f9b6ffe2d5192c9be352c0b1a5ea2ce48b2cd2",
+      "native_and_candidate_before": "BEFORE MINARRAY_NEGATIVE_START SIZE=4 DATA=5,2,8,9 COUNT=0 ORDER=0 C=3 E=0 RESULT=777 RESULTS=[SENTINEL]",
+      "diagnostic": "ERB/CASE.ERB:19: E_INDEX: MINARRAY命令の第2引数(-1)は配列ZZKEYの範囲外です",
+      "historical_cli_artifact": "evidence/selected-51-20261117/assets/B007/public-01/raw.bin",
+      "candidate_stdout_sha256": "8d5ba1b304aa6eec03162b2a654f0f1a9443a2076f7af9fbdc632b4797d73394",
+      "candidate_stderr_sha256": "06555ee45047a1487bbbef464b6ec30846cca20b44b3608a3d71958600086bce"
+    },
+    "AGGMETHOD_MINARRAY_END_OVERRUN_20261116": {
+      "requirement_scope": "REQ2464",
+      "bounds": "0,5",
+      "statement": "MINARRAY ZZKEY,0,5",
+      "stop_line": 19,
+      "native_log_sha256": "6cb2d65c998b220e3f7b65332229c6908c74b6761739a32243c37770fe256ca2",
+      "native_and_candidate_before": "BEFORE MINARRAY_END_OVERRUN SIZE=4 DATA=5,2,8,9 COUNT=0 ORDER=0 C=3 E=0 RESULT=777 RESULTS=[SENTINEL]",
+      "diagnostic": "ERB/CASE.ERB:19: E_INDEX: MINARRAY命令の第3引数(5)は配列ZZKEYの範囲外です",
+      "historical_cli_artifact": "evidence/selected-51-20261117/assets/B005/public-01/raw.bin",
+      "candidate_stdout_sha256": "067b991bd3a956aa022a33db682ec221be7a5c485a64edf99a0d0ba2add30062",
+      "candidate_stderr_sha256": "9cb3b2d6fd907ebfd89da547ad63bcbfc79b9aa70e6eae25db14b2f0b07518d8"
+    }
+  }
+}

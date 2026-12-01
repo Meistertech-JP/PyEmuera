@@ -1,0 +1,8 @@
+{
+  "engine": "baseline-3.1.0-pyz",
+  "case": "PARFORCE01",
+  "returncode": 1,
+  "fixture_sha256": "423A522B626FED7DE4BB6B86B465F6FE49CB36A000B70D24F00164AC5F903342",
+  "stdout": "Now Loading...\r\nBEFORE\r\n",
+  "stderr": "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.\r\nERB/PARFORCE01.ERB:3: E_ARGUMENT: FORCEKANA requires 0..3\r\n  at @SYSTEM_TITLE ERB/PARFORCE01.ERB:3\r\n"
+}

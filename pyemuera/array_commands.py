@@ -27,9 +27,13 @@ def expect(args, lo, hi, name):
         raise EraError(name + ' argument count', code='E_ARGUMENT')
 
 
+def _int32(value):
+    return ((integer(value) + (1 << 31)) & 0xffffffff) - (1 << 31)
+
+
 def _range(vm, ref, parts, startpos):
-    # Source evaluates end before start. Its reversed-range branch collapses
-    # both endpoints to end (it does not perform the intended swap).
+    # The shipped v24 VARSET evaluates end before start, then swaps reversed
+    # bounds (DoInstruction IL_0069..006d).
     end = (
         integer(vm.eval(parts[startpos + 1]))
         if len(parts) > startpos + 1 and parts[startpos + 1]
@@ -41,7 +45,7 @@ def _range(vm, ref, parts, startpos):
         else 0
     )
     if start > end:
-        start = end
+        start, end = end, start
     if not 0 <= start <= end <= ref.size():
         raise EraError('Array range outside bounds', code='E_INDEX')
     return start, end
@@ -55,7 +59,20 @@ def _set_variable(vm, arg):
     op = 'VARSET'
     p = split_args(arg)
     expect(p, 1, 4, op)
-    ref = vm.ref(p[0])
+    from .array_diagnostics import MissingElementIndices
+
+    try:
+        ref = vm.ref(p[0])
+    except MissingElementIndices:
+        destination = vm.expression_node(p[0])
+        if destination[2]:
+            raise
+        if len(p) > 2:
+            raise EraError(
+                f'対象となる変数{destination[1]}の要素を省略する場合には第3引数以降を設定できません',
+                code='E_ARGUMENT',
+            ) from None
+        ref = vm.ref_node(destination, allow_whole_array=True)
     var = ref.variable
     if var.readonly:
         raise EraError('VARSET read-only variable', code='E_READONLY')
@@ -106,9 +123,9 @@ def _set_character_range(vm, arg):
     """
     op = 'CVARSET'
     p = split_args(arg)
-    expect(p, 2, 5, op)
+    expect(p, 1, 5, op)
     descriptor = vm.ref_node(
-        parse(vm.program.expand(p[0])), allow_character_descriptor=True
+        parse(vm.program.expand(p[0])), allow_character_descriptor=True, allow_whole_array=True
     )
     var = descriptor.variable
     if not var.character or len(var.dims) > 1:
@@ -117,20 +134,27 @@ def _set_character_range(vm, arg):
         )
     if var.readonly:
         raise EraError('CVARSET read-only variable', code='E_READONLY')
-    key = vm.eval(p[1])
+    key = vm.eval_get_value(p[1]) if len(p) > 1 else 0
+    char_count = vm.data.character_count
+    start = 0
+    if len(p) > 3 and p[3]:
+        start = _int32(vm.eval(p[3]))
+        if not 0 <= start < char_count:
+            raise EraError(
+                f'命令CVARSETの第４引数({start})がキャラクタの範囲外です', code='E_INDEX'
+            )
+    end = _int32(vm.eval(p[4])) if len(p) > 4 and p[4] else char_count
+    if not 0 <= end <= char_count:
+        raise EraError(
+            f'命令CVARSETの第５引数({end})がキャラクタの範囲外です', code='E_INDEX'
+        )
+    if start > end:
+        start, end = end, start
     index = (
         vm.data.index_of(var.name, key)
         if isinstance(key, str) and var.dims
         else integer(key) if not isinstance(key, str) else 0
     )
-    start = integer(vm.eval(p[3])) if len(p) > 3 and p[3] else 0
-    end = integer(vm.eval(p[4])) if len(p) > 4 and p[4] else vm.data.character_count
-    if (
-        len(p) > 3 and p[3] and not 0 <= start < vm.data.character_count
-    ) or not 0 <= end <= vm.data.character_count:
-        raise EraError('Invalid character range', code='E_INDEX')
-    if start > end:
-        start = end
     value = vm.eval(p[2]) if len(p) > 2 and p[2] else '' if var.string else 0
     if isinstance(value, str) != var.string:
         raise EraError('CVARSET value type mismatch', code='E_TYPE')
@@ -179,7 +203,7 @@ def _split_into_array(vm, arg):
     return True
 
 
-def execute(vm, spec, arg):
+def execute(vm, spec, arg, *, direct=False):
     op = spec['name']
     if op == 'VARSET':
         return _set_variable(vm, arg)
@@ -202,11 +226,22 @@ def execute(vm, spec, arg):
         expect(p, 1, 1, op)
         name = p[0].strip()
         name = vm.eval(name) if name.startswith('"') else name
+        not_array = 'VARSIZE命令:第１引数に配列でない変数を指定することはできません'
+        # SP_VARSIZE rejects the RAND pseudo-variable even though v24 gives
+        # its token an array flag. This does not fetch a random value.
+        if not direct and name.upper() == 'RAND':
+            raise EraError(not_array, code='E_ARGUMENT')
         var = vm.lookup(name)
+        if not direct and not var.dims:
+            raise EraError(not_array, code='E_ARGUMENT')
         for i, length in enumerate(var.dims or (1,)):
             vm.set('RESULT:' + str(i), length)
         return True
     if op == 'ARRAYCOPY':
+        # Only the two variable-name expressions belong to SpCopyArrayArgument.
+        fields = split_args(arg)
+        if len(fields) > 2:
+            arg = ','.join(fields[:2])
         a = vm.args(arg)
         expect(a, 2, 2, op)
         if not all(isinstance(x, str) for x in a):
@@ -234,22 +269,46 @@ def execute(vm, spec, arg):
     if op in {'ARRAYSORT', 'ARRAYSHIFT', 'ARRAYREMOVE'}:
         p = split_args(arg)
         expect(p, 1 if op == 'ARRAYSORT' else 3, 4 if op != 'ARRAYSHIFT' else 5, op)
-        ref = vm.ref(p[0])
+        try:
+            ref = vm.ref(p[0])
+        except EraError as exc:
+            if op != 'ARRAYSORT' or exc.code != 'E_REFERENCE':
+                raise
+            destination = vm.expression_node(p[0])
+            if destination[0] != 'var':
+                raise EraError('ARRAYSORT命令:第１引数に変数以外を指定することはできません', code='E_REFERENCE') from exc
+            if destination[2] or len(vm.lookup(destination[1]).dims) < 2:
+                raise
+            ref = vm.ref_node(destination, allow_whole_array=True)
         var = ref.variable
         if var.readonly:
             raise EraError('Array is read-only', code='E_READONLY')
         if len(var.dims) != 1 or var.character:
+            if op == 'ARRAYSORT' and len(var.dims) != 1:
+                raise Unsupported('ARRAYSORT命令:第１引数に１次元配列もしくは配列型キャラクタ変数以外を指定することはできません')
             raise Unsupported(op + ' on multidimensional/character arrays')
         if op == 'ARRAYSORT':
             order = p[1].strip().upper() if len(p) > 1 and p[1] else 'FORWARD'
             if order not in {'FORWARD', 'BACK'}:
                 raise EraError('Sort order must be FORWARD or BACK', code='E_ARGUMENT')
-            start = integer(vm.eval(p[2])) if len(p) > 2 and p[2] else 0
-            count = (
-                integer(vm.eval(p[3])) if len(p) > 3 and p[3] else var.dims[0] - start
-            )
+            # Process.ScriptProc casts each operand to Int32. Reject a
+            # negative start before evaluating the count expression.
+            start = _int32(vm.eval(p[2])) if len(p) > 2 and p[2] else 0
+            if start < 0:
+                raise EraError(f'ARRAYSORTの第３引数が負の値({start})です', code='E_INDEX')
+            if len(p) > 3 and p[3]:
+                count = _int32(vm.eval(p[3]))
+                if count < 0:
+                    # v24 interpolates start in the fourth-argument diagnostic.
+                    raise EraError(f'ARRAYSORTの第４引数が負の値({start})です', code='E_INDEX')
+                if count == 0:
+                    return True
+            else:
+                count = var.dims[0] - start
+            if start >= var.dims[0]:
+                raise EraError(f'命令ARRAYSORTの第３引数({start})が配列{var.name}の範囲を超えています', code='E_INDEX')
             end = start + count
-            if not 0 <= start <= end <= var.dims[0]:
+            if end > var.dims[0]:
                 raise EraError('Sort range', code='E_INDEX')
             if var.string:
                 # The native command sorts a temporary string[] with the
@@ -267,15 +326,24 @@ def execute(vm, spec, arg):
                     [var.get((i,)) for i in range(start, end)], reverse=order == 'BACK'
                 )
         elif op == 'ARRAYSHIFT':
-            offset = integer(vm.eval(p[1]))
+            offset = _int32(vm.eval(p[1]))
+            if offset == 0:
+                return True
+            start = _int32(vm.eval(p[3])) if len(p) > 3 and p[3] else 0
+            if start < 0:
+                raise EraError(f'ARRAYSHIFTの第４引数が負の値({start})です', code='E_INDEX')
+            count = var.dims[0] - start
+            if len(p) > 4 and p[4]:
+                count = _int32(vm.eval(p[4]))
+                if count < 0:
+                    raise EraError(f'ARRAYSHIFTの第５引数が負の値({count})です', code='E_INDEX')
+                if count == 0:
+                    return True
             fill = vm.eval(p[2])
-            start = integer(vm.eval(p[3])) if len(p) > 3 and p[3] else 0
-            count = (
-                integer(vm.eval(p[4])) if len(p) > 4 and p[4] else var.dims[0] - start
-            )
+            if start >= var.dims[0]:
+                raise EraError(f'命令ARRAYSHIFTの第４引数({start})が配列{var.name}の範囲を超えています', code='E_INDEX')
+            count = min(count, var.dims[0] - start)
             end = start + count
-            if not 0 <= start <= end <= var.dims[0]:
-                raise EraError('Shift range', code='E_INDEX')
             old = [var.get((i,)) for i in range(start, end)]
             vals = [
                 old[i - offset] if 0 <= i - offset < count else fill
@@ -283,11 +351,22 @@ def execute(vm, spec, arg):
             ]
         else:
             expect(p, 3, 3, op)
-            start = integer(vm.eval(p[1]))
-            count = integer(vm.eval(p[2]))
+            # Process.ScriptProc evaluates both operands before checking either.
+            start = _int32(vm.eval(p[1]))
+            count = _int32(vm.eval(p[2]))
+            if start < 0:
+                raise EraError(f'ARRAYREMOVEの第２引数が負の値({start})です', code='E_INDEX')
+            if count < 0:
+                # The v24 diagnostic for count prints the start operand.
+                raise EraError(f'ARRAYREMOVEの第３引数が負の値({start})です', code='E_INDEX')
+            if count == 0:
+                return True
             end = var.dims[0]
-            if not 0 <= start <= start + count <= end:
+            if start >= end and not var.string:
+                raise EraError(f'命令ARRAYREMOVEの第２引数({start})が配列{var.name}の範囲を超えています', code='E_INDEX')
+            if start > end or start + count > 0x7fffffff:
                 raise EraError('Remove range', code='E_INDEX')
+            count = min(count, end - start)
             vals = [var.get((i,)) for i in range(start + count, end)] + [
                 var.default
             ] * count

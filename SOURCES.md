@@ -2,18 +2,22 @@
 
 PyEmuera is a new Python implementation. This file lists the references that were consulted and what each one was used for. It distinguishes public documentation, inspected Emuera source code, and measurements of the original program. A reference listed here does not certify that PyEmuera is correct for every variant. Licensing and attribution are described in `THIRD_PARTY_NOTICES.md`.
 
-The distributions include the independently created Pamyura Walkbook sample and ZORKERB r29, an ERB port containing Zork I game text. No save file, Emuera executable or complete Emuera source tree is distributed. The only Emuera source files in the source distribution are five unmodified test fixtures; see `THIRD_PARTY_NOTICES.md`.
+The distributions include the Pamyura Walkbook sample and the ZORKERB I and II ports. The five Emuera source fixtures in the source ZIP are listed in `THIRD_PARTY_NOTICES.md`.
 
-## Bundled game: ZORKERB r29
+## Bundled games from ZORKERB r30
 
-- [ZORKERB r29 release](https://github.com/Meistertech-JP/ZORKERB/releases/tag/r29), commit `6fd90111133ec1a9b95ed0e92b42e937abc1c6b1`; release asset `ZORKERB-r29.zip`, SHA-256 `05a42aebd87c7959f78f4cd859e9b1db946d71949a3bc41310ebd9edfbced677`.
-- ZORKERB adapts Zork I Release 119 / Serial 880429. Its original source is [historicalsource/zork1](https://github.com/historicalsource/zork1), commit `97b7b3d68c075dd9af7da499c3e9690ada3471fd`. See the bundled game notices for attribution and licenses.
+- The upstream release commit is `5b293f7131beef2c0ee1b1c6920ac2954e09e848`. The SHA-256 of `ZORKERB-r30.zip` is `3e618237d35ebeef63841e00f0f2734ce695bd35a04c3794316d98d74c1fce66`. [ZORKERB r30](https://github.com/Meistertech-JP/ZORKERB/releases/tag/r30)
+- ZORKERB I adapts Release 119 / Serial 880429. Its ZIL source commit is `97b7b3d68c075dd9af7da499c3e9690ada3471fd`. [historicalsource/zork1](https://github.com/historicalsource/zork1)
+- ZORKERB II adapts Release 63 / Serial 860811. Its ZIL source commit is `3da9661098809788a99cef00f00c865c6c204f96`. [historicalsource/zork2](https://github.com/historicalsource/zork2)
+- The bundled game files preserve their upstream bytes. The two Windows launchers use this package’s root `PyEmuera.pyz`. Each distribution ZIP has its own root `SHA256SUMS.txt`. The copy inside the ZORKERB materials records the original r30 distribution.
 
 ## 1. Primary reference: Emuera1824+v24
 
 - Archive: `Emuera1824+v24.zip`, SHA-256 `fd0dd5b83ab3f929e69de0b9af739fa9bf785b6f510b30d11aaf44db35af182a`.
 - This is the behavioral target of the current version. Its C# source was read for evaluation order, argument validation, diagnostics and registration tables. Per-registration evidence is recorded in `SOURCE_AUDIT_1824_v24.json`.
 - Measurements of the executable from this archive (neutral ERB probes and their output logs) are stored as test fixtures and verification data. The identity between that executable and the bundled source is not proven.
+- The PRINTDATA/STRDATA 53-case regression uses neutral ERB inputs and a compact projection of selected output markers, diagnostic bodies, and stop lines from `PyEmuera-Emuera1824-v24-survey-review-12.zip` (SHA-256 `50d3f67a817a02dc9d35ac7ca42f6f5a57767f35e5010fe3cf2e80c09c9c0cd1`). The source ZIP contains only the 53 inputs, a shared config, and the case-index projection. It records the original Native log member names and hashes but does not redistribute raw logs, receipts, PIDs, timestamps, or game text. The source survey does not establish that the measured executable was built from the bundled source.
+- The six-case VARSIZE expression-dimension regression contains five historical differences and one matched control. It preserves twelve original native `emuera.log` files under `tests/fixtures/varsize-expr-dim-native/native-logs/`; the fixture case map and regression test verify their SHA-256 values. The measured native executable SHA-256 is `14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964`. Its identity with the bundled source is not proven. The suite records native diagnostic differences for invalid dimensions and leaves post-fault native state unknown.
 
 ## 2. Historical reference: Emuera 1.8.2.4 source (`src1824.zip`)
 

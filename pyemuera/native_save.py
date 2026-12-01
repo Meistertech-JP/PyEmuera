@@ -91,6 +91,7 @@ class Record:
     string: bool = False
     values: dict[tuple[int, ...], int | str] = field(default_factory=dict)
     user: bool = False
+    partial: bool = False
 
     def default(self):
         return '' if self.string else 0
@@ -152,6 +153,8 @@ class TextReader:
         self.pos = 0
         self.values = 0
         self.record_count = 0
+        self.partial = None
+        self.partial_name = None
 
     def record_budget(self, count=1):
         self.record_count += count
@@ -160,13 +163,21 @@ class TextReader:
 
     def line(self):
         if self.pos >= len(self.lines):
-            raise failure(f'Truncated native text save near line {self.pos + 1}')
+            error = failure(f'Truncated native text save near line {self.pos + 1}')
+            if self.partial is not None:
+                error.partial_native_save = self.partial
+            raise error
         result = self.lines[self.pos]
         self.pos += 1
         return result
 
     def number(self):
-        return int64(self.line())
+        try:
+            return int64(self.line())
+        except EraError as error:
+            if self.partial is not None:
+                error.partial_native_save = self.partial
+            raise
 
     def budget(self, n=1):
         self.values += n
@@ -191,6 +202,11 @@ class TextReader:
             raise failure(
                 'Emuera 1824 text saves cannot contain multidimensional string arrays; use binary'
             )
+        publish = self.partial is not None and self.partial_name
+        if publish:
+            self.partial.variables[self.partial_name] = Record(
+                tuple(shape), string, dict(values), user, partial=True
+            )
         i = 0
         while True:
             line = self.line()
@@ -201,10 +217,19 @@ class TextReader:
             if i >= MAX_DIM:
                 raise failure('Native array extent limit', 'E_LIMIT')
             if rank == 1:
-                value = line if string else int64(line)
+                try:
+                    value = line if string else int64(line)
+                except EraError as error:
+                    if self.partial is not None:
+                        error.partial_native_save = self.partial
+                    raise
                 if value != ('' if string else 0) or user:
                     self.budget()
                     values[(i,)] = value
+                if publish:
+                    self.partial.variables[self.partial_name] = Record(
+                        (i + 1, *shape[1:]), string, dict(values), user, partial=True
+                    )
             elif rank == 2:
                 row(line, (i,))
             elif rank == 3:
@@ -222,6 +247,10 @@ class TextReader:
                 shape[1] = max(shape[1], j)
             i += 1
         shape[0] = i
+        if publish:
+            self.partial.variables[self.partial_name] = Record(
+                tuple(shape), string, dict(values), user
+            )
         if any(n > MAX_DIM for n in shape):
             raise failure('Native array extent limit', 'E_LIMIT')
         return Record(tuple(shape), string, values, user)
@@ -302,8 +331,15 @@ def decode_text(raw: bytes, global_save=False, encoding='auto', metadata_only=Fa
     else:
         if metadata_only:
             return save.metadata()
+        r.partial = save
+        r.partial_name = 'GLOBAL'
         save.variables['GLOBAL'] = r.array()
+        r.partial_name = 'GLOBALS'
         save.variables['GLOBALS'] = r.array(True)
+        r.partial_name = None
+        # LoadGlobalFromStream has already assigned both builtin arrays before
+        # the 1808 extension is parsed. Keep that partial state on the reader
+        # so a later truncation can be committed by the global loader.
     # eramaker files have no extension. The reference seeks the marker.
     marker = next(
         (i for i in range(r.pos, len(r.lines)) if r.lines[i] in MARKERS), None
@@ -647,9 +683,10 @@ class TextWriter:
         self.lines = []
         self.size = 0
 
-    def line(self, value, *, data=False):
+    def line(self, value, *, data=False, string_element=False):
         s = str(value)
-        if '\r' in s or '\n' in s or data and (s in (FIN, SEP) or s in MARKERS):
+        invalid_line = not string_element and ('\r' in s or '\n' in s)
+        if invalid_line or (data and (s in (FIN, SEP) or s in MARKERS)):
             raise failure(
                 'String cannot be represented safely in native text format; select emuera-binary'
             )
@@ -673,7 +710,9 @@ class TextWriter:
         limit = rec.dims[0] if rec.user else max((k[0] + 1 for k in values), default=0)
         if rank == 1:
             for i in range(limit):
-                self.line(values.get((i,), rec.default()), data=rec.string)
+                # EraDataWriter.Write writes the element verbatim followed by CRLF.
+                self.line(values.get((i,), rec.default()), data=rec.string,
+                          string_element=rec.string)
         elif rank in (2, 3):
 
             def row(prefix):

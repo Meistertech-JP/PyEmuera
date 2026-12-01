@@ -1,0 +1,706 @@
+{
+  "cases": {
+    "GRAPHICS234_spritecreate-expression-direct": {
+      "condition": "spritecreate-expression-direct",
+      "line": 9,
+      "call": "B=SPRITECREATE(QS(\"MISS234\",1),QN(234,2))",
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/710deecb0277c9fbd9baece4108da8636d193635af89932e1275a198236080e8.bin",
+        "sha256": "710deecb0277c9fbd9baece4108da8636d193635af89932e1275a198236080e8",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:spritecreate-expression-direct"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:spritecreate-expression-direct"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/3fd126a193c198debea738d24ebde46eb41f613a08927287e7907d30a92e068e.bin",
+        "sha256": "3fd126a193c198debea738d24ebde46eb41f613a08927287e7907d30a92e068e",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "native_saved_observation": [
+        "B234 1 missing_graph",
+        "V=0",
+        "R=701",
+        "S=sent234",
+        "E=12"
+      ],
+      "host_independent_completion": true
+    },
+    "GRAPHICS234_spritedispose-expression-direct": {
+      "condition": "spritedispose-expression-direct",
+      "line": 9,
+      "call": "B=SPRITEDISPOSE(QS(\"MISS234\",1))",
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/50913bc5afc4f818664ddb49df43eacc81958050a5fb9f9d8d1d5671bc074ff2.bin",
+        "sha256": "50913bc5afc4f818664ddb49df43eacc81958050a5fb9f9d8d1d5671bc074ff2",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:spritedispose-expression-direct"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:spritedispose-expression-direct"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/fd229a94d574efca859ef51b474e0f9bccafc476cb8513900a30f0a51c580c92.bin",
+        "sha256": "fd229a94d574efca859ef51b474e0f9bccafc476cb8513900a30f0a51c580c92",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "native_saved_observation": [
+        "B234 1 missing_sprite",
+        "V=0",
+        "R=701",
+        "S=sent234",
+        "E=1"
+      ],
+      "host_independent_completion": true
+    },
+    "GRAPHICS234_spriteanimecreate-expression-direct": {
+      "condition": "spriteanimecreate-expression-direct",
+      "line": 9,
+      "call": "B=SPRITEANIMECREATE(QS(\"DIRECT234\",1),QN(4,2),QN(3,3))",
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/d97fc10d7d6907615eb836d5f6ec40b14b04ad6a5261952de6157829c540b16c.bin",
+        "sha256": "d97fc10d7d6907615eb836d5f6ec40b14b04ad6a5261952de6157829c540b16c",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:spriteanimecreate-expression-direct"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:spriteanimecreate-expression-direct"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/5a7d11b3f620802f2455847dcf506c11833a55dbf62c9a7b2530421ce6ca9d03.bin",
+        "sha256": "5a7d11b3f620802f2455847dcf506c11833a55dbf62c9a7b2530421ce6ca9d03",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "native_saved_observation": [
+        "B234 1 valid_no_setup",
+        "V=1",
+        "R=701",
+        "S=sent234",
+        "E=123",
+        "B234 2 created",
+        "V=1",
+        "R=701",
+        "S=sent234",
+        "E=0",
+        "B234 3 width",
+        "V=4",
+        "R=701",
+        "S=sent234",
+        "E=0",
+        "B234 4 height",
+        "V=3",
+        "R=701",
+        "S=sent234",
+        "E=0",
+        "B234 5 repeat",
+        "V=0",
+        "R=701",
+        "S=sent234",
+        "E=1"
+      ],
+      "host_independent_completion": true
+    },
+    "GRAPHICS234_spriteanimeaddframe-expression-direct": {
+      "condition": "spriteanimeaddframe-expression-direct",
+      "line": 9,
+      "call": "B=SPRITEANIMEADDFRAME(QS(\"\",1),QN(234,2),QN(0,3),QN(0,4),QN(4,5),QN(3,6),QN(0,7),QN(0,8),QN(100,9))",
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/9af3188dcc7e89c1ab952274f5cb2b4fcb05aa79139c7ca68f5f01304c039569.bin",
+        "sha256": "9af3188dcc7e89c1ab952274f5cb2b4fcb05aa79139c7ca68f5f01304c039569",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:spriteanimeaddframe-expression-direct"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:spriteanimeaddframe-expression-direct"
+      },
+      "native_log": {
+        "path": "evidence/graphics-native-saved-20261117/assets/AN0/raw/native-01.bin",
+        "sha256": "dfb0b683e3e86b120c652d590cc6686a0d29afc9aa3f8022ec30b01edb0d5422",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "native_saved_observation": [
+        "B234 1 empty_name",
+        "V=0",
+        "R=701",
+        "S=sent234",
+        "E=1"
+      ],
+      "host_independent_completion": true
+    },
+    "GRAPHICS234_addframe-expression-missing": {
+      "condition": "addframe-expression-missing",
+      "line": 9,
+      "call": "B=SPRITEANIMEADDFRAME(QS(\"MISS234\",1),QN(234,2),QN(0,3),QN(0,4),QN(4,5),QN(3,6),QN(0,7),QN(0,8),QN(100,9))",
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/3ec3a9b723e85ce966baf089d13f620eaca607e34f4e2bdb38501b977f63d21e.bin",
+        "sha256": "3ec3a9b723e85ce966baf089d13f620eaca607e34f4e2bdb38501b977f63d21e",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:addframe-expression-missing"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:addframe-expression-missing"
+      },
+      "native_log": {
+        "path": "evidence/graphics-native-saved-20261117/assets/ANERR/raw/native-01.bin",
+        "sha256": "e8e9dbbe8aca4de72f6101e1c7800619e4ac592e122d33f9351f9ece31da8985",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "native_saved_observation": [
+        "B234 1 nonempty_missing"
+      ],
+      "host_independent_completion": false
+    },
+    "GRAPHICS234_spritecreate-method-direct": {
+      "condition": "spritecreate-method-direct",
+      "line": 9,
+      "call": "SPRITECREATE QS(\"MISS234\",1),QN(234,2)",
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/19a151cede32c6d3d1765676f9b051fbbae94ab7cc5bbcef02476dc7924337d4.bin",
+        "sha256": "19a151cede32c6d3d1765676f9b051fbbae94ab7cc5bbcef02476dc7924337d4",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:spritecreate-method-direct"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:spritecreate-method-direct"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/0a256d6a53eff12c4983985745b095721cd97353b7685c297f3785440050ed79.bin",
+        "sha256": "0a256d6a53eff12c4983985745b095721cd97353b7685c297f3785440050ed79",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "native_saved_observation": [
+        "B234 1 missing_graph",
+        "V=0",
+        "R=0",
+        "S=sent234",
+        "E=12"
+      ],
+      "host_independent_completion": true
+    },
+    "GRAPHICS234_spritedispose-method-direct": {
+      "condition": "spritedispose-method-direct",
+      "line": 9,
+      "call": "SPRITEDISPOSE QS(\"MISS234\",1)",
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/509dd0e1a9fed1e1541d0a9e0e5dfccf5b9cafb750800db31a68a87d820a1cb5.bin",
+        "sha256": "509dd0e1a9fed1e1541d0a9e0e5dfccf5b9cafb750800db31a68a87d820a1cb5",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:spritedispose-method-direct"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:spritedispose-method-direct"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/3457742232e998e157bfa5cc4341fc1f500e6f3821fdf9c40f504e910ba1a7fc.bin",
+        "sha256": "3457742232e998e157bfa5cc4341fc1f500e6f3821fdf9c40f504e910ba1a7fc",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "native_saved_observation": [
+        "B234 1 missing_sprite",
+        "V=0",
+        "R=0",
+        "S=sent234",
+        "E=1"
+      ],
+      "host_independent_completion": true
+    },
+    "GRAPHICS234_spriteanimecreate-method-direct": {
+      "condition": "spriteanimecreate-method-direct",
+      "line": 9,
+      "call": "SPRITEANIMECREATE QS(\"DIRECT234\",1),QN(4,2),QN(3,3)",
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/52631aa6e4f79630c2fbbea1aabe0901f3736ceeaef4e9995b8ac5e3d4b8cf65.bin",
+        "sha256": "52631aa6e4f79630c2fbbea1aabe0901f3736ceeaef4e9995b8ac5e3d4b8cf65",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:spriteanimecreate-method-direct"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:spriteanimecreate-method-direct"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/8e812df9f6cc3a68d9cd92b0313efa866e3ab971a6f3f0ca6790af91eb67ad81.bin",
+        "sha256": "8e812df9f6cc3a68d9cd92b0313efa866e3ab971a6f3f0ca6790af91eb67ad81",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "native_saved_observation": [
+        "B234 1 valid_no_setup",
+        "V=1",
+        "R=1",
+        "S=sent234",
+        "E=123",
+        "B234 2 created",
+        "V=1",
+        "R=1",
+        "S=sent234",
+        "E=0",
+        "B234 3 width",
+        "V=4",
+        "R=4",
+        "S=sent234",
+        "E=0",
+        "B234 4 height",
+        "V=3",
+        "R=3",
+        "S=sent234",
+        "E=0",
+        "B234 5 repeat",
+        "V=0",
+        "R=0",
+        "S=sent234",
+        "E=1"
+      ],
+      "host_independent_completion": true
+    },
+    "GRAPHICS234_spriteanimeaddframe-method-direct": {
+      "condition": "spriteanimeaddframe-method-direct",
+      "line": 9,
+      "call": "SPRITEANIMEADDFRAME QS(\"\",1),QN(234,2),QN(0,3),QN(0,4),QN(4,5),QN(3,6),QN(0,7),QN(0,8),QN(100,9)",
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/34d412c1a39676926e389dc41ddad4674348f58337d5e198b9ae6ca576e95f73.bin",
+        "sha256": "34d412c1a39676926e389dc41ddad4674348f58337d5e198b9ae6ca576e95f73",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:spriteanimeaddframe-method-direct"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:spriteanimeaddframe-method-direct"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/21df6bc80994cda40fb77bc93a6e1a40b8b8825a99f4dc0f31d3a50a18a306d1.bin",
+        "sha256": "21df6bc80994cda40fb77bc93a6e1a40b8b8825a99f4dc0f31d3a50a18a306d1",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "native_saved_observation": [
+        "B234 1 empty_name",
+        "V=0",
+        "R=0",
+        "S=sent234",
+        "E=1"
+      ],
+      "host_independent_completion": true
+    },
+    "GRAPHICS234_addframe-method-missing": {
+      "condition": "addframe-method-missing",
+      "line": 9,
+      "call": "SPRITEANIMEADDFRAME QS(\"MISS234\",1),QN(234,2),QN(0,3),QN(0,4),QN(4,5),QN(3,6),QN(0,7),QN(0,8),QN(100,9)",
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/09606508abd43adf14dfe6a1d8cba5f24f6cb91fef9f1153e797da6ddb7e139c.bin",
+        "sha256": "09606508abd43adf14dfe6a1d8cba5f24f6cb91fef9f1153e797da6ddb7e139c",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:addframe-method-missing"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:addframe-method-missing"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/c7c2994cf79a96004c1be2e83108365802bd9145040df61e8451a10d8b14c9bc.bin",
+        "sha256": "c7c2994cf79a96004c1be2e83108365802bd9145040df61e8451a10d8b14c9bc",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "native_saved_observation": [
+        "B234 1 nonempty_missing"
+      ],
+      "host_independent_completion": false
+    }
+  },
+  "survey_case_audit_sha256": "dff0dcefafe5460293115efb60832c1135a5fd0fdfce7d10a6f3fea15970b34e",
+  "register_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+  "source_contract": {
+    "archive_sha256": "fd0dd5b83ab3f929e69de0b9af739fa9bf785b6f510b30d11aaf44db35af182a",
+    "member": "Emuera1824+v24/src1824+v24/src1824/Emuera/GameData/Function/Creator.Method.cs",
+    "member_sha256": "e4efac8f8a81734e9cc75f893008dd8d5120e44e3391c44c075a582c0661cf08",
+    "sections": {
+      "SpriteCreateMethod": {
+        "line_start": 3411,
+        "line_end": 3471,
+        "sha256": "ec30d0201ee7120fca84f6aed2cd8d9178ad72ae5ddfd3a031043a482f730b40"
+      },
+      "SpriteDisposeMethod": {
+        "line_start": 3473,
+        "line_end": 3490,
+        "sha256": "dfbf91840085e333a53b93d8107c8716ec21c247167cce6997ec26d66a5f296a"
+      },
+      "SpriteAnimeCreateMethod": {
+        "line_start": 3748,
+        "line_end": 3779,
+        "sha256": "f0ddc7de01d65448c6b357cc05f7b47d4159b0f451833d550c3fd370443c73f1"
+      },
+      "SpriteAnimeAddFrameMethod": {
+        "line_start": 3785,
+        "line_end": 3822,
+        "sha256": "77cc983b3cc9266decc80e0f5f8553aaa87f568b28180848831e0a098008388b"
+      }
+    }
+  },
+  "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "scope": "Complete selected return, RESULT, RESULTS, side-effect and continuation markers for the two empty-name cases. For other cases the CLI supports name evaluation up to the GUI lookup.",
+  "exact_fixture_comparison": {
+    "engines": {
+      "previous_3_1": "3783d040c5dfe7d4c7b5b5cac68ff1068f274c209b7dc72ff2988142b89abb05",
+      "public_3_0_0": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+      "candidate": "0a139084c40498690ec17914e7092d1e312d6ad2383e2f39f7d1128345add219"
+    },
+    "cases": {
+      "GRAPHICS234_spritecreate-expression-direct": {
+        "previous_3_1": {
+          "returncode": 1,
+          "stdout_sha256": "469ef4f39c833a3ccb0dd449322477ac8aebb197ae3a9e2105fa15aa720f9d9b",
+          "stderr_sha256": "5a2a5e896d8f30b9f0f4bd35c82eb89e46a374c72d72e6a63480ad62c8832e6b",
+          "observed_native_markers_match": false,
+          "reached_before": true,
+          "completed": false,
+          "host_refusal": false
+        },
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "469ef4f39c833a3ccb0dd449322477ac8aebb197ae3a9e2105fa15aa720f9d9b",
+          "stderr_sha256": "5a2a5e896d8f30b9f0f4bd35c82eb89e46a374c72d72e6a63480ad62c8832e6b",
+          "observed_native_markers_match": false,
+          "reached_before": true,
+          "completed": false,
+          "host_refusal": false
+        },
+        "candidate": {
+          "returncode": 1,
+          "stdout_sha256": "469ef4f39c833a3ccb0dd449322477ac8aebb197ae3a9e2105fa15aa720f9d9b",
+          "stderr_sha256": "79474b001540b477efce0d4519532cc55db8f2e9a570ddf5253307e0d90356a9",
+          "observed_native_markers_match": false,
+          "reached_before": true,
+          "completed": false,
+          "host_refusal": true
+        }
+      },
+      "GRAPHICS234_spritedispose-expression-direct": {
+        "previous_3_1": {
+          "returncode": 1,
+          "stdout_sha256": "b5cd3810d697c12ed7e0ee976cff3ac0afdaf151b61a591aa20f22a44ba6436f",
+          "stderr_sha256": "18fbf57f1d952363c98be1cae9744cfdd840777fa01ec4f2543bf97dc65af795",
+          "observed_native_markers_match": false,
+          "reached_before": true,
+          "completed": false,
+          "host_refusal": false
+        },
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "b5cd3810d697c12ed7e0ee976cff3ac0afdaf151b61a591aa20f22a44ba6436f",
+          "stderr_sha256": "18fbf57f1d952363c98be1cae9744cfdd840777fa01ec4f2543bf97dc65af795",
+          "observed_native_markers_match": false,
+          "reached_before": true,
+          "completed": false,
+          "host_refusal": false
+        },
+        "candidate": {
+          "returncode": 1,
+          "stdout_sha256": "b5cd3810d697c12ed7e0ee976cff3ac0afdaf151b61a591aa20f22a44ba6436f",
+          "stderr_sha256": "6d1a6bf1a5b5fd918e11ac317043427bc10bcfac0d6ed7c84b16b7fddec2529b",
+          "observed_native_markers_match": false,
+          "reached_before": true,
+          "completed": false,
+          "host_refusal": true
+        }
+      },
+      "GRAPHICS234_spriteanimecreate-expression-direct": {
+        "previous_3_1": {
+          "returncode": 1,
+          "stdout_sha256": "436bcbbe128909d4e6124ae65ecb9fb2be41ca22c5c7374c7a69ecea17d55fa7",
+          "stderr_sha256": "3da7e6a1e122db800a4528cc5a70a9a2ff74c822c6b24278d246c089ebfe42a6",
+          "observed_native_markers_match": false,
+          "reached_before": true,
+          "completed": false,
+          "host_refusal": false
+        },
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "436bcbbe128909d4e6124ae65ecb9fb2be41ca22c5c7374c7a69ecea17d55fa7",
+          "stderr_sha256": "3da7e6a1e122db800a4528cc5a70a9a2ff74c822c6b24278d246c089ebfe42a6",
+          "observed_native_markers_match": false,
+          "reached_before": true,
+          "completed": false,
+          "host_refusal": false
+        },
+        "candidate": {
+          "returncode": 1,
+          "stdout_sha256": "436bcbbe128909d4e6124ae65ecb9fb2be41ca22c5c7374c7a69ecea17d55fa7",
+          "stderr_sha256": "832286dc0559943817aea9413a00921eddef729d4b4c33ea4988b2475b117736",
+          "observed_native_markers_match": false,
+          "reached_before": true,
+          "completed": false,
+          "host_refusal": true
+        }
+      },
+      "GRAPHICS234_spriteanimeaddframe-expression-direct": {
+        "previous_3_1": {
+          "returncode": 1,
+          "stdout_sha256": "837c26e506fd50d49549dc8f97e7854e7a2ae1976510a235be33d0cddb14d1b1",
+          "stderr_sha256": "e740ae3a746c4e698a52ac818e5a9e4e509d5034505255c20bfcc6bd6ef54e7d",
+          "observed_native_markers_match": false,
+          "reached_before": true,
+          "completed": false,
+          "host_refusal": false
+        },
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "837c26e506fd50d49549dc8f97e7854e7a2ae1976510a235be33d0cddb14d1b1",
+          "stderr_sha256": "e740ae3a746c4e698a52ac818e5a9e4e509d5034505255c20bfcc6bd6ef54e7d",
+          "observed_native_markers_match": false,
+          "reached_before": true,
+          "completed": false,
+          "host_refusal": false
+        },
+        "candidate": {
+          "returncode": 0,
+          "stdout_sha256": "ffcfb1cdad1a9275042492d2e5176b115ea28973b8e7dbe7153f82a8bd85b340",
+          "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "observed_native_markers_match": true,
+          "reached_before": true,
+          "completed": true,
+          "host_refusal": false
+        }
+      },
+      "GRAPHICS234_addframe-expression-missing": {
+        "previous_3_1": {
+          "returncode": 1,
+          "stdout_sha256": "52550a6a98c76938278f2fea95ae18bf888ed3b1bf82aad43300c64f8dff885c",
+          "stderr_sha256": "e740ae3a746c4e698a52ac818e5a9e4e509d5034505255c20bfcc6bd6ef54e7d",
+          "observed_native_markers_match": false,
+          "reached_before": true,
+          "completed": false,
+          "host_refusal": false
+        },
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "52550a6a98c76938278f2fea95ae18bf888ed3b1bf82aad43300c64f8dff885c",
+          "stderr_sha256": "e740ae3a746c4e698a52ac818e5a9e4e509d5034505255c20bfcc6bd6ef54e7d",
+          "observed_native_markers_match": false,
+          "reached_before": true,
+          "completed": false,
+          "host_refusal": false
+        },
+        "candidate": {
+          "returncode": 1,
+          "stdout_sha256": "52550a6a98c76938278f2fea95ae18bf888ed3b1bf82aad43300c64f8dff885c",
+          "stderr_sha256": "d8b4861adf54260a55ae49ec5e3339d2f9d84645583b6c4b3f4eff8cb5bd21c8",
+          "observed_native_markers_match": false,
+          "reached_before": true,
+          "completed": false,
+          "host_refusal": true
+        }
+      },
+      "GRAPHICS234_spritecreate-method-direct": {
+        "previous_3_1": {
+          "returncode": 1,
+          "stdout_sha256": "47e98bc16dbe51b23bf359f758af44fbaa47f056b6e7255c99df82aba0ad4a46",
+          "stderr_sha256": "9afb9cd20a9663712ec180562638ad19d84965a8827d840db0236dd21f7732db",
+          "observed_native_markers_match": false,
+          "reached_before": false,
+          "completed": false,
+          "host_refusal": false
+        },
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "47e98bc16dbe51b23bf359f758af44fbaa47f056b6e7255c99df82aba0ad4a46",
+          "stderr_sha256": "9afb9cd20a9663712ec180562638ad19d84965a8827d840db0236dd21f7732db",
+          "observed_native_markers_match": false,
+          "reached_before": false,
+          "completed": false,
+          "host_refusal": false
+        },
+        "candidate": {
+          "returncode": 1,
+          "stdout_sha256": "469ef4f39c833a3ccb0dd449322477ac8aebb197ae3a9e2105fa15aa720f9d9b",
+          "stderr_sha256": "79474b001540b477efce0d4519532cc55db8f2e9a570ddf5253307e0d90356a9",
+          "observed_native_markers_match": false,
+          "reached_before": true,
+          "completed": false,
+          "host_refusal": true
+        }
+      },
+      "GRAPHICS234_spritedispose-method-direct": {
+        "previous_3_1": {
+          "returncode": 1,
+          "stdout_sha256": "0c5161e7c6c79c7fe5d4d77e7f8b24624eb46c11d08e2428197313e2c8c606a9",
+          "stderr_sha256": "9afb9cd20a9663712ec180562638ad19d84965a8827d840db0236dd21f7732db",
+          "observed_native_markers_match": false,
+          "reached_before": false,
+          "completed": false,
+          "host_refusal": false
+        },
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "0c5161e7c6c79c7fe5d4d77e7f8b24624eb46c11d08e2428197313e2c8c606a9",
+          "stderr_sha256": "9afb9cd20a9663712ec180562638ad19d84965a8827d840db0236dd21f7732db",
+          "observed_native_markers_match": false,
+          "reached_before": false,
+          "completed": false,
+          "host_refusal": false
+        },
+        "candidate": {
+          "returncode": 1,
+          "stdout_sha256": "b5cd3810d697c12ed7e0ee976cff3ac0afdaf151b61a591aa20f22a44ba6436f",
+          "stderr_sha256": "6d1a6bf1a5b5fd918e11ac317043427bc10bcfac0d6ed7c84b16b7fddec2529b",
+          "observed_native_markers_match": false,
+          "reached_before": true,
+          "completed": false,
+          "host_refusal": true
+        }
+      },
+      "GRAPHICS234_spriteanimecreate-method-direct": {
+        "previous_3_1": {
+          "returncode": 1,
+          "stdout_sha256": "5d9bce28bea0a30d7a3201c3fc11aa480e6aedfe573821bddb45e5ddfd6d6081",
+          "stderr_sha256": "9afb9cd20a9663712ec180562638ad19d84965a8827d840db0236dd21f7732db",
+          "observed_native_markers_match": false,
+          "reached_before": false,
+          "completed": false,
+          "host_refusal": false
+        },
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "a5306371c16bb02f6f267e3877508bba0da27d1bc77314c0a088a23ffec4ce7e",
+          "stderr_sha256": "9afb9cd20a9663712ec180562638ad19d84965a8827d840db0236dd21f7732db",
+          "observed_native_markers_match": false,
+          "reached_before": false,
+          "completed": false,
+          "host_refusal": false
+        },
+        "candidate": {
+          "returncode": 1,
+          "stdout_sha256": "436bcbbe128909d4e6124ae65ecb9fb2be41ca22c5c7374c7a69ecea17d55fa7",
+          "stderr_sha256": "832286dc0559943817aea9413a00921eddef729d4b4c33ea4988b2475b117736",
+          "observed_native_markers_match": false,
+          "reached_before": true,
+          "completed": false,
+          "host_refusal": true
+        }
+      },
+      "GRAPHICS234_spriteanimeaddframe-method-direct": {
+        "previous_3_1": {
+          "returncode": 1,
+          "stdout_sha256": "2e796f2e03174868f47b4a478f6fa4c20cca66d705757770535084c5dedeffaa",
+          "stderr_sha256": "9afb9cd20a9663712ec180562638ad19d84965a8827d840db0236dd21f7732db",
+          "observed_native_markers_match": false,
+          "reached_before": false,
+          "completed": false,
+          "host_refusal": false
+        },
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "2e796f2e03174868f47b4a478f6fa4c20cca66d705757770535084c5dedeffaa",
+          "stderr_sha256": "9afb9cd20a9663712ec180562638ad19d84965a8827d840db0236dd21f7732db",
+          "observed_native_markers_match": false,
+          "reached_before": false,
+          "completed": false,
+          "host_refusal": false
+        },
+        "candidate": {
+          "returncode": 0,
+          "stdout_sha256": "5572fe0b47aa818a374a825497082bd20e4fb85f558dca628b4e7728dc5011a0",
+          "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "observed_native_markers_match": true,
+          "reached_before": true,
+          "completed": true,
+          "host_refusal": false
+        }
+      },
+      "GRAPHICS234_addframe-method-missing": {
+        "previous_3_1": {
+          "returncode": 1,
+          "stdout_sha256": "d2b4a419b443d362b55bbedd25b68ad942dca5888f1e033b9ff6f239f606e24c",
+          "stderr_sha256": "9afb9cd20a9663712ec180562638ad19d84965a8827d840db0236dd21f7732db",
+          "observed_native_markers_match": false,
+          "reached_before": false,
+          "completed": false,
+          "host_refusal": false
+        },
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "d2b4a419b443d362b55bbedd25b68ad942dca5888f1e033b9ff6f239f606e24c",
+          "stderr_sha256": "9afb9cd20a9663712ec180562638ad19d84965a8827d840db0236dd21f7732db",
+          "observed_native_markers_match": false,
+          "reached_before": false,
+          "completed": false,
+          "host_refusal": false
+        },
+        "candidate": {
+          "returncode": 1,
+          "stdout_sha256": "52550a6a98c76938278f2fea95ae18bf888ed3b1bf82aad43300c64f8dff885c",
+          "stderr_sha256": "d8b4861adf54260a55ae49ec5e3339d2f9d84645583b6c4b3f4eff8cb5bd21c8",
+          "observed_native_markers_match": false,
+          "reached_before": true,
+          "completed": false,
+          "host_refusal": true
+        }
+      }
+    },
+    "sha256": "0b88c79de50f472a5b46a8be2791f786090b118b47da057561b4a2ddc33ac097"
+  },
+  "native_empty_name_readback": {
+    "sha256": "a31d4d6b3bd8c7140790019124fb492e073a1f25a33e2e4acfbbb11d06e3b505",
+    "cases": {
+      "GRAPHICS234_spriteanimeaddframe-expression-direct": {
+        "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "fixture_sha256": "9af3188dcc7e89c1ab952274f5cb2b4fcb05aa79139c7ca68f5f01304c039569",
+        "configuration_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "started_utc": "2026-11-26T05:18:51.247302+00:00",
+        "ended_utc": "2026-11-26T05:18:57.290122+00:00",
+        "input_sent": false,
+        "isolated_desktop": true,
+        "raw_log_matches_frozen": true,
+        "natural_exit": null,
+        "native_log_sha256": "dfb0b683e3e86b120c652d590cc6686a0d29afc9aa3f8022ec30b01edb0d5422"
+      },
+      "GRAPHICS234_spriteanimeaddframe-method-direct": {
+        "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "fixture_sha256": "34d412c1a39676926e389dc41ddad4674348f58337d5e198b9ae6ca576e95f73",
+        "configuration_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "started_utc": "2026-11-26T05:18:57.621609+00:00",
+        "ended_utc": "2026-11-26T05:19:03.659384+00:00",
+        "input_sent": false,
+        "isolated_desktop": true,
+        "raw_log_matches_frozen": true,
+        "natural_exit": null,
+        "native_log_sha256": "21df6bc80994cda40fb77bc93a6e1a40b8b8825a99f4dc0f31d3a50a18a306d1"
+      }
+    }
+  }
+}

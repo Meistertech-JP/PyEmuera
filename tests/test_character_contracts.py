@@ -127,6 +127,13 @@ class CharacterContracts(Harness):
         self.assertEqual(vm.get('CFLAG:3:4'), 200)
         self.assertEqual(vm.data.character_count, 4)
 
+        # The second term reads the roster after the first copy. A later
+        # invalid index stops execution with both completed copies intact.
+        with self.assertRaises(EraError):
+            commands.execute_command(vm, 'ADDCOPYCHARA', '2,CHARANUM-1,99')
+        self.assertEqual(vm.data.character_count, 6)
+        self.assertEqual([vm.get(f'CFLAG:{i}:4') for i in (4, 5)], [100, 100])
+
     def test_command_expression_adapter_preserves_result_type_and_side_effects(self):
         vm = self.make(csv=CSV)
         self.assertTrue(dispatcher.execute(vm, 'CSVNAME', '7'))

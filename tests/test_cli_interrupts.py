@@ -10,6 +10,54 @@ from pyemuera.errors import EraError
 
 
 class InterruptContracts(unittest.TestCase):
+    def test_console_wait_preserves_interrupt_masked_by_condition_cleanup(self):
+        from pyemuera.windows_input import _wait_for_reader
+
+        for original, cleanup, expected in (
+            (KeyboardInterrupt(), RuntimeError('release unlocked lock'), KeyboardInterrupt),
+            (ValueError(), RuntimeError('release unlocked lock'), RuntimeError),
+            (KeyboardInterrupt(), RuntimeError('different failure'), RuntimeError),
+        ):
+            with self.subTest(original=type(original), cleanup=str(cleanup)):
+                def interrupted_wait(timeout):
+                    try:
+                        raise original
+                    except BaseException:
+                        raise cleanup
+
+                event = MagicMock()
+                event.wait.side_effect = interrupted_wait
+                with self.assertRaises(expected) as caught:
+                    _wait_for_reader(event, 0.05)
+                self.assertIs(caught.exception, original if expected is KeyboardInterrupt else cleanup)
+
+        # The startup handshake uses Event.wait as well. Exercise the public
+        # read path and verify it completes cleanup with the original signal.
+        from pyemuera import windows_input
+        original_signal = KeyboardInterrupt()
+        backend = MagicMock()
+        backend.read_observation = None
+        status = {}
+
+        def interrupted_start(*, target, **kwargs):
+            worker = MagicMock()
+            def start():
+                target()
+                try:
+                    raise original_signal
+                except KeyboardInterrupt:
+                    raise RuntimeError('release unlocked lock')
+            worker.start.side_effect = start
+            return worker
+
+        with patch.object(windows_input.threading, 'Thread', interrupted_start):
+            with self.assertRaises(KeyboardInterrupt) as caught:
+                windows_input.read_console_line(backend, status)
+        self.assertIs(caught.exception, original_signal)
+        self.assertEqual(status['state_at_interrupt'], 'console_line_wait')
+        self.assertTrue(status['reader_completed'])
+        self.assertNotIn(backend.handle, windows_input._unfinished)
+
     def test_received_sigint_is_distinct_from_eof(self):
         c = CLIInterrupts()
         with self.assertRaises(KeyboardInterrupt):

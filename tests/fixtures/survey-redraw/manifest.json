@@ -1,0 +1,9 @@
+{
+  "case_id": "REDRAW_BITFLAGS_20261113",
+  "native_repetitions_identical": 2,
+  "files": {
+    "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "ERB/SEARCHBOUND01.ERB": "154b9d6b1ed4ee3106cb25a0de82b3bf318c891317b2d7aca40142197b50d6f1",
+    "emuera.log": "a8ce0d175adce6fdfc4e31e06a5109f8085adb7a032161e1b3c1590df6d5451f"
+  }
+}

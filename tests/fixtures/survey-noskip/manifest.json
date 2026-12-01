@@ -1,0 +1,206 @@
+{
+  "schema": "pyemuera-survey-noskip-v2",
+  "base_revision": "b9a672479c18ab357f005fc5f43e4ec341ea40a3",
+  "case_count": 4,
+  "native_inputs": {
+    "path": "native_inputs.zip",
+    "sha256": "f6228a7c9109371041af94d39bd84433124dc14311be0f24c7019d1473052a4b",
+    "members": {
+      "NOSKIPU01.ERB": "1d4acd09c10a7feb54fb53e1e66c4c1fda0a602a6a3458df2cc3539f68d94063",
+      "NOSKIPC01.ERB": "76706a5c5e4e183c5ecc994d11526c381bda4da4334a2e2e65a5cc45f1ef65e0",
+      "NOSKIP_NESTED_REJECTION_20261115.ERB": "c846908319c4fd6817299941758d548ed74effce9438c8618177f97ce9fa2c7a",
+      "ENDNOSKIP_ORPHAN_20261115.ERB": "77e7cbd5ecbd3ecce73948724e2925505a5055cf77a88292033a58a3b1353480",
+      "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+    }
+  },
+  "native_logs": [
+    {
+      "path": "native_noskipc01.log",
+      "sha256": "f7705197f8d2e868fc5d3c60281af8925cf5faed6b449f43db64d170f1bbe194"
+    },
+    {
+      "path": "native_nested.log",
+      "sha256": "ec0780ecef4adb25d67018e4bdcba025b90d1033c8256660f1ea1a4b85833859"
+    },
+    {
+      "path": "native_orphan_end.log",
+      "sha256": "ab8358b1ab8d90c750cd6b17214a20b9f70432be188d6a29442c32089a21b539"
+    }
+  ],
+  "native_source": {
+    "archive": "src1824.zip",
+    "loader": "ErbLoader.cs:1386-1423",
+    "runtime": "Process.ScriptProc.cs:566-581",
+    "nested_opener_rule": "An invalid inner NOSKIP is diagnosed and is not pushed. One following ENDNOSKIP closes the outer NOSKIP."
+  },
+  "baseline_pyz": {
+    "revision": "b9a672479c18ab357f005fc5f43e4ec341ea40a3",
+    "sha256": "f4b9c5d2ffc3cbc5d4112e74de06dcee3d49fae6872d14d455bb8fe4afc5e982"
+  },
+  "historical_patch_build": {
+    "sha256": "4d3ed0675a51339c86ca7183259c25749888d62c29d7dace4aa6723d8161c6c1",
+    "scope": "Development build used for the original patch replay. The regression runs against the currently selected source or pyz.",
+    "launcher": "sys.executable"
+  },
+  "comparison_invocation": [
+    "sys.executable",
+    "-I",
+    "-X",
+    "utf8",
+    "-B",
+    "PYZ",
+    ".",
+    "--entry",
+    "SYSTEM_TITLE",
+    "--no-wait"
+  ],
+  "cases": [
+    {
+      "case_id": "NOSKIPU01",
+      "native_wait_followup": {
+        "path": "followup/NOSKIPU01-native-before-input.log",
+        "sha256": "42337cb465a4e198c6c407a8afc2e162f8123cb95b914d38b87025de7753f435",
+        "size": 68,
+        "native_executable_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "native_receipt_sha256": "0b66464b8f00ad321ac0bb0ba9414828a404ce4884a5d1712c06b2b73c15b80d",
+        "original_erb_sha256": "1d4acd09c10a7feb54fb53e1e66c4c1fda0a602a6a3458df2cc3539f68d94063",
+        "original_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "operator_input": 0,
+        "exit_code_after_gui_acknowledgement": 0
+      },
+      "fixture_member": "NOSKIPU01.ERB",
+      "filename": "NOSKIPU01.ERB",
+      "line": 7,
+      "input_lines": ["0"],
+      "native_evidence": [
+        {
+          "kind": "screenshot_crop",
+          "fixture_path": "native_u01_crop.bmp",
+          "retained_directory": "noskip-uncalled-native-py-20261112-01",
+          "path": "runs/native-fresh-NOSKIPU01-26448e15-display-crop.bmp",
+          "sha256": "47cb9e84b27a1d7804c4ab261af066e4cebbff8734a70204118e6343cc9b68b9",
+          "provenance_sha256": "600be5b3e8fb41fa39f611ca0a112ba9ba332766775c2c1b495f62e0cefa7ede",
+          "visible_text": ["Now Loading...", "BEFORE"],
+          "scrollback_visible": false,
+          "native_input_sent": false,
+          "natural_exit_observed": false
+        }
+      ],
+      "expected": {
+        "returncode": 0,
+        "load_warning": null,
+        "ordered_markers": ["BEFORE"],
+        "reached_error": null
+      },
+      "baseline": {
+        "returncode": 1,
+        "stage": "load",
+        "error": "ERB/NOSKIPU01.ERB:7: E_SYNTAX: NOSKIP without ENDNOSKIP",
+        "markers": []
+      }
+    },
+    {
+      "case_id": "NOSKIPC01",
+      "fixture_member": "NOSKIPC01.ERB",
+      "filename": "NOSKIPC01.ERB",
+      "line": 9,
+      "input_lines": [],
+      "native_evidence": [
+        {
+          "kind": "native_log",
+          "fixture_path": "native_noskipc01.log",
+          "retained_path": "noskip-uncalled-native-py-20261112-01/runs/isolated-native-327d66c54a1648d28a41a0a8607c7bb7/emuera.log",
+          "sha256": "f7705197f8d2e868fc5d3c60281af8925cf5faed6b449f43db64d170f1bbe194"
+        },
+        {
+          "kind": "screenshot_crop",
+          "retained_directory": "noskip-uncalled-native-py-20261112-01",
+          "path": "runs/native-fresh-NOSKIPC01-864dce9c-display-crop.bmp",
+          "sha256": "3b98f6def557ea5d54f67e1cd48878805f4182baa1c95d309a8b20fd40d7724b",
+          "provenance_sha256": "600be5b3e8fb41fa39f611ca0a112ba9ba332766775c2c1b495f62e0cefa7ede"
+        }
+      ],
+      "expected": {
+        "returncode": 1,
+        "load_warning": "警告Lv2:NOSKIPC01.ERB:9行目:NOSKIPに対応するENDNOSKIPが見つかりません",
+        "ordered_markers": ["BEFORE"],
+        "reached_error": {
+          "line": 9,
+          "message": "NOSKIPに対応するENDNOSKIPが見つかりません"
+        }
+      },
+      "baseline": {
+        "returncode": 1,
+        "stage": "load",
+        "error": "ERB/NOSKIPC01.ERB:9: E_SYNTAX: NOSKIP without ENDNOSKIP",
+        "markers": []
+      }
+    },
+    {
+      "case_id": "NOSKIP_NESTED_REJECTION_20261115",
+      "fixture_member": "NOSKIP_NESTED_REJECTION_20261115.ERB",
+      "filename": "NOSKIPCASE.ERB",
+      "line": 7,
+      "input_lines": [],
+      "native_evidence": [
+        {
+          "kind": "native_log",
+          "fixture_path": "native_nested.log",
+          "retained_path": "noskip-boundaries-20261115/NOSKIP_NESTED_REJECTION/native-01/emuera.log",
+          "sha256": "ec0780ecef4adb25d67018e4bdcba025b90d1033c8256660f1ea1a4b85833859"
+        }
+      ],
+      "expected": {
+        "returncode": 1,
+        "load_warning": "警告Lv2:NOSKIPCASE.ERB:7行目:NOSKIP系命令が入れ子にされています",
+        "ordered_markers": ["BEFORE", "OUTER_ENTRY"],
+        "reached_error": {
+          "line": 7,
+          "message": "NOSKIP系命令が入れ子にされています"
+        }
+      },
+      "baseline": {
+        "returncode": 1,
+        "stage": "load",
+        "error": "ERB/NOSKIPCASE.ERB:7: E_UNSUPPORTED: Nested NOSKIP blocks",
+        "markers": []
+      }
+    },
+    {
+      "case_id": "ENDNOSKIP_ORPHAN_20261115",
+      "fixture_member": "ENDNOSKIP_ORPHAN_20261115.ERB",
+      "filename": "NOSKIPCASE.ERB",
+      "line": 3,
+      "input_lines": [],
+      "native_evidence": [
+        {
+          "kind": "native_log",
+          "fixture_path": "native_orphan_end.log",
+          "retained_path": "noskip-boundaries-20261115/ENDNOSKIP_ORPHAN/native-01/emuera.log",
+          "sha256": "ab8358b1ab8d90c750cd6b17214a20b9f70432be188d6a29442c32089a21b539"
+        }
+      ],
+      "expected": {
+        "returncode": 1,
+        "load_warning": "警告Lv2:NOSKIPCASE.ERB:3行目:対応するNOSKIP系命令のないENDNOSKIPです",
+        "ordered_markers": ["BEFORE"],
+        "reached_error": {
+          "line": 3,
+          "message": "対応するNOSKIP系命令のないENDNOSKIPです"
+        }
+      },
+      "baseline": {
+        "returncode": 1,
+        "stage": "load",
+        "error": "ERB/NOSKIPCASE.ERB:3: E_SYNTAX: ENDNOSKIP without NOSKIP",
+        "markers": []
+      }
+    }
+  ],
+  "scope_limits": [
+    "NOSKIPU01 native evidence is the included crop showing only Now Loading... and BEFORE. Hidden history is unavailable, so the crop establishes neither warning presence nor warning absence. No input was sent and native natural exit was not observed.",
+    "No general warning policy for uncalled functions is changed or inferred from NOSKIPU01.",
+    "NOSKIPC01, nested-opener, and orphan-ENDNOSKIP evidence include native UTF-16 logs with verified SHA-256 values.",
+    "The comparison covers these four historical cases and does not establish every NOSKIP control-flow shape or all function/jump interactions."
+  ]
+}

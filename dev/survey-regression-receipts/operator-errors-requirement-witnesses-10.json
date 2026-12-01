@@ -1,0 +1,667 @@
+{
+  "scope": "Only the recorded invocation and observed boundary; not all branches of every attached requirement.",
+  "survey_sha256": "0cb00c78882f3a8b6496ce81fdb9deff775babb05ed7e6630297373704a5962c",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "requirements_sha256": "dfb37832a1aca187edb0de8948d74da1d1bb3bc365d865445d93155a381bd8ca",
+  "index_sha256": "4f31e5617ef2e22a86b8c49e4ca7f33b97511077883845a020ff821c4d9e9c62",
+  "regression_manifest_sha256": "909aec474f3da22cb30494c4d1acccb3fd6c4f0dc79e44b7faa2e792efbcfd8d",
+  "counts": {
+    "stop": 10
+  },
+  "cases": {
+    "OPISOLATED263_logical-error-and": {
+      "scope": "logical-error-and",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2971",
+          "statements": [
+            [
+              15,
+              "C=ZZR()&&ZZBAD()"
+            ]
+          ],
+          "observed_branch": "right_operand_fault"
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "no_difference_in_compared_fields",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/REVIEW.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/1f2f4626a027eaee671a33d1001c583c8357ac454be7cf62c4c9e05fd98e0a34/REVIEW.ERB",
+          "sha256": "1f2f4626a027eaee671a33d1001c583c8357ac454be7cf62c4c9e05fd98e0a34"
+        },
+        "ERB/REVIEW.ERH": {
+          "path": "evidence/observed-boundary-original-historical/inputs/a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93/REVIEW.ERH",
+          "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_logical-error-and/0/native.log",
+          "sha256": "1dd2e35b34eb0000f69031ed68d80b39a01b1870786fd98185b4439cd0089918",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_logical-error-and/0/stdout.bin",
+          "sha256": "e0b410cf93a0b6b6288ac9f3a5eb3f811493b021b2bd95ee822465231fe69406",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_logical-error-and/0/stderr.bin",
+          "sha256": "14dc5c3f6263b73354fa72e4d0ff248edb19a033ba9c54941fb3bc7cd32a61a1",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "REVIEW BEFORE logical-error-and",
+        "EVENT RIGHT A=1 B=2",
+        "EVENT BAD A=2"
+      ],
+      "historical_3_0_0_trace": [
+        "REVIEW BEFORE logical-error-and",
+        "EVENT RIGHT A=1 B=2",
+        "EVENT BAD A=2"
+      ],
+      "native_diagnostic": [
+        36,
+        "0による除算が行なわれました"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "cb6a609f6e936dc9178ec0d7a9ef25ded0063eae27b05e8992825e5515153cc9",
+      "candidate_stderr_sha256": "9ba5c8e89df8f14bd3b3dde9b7a3564bb309cc30a4240917535dc969d244e376"
+    },
+    "OPISOLATED263_logical-error-nand": {
+      "scope": "logical-error-nand",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2983",
+          "statements": [
+            [
+              15,
+              "C=ZZR()!&ZZBAD()"
+            ]
+          ],
+          "observed_branch": "right_operand_fault"
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "no_difference_in_compared_fields",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/REVIEW.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/2613d2f8a74983dbb8c76831bda55994ccff41fe31fbb4ed8fc74337f2690229/REVIEW.ERB",
+          "sha256": "2613d2f8a74983dbb8c76831bda55994ccff41fe31fbb4ed8fc74337f2690229"
+        },
+        "ERB/REVIEW.ERH": {
+          "path": "evidence/observed-boundary-original-historical/inputs/a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93/REVIEW.ERH",
+          "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_logical-error-nand/0/native.log",
+          "sha256": "2d09988d5e485f0c8e759a6e61092621c91c6e03031af9f23aad4188f65a4e12",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_logical-error-nand/0/stdout.bin",
+          "sha256": "e485883da03272b73aabb03212d7cf1e0a82fa4561dde39ddf9ef8abd0859a66",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_logical-error-nand/0/stderr.bin",
+          "sha256": "14dc5c3f6263b73354fa72e4d0ff248edb19a033ba9c54941fb3bc7cd32a61a1",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "REVIEW BEFORE logical-error-nand",
+        "EVENT RIGHT A=1 B=2",
+        "EVENT BAD A=2"
+      ],
+      "historical_3_0_0_trace": [
+        "REVIEW BEFORE logical-error-nand",
+        "EVENT RIGHT A=1 B=2",
+        "EVENT BAD A=2"
+      ],
+      "native_diagnostic": [
+        36,
+        "0による除算が行なわれました"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "89ac2dba25a3d0e43677616aec2afc644a865882e811ee66d52cea956365e1d3",
+      "candidate_stderr_sha256": "9ba5c8e89df8f14bd3b3dde9b7a3564bb309cc30a4240917535dc969d244e376"
+    },
+    "OPISOLATED263_logical-error-nor": {
+      "scope": "logical-error-nor",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2987",
+          "statements": [
+            [
+              15,
+              "C=ZZR()!|ZZBAD()"
+            ]
+          ],
+          "observed_branch": "right_operand_fault"
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "no_difference_in_compared_fields",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/REVIEW.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/4e50e74d911e4c65be883d3160a9990c209dd310cc5e1b3356ebb5a7eebd0fe2/REVIEW.ERB",
+          "sha256": "4e50e74d911e4c65be883d3160a9990c209dd310cc5e1b3356ebb5a7eebd0fe2"
+        },
+        "ERB/REVIEW.ERH": {
+          "path": "evidence/observed-boundary-original-historical/inputs/a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93/REVIEW.ERH",
+          "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_logical-error-nor/0/native.log",
+          "sha256": "4676152c7b24ca322ba6a6e93159ef4e8d232afa603b6a293a0160a88631d3b7",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_logical-error-nor/0/stdout.bin",
+          "sha256": "7cea3b27bbc394e6d39ae01fd18acef33529992056f9c93cd293a52cec672628",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_logical-error-nor/0/stderr.bin",
+          "sha256": "14dc5c3f6263b73354fa72e4d0ff248edb19a033ba9c54941fb3bc7cd32a61a1",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "REVIEW BEFORE logical-error-nor",
+        "EVENT RIGHT A=1 B=2",
+        "EVENT BAD A=2"
+      ],
+      "historical_3_0_0_trace": [
+        "REVIEW BEFORE logical-error-nor",
+        "EVENT RIGHT A=1 B=2",
+        "EVENT BAD A=2"
+      ],
+      "native_diagnostic": [
+        36,
+        "0による除算が行なわれました"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "06ed9895b3924cb508cb57afa5fce9501ed02f3937ed135ea5340d3f0b80ffd9",
+      "candidate_stderr_sha256": "9ba5c8e89df8f14bd3b3dde9b7a3564bb309cc30a4240917535dc969d244e376"
+    },
+    "OPISOLATED263_logical-error-or": {
+      "scope": "logical-error-or",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2975",
+          "statements": [
+            [
+              15,
+              "C=ZZR()||ZZBAD()"
+            ]
+          ],
+          "observed_branch": "right_operand_fault"
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "no_difference_in_compared_fields",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/REVIEW.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/dc8c2b1ee6f25ee6bd45539f3e3953f8ff3f630a4a0125204f878e6ab7591ded/REVIEW.ERB",
+          "sha256": "dc8c2b1ee6f25ee6bd45539f3e3953f8ff3f630a4a0125204f878e6ab7591ded"
+        },
+        "ERB/REVIEW.ERH": {
+          "path": "evidence/observed-boundary-original-historical/inputs/a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93/REVIEW.ERH",
+          "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_logical-error-or/0/native.log",
+          "sha256": "d11778ec4ab22cd6c72830435943d6fef9fc2500baa4dd45d307712c1f0143f2",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_logical-error-or/0/stdout.bin",
+          "sha256": "ebf5b7dc9ef5f10d7d9ef3b548585370621fbdb00accc3f3237c2441087c0f99",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_logical-error-or/0/stderr.bin",
+          "sha256": "14dc5c3f6263b73354fa72e4d0ff248edb19a033ba9c54941fb3bc7cd32a61a1",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "REVIEW BEFORE logical-error-or",
+        "EVENT RIGHT A=1 B=2",
+        "EVENT BAD A=2"
+      ],
+      "historical_3_0_0_trace": [
+        "REVIEW BEFORE logical-error-or",
+        "EVENT RIGHT A=1 B=2",
+        "EVENT BAD A=2"
+      ],
+      "native_diagnostic": [
+        36,
+        "0による除算が行なわれました"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "dfa26d3472131d94fb22e551ee2cb1329414befb0b050e3039154a2015227b5e",
+      "candidate_stderr_sha256": "9ba5c8e89df8f14bd3b3dde9b7a3564bb309cc30a4240917535dc969d244e376"
+    },
+    "OPISOLATED263_logical-error-xor": {
+      "scope": "logical-error-xor",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2979",
+          "statements": [
+            [
+              15,
+              "C=ZZR()^^ZZBAD()"
+            ]
+          ],
+          "observed_branch": "right_operand_fault"
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "no_difference_in_compared_fields",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/REVIEW.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/d383406996fe5b2a37fe266b30d613571192ca4c8fc35f550a0396622799fa79/REVIEW.ERB",
+          "sha256": "d383406996fe5b2a37fe266b30d613571192ca4c8fc35f550a0396622799fa79"
+        },
+        "ERB/REVIEW.ERH": {
+          "path": "evidence/observed-boundary-original-historical/inputs/a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93/REVIEW.ERH",
+          "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_logical-error-xor/0/native.log",
+          "sha256": "0ac785e65557a6777e0a206a432d09a653892ea743f29a3f72fab87602d19564",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_logical-error-xor/0/stdout.bin",
+          "sha256": "d529a76175bd6b9ff22f47712e43254ee26a3ea68736c0c0604d032789218c56",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_logical-error-xor/0/stderr.bin",
+          "sha256": "14dc5c3f6263b73354fa72e4d0ff248edb19a033ba9c54941fb3bc7cd32a61a1",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "REVIEW BEFORE logical-error-xor",
+        "EVENT RIGHT A=1 B=2",
+        "EVENT BAD A=2"
+      ],
+      "historical_3_0_0_trace": [
+        "REVIEW BEFORE logical-error-xor",
+        "EVENT RIGHT A=1 B=2",
+        "EVENT BAD A=2"
+      ],
+      "native_diagnostic": [
+        36,
+        "0による除算が行なわれました"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "942d4f59ecbe67114aa7ca471cf1398c179baf8a851067e03c7c9d94c1d99c48",
+      "candidate_stderr_sha256": "9ba5c8e89df8f14bd3b3dde9b7a3564bb309cc30a4240917535dc969d244e376"
+    },
+    "OPISOLATED263_ternary-missing-reached": {
+      "scope": "ternary-missing-reached",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ3019",
+          "statements": [
+            [
+              13,
+              "C=1?2"
+            ]
+          ],
+          "observed_branch": "missing_separator"
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "difference_observed",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/REVIEW.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/eb60e7f3855c0f168e4ff8668cfcf8843b6965507dad9fe548e8a2555852011b/REVIEW.ERB",
+          "sha256": "eb60e7f3855c0f168e4ff8668cfcf8843b6965507dad9fe548e8a2555852011b"
+        },
+        "ERB/REVIEW.ERH": {
+          "path": "evidence/observed-boundary-original-historical/inputs/a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93/REVIEW.ERH",
+          "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_ternary-missing-reached/0/native.log",
+          "sha256": "00e2d835997e016c64181c23eaa75a54bd7dfe5dffcaeaff16971518e5cf08c9",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_ternary-missing-reached/0/stdout.bin",
+          "sha256": "865489b4aa22d3b27ca90b9d2fc5b6d997590f08c9b09e7223ce25dcca40ac72",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_ternary-missing-reached/0/stderr.bin",
+          "sha256": "fa09a24cecb8fc93ddf089a418adb4eb3d967871eab65930c1de694e0bdf0ea9",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "REVIEW BEFORE ternary-missing-reached"
+      ],
+      "historical_3_0_0_trace": [
+        "REVIEW BEFORE ternary-missing-reached"
+      ],
+      "native_diagnostic": [
+        13,
+        "'?'と'#'の数が正しく対応していません"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "fd09be49ebf7e2bc2459683e22e6b82b44a53f53678dad4442836807c2f28ed5",
+      "candidate_stderr_sha256": "0db1c1c1d9e5779bd9b1f780aad9ccab5d166a7482d94e28a501f86a9f21be74"
+    },
+    "OPISOLATED263_ternary-orphan-reached": {
+      "scope": "ternary-orphan-reached",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ3023",
+          "statements": [
+            [
+              13,
+              "C=1#2"
+            ]
+          ],
+          "observed_branch": "orphan_separator"
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "difference_observed",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/REVIEW.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/ff60b3b137c785fa97445430e1f440f70e50b7a9c565396bb24c39834bc1fcba/REVIEW.ERB",
+          "sha256": "ff60b3b137c785fa97445430e1f440f70e50b7a9c565396bb24c39834bc1fcba"
+        },
+        "ERB/REVIEW.ERH": {
+          "path": "evidence/observed-boundary-original-historical/inputs/a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93/REVIEW.ERH",
+          "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_ternary-orphan-reached/0/native.log",
+          "sha256": "11b193abc5091b170fb8a3a240fb40702c4fa7b35afd79f28a87c458bfcc2c14",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_ternary-orphan-reached/0/stdout.bin",
+          "sha256": "c362b723cc95e9100e49605168094a9e306a243631ed1a800be47901eb0d73db",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_ternary-orphan-reached/0/stderr.bin",
+          "sha256": "d271d02dcc56b47d338905e9eb6ff1d85332d158e8f554ba6791d21f5ad05351",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "REVIEW BEFORE ternary-orphan-reached"
+      ],
+      "historical_3_0_0_trace": [
+        "REVIEW BEFORE ternary-orphan-reached"
+      ],
+      "native_diagnostic": [
+        13,
+        "対応する'?'のない'#'です"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "dd643acff96c8af418508b1e28e18ed6701b4aecbfc681cc90fbadff2be8a205",
+      "candidate_stderr_sha256": "1b535538e5dd2209e56ea2009a9a579fb6ea1e5a04ccfa787e891725ce48210c"
+    },
+    "OPISOLATED263_ternary-strcond-reached": {
+      "scope": "ternary-strcond-reached",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ3019",
+          "statements": [
+            [
+              13,
+              "C=\"x\"?1#2"
+            ]
+          ],
+          "observed_branch": "invalid_condition_type"
+        },
+        {
+          "requirement_id": "REQ3023",
+          "statements": [
+            [
+              13,
+              "C=\"x\"?1#2"
+            ]
+          ],
+          "observed_branch": "invalid_condition_type"
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "difference_observed",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/REVIEW.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/ae9583f61ddc692bd2a43ae7e4da90598751e2ec666a1b6eb34a10b0a21f0efe/REVIEW.ERB",
+          "sha256": "ae9583f61ddc692bd2a43ae7e4da90598751e2ec666a1b6eb34a10b0a21f0efe"
+        },
+        "ERB/REVIEW.ERH": {
+          "path": "evidence/observed-boundary-original-historical/inputs/a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93/REVIEW.ERH",
+          "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_ternary-strcond-reached/0/native.log",
+          "sha256": "5b927c25c3f3ed91ae9737d0a59713d8aeeffc45981a4e0f5bfb0b4901ef445a",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_ternary-strcond-reached/0/stdout.bin",
+          "sha256": "073c8970386f8aafc83e1832ce8c854f866fc63cad57bbc2d9ffd42e4b059e27",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_ternary-strcond-reached/0/stderr.bin",
+          "sha256": "babe1628bf032f472d5e76a06ccb9b589686fcdda849173a5f856d96447a4ed0",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "REVIEW BEFORE ternary-strcond-reached"
+      ],
+      "historical_3_0_0_trace": [
+        "REVIEW BEFORE ternary-strcond-reached"
+      ],
+      "native_diagnostic": [
+        13,
+        "三項演算子の使用法が不正です"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "e10acc7a4e90e4d65b1f357589d219d41584eee2b1631830374666b391ffdd4f",
+      "candidate_stderr_sha256": "78be6420432812b1c65751227f499871a036bed032110d9106df098fe6d66e2d"
+    },
+    "OPISOLATED263_type-unary-reached": {
+      "scope": "type-unary-reached",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ3003",
+          "statements": [
+            [
+              13,
+              "C=!\"x\""
+            ]
+          ],
+          "observed_branch": "invalid_operand_type"
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "difference_observed",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/REVIEW.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/66656d8ff4a213bfd4506a70125a4cf2a2611efd1e6d028e9a9ce7730d81178c/REVIEW.ERB",
+          "sha256": "66656d8ff4a213bfd4506a70125a4cf2a2611efd1e6d028e9a9ce7730d81178c"
+        },
+        "ERB/REVIEW.ERH": {
+          "path": "evidence/observed-boundary-original-historical/inputs/a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93/REVIEW.ERH",
+          "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_type-unary-reached/0/native.log",
+          "sha256": "cb7c31a18ff6c0a6fe7f71fb3548b529f0a9d01ab7b7881cdc472cd8d3132166",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_type-unary-reached/0/stdout.bin",
+          "sha256": "2426881ff455e2ca744819af1a0d3a7c60d6a32add821bcf1ad28d4cc6463fc9",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_type-unary-reached/0/stderr.bin",
+          "sha256": "babe1628bf032f472d5e76a06ccb9b589686fcdda849173a5f856d96447a4ed0",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "REVIEW BEFORE type-unary-reached"
+      ],
+      "historical_3_0_0_trace": [
+        "REVIEW BEFORE type-unary-reached"
+      ],
+      "native_diagnostic": [
+        13,
+        "文字列型に単項演算子'!'は適用できません"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "bb9c06bf4183ca0e4c01a4d109cd2640070720cd012d821a2e62b0f44a177b3d",
+      "candidate_stderr_sha256": "5265db22502b619390677a991b7e8ec5013f5e84f5babc150aa337fcdea700b3"
+    },
+    "OPISOLATED263_unary-second-error": {
+      "scope": "unary-second-error",
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2923",
+          "statements": [
+            [
+              13,
+              "C=-ZZSECOND()"
+            ]
+          ],
+          "observed_branch": "second_operand_evaluation_fault"
+        }
+      ],
+      "invocation_exits_during_argument_evaluation": false,
+      "historical_scoped_comparison": "no_difference_in_compared_fields",
+      "registered_historical_verdict": "different_scoped",
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/observed-boundary-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/REVIEW.ERB": {
+          "path": "evidence/observed-boundary-original-historical/inputs/b6664e6c1b3bdbe05fb2daec225ce665d1cab91b68dcfe74445bcf59d30f4c72/REVIEW.ERB",
+          "sha256": "b6664e6c1b3bdbe05fb2daec225ce665d1cab91b68dcfe74445bcf59d30f4c72"
+        },
+        "ERB/REVIEW.ERH": {
+          "path": "evidence/observed-boundary-original-historical/inputs/a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93/REVIEW.ERH",
+          "sha256": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+        }
+      },
+      "historical_outputs": {
+        "native.log": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_unary-second-error/0/native.log",
+          "sha256": "b9637172acbd11ea271c457b74d6e273b84cb8a96996123306004ee949c7251b",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_unary-second-error/0/stdout.bin",
+          "sha256": "349878c49a9934a43582efd48fff95626cebda2dce30f3bdc374efb119cd6a0e",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/observed-boundary-original-historical/OPISOLATED263_unary-second-error/0/stderr.bin",
+          "sha256": "f5021c85771a8cf75fbe82b47f38775e9c8dec98e8a31305b9eaa458d517fb83",
+          "encoding": "cp932"
+        }
+      },
+      "native_trace": [
+        "REVIEW BEFORE unary-second-error",
+        "EVENT SECOND A=1",
+        "EVENT SECOND A=2"
+      ],
+      "historical_3_0_0_trace": [
+        "REVIEW BEFORE unary-second-error",
+        "EVENT SECOND A=1",
+        "EVENT SECOND A=2"
+      ],
+      "native_diagnostic": [
+        23,
+        "0による除算が行なわれました"
+      ],
+      "candidate_exit_code": 1,
+      "candidate_stdout_sha256": "a1a2dc9d6d6b19e049c2fc088296dff4db5a2cb3058a5f22688f7265b8195c32",
+      "candidate_stderr_sha256": "f40dc7fd147fbccab633b19d348ffaf3bc4b5e9b4ab7ee9dc5602bdaf918ba23"
+    }
+  }
+}

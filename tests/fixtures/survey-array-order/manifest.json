@@ -1,0 +1,512 @@
+{
+  "source_archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+  "source_register_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+  "families": {
+    "ARRAYSEARCHINVOKE01": {
+      "SEARCHBOUND01.ERB": "e82929109bf3a172a71da261f4f9800f10585d9c99030b3509bff411e232289b",
+      "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native-01.emuera.log": "b70885faa5bba601e30d724f05ec7882be0a527fce019c833913e8aaf096100f",
+      "native-02.emuera.log": "b70885faa5bba601e30d724f05ec7882be0a527fce019c833913e8aaf096100f"
+    },
+    "ARRAYORDEREFFECT01": {
+      "SEARCHBOUND01.ERB": "7176f578cb2352bd0630d5d6bbf34164fda7a543bf8d7c9c9565f0548a504325",
+      "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native-01.emuera.log": "b265fd489419c3c5b5767d012d0c2f601ac29378697605b343dabfb982588c87",
+      "native-02.emuera.log": "b265fd489419c3c5b5767d012d0c2f601ac29378697605b343dabfb982588c87"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "ARRAYSEARCHINVOKE_FINDELEMENTCMD",
+      "family": "ARRAYSEARCHINVOKE01",
+      "observations": [
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDELEMENTCMD",
+          "marker": "ARRAY13",
+          "function": "FINDELEMENT",
+          "context": "CMD",
+          "expected_native": "ARRAY13 INT=0 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY13 INT=0 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDELEMENTCMD",
+          "marker": "ARRAY15",
+          "function": "FINDELEMENT",
+          "context": "CMD",
+          "expected_native": "ARRAY15 INT=1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY15 INT=1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDELEMENTCMD",
+          "marker": "ARRAY17",
+          "function": "FINDELEMENT",
+          "context": "CMD",
+          "expected_native": "ARRAY17 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY17 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDELEMENTCMD",
+          "marker": "ARRAY19",
+          "function": "FINDELEMENT",
+          "context": "CMD",
+          "expected_native": "ARRAY19 INT=2 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY19 INT=2 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDELEMENTCMD",
+          "marker": "ARRAY21",
+          "function": "FINDELEMENT",
+          "context": "CMD",
+          "expected_native": "ARRAY21 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY21 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDELEMENTCMD",
+          "marker": "ARRAY23",
+          "function": "FINDELEMENT",
+          "context": "CMD",
+          "expected_native": "ARRAY23 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY23 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        }
+      ]
+    },
+    {
+      "case_id": "ARRAYSEARCHINVOKE_FINDELEMENTEXPR",
+      "family": "ARRAYSEARCHINVOKE01",
+      "observations": [
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDELEMENTEXPR",
+          "marker": "ARRAY12",
+          "function": "FINDELEMENT",
+          "context": "EXPR",
+          "expected_native": "ARRAY12 INT=0 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY12 INT=0 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDELEMENTEXPR",
+          "marker": "ARRAY14",
+          "function": "FINDELEMENT",
+          "context": "EXPR",
+          "expected_native": "ARRAY14 INT=1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY14 INT=1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDELEMENTEXPR",
+          "marker": "ARRAY16",
+          "function": "FINDELEMENT",
+          "context": "EXPR",
+          "expected_native": "ARRAY16 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY16 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDELEMENTEXPR",
+          "marker": "ARRAY18",
+          "function": "FINDELEMENT",
+          "context": "EXPR",
+          "expected_native": "ARRAY18 INT=2 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY18 INT=2 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDELEMENTEXPR",
+          "marker": "ARRAY20",
+          "function": "FINDELEMENT",
+          "context": "EXPR",
+          "expected_native": "ARRAY20 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY20 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDELEMENTEXPR",
+          "marker": "ARRAY22",
+          "function": "FINDELEMENT",
+          "context": "EXPR",
+          "expected_native": "ARRAY22 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY22 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        }
+      ]
+    },
+    {
+      "case_id": "ARRAYSEARCHINVOKE_FINDLASTELEMENTCMD",
+      "family": "ARRAYSEARCHINVOKE01",
+      "observations": [
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDLASTELEMENTCMD",
+          "marker": "ARRAY25",
+          "function": "FINDLASTELEMENT",
+          "context": "CMD",
+          "expected_native": "ARRAY25 INT=4 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY25 INT=4 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDLASTELEMENTCMD",
+          "marker": "ARRAY27",
+          "function": "FINDLASTELEMENT",
+          "context": "CMD",
+          "expected_native": "ARRAY27 INT=5 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY27 INT=5 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDLASTELEMENTCMD",
+          "marker": "ARRAY29",
+          "function": "FINDLASTELEMENT",
+          "context": "CMD",
+          "expected_native": "ARRAY29 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY29 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDLASTELEMENTCMD",
+          "marker": "ARRAY31",
+          "function": "FINDLASTELEMENT",
+          "context": "CMD",
+          "expected_native": "ARRAY31 INT=2 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY31 INT=2 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDLASTELEMENTCMD",
+          "marker": "ARRAY33",
+          "function": "FINDLASTELEMENT",
+          "context": "CMD",
+          "expected_native": "ARRAY33 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY33 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDLASTELEMENTCMD",
+          "marker": "ARRAY35",
+          "function": "FINDLASTELEMENT",
+          "context": "CMD",
+          "expected_native": "ARRAY35 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY35 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        }
+      ]
+    },
+    {
+      "case_id": "ARRAYSEARCHINVOKE_FINDLASTELEMENTEXPR",
+      "family": "ARRAYSEARCHINVOKE01",
+      "observations": [
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDLASTELEMENTEXPR",
+          "marker": "ARRAY24",
+          "function": "FINDLASTELEMENT",
+          "context": "EXPR",
+          "expected_native": "ARRAY24 INT=4 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY24 INT=4 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDLASTELEMENTEXPR",
+          "marker": "ARRAY26",
+          "function": "FINDLASTELEMENT",
+          "context": "EXPR",
+          "expected_native": "ARRAY26 INT=5 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY26 INT=5 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDLASTELEMENTEXPR",
+          "marker": "ARRAY28",
+          "function": "FINDLASTELEMENT",
+          "context": "EXPR",
+          "expected_native": "ARRAY28 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY28 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDLASTELEMENTEXPR",
+          "marker": "ARRAY30",
+          "function": "FINDLASTELEMENT",
+          "context": "EXPR",
+          "expected_native": "ARRAY30 INT=2 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY30 INT=2 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDLASTELEMENTEXPR",
+          "marker": "ARRAY32",
+          "function": "FINDLASTELEMENT",
+          "context": "EXPR",
+          "expected_native": "ARRAY32 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY32 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_FINDLASTELEMENTEXPR",
+          "marker": "ARRAY34",
+          "function": "FINDLASTELEMENT",
+          "context": "EXPR",
+          "expected_native": "ARRAY34 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY34 INT=-1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        }
+      ]
+    },
+    {
+      "case_id": "ARRAYSEARCHINVOKE_MATCHCMD",
+      "family": "ARRAYSEARCHINVOKE01",
+      "observations": [
+        {
+          "case_id": "ARRAYSEARCHINVOKE_MATCHCMD",
+          "marker": "ARRAY1",
+          "function": "MATCH",
+          "context": "CMD",
+          "expected_native": "ARRAY1 INT=3 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY1 INT=3 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_MATCHCMD",
+          "marker": "ARRAY3",
+          "function": "MATCH",
+          "context": "CMD",
+          "expected_native": "ARRAY3 INT=2 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY3 INT=2 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_MATCHCMD",
+          "marker": "ARRAY5",
+          "function": "MATCH",
+          "context": "CMD",
+          "expected_native": "ARRAY5 INT=0 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY5 INT=0 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_MATCHCMD",
+          "marker": "ARRAY7",
+          "function": "MATCH",
+          "context": "CMD",
+          "expected_native": "ARRAY7 INT=1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY7 INT=1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_MATCHCMD",
+          "marker": "ARRAY9",
+          "function": "MATCH",
+          "context": "CMD",
+          "expected_native": "ARRAY9 INT=0 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY9 INT=0 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_MATCHCMD",
+          "marker": "ARRAY11",
+          "function": "MATCH",
+          "context": "CMD",
+          "expected_native": "ARRAY11 INT=0 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY11 INT=0 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        }
+      ]
+    },
+    {
+      "case_id": "ARRAYSEARCHINVOKE_MATCHEXPR",
+      "family": "ARRAYSEARCHINVOKE01",
+      "observations": [
+        {
+          "case_id": "ARRAYSEARCHINVOKE_MATCHEXPR",
+          "marker": "ARRAY0",
+          "function": "MATCH",
+          "context": "EXPR",
+          "expected_native": "ARRAY0 INT=3 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY0 INT=3 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_MATCHEXPR",
+          "marker": "ARRAY2",
+          "function": "MATCH",
+          "context": "EXPR",
+          "expected_native": "ARRAY2 INT=2 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY2 INT=2 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_MATCHEXPR",
+          "marker": "ARRAY4",
+          "function": "MATCH",
+          "context": "EXPR",
+          "expected_native": "ARRAY4 INT=0 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY4 INT=0 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_MATCHEXPR",
+          "marker": "ARRAY6",
+          "function": "MATCH",
+          "context": "EXPR",
+          "expected_native": "ARRAY6 INT=1 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY6 INT=1 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_MATCHEXPR",
+          "marker": "ARRAY8",
+          "function": "MATCH",
+          "context": "EXPR",
+          "expected_native": "ARRAY8 INT=0 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY8 INT=0 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        },
+        {
+          "case_id": "ARRAYSEARCHINVOKE_MATCHEXPR",
+          "marker": "ARRAY10",
+          "function": "MATCH",
+          "context": "EXPR",
+          "expected_native": "ARRAY10 INT=0 STR=[SENTINEL] COUNT=4 ORDER=3412 DATA=7,0,7,2,7,0",
+          "original_3_0_py": "ARRAY10 INT=0 STR=[SENTINEL] COUNT=4 ORDER=1234 DATA=7,0,7,2,7,0"
+        }
+      ]
+    },
+    {
+      "case_id": "ARRAYORDEREFFECT_CMATCHCMD",
+      "family": "ARRAYORDEREFFECT01",
+      "observations": [
+        {
+          "case_id": "ARRAYORDEREFFECT_CMATCHCMD",
+          "marker": "EFFECT7",
+          "function": "CMATCH",
+          "context": "CMD",
+          "expected_native": "EFFECT7 INT=3 STR=[SENTINEL] COUNT=4 ORDER=3412 STATE=7 CHARS=6",
+          "original_3_0_py": "EFFECT7 INT=2 STR=[SENTINEL] COUNT=4 ORDER=1234 STATE=7 CHARS=6"
+        }
+      ]
+    },
+    {
+      "case_id": "ARRAYORDEREFFECT_CMATCHEXPR",
+      "family": "ARRAYORDEREFFECT01",
+      "observations": [
+        {
+          "case_id": "ARRAYORDEREFFECT_CMATCHEXPR",
+          "marker": "EFFECT6",
+          "function": "CMATCH",
+          "context": "EXPR",
+          "expected_native": "EFFECT6 INT=3 STR=[SENTINEL] COUNT=4 ORDER=3412 STATE=7 CHARS=6",
+          "original_3_0_py": "EFFECT6 INT=2 STR=[SENTINEL] COUNT=4 ORDER=1234 STATE=7 CHARS=6"
+        }
+      ]
+    },
+    {
+      "case_id": "ARRAYORDEREFFECT_FINDELEMENTCMD",
+      "family": "ARRAYORDEREFFECT01",
+      "observations": [
+        {
+          "case_id": "ARRAYORDEREFFECT_FINDELEMENTCMD",
+          "marker": "EFFECT3",
+          "function": "FINDELEMENT",
+          "context": "CMD",
+          "expected_native": "EFFECT3 INT=0 STR=[SENTINEL] COUNT=4 ORDER=3412 STATE=7 CHARS=6",
+          "original_3_0_py": "EFFECT3 INT=1 STR=[SENTINEL] COUNT=4 ORDER=1234 STATE=7 CHARS=6"
+        }
+      ]
+    },
+    {
+      "case_id": "ARRAYORDEREFFECT_FINDELEMENTEXPR",
+      "family": "ARRAYORDEREFFECT01",
+      "observations": [
+        {
+          "case_id": "ARRAYORDEREFFECT_FINDELEMENTEXPR",
+          "marker": "EFFECT2",
+          "function": "FINDELEMENT",
+          "context": "EXPR",
+          "expected_native": "EFFECT2 INT=0 STR=[SENTINEL] COUNT=4 ORDER=3412 STATE=7 CHARS=6",
+          "original_3_0_py": "EFFECT2 INT=1 STR=[SENTINEL] COUNT=4 ORDER=1234 STATE=7 CHARS=6"
+        }
+      ]
+    },
+    {
+      "case_id": "ARRAYORDEREFFECT_FINDLASTELEMENTCMD",
+      "family": "ARRAYORDEREFFECT01",
+      "observations": [
+        {
+          "case_id": "ARRAYORDEREFFECT_FINDLASTELEMENTCMD",
+          "marker": "EFFECT5",
+          "function": "FINDLASTELEMENT",
+          "context": "CMD",
+          "expected_native": "EFFECT5 INT=4 STR=[SENTINEL] COUNT=4 ORDER=3412 STATE=7 CHARS=6",
+          "original_3_0_py": "EFFECT5 INT=5 STR=[SENTINEL] COUNT=4 ORDER=1234 STATE=7 CHARS=6"
+        }
+      ]
+    },
+    {
+      "case_id": "ARRAYORDEREFFECT_FINDLASTELEMENTEXPR",
+      "family": "ARRAYORDEREFFECT01",
+      "observations": [
+        {
+          "case_id": "ARRAYORDEREFFECT_FINDLASTELEMENTEXPR",
+          "marker": "EFFECT4",
+          "function": "FINDLASTELEMENT",
+          "context": "EXPR",
+          "expected_native": "EFFECT4 INT=4 STR=[SENTINEL] COUNT=4 ORDER=3412 STATE=7 CHARS=6",
+          "original_3_0_py": "EFFECT4 INT=5 STR=[SENTINEL] COUNT=4 ORDER=1234 STATE=7 CHARS=6"
+        }
+      ]
+    },
+    {
+      "case_id": "ARRAYORDEREFFECT_INRANGEARRAYCMD",
+      "family": "ARRAYORDEREFFECT01",
+      "observations": [
+        {
+          "case_id": "ARRAYORDEREFFECT_INRANGEARRAYCMD",
+          "marker": "EFFECT9",
+          "function": "INRANGEARRAY",
+          "context": "CMD",
+          "expected_native": "EFFECT9 INT=6 STR=[SENTINEL] COUNT=5 ORDER=23451 STATE=7 CHARS=6",
+          "original_3_0_py": "EFFECT9 INT=3 STR=[SENTINEL] COUNT=5 ORDER=12345 STATE=7 CHARS=6"
+        }
+      ]
+    },
+    {
+      "case_id": "ARRAYORDEREFFECT_INRANGEARRAYEXPR",
+      "family": "ARRAYORDEREFFECT01",
+      "observations": [
+        {
+          "case_id": "ARRAYORDEREFFECT_INRANGEARRAYEXPR",
+          "marker": "EFFECT8",
+          "function": "INRANGEARRAY",
+          "context": "EXPR",
+          "expected_native": "EFFECT8 INT=6 STR=[SENTINEL] COUNT=5 ORDER=23451 STATE=7 CHARS=6",
+          "original_3_0_py": "EFFECT8 INT=3 STR=[SENTINEL] COUNT=5 ORDER=12345 STATE=7 CHARS=6"
+        }
+      ]
+    },
+    {
+      "case_id": "ARRAYORDEREFFECT_INRANGECARRAYCMD",
+      "family": "ARRAYORDEREFFECT01",
+      "observations": [
+        {
+          "case_id": "ARRAYORDEREFFECT_INRANGECARRAYCMD",
+          "marker": "EFFECT11",
+          "function": "INRANGECARRAY",
+          "context": "CMD",
+          "expected_native": "EFFECT11 INT=6 STR=[SENTINEL] COUNT=5 ORDER=23451 STATE=7 CHARS=6",
+          "original_3_0_py": "EFFECT11 INT=3 STR=[SENTINEL] COUNT=5 ORDER=12345 STATE=7 CHARS=6"
+        }
+      ]
+    },
+    {
+      "case_id": "ARRAYORDEREFFECT_INRANGECARRAYEXPR",
+      "family": "ARRAYORDEREFFECT01",
+      "observations": [
+        {
+          "case_id": "ARRAYORDEREFFECT_INRANGECARRAYEXPR",
+          "marker": "EFFECT10",
+          "function": "INRANGECARRAY",
+          "context": "EXPR",
+          "expected_native": "EFFECT10 INT=6 STR=[SENTINEL] COUNT=5 ORDER=23451 STATE=7 CHARS=6",
+          "original_3_0_py": "EFFECT10 INT=3 STR=[SENTINEL] COUNT=5 ORDER=12345 STATE=7 CHARS=6"
+        }
+      ]
+    },
+    {
+      "case_id": "ARRAYORDEREFFECT_MATCHCMD",
+      "family": "ARRAYORDEREFFECT01",
+      "observations": [
+        {
+          "case_id": "ARRAYORDEREFFECT_MATCHCMD",
+          "marker": "EFFECT1",
+          "function": "MATCH",
+          "context": "CMD",
+          "expected_native": "EFFECT1 INT=3 STR=[SENTINEL] COUNT=4 ORDER=3412 STATE=7 CHARS=6",
+          "original_3_0_py": "EFFECT1 INT=2 STR=[SENTINEL] COUNT=4 ORDER=1234 STATE=7 CHARS=6"
+        }
+      ]
+    },
+    {
+      "case_id": "ARRAYORDEREFFECT_MATCHEXPR",
+      "family": "ARRAYORDEREFFECT01",
+      "observations": [
+        {
+          "case_id": "ARRAYORDEREFFECT_MATCHEXPR",
+          "marker": "EFFECT0",
+          "function": "MATCH",
+          "context": "EXPR",
+          "expected_native": "EFFECT0 INT=3 STR=[SENTINEL] COUNT=4 ORDER=3412 STATE=7 CHARS=6",
+          "original_3_0_py": "EFFECT0 INT=2 STR=[SENTINEL] COUNT=4 ORDER=1234 STATE=7 CHARS=6"
+        }
+      ]
+    }
+  ]
+}

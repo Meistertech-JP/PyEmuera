@@ -1,0 +1,656 @@
+{
+  "survey_sha256": "9a9497c5cff98477e17d068d10e06a97f29f0dd2306650d8bd64b3041c943124",
+  "frozen_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "fixture_manifest_sha256": "4b0d8798275278530b292448bef5f73a90230801adc4846d05fce188763add96",
+  "counts": {
+    "return": 6,
+    "stop": 4
+  },
+  "cases": {
+    "LEVEL_CURRENT_CMD_CUSTOM_E143E_20261115": {
+      "requirements": [
+        {
+          "requirement_id": "REQ2484",
+          "target_lines": [
+            [
+              18,
+              "GETPALAMLV 25,5"
+            ],
+            [
+              30,
+              "GETPALAMLV 25,5"
+            ]
+          ]
+        },
+        {
+          "requirement_id": "REQ2489",
+          "target_lines": [
+            [
+              15,
+              "GETEXPLV 25,5"
+            ],
+            [
+              27,
+              "GETEXPLV 25,5"
+            ]
+          ]
+        }
+      ],
+      "scope": "custom threshold table",
+      "native_candidate_markers": [
+        "CMD_EXP_MONO INT=2 STR=[SENTINEL]",
+        "CMD_PALAM_MONO INT=2 STR=[SENTINEL]",
+        "MONO=2,2",
+        "TABLE=0,10,30,20,40,50",
+        "PTABLE=0,10,30,20,40,50",
+        "CMD_EXP_NONMONO INT=1 STR=[SENTINEL]",
+        "CMD_PALAM_NONMONO INT=1 STR=[SENTINEL]",
+        "NONMONO=1,1",
+        "DONE"
+      ],
+      "historical_3_0_0_selected_markers": [
+        "CMD_EXP_MONO INT=2 STR=[SENTINEL]",
+        "CMD_PALAM_MONO INT=2 STR=[SENTINEL]",
+        "MONO=2,2",
+        "TABLE=0,10,30,20,40,50",
+        "PTABLE=0,10,30,20,40,50",
+        "CMD_EXP_NONMONO INT=3 STR=[SENTINEL]",
+        "CMD_PALAM_NONMONO INT=3 STR=[SENTINEL]",
+        "NONMONO=3,3",
+        "DONE"
+      ],
+      "stop_line": null,
+      "source_members": {
+        "fixture": {
+          "member": "evidence/level-custom-session-readback/LEVEL_CURRENT_CMD_CUSTOM_E143E_20261115/SEARCHBOUND01.ERB",
+          "sha256": "87ad546ba878ad5dbdbb21a819dd3d76cdcb7218497961f86aec75425b45d987"
+        },
+        "native": {
+          "member": "evidence/level-custom-session-readback/LEVEL_CURRENT_CMD_CUSTOM_E143E_20261115/native-emuera.log",
+          "sha256": "62efaf72f8b0c4a8b93af1cf5a1cd350506aeea175190bfde12a6912970b2287"
+        },
+        "pyemuera": {
+          "member": "evidence/level-custom-session-readback/LEVEL_CURRENT_CMD_CUSTOM_E143E_20261115/pyemuera.log",
+          "sha256": "f65e6e8a9649a64e69d956afc4227570a28cababe2e9553bf133446d1b304054"
+        }
+      },
+      "candidate_stdout_sha256": "54ce448fa7bc8c520dd2d3e5ca73cc450058781357e8f567ebca4a8d0895f64c",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "LEVEL_CURRENT_REFRESH_E143E_20261115": {
+      "requirements": [
+        {
+          "requirement_id": "REQ1709",
+          "target_lines": [
+            [
+              14,
+              "PRINTFORML MONO={GETEXPLV(25,5)},{GETPALAMLV(25,5)}"
+            ],
+            [
+              21,
+              "PRINTFORML NONMONO={GETEXPLV(25,5)},{GETPALAMLV(25,5)}"
+            ]
+          ]
+        },
+        {
+          "requirement_id": "REQ1714",
+          "target_lines": [
+            [
+              14,
+              "PRINTFORML MONO={GETEXPLV(25,5)},{GETPALAMLV(25,5)}"
+            ],
+            [
+              21,
+              "PRINTFORML NONMONO={GETEXPLV(25,5)},{GETPALAMLV(25,5)}"
+            ]
+          ]
+        }
+      ],
+      "scope": "custom threshold table",
+      "native_candidate_markers": [
+        "MONO=2,2",
+        "TABLE=0,10,30,20,40,50",
+        "PTABLE=0,10,30,20,40,50",
+        "NONMONO=1,1",
+        "DONE"
+      ],
+      "historical_3_0_0_selected_markers": [
+        "MONO=2,2",
+        "TABLE=0,10,30,20,40,50",
+        "PTABLE=0,10,30,20,40,50",
+        "NONMONO=3,3",
+        "DONE"
+      ],
+      "stop_line": null,
+      "source_members": {
+        "fixture": {
+          "member": "evidence/level-custom-session-readback/LEVEL_CURRENT_REFRESH_E143E_20261115/SEARCHBOUND01.ERB",
+          "sha256": "dbb833782d139a46bd0c5eec9c5ebe4905d21a5e2b1f5144467d7070bb96c710"
+        },
+        "native": {
+          "member": "evidence/level-custom-session-readback/LEVEL_CURRENT_REFRESH_E143E_20261115/native-emuera.log",
+          "sha256": "8f2d9a61e200cb513b61480efd13f833ccef7b26df36e2046656883391dcd91e"
+        },
+        "pyemuera": {
+          "member": "evidence/level-custom-session-readback/LEVEL_CURRENT_REFRESH_E143E_20261115/pyemuera.log",
+          "sha256": "3546c79e02a95a652919e523ba3c3c94dc895836e3c69e27c2ebe0ea44b61e11"
+        }
+      },
+      "candidate_stdout_sha256": "a680d639b4141ff234e26287bc09b52039841a7c74ef0f3fd76771e3dffa032a",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "LEVEL_CURRENT_REFRESH_GETPALAMLV_NEGATIVE_20261115": {
+      "requirements": [
+        {
+          "requirement_id": "REQ2484",
+          "target_lines": [
+            [
+              10,
+              "GETPALAMLV ZZVALUE(),ZZMAX()"
+            ]
+          ]
+        }
+      ],
+      "scope": "max level boundary",
+      "native_candidate_markers": [
+        "CASE=GETPALAMLV_NEGATIVE",
+        "TABLE_SIZE=1000 TABLE_HEAD=0,100,500,3000 TABLE_LAST=0",
+        "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+        "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "HELPER_MAX COUNT=2 ORDER=12 MAX=-1 INT=777 STR=[SENTINEL]",
+        "AFTER COUNT=2 ORDER=12 INT=-1 STR=[SENTINEL]",
+        "DONE_GETPALAMLV_NEGATIVE"
+      ],
+      "historical_3_0_0_selected_markers": [
+        "CASE=GETPALAMLV_NEGATIVE",
+        "TABLE_SIZE=1000 TABLE_HEAD=0,100,500,3000 TABLE_LAST=0",
+        "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+        "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "HELPER_MAX COUNT=2 ORDER=12 MAX=-1 INT=777 STR=[SENTINEL]",
+        "AFTER COUNT=2 ORDER=12 INT=0 STR=[SENTINEL]",
+        "DONE_GETPALAMLV_NEGATIVE"
+      ],
+      "stop_line": null,
+      "source_members": {
+        "native-01/ERB/SEARCHBOUND01.ERB": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETPALAMLV_NEGATIVE/native-01/ERB/SEARCHBOUND01.ERB",
+          "sha256": "e303908e1b661c4503b969ddc86fafa4590fd60e16c1f269432d83090d7fd57c"
+        },
+        "native-01/emuera.config": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETPALAMLV_NEGATIVE/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "native-02/ERB/SEARCHBOUND01.ERB": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETPALAMLV_NEGATIVE/native-02/ERB/SEARCHBOUND01.ERB",
+          "sha256": "e303908e1b661c4503b969ddc86fafa4590fd60e16c1f269432d83090d7fd57c"
+        },
+        "native-02/emuera.config": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETPALAMLV_NEGATIVE/native-02/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "public-01/ERB/SEARCHBOUND01.ERB": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETPALAMLV_NEGATIVE/public-01/ERB/SEARCHBOUND01.ERB",
+          "sha256": "e303908e1b661c4503b969ddc86fafa4590fd60e16c1f269432d83090d7fd57c"
+        },
+        "public-01/emuera.config": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETPALAMLV_NEGATIVE/public-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "native-01/emuera.log": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETPALAMLV_NEGATIVE/native-01/emuera.log",
+          "sha256": "8395b33a1d90e6306d35696ae3c0a8ab782d52f32f9cd19996dee75b022bd79c"
+        },
+        "native-02/emuera.log": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETPALAMLV_NEGATIVE/native-02/emuera.log",
+          "sha256": "8395b33a1d90e6306d35696ae3c0a8ab782d52f32f9cd19996dee75b022bd79c"
+        },
+        "public-01/stdout.bin": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETPALAMLV_NEGATIVE/public-01/stdout.bin",
+          "sha256": "8ef0cf3c8ae1e10a23c2f3b46fb4c1a200bde9aa59a60cc11199740cffb2f972"
+        }
+      },
+      "candidate_stdout_sha256": "df574fed08f01e72fec691ca673211b07fd543e306235ad17c1ffd763784932c",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "LEVEL_CURRENT_REFRESH_GETPALAMLV_SIZEPLUS1_20261115": {
+      "requirements": [
+        {
+          "requirement_id": "REQ2484",
+          "target_lines": [
+            [
+              10,
+              "GETPALAMLV ZZVALUE(),ZZMAX()"
+            ]
+          ]
+        }
+      ],
+      "scope": "max level boundary",
+      "native_candidate_markers": [
+        "CASE=GETPALAMLV_SIZEPLUS1",
+        "TABLE_SIZE=1000 TABLE_HEAD=0,100,500,3000 TABLE_LAST=0",
+        "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+        "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "HELPER_MAX COUNT=2 ORDER=12 MAX=1001 INT=777 STR=[SENTINEL]"
+      ],
+      "historical_3_0_0_selected_markers": [
+        "CASE=GETPALAMLV_SIZEPLUS1",
+        "TABLE_SIZE=1000 TABLE_HEAD=0,100,500,3000 TABLE_LAST=0",
+        "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+        "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "HELPER_MAX COUNT=2 ORDER=12 MAX=1001 INT=777 STR=[SENTINEL]",
+        "AFTER COUNT=2 ORDER=12 INT=999 STR=[SENTINEL]",
+        "DONE_GETPALAMLV_SIZEPLUS1"
+      ],
+      "stop_line": 10,
+      "source_members": {
+        "native-01/ERB/SEARCHBOUND01.ERB": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETPALAMLV_SIZEPLUS1/native-01/ERB/SEARCHBOUND01.ERB",
+          "sha256": "9d23a85a541d6affad01840f0d8eb37321a4f5152b6705dcce337d3ee7763201"
+        },
+        "native-01/emuera.config": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETPALAMLV_SIZEPLUS1/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "native-02/ERB/SEARCHBOUND01.ERB": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETPALAMLV_SIZEPLUS1/native-02/ERB/SEARCHBOUND01.ERB",
+          "sha256": "9d23a85a541d6affad01840f0d8eb37321a4f5152b6705dcce337d3ee7763201"
+        },
+        "native-02/emuera.config": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETPALAMLV_SIZEPLUS1/native-02/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "public-01/ERB/SEARCHBOUND01.ERB": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETPALAMLV_SIZEPLUS1/public-01/ERB/SEARCHBOUND01.ERB",
+          "sha256": "9d23a85a541d6affad01840f0d8eb37321a4f5152b6705dcce337d3ee7763201"
+        },
+        "public-01/emuera.config": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETPALAMLV_SIZEPLUS1/public-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "native-01/emuera.log": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETPALAMLV_SIZEPLUS1/native-01/emuera.log",
+          "sha256": "f5e5cd9a772fbf5179fd0c072d266f18d18ff2c2696d5f3da02a77df1c8f3080"
+        },
+        "native-02/emuera.log": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETPALAMLV_SIZEPLUS1/native-02/emuera.log",
+          "sha256": "f5e5cd9a772fbf5179fd0c072d266f18d18ff2c2696d5f3da02a77df1c8f3080"
+        },
+        "public-01/stdout.bin": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETPALAMLV_SIZEPLUS1/public-01/stdout.bin",
+          "sha256": "147cd800fd83e87d169978f1e011f18e47d5a08d6d5d5f0a2d801a337b6a9d52"
+        }
+      },
+      "candidate_stdout_sha256": "3e0fd42e8298d9ef3d093c78d264d345ac69b9a7fd005cf94e1fbf9372dae8d4",
+      "candidate_stderr_sha256": "660d6f47894714702474f4b9c4693a72f2cb29d7fcf457a20e315af0bf95d4f2"
+    },
+    "LEVEL_CURRENT_REFRESH_GETEXPLV_NEGATIVE_20261115": {
+      "requirements": [
+        {
+          "requirement_id": "REQ2489",
+          "target_lines": [
+            [
+              10,
+              "GETEXPLV ZZVALUE(),ZZMAX()"
+            ]
+          ]
+        }
+      ],
+      "scope": "max level boundary",
+      "native_candidate_markers": [
+        "CASE=GETEXPLV_NEGATIVE",
+        "TABLE_SIZE=1000 TABLE_HEAD=0,1,4,20 TABLE_LAST=0",
+        "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+        "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "HELPER_MAX COUNT=2 ORDER=12 MAX=-1 INT=777 STR=[SENTINEL]",
+        "AFTER COUNT=2 ORDER=12 INT=-1 STR=[SENTINEL]",
+        "DONE_GETEXPLV_NEGATIVE"
+      ],
+      "historical_3_0_0_selected_markers": [
+        "CASE=GETEXPLV_NEGATIVE",
+        "TABLE_SIZE=1000 TABLE_HEAD=0,1,4,20 TABLE_LAST=0",
+        "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+        "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "HELPER_MAX COUNT=2 ORDER=12 MAX=-1 INT=777 STR=[SENTINEL]",
+        "AFTER COUNT=2 ORDER=12 INT=0 STR=[SENTINEL]",
+        "DONE_GETEXPLV_NEGATIVE"
+      ],
+      "stop_line": null,
+      "source_members": {
+        "native-01/ERB/SEARCHBOUND01.ERB": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETEXPLV_NEGATIVE/native-01/ERB/SEARCHBOUND01.ERB",
+          "sha256": "d66607b6dec856b008351564152a81c6c7c43920722649961150b6c4fb2c450f"
+        },
+        "native-01/emuera.config": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETEXPLV_NEGATIVE/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "native-02/ERB/SEARCHBOUND01.ERB": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETEXPLV_NEGATIVE/native-02/ERB/SEARCHBOUND01.ERB",
+          "sha256": "d66607b6dec856b008351564152a81c6c7c43920722649961150b6c4fb2c450f"
+        },
+        "native-02/emuera.config": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETEXPLV_NEGATIVE/native-02/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "public-01/ERB/SEARCHBOUND01.ERB": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETEXPLV_NEGATIVE/public-01/ERB/SEARCHBOUND01.ERB",
+          "sha256": "d66607b6dec856b008351564152a81c6c7c43920722649961150b6c4fb2c450f"
+        },
+        "public-01/emuera.config": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETEXPLV_NEGATIVE/public-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "native-01/emuera.log": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETEXPLV_NEGATIVE/native-01/emuera.log",
+          "sha256": "3fec66505ee9be2055bc964ab5234d95374a3534c8aa752a5d0d9eb05bf0dbf7"
+        },
+        "native-02/emuera.log": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETEXPLV_NEGATIVE/native-02/emuera.log",
+          "sha256": "3fec66505ee9be2055bc964ab5234d95374a3534c8aa752a5d0d9eb05bf0dbf7"
+        },
+        "public-01/stdout.bin": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETEXPLV_NEGATIVE/public-01/stdout.bin",
+          "sha256": "8227f93a104e964bd85978c1843fe7187f876712611a73ae498e44da56aadf94"
+        }
+      },
+      "candidate_stdout_sha256": "5598243c14f0cb1ca3ea6598e860c0fdfcf7b7eb111d53ba3fd221f63a0ace57",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "LEVEL_CURRENT_REFRESH_GETEXPLV_SIZEPLUS1_20261115": {
+      "requirements": [
+        {
+          "requirement_id": "REQ2489",
+          "target_lines": [
+            [
+              10,
+              "GETEXPLV ZZVALUE(),ZZMAX()"
+            ]
+          ]
+        }
+      ],
+      "scope": "max level boundary",
+      "native_candidate_markers": [
+        "CASE=GETEXPLV_SIZEPLUS1",
+        "TABLE_SIZE=1000 TABLE_HEAD=0,1,4,20 TABLE_LAST=0",
+        "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+        "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "HELPER_MAX COUNT=2 ORDER=12 MAX=1001 INT=777 STR=[SENTINEL]"
+      ],
+      "historical_3_0_0_selected_markers": [
+        "CASE=GETEXPLV_SIZEPLUS1",
+        "TABLE_SIZE=1000 TABLE_HEAD=0,1,4,20 TABLE_LAST=0",
+        "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+        "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "HELPER_MAX COUNT=2 ORDER=12 MAX=1001 INT=777 STR=[SENTINEL]",
+        "AFTER COUNT=2 ORDER=12 INT=999 STR=[SENTINEL]",
+        "DONE_GETEXPLV_SIZEPLUS1"
+      ],
+      "stop_line": 10,
+      "source_members": {
+        "native-01/ERB/SEARCHBOUND01.ERB": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETEXPLV_SIZEPLUS1/native-01/ERB/SEARCHBOUND01.ERB",
+          "sha256": "29dc4a7836a4b9c02b0a303dc794509a1856dbed17d8c92a967b67971738b976"
+        },
+        "native-01/emuera.config": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETEXPLV_SIZEPLUS1/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "native-02/ERB/SEARCHBOUND01.ERB": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETEXPLV_SIZEPLUS1/native-02/ERB/SEARCHBOUND01.ERB",
+          "sha256": "29dc4a7836a4b9c02b0a303dc794509a1856dbed17d8c92a967b67971738b976"
+        },
+        "native-02/emuera.config": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETEXPLV_SIZEPLUS1/native-02/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "public-01/ERB/SEARCHBOUND01.ERB": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETEXPLV_SIZEPLUS1/public-01/ERB/SEARCHBOUND01.ERB",
+          "sha256": "29dc4a7836a4b9c02b0a303dc794509a1856dbed17d8c92a967b67971738b976"
+        },
+        "public-01/emuera.config": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETEXPLV_SIZEPLUS1/public-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "native-01/emuera.log": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETEXPLV_SIZEPLUS1/native-01/emuera.log",
+          "sha256": "ac44fa630d6ecd3193962f41192229a92283599c26d1778d5307b77c04125bfe"
+        },
+        "native-02/emuera.log": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETEXPLV_SIZEPLUS1/native-02/emuera.log",
+          "sha256": "ac44fa630d6ecd3193962f41192229a92283599c26d1778d5307b77c04125bfe"
+        },
+        "public-01/stdout.bin": {
+          "frozen_member": "command-coverage-20261111/evidence/level-current-required-refresh-20261115/resume-01/GETEXPLV_SIZEPLUS1/public-01/stdout.bin",
+          "sha256": "2d9f0fc7a55a083d1ca824d9e42701bac58a7c883687763cde72cf59da9ffbc5"
+        }
+      },
+      "candidate_stdout_sha256": "2b62c213f153aa087500e1530c5d7608aed9eea759876fc9e39572d23df0c392",
+      "candidate_stderr_sha256": "660d6f47894714702474f4b9c4693a72f2cb29d7fcf457a20e315af0bf95d4f2"
+    },
+    "LEVEL_BOUNDARY_GETPALAMLV_NEGATIVE_20261115": {
+      "requirements": [
+        {
+          "requirement_id": "REQ1709",
+          "target_lines": [
+            [
+              10,
+              "RESULT=GETPALAMLV(ZZVALUE(),ZZMAX())"
+            ]
+          ]
+        }
+      ],
+      "scope": "max level boundary",
+      "native_candidate_markers": [
+        "CASE=GETPALAMLV_NEGATIVE",
+        "TABLE_SIZE=1000 TABLE_HEAD=0,100,500,3000 TABLE_LAST=0",
+        "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+        "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "HELPER_MAX COUNT=2 ORDER=12 MAX=-1 INT=777 STR=[SENTINEL]",
+        "AFTER COUNT=2 ORDER=12 INT=-1 STR=[SENTINEL]",
+        "DONE_GETPALAMLV_NEGATIVE"
+      ],
+      "historical_3_0_0_selected_markers": [
+        "CASE=GETPALAMLV_NEGATIVE",
+        "TABLE_SIZE=1000 TABLE_HEAD=0,100,500,3000 TABLE_LAST=0",
+        "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+        "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "HELPER_MAX COUNT=2 ORDER=12 MAX=-1 INT=777 STR=[SENTINEL]",
+        "AFTER COUNT=2 ORDER=12 INT=0 STR=[SENTINEL]",
+        "DONE_GETPALAMLV_NEGATIVE"
+      ],
+      "stop_line": null,
+      "source_members": {
+        "Emuera/native-01/emuera.log": {
+          "member": "evidence/level-threshold-boundaries-historical/GETPALAMLV_NEGATIVE/native-01/emuera.log",
+          "sha256": "8395b33a1d90e6306d35696ae3c0a8ab782d52f32f9cd19996dee75b022bd79c"
+        },
+        "Emuera/native-02/emuera.log": {
+          "member": "evidence/level-threshold-boundaries-historical/GETPALAMLV_NEGATIVE/native-02/emuera.log",
+          "sha256": "8395b33a1d90e6306d35696ae3c0a8ab782d52f32f9cd19996dee75b022bd79c"
+        },
+        "PyEmuera/public-01/emuera.log": {
+          "member": "evidence/level-threshold-boundaries-historical/GETPALAMLV_NEGATIVE/public-01/emuera.log",
+          "sha256": "5528abb86c2a7609a9f187b685f5aa59131e16b68e5698e32a7f77c11d11d763"
+        },
+        "PyEmuera/public-01/stdout.bin": {
+          "member": "evidence/level-threshold-boundaries-historical/GETPALAMLV_NEGATIVE/public-01/stdout.bin",
+          "sha256": "8ef0cf3c8ae1e10a23c2f3b46fb4c1a200bde9aa59a60cc11199740cffb2f972"
+        },
+        "PyEmuera/public-01/stderr.bin": {
+          "member": "evidence/level-threshold-boundaries-historical/GETPALAMLV_NEGATIVE/public-01/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      },
+      "candidate_stdout_sha256": "df574fed08f01e72fec691ca673211b07fd543e306235ad17c1ffd763784932c",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "LEVEL_BOUNDARY_GETPALAMLV_SIZEPLUS1_20261115": {
+      "requirements": [
+        {
+          "requirement_id": "REQ1709",
+          "target_lines": [
+            [
+              10,
+              "RESULT=GETPALAMLV(ZZVALUE(),ZZMAX())"
+            ]
+          ]
+        }
+      ],
+      "scope": "max level boundary",
+      "native_candidate_markers": [
+        "CASE=GETPALAMLV_SIZEPLUS1",
+        "TABLE_SIZE=1000 TABLE_HEAD=0,100,500,3000 TABLE_LAST=0",
+        "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+        "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "HELPER_MAX COUNT=2 ORDER=12 MAX=1001 INT=777 STR=[SENTINEL]"
+      ],
+      "historical_3_0_0_selected_markers": [
+        "CASE=GETPALAMLV_SIZEPLUS1",
+        "TABLE_SIZE=1000 TABLE_HEAD=0,100,500,3000 TABLE_LAST=0",
+        "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+        "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "HELPER_MAX COUNT=2 ORDER=12 MAX=1001 INT=777 STR=[SENTINEL]",
+        "AFTER COUNT=2 ORDER=12 INT=999 STR=[SENTINEL]",
+        "DONE_GETPALAMLV_SIZEPLUS1"
+      ],
+      "stop_line": 10,
+      "source_members": {
+        "Emuera/native-01/emuera.log": {
+          "member": "evidence/level-threshold-boundaries-historical/GETPALAMLV_SIZEPLUS1/native-01/emuera.log",
+          "sha256": "e899399359962c4c79b060311aaff36010e10af7a6d5f6f1fa36635532837d2d"
+        },
+        "Emuera/native-02/emuera.log": {
+          "member": "evidence/level-threshold-boundaries-historical/GETPALAMLV_SIZEPLUS1/native-02/emuera.log",
+          "sha256": "e899399359962c4c79b060311aaff36010e10af7a6d5f6f1fa36635532837d2d"
+        },
+        "PyEmuera/public-01/emuera.log": {
+          "member": "evidence/level-threshold-boundaries-historical/GETPALAMLV_SIZEPLUS1/public-01/emuera.log",
+          "sha256": "dd73b877a4e4b370339cf2e62a9e656b6f083069197836d6d77bc167dce82252"
+        },
+        "PyEmuera/public-01/stdout.bin": {
+          "member": "evidence/level-threshold-boundaries-historical/GETPALAMLV_SIZEPLUS1/public-01/stdout.bin",
+          "sha256": "147cd800fd83e87d169978f1e011f18e47d5a08d6d5d5f0a2d801a337b6a9d52"
+        },
+        "PyEmuera/public-01/stderr.bin": {
+          "member": "evidence/level-threshold-boundaries-historical/GETPALAMLV_SIZEPLUS1/public-01/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      },
+      "candidate_stdout_sha256": "3e0fd42e8298d9ef3d093c78d264d345ac69b9a7fd005cf94e1fbf9372dae8d4",
+      "candidate_stderr_sha256": "660d6f47894714702474f4b9c4693a72f2cb29d7fcf457a20e315af0bf95d4f2"
+    },
+    "LEVEL_BOUNDARY_GETEXPLV_NEGATIVE_20261115": {
+      "requirements": [
+        {
+          "requirement_id": "REQ1714",
+          "target_lines": [
+            [
+              10,
+              "RESULT=GETEXPLV(ZZVALUE(),ZZMAX())"
+            ]
+          ]
+        }
+      ],
+      "scope": "max level boundary",
+      "native_candidate_markers": [
+        "CASE=GETEXPLV_NEGATIVE",
+        "TABLE_SIZE=1000 TABLE_HEAD=0,1,4,20 TABLE_LAST=0",
+        "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+        "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "HELPER_MAX COUNT=2 ORDER=12 MAX=-1 INT=777 STR=[SENTINEL]",
+        "AFTER COUNT=2 ORDER=12 INT=-1 STR=[SENTINEL]",
+        "DONE_GETEXPLV_NEGATIVE"
+      ],
+      "historical_3_0_0_selected_markers": [
+        "CASE=GETEXPLV_NEGATIVE",
+        "TABLE_SIZE=1000 TABLE_HEAD=0,1,4,20 TABLE_LAST=0",
+        "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+        "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "HELPER_MAX COUNT=2 ORDER=12 MAX=-1 INT=777 STR=[SENTINEL]",
+        "AFTER COUNT=2 ORDER=12 INT=0 STR=[SENTINEL]",
+        "DONE_GETEXPLV_NEGATIVE"
+      ],
+      "stop_line": null,
+      "source_members": {
+        "Emuera/native-01/emuera.log": {
+          "member": "evidence/level-threshold-boundaries-historical/GETEXPLV_NEGATIVE/native-01/emuera.log",
+          "sha256": "3fec66505ee9be2055bc964ab5234d95374a3534c8aa752a5d0d9eb05bf0dbf7"
+        },
+        "Emuera/native-02/emuera.log": {
+          "member": "evidence/level-threshold-boundaries-historical/GETEXPLV_NEGATIVE/native-02/emuera.log",
+          "sha256": "3fec66505ee9be2055bc964ab5234d95374a3534c8aa752a5d0d9eb05bf0dbf7"
+        },
+        "PyEmuera/public-01/emuera.log": {
+          "member": "evidence/level-threshold-boundaries-historical/GETEXPLV_NEGATIVE/public-01/emuera.log",
+          "sha256": "ad7a2ac89822eba5be0fce16fe1b53a71cf6219a6990a4df2e2eaac43d5ba198"
+        },
+        "PyEmuera/public-01/stdout.bin": {
+          "member": "evidence/level-threshold-boundaries-historical/GETEXPLV_NEGATIVE/public-01/stdout.bin",
+          "sha256": "8227f93a104e964bd85978c1843fe7187f876712611a73ae498e44da56aadf94"
+        },
+        "PyEmuera/public-01/stderr.bin": {
+          "member": "evidence/level-threshold-boundaries-historical/GETEXPLV_NEGATIVE/public-01/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      },
+      "candidate_stdout_sha256": "5598243c14f0cb1ca3ea6598e860c0fdfcf7b7eb111d53ba3fd221f63a0ace57",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "LEVEL_BOUNDARY_GETEXPLV_SIZEPLUS1_20261115": {
+      "requirements": [
+        {
+          "requirement_id": "REQ1714",
+          "target_lines": [
+            [
+              10,
+              "RESULT=GETEXPLV(ZZVALUE(),ZZMAX())"
+            ]
+          ]
+        }
+      ],
+      "scope": "max level boundary",
+      "native_candidate_markers": [
+        "CASE=GETEXPLV_SIZEPLUS1",
+        "TABLE_SIZE=1000 TABLE_HEAD=0,1,4,20 TABLE_LAST=0",
+        "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+        "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "HELPER_MAX COUNT=2 ORDER=12 MAX=1001 INT=777 STR=[SENTINEL]"
+      ],
+      "historical_3_0_0_selected_markers": [
+        "CASE=GETEXPLV_SIZEPLUS1",
+        "TABLE_SIZE=1000 TABLE_HEAD=0,1,4,20 TABLE_LAST=0",
+        "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+        "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "HELPER_MAX COUNT=2 ORDER=12 MAX=1001 INT=777 STR=[SENTINEL]",
+        "AFTER COUNT=2 ORDER=12 INT=999 STR=[SENTINEL]",
+        "DONE_GETEXPLV_SIZEPLUS1"
+      ],
+      "stop_line": 10,
+      "source_members": {
+        "Emuera/native-01/emuera.log": {
+          "member": "evidence/level-threshold-boundaries-historical/GETEXPLV_SIZEPLUS1/native-01/emuera.log",
+          "sha256": "bf161f8675a8ed81773ec1d4f375f32df4fbd68d04955a475694c0a80d54a088"
+        },
+        "Emuera/native-02/emuera.log": {
+          "member": "evidence/level-threshold-boundaries-historical/GETEXPLV_SIZEPLUS1/native-02/emuera.log",
+          "sha256": "bf161f8675a8ed81773ec1d4f375f32df4fbd68d04955a475694c0a80d54a088"
+        },
+        "PyEmuera/public-01/emuera.log": {
+          "member": "evidence/level-threshold-boundaries-historical/GETEXPLV_SIZEPLUS1/public-01/emuera.log",
+          "sha256": "e3e1b69718457c7c062139fc687d58e9c27b1e720d6c162968fda248f60deb62"
+        },
+        "PyEmuera/public-01/stdout.bin": {
+          "member": "evidence/level-threshold-boundaries-historical/GETEXPLV_SIZEPLUS1/public-01/stdout.bin",
+          "sha256": "2d9f0fc7a55a083d1ca824d9e42701bac58a7c883687763cde72cf59da9ffbc5"
+        },
+        "PyEmuera/public-01/stderr.bin": {
+          "member": "evidence/level-threshold-boundaries-historical/GETEXPLV_SIZEPLUS1/public-01/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      },
+      "candidate_stdout_sha256": "2b62c213f153aa087500e1530c5d7608aed9eea759876fc9e39572d23df0c392",
+      "candidate_stderr_sha256": "660d6f47894714702474f4b9c4693a72f2cb29d7fcf457a20e315af0bf95d4f2"
+    }
+  }
+}

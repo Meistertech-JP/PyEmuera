@@ -1,0 +1,559 @@
+{
+  "before_pyz_sha256": "0804d03f6d46489ec8d3f73ff7acf4e87e1ea4b179b851b39150add71fe90059",
+  "after_pyz_sha256": "653e83f0048b3732fb5012925dbc9a22132523ce77542a9da4c96af83b7a65d0",
+  "native_source_archive_sha256": "ade8812a96390991c1d5662fa13f6cf508c87c8027d76856ccde96e700481794",
+  "native_source_references": {
+    "Emuera/GameData/Function/Creator.Method.cs": {
+      "sha256": "7368d61614de53bfac92096a1bb653986abe7ca4b7e5941805a0eebd3a8b024d",
+      "lines": [
+        2938,
+        3432,
+        3465,
+        3736,
+        3773
+      ]
+    },
+    "Emuera/Content/AppContents.cs": {
+      "sha256": "c6eeafd5d7294dd80dd52880792f7c48c54c997abfef5f7b42b603f118a0aa3e",
+      "lines": [
+        38,
+        48,
+        68
+      ]
+    },
+    "Emuera/Content/CroppedImage.cs": {
+      "sha256": "b4808b25a63784044064d99b31847ef3fd46bc14296fa661d01035226cd27e45",
+      "lines": [
+        150,
+        256,
+        261
+      ]
+    },
+    "Emuera/Content/ConstImage.cs": {
+      "sha256": "7f0a22449b187f442c8f6e0ee5ed5764e9da89b840534990eba07406df06d564",
+      "lines": [
+        11
+      ]
+    }
+  },
+  "cases": {
+    "GRAPHICS234_spritecreate-expression-direct": {
+      "inputs": {
+        "fixture_sha256": "710deecb0277c9fbd9baece4108da8636d193635af89932e1275a198236080e8",
+        "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_sha256": "3fd126a193c198debea738d24ebde46eb41f613a08927287e7907d30a92e068e",
+      "native_markers": [
+        "B234 1 missing_graph",
+        "O234 1",
+        "V=0",
+        "R=701",
+        "S=sent234",
+        "E=12",
+        "ENDOBS234",
+        "DONE234"
+      ],
+      "runs": {
+        "before": {
+          "exit": 1,
+          "markers": [
+            "B234 1 missing_graph"
+          ],
+          "stdout_sha256": "6387be445b30be78396f7a0e54a649d47bce1b195d54900c3c871c9fe047da19",
+          "stderr_sha256": "79474b001540b477efce0d4519532cc55db8f2e9a570ddf5253307e0d90356a9"
+        },
+        "after": {
+          "exit": 1,
+          "markers": [
+            "B234 1 missing_graph"
+          ],
+          "stdout_sha256": "6387be445b30be78396f7a0e54a649d47bce1b195d54900c3c871c9fe047da19",
+          "stderr_sha256": "79474b001540b477efce0d4519532cc55db8f2e9a570ddf5253307e0d90356a9"
+        }
+      }
+    },
+    "GRAPHICS234_spritedispose-expression-direct": {
+      "inputs": {
+        "fixture_sha256": "50913bc5afc4f818664ddb49df43eacc81958050a5fb9f9d8d1d5671bc074ff2",
+        "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_sha256": "fd229a94d574efca859ef51b474e0f9bccafc476cb8513900a30f0a51c580c92",
+      "native_markers": [
+        "B234 1 missing_sprite",
+        "O234 1",
+        "V=0",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "DONE234"
+      ],
+      "runs": {
+        "before": {
+          "exit": 0,
+          "markers": [
+            "B234 1 missing_sprite",
+            "O234 1",
+            "V=0",
+            "R=701",
+            "S=sent234",
+            "E=1",
+            "ENDOBS234",
+            "DONE234"
+          ],
+          "stdout_sha256": "0755b7268125993398cd91d75636216340cec28a4179137f88fe9356a817f918",
+          "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        },
+        "after": {
+          "exit": 0,
+          "markers": [
+            "B234 1 missing_sprite",
+            "O234 1",
+            "V=0",
+            "R=701",
+            "S=sent234",
+            "E=1",
+            "ENDOBS234",
+            "DONE234"
+          ],
+          "stdout_sha256": "0755b7268125993398cd91d75636216340cec28a4179137f88fe9356a817f918",
+          "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      }
+    },
+    "GRAPHICS234_spriteanimecreate-expression-direct": {
+      "inputs": {
+        "fixture_sha256": "d97fc10d7d6907615eb836d5f6ec40b14b04ad6a5261952de6157829c540b16c",
+        "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_sha256": "5a7d11b3f620802f2455847dcf506c11833a55dbf62c9a7b2530421ce6ca9d03",
+      "native_markers": [
+        "B234 1 valid_no_setup",
+        "O234 1",
+        "V=1",
+        "R=701",
+        "S=sent234",
+        "E=123",
+        "ENDOBS234",
+        "B234 2 created",
+        "O234 2",
+        "V=1",
+        "R=701",
+        "S=sent234",
+        "E=0",
+        "ENDOBS234",
+        "B234 3 width",
+        "O234 3",
+        "V=4",
+        "R=701",
+        "S=sent234",
+        "E=0",
+        "ENDOBS234",
+        "B234 4 height",
+        "O234 4",
+        "V=3",
+        "R=701",
+        "S=sent234",
+        "E=0",
+        "ENDOBS234",
+        "B234 5 repeat",
+        "O234 5",
+        "V=0",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "DONE234"
+      ],
+      "runs": {
+        "before": {
+          "exit": 1,
+          "markers": [
+            "B234 1 valid_no_setup"
+          ],
+          "stdout_sha256": "5d1ba9c85cfaf86316927881cd0ca3c4bbd92f487e379b02ef44a4ec5850dc92",
+          "stderr_sha256": "832286dc0559943817aea9413a00921eddef729d4b4c33ea4988b2475b117736"
+        },
+        "after": {
+          "exit": 0,
+          "markers": [
+            "B234 1 valid_no_setup",
+            "O234 1",
+            "V=1",
+            "R=701",
+            "S=sent234",
+            "E=123",
+            "ENDOBS234",
+            "B234 2 created",
+            "O234 2",
+            "V=1",
+            "R=701",
+            "S=sent234",
+            "E=0",
+            "ENDOBS234",
+            "B234 3 width",
+            "O234 3",
+            "V=4",
+            "R=701",
+            "S=sent234",
+            "E=0",
+            "ENDOBS234",
+            "B234 4 height",
+            "O234 4",
+            "V=3",
+            "R=701",
+            "S=sent234",
+            "E=0",
+            "ENDOBS234",
+            "B234 5 repeat",
+            "O234 5",
+            "V=0",
+            "R=701",
+            "S=sent234",
+            "E=1",
+            "ENDOBS234",
+            "DONE234"
+          ],
+          "stdout_sha256": "967b82a11048a1b398b21fb7091f3d2d41e1e8114481288f220e7f206d4322c1",
+          "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      }
+    },
+    "GRAPHICS234_spriteanimeaddframe-expression-direct": {
+      "inputs": {
+        "fixture_sha256": "9af3188dcc7e89c1ab952274f5cb2b4fcb05aa79139c7ca68f5f01304c039569",
+        "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_sha256": "dfb0b683e3e86b120c652d590cc6686a0d29afc9aa3f8022ec30b01edb0d5422",
+      "native_markers": [
+        "B234 1 empty_name",
+        "O234 1",
+        "V=0",
+        "R=701",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "DONE234"
+      ],
+      "runs": {
+        "before": {
+          "exit": 0,
+          "markers": [
+            "B234 1 empty_name",
+            "O234 1",
+            "V=0",
+            "R=701",
+            "S=sent234",
+            "E=1",
+            "ENDOBS234",
+            "DONE234"
+          ],
+          "stdout_sha256": "bc81aaeda9eb4149d0eb0d0a6c0e325798bdc52ce98ed6f03149f59ae5837420",
+          "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        },
+        "after": {
+          "exit": 0,
+          "markers": [
+            "B234 1 empty_name",
+            "O234 1",
+            "V=0",
+            "R=701",
+            "S=sent234",
+            "E=1",
+            "ENDOBS234",
+            "DONE234"
+          ],
+          "stdout_sha256": "bc81aaeda9eb4149d0eb0d0a6c0e325798bdc52ce98ed6f03149f59ae5837420",
+          "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      }
+    },
+    "GRAPHICS234_addframe-expression-missing": {
+      "inputs": {
+        "fixture_sha256": "3ec3a9b723e85ce966baf089d13f620eaca607e34f4e2bdb38501b977f63d21e",
+        "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_sha256": "e8e9dbbe8aca4de72f6101e1c7800619e4ac592e122d33f9351f9ece31da8985",
+      "native_markers": [
+        "B234 1 nonempty_missing"
+      ],
+      "runs": {
+        "before": {
+          "exit": 1,
+          "markers": [
+            "B234 1 nonempty_missing"
+          ],
+          "stdout_sha256": "005fce4a8dff8517f6643477b7e2989d8c8f45d8665e0e999dc8dd1f0a68c484",
+          "stderr_sha256": "832fe6201015a95aa78b0a70ccda9622dfc52ef0833b2872714b87bdd32cb67d"
+        },
+        "after": {
+          "exit": 1,
+          "markers": [
+            "B234 1 nonempty_missing"
+          ],
+          "stdout_sha256": "005fce4a8dff8517f6643477b7e2989d8c8f45d8665e0e999dc8dd1f0a68c484",
+          "stderr_sha256": "832fe6201015a95aa78b0a70ccda9622dfc52ef0833b2872714b87bdd32cb67d"
+        }
+      }
+    },
+    "GRAPHICS234_spritecreate-method-direct": {
+      "inputs": {
+        "fixture_sha256": "19a151cede32c6d3d1765676f9b051fbbae94ab7cc5bbcef02476dc7924337d4",
+        "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_sha256": "0a256d6a53eff12c4983985745b095721cd97353b7685c297f3785440050ed79",
+      "native_markers": [
+        "B234 1 missing_graph",
+        "O234 1",
+        "V=0",
+        "R=0",
+        "S=sent234",
+        "E=12",
+        "ENDOBS234",
+        "DONE234"
+      ],
+      "runs": {
+        "before": {
+          "exit": 1,
+          "markers": [
+            "B234 1 missing_graph"
+          ],
+          "stdout_sha256": "6387be445b30be78396f7a0e54a649d47bce1b195d54900c3c871c9fe047da19",
+          "stderr_sha256": "79474b001540b477efce0d4519532cc55db8f2e9a570ddf5253307e0d90356a9"
+        },
+        "after": {
+          "exit": 1,
+          "markers": [
+            "B234 1 missing_graph"
+          ],
+          "stdout_sha256": "6387be445b30be78396f7a0e54a649d47bce1b195d54900c3c871c9fe047da19",
+          "stderr_sha256": "79474b001540b477efce0d4519532cc55db8f2e9a570ddf5253307e0d90356a9"
+        }
+      }
+    },
+    "GRAPHICS234_spritedispose-method-direct": {
+      "inputs": {
+        "fixture_sha256": "509dd0e1a9fed1e1541d0a9e0e5dfccf5b9cafb750800db31a68a87d820a1cb5",
+        "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_sha256": "3457742232e998e157bfa5cc4341fc1f500e6f3821fdf9c40f504e910ba1a7fc",
+      "native_markers": [
+        "B234 1 missing_sprite",
+        "O234 1",
+        "V=0",
+        "R=0",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "DONE234"
+      ],
+      "runs": {
+        "before": {
+          "exit": 0,
+          "markers": [
+            "B234 1 missing_sprite",
+            "O234 1",
+            "V=0",
+            "R=0",
+            "S=sent234",
+            "E=1",
+            "ENDOBS234",
+            "DONE234"
+          ],
+          "stdout_sha256": "edbed98696137a60cf2d9c82d0e0cfc4317d5f9d9d3a54aa4f01d1f3bd89aaa3",
+          "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        },
+        "after": {
+          "exit": 0,
+          "markers": [
+            "B234 1 missing_sprite",
+            "O234 1",
+            "V=0",
+            "R=0",
+            "S=sent234",
+            "E=1",
+            "ENDOBS234",
+            "DONE234"
+          ],
+          "stdout_sha256": "edbed98696137a60cf2d9c82d0e0cfc4317d5f9d9d3a54aa4f01d1f3bd89aaa3",
+          "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      }
+    },
+    "GRAPHICS234_spriteanimecreate-method-direct": {
+      "inputs": {
+        "fixture_sha256": "52631aa6e4f79630c2fbbea1aabe0901f3736ceeaef4e9995b8ac5e3d4b8cf65",
+        "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_sha256": "8e812df9f6cc3a68d9cd92b0313efa866e3ab971a6f3f0ca6790af91eb67ad81",
+      "native_markers": [
+        "B234 1 valid_no_setup",
+        "O234 1",
+        "V=1",
+        "R=1",
+        "S=sent234",
+        "E=123",
+        "ENDOBS234",
+        "B234 2 created",
+        "O234 2",
+        "V=1",
+        "R=1",
+        "S=sent234",
+        "E=0",
+        "ENDOBS234",
+        "B234 3 width",
+        "O234 3",
+        "V=4",
+        "R=4",
+        "S=sent234",
+        "E=0",
+        "ENDOBS234",
+        "B234 4 height",
+        "O234 4",
+        "V=3",
+        "R=3",
+        "S=sent234",
+        "E=0",
+        "ENDOBS234",
+        "B234 5 repeat",
+        "O234 5",
+        "V=0",
+        "R=0",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "DONE234"
+      ],
+      "runs": {
+        "before": {
+          "exit": 1,
+          "markers": [
+            "B234 1 valid_no_setup"
+          ],
+          "stdout_sha256": "5d1ba9c85cfaf86316927881cd0ca3c4bbd92f487e379b02ef44a4ec5850dc92",
+          "stderr_sha256": "832286dc0559943817aea9413a00921eddef729d4b4c33ea4988b2475b117736"
+        },
+        "after": {
+          "exit": 0,
+          "markers": [
+            "B234 1 valid_no_setup",
+            "O234 1",
+            "V=1",
+            "R=1",
+            "S=sent234",
+            "E=123",
+            "ENDOBS234",
+            "B234 2 created",
+            "O234 2",
+            "V=1",
+            "R=1",
+            "S=sent234",
+            "E=0",
+            "ENDOBS234",
+            "B234 3 width",
+            "O234 3",
+            "V=4",
+            "R=4",
+            "S=sent234",
+            "E=0",
+            "ENDOBS234",
+            "B234 4 height",
+            "O234 4",
+            "V=3",
+            "R=3",
+            "S=sent234",
+            "E=0",
+            "ENDOBS234",
+            "B234 5 repeat",
+            "O234 5",
+            "V=0",
+            "R=0",
+            "S=sent234",
+            "E=1",
+            "ENDOBS234",
+            "DONE234"
+          ],
+          "stdout_sha256": "378fe445bcb7dbd4a850ef0156d36e1377db830942dee9540f5f2f94c9a6e2e8",
+          "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      }
+    },
+    "GRAPHICS234_spriteanimeaddframe-method-direct": {
+      "inputs": {
+        "fixture_sha256": "34d412c1a39676926e389dc41ddad4674348f58337d5e198b9ae6ca576e95f73",
+        "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_sha256": "21df6bc80994cda40fb77bc93a6e1a40b8b8825a99f4dc0f31d3a50a18a306d1",
+      "native_markers": [
+        "B234 1 empty_name",
+        "O234 1",
+        "V=0",
+        "R=0",
+        "S=sent234",
+        "E=1",
+        "ENDOBS234",
+        "DONE234"
+      ],
+      "runs": {
+        "before": {
+          "exit": 0,
+          "markers": [
+            "B234 1 empty_name",
+            "O234 1",
+            "V=0",
+            "R=0",
+            "S=sent234",
+            "E=1",
+            "ENDOBS234",
+            "DONE234"
+          ],
+          "stdout_sha256": "b649c1c338003d3c79ad96492e1c374ba79e56f496a08347a3d71310c8f3d7a6",
+          "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        },
+        "after": {
+          "exit": 0,
+          "markers": [
+            "B234 1 empty_name",
+            "O234 1",
+            "V=0",
+            "R=0",
+            "S=sent234",
+            "E=1",
+            "ENDOBS234",
+            "DONE234"
+          ],
+          "stdout_sha256": "b649c1c338003d3c79ad96492e1c374ba79e56f496a08347a3d71310c8f3d7a6",
+          "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      }
+    },
+    "GRAPHICS234_addframe-method-missing": {
+      "inputs": {
+        "fixture_sha256": "09606508abd43adf14dfe6a1d8cba5f24f6cb91fef9f1153e797da6ddb7e139c",
+        "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_sha256": "c7c2994cf79a96004c1be2e83108365802bd9145040df61e8451a10d8b14c9bc",
+      "native_markers": [
+        "B234 1 nonempty_missing"
+      ],
+      "runs": {
+        "before": {
+          "exit": 1,
+          "markers": [
+            "B234 1 nonempty_missing"
+          ],
+          "stdout_sha256": "005fce4a8dff8517f6643477b7e2989d8c8f45d8665e0e999dc8dd1f0a68c484",
+          "stderr_sha256": "832fe6201015a95aa78b0a70ccda9622dfc52ef0833b2872714b87bdd32cb67d"
+        },
+        "after": {
+          "exit": 1,
+          "markers": [
+            "B234 1 nonempty_missing"
+          ],
+          "stdout_sha256": "005fce4a8dff8517f6643477b7e2989d8c8f45d8665e0e999dc8dd1f0a68c484",
+          "stderr_sha256": "832fe6201015a95aa78b0a70ccda9622dfc52ef0833b2872714b87bdd32cb67d"
+        }
+      }
+    }
+  }
+}

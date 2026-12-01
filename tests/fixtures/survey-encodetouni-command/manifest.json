@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "case_id": "ENCODETOUNI_DEFAULT_CAPACITY_20261114",
+      "archive_directory": "evidence/encodetouni-capacity-boundary-20261114",
+      "script": "ca1c96da5aa55657fc739f6403a127fa837e6e97de78b2f0921102c9254005a8.erb",
+      "config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+      "native_log": "4ff7083fedf45affbf20676e60bb4cc9095348eb8fdacef16b8849f7e6facf27.log",
+      "stop_line": 5,
+      "public_diagnostic": "ERB/SEARCHBOUND01.ERB:5: E_INDEX: RESULT too small",
+      "public_pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+    },
+    {
+      "case_id": "ENCODETOUNI_UTF16_SURROGATE_20261114",
+      "archive_directory": "evidence/encodetouni-boundaries-20261114/surrogate",
+      "script": "89b16354677f78396660cf511550003612133c18460d6f61741693f676f84217.erb",
+      "config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+      "native_log": "84b1e3cb7900498ab32663b0704b906606016d4debd0994dcfd71c58b56eb59e.log",
+      "stop_line": 3,
+      "public_diagnostic": "ERB/SEARCHBOUND01.ERB:3: E_ARGUMENT: Index points at a UTF-16 low surrogate",
+      "public_pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+    }
+  ]
+}

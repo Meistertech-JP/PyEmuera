@@ -1,0 +1,67 @@
+{
+  "comparison_sha256": "0fd6f47078142bac512c0c0acc31121831c3b68d8e7b82fa6df00274d5a6eaa0",
+  "observation_sha256": "59c0318d3cae60c8ca00a0d14a6385d45291dc749b985bc57e1df428a13b7397",
+  "cases": [
+    {
+      "case_id": "SRCORDER01",
+      "fixture_sha256": "9e5748a246d4b9c8239454dafc823adcdb4acd79e28f000a5ee875e50ad281d6",
+      "lines": [
+        "RESULT=2,ORDER=21"
+      ],
+      "error_line": null,
+      "native_image_sha256": "93c06bd4ff7a5165c47dcc90efec4487c3c93235bbd79b344506067c803d6f08",
+      "native_log_sha256": "1a6e9eae5c517dddf16937f1825ece9d6c78fb6561f3d5a5c501df786d50194c"
+    },
+    {
+      "case_id": "SRCORDER02",
+      "fixture_sha256": "3a26f3a3244ef82900b0cf3f780af68860df48a487118d5ec476a2d53e98e84b",
+      "lines": [
+        "BEFORE",
+        "PATTERN_EVAL"
+      ],
+      "error_line": 3,
+      "native_image_sha256": "8774a1ee4b1b48977dd0ccd896e1619338105b7d750e8bef38648cd5ee0ada98",
+      "native_log_sha256": "ce515b3d5ca17309fb8d117d7c1f69984cf2e441ad0c8842540263a1d3121a9d",
+      "native_diagnostic": "第2引数が正規表現として不正です：解析中 \"[\" - 未終了の [] セットです。"
+    },
+    {
+      "case_id": "SRCORDERCMD01",
+      "fixture_sha256": "0d5c1c61f9b35cc9d04fd47c84ed04a202a97f9acb1cd23d226a043730d961e1",
+      "lines": [
+        "RESULT=2,ORDER=21"
+      ],
+      "error_line": null,
+      "native_image_sha256": "93c06bd4ff7a5165c47dcc90efec4487c3c93235bbd79b344506067c803d6f08",
+      "native_log_sha256": "1a6e9eae5c517dddf16937f1825ece9d6c78fb6561f3d5a5c501df786d50194c"
+    },
+    {
+      "case_id": "SRCORDERCMD02",
+      "fixture_sha256": "668f494bfc83e74ae9e34faf4b440a008ad1124f27e5871cb8ca03aee3de8a1b",
+      "lines": [
+        "BEFORE",
+        "PATTERN_EVAL"
+      ],
+      "error_line": 3,
+      "native_image_sha256": "c9c486b32e4aef962c7db524a4d79a744ee133b8e6b26c4d0b884c42cb0f41dd",
+      "native_log_sha256": "0c32529933773b12b6ad2c6059f793b6d88ae3e871255728079d016385e2e119",
+      "native_diagnostic": "第2引数が正規表現として不正です：解析中 \"[\" - 未終了の [] セットです。"
+    },
+    {
+      "case_id": "REPLACEORDER01",
+      "fixture_sha256": "00076c5bf891764bd681d602e2066f4d0e9ef99c05dbcfa2684bce7436931ecb",
+      "lines": [
+        "BEFORE",
+        "PATTERN_EVAL"
+      ],
+      "error_line": 3,
+      "native_image_sha256": "1552a39ad7aeec6fa7f32d1307b8a97fef248dd9c3958c37c964c495feecaa08",
+      "native_log_sha256": "b8abe623002d81b81d3f5ba8dc19a46ac4c52ad0759ea55e34b8d3ea1dab034a",
+      "native_diagnostic": "第２引数が正規表現として不正です：解析中 \"[\" - 未終了の [] セットです。"
+    }
+  ],
+  "original_evidence": {
+    "commit": "a39715c3b06e55f6161b91769a52fa2f959a8e9c",
+    "path": "evidence/regex-order-five/cases.json",
+    "sha256": "12a872d9dfea52b34ccc5d0709fe47e46dc0c39ff75f5dc1eb9a8796c66528a0"
+  }
+}

@@ -186,6 +186,12 @@ def parsed(kind, raw):
     return value
 
 
+def packed_color(config, name):
+    """Pack a validated configuration color into the engine's RGB integer."""
+    red, green, blue = map(int, config.get(name, BY_NAME[name][3]).split(','))
+    return (red << 16) | (green << 8) | blue
+
+
 def load(root, encoding, reader, warnings, *, analysis_mode=False):
     from .text import read_text
     from .errors import EraError

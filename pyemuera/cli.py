@@ -268,7 +268,12 @@ def parser():
         action='store_true',
         help='Show Python tracebacks for engine debugging',
     )
+    p.add_argument('--jsonl-api', action='store_true', help='Serve the JSON Lines external API on stdin/stdout')
     return p
+
+
+def _jsonl_requested(argv):
+    return '--jsonl-api' in (sys.argv[1:] if argv is None else argv)
 
 
 def normalize_error(exc):
@@ -315,6 +320,9 @@ def _print_host_notice(text):
 
 def main(argv=None, *, interrupts=None):
     options = parser().parse_args(argv)
+    if options.jsonl_api:
+        from .jsonl_api import serve
+        return serve(options, interrupts=interrupts)
     if options.describe:
         from .registry import describe
 
@@ -814,6 +822,10 @@ def main(argv=None, *, interrupts=None):
 def entrypoint():
     from .cli_interrupts import CLIInterrupts
 
+    if _jsonl_requested(None):
+        for stream in (sys.stdin, sys.stdout):
+            if hasattr(stream, "reconfigure"):
+                stream.reconfigure(encoding="utf-8", errors="strict" if stream is sys.stdin else "backslashreplace")
     interrupts = CLIInterrupts()
     try:
         with interrupts:

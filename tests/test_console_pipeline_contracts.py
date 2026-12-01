@@ -28,11 +28,36 @@ class OutputPipeline(unittest.TestCase):
         self.assertEqual(list(console.lines), ['visible'])
         self.assertEqual(list(console.log_lines), ['logged'])
 
+    def test_default_log_text_reuses_sanitized_text_unless_cr_needs_preserving(self):
+        for layout in ('raw', 'terminal'):
+            with self.subTest(layout=layout):
+                output = io.StringIO()
+                console = Console(output=output, layout=layout)
+                append = console._append_history
+                observed = []
+
+                def capture(text, newline, log_text, rule, style):
+                    observed.append(log_text)
+                    return append(text, newline, log_text, rule, style)
+
+                with patch.object(console, '_append_history', side_effect=capture):
+                    console.write('ordinary\x01 text', True)
+                    console.write('left\rright', True)
+
+                self.assertEqual(observed, [None, 'left\rright'])
+                self.assertEqual(output.getvalue(), 'ordinary text\nleftright\n')
+                self.assertEqual(list(console.log_lines), ['ordinary text', 'left\rright'])
+
     def test_blank_log_row_and_blank_display_row_stay_distinct(self):
-        console = Console(output=io.StringIO())
-        console.write('', True)
-        self.assertEqual(list(console.lines), [''])
-        self.assertEqual(list(console.log_lines), [' '])
+        for layout in ('raw', 'terminal'):
+            with self.subTest(layout=layout):
+                output = io.StringIO()
+                console = Console(output=output, layout=layout)
+                console.write('\n')
+                console.write('', True)
+                self.assertEqual(output.getvalue(), '\n \n')
+                self.assertEqual(list(console.lines), ['', ' '])
+                self.assertEqual(list(console.log_lines), [' ', ' '])
 
     def test_terminal_size_is_measured_per_completed_logical_row(self):
         console = Console(output=io.StringIO())

@@ -1,0 +1,157 @@
+{
+  "native_comparison_sheet_sha256": "7ca5f0117e57e2931f8c2ec78cc6a6543f39e7eec941d856b29a144b1d0de803",
+  "cases": [
+    {
+      "case_id": "INRANGE_PARENT_20261116_array-expression-empty_2_2",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "0b4a1186a708f9ad6aa50dd5146d41e2b5f4a3f44f8fb146cec392e605549cbb",
+        "ERB/VARS.ERH": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b"
+      },
+      "native_log_sha256": "adafc8e9e79ccd395b22a7212c4ee20d12ca1f29a20f75a41b587358aec94d64",
+      "target_line": 11
+    },
+    {
+      "case_id": "INRANGE_PARENT_20261116_array-expression-reverse_3_1",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "adbe3848bc70a9a60fa73711c536cef5b2606e2f1301dc6f25f3efa6a6dfe1db",
+        "ERB/VARS.ERH": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b"
+      },
+      "native_log_sha256": "301bbee5ff0c671a60a4e62cd9c7658c5a5911af812cfe59bd71deb0d3249f5f",
+      "target_line": 11
+    },
+    {
+      "case_id": "INRANGE_PARENT_20261116_array-expression-start_negative",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "69c9943fd9791d6e0c35ee7f55b725d63128c6d12127a2150e5217d66042506c",
+        "ERB/VARS.ERH": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b"
+      },
+      "native_log_sha256": "d50b37660b084f14d6cc709972c79fec37dddf4e052bf616bdccb517df3cd614",
+      "target_line": 11
+    },
+    {
+      "case_id": "INRANGE_PARENT_20261116_array-expression-end_past_extent",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "ad97a63ad14e0c63ab94b01d94af60be1e61616f4df2264b292963a3ae8693b4",
+        "ERB/VARS.ERH": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b"
+      },
+      "native_log_sha256": "bdff95ca49b4af4bd61ff191f1c90f2eb2edac0221f914aff90469d0800850db",
+      "target_line": 11
+    },
+    {
+      "case_id": "INRANGE_PARENT_20261116_array-method-empty_2_2",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "e1837d41a2ab8c8b2a67219790731a1823e4cb5a06943fa8145160bd8c78d79d",
+        "ERB/VARS.ERH": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b"
+      },
+      "native_log_sha256": "09590dbe45cced818b9cd95bb3bedbc0a8fa472644698795fb34295b6ac7dd93",
+      "target_line": 11
+    },
+    {
+      "case_id": "INRANGE_PARENT_20261116_array-method-reverse_3_1",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "fda67aaf139b5ad5c989bd72a4ad908ebd14f168035056682808c990bf1f1444",
+        "ERB/VARS.ERH": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b"
+      },
+      "native_log_sha256": "2c99737b6b10ef76abc6819e2466c1dd34d74b4403dc7e8c59edce2f26647a27",
+      "target_line": 11
+    },
+    {
+      "case_id": "INRANGE_PARENT_20261116_array-method-start_negative",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "01352f3a4383a5723bf3c5c5339f9779c1dbb6d9d5891b35b2f448fa4aa545e3",
+        "ERB/VARS.ERH": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b"
+      },
+      "native_log_sha256": "b344add71c086decd54dedcdbe067cce6eba53c95097c5931a24fb5506789fd1",
+      "target_line": 11
+    },
+    {
+      "case_id": "INRANGE_PARENT_20261116_array-method-end_past_extent",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "836733f2981993062100162dbc0f452542eaed94a724fd4e2fd6cd370529d9cc",
+        "ERB/VARS.ERH": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b"
+      },
+      "native_log_sha256": "da7febc5fc2c636aa65b58efd281e37876da64114fa9c4fc29ab15b3a983de23",
+      "target_line": 11
+    },
+    {
+      "case_id": "INRANGE_PARENT_20261116_chara-expression-empty_2_2",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "20348c48a7fa73c0ba62e2072dcbdc3b5a6e26a27af27faf41c07d0c45959505"
+      },
+      "native_log_sha256": "3848a388928de76a7a06bf6761f323c83bf019170f7a9aced115d79f9ab30330",
+      "target_line": 20
+    },
+    {
+      "case_id": "INRANGE_PARENT_20261116_chara-expression-reverse_3_1",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "e5719ea70e6c33062546e8c21a03e486a85dde4bf915a3e73ad582bc7fed6823"
+      },
+      "native_log_sha256": "45495a55e8cfb30b29aa2764addda1e683e475ec487e98ff2371da1bd3659c88",
+      "target_line": 20
+    },
+    {
+      "case_id": "INRANGE_PARENT_20261116_chara-expression-start_negative",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "d3f0a3422228bfebd095a40666ffc29a0e23d5bbb7a59fab3c46e502b4fcb64f"
+      },
+      "native_log_sha256": "88165023c27802aeee5057f49be9d1a84d630a0411556296ec4fcf2683a71858",
+      "target_line": 20
+    },
+    {
+      "case_id": "INRANGE_PARENT_20261116_chara-expression-end_past_extent",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "23d4fb88260864f278894ecfd7435eaa127ac4951a61b4cfa9d0cabcaa7e7fca"
+      },
+      "native_log_sha256": "d23d7411033cd8d35e77bdbfa9a9d24293e1bf59832ee301f0fc321f12456a73",
+      "target_line": 20
+    },
+    {
+      "case_id": "INRANGE_PARENT_20261116_chara-method-empty_2_2",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "65ac165731bab15ec9748c45655d295c25ef98c5d274d3b2f5ad3a2d561fcd51"
+      },
+      "native_log_sha256": "3851cad87d66e82a9679fe434b59a6b406b6483d061e1e971c44ab6e39e035fa",
+      "target_line": 20
+    },
+    {
+      "case_id": "INRANGE_PARENT_20261116_chara-method-reverse_3_1",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "f51c6314a71baa46a6b9a10796a31545ef80dad653a33d72862f24eddce735ca"
+      },
+      "native_log_sha256": "217992b9b833046fa5c8c9e2c6a90c5494354b7771964bb4956f91e87b288d37",
+      "target_line": 20
+    },
+    {
+      "case_id": "INRANGE_PARENT_20261116_chara-method-start_negative",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "a3d839a1655ef36112ab912c684ecdca01a2a53a01c7f2e3140dd96362eb8825"
+      },
+      "native_log_sha256": "6776002f0038a32ad045bdf066c113dbb9af3ad805f81fb52aef299f6260854a",
+      "target_line": 20
+    },
+    {
+      "case_id": "INRANGE_PARENT_20261116_chara-method-end_past_extent",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/INRANGEFOLLOWUP.ERB": "2e9fa05bdab49be90e34ce67c62ca4a4962403c02ace0bbabbf30a55bd1aca67"
+      },
+      "native_log_sha256": "ff9f0e313fda7c7b89078ffcc44b8b6e6f3cb3afd086fdab0594665d2e5345d1",
+      "target_line": 20
+    }
+  ]
+}

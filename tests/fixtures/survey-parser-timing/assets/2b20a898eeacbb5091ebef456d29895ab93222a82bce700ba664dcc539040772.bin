@@ -1,0 +1,8 @@
+{
+  "engine": "baseline-3.1.0-pyz",
+  "case": "SIFEDGE02",
+  "returncode": 1,
+  "fixture_sha256": "97F1E42DDA18E723CA80378FE80DA52B0FDBD5B1409324260D05B2BAB5DD9351",
+  "stdout": "Now Loading...\r\n",
+  "stderr": "ERB/SIFEDGE02.ERB:3: E_SYNTAX: SIF without statement\r\n"
+}

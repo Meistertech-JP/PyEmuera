@@ -37,12 +37,36 @@ def _expect(values, minimum: int, maximum: int, name: str) -> None:
         )
 
 
-def execute(vm, name: str, argument: str) -> bool:
+def execute(vm, name: str, argument: str, *, direct: bool = False) -> bool:
     """Apply one roster command without changing the legacy dispatch contract."""
     if name == 'SORTCHARA':
-        _sort(vm, argument)
+        _sort(vm, argument, direct=direct)
     elif name in {'ADDCHARA', 'ADDSPCHARA', 'ADDDEFCHARA', 'ADDVOIDCHARA'}:
         _add(vm, name, argument)
+    elif name == 'ADDCOPYCHARA':
+        # v24 INT_ANY builds the terms first; DoInstruction evaluates one
+        # index and appends its copy before evaluating the next index.
+        parts = split_args(argument) if argument.strip() else []
+        if parts and not parts[-1]:
+            parts.pop()
+        if not parts:
+            raise EraError('ADDCOPYCHARA命令:引数が設定されていません', code='E_ARGUMENT')
+        for position, part in enumerate(parts, 1):
+            if not part:
+                raise EraError(f'ADDCOPYCHARA命令:第{position}引数を認識できません', code='E_ARGUMENT')
+        for part in parts:
+            source = integer(vm.eval(part))
+            if not 0 <= source < vm.data.character_count:
+                raise EraError(
+                    'Invalid character index', code='E_CHARACTER',
+                    diagnostic_message='コピー元のキャラクタが存在しません',
+                )
+            destination = vm.data.add_character(-1, void=True)
+            _copy_character(vm.data, source, destination)
+    elif name == 'PICKUPCHARA' and direct:
+        # The direct Python adapter historically accepts negative indices.
+        indices = [integer(value) for value in vm.args(argument)]
+        _pickup(vm, indices, vm.data.character_count)
     elif name in COMMANDS:
         _indexed(vm, name, argument)
     else:
@@ -50,10 +74,10 @@ def execute(vm, name: str, argument: str) -> bool:
     return True
 
 
-def _sort(vm, argument: str) -> None:
+def _sort(vm, argument: str, *, direct: bool) -> None:
     """Sort around a pinned MASTER, then remap TARGET/MASTER/ASSI only.
 
-    Resolve the variable descriptor once before reading the roster. Stable
+    Validate the variable descriptor before evaluating key indices. Stable
     sorting and role writes follow the original order; PLAYER stays numeric.
     """
     parts = split_args(argument) if argument.strip() else []
@@ -65,10 +89,15 @@ def _sort(vm, argument: str) -> None:
         target = 'NO'
     if order not in ('BACK', 'FORWARD'):
         raise EraError('Invalid SORTCHARA order', code='E_ARGUMENT')
-    target = target or 'NO'
-    reference = vm.ref_node(
-        parse(vm.program.expand(target)), allow_character_descriptor=True
-    )
+    node = parse(vm.program.expand(target or 'NO'))
+    # SP_SORTCHARA rejects a non-character token while building the argument.
+    # The direct Python adapter retains the historical reference-first path.
+    if not direct and node[0] == 'var' and not vm.lookup(node[1]).character:
+        raise EraError(
+            'SORTCHARA needs character variable', code='E_TYPE',
+            diagnostic_message='SORTCHARA命令:第１引数はキャラクタ変数でなければなりません',
+        )
+    reference = vm.ref_node(node, allow_character_descriptor=True)
     if not reference.variable.character:
         raise EraError('SORTCHARA needs character variable', code='E_TYPE')
 
@@ -119,8 +148,28 @@ def _add(vm, name: str, argument: str) -> None:
 
 
 def _indexed(vm, name: str, argument: str) -> None:
-    """Convert every index before checking count/bounds or writing state."""
-    indices = [integer(value) for value in vm.args(argument)]
+    """Apply the command-specific evaluation and bounds checks before mutation."""
+    if name == 'PICKUPCHARA':
+        count = vm.data.character_count
+        picks = []
+        for position, term in enumerate(split_args(argument) if argument.strip() else [], 1):
+            node = vm.expression_node(term) if term else None
+            index = integer(vm.eval_node(node) if node else None)
+            special = node is not None and node[0] == 'var' and node[1] in ROLE_NAMES
+            if not special and not 0 <= index < count:
+                raise EraError(
+                    f'命令PICKUPCHARAの第{position}引数にキャラリストの範囲外の値({index})が与えられました',
+                    code='E_CHARACTER',
+                )
+            picks.append(index)
+        _pickup(vm, picks, count)
+        return
+    values = vm.args(argument)
+    # COPYCHARA uses the v24 expression-list builder. A final delimiter
+    # ends the list, while an omitted interior operand keeps its position.
+    if name == 'COPYCHARA' and values and values[-1] is None and argument.rstrip().endswith(','):
+        values.pop()
+    indices = [integer(value) for value in values]
     count = vm.data.character_count
     if name == 'DELALLCHARA':
         _expect(indices, 0, 0, name)
@@ -132,8 +181,6 @@ def _indexed(vm, name: str, argument: str) -> None:
             raise EraError('Invalid/duplicate character index', code='E_CHARACTER')
         remaining = [index for index in range(count) if index not in set(indices)]
         vm.data.reorder_characters(remaining, remap_roles=False)
-    elif name == 'PICKUPCHARA':
-        _pickup(vm, indices, count)
     elif name == 'SWAPCHARA':
         _expect(indices, 2, 2, name)
         _validate_indices(indices, count)
@@ -141,16 +188,9 @@ def _indexed(vm, name: str, argument: str) -> None:
         order[indices[0]], order[indices[1]] = order[indices[1]], order[indices[0]]
         vm.data.reorder_characters(order, remap_roles=False)
     else:
-        expected = 1 if name == 'ADDCOPYCHARA' else 2
-        _expect(indices, expected, expected, name)
+        _expect(indices, 2, 2, name)
         _validate_indices(indices, count)
-        source = indices[0]
-        destination = (
-            vm.data.add_character(-1, void=True)
-            if name == 'ADDCOPYCHARA'
-            else indices[1]
-        )
-        _copy_character(vm.data, source, destination)
+        _copy_character(vm.data, indices[0], indices[1])
 
 
 def _validate_indices(indices: list[int], count: int) -> None:

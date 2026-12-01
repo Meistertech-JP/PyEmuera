@@ -96,12 +96,16 @@ class ExactIntArithmetic(unittest.TestCase):
         self.assertEqual(apply_binary('*', 'ab', 3), 'ababab')
         self.assertEqual(apply_binary('*', 'ab', True), 'ab')
         self.assertEqual(apply_binary('*', 'ab', False), '')
-        self.assert_error('*', 'ab', -1, 'E_LIMIT', 'Invalid string repetition')
-        self.assert_error('*', 'ab', 5000001, 'E_LIMIT', 'Invalid string repetition')
+        self.assertEqual(apply_binary('*', 2, 'ab'), 'abab')
+        self.assertEqual(apply_binary('*', 'x', 9999), 'x' * 9999)
+        self.assert_error('*', 'ab', -1, 'E_LIMIT', '文字列に負の値(-1)を乗算しようとしました')
+        self.assert_error('*', 'ab', 5000001, 'E_LIMIT', '文字列に10000以上の値(5000001)を乗算しようとしました')
+        self.assert_error('*', 10000, '', 'E_LIMIT', '文字列に10000以上の値(10000)を乗算しようとしました')
         for op in ('+', '-', '*'):
             self.assert_error(op, None, 1.5, 'E_TYPE', 'Integer required, got NoneType')
             self.assert_error(op, 1, None, 'E_TYPE', 'Integer required, got NoneType')
             self.assert_error(op, 'x', 2.5, 'E_TYPE', 'Integer required, got str')
+        for op in ('+', '-'):
             self.assert_error(op, 2, 'x', 'E_TYPE', 'Integer required, got str')
 
     def test_unchanged_division_modulo_comparison_and_bitwise_contracts(self):
@@ -113,8 +117,8 @@ class ExactIntArithmetic(unittest.TestCase):
         ):
             self.assertEqual(apply_binary(op, a, b), expected)
         self.assert_error('/', 1, 0, 'E_ARITH', 'Division by zero')
-        self.assert_error('/', -9223372036854775808, -1, 'E_ARITH', 'Int64 division overflow')
-        self.assert_error('%', -9223372036854775808, -1, 'E_ARITH', 'Int64 division overflow')
+        self.assert_error('/', -9223372036854775808, -1, 'E_ARITH', 'System.OverflowException:算術演算の結果オーバーフローが発生しました。')
+        self.assert_error('%', -9223372036854775808, -1, 'E_ARITH', 'System.OverflowException:算術演算の結果オーバーフローが発生しました。')
         self.assert_error('==', True, 1, 'E_TYPE', 'Cannot compare a string and an integer')
         self.assert_error('unknown', 1, 2, 'E_RUNTIME', 'Unknown operator unknown')
 
@@ -130,7 +134,10 @@ class ArithmeticEffects(Harness):
 
     def test_rhs_effects_happen_before_arithmetic_type_error(self):
         vm = self.make()
-        for op in ('+', '-', '*'):
+        vm.set('A', 2)
+        self.assertEqual(vm.eval('2 * ("x" + TOSTR(A++))'), 'x2x2')
+        self.assertEqual(vm.get('A'), 3)
+        for op in ('+', '-'):
             with self.subTest(op=op):
                 vm.set('A', 2)
                 with self.assertRaises(EraError) as caught:

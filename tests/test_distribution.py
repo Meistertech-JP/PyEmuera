@@ -30,8 +30,15 @@ class EdgeCases(Harness):
         program=Program(vm.root);self.assertFalse(program.load_errors)
         self.assertFalse(program.functions)
     def test_invalid_for_step(self):
-        vm=self.make('@MAIN\nFOR A,0,4,0\nNEXT')
-        with self.assertRaises(EraError):vm.call('MAIN')
+        vm=self.make('@MAIN\nFOR A,3,4,0\nB=99\nNEXT\nC=7\nRETURN')
+        vm.call('MAIN')
+        self.assertEqual((vm.get('A'),vm.get('B'),vm.get('C')),(3,0,7))
+        # v24 Instraction.Child.cs:1736-1743. Zero step skips the
+        # directional read, so only the initial assignment evaluates SLOT().
+        vm = self.make('@MAIN\nFOR A:(SLOT()),3,4,0\nB=99\nNEXT\nRETURN\n'
+                       '@SLOT\n#FUNCTION\nD++\nRETURNF D')
+        vm.call('MAIN')
+        self.assertEqual((vm.get('A:1'), vm.get('D'), vm.get('B')), (3, 1, 0))
     def test_tail_call_chain(self):
         vm=self.make('@MAIN\nJUMP F\n@F\nA++\nSIF A<1500\nJUMP F\nRETURN A',max_frames=4);self.assertEqual(vm.call('MAIN'),1500)
     def test_ref_wrong_rank(self):

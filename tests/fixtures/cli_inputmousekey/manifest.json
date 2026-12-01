@@ -1,0 +1,22 @@
+{
+  "cases": {
+    "UIQUERY239_evaluation-error": {
+      "source_sha256": "11683b77df3c84b5ce483b076ae041b9dd17505008db72d29b26b147b87eb9e4",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log_sha256": "89bea4c413ac6d6f9f47f2513169f5e7261b4dfc778fa0be324ac0ba31cd2cf4",
+      "published_case_receipt_sha256": "0ac9b2af71c198e8a050e4ee89b0a0ccc2dbdadd8449007bec4d0706bd134aa5",
+      "source_receipt_pointer": "/cases/UIQUERY239_evaluation-error",
+      "scope": "command-coverage-20261111/evidence/inputmousekey-timeout-20261113-239/evaluation-error",
+      "original_native_error": "0による除算が行なわれました",
+      "artifact_replay": {
+        "candidate_pyz_sha256": "0a139084c40498690ec17914e7092d1e312d6ad2383e2f39f7d1128345add219",
+        "returncode": 1,
+        "stop_line": 12,
+        "error": "E_ARITH",
+        "observed_native_message_matches": true,
+        "stdout_sha256": "e72c81cc7fde8fbdeddb518859c077c7bd5a6aa48bfa17d08705db197c04dd42",
+        "stderr_sha256": "1b211088a1eb4d3fa9fdb3ce71a474f71dbf5c7cf0240aedcb8c05cec1aadb03"
+      }
+    }
+  }
+}

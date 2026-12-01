@@ -1,0 +1,879 @@
+{
+  "survey_sha256": "61edf167686950760c7da8695df05d0495950170a55b0f8d0daecc6b902ba86e",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "cases": {
+    "SELECT270_P3": {
+      "requirement_axes": [
+        "REQ3099",
+        "REQ3235"
+      ],
+      "conditions": [
+        {
+          "condition": "zz270_missing",
+          "source_lines": [
+            [
+              4,
+              "SELECTCASE 1"
+            ],
+            [
+              5,
+              "CASE 1"
+            ]
+          ],
+          "native_and_candidate": [
+            "警告Lv2:ZZ270.ERB:4行目:SELECTCASEに対応するENDSELECTが見つかりません",
+            "SELECTCASE 1",
+            "ZZ270_MISSING_BEFORE"
+          ],
+          "old_cli": [],
+          "stop": [
+            4,
+            "SELECTCASEに対応するENDSELECTが見つかりません"
+          ],
+          "input_refs": {
+            "ERB/ZZ270.ERB": {
+              "path": "evidence/select-concat-originals-20261113/zz270-missing/fixture/ERB/ZZ270.ERB",
+              "sha256": "e3a71e6b6d5641232492ee5c6890917a11ed8ddae373e6d69778fcf3af71c86e",
+              "role": "original_fixture",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/inputs/ZZ270_MISSING/ERB/ZZ270.ERB"
+            },
+            "ERB/ZZ270.ERH": {
+              "path": "evidence/select-concat-originals-20261113/zz270-missing/fixture/ERB/ZZ270.ERH",
+              "sha256": "3cb88247757d49b9881640082345dae6443b52af26bc2ebd40a41ac648d1c66f",
+              "role": "original_header",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/inputs/ZZ270_MISSING/ERB/ZZ270.ERH"
+            },
+            "emuera.config": {
+              "path": "evidence/select-concat-originals-20261113/zz270-missing/fixture/emuera.config",
+              "sha256": "f8a36cd54bf3aef275f8c2b6e6e450c92b29d8506e56fed903929f3a0887401f",
+              "role": "original_configuration",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/inputs/ZZ270_MISSING/emuera.config"
+            }
+          },
+          "output_refs": {
+            "Emuera": [
+              {
+                "path": "evidence/select-concat-originals-20261113/zz270-missing/native.log",
+                "sha256": "642f55d95eb5ca1c0578db91a1e86274f811cfa24112572580bd7bc83384c6a7",
+                "role": "native_history_from_two_identical_runs",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/runs/ZZ270_MISSING/native-01/emuera.log"
+              }
+            ],
+            "PyEmuera": [
+              {
+                "path": "evidence/select-concat-originals-20261113/zz270-missing/public.stdout.bin",
+                "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+                "role": "historical_pyemuera_stdout",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/runs/ZZ270_MISSING/public-01/verified.stdout.bin"
+              },
+              {
+                "path": "evidence/select-concat-originals-20261113/zz270-missing/public.stderr.bin",
+                "sha256": "a5343c6d6feb012df71bcaf491365b7414f1f1e768f900916fd5388d386f37a4",
+                "role": "historical_pyemuera_stderr",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/runs/ZZ270_MISSING/public-01/verified.stderr.bin"
+              }
+            ]
+          },
+          "candidate_stdout_sha256": "9baf9f51d59616bbfa9a56e26a6677353fb120bf78fe248ca84f837e8be7155b",
+          "candidate_stderr_sha256": "21fb436a218e8c5fa4a13abf0d0e8bc44f7326d54da572e00f85f3d50394cd6e"
+        },
+        {
+          "condition": "zz270_orphan",
+          "source_lines": [
+            [
+              4,
+              "CASE 1"
+            ]
+          ],
+          "native_and_candidate": [
+            "警告Lv2:ZZ270.ERB:4行目:SELECTCASE～ENDSELECTの外でCASE文が使われました",
+            "CASE 1",
+            "ZZ270_ORPHAN_BEFORE"
+          ],
+          "old_cli": [],
+          "stop": [
+            4,
+            "SELECTCASE～ENDSELECTの外でCASE文が使われました"
+          ],
+          "input_refs": {
+            "ERB/ZZ270.ERB": {
+              "path": "evidence/select-concat-originals-20261113/zz270-orphan/fixture/ERB/ZZ270.ERB",
+              "sha256": "9c97054a83cf4be4cad3c49cca62f926904149de9d2466e49ee3c383604ffc78",
+              "role": "original_fixture",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/inputs/ZZ270_ORPHAN/ERB/ZZ270.ERB"
+            },
+            "ERB/ZZ270.ERH": {
+              "path": "evidence/select-concat-originals-20261113/zz270-orphan/fixture/ERB/ZZ270.ERH",
+              "sha256": "3cb88247757d49b9881640082345dae6443b52af26bc2ebd40a41ac648d1c66f",
+              "role": "original_header",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/inputs/ZZ270_ORPHAN/ERB/ZZ270.ERH"
+            },
+            "emuera.config": {
+              "path": "evidence/select-concat-originals-20261113/zz270-orphan/fixture/emuera.config",
+              "sha256": "f8a36cd54bf3aef275f8c2b6e6e450c92b29d8506e56fed903929f3a0887401f",
+              "role": "original_configuration",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/inputs/ZZ270_ORPHAN/emuera.config"
+            }
+          },
+          "output_refs": {
+            "Emuera": [
+              {
+                "path": "evidence/select-concat-originals-20261113/zz270-orphan/native.log",
+                "sha256": "3df156e2d661133be5c0eca787dd12fe9955c31a84e989042d9bb3e70963bf84",
+                "role": "native_history_from_two_identical_runs",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/runs/ZZ270_ORPHAN/native-01/emuera.log"
+              }
+            ],
+            "PyEmuera": [
+              {
+                "path": "evidence/select-concat-originals-20261113/zz270-orphan/public.stdout.bin",
+                "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+                "role": "historical_pyemuera_stdout",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/runs/ZZ270_ORPHAN/public-01/verified.stdout.bin"
+              },
+              {
+                "path": "evidence/select-concat-originals-20261113/zz270-orphan/public.stderr.bin",
+                "sha256": "9f862dedb4bff1563ad6d088d05bf1225b9698277489409f28d8f20c40a80027",
+                "role": "historical_pyemuera_stderr",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/selectcase-finite-270-20261113/runs/ZZ270_ORPHAN/public-01/verified.stderr.bin"
+              }
+            ]
+          },
+          "candidate_stdout_sha256": "756c99dcc987d32b3cb7473eaeb844f2aa469b22a2b210a66ee096929c08009c",
+          "candidate_stderr_sha256": "b44da038587354d46d230e03577bd4ad3acb3f23eeea3bea277468884b5f632a"
+        }
+      ]
+    },
+    "SELECT277_IS": {
+      "requirement_axes": [
+        "REQ0784",
+        "REQ0789",
+        "REQ0799",
+        "REQ3098",
+        "REQ3162"
+      ],
+      "conditions": [
+        {
+          "condition": "zz277_string_list",
+          "source_lines": [
+            [
+              18,
+              "SELECTCASE ZZ277SELECT()"
+            ],
+            [
+              19,
+              "CASE ZZ277LOWFN() TO ZZ277HIGHFN(), IS >= ZZ277RELFN(), ZZ277TAILFN()"
+            ],
+            [
+              21,
+              "CASE ZZ277LATERFN()"
+            ],
+            [
+              25,
+              "ENDSELECT"
+            ],
+            [
+              27,
+              "PRINTFORML ZZ277_RANGE S={ZZ277SEL} LO={ZZ277LOW} HI={ZZ277HIGH}"
+            ],
+            [
+              28,
+              "PRINTFORML ZZ277_RANGE REL={ZZ277REL} T={ZZ277TAIL} L={ZZ277LATER}"
+            ],
+            [
+              29,
+              "PRINTFORML ZZ277_RANGE C1={ZZ277ONE} C2={ZZ277TWO} O={ZZ277ORDER}"
+            ],
+            [
+              30,
+              "PRINTFORML ZZ277_RANGE B={ZZ277BODY} A={ZZ277AFTER}"
+            ],
+            [
+              48,
+              "SELECTCASE ZZ277SELECT()"
+            ],
+            [
+              49,
+              "CASE ZZ277LOWFN() TO ZZ277HIGHFN(), IS >= ZZ277RELFN(), ZZ277TAILFN()"
+            ],
+            [
+              51,
+              "CASE ZZ277LATERFN()"
+            ],
+            [
+              55,
+              "ENDSELECT"
+            ],
+            [
+              57,
+              "PRINTFORML ZZ277_IS S={ZZ277SEL} LO={ZZ277LOW} HI={ZZ277HIGH}"
+            ],
+            [
+              58,
+              "PRINTFORML ZZ277_IS REL={ZZ277REL} T={ZZ277TAIL} L={ZZ277LATER}"
+            ],
+            [
+              59,
+              "PRINTFORML ZZ277_IS C1={ZZ277ONE} C2={ZZ277TWO} O={ZZ277ORDER}"
+            ],
+            [
+              60,
+              "PRINTFORML ZZ277_IS B={ZZ277BODY} A={ZZ277AFTER}"
+            ],
+            [
+              78,
+              "SELECTCASE ZZ277SELECT()"
+            ],
+            [
+              79,
+              "CASE ZZ277ONEFN(), ZZ277TWOFN()"
+            ],
+            [
+              83,
+              "ENDSELECT"
+            ],
+            [
+              85,
+              "PRINTFORML ZZ277_FALLBACK S={ZZ277SEL} LO={ZZ277LOW} HI={ZZ277HIGH}"
+            ],
+            [
+              86,
+              "PRINTFORML ZZ277_FALLBACK REL={ZZ277REL} T={ZZ277TAIL} L={ZZ277LATER}"
+            ],
+            [
+              87,
+              "PRINTFORML ZZ277_FALLBACK C1={ZZ277ONE} C2={ZZ277TWO} O={ZZ277ORDER}"
+            ],
+            [
+              88,
+              "PRINTFORML ZZ277_FALLBACK B={ZZ277BODY} A={ZZ277AFTER}"
+            ],
+            [
+              106,
+              "SELECTCASE ZZ277SELECT()"
+            ],
+            [
+              107,
+              "CASE ZZ277ONEFN(), ZZ277TWOFN()"
+            ],
+            [
+              109,
+              "ENDSELECT"
+            ],
+            [
+              111,
+              "PRINTFORML ZZ277_NODEFAULT S={ZZ277SEL} LO={ZZ277LOW} HI={ZZ277HIGH}"
+            ],
+            [
+              112,
+              "PRINTFORML ZZ277_NODEFAULT REL={ZZ277REL} T={ZZ277TAIL} L={ZZ277LATER}"
+            ],
+            [
+              113,
+              "PRINTFORML ZZ277_NODEFAULT C1={ZZ277ONE} C2={ZZ277TWO} O={ZZ277ORDER}"
+            ],
+            [
+              114,
+              "PRINTFORML ZZ277_NODEFAULT B={ZZ277BODY} A={ZZ277AFTER}"
+            ]
+          ],
+          "native_and_candidate": [
+            "ZZ277_IS_BEFORE",
+            "ZZ277_IS S=1 LO=1 HI=0",
+            "ZZ277_IS REL=1 T=1 L=0",
+            "ZZ277_IS C1=0 C2=0 O=1245",
+            "ZZ277_IS B=11 A=1"
+          ],
+          "old_cli": [
+            "ZZ277_IS_BEFORE",
+            "ZZ277_IS S=1 LO=1 HI=0",
+            "ZZ277_IS REL=1 T=0 L=0",
+            "ZZ277_IS C1=0 C2=0 O=124",
+            "ZZ277_IS B=11 A=1"
+          ],
+          "stop": null,
+          "input_refs": {
+            "ERB/ZZ277.ERB": {
+              "path": "evidence/select-concat-originals-20261113/zz277-string-list/fixture/ERB/ZZ277.ERB",
+              "sha256": "7c3e71732aec197fbee022249108800b81a86287cf9de4a47f748268d53ff20e",
+              "role": "original_fixture",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/select-string-list-next-277-20261113/fixtures/ZZ277_STRING_LIST/ERB/ZZ277.ERB"
+            },
+            "ERB/ZZ277.ERH": {
+              "path": "evidence/select-concat-originals-20261113/zz277-string-list/fixture/ERB/ZZ277.ERH",
+              "sha256": "5e48a596781c8dbfe26c85ea992cdebc5b2ee8b3653f1d2a7d5b541e41980a82",
+              "role": "original_header",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/select-string-list-next-277-20261113/fixtures/ZZ277_STRING_LIST/ERB/ZZ277.ERH"
+            },
+            "emuera.config": {
+              "path": "evidence/select-concat-originals-20261113/zz277-string-list/fixture/emuera.config",
+              "sha256": "f8a36cd54bf3aef275f8c2b6e6e450c92b29d8506e56fed903929f3a0887401f",
+              "role": "original_configuration",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/select-string-list-next-277-20261113/fixtures/ZZ277_STRING_LIST/emuera.config"
+            }
+          },
+          "output_refs": {
+            "Emuera": [
+              {
+                "path": "evidence/select-concat-originals-20261113/zz277-string-list/native.log",
+                "sha256": "0856acc6d98b71e007b1a155b2070f5dbdabdfdbf550eeee1a57544174006f15",
+                "role": "native_history_from_two_identical_runs",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/select-string-list-next-277-20261113/runs/ZZ277_STRING_LIST/native-01/emuera.log"
+              }
+            ],
+            "PyEmuera": [
+              {
+                "path": "evidence/select-concat-originals-20261113/zz277-string-list/public.stdout.bin",
+                "sha256": "e356ac7ff7b7d8c11bf8aab75d47b8b5255a45ff20bd415967791e6faddf877f",
+                "role": "historical_pyemuera_stdout",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/select-string-list-next-277-20261113/runs/ZZ277_STRING_LIST/public-01/verified.stdout.bin"
+              },
+              {
+                "path": "evidence/select-concat-originals-20261113/zz277-string-list/public.stderr.bin",
+                "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+                "role": "historical_pyemuera_stderr",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/select-string-list-next-277-20261113/runs/ZZ277_STRING_LIST/public-01/verified.stderr.bin"
+              }
+            ]
+          },
+          "candidate_stdout_sha256": "26c85a4d102ee1661b6b305347103cf99c3819876237f861985eb8b7585b7b52",
+          "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      ]
+    },
+    "UNICODE_EXPRESSION_BOUNDARY_000D_20261114_PRINTFORML_CR_DIFFERENCE": {
+      "requirement_axes": [
+        "REQ0058"
+      ],
+      "conditions": [
+        {
+          "condition": "embedded_cr_raw_log",
+          "source_lines": [
+            [
+              9,
+              "PRINTFORML AFTER VALUE=[%LOCALS%] N={STRLENSU(LOCALS)} A={A} B={B} RESULT={RESULT:0} RESULTS0=[%RESULTS:0%]"
+            ],
+            [
+              17,
+              "PRINTFORML HELPER A={A} B={B}"
+            ]
+          ],
+          "native_and_candidate": [
+            "Now Loading...",
+            "CASE UNICODE_EXPRESSION_BOUNDARY_000D_20261114",
+            "BEFORE",
+            "HELPER A=1 B=1",
+            "AFTER VALUE=[\r] N=1 A=1 B=1 RESULT=777 RESULTS0=[SENTINEL]",
+            "DONE",
+            ""
+          ],
+          "old_cli": [
+            "Now Loading...",
+            "CASE UNICODE_EXPRESSION_BOUNDARY_000D_20261114",
+            "BEFORE",
+            "HELPER A=1 B=1",
+            "AFTER VALUE=[] N=1 A=1 B=1 RESULT=777 RESULTS0=[SENTINEL]",
+            "DONE",
+            ""
+          ],
+          "stop": null,
+          "input_refs": {
+            "ERB/SEARCHBOUND01.ERB": {
+              "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-expression-boundary-000d-20261114/fixture/ERB/SEARCHBOUND01.ERB",
+              "sha256": "1d5a5f6d621c304ade9be30d257f8a650fc8c623e33580e3aed05a01cdedae16",
+              "role": "original_fixture",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/unicode-boundaries-10-13-surrogate-range-20261114/UNICODE_EXPRESSION_BOUNDARY_000D_20261114/native-01/ERB/SEARCHBOUND01.ERB"
+            },
+            "emuera.config": {
+              "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-expression-boundary-000d-20261114/fixture/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+              "role": "original_configuration",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/unicode-boundaries-10-13-surrogate-range-20261114/UNICODE_EXPRESSION_BOUNDARY_000D_20261114/native-01/emuera.config"
+            }
+          },
+          "output_refs": {
+            "Emuera": [
+              {
+                "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-expression-boundary-000d-20261114/native.log",
+                "sha256": "f00b453d066846cff7a58064be2e8d8381fe3fab30aa8aa1786379b5627be093",
+                "role": "native_history_from_two_identical_runs",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/unicode-boundaries-10-13-surrogate-range-20261114/UNICODE_EXPRESSION_BOUNDARY_000D_20261114/native-01/emuera.log"
+              }
+            ],
+            "PyEmuera": [
+              {
+                "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-expression-boundary-000d-20261114/public.log",
+                "sha256": "d4d1d0567c2ae762f9e28e871edf637e06db0fdfaff903af86edc9dd86998369",
+                "role": "historical_pyemuera_history",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/unicode-boundaries-10-13-surrogate-range-20261114/UNICODE_EXPRESSION_BOUNDARY_000D_20261114/public-01/.pyemuera/logs/emuera.log"
+              },
+              {
+                "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-expression-boundary-000d-20261114/public.stdout.bin",
+                "sha256": "2141651b931620cc85994424a89f960cd07d78cb7a7f6e23c730d8086a6ea52a",
+                "role": "historical_pyemuera_stdout",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/unicode-boundaries-10-13-surrogate-range-20261114/UNICODE_EXPRESSION_BOUNDARY_000D_20261114/public-01/verified.stdout.bin"
+              },
+              {
+                "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-expression-boundary-000d-20261114/public.stderr.bin",
+                "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+                "role": "historical_pyemuera_stderr",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/unicode-boundaries-10-13-surrogate-range-20261114/UNICODE_EXPRESSION_BOUNDARY_000D_20261114/public-01/verified.stderr.bin"
+              }
+            ]
+          },
+          "candidate_stdout_sha256": "841e482fec4b103830a9ad07d309600b3c866aa2a1fec614a8e011a7107407b3",
+          "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        },
+        {
+          "condition": "numeric_cr_value_readback",
+          "source_lines": [
+            [
+              9,
+              "PRINTFORML CR_VALUE BYTE={RESULT:1} LEN={STRLENSU(LOCALS)} A={A} B={B} RESULT0={RESULT:0} RESULTS0=[%RESULTS:0%]"
+            ]
+          ],
+          "native_and_candidate": [
+            "Now Loading...",
+            "CR_VALUE BYTE=13 LEN=1 A=1 B=1 RESULT0=777 RESULTS0=[SENTINEL]",
+            "DONE",
+            ""
+          ],
+          "old_cli": [
+            "Now Loading...",
+            "CR_VALUE BYTE=13 LEN=1 A=1 B=1 RESULT0=777 RESULTS0=[SENTINEL]",
+            "DONE",
+            ""
+          ],
+          "stop": null,
+          "input_refs": {
+            "ERB/SEARCHBOUND01.ERB": {
+              "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-expression-20261114/fixture/ERB/SEARCHBOUND01.ERB",
+              "sha256": "384a95bdcde2a46c2e0f545cb5f1a9997dd44ad587b3c57ef2a6e9b7148d64d3",
+              "role": "original_fixture",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/unicode-cr-value-readback-20261114/UNICODE_CR_VALUE_EXPRESSION_20261114/native-01/ERB/SEARCHBOUND01.ERB"
+            },
+            "emuera.config": {
+              "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-expression-20261114/fixture/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+              "role": "original_configuration",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/unicode-cr-value-readback-20261114/UNICODE_CR_VALUE_EXPRESSION_20261114/native-01/emuera.config"
+            }
+          },
+          "output_refs": {
+            "Emuera": [
+              {
+                "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-expression-20261114/native.log",
+                "sha256": "158608f91b9cb69f4a39cda2b9ea4f0812cfc9d586824fb9f3da71842915bf29",
+                "role": "native_history_from_two_identical_runs",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/unicode-cr-value-readback-20261114/UNICODE_CR_VALUE_EXPRESSION_20261114/native-01/emuera.log"
+              }
+            ],
+            "PyEmuera": [
+              {
+                "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-expression-20261114/public.log",
+                "sha256": "158608f91b9cb69f4a39cda2b9ea4f0812cfc9d586824fb9f3da71842915bf29",
+                "role": "historical_pyemuera_history",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/unicode-cr-value-readback-20261114/UNICODE_CR_VALUE_EXPRESSION_20261114/public-01/.pyemuera/logs/emuera.log"
+              },
+              {
+                "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-expression-20261114/public.stdout.bin",
+                "sha256": "5e89315012a17def7c2ff963fcc522d46f71c3de95937a091366690f23f2c60c",
+                "role": "historical_pyemuera_stdout",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/unicode-cr-value-readback-20261114/UNICODE_CR_VALUE_EXPRESSION_20261114/public-01/verified.stdout.bin"
+              },
+              {
+                "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-expression-20261114/public.stderr.bin",
+                "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+                "role": "historical_pyemuera_stderr",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/unicode-cr-value-readback-20261114/UNICODE_CR_VALUE_EXPRESSION_20261114/public-01/verified.stderr.bin"
+              }
+            ]
+          },
+          "candidate_stdout_sha256": "bd17c986628d8deaf74f31d669917fdd61fb03a9426017216eabbd0496dbbf17",
+          "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      ]
+    },
+    "UNICODE_METHOD_BOUNDARY_000D_20261114_PRINTFORML_CR_DIFFERENCE": {
+      "requirement_axes": [
+        "REQ0058"
+      ],
+      "conditions": [
+        {
+          "condition": "embedded_cr_raw_log",
+          "source_lines": [
+            [
+              10,
+              "PRINTFORML AFTER VALUE=[%LOCALS%] N={STRLENSU(LOCALS)} A={A} B={B} RESULT={RESULT:0} RESULTS0=[%RESULTS:0%]"
+            ],
+            [
+              18,
+              "PRINTFORML HELPER A={A} B={B}"
+            ]
+          ],
+          "native_and_candidate": [
+            "Now Loading...",
+            "CASE UNICODE_METHOD_BOUNDARY_000D_20261114",
+            "BEFORE",
+            "HELPER A=1 B=1",
+            "AFTER VALUE=[\r] N=1 A=1 B=1 RESULT=777 RESULTS0=[\r]",
+            "DONE",
+            ""
+          ],
+          "old_cli": [
+            "Now Loading...",
+            "CASE UNICODE_METHOD_BOUNDARY_000D_20261114",
+            "BEFORE",
+            "HELPER A=1 B=1",
+            "AFTER VALUE=[] N=1 A=1 B=1 RESULT=777 RESULTS0=[]",
+            "DONE",
+            ""
+          ],
+          "stop": null,
+          "input_refs": {
+            "ERB/SEARCHBOUND01.ERB": {
+              "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-method-boundary-000d-20261114/fixture/ERB/SEARCHBOUND01.ERB",
+              "sha256": "ee512415f03ab76428e525495f86e11bf57e6080ac3d7c9fb2dabf8f0e5e8f3a",
+              "role": "original_fixture",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/unicode-boundaries-10-13-surrogate-range-20261114/UNICODE_METHOD_BOUNDARY_000D_20261114/native-01/ERB/SEARCHBOUND01.ERB"
+            },
+            "emuera.config": {
+              "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-method-boundary-000d-20261114/fixture/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+              "role": "original_configuration",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/unicode-boundaries-10-13-surrogate-range-20261114/UNICODE_METHOD_BOUNDARY_000D_20261114/native-01/emuera.config"
+            }
+          },
+          "output_refs": {
+            "Emuera": [
+              {
+                "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-method-boundary-000d-20261114/native.log",
+                "sha256": "6e4c09f21abc00bba45f20bd080b205f2418191fe565d3f4ff3606e73c2d314b",
+                "role": "native_history_from_two_identical_runs",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/unicode-boundaries-10-13-surrogate-range-20261114/UNICODE_METHOD_BOUNDARY_000D_20261114/native-01/emuera.log"
+              }
+            ],
+            "PyEmuera": [
+              {
+                "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-method-boundary-000d-20261114/public.log",
+                "sha256": "00f2f0aa9425227e4311aca0c3c8c228b36bde1c89b6e817a94f407a90f50cd5",
+                "role": "historical_pyemuera_history",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/unicode-boundaries-10-13-surrogate-range-20261114/UNICODE_METHOD_BOUNDARY_000D_20261114/public-01/.pyemuera/logs/emuera.log"
+              },
+              {
+                "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-method-boundary-000d-20261114/public.stdout.bin",
+                "sha256": "efcb85e11d1005026369e24ebea1318d448600b0efa5afe136073c889bbf9c16",
+                "role": "historical_pyemuera_stdout",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/unicode-boundaries-10-13-surrogate-range-20261114/UNICODE_METHOD_BOUNDARY_000D_20261114/public-01/verified.stdout.bin"
+              },
+              {
+                "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-method-boundary-000d-20261114/public.stderr.bin",
+                "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+                "role": "historical_pyemuera_stderr",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/unicode-boundaries-10-13-surrogate-range-20261114/UNICODE_METHOD_BOUNDARY_000D_20261114/public-01/verified.stderr.bin"
+              }
+            ]
+          },
+          "candidate_stdout_sha256": "ed29a5d2be0de095db2ba696bfa6dcd52178e30ff656e500f737c16605b4fcfb",
+          "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        },
+        {
+          "condition": "numeric_cr_value_readback",
+          "source_lines": [
+            [
+              10,
+              "PRINTFORML CR_VALUE BYTE={RESULT:1} LEN={STRLENSU(LOCALS)} A={A} B={B} RESULT0={RESULT:0} RESULTS0=[%RESULTS:0%]"
+            ]
+          ],
+          "native_and_candidate": [
+            "Now Loading...",
+            "CR_VALUE BYTE=13 LEN=1 A=1 B=1 RESULT0=777 RESULTS0=[\r]",
+            "DONE",
+            ""
+          ],
+          "old_cli": [
+            "Now Loading...",
+            "CR_VALUE BYTE=13 LEN=1 A=1 B=1 RESULT0=777 RESULTS0=[]",
+            "DONE",
+            ""
+          ],
+          "stop": null,
+          "input_refs": {
+            "ERB/SEARCHBOUND01.ERB": {
+              "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-method-20261114/fixture/ERB/SEARCHBOUND01.ERB",
+              "sha256": "209c1a258a8f983807b0ba54f14ba86d443b79cc30eafec553b330b344d83444",
+              "role": "original_fixture",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/unicode-cr-value-readback-20261114/UNICODE_CR_VALUE_METHOD_20261114/native-01/ERB/SEARCHBOUND01.ERB"
+            },
+            "emuera.config": {
+              "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-method-20261114/fixture/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+              "role": "original_configuration",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/unicode-cr-value-readback-20261114/UNICODE_CR_VALUE_METHOD_20261114/native-01/emuera.config"
+            }
+          },
+          "output_refs": {
+            "Emuera": [
+              {
+                "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-method-20261114/native.log",
+                "sha256": "68c20f50b6f765316c5a63a50e775a10310642ab8d850a7c6571b63bec6508ff",
+                "role": "native_history_from_two_identical_runs",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/unicode-cr-value-readback-20261114/UNICODE_CR_VALUE_METHOD_20261114/native-01/emuera.log"
+              }
+            ],
+            "PyEmuera": [
+              {
+                "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-method-20261114/public.log",
+                "sha256": "52fc29bb0d187db8ddd445e6a2fe60fb5db8ce23f6412511b8942c925f1f39c9",
+                "role": "historical_pyemuera_history",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/unicode-cr-value-readback-20261114/UNICODE_CR_VALUE_METHOD_20261114/public-01/.pyemuera/logs/emuera.log"
+              },
+              {
+                "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-method-20261114/public.stdout.bin",
+                "sha256": "ae8b634521d327a1775b1e6de8160a66671335183ed3bfe7005993324cdf7ee1",
+                "role": "historical_pyemuera_stdout",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/unicode-cr-value-readback-20261114/UNICODE_CR_VALUE_METHOD_20261114/public-01/verified.stdout.bin"
+              },
+              {
+                "path": "evidence/savechara-and-cr-originals-20261114-15/cr/unicode-cr-value-method-20261114/public.stderr.bin",
+                "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+                "role": "historical_pyemuera_stderr",
+                "source": "verified_archived_case",
+                "archive_member": "command-coverage-20261111/evidence/unicode-cr-value-readback-20261114/UNICODE_CR_VALUE_METHOD_20261114/public-01/verified.stderr.bin"
+              }
+            ]
+          },
+          "candidate_stdout_sha256": "42eba66e867d911cae9a1aaabf52e0b2c20dca0e6103a6d2be6ed82341a8c52b",
+          "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      ]
+    },
+    "CP932LEN258_RAW_SUPP": {
+      "requirement_axes": [
+        "REQ0369"
+      ],
+      "scalar": "U+1F600",
+      "native_and_candidate": "ZZ258_A2 R=2 S1=25801 S2=25802 H=0 C=2 T=[ZZ258_SENT]",
+      "historical_cli": "ZZ258_A2 R=1 S1=25801 S2=25802 H=0 C=2 T=[ZZ258_SENT]",
+      "input_refs": {
+        "emuera.config": {
+          "path": "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/ZZ258.ERB": {
+          "path": "evidence/shared-select-buffer-cp932-historical/objects/9f95888516420a621b5c5f5d34981cef5dd0f30a4c6405d91b85cf1fc9de758d/ZZ258.ERB",
+          "sha256": "9f95888516420a621b5c5f5d34981cef5dd0f30a4c6405d91b85cf1fc9de758d"
+        },
+        "ERB/ZZ258.ERH": {
+          "path": "evidence/shared-select-buffer-cp932-historical/objects/231150a480f4efe696770c943647ed391a282f99c2bd673ed5f8e98527b024bf/ZZ258.ERH",
+          "sha256": "231150a480f4efe696770c943647ed391a282f99c2bd673ed5f8e98527b024bf"
+        }
+      },
+      "output_refs": {
+        "native-01/emuera.log": {
+          "path": "evidence/shared-select-buffer-cp932-historical/objects/1f12d2a56698b9dd0730cfa51651293783edafe8b964997d0b3a7f47ce337fae/emuera.log",
+          "sha256": "1f12d2a56698b9dd0730cfa51651293783edafe8b964997d0b3a7f47ce337fae",
+          "encoding": "utf-16",
+          "archive_member": "evidence/strlen-cp932-classes-20261113-258/runs/ZZ258_CP932/native-01/emuera.log"
+        },
+        "native-02/emuera.log": {
+          "path": "evidence/shared-select-buffer-cp932-historical/objects/1f12d2a56698b9dd0730cfa51651293783edafe8b964997d0b3a7f47ce337fae/emuera.log",
+          "sha256": "1f12d2a56698b9dd0730cfa51651293783edafe8b964997d0b3a7f47ce337fae",
+          "encoding": "utf-16",
+          "archive_member": "evidence/strlen-cp932-classes-20261113-258/runs/ZZ258_CP932/native-02/emuera.log"
+        },
+        "public-01/emuera.log": {
+          "path": "evidence/shared-select-buffer-cp932-historical/objects/3a2f269aa4d5efb0fc344a828585abd549be41774c04f7469c630300decd7928/emuera.log",
+          "sha256": "3a2f269aa4d5efb0fc344a828585abd549be41774c04f7469c630300decd7928",
+          "encoding": "utf-16",
+          "archive_member": "evidence/strlen-cp932-classes-20261113-258/runs/ZZ258_CP932/public-01/.pyemuera/logs/emuera.log"
+        }
+      },
+      "candidate_history_sha256": "1f12d2a56698b9dd0730cfa51651293783edafe8b964997d0b3a7f47ce337fae"
+    },
+    "CP932LEN258_FORM_SUPP": {
+      "requirement_axes": [
+        "REQ0374"
+      ],
+      "scalar": "U+1F600",
+      "native_and_candidate": "ZZ258_A4 R=2 S1=25801 S2=25802 H=1 C=4 T=[ZZ258_SENT]",
+      "historical_cli": "ZZ258_A4 R=1 S1=25801 S2=25802 H=1 C=4 T=[ZZ258_SENT]",
+      "input_refs": {
+        "emuera.config": {
+          "path": "evidence/abs-stopped-observer-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/ZZ258.ERB": {
+          "path": "evidence/shared-select-buffer-cp932-historical/objects/9f95888516420a621b5c5f5d34981cef5dd0f30a4c6405d91b85cf1fc9de758d/ZZ258.ERB",
+          "sha256": "9f95888516420a621b5c5f5d34981cef5dd0f30a4c6405d91b85cf1fc9de758d"
+        },
+        "ERB/ZZ258.ERH": {
+          "path": "evidence/shared-select-buffer-cp932-historical/objects/231150a480f4efe696770c943647ed391a282f99c2bd673ed5f8e98527b024bf/ZZ258.ERH",
+          "sha256": "231150a480f4efe696770c943647ed391a282f99c2bd673ed5f8e98527b024bf"
+        }
+      },
+      "output_refs": {
+        "native-01/emuera.log": {
+          "path": "evidence/shared-select-buffer-cp932-historical/objects/1f12d2a56698b9dd0730cfa51651293783edafe8b964997d0b3a7f47ce337fae/emuera.log",
+          "sha256": "1f12d2a56698b9dd0730cfa51651293783edafe8b964997d0b3a7f47ce337fae",
+          "encoding": "utf-16",
+          "archive_member": "evidence/strlen-cp932-classes-20261113-258/runs/ZZ258_CP932/native-01/emuera.log"
+        },
+        "native-02/emuera.log": {
+          "path": "evidence/shared-select-buffer-cp932-historical/objects/1f12d2a56698b9dd0730cfa51651293783edafe8b964997d0b3a7f47ce337fae/emuera.log",
+          "sha256": "1f12d2a56698b9dd0730cfa51651293783edafe8b964997d0b3a7f47ce337fae",
+          "encoding": "utf-16",
+          "archive_member": "evidence/strlen-cp932-classes-20261113-258/runs/ZZ258_CP932/native-02/emuera.log"
+        },
+        "public-01/emuera.log": {
+          "path": "evidence/shared-select-buffer-cp932-historical/objects/3a2f269aa4d5efb0fc344a828585abd549be41774c04f7469c630300decd7928/emuera.log",
+          "sha256": "3a2f269aa4d5efb0fc344a828585abd549be41774c04f7469c630300decd7928",
+          "encoding": "utf-16",
+          "archive_member": "evidence/strlen-cp932-classes-20261113-258/runs/ZZ258_CP932/public-01/.pyemuera/logs/emuera.log"
+        }
+      },
+      "candidate_history_sha256": "1f12d2a56698b9dd0730cfa51651293783edafe8b964997d0b3a7f47ce337fae"
+    },
+    "ENCODEUNIHELPER190_negative_nonempty_boundary": {
+      "requirement_axes": [
+        "REQ1854"
+      ],
+      "source_line": [
+        8,
+        "C=ENCODETOUNI(\"A\",ZZ_IDX())"
+      ],
+      "native_and_candidate": [
+        "SENTINEL_BEFORE R0=701 R1=702 S0=\"S0\" S1=\"S1\"",
+        "INDEX_HELPER_ENTRY COUNT=1 R0=701 R1=702 S0=\"S0\" S1=\"S1\""
+      ],
+      "native_diagnostic": "ENCOIDETOUNI関数の第２引数(-1)が負の値です",
+      "historical_cli_stderr": [
+        "ERB/MAIN.ERB:8: E_INDEX: UTF-16 index outside string",
+        "  at @SYSTEM_TITLE ERB/MAIN.ERB:8"
+      ],
+      "input_refs": {
+        "ERB/MAIN.ERB": {
+          "path": "evidence/kana-encode-reset-original-historical/inputs/2deb6e749e99d2cc792e4e27fc35e6c82110cd2baec9c47db956ae00e29f0f47/MAIN.ERB",
+          "sha256": "2deb6e749e99d2cc792e4e27fc35e6c82110cd2baec9c47db956ae00e29f0f47"
+        }
+      },
+      "config_ref": {
+        "file": "evidence/native-config-fixture-links-182/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "Native configuration only",
+        "existing_public_asset": true,
+        "preview_codec": "cp932"
+      },
+      "output_refs": {
+        "native.log": {
+          "path": "evidence/kana-encode-reset-original-historical/ENCODEUNIHELPER190_negative_nonempty_boundary/native.log",
+          "sha256": "b25374de8df23aaea34cba9c7e20ee17f44126fb8917b58da2eea93d690aaa16",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/kana-encode-reset-original-historical/ENCODEUNIHELPER190_negative_nonempty_boundary/stdout.bin",
+          "sha256": "0aa7bd5e63ccbccc57e234f97cdfdc176e59bd77696bac5d150d4ec521b3e14d",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/kana-encode-reset-original-historical/ENCODEUNIHELPER190_negative_nonempty_boundary/stderr.bin",
+          "sha256": "d010d5837a9b551ac84220909e74518afdf1af0c0a1a488ae376ad64159d654f",
+          "encoding": "cp932"
+        }
+      },
+      "candidate_stdout_sha256": "0aa7bd5e63ccbccc57e234f97cdfdc176e59bd77696bac5d150d4ec521b3e14d",
+      "candidate_stderr_sha256": "75207726d9cbb23ee8d05d380a6a4fc7808a870e01fd73aa1057f5998808086f"
+    },
+    "ENCODEUNIHELPER190_length_nonempty_boundary": {
+      "requirement_axes": [
+        "REQ1854"
+      ],
+      "source_line": [
+        8,
+        "C=ENCODETOUNI(\"A\",ZZ_IDX())"
+      ],
+      "native_and_candidate": [
+        "SENTINEL_BEFORE R0=701 R1=702 S0=\"S0\" S1=\"S1\"",
+        "INDEX_HELPER_ENTRY COUNT=1 R0=701 R1=702 S0=\"S0\" S1=\"S1\""
+      ],
+      "native_diagnostic": "ENCOIDETOUNI関数の第２引数(1)が第１引数の文字列(A)の文字数を超えています",
+      "historical_cli_stderr": [
+        "ERB/MAIN.ERB:8: E_INDEX: UTF-16 index outside string",
+        "  at @SYSTEM_TITLE ERB/MAIN.ERB:8"
+      ],
+      "input_refs": {
+        "ERB/MAIN.ERB": {
+          "path": "evidence/kana-encode-reset-original-historical/inputs/de4ae6368f3eabb9c28280108c938075dee4f0c36f7fce9c3e04cf31a62ebf4c/MAIN.ERB",
+          "sha256": "de4ae6368f3eabb9c28280108c938075dee4f0c36f7fce9c3e04cf31a62ebf4c"
+        }
+      },
+      "config_ref": {
+        "file": "evidence/native-config-fixture-links-182/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "Native configuration only",
+        "existing_public_asset": true,
+        "preview_codec": "cp932"
+      },
+      "output_refs": {
+        "native.log": {
+          "path": "evidence/kana-encode-reset-original-historical/ENCODEUNIHELPER190_length_nonempty_boundary/native.log",
+          "sha256": "36a5e91db66fcc9e52625b0c3f74b81099f9ba359d29dec940bca893eb794ec2",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/kana-encode-reset-original-historical/ENCODEUNIHELPER190_length_nonempty_boundary/stdout.bin",
+          "sha256": "0aa7bd5e63ccbccc57e234f97cdfdc176e59bd77696bac5d150d4ec521b3e14d",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/kana-encode-reset-original-historical/ENCODEUNIHELPER190_length_nonempty_boundary/stderr.bin",
+          "sha256": "d010d5837a9b551ac84220909e74518afdf1af0c0a1a488ae376ad64159d654f",
+          "encoding": "cp932"
+        }
+      },
+      "candidate_stdout_sha256": "0aa7bd5e63ccbccc57e234f97cdfdc176e59bd77696bac5d150d4ec521b3e14d",
+      "candidate_stderr_sha256": "3e141d037d4fd08ef0f7d4ec2a4ab22a8ce67665128f4fb7d10d88926520ec43"
+    }
+  }
+}

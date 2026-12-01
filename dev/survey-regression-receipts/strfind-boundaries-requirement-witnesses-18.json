@@ -1,0 +1,909 @@
+{
+  "scope": "Saved output and reached search boundaries. No subsequent host state inferred.",
+  "survey_sha256": "9a9497c5cff98477e17d068d10e06a97f29f0dd2306650d8bd64b3041c943124",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "distinct_replay_fixtures": 11,
+  "comparisons": {
+    "byte_identical": 9,
+    "recorded_gui_wrap_offsets_removed": 9
+  },
+  "cases": {
+    "SEARCH02_STRFINDU_A_5": {
+      "requirement_scope": "REQ1779",
+      "case_marker": "SEARCH02_STRFINDU_A_5",
+      "batch_target_calls": [
+        [
+          9,
+          "ZZAV0=STRFINDU((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"A\",5)"
+        ]
+      ],
+      "native_refs": [
+        "evidence/strfindu-singletons-historical/SEARCH02_STRFINDU_A_5/native-01/emuera.log",
+        "evidence/strfindu-singletons-historical/SEARCH02_STRFINDU_A_5/native-02/emuera.log"
+      ],
+      "native_sha256": "4ce3f97cc0356b7cb2b137635c51ccf9aa4ccda0ac7a3cab109c0d7e83430566",
+      "candidate_log_sha256": "4ce3f97cc0356b7cb2b137635c51ccf9aa4ccda0ac7a3cab109c0d7e83430566",
+      "selected_native_rows": [
+        "ZZBATCH_SEARCH02_STRFINDU_A_5_BEGIN",
+        "ZZBATCH_SEARCH02_STRFINDU_A_5_OBS_value=[-1]",
+        "ZZBATCH_SEARCH02_STRFINDU_A_5_OBS_result0=[701]",
+        "ZZBATCH_SEARCH02_STRFINDU_A_5_OBS_result1=[702]",
+        "ZZBATCH_SEARCH02_STRFINDU_A_5_OBS_results=[AUTO_SENT]",
+        "ZZBATCH_SEARCH02_STRFINDU_A_5_END"
+      ],
+      "comparison": "byte_identical",
+      "pyemuera_3_0_0_refs": [
+        {
+          "path": "evidence/strfindu-singletons-historical/SEARCH02_STRFINDU_A_5/py/stdout.bin",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+        },
+        {
+          "path": "evidence/strfindu-singletons-historical/SEARCH02_STRFINDU_A_5/py/stderr.bin",
+          "sha256": "3b1b27140b62d45aefe615d173778e7a43d2fea2d854a528367f50b0ef084499"
+        }
+      ]
+    },
+    "SEARCH02_STRFINDU_A_NEG1": {
+      "requirement_scope": "REQ1779",
+      "case_marker": "SEARCH02_STRFINDU_A_NEG1",
+      "batch_target_calls": [
+        [
+          9,
+          "ZZAV0=STRFINDU((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"A\",-1)"
+        ]
+      ],
+      "native_refs": [
+        "evidence/strfindu-singletons-historical/SEARCH02_STRFINDU_A_NEG1/native-01/emuera.log",
+        "evidence/strfindu-singletons-historical/SEARCH02_STRFINDU_A_NEG1/native-02/emuera.log"
+      ],
+      "native_sha256": "ada6da2135af92bebd00c41cc869def6dae83746c74324badbe7bcb809934a7c",
+      "candidate_log_sha256": "ada6da2135af92bebd00c41cc869def6dae83746c74324badbe7bcb809934a7c",
+      "selected_native_rows": [
+        "ZZBATCH_SEARCH02_STRFINDU_A_NEG1_BEGIN",
+        "ZZBATCH_SEARCH02_STRFINDU_A_NEG1_OBS_value=[-1]",
+        "ZZBATCH_SEARCH02_STRFINDU_A_NEG1_OBS_result0=[701]",
+        "ZZBATCH_SEARCH02_STRFINDU_A_NEG1_OBS_result1=[702]",
+        "ZZBATCH_SEARCH02_STRFINDU_A_NEG1_OBS_results=[AUTO_SENT]",
+        "ZZBATCH_SEARCH02_STRFINDU_A_NEG1_END"
+      ],
+      "comparison": "byte_identical",
+      "pyemuera_3_0_0_refs": [
+        {
+          "path": "evidence/strfindu-singletons-historical/SEARCH02_STRFINDU_A_NEG1/py/stdout.bin",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+        },
+        {
+          "path": "evidence/strfindu-singletons-historical/SEARCH02_STRFINDU_A_NEG1/py/stderr.bin",
+          "sha256": "3b1b27140b62d45aefe615d173778e7a43d2fea2d854a528367f50b0ef084499"
+        }
+      ]
+    },
+    "SEARCH02_STRFINDU_EMPTY_4": {
+      "requirement_scope": "REQ1779",
+      "case_marker": "ZZBATCH_SEARCH02_STRFINDU_EMPTY_4",
+      "batch_target_calls": [
+        [
+          113,
+          "ZZAV0=STRFINDU((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"A\",0)"
+        ],
+        [
+          126,
+          "ZZAV0=STRFINDU((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"A\",4)"
+        ],
+        [
+          139,
+          "ZZAV0=STRFINDU((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"\",0)"
+        ],
+        [
+          152,
+          "ZZAV0=STRFINDU((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"\",4)"
+        ]
+      ],
+      "native_refs": [
+        "evidence/search02-strfind-neg1-original-historical/shared/output/native-01/emuera.log",
+        "evidence/search02-strfind-neg1-original-historical/shared/output/native-02/emuera.log"
+      ],
+      "native_sha256": "904b59ddbb00a3a27366353bd97c95b0e44be7f91ce60280a39e9f2a77d14ede",
+      "candidate_log_sha256": "904b59ddbb00a3a27366353bd97c95b0e44be7f91ce60280a39e9f2a77d14ede",
+      "selected_native_rows": [
+        "ZZBATCH_SEARCH02_STRFINDU_EMPTY_4_BEGIN",
+        "ZZBATCH_SEARCH02_STRFINDU_EMPTY_4_OBS_value=[-1]",
+        "ZZBATCH_SEARCH02_STRFINDU_EMPTY_4_OBS_result0=[701]",
+        "ZZBATCH_SEARCH02_STRFINDU_EMPTY_4_OBS_result1=[702]",
+        "ZZBATCH_SEARCH02_STRFINDU_EMPTY_4_OBS_results=[AUTO_SENT]",
+        "ZZBATCH_SEARCH02_STRFINDU_EMPTY_4_END"
+      ],
+      "comparison": "byte_identical",
+      "pyemuera_3_0_0_refs": [
+        {
+          "path": "evidence/search02-strfind-neg1-original-historical/shared/output/py/emuera.log",
+          "sha256": "b2bace90beefc0b9e6b8089788968462b0c956ab68db11c60a5dd949b1847130"
+        },
+        {
+          "path": "evidence/search02-strfind-neg1-original-historical/shared/output/py/verified.stdout.bin",
+          "sha256": "ceb6fab892e6aaa2f1eabb2f97fc2a2958c5df2e73cece819dc43db740263a6f"
+        },
+        {
+          "path": "evidence/search02-strfind-neg1-original-historical/shared/output/py/verified.stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      ]
+    },
+    "SEARCH02_STRFINDU_EMPTY_5": {
+      "requirement_scope": "REQ1779",
+      "case_marker": "SEARCH02_STRFINDU_EMPTY_5",
+      "batch_target_calls": [
+        [
+          9,
+          "ZZAV0=STRFINDU((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"\",5)"
+        ]
+      ],
+      "native_refs": [
+        "evidence/strfindu-singletons-historical/SEARCH02_STRFINDU_EMPTY_5/native-01/emuera.log",
+        "evidence/strfindu-singletons-historical/SEARCH02_STRFINDU_EMPTY_5/native-02/emuera.log"
+      ],
+      "native_sha256": "f32d10a242fdc7e86c16c071bbeb939caa139ad5914d83b9a58bfe072418b1be",
+      "candidate_log_sha256": "f32d10a242fdc7e86c16c071bbeb939caa139ad5914d83b9a58bfe072418b1be",
+      "selected_native_rows": [
+        "ZZBATCH_SEARCH02_STRFINDU_EMPTY_5_BEGIN",
+        "ZZBATCH_SEARCH02_STRFINDU_EMPTY_5_OBS_value=[-1]",
+        "ZZBATCH_SEARCH02_STRFINDU_EMPTY_5_OBS_result0=[701]",
+        "ZZBATCH_SEARCH02_STRFINDU_EMPTY_5_OBS_result1=[702]",
+        "ZZBATCH_SEARCH02_STRFINDU_EMPTY_5_OBS_results=[AUTO_SENT]",
+        "ZZBATCH_SEARCH02_STRFINDU_EMPTY_5_END"
+      ],
+      "comparison": "byte_identical",
+      "pyemuera_3_0_0_refs": [
+        {
+          "path": "evidence/strfindu-singletons-historical/SEARCH02_STRFINDU_EMPTY_5/py/stdout.bin",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+        },
+        {
+          "path": "evidence/strfindu-singletons-historical/SEARCH02_STRFINDU_EMPTY_5/py/stderr.bin",
+          "sha256": "3b1b27140b62d45aefe615d173778e7a43d2fea2d854a528367f50b0ef084499"
+        }
+      ]
+    },
+    "SEARCH02_STRFINDU_EMPTY_NEG1": {
+      "requirement_scope": "REQ1779",
+      "case_marker": "SEARCH02_STRFINDU_EMPTY_NEG1",
+      "batch_target_calls": [
+        [
+          9,
+          "ZZAV0=STRFINDU((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"\",-1)"
+        ]
+      ],
+      "native_refs": [
+        "evidence/strfindu-singletons-historical/SEARCH02_STRFINDU_EMPTY_NEG1/native-01/emuera.log",
+        "evidence/strfindu-singletons-historical/SEARCH02_STRFINDU_EMPTY_NEG1/native-02/emuera.log"
+      ],
+      "native_sha256": "20e6ee13db89b1085daa43a0d40bf0b540c00674d4b1d2e9505c2e6ce5e3cf43",
+      "candidate_log_sha256": "20e6ee13db89b1085daa43a0d40bf0b540c00674d4b1d2e9505c2e6ce5e3cf43",
+      "selected_native_rows": [
+        "ZZBATCH_SEARCH02_STRFINDU_EMPTY_NEG1_BEGIN",
+        "ZZBATCH_SEARCH02_STRFINDU_EMPTY_NEG1_OBS_value=[-1]",
+        "ZZBATCH_SEARCH02_STRFINDU_EMPTY_NEG1_OBS_result0=[701]",
+        "ZZBATCH_SEARCH02_STRFINDU_EMPTY_NEG1_OBS_result1=[702]",
+        "ZZBATCH_SEARCH02_STRFINDU_EMPTY_NEG1_OBS_results=[AUTO_SENT]",
+        "ZZBATCH_SEARCH02_STRFINDU_EMPTY_NEG1_END"
+      ],
+      "comparison": "byte_identical",
+      "pyemuera_3_0_0_refs": [
+        {
+          "path": "evidence/strfindu-singletons-historical/SEARCH02_STRFINDU_EMPTY_NEG1/py/stdout.bin",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+        },
+        {
+          "path": "evidence/strfindu-singletons-historical/SEARCH02_STRFINDU_EMPTY_NEG1/py/stderr.bin",
+          "sha256": "3b1b27140b62d45aefe615d173778e7a43d2fea2d854a528367f50b0ef084499"
+        }
+      ]
+    },
+    "SEARCH02_STRFIND_A_NEG1": {
+      "requirement_scope": "REQ1774",
+      "case_marker": "ZZBATCH_SEARCH02_STRFIND_A_NEG1",
+      "batch_target_calls": [
+        [
+          9,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"A\",-1)"
+        ],
+        [
+          22,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"A\",0)"
+        ],
+        [
+          35,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"A\",5)"
+        ],
+        [
+          48,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"A\",6)"
+        ],
+        [
+          61,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"\",-1)"
+        ],
+        [
+          74,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"\",0)"
+        ],
+        [
+          87,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"\",5)"
+        ],
+        [
+          100,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"\",6)"
+        ]
+      ],
+      "native_refs": [
+        "evidence/search02-strfind-neg1-original-historical/shared/output/native-01/emuera.log",
+        "evidence/search02-strfind-neg1-original-historical/shared/output/native-02/emuera.log"
+      ],
+      "native_sha256": "904b59ddbb00a3a27366353bd97c95b0e44be7f91ce60280a39e9f2a77d14ede",
+      "candidate_log_sha256": "904b59ddbb00a3a27366353bd97c95b0e44be7f91ce60280a39e9f2a77d14ede",
+      "selected_native_rows": [
+        "ZZBATCH_SEARCH02_STRFIND_A_NEG1_BEGIN",
+        "ZZBATCH_SEARCH02_STRFIND_A_NEG1_OBS_value=[0]",
+        "ZZBATCH_SEARCH02_STRFIND_A_NEG1_OBS_result0=[701]",
+        "ZZBATCH_SEARCH02_STRFIND_A_NEG1_OBS_result1=[702]",
+        "ZZBATCH_SEARCH02_STRFIND_A_NEG1_OBS_results=[AUTO_SENT]",
+        "ZZBATCH_SEARCH02_STRFIND_A_NEG1_END"
+      ],
+      "comparison": "byte_identical",
+      "pyemuera_3_0_0_refs": [
+        {
+          "path": "evidence/search02-strfind-neg1-original-historical/shared/output/py/emuera.log",
+          "sha256": "b2bace90beefc0b9e6b8089788968462b0c956ab68db11c60a5dd949b1847130"
+        },
+        {
+          "path": "evidence/search02-strfind-neg1-original-historical/shared/output/py/verified.stdout.bin",
+          "sha256": "ceb6fab892e6aaa2f1eabb2f97fc2a2958c5df2e73cece819dc43db740263a6f"
+        },
+        {
+          "path": "evidence/search02-strfind-neg1-original-historical/shared/output/py/verified.stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      ]
+    },
+    "SEARCH02_STRFIND_EMPTY_5": {
+      "requirement_scope": "REQ1774",
+      "case_marker": "ZZBATCH_SEARCH02_STRFIND_EMPTY_5",
+      "batch_target_calls": [
+        [
+          9,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"A\",-1)"
+        ],
+        [
+          22,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"A\",0)"
+        ],
+        [
+          35,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"A\",5)"
+        ],
+        [
+          48,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"A\",6)"
+        ],
+        [
+          61,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"\",-1)"
+        ],
+        [
+          74,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"\",0)"
+        ],
+        [
+          87,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"\",5)"
+        ],
+        [
+          100,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"\",6)"
+        ]
+      ],
+      "native_refs": [
+        "evidence/search02-strfind-neg1-original-historical/shared/output/native-01/emuera.log",
+        "evidence/search02-strfind-neg1-original-historical/shared/output/native-02/emuera.log"
+      ],
+      "native_sha256": "904b59ddbb00a3a27366353bd97c95b0e44be7f91ce60280a39e9f2a77d14ede",
+      "candidate_log_sha256": "904b59ddbb00a3a27366353bd97c95b0e44be7f91ce60280a39e9f2a77d14ede",
+      "selected_native_rows": [
+        "ZZBATCH_SEARCH02_STRFIND_EMPTY_5_BEGIN",
+        "ZZBATCH_SEARCH02_STRFIND_EMPTY_5_OBS_value=[-1]",
+        "ZZBATCH_SEARCH02_STRFIND_EMPTY_5_OBS_result0=[701]",
+        "ZZBATCH_SEARCH02_STRFIND_EMPTY_5_OBS_result1=[702]",
+        "ZZBATCH_SEARCH02_STRFIND_EMPTY_5_OBS_results=[AUTO_SENT]",
+        "ZZBATCH_SEARCH02_STRFIND_EMPTY_5_END"
+      ],
+      "comparison": "byte_identical",
+      "pyemuera_3_0_0_refs": [
+        {
+          "path": "evidence/search02-strfind-neg1-original-historical/shared/output/py/emuera.log",
+          "sha256": "b2bace90beefc0b9e6b8089788968462b0c956ab68db11c60a5dd949b1847130"
+        },
+        {
+          "path": "evidence/search02-strfind-neg1-original-historical/shared/output/py/verified.stdout.bin",
+          "sha256": "ceb6fab892e6aaa2f1eabb2f97fc2a2958c5df2e73cece819dc43db740263a6f"
+        },
+        {
+          "path": "evidence/search02-strfind-neg1-original-historical/shared/output/py/verified.stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      ]
+    },
+    "SEARCH02_STRFIND_EMPTY_6": {
+      "requirement_scope": "REQ1774",
+      "case_marker": "ZZBATCH_SEARCH02_STRFIND_EMPTY_6",
+      "batch_target_calls": [
+        [
+          9,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"A\",-1)"
+        ],
+        [
+          22,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"A\",0)"
+        ],
+        [
+          35,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"A\",5)"
+        ],
+        [
+          48,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"A\",6)"
+        ],
+        [
+          61,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"\",-1)"
+        ],
+        [
+          74,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"\",0)"
+        ],
+        [
+          87,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"\",5)"
+        ],
+        [
+          100,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"\",6)"
+        ]
+      ],
+      "native_refs": [
+        "evidence/search02-strfind-neg1-original-historical/shared/output/native-01/emuera.log",
+        "evidence/search02-strfind-neg1-original-historical/shared/output/native-02/emuera.log"
+      ],
+      "native_sha256": "904b59ddbb00a3a27366353bd97c95b0e44be7f91ce60280a39e9f2a77d14ede",
+      "candidate_log_sha256": "904b59ddbb00a3a27366353bd97c95b0e44be7f91ce60280a39e9f2a77d14ede",
+      "selected_native_rows": [
+        "ZZBATCH_SEARCH02_STRFIND_EMPTY_6_BEGIN",
+        "ZZBATCH_SEARCH02_STRFIND_EMPTY_6_OBS_value=[-1]",
+        "ZZBATCH_SEARCH02_STRFIND_EMPTY_6_OBS_result0=[701]",
+        "ZZBATCH_SEARCH02_STRFIND_EMPTY_6_OBS_result1=[702]",
+        "ZZBATCH_SEARCH02_STRFIND_EMPTY_6_OBS_results=[AUTO_SENT]",
+        "ZZBATCH_SEARCH02_STRFIND_EMPTY_6_END"
+      ],
+      "comparison": "byte_identical",
+      "pyemuera_3_0_0_refs": [
+        {
+          "path": "evidence/search02-strfind-neg1-original-historical/shared/output/py/emuera.log",
+          "sha256": "b2bace90beefc0b9e6b8089788968462b0c956ab68db11c60a5dd949b1847130"
+        },
+        {
+          "path": "evidence/search02-strfind-neg1-original-historical/shared/output/py/verified.stdout.bin",
+          "sha256": "ceb6fab892e6aaa2f1eabb2f97fc2a2958c5df2e73cece819dc43db740263a6f"
+        },
+        {
+          "path": "evidence/search02-strfind-neg1-original-historical/shared/output/py/verified.stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      ]
+    },
+    "SEARCH02_STRFIND_EMPTY_NEG1": {
+      "requirement_scope": "REQ1774",
+      "case_marker": "ZZBATCH_SEARCH02_STRFIND_EMPTY_NEG1",
+      "batch_target_calls": [
+        [
+          9,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"A\",-1)"
+        ],
+        [
+          22,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"A\",0)"
+        ],
+        [
+          35,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"A\",5)"
+        ],
+        [
+          48,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"A\",6)"
+        ],
+        [
+          61,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"\",-1)"
+        ],
+        [
+          74,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"\",0)"
+        ],
+        [
+          87,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"\",5)"
+        ],
+        [
+          100,
+          "ZZAV0=STRFIND((RESULT:0 == 701 ? \"AあBA\" # \"BAD_SENT\"),\"\",6)"
+        ]
+      ],
+      "native_refs": [
+        "evidence/search02-strfind-neg1-original-historical/shared/output/native-01/emuera.log",
+        "evidence/search02-strfind-neg1-original-historical/shared/output/native-02/emuera.log"
+      ],
+      "native_sha256": "904b59ddbb00a3a27366353bd97c95b0e44be7f91ce60280a39e9f2a77d14ede",
+      "candidate_log_sha256": "904b59ddbb00a3a27366353bd97c95b0e44be7f91ce60280a39e9f2a77d14ede",
+      "selected_native_rows": [
+        "ZZBATCH_SEARCH02_STRFIND_EMPTY_NEG1_BEGIN",
+        "ZZBATCH_SEARCH02_STRFIND_EMPTY_NEG1_OBS_value=[0]",
+        "ZZBATCH_SEARCH02_STRFIND_EMPTY_NEG1_OBS_result0=[701]",
+        "ZZBATCH_SEARCH02_STRFIND_EMPTY_NEG1_OBS_result1=[702]",
+        "ZZBATCH_SEARCH02_STRFIND_EMPTY_NEG1_OBS_results=[AUTO_SENT]",
+        "ZZBATCH_SEARCH02_STRFIND_EMPTY_NEG1_END"
+      ],
+      "comparison": "byte_identical",
+      "pyemuera_3_0_0_refs": [
+        {
+          "path": "evidence/search02-strfind-neg1-original-historical/shared/output/py/emuera.log",
+          "sha256": "b2bace90beefc0b9e6b8089788968462b0c956ab68db11c60a5dd949b1847130"
+        },
+        {
+          "path": "evidence/search02-strfind-neg1-original-historical/shared/output/py/verified.stdout.bin",
+          "sha256": "ceb6fab892e6aaa2f1eabb2f97fc2a2958c5df2e73cece819dc43db740263a6f"
+        },
+        {
+          "path": "evidence/search02-strfind-neg1-original-historical/shared/output/py/verified.stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      ]
+    },
+    "STRING_METHOD_NEXT_20261116_STRFINDU_A_5": {
+      "requirement_scope": "REQ2554",
+      "case_marker": "STRFINDU_A_5",
+      "batch_target_calls": [
+        [
+          11,
+          "STRFINDU ZZSM0X1(),ZZSM0X2(),ZZSM0X3()"
+        ]
+      ],
+      "native_refs": [
+        "evidence/stringmethod-next-strfind-strfindu-historical/STRFINDU_A_5_stop/outputs/Emuera/native-01/emuera.log",
+        "evidence/stringmethod-next-strfind-strfindu-historical/STRFINDU_A_5_stop/outputs/Emuera/native-02/emuera.log"
+      ],
+      "native_sha256": "bed200f137b539928f1c140c9a0dd922c0b8e2a5737f3eab6d4ab273ed07ccdf",
+      "candidate_log_sha256": "dd0428182755401a93f4d01cf9454aee1a8fbef076ca15c2b95fbcbd6a124c1a",
+      "selected_native_rows": [
+        "BEGIN STRFINDU_A_5_stop",
+        "BEFORE STRFINDU_A_5 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE STRFINDU_A_5 ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRFINDU_A_5 ARG=2 COUNT=2 ORDER=12 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRFINDU_A_5 ARG=3 COUNT=3 ORDER=123 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "AFTER STRFINDU_A_5 R0=-1 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=3 ORDER=123",
+        "DONE STRFINDU_A_5_stop"
+      ],
+      "comparison": "recorded_gui_wrap_offsets_removed",
+      "pyemuera_3_0_0_refs": [
+        {
+          "path": "evidence/stringmethod-next-strfind-strfindu-historical/STRFINDU_A_5_stop/outputs/PyEmuera/stdout.bin",
+          "sha256": "e6dbef2284543dca0cc141da104fa56e658c3842ebec5c95d4ea90b9d493c7d5"
+        },
+        {
+          "path": "evidence/stringmethod-next-strfind-strfindu-historical/STRFINDU_A_5_stop/outputs/PyEmuera/stderr.bin",
+          "sha256": "82ee96c17eba5cf5a7c4a7a74b2a3a78d5467c2d94e0dd61834cb866c84ab5a3"
+        }
+      ]
+    },
+    "STRING_METHOD_NEXT_20261116_STRFINDU_A_NEG1": {
+      "requirement_scope": "REQ2554",
+      "case_marker": "STRFINDU_A_NEG1",
+      "batch_target_calls": [
+        [
+          11,
+          "STRFINDU ZZSM0X1(),ZZSM0X2(),ZZSM0X3()"
+        ]
+      ],
+      "native_refs": [
+        "evidence/stringmethod-next-strfind-strfindu-historical/STRFINDU_A_NEG1_stop/outputs/Emuera/native-01/emuera.log",
+        "evidence/stringmethod-next-strfind-strfindu-historical/STRFINDU_A_NEG1_stop/outputs/Emuera/native-02/emuera.log"
+      ],
+      "native_sha256": "fef52b9c0032acdacb847a25029d88cf606afb5a529b0cec8d136f80b4b36ad1",
+      "candidate_log_sha256": "926c978c16bcb7d5609b5f9c7c8b84d2cedd6dc7cabedec6984c956682efcb87",
+      "selected_native_rows": [
+        "BEGIN STRFINDU_A_NEG1_stop",
+        "BEFORE STRFINDU_A_NEG1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE STRFINDU_A_NEG1 ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRFINDU_A_NEG1 ARG=2 COUNT=2 ORDER=12 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRFINDU_A_NEG1 ARG=3 COUNT=3 ORDER=123 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "AFTER STRFINDU_A_NEG1 R0=-1 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=3 ORDER=123",
+        "DONE STRFINDU_A_NEG1_stop"
+      ],
+      "comparison": "recorded_gui_wrap_offsets_removed",
+      "pyemuera_3_0_0_refs": [
+        {
+          "path": "evidence/stringmethod-next-strfind-strfindu-historical/STRFINDU_A_NEG1_stop/outputs/PyEmuera/stdout.bin",
+          "sha256": "aeacc3da8b11ed52cbb27b710717b1bfc386a84637a8701368195a16d14ed9c4"
+        },
+        {
+          "path": "evidence/stringmethod-next-strfind-strfindu-historical/STRFINDU_A_NEG1_stop/outputs/PyEmuera/stderr.bin",
+          "sha256": "82ee96c17eba5cf5a7c4a7a74b2a3a78d5467c2d94e0dd61834cb866c84ab5a3"
+        }
+      ]
+    },
+    "STRING_METHOD_NEXT_20261116_STRFINDU_EMPTY_4": {
+      "requirement_scope": "REQ2554",
+      "case_marker": "STRFINDU_EMPTY_4",
+      "batch_target_calls": [
+        [
+          11,
+          "STRFINDU ZZSM0X1(),ZZSM0X2(),ZZSM0X3()"
+        ],
+        [
+          22,
+          "STRFINDU ZZSM1X1(),ZZSM1X2(),ZZSM1X3()"
+        ],
+        [
+          33,
+          "STRFINDU ZZSM2X1(),ZZSM2X2(),ZZSM2X3()"
+        ],
+        [
+          44,
+          "STRFINDU ZZSM3X1(),ZZSM3X2(),ZZSM3X3()"
+        ]
+      ],
+      "native_refs": [
+        "evidence/stringmethod-next-strfind-strfindu-historical/STRFINDU_normal/outputs/Emuera/native-01/emuera.log",
+        "evidence/stringmethod-next-strfind-strfindu-historical/STRFINDU_normal/outputs/Emuera/native-02/emuera.log"
+      ],
+      "native_sha256": "0cef1e3611d9ed212b6ed13ac53d966afe882cf0ef811b12f2e90a6a912e8674",
+      "candidate_log_sha256": "78cbe8586cdd074e49fe52ca921aeb9b0d651bc65355888c8e92df3d018acd4c",
+      "selected_native_rows": [
+        "BEFORE STRFINDU_EMPTY_4 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE STRFINDU_EMPTY_4 ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRFINDU_EMPTY_4 ARG=2 COUNT=2 ORDER=12 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRFINDU_EMPTY_4 ARG=3 COUNT=3 ORDER=123 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "AFTER STRFINDU_EMPTY_4 R0=-1 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=3 ORDER=123"
+      ],
+      "comparison": "recorded_gui_wrap_offsets_removed",
+      "pyemuera_3_0_0_refs": [
+        {
+          "path": "evidence/stringmethod-next-strfind-strfindu-historical/STRFINDU_normal/outputs/PyEmuera/stdout.bin",
+          "sha256": "f3a530d9771bc88999cc790cc29b42d4e5476d8d939a806dd6e5fe3ab02863a9"
+        },
+        {
+          "path": "evidence/stringmethod-next-strfind-strfindu-historical/STRFINDU_normal/outputs/PyEmuera/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      ]
+    },
+    "STRING_METHOD_NEXT_20261116_STRFINDU_EMPTY_5": {
+      "requirement_scope": "REQ2554",
+      "case_marker": "STRFINDU_EMPTY_5",
+      "batch_target_calls": [
+        [
+          11,
+          "STRFINDU ZZSM0X1(),ZZSM0X2(),ZZSM0X3()"
+        ]
+      ],
+      "native_refs": [
+        "evidence/stringmethod-next-strfind-strfindu-historical/STRFINDU_EMPTY_5_stop/outputs/Emuera/native-01/emuera.log",
+        "evidence/stringmethod-next-strfind-strfindu-historical/STRFINDU_EMPTY_5_stop/outputs/Emuera/native-02/emuera.log"
+      ],
+      "native_sha256": "77949edab71836c0dac2794596afe58352742d9f3846340f34e8f95fb6aa78df",
+      "candidate_log_sha256": "4643f562995e73ff0cd8270cdebde69fdff15da6ac13509f6ea568c018a4e38d",
+      "selected_native_rows": [
+        "BEGIN STRFINDU_EMPTY_5_stop",
+        "BEFORE STRFINDU_EMPTY_5 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE STRFINDU_EMPTY_5 ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRFINDU_EMPTY_5 ARG=2 COUNT=2 ORDER=12 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRFINDU_EMPTY_5 ARG=3 COUNT=3 ORDER=123 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "AFTER STRFINDU_EMPTY_5 R0=-1 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=3 ORDER=123",
+        "DONE STRFINDU_EMPTY_5_stop"
+      ],
+      "comparison": "recorded_gui_wrap_offsets_removed",
+      "pyemuera_3_0_0_refs": [
+        {
+          "path": "evidence/stringmethod-next-strfind-strfindu-historical/STRFINDU_EMPTY_5_stop/outputs/PyEmuera/stdout.bin",
+          "sha256": "a48a49545fa1e8766325002aa15d927d2fa6f215443a417c101733f744809b1a"
+        },
+        {
+          "path": "evidence/stringmethod-next-strfind-strfindu-historical/STRFINDU_EMPTY_5_stop/outputs/PyEmuera/stderr.bin",
+          "sha256": "82ee96c17eba5cf5a7c4a7a74b2a3a78d5467c2d94e0dd61834cb866c84ab5a3"
+        }
+      ]
+    },
+    "STRING_METHOD_NEXT_20261116_STRFINDU_EMPTY_NEG1": {
+      "requirement_scope": "REQ2554",
+      "case_marker": "STRFINDU_EMPTY_NEG1",
+      "batch_target_calls": [
+        [
+          11,
+          "STRFINDU ZZSM0X1(),ZZSM0X2(),ZZSM0X3()"
+        ]
+      ],
+      "native_refs": [
+        "evidence/stringmethod-next-strfind-strfindu-historical/STRFINDU_EMPTY_NEG1_stop/outputs/Emuera/native-01/emuera.log",
+        "evidence/stringmethod-next-strfind-strfindu-historical/STRFINDU_EMPTY_NEG1_stop/outputs/Emuera/native-02/emuera.log"
+      ],
+      "native_sha256": "318088fc1e343fc0c8dda089364fec07624011d48f08b9616f5b17513c884376",
+      "candidate_log_sha256": "0e027e65c5df8c2e69fb365f267e72fa93268d57120299993fee9d1159095fb9",
+      "selected_native_rows": [
+        "BEGIN STRFINDU_EMPTY_NEG1_stop",
+        "BEFORE STRFINDU_EMPTY_NEG1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE STRFINDU_EMPTY_NEG1 ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRFINDU_EMPTY_NEG1 ARG=2 COUNT=2 ORDER=12 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRFINDU_EMPTY_NEG1 ARG=3 COUNT=3 ORDER=123 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "AFTER STRFINDU_EMPTY_NEG1 R0=-1 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=3 ORDER=123",
+        "DONE STRFINDU_EMPTY_NEG1_stop"
+      ],
+      "comparison": "recorded_gui_wrap_offsets_removed",
+      "pyemuera_3_0_0_refs": [
+        {
+          "path": "evidence/stringmethod-next-strfind-strfindu-historical/STRFINDU_EMPTY_NEG1_stop/outputs/PyEmuera/stdout.bin",
+          "sha256": "1b8aed730231f6e2e2d1af1c4944bf45bd23ebce1bdf769b545c2bb05dccf177"
+        },
+        {
+          "path": "evidence/stringmethod-next-strfind-strfindu-historical/STRFINDU_EMPTY_NEG1_stop/outputs/PyEmuera/stderr.bin",
+          "sha256": "82ee96c17eba5cf5a7c4a7a74b2a3a78d5467c2d94e0dd61834cb866c84ab5a3"
+        }
+      ]
+    },
+    "STRING_METHOD_NEXT_20261116_STRFIND_A_NEG1": {
+      "requirement_scope": "REQ2549",
+      "case_marker": "STRFIND_A_NEG1",
+      "batch_target_calls": [
+        [
+          11,
+          "STRFIND ZZSM0X1(),ZZSM0X2(),ZZSM0X3()"
+        ],
+        [
+          22,
+          "STRFIND ZZSM1X1(),ZZSM1X2(),ZZSM1X3()"
+        ],
+        [
+          33,
+          "STRFIND ZZSM2X1(),ZZSM2X2(),ZZSM2X3()"
+        ],
+        [
+          44,
+          "STRFIND ZZSM3X1(),ZZSM3X2(),ZZSM3X3()"
+        ],
+        [
+          55,
+          "STRFIND ZZSM4X1(),ZZSM4X2(),ZZSM4X3()"
+        ],
+        [
+          66,
+          "STRFIND ZZSM5X1(),ZZSM5X2(),ZZSM5X3()"
+        ],
+        [
+          77,
+          "STRFIND ZZSM6X1(),ZZSM6X2(),ZZSM6X3()"
+        ],
+        [
+          88,
+          "STRFIND ZZSM7X1(),ZZSM7X2(),ZZSM7X3()"
+        ]
+      ],
+      "native_refs": [
+        "evidence/stringmethod-next-strfind-strfindu-historical/STRFIND_normal/outputs/Emuera/native-01/emuera.log",
+        "evidence/stringmethod-next-strfind-strfindu-historical/STRFIND_normal/outputs/Emuera/native-02/emuera.log"
+      ],
+      "native_sha256": "09686bc6c0a6bb308296b67799801ade9afa3dc6f20eb0f191fe55932b252e2e",
+      "candidate_log_sha256": "90119b31b12dc3b0d118189003554aaf1c6bfa4df55ca4e088c44e53b8d16309",
+      "selected_native_rows": [
+        "BEFORE STRFIND_A_NEG1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE STRFIND_A_NEG1 ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRFIND_A_NEG1 ARG=2 COUNT=2 ORDER=12 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRFIND_A_NEG1 ARG=3 COUNT=3 ORDER=123 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "AFTER STRFIND_A_NEG1 R0=0 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=3 ORDER=123"
+      ],
+      "comparison": "recorded_gui_wrap_offsets_removed",
+      "pyemuera_3_0_0_refs": [
+        {
+          "path": "evidence/stringmethod-next-strfind-strfindu-historical/STRFIND_normal/outputs/PyEmuera/stdout.bin",
+          "sha256": "24497fc79db00ca6a68f58c2a8e08313ad92f861de86c189e82e2f9cca6df68c"
+        },
+        {
+          "path": "evidence/stringmethod-next-strfind-strfindu-historical/STRFIND_normal/outputs/PyEmuera/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      ]
+    },
+    "STRING_METHOD_NEXT_20261116_STRFIND_EMPTY_5": {
+      "requirement_scope": "REQ2549",
+      "case_marker": "STRFIND_EMPTY_5",
+      "batch_target_calls": [
+        [
+          11,
+          "STRFIND ZZSM0X1(),ZZSM0X2(),ZZSM0X3()"
+        ],
+        [
+          22,
+          "STRFIND ZZSM1X1(),ZZSM1X2(),ZZSM1X3()"
+        ],
+        [
+          33,
+          "STRFIND ZZSM2X1(),ZZSM2X2(),ZZSM2X3()"
+        ],
+        [
+          44,
+          "STRFIND ZZSM3X1(),ZZSM3X2(),ZZSM3X3()"
+        ],
+        [
+          55,
+          "STRFIND ZZSM4X1(),ZZSM4X2(),ZZSM4X3()"
+        ],
+        [
+          66,
+          "STRFIND ZZSM5X1(),ZZSM5X2(),ZZSM5X3()"
+        ],
+        [
+          77,
+          "STRFIND ZZSM6X1(),ZZSM6X2(),ZZSM6X3()"
+        ],
+        [
+          88,
+          "STRFIND ZZSM7X1(),ZZSM7X2(),ZZSM7X3()"
+        ]
+      ],
+      "native_refs": [
+        "evidence/stringmethod-next-strfind-strfindu-historical/STRFIND_normal/outputs/Emuera/native-01/emuera.log",
+        "evidence/stringmethod-next-strfind-strfindu-historical/STRFIND_normal/outputs/Emuera/native-02/emuera.log"
+      ],
+      "native_sha256": "09686bc6c0a6bb308296b67799801ade9afa3dc6f20eb0f191fe55932b252e2e",
+      "candidate_log_sha256": "90119b31b12dc3b0d118189003554aaf1c6bfa4df55ca4e088c44e53b8d16309",
+      "selected_native_rows": [
+        "BEFORE STRFIND_EMPTY_5 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE STRFIND_EMPTY_5 ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRFIND_EMPTY_5 ARG=2 COUNT=2 ORDER=12 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRFIND_EMPTY_5 ARG=3 COUNT=3 ORDER=123 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "AFTER STRFIND_EMPTY_5 R0=-1 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=3 ORDER=123"
+      ],
+      "comparison": "recorded_gui_wrap_offsets_removed",
+      "pyemuera_3_0_0_refs": [
+        {
+          "path": "evidence/stringmethod-next-strfind-strfindu-historical/STRFIND_normal/outputs/PyEmuera/stdout.bin",
+          "sha256": "24497fc79db00ca6a68f58c2a8e08313ad92f861de86c189e82e2f9cca6df68c"
+        },
+        {
+          "path": "evidence/stringmethod-next-strfind-strfindu-historical/STRFIND_normal/outputs/PyEmuera/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      ]
+    },
+    "STRING_METHOD_NEXT_20261116_STRFIND_EMPTY_6": {
+      "requirement_scope": "REQ2549",
+      "case_marker": "STRFIND_EMPTY_6",
+      "batch_target_calls": [
+        [
+          11,
+          "STRFIND ZZSM0X1(),ZZSM0X2(),ZZSM0X3()"
+        ],
+        [
+          22,
+          "STRFIND ZZSM1X1(),ZZSM1X2(),ZZSM1X3()"
+        ],
+        [
+          33,
+          "STRFIND ZZSM2X1(),ZZSM2X2(),ZZSM2X3()"
+        ],
+        [
+          44,
+          "STRFIND ZZSM3X1(),ZZSM3X2(),ZZSM3X3()"
+        ],
+        [
+          55,
+          "STRFIND ZZSM4X1(),ZZSM4X2(),ZZSM4X3()"
+        ],
+        [
+          66,
+          "STRFIND ZZSM5X1(),ZZSM5X2(),ZZSM5X3()"
+        ],
+        [
+          77,
+          "STRFIND ZZSM6X1(),ZZSM6X2(),ZZSM6X3()"
+        ],
+        [
+          88,
+          "STRFIND ZZSM7X1(),ZZSM7X2(),ZZSM7X3()"
+        ]
+      ],
+      "native_refs": [
+        "evidence/stringmethod-next-strfind-strfindu-historical/STRFIND_normal/outputs/Emuera/native-01/emuera.log",
+        "evidence/stringmethod-next-strfind-strfindu-historical/STRFIND_normal/outputs/Emuera/native-02/emuera.log"
+      ],
+      "native_sha256": "09686bc6c0a6bb308296b67799801ade9afa3dc6f20eb0f191fe55932b252e2e",
+      "candidate_log_sha256": "90119b31b12dc3b0d118189003554aaf1c6bfa4df55ca4e088c44e53b8d16309",
+      "selected_native_rows": [
+        "BEFORE STRFIND_EMPTY_6 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE STRFIND_EMPTY_6 ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRFIND_EMPTY_6 ARG=2 COUNT=2 ORDER=12 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRFIND_EMPTY_6 ARG=3 COUNT=3 ORDER=123 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "AFTER STRFIND_EMPTY_6 R0=-1 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=3 ORDER=123"
+      ],
+      "comparison": "recorded_gui_wrap_offsets_removed",
+      "pyemuera_3_0_0_refs": [
+        {
+          "path": "evidence/stringmethod-next-strfind-strfindu-historical/STRFIND_normal/outputs/PyEmuera/stdout.bin",
+          "sha256": "24497fc79db00ca6a68f58c2a8e08313ad92f861de86c189e82e2f9cca6df68c"
+        },
+        {
+          "path": "evidence/stringmethod-next-strfind-strfindu-historical/STRFIND_normal/outputs/PyEmuera/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      ]
+    },
+    "STRING_METHOD_NEXT_20261116_STRFIND_EMPTY_NEG1": {
+      "requirement_scope": "REQ2549",
+      "case_marker": "STRFIND_EMPTY_NEG1",
+      "batch_target_calls": [
+        [
+          11,
+          "STRFIND ZZSM0X1(),ZZSM0X2(),ZZSM0X3()"
+        ],
+        [
+          22,
+          "STRFIND ZZSM1X1(),ZZSM1X2(),ZZSM1X3()"
+        ],
+        [
+          33,
+          "STRFIND ZZSM2X1(),ZZSM2X2(),ZZSM2X3()"
+        ],
+        [
+          44,
+          "STRFIND ZZSM3X1(),ZZSM3X2(),ZZSM3X3()"
+        ],
+        [
+          55,
+          "STRFIND ZZSM4X1(),ZZSM4X2(),ZZSM4X3()"
+        ],
+        [
+          66,
+          "STRFIND ZZSM5X1(),ZZSM5X2(),ZZSM5X3()"
+        ],
+        [
+          77,
+          "STRFIND ZZSM6X1(),ZZSM6X2(),ZZSM6X3()"
+        ],
+        [
+          88,
+          "STRFIND ZZSM7X1(),ZZSM7X2(),ZZSM7X3()"
+        ]
+      ],
+      "native_refs": [
+        "evidence/stringmethod-next-strfind-strfindu-historical/STRFIND_normal/outputs/Emuera/native-01/emuera.log",
+        "evidence/stringmethod-next-strfind-strfindu-historical/STRFIND_normal/outputs/Emuera/native-02/emuera.log"
+      ],
+      "native_sha256": "09686bc6c0a6bb308296b67799801ade9afa3dc6f20eb0f191fe55932b252e2e",
+      "candidate_log_sha256": "90119b31b12dc3b0d118189003554aaf1c6bfa4df55ca4e088c44e53b8d16309",
+      "selected_native_rows": [
+        "BEFORE STRFIND_EMPTY_NEG1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE STRFIND_EMPTY_NEG1 ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRFIND_EMPTY_NEG1 ARG=2 COUNT=2 ORDER=12 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRFIND_EMPTY_NEG1 ARG=3 COUNT=3 ORDER=123 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "AFTER STRFIND_EMPTY_NEG1 R0=0 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=3 ORDER=123"
+      ],
+      "comparison": "recorded_gui_wrap_offsets_removed",
+      "pyemuera_3_0_0_refs": [
+        {
+          "path": "evidence/stringmethod-next-strfind-strfindu-historical/STRFIND_normal/outputs/PyEmuera/stdout.bin",
+          "sha256": "24497fc79db00ca6a68f58c2a8e08313ad92f861de86c189e82e2f9cca6df68c"
+        },
+        {
+          "path": "evidence/stringmethod-next-strfind-strfindu-historical/STRFIND_normal/outputs/PyEmuera/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      ]
+    }
+  }
+}

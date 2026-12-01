@@ -1,0 +1,48 @@
+{
+  "source": "command-coverage-20261111/evidence/forcekana-minimal-20261113-213",
+  "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+  "baseline_pyz": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+  "candidate_pyz": "0f25919b382cf1f1fd905c2d262319101eb87bfb6a46d6a7fd58502eccb4efdc",
+  "native_natural_exit": "unobserved",
+  "files": {
+    "sequence.ERB": "03e067842a37e65ee07c399fd54e392124b527de28614135ad4727c68c34d841",
+    "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "sequence.native.log": "2a14b9161b6d7b9a4757e5254b22beaee69ca6464fd490efcdc75541e3916586",
+    "sequence.3.0.0.log": "7ffbc05ff2f9518510293b3d8de6f8202ac89f6393d02a996092fb4a20609ec1",
+    "standalone.ERB": "8e4bf2467054a97a057fc2e690e6fd333c0a21383fb9c6a147823ef0ca87a2cd",
+    "standalone.native.log": "2612c949c632898f611b9d44a6ca9bba1e4786e14370e39de578b26fe5eba29a",
+    "standalone.3.0.0.log": "e084d6014b15547ab2f98a810c8f9063af6ca263b5bd74723a44957ccaf7baaf"
+  },
+  "cases": [
+    {
+      "case_id": "KANALITERAL213_K213_1",
+      "stage": "sequence",
+      "marker": "K213_1",
+      "implementation_commit": "4b6e0ea48e3118771bdadf4504d28ffe27430caa"
+    },
+    {
+      "case_id": "KANALITERAL213_K213_4",
+      "stage": "sequence",
+      "marker": "K213_4",
+      "implementation_commit": "4b6e0ea48e3118771bdadf4504d28ffe27430caa"
+    },
+    {
+      "case_id": "KANALITERAL213_K213_7",
+      "stage": "sequence",
+      "marker": "K213_7",
+      "implementation_commit": "4b6e0ea48e3118771bdadf4504d28ffe27430caa"
+    },
+    {
+      "case_id": "KANALITERAL213_K213_8",
+      "stage": "sequence",
+      "marker": "K213_8",
+      "implementation_commit": "13b5f28046e5255005f32cc2190b6fe0b13a6aea"
+    },
+    {
+      "case_id": "KANALITERAL213_STANDALONE",
+      "stage": "standalone",
+      "marker": null,
+      "implementation_commit": "4b6e0ea48e3118771bdadf4504d28ffe27430caa"
+    }
+  ]
+}

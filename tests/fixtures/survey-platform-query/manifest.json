@@ -1,0 +1,286 @@
+{
+  "scenario_register_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+  "survey_case_audit_sha256": "a40a61af36d638acfbbbf2c33b8f8079f272ee16521c2e0944f3e3dc02d4c176",
+  "cases": {
+    "UIQUERY237_getkey_method_normal": {
+      "files": {
+        "emuera.config": {
+          "path": "evidence/platform-input-16-20261117/assets/C04/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "config",
+          "source": "discovery:platform_input_16:/cases/3"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/platform-input-16-20261117/assets/C04/native-01/fixture.erb",
+          "sha256": "cc677a54d272aeaedd91a30ea61a5d5ca4c62c226d4f2d4fb053d4a1235bcedc",
+          "role": "fixture",
+          "source": "discovery:platform_input_16:/cases/3"
+        },
+        "native-01.log": {
+          "path": "evidence/platform-input-16-20261117/assets/C04/native-01/native-history.bin",
+          "sha256": "df5b2fa5fc395c4707b1e5592dd6b23bca793043f1e9f6273ae87a5230b81f4b",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "native-02.log": {
+          "path": "evidence/platform-input-16-20261117/assets/C04/native-02/native-history.bin",
+          "sha256": "df5b2fa5fc395c4707b1e5592dd6b23bca793043f1e9f6273ae87a5230b81f4b",
+          "role": "raw",
+          "source": "discovery:platform_input_16:/cases/3"
+        }
+      },
+      "pointer_query": false,
+      "line": 8,
+      "observations": [
+        [
+          "OBS237 S=1 V=0 A=0 R=0",
+          "OBS237 S=2 V=0 A=0 R=0"
+        ],
+        [
+          "OBS237 S=1 V=0 A=0 R=0",
+          "OBS237 S=2 V=0 A=0 R=0"
+        ]
+      ]
+    },
+    "UIQUERY237_getkeytriggered_method_normal": {
+      "files": {
+        "emuera.config": {
+          "path": "evidence/platform-input-16-20261117/assets/C06/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "config",
+          "source": "discovery:platform_input_16:/cases/5"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/platform-input-16-20261117/assets/C06/native-01/fixture.erb",
+          "sha256": "c670acc2410ebeadc8ce410c3535abec591ccee6974e4387b85f03a6a6ac9f67",
+          "role": "fixture",
+          "source": "discovery:platform_input_16:/cases/5"
+        },
+        "native-01.log": {
+          "path": "evidence/platform-input-16-20261117/assets/C06/native-01/native-history.bin",
+          "sha256": "a083b9cff97d907a3a99e2a2c59dc4c5dc06db7d254db49ec8dd7206af18b35c",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "native-02.log": {
+          "path": "evidence/platform-input-16-20261117/assets/C06/native-02/native-history.bin",
+          "sha256": "a083b9cff97d907a3a99e2a2c59dc4c5dc06db7d254db49ec8dd7206af18b35c",
+          "role": "raw",
+          "source": "discovery:platform_input_16:/cases/5"
+        }
+      },
+      "pointer_query": false,
+      "line": 8,
+      "observations": [
+        [
+          "OBS237 S=1 V=0 A=0 R=0",
+          "OBS237 S=2 V=0 A=0 R=0"
+        ],
+        [
+          "OBS237 S=1 V=0 A=0 R=0",
+          "OBS237 S=2 V=0 A=0 R=0"
+        ]
+      ]
+    },
+    "UIQUERY237_mousex_expr_normal": {
+      "files": {
+        "emuera.config": {
+          "path": "evidence/platform-input-16-20261117/assets/C07/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "config",
+          "source": "discovery:platform_input_16:/cases/6"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/platform-input-16-20261117/assets/C07/native-01/fixture.erb",
+          "sha256": "64f2d7b926313fcd717fce253f5709a1f2957dd6f696b29991ca5a4fa36a3de6",
+          "role": "fixture",
+          "source": "discovery:platform_input_16:/cases/6"
+        },
+        "native-01.log": {
+          "path": "evidence/platform-input-16-20261117/assets/C07/native-01/native-history.bin",
+          "sha256": "c2f476859522543488bf7d1e34c7c36c24a9a17dbbc998e93183e997cdf268a4",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "native-02.log": {
+          "path": "evidence/platform-input-16-20261117/assets/C07/native-02/native-history.bin",
+          "sha256": "fcb7b21507eb5410536c64985f11cbaa1b7e8c12802b80a49e06dad5ae9361b5",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        }
+      },
+      "pointer_query": true,
+      "line": 8,
+      "observations": [
+        [
+          "OBS237 S=1 V=-294 A=0 R=701",
+          "OBS237 S=2 V=-294 A=0 R=701"
+        ],
+        [
+          "OBS237 S=1 V=-60 A=0 R=701",
+          "OBS237 S=2 V=-60 A=0 R=701"
+        ]
+      ]
+    },
+    "UIQUERY237_mousex_method_normal": {
+      "files": {
+        "emuera.config": {
+          "path": "evidence/platform-input-16-20261117/assets/C08/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "config",
+          "source": "discovery:platform_input_16:/cases/7"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/platform-input-16-20261117/assets/C08/native-01/fixture.erb",
+          "sha256": "50a032710a8717bf05f1555f3a04d7f6bc448882940fdd9b5a7b51df2efbd00a",
+          "role": "fixture",
+          "source": "discovery:platform_input_16:/cases/7"
+        },
+        "native-01.log": {
+          "path": "evidence/platform-input-16-20261117/assets/C08/native-01/native-history.bin",
+          "sha256": "eba46b3a9477e3389083faf0d1bdd772e722b86e4a3fc61c1b825991fb4ae6fc",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "native-02.log": {
+          "path": "evidence/platform-input-16-20261117/assets/C08/native-02/native-history.bin",
+          "sha256": "735fc844cd65e63a98708562db572d5be6def2466b8dd275c578aab14dec5b37",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        }
+      },
+      "pointer_query": true,
+      "line": 8,
+      "observations": [
+        [
+          "OBS237 S=1 V=-164 A=0 R=-164",
+          "OBS237 S=2 V=-164 A=0 R=-164"
+        ],
+        [
+          "OBS237 S=1 V=-242 A=0 R=-242",
+          "OBS237 S=2 V=-242 A=0 R=-242"
+        ]
+      ]
+    },
+    "UIQUERY237_mousey_expr_normal": {
+      "files": {
+        "emuera.config": {
+          "path": "evidence/platform-input-16-20261117/assets/C09/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "config",
+          "source": "discovery:platform_input_16:/cases/8"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/platform-input-16-20261117/assets/C09/native-01/fixture.erb",
+          "sha256": "4d27ecd6bacaa2e532d4a107595e15b9acbc6722ea8bd2322d1c91ef505ed04e",
+          "role": "fixture",
+          "source": "discovery:platform_input_16:/cases/8"
+        },
+        "native-01.log": {
+          "path": "evidence/platform-input-16-20261117/assets/C09/native-01/native-history.bin",
+          "sha256": "70945315d5cc8aa759e12ef10524a6b6c7e064f2f8f1c16ec9aea15163babe03",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "native-02.log": {
+          "path": "evidence/platform-input-16-20261117/assets/C09/native-02/native-history.bin",
+          "sha256": "796cc5f112facae16aa4119554c2388f7a84844fa30f8c005b5105d9c33a4516",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        }
+      },
+      "pointer_query": true,
+      "line": 8,
+      "observations": [
+        [
+          "OBS237 S=1 V=-828 A=0 R=701",
+          "OBS237 S=2 V=-828 A=0 R=701"
+        ],
+        [
+          "OBS237 S=1 V=-568 A=0 R=701",
+          "OBS237 S=2 V=-568 A=0 R=701"
+        ]
+      ]
+    },
+    "UIQUERY237_mousey_method_normal": {
+      "files": {
+        "emuera.config": {
+          "path": "evidence/platform-input-16-20261117/assets/C10/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "config",
+          "source": "discovery:platform_input_16:/cases/9"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/platform-input-16-20261117/assets/C10/native-01/fixture.erb",
+          "sha256": "bec9e126f6883bae758dd1b42a1fdd162a1369a973bbbd7e4e722667ddd6cff0",
+          "role": "fixture",
+          "source": "discovery:platform_input_16:/cases/9"
+        },
+        "native-01.log": {
+          "path": "evidence/platform-input-16-20261117/assets/C10/native-01/native-history.bin",
+          "sha256": "79a0bae7a9764e2eaf7f62c735beff458229807c5fade7087df63e9b56548837",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "native-02.log": {
+          "path": "evidence/platform-input-16-20261117/assets/C10/native-02/native-history.bin",
+          "sha256": "74730ea49877fa842087a91a37793d809b70ca5d46231aadff1cb6fce688f41a",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        }
+      },
+      "pointer_query": true,
+      "line": 8,
+      "observations": [
+        [
+          "OBS237 S=1 V=-620 A=0 R=-620",
+          "OBS237 S=2 V=-620 A=0 R=-620"
+        ],
+        [
+          "OBS237 S=1 V=-672 A=0 R=-672",
+          "OBS237 S=2 V=-672 A=0 R=-672"
+        ]
+      ]
+    },
+    "UIQUERY237_isactive_method_normal": {
+      "files": {
+        "emuera.config": {
+          "path": "evidence/platform-input-16-20261117/assets/C12/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "config",
+          "source": "discovery:platform_input_16:/cases/11"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/platform-input-16-20261117/assets/C12/native-01/fixture.erb",
+          "sha256": "3bfee4842ec6f4cb60668e41fa9a306135f90535a12912c966b4ebeda4395b31",
+          "role": "fixture",
+          "source": "discovery:platform_input_16:/cases/11"
+        },
+        "native-01.log": {
+          "path": "evidence/platform-input-16-20261117/assets/C12/native-01/native-history.bin",
+          "sha256": "4c5a06f0694d5d1c1528dfcb059d3d58dc5f7e5e8bf9df1ba2261848ea3b0d34",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "native-02.log": {
+          "path": "evidence/platform-input-16-20261117/assets/C12/native-02/native-history.bin",
+          "sha256": "4c5a06f0694d5d1c1528dfcb059d3d58dc5f7e5e8bf9df1ba2261848ea3b0d34",
+          "role": "raw",
+          "source": "discovery:platform_input_16:/cases/11"
+        }
+      },
+      "pointer_query": false,
+      "line": 8,
+      "observations": [
+        [
+          "OBS237 S=1 V=0 A=0 R=0",
+          "OBS237 S=2 V=0 A=0 R=0"
+        ],
+        [
+          "OBS237 S=1 V=0 A=0 R=0",
+          "OBS237 S=2 V=0 A=0 R=0"
+        ]
+      ]
+    }
+  }
+}

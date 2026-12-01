@@ -28,6 +28,7 @@ class Variable:
     values: dict[tuple[int, ...], int | str] = field(default_factory=dict)
 
     write_observer: object = field(default=None, repr=False, compare=False)
+    script_declared: bool = field(default=False, kw_only=True, repr=False, compare=False)
 
     def __post_init__(self):
         if self.string and self.default == 0:
@@ -289,6 +290,10 @@ CHAR_KEYS = {
     'フラグ': 'CFLAG',
     '汚れ': 'STAIN',
 }
+_NATIVE_CHARACTER_ARRAY_FIELDS = frozenset(
+    {'ABL', 'BASE', 'CSTR', 'CFLAG', 'EQUIP', 'EXP', 'JUEL', 'MARK', 'TALENT', 'RELATION'}
+)
+_NATIVE_NAMED_CHARACTER_ARRAY_FIELDS = _NATIVE_CHARACTER_ARRAY_FIELDS - {'RELATION'}
 
 # Built-ins whose VariableCode carries __CAN_FORBID__ in Emuera 1824.
 # VariableSize.csv uses a negative first dimension to mark these unavailable.
@@ -501,6 +506,7 @@ class GameData:
         self.analysis_mode = analysis_mode
         self.variables: dict[str, Variable] = {}
         self.symbols: dict[str, dict[str, int]] = {}
+        self._keyword_numbers: dict[str, dict[str, int]] = {}
         self.csv_rows: dict[str, list[list[str]]] = {}
         self.item_name_definitions: set[int] = set()
         self.templates: dict[int, list[list[str]]] = {}
@@ -644,6 +650,7 @@ class GameData:
         )
         size_rows = []
         replace_texts = []
+        character_csv_records: list[list[tuple[list[str], str, Location]]] = []
         from .startup import replace_enabled
 
         for p in paths:
@@ -654,6 +661,7 @@ class GameData:
             ):
                 continue
             csv_text = self._read(p)
+            key = p.stem.upper()
             if p.stem.upper() == '_REPLACE':
                 replace_texts.append((p.relative_to(self.root).as_posix(), csv_text))
             if p.stem.upper() == 'VARIABLESIZE':
@@ -666,12 +674,25 @@ class GameData:
                                 source,
                             )
                         )
-            rows = [
-                line.lstrip(' \t\u3000').split(',')
-                for line in source_lines(csv_text)
-                if line.strip() and not line.lstrip().startswith(';')
-            ]
-            key = p.stem.upper()
+            rows = []
+            character_file_records = []
+            for line_number, source in enumerate(source_lines(csv_text), 1):
+                if not source.strip() or source.lstrip().startswith(';'):
+                    continue
+                tokens = source.lstrip(' \t\u3000').split(',')
+                rows.append(tokens)
+                if key.startswith('CHARA'):
+                    character_file_records.append(
+                        (
+                            tokens.copy(),
+                            source,
+                            Location(
+                                p.relative_to(self.root).as_posix(), line_number
+                            ),
+                        )
+                    )
+            if key.startswith('CHARA'):
+                character_csv_records.append(character_file_records)
             if key != 'GAMEBASE':
                 rows = [[c.strip() for c in row] for row in rows]
             if key in self.csv_rows:
@@ -846,6 +867,14 @@ class GameData:
                             'ITEMPRICE', var.dims, readonly=True, forbidden=disabled
                         )
                     self.variables['ITEMPRICE'].set((index,), int(row[2]), True)
+            if var.string and key != 'STR':
+                # ConstantData.LoadData reverses the completed name array in
+                # ascending index order. Dictionary string keys preserve case.
+                numbers = {}
+                for (index,), label in sorted(var.values.items()):
+                    if label:
+                        numbers.setdefault(label, index)
+                self._keyword_numbers[key] = numbers
         if 'ITEMPRICE' not in self.variables:
             disabled = self.sizes.get('ITEMPRICE') == (-1,)
             self.variables['ITEMPRICE'] = Variable(
@@ -878,6 +907,8 @@ class GameData:
                     forbidden=disabled,
                 )
         self._freeze_template_callnames()
+        for records in character_csv_records:
+            self._warn_duplicate_character_indices(records)
 
     def _remember_csv_character(self, filename, rows):
         """Keep native file-number lookup separate from existing NO/SP tables.
@@ -904,6 +935,53 @@ class GameData:
             match = re.match(r'CHARA(\d+)', filename)
             csv_no = int(match.group(1)) if match else 0
             self._templates_by_csv_number.append((csv_no, number, accepted))
+
+    def _warn_duplicate_character_indices(self, records):
+        """Warn once per repeated character-array index, as native load does.
+
+        The source tokens and row text mirror ConstantData's split tokens and
+        ScriptPosition.RowLine. Named indices use the native case-sensitive
+        name table lookup; unknown names are ignored without raising.
+        """
+        seen: set[tuple[str, int]] = set()
+        try:
+            display_level = int(self.config.get('表示する最低警告レベル', '1'))
+        except (TypeError, ValueError):
+            display_level = 1
+        for tokens, source, location in records:
+            if len(tokens) < 2:
+                continue
+            field_name = tokens[0].upper()
+            key = CHAR_KEYS.get(field_name, field_name)
+            if key not in _NATIVE_CHARACTER_ARRAY_FIELDS:
+                continue
+            variable = self.variables.get(key)
+            if variable is None or not variable.character or not variable.dims:
+                continue
+            numeric, index = character_csv_integer(tokens[1].rstrip())
+            if not numeric:
+                if key not in _NATIVE_NAMED_CHARACTER_ARRAY_FIELDS:
+                    continue
+                name_table = self._keyword_numbers.get(
+                    self._symbol_table_name(key, -1), {}
+                )
+                index = name_table.get(tokens[1], -1)
+            if (
+                variable.forbidden
+                or index < 0
+                or index >= variable.dims[0]
+            ):
+                continue
+            identity = (key, index)
+            if identity in seen and display_level <= 1:
+                self.warnings.append(
+                    f'警告Lv1:{Path(location.path).name}:'
+                    f'{location.line}行目:'
+                    f'{field_name}の{index}番目の要素は既に定義されています'
+                    f'(上書きします)\n{source}'
+                )
+                continue
+            seen.add(identity)
 
     def _freeze_template_callnames(self) -> None:
         """Resolve final scalar rows once, as native loadCharacterData does.
@@ -989,15 +1067,18 @@ class GameData:
         self.sizes['ITEMNAME'] = (n,) if n > 0 else (-1,)
         self.sizes['ITEMPRICE'] = self.sizes['ITEMNAME']
 
-    def index_of(self, name: str, key: str, axis: int = -1) -> int:
+    @staticmethod
+    def _symbol_table_name(name: str, axis: int) -> str:
         name = name.upper().split('@')[0]
         if name == 'CDFLAG':
             name = 'CDFLAG1' if axis == 1 else 'CDFLAG2'
         if name.endswith('NAME') and name != 'STRNAME':
             name = name[:-4]
         name = CSV_ALIASES.get(name, name)
-        if name == 'STR':
-            name = 'STRNAME'
+        return 'STRNAME' if name == 'STR' else name
+
+    def index_of(self, name: str, key: str, axis: int = -1) -> int:
+        name = self._symbol_table_name(name, axis)
         try:
             return self.symbols[name][key.upper()]
         except KeyError as e:
@@ -1024,10 +1105,8 @@ class GameData:
                     if value:
                         table.setdefault(value, number)
             return table.get(key, -1)
-        try:
-            return self.index_of(name, key)
-        except EraError:
-            return -1
+        table = self._keyword_numbers.get(self._symbol_table_name(name, -1))
+        return table.get(key, -1) if table is not None else -1
 
     def template(self, number: int, sp=False):
         table = self.sp_templates if sp and self.use_sp else self.templates

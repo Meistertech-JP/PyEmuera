@@ -1,0 +1,624 @@
+{
+  "survey_sha256": "9a9497c5cff98477e17d068d10e06a97f29f0dd2306650d8bd64b3041c943124",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "cases": {
+    "TEXTIO_PARENT_MALFORMED_CMD_E0_20261116": {
+      "requirement_scope": "REQ2754",
+      "call": [
+        14,
+        "LOADTEXT ZZH0X1(),ZZH5X2(),ZZH10X3()"
+      ],
+      "malformed_input_hex": "4181",
+      "native_and_current_markers": [
+        "BEGIN MALFORMED_CMD_E0_V2",
+        "BEFORE LOADTEXT_CMD_E0",
+        "AFTER LOADTEXT_CMD_E0 C=-999 INT=777 STR=[A] OUT=[OUT_SENTINEL] COUNT=3 ORDER=123",
+        "DONE MALFORMED_CMD_E0_V2"
+      ],
+      "historical_cli_markers": [
+        "BEGIN MALFORMED_CMD_E0_V2",
+        "BEFORE LOADTEXT_CMD_E0",
+        "AFTER LOADTEXT_CMD_E0 C=-999 INT=777 STR=[] OUT=[OUT_SENTINEL] COUNT=3 ORDER=123",
+        "DONE MALFORMED_CMD_E0_V2"
+      ],
+      "reference_inputs": {
+        "emuera.config": {
+          "path": "evidence/textio-malformed-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/TEXTIO.ERB": {
+          "path": "evidence/textio-malformed-original-historical/inputs/0710563039b5de9489438f3e054549217d360b9d09813fe80ba2c32b3716e448/TEXTIO.ERB",
+          "sha256": "0710563039b5de9489438f3e054549217d360b9d09813fe80ba2c32b3716e448"
+        },
+        "txt07.txt": {
+          "path": "evidence/textio-malformed-original-historical/inputs/143a8343564b2a9d93ed513cf33362a235773532a0710da7a0fcb1fa83817525/txt07.txt",
+          "sha256": "143a8343564b2a9d93ed513cf33362a235773532a0710da7a0fcb1fa83817525"
+        },
+        "MALFORMED_INPUT.bin": {
+          "path": "evidence/textio-malformed-original-historical/inputs/523a8c7a2658779be02272510b20720d3a29f473fa40a443b8e68f965d244601/MALFORMED_INPUT.bin",
+          "sha256": "523a8c7a2658779be02272510b20720d3a29f473fa40a443b8e68f965d244601"
+        },
+        ".pyemuera/text-root/txt07.txt": {
+          "path": "evidence/textio-malformed-original-historical/inputs/523a8c7a2658779be02272510b20720d3a29f473fa40a443b8e68f965d244601/txt07.txt",
+          "sha256": "523a8c7a2658779be02272510b20720d3a29f473fa40a443b8e68f965d244601"
+        },
+        "native-only/txt07.txt": {
+          "path": "evidence/textio-malformed-original-historical/inputs/523a8c7a2658779be02272510b20720d3a29f473fa40a443b8e68f965d244601/txt07.txt",
+          "sha256": "523a8c7a2658779be02272510b20720d3a29f473fa40a443b8e68f965d244601"
+        }
+      },
+      "reference_outputs": {
+        "native.log": {
+          "path": "evidence/textio-malformed-original-historical/TEXTIO_PARENT_MALFORMED_CMD_E0_20261116/native.log",
+          "sha256": "97695a5c52f3df450192ffd7e38a9543c65b0646c6166d6038b2499547c6826e",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/textio-malformed-original-historical/TEXTIO_PARENT_MALFORMED_CMD_E0_20261116/stdout.bin",
+          "sha256": "5e10c0901c42d22d4ffb4b9d829e7491a38dd70de1670c0f9f91679bb9d07371",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/textio-malformed-original-historical/TEXTIO_PARENT_MALFORMED_CMD_E0_20261116/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "cp932"
+        },
+        "pyemuera-emuera.log": {
+          "path": "evidence/textio-malformed-original-historical/TEXTIO_PARENT_MALFORMED_CMD_E0_20261116/pyemuera-emuera.log",
+          "sha256": "38fdd1190e5168a96c1c02c3ee76bb2922ff1d54a57e95a516f421a1856835e9",
+          "encoding": "utf-16"
+        }
+      },
+      "historical_layouts": {
+        "Emuera": {
+          "txt07.txt": "native-only/txt07.txt",
+          "MALFORMED_INPUT.bin": "MALFORMED_INPUT.bin"
+        },
+        "PyEmuera": {
+          "txt07.txt": "txt07.txt",
+          "MALFORMED_INPUT.bin": "MALFORMED_INPUT.bin",
+          ".pyemuera/text-root/txt07.txt": ".pyemuera/text-root/txt07.txt"
+        },
+        "both": {
+          "ERB/TEXTIO.ERB": "ERB/TEXTIO.ERB",
+          "emuera.config": "emuera.config"
+        }
+      },
+      "candidate_runs": {
+        "source_fixture": {
+          "stdout_sha256": "560887c78435d58c7afbd5c3e8d98ce923276fe92245fdc5c20849967f4abd54",
+          "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        },
+        "historical_overlay": {
+          "stdout_sha256": "560887c78435d58c7afbd5c3e8d98ce923276fe92245fdc5c20849967f4abd54",
+          "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      }
+    },
+    "TEXTIO_PARENT_MALFORMED_CMD_E1_20261116": {
+      "requirement_scope": "REQ2754",
+      "call": [
+        14,
+        "LOADTEXT ZZH0X1(),ZZH5X2(),ZZH10X3()"
+      ],
+      "malformed_input_hex": "41c3",
+      "native_and_current_markers": [
+        "BEGIN MALFORMED_CMD_E1_V2",
+        "BEFORE LOADTEXT_CMD_E1",
+        "AFTER LOADTEXT_CMD_E1 C=-999 INT=777 STR=[A] OUT=[OUT_SENTINEL] COUNT=3 ORDER=123",
+        "DONE MALFORMED_CMD_E1_V2"
+      ],
+      "historical_cli_markers": [
+        "BEGIN MALFORMED_CMD_E1_V2",
+        "BEFORE LOADTEXT_CMD_E1",
+        "AFTER LOADTEXT_CMD_E1 C=-999 INT=777 STR=[] OUT=[OUT_SENTINEL] COUNT=3 ORDER=123",
+        "DONE MALFORMED_CMD_E1_V2"
+      ],
+      "reference_inputs": {
+        "emuera.config": {
+          "path": "evidence/textio-malformed-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/TEXTIO.ERB": {
+          "path": "evidence/textio-malformed-original-historical/inputs/c839315c4f5a218b7849eb4340be96b306a1f51142e3b8f7657a690ff87c420d/TEXTIO.ERB",
+          "sha256": "c839315c4f5a218b7849eb4340be96b306a1f51142e3b8f7657a690ff87c420d"
+        },
+        "txt07.txt": {
+          "path": "evidence/textio-malformed-original-historical/inputs/143a8343564b2a9d93ed513cf33362a235773532a0710da7a0fcb1fa83817525/txt07.txt",
+          "sha256": "143a8343564b2a9d93ed513cf33362a235773532a0710da7a0fcb1fa83817525"
+        },
+        "MALFORMED_INPUT.bin": {
+          "path": "evidence/textio-malformed-original-historical/inputs/e7ee374f83cafe488aca0492f16e17c8a208c2a08dc527b9fcd725ada7fd9df0/MALFORMED_INPUT.bin",
+          "sha256": "e7ee374f83cafe488aca0492f16e17c8a208c2a08dc527b9fcd725ada7fd9df0"
+        },
+        ".pyemuera/text-root/txt07.txt": {
+          "path": "evidence/textio-malformed-original-historical/inputs/e7ee374f83cafe488aca0492f16e17c8a208c2a08dc527b9fcd725ada7fd9df0/txt07.txt",
+          "sha256": "e7ee374f83cafe488aca0492f16e17c8a208c2a08dc527b9fcd725ada7fd9df0"
+        },
+        "native-only/txt07.txt": {
+          "path": "evidence/textio-malformed-original-historical/inputs/e7ee374f83cafe488aca0492f16e17c8a208c2a08dc527b9fcd725ada7fd9df0/txt07.txt",
+          "sha256": "e7ee374f83cafe488aca0492f16e17c8a208c2a08dc527b9fcd725ada7fd9df0"
+        }
+      },
+      "reference_outputs": {
+        "native.log": {
+          "path": "evidence/textio-malformed-original-historical/TEXTIO_PARENT_MALFORMED_CMD_E1_20261116/native.log",
+          "sha256": "0fbe1af4e79cc0669bdffc96abe568ae11839f9cb178e445c9bf8392ebd78086",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/textio-malformed-original-historical/TEXTIO_PARENT_MALFORMED_CMD_E1_20261116/stdout.bin",
+          "sha256": "aeeb84068da4bcc8f8218654866e66daf32317a70a8632669e57525a9d8eeba3",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/textio-malformed-original-historical/TEXTIO_PARENT_MALFORMED_CMD_E1_20261116/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "cp932"
+        },
+        "pyemuera-emuera.log": {
+          "path": "evidence/textio-malformed-original-historical/TEXTIO_PARENT_MALFORMED_CMD_E1_20261116/pyemuera-emuera.log",
+          "sha256": "6ff4deaee331c474de74a948db176c0146eb3ca1fab881fc1b1c97ef9b0309f5",
+          "encoding": "utf-16"
+        }
+      },
+      "historical_layouts": {
+        "Emuera": {
+          "txt07.txt": "native-only/txt07.txt",
+          "MALFORMED_INPUT.bin": "MALFORMED_INPUT.bin"
+        },
+        "PyEmuera": {
+          "txt07.txt": "txt07.txt",
+          "MALFORMED_INPUT.bin": "MALFORMED_INPUT.bin",
+          ".pyemuera/text-root/txt07.txt": ".pyemuera/text-root/txt07.txt"
+        },
+        "both": {
+          "ERB/TEXTIO.ERB": "ERB/TEXTIO.ERB",
+          "emuera.config": "emuera.config"
+        }
+      },
+      "candidate_runs": {
+        "source_fixture": {
+          "stdout_sha256": "30f7150a3ae243c9c823327e03ee2048d8a73eae29de6dc7d09695c506da055e",
+          "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        },
+        "historical_overlay": {
+          "stdout_sha256": "30f7150a3ae243c9c823327e03ee2048d8a73eae29de6dc7d09695c506da055e",
+          "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      }
+    },
+    "TEXTIO_PARENT_MALFORMED_EXPR_E0_20261116": {
+      "requirement_scope": "REQ1984",
+      "call": [
+        14,
+        "ZZOUT '= LOADTEXT(ZZH0X1(),ZZH5X2(),ZZH10X3())"
+      ],
+      "malformed_input_hex": "4181",
+      "native_and_current_markers": [
+        "BEGIN MALFORMED_EXPR_E0_V2",
+        "BEFORE LOADTEXT_EXPR_E0",
+        "AFTER LOADTEXT_EXPR_E0 C=-999 INT=777 STR=[SENTINEL] OUT=[A] COUNT=3 ORDER=123",
+        "DONE MALFORMED_EXPR_E0_V2"
+      ],
+      "historical_cli_markers": [
+        "BEGIN MALFORMED_EXPR_E0_V2",
+        "BEFORE LOADTEXT_EXPR_E0",
+        "AFTER LOADTEXT_EXPR_E0 C=-999 INT=777 STR=[SENTINEL] OUT=[] COUNT=3 ORDER=123",
+        "DONE MALFORMED_EXPR_E0_V2"
+      ],
+      "reference_inputs": {
+        "emuera.config": {
+          "path": "evidence/textio-malformed-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/TEXTIO.ERB": {
+          "path": "evidence/textio-malformed-original-historical/inputs/58c2c23aed7a09ab0f78d9f66dd77a835b9e7a82c74981c03499958ad34f73f1/TEXTIO.ERB",
+          "sha256": "58c2c23aed7a09ab0f78d9f66dd77a835b9e7a82c74981c03499958ad34f73f1"
+        },
+        "txt07.txt": {
+          "path": "evidence/textio-malformed-original-historical/inputs/143a8343564b2a9d93ed513cf33362a235773532a0710da7a0fcb1fa83817525/txt07.txt",
+          "sha256": "143a8343564b2a9d93ed513cf33362a235773532a0710da7a0fcb1fa83817525"
+        },
+        "MALFORMED_INPUT.bin": {
+          "path": "evidence/textio-malformed-original-historical/inputs/523a8c7a2658779be02272510b20720d3a29f473fa40a443b8e68f965d244601/MALFORMED_INPUT.bin",
+          "sha256": "523a8c7a2658779be02272510b20720d3a29f473fa40a443b8e68f965d244601"
+        },
+        ".pyemuera/text-root/txt07.txt": {
+          "path": "evidence/textio-malformed-original-historical/inputs/523a8c7a2658779be02272510b20720d3a29f473fa40a443b8e68f965d244601/txt07.txt",
+          "sha256": "523a8c7a2658779be02272510b20720d3a29f473fa40a443b8e68f965d244601"
+        },
+        "native-only/txt07.txt": {
+          "path": "evidence/textio-malformed-original-historical/inputs/523a8c7a2658779be02272510b20720d3a29f473fa40a443b8e68f965d244601/txt07.txt",
+          "sha256": "523a8c7a2658779be02272510b20720d3a29f473fa40a443b8e68f965d244601"
+        }
+      },
+      "reference_outputs": {
+        "native.log": {
+          "path": "evidence/textio-malformed-original-historical/TEXTIO_PARENT_MALFORMED_EXPR_E0_20261116/native.log",
+          "sha256": "93552a2a5b33780ccdd30ce2e8ef8eab162ebde11e5e5d4e820d63fc763bb1a5",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/textio-malformed-original-historical/TEXTIO_PARENT_MALFORMED_EXPR_E0_20261116/stdout.bin",
+          "sha256": "f9cb3cd81712f939ad10330a026192f6240fb11fdd9e0d25abebc275ced2a491",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/textio-malformed-original-historical/TEXTIO_PARENT_MALFORMED_EXPR_E0_20261116/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "cp932"
+        },
+        "pyemuera-emuera.log": {
+          "path": "evidence/textio-malformed-original-historical/TEXTIO_PARENT_MALFORMED_EXPR_E0_20261116/pyemuera-emuera.log",
+          "sha256": "584f5d10d4495825f3ba34e851ba50fc0462840375a015a9c8931991b7cc570e",
+          "encoding": "utf-16"
+        }
+      },
+      "historical_layouts": {
+        "Emuera": {
+          "txt07.txt": "native-only/txt07.txt",
+          "MALFORMED_INPUT.bin": "MALFORMED_INPUT.bin"
+        },
+        "PyEmuera": {
+          "txt07.txt": "txt07.txt",
+          "MALFORMED_INPUT.bin": "MALFORMED_INPUT.bin",
+          ".pyemuera/text-root/txt07.txt": ".pyemuera/text-root/txt07.txt"
+        },
+        "both": {
+          "ERB/TEXTIO.ERB": "ERB/TEXTIO.ERB",
+          "emuera.config": "emuera.config"
+        }
+      },
+      "candidate_runs": {
+        "source_fixture": {
+          "stdout_sha256": "b2f0fa64f8b9f1aaee7cb469bc22fefc9070aa9b5d576f931c388f27cafead8e",
+          "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        },
+        "historical_overlay": {
+          "stdout_sha256": "b2f0fa64f8b9f1aaee7cb469bc22fefc9070aa9b5d576f931c388f27cafead8e",
+          "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      }
+    },
+    "TEXTIO_PARENT_MALFORMED_EXPR_E1_20261116": {
+      "requirement_scope": "REQ1984",
+      "call": [
+        14,
+        "ZZOUT '= LOADTEXT(ZZH0X1(),ZZH5X2(),ZZH10X3())"
+      ],
+      "malformed_input_hex": "41c3",
+      "native_and_current_markers": [
+        "BEGIN MALFORMED_EXPR_E1_V2",
+        "BEFORE LOADTEXT_EXPR_E1",
+        "AFTER LOADTEXT_EXPR_E1 C=-999 INT=777 STR=[SENTINEL] OUT=[A] COUNT=3 ORDER=123",
+        "DONE MALFORMED_EXPR_E1_V2"
+      ],
+      "historical_cli_markers": [
+        "BEGIN MALFORMED_EXPR_E1_V2",
+        "BEFORE LOADTEXT_EXPR_E1",
+        "AFTER LOADTEXT_EXPR_E1 C=-999 INT=777 STR=[SENTINEL] OUT=[] COUNT=3 ORDER=123",
+        "DONE MALFORMED_EXPR_E1_V2"
+      ],
+      "reference_inputs": {
+        "emuera.config": {
+          "path": "evidence/textio-malformed-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/TEXTIO.ERB": {
+          "path": "evidence/textio-malformed-original-historical/inputs/2d3a2a1b04be6b6c7ea4f9e40f32dab2be25414fae01815358abe79c82d969b9/TEXTIO.ERB",
+          "sha256": "2d3a2a1b04be6b6c7ea4f9e40f32dab2be25414fae01815358abe79c82d969b9"
+        },
+        "txt07.txt": {
+          "path": "evidence/textio-malformed-original-historical/inputs/143a8343564b2a9d93ed513cf33362a235773532a0710da7a0fcb1fa83817525/txt07.txt",
+          "sha256": "143a8343564b2a9d93ed513cf33362a235773532a0710da7a0fcb1fa83817525"
+        },
+        "MALFORMED_INPUT.bin": {
+          "path": "evidence/textio-malformed-original-historical/inputs/e7ee374f83cafe488aca0492f16e17c8a208c2a08dc527b9fcd725ada7fd9df0/MALFORMED_INPUT.bin",
+          "sha256": "e7ee374f83cafe488aca0492f16e17c8a208c2a08dc527b9fcd725ada7fd9df0"
+        },
+        ".pyemuera/text-root/txt07.txt": {
+          "path": "evidence/textio-malformed-original-historical/inputs/e7ee374f83cafe488aca0492f16e17c8a208c2a08dc527b9fcd725ada7fd9df0/txt07.txt",
+          "sha256": "e7ee374f83cafe488aca0492f16e17c8a208c2a08dc527b9fcd725ada7fd9df0"
+        },
+        "native-only/txt07.txt": {
+          "path": "evidence/textio-malformed-original-historical/inputs/e7ee374f83cafe488aca0492f16e17c8a208c2a08dc527b9fcd725ada7fd9df0/txt07.txt",
+          "sha256": "e7ee374f83cafe488aca0492f16e17c8a208c2a08dc527b9fcd725ada7fd9df0"
+        }
+      },
+      "reference_outputs": {
+        "native.log": {
+          "path": "evidence/textio-malformed-original-historical/TEXTIO_PARENT_MALFORMED_EXPR_E1_20261116/native.log",
+          "sha256": "79cc184bc13e81cb19b335087e8708dbebacaa3245619d2ee2a02e400062d3fa",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/textio-malformed-original-historical/TEXTIO_PARENT_MALFORMED_EXPR_E1_20261116/stdout.bin",
+          "sha256": "cbcf4513581a1d6de43552470ae8dda1123d4922e25aee77f5d737afca0de590",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/textio-malformed-original-historical/TEXTIO_PARENT_MALFORMED_EXPR_E1_20261116/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "cp932"
+        },
+        "pyemuera-emuera.log": {
+          "path": "evidence/textio-malformed-original-historical/TEXTIO_PARENT_MALFORMED_EXPR_E1_20261116/pyemuera-emuera.log",
+          "sha256": "c1ae7f7a86e1a65aa418332bd12e2dad9809e741c82ae452c9a892a94cc51f08",
+          "encoding": "utf-16"
+        }
+      },
+      "historical_layouts": {
+        "Emuera": {
+          "txt07.txt": "native-only/txt07.txt",
+          "MALFORMED_INPUT.bin": "MALFORMED_INPUT.bin"
+        },
+        "PyEmuera": {
+          "txt07.txt": "txt07.txt",
+          "MALFORMED_INPUT.bin": "MALFORMED_INPUT.bin",
+          ".pyemuera/text-root/txt07.txt": ".pyemuera/text-root/txt07.txt"
+        },
+        "both": {
+          "ERB/TEXTIO.ERB": "ERB/TEXTIO.ERB",
+          "emuera.config": "emuera.config"
+        }
+      },
+      "candidate_runs": {
+        "source_fixture": {
+          "stdout_sha256": "8c1840f734047df11ac6bfa427b657e23f076996c4b7c9b3b70e5421539056ff",
+          "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        },
+        "historical_overlay": {
+          "stdout_sha256": "8c1840f734047df11ac6bfa427b657e23f076996c4b7c9b3b70e5421539056ff",
+          "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      }
+    },
+    "ARRAYREMOVE278_END_ONE": {
+      "requirement_scope": "REQ0934",
+      "call": [
+        14,
+        "ARRAYREMOVE ZZ278A,5,1"
+      ],
+      "diagnostic": "ERB/ZZ278.ERB:14: E_INDEX: 命令ARRAYREMOVEの第２引数(5)が配列ZZ278Aの範囲を超えています",
+      "native_and_current_markers": [
+        "C278 END_ONE BEFORE",
+        "C278 END_ONE PRE0=11",
+        "C278 END_ONE PRE1=22",
+        "C278 END_ONE PRE2=33",
+        "C278 END_ONE PRE3=44",
+        "C278 END_ONE PRE4=55"
+      ],
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/ZZ278.ERB:14: E_INDEX: Remove range",
+        "  at @SYSTEM_TITLE ERB/ZZ278.ERB:14"
+      ],
+      "candidate_exit": 1,
+      "candidate_stdout_sha256": "30619a84b5da2eedc93da21694e66df5da6fe07e6ed6611f78bce17a6747cc0f",
+      "candidate_stderr_sha256": "d0209d78cce99263b179e6ecd72391e15aa5fac8aee094703c60db5e7ae8fe22",
+      "reference_inputs": {
+        "emuera.config": {
+          "path": "evidence/mixed-text-array-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/ZZ278.ERB": {
+          "path": "evidence/mixed-text-array-original-historical/inputs/a95ae4409efae47fef19d86b3330441ca19876bd604b368fae1f00401a667279/ZZ278.ERB",
+          "sha256": "a95ae4409efae47fef19d86b3330441ca19876bd604b368fae1f00401a667279"
+        },
+        "ERB/ZZ278.ERH": {
+          "path": "evidence/mixed-text-array-original-historical/inputs/0b3d9c737ebabae3e4e892cadb0732176cd0202b71a0a604dea0821b68e96fb6/ZZ278.ERH",
+          "sha256": "0b3d9c737ebabae3e4e892cadb0732176cd0202b71a0a604dea0821b68e96fb6"
+        }
+      },
+      "reference_outputs": {
+        "native.log": {
+          "path": "evidence/mixed-text-array-original-historical/ARRAYREMOVE278_END_ONE/native.log",
+          "sha256": "36f23c5c384a614596bd68fd583adba3cc4b872b2ae711d2d38eb84bcae12e8c",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/mixed-text-array-original-historical/ARRAYREMOVE278_END_ONE/stdout.bin",
+          "sha256": "9fdc9ef0105c61ea9826dc6950189782a8854bf4ad6d08c62c5ed51472c59215",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/mixed-text-array-original-historical/ARRAYREMOVE278_END_ONE/stderr.bin",
+          "sha256": "a5ea64aaebdb91893209c6430082775966a76992ec22d8f20d5581ff7942f2c6",
+          "encoding": "cp932"
+        },
+        "pyemuera-emuera.log": {
+          "path": "evidence/mixed-text-array-original-historical/ARRAYREMOVE278_END_ONE/pyemuera-emuera.log",
+          "sha256": "598248b831701d678164d3599185718f37f41329f131b57a39df0d6c6986df52",
+          "encoding": "utf-16"
+        }
+      }
+    },
+    "ARRAYREMOVE278_NEG_COUNT": {
+      "requirement_scope": "REQ0934",
+      "call": [
+        14,
+        "ARRAYREMOVE ZZ278A,1,-1"
+      ],
+      "diagnostic": "ERB/ZZ278.ERB:14: E_INDEX: ARRAYREMOVEの第３引数が負の値(1)です",
+      "native_and_current_markers": [
+        "C278 NEG_COUNT BEFORE",
+        "C278 NEG_COUNT PRE0=11",
+        "C278 NEG_COUNT PRE1=22",
+        "C278 NEG_COUNT PRE2=33",
+        "C278 NEG_COUNT PRE3=44",
+        "C278 NEG_COUNT PRE4=55"
+      ],
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/ZZ278.ERB:14: E_INDEX: Remove range",
+        "  at @SYSTEM_TITLE ERB/ZZ278.ERB:14"
+      ],
+      "candidate_exit": 1,
+      "candidate_stdout_sha256": "583e0c4a111927cef100d46bae129531fa6f1bdc0ef7b01bea0e10b04aa4c5ef",
+      "candidate_stderr_sha256": "39f1259f510ca375eacaab279d38a440222976b4ecfc7b27df1cb9655e4d4c48",
+      "reference_inputs": {
+        "emuera.config": {
+          "path": "evidence/mixed-text-array-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/ZZ278.ERB": {
+          "path": "evidence/mixed-text-array-original-historical/inputs/62f4de39a8d9950fecdcc759dc2b9c7d2ab4b2c0660ba6d3ad51b13dbedb5291/ZZ278.ERB",
+          "sha256": "62f4de39a8d9950fecdcc759dc2b9c7d2ab4b2c0660ba6d3ad51b13dbedb5291"
+        },
+        "ERB/ZZ278.ERH": {
+          "path": "evidence/mixed-text-array-original-historical/inputs/0b3d9c737ebabae3e4e892cadb0732176cd0202b71a0a604dea0821b68e96fb6/ZZ278.ERH",
+          "sha256": "0b3d9c737ebabae3e4e892cadb0732176cd0202b71a0a604dea0821b68e96fb6"
+        }
+      },
+      "reference_outputs": {
+        "native.log": {
+          "path": "evidence/mixed-text-array-original-historical/ARRAYREMOVE278_NEG_COUNT/native.log",
+          "sha256": "853e42ad958c18b913c6185a22f50b076217cfdd2c60def4c0a56adbea7114c0",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/mixed-text-array-original-historical/ARRAYREMOVE278_NEG_COUNT/stdout.bin",
+          "sha256": "a72a6c660312344bad4dc4e4ea4ec23d3566031130fa7d8591a6f00b00b971ed",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/mixed-text-array-original-historical/ARRAYREMOVE278_NEG_COUNT/stderr.bin",
+          "sha256": "a5ea64aaebdb91893209c6430082775966a76992ec22d8f20d5581ff7942f2c6",
+          "encoding": "cp932"
+        },
+        "pyemuera-emuera.log": {
+          "path": "evidence/mixed-text-array-original-historical/ARRAYREMOVE278_NEG_COUNT/pyemuera-emuera.log",
+          "sha256": "ab632f7e9276892bc66b10881f82ec69b1ff88bcf79dcf5c8ecea51827e0bae9",
+          "encoding": "utf-16"
+        }
+      }
+    },
+    "ARRAYREMOVE278_NEG_START": {
+      "requirement_scope": "REQ0934",
+      "call": [
+        14,
+        "ARRAYREMOVE ZZ278A,-1,1"
+      ],
+      "diagnostic": "ERB/ZZ278.ERB:14: E_INDEX: ARRAYREMOVEの第２引数が負の値(-1)です",
+      "native_and_current_markers": [
+        "C278 NEG_START BEFORE",
+        "C278 NEG_START PRE0=11",
+        "C278 NEG_START PRE1=22",
+        "C278 NEG_START PRE2=33",
+        "C278 NEG_START PRE3=44",
+        "C278 NEG_START PRE4=55"
+      ],
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/ZZ278.ERB:14: E_INDEX: Remove range",
+        "  at @SYSTEM_TITLE ERB/ZZ278.ERB:14"
+      ],
+      "candidate_exit": 1,
+      "candidate_stdout_sha256": "2d1e8d420eb78e57da634b638392b92fb66270d1be8189ae0d2b442d4adea1dd",
+      "candidate_stderr_sha256": "3dcf117a1d6cb48d4c0fe658889c141f41f82892bc3468dcbdf393b42971ae5f",
+      "reference_inputs": {
+        "emuera.config": {
+          "path": "evidence/mixed-text-array-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/ZZ278.ERB": {
+          "path": "evidence/mixed-text-array-original-historical/inputs/9c58e09a099af50ee69a5d9fe833f40aeb5f49be86576afa12df620f2347ec4e/ZZ278.ERB",
+          "sha256": "9c58e09a099af50ee69a5d9fe833f40aeb5f49be86576afa12df620f2347ec4e"
+        },
+        "ERB/ZZ278.ERH": {
+          "path": "evidence/mixed-text-array-original-historical/inputs/0b3d9c737ebabae3e4e892cadb0732176cd0202b71a0a604dea0821b68e96fb6/ZZ278.ERH",
+          "sha256": "0b3d9c737ebabae3e4e892cadb0732176cd0202b71a0a604dea0821b68e96fb6"
+        }
+      },
+      "reference_outputs": {
+        "native.log": {
+          "path": "evidence/mixed-text-array-original-historical/ARRAYREMOVE278_NEG_START/native.log",
+          "sha256": "82d78a3b6bf83b0442d4ea2fd8ec325659d7123e3898df0e6bcbb634aaaf4628",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/mixed-text-array-original-historical/ARRAYREMOVE278_NEG_START/stdout.bin",
+          "sha256": "262e84a6343b4e398f82c805394075160f81de6ae1a1dd132b25d1c6106be29c",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/mixed-text-array-original-historical/ARRAYREMOVE278_NEG_START/stderr.bin",
+          "sha256": "a5ea64aaebdb91893209c6430082775966a76992ec22d8f20d5581ff7942f2c6",
+          "encoding": "cp932"
+        },
+        "pyemuera-emuera.log": {
+          "path": "evidence/mixed-text-array-original-historical/ARRAYREMOVE278_NEG_START/pyemuera-emuera.log",
+          "sha256": "1234f4f429093460461af9378b70ac29e7ae13f0a65c1d01f732745458892e51",
+          "encoding": "utf-16"
+        }
+      }
+    }
+  },
+  "controls": {
+    "ARRAYREMOVE278_END_ZERO": {
+      "requirement_scope": "REQ0934",
+      "call": [
+        14,
+        "ARRAYREMOVE ZZ278A,5,0"
+      ],
+      "diagnostic": null,
+      "native_and_current_markers": [
+        "C278 END_ZERO BEFORE",
+        "C278 END_ZERO PRE0=11",
+        "C278 END_ZERO PRE1=22",
+        "C278 END_ZERO PRE2=33",
+        "C278 END_ZERO PRE3=44",
+        "C278 END_ZERO PRE4=55",
+        "C278 END_ZERO POST0=11",
+        "C278 END_ZERO POST1=22",
+        "C278 END_ZERO POST2=33",
+        "C278 END_ZERO POST3=44",
+        "C278 END_ZERO POST4=55",
+        "C278 END_ZERO AFTER"
+      ],
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+      ],
+      "candidate_exit": 0,
+      "candidate_stdout_sha256": "6f68139e8cb90209c4fd2cfd26b82269a0a29184375a1abb47f3818d793016b0",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "reference_inputs": {
+        "emuera.config": {
+          "path": "evidence/mixed-text-array-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/ZZ278.ERB": {
+          "path": "evidence/mixed-text-array-original-historical/inputs/7fb38335957d3f15b59a89769e51faf3665a1e2da29c87adcdada1440f60a0de/ZZ278.ERB",
+          "sha256": "7fb38335957d3f15b59a89769e51faf3665a1e2da29c87adcdada1440f60a0de"
+        },
+        "ERB/ZZ278.ERH": {
+          "path": "evidence/mixed-text-array-original-historical/inputs/0b3d9c737ebabae3e4e892cadb0732176cd0202b71a0a604dea0821b68e96fb6/ZZ278.ERH",
+          "sha256": "0b3d9c737ebabae3e4e892cadb0732176cd0202b71a0a604dea0821b68e96fb6"
+        }
+      },
+      "reference_outputs": {
+        "native.log": {
+          "path": "evidence/mixed-text-array-original-historical/ARRAYREMOVE278_END_ZERO/native.log",
+          "sha256": "5c941271313153f8fbb50e4a3580cec190a897a9e3ccf83e23a5855a46cf4d18",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/mixed-text-array-original-historical/ARRAYREMOVE278_END_ZERO/stdout.bin",
+          "sha256": "715fce87aa6990708c293a540bf0e904f555e7d0ba64ae464d283e95392c05b7",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/mixed-text-array-original-historical/ARRAYREMOVE278_END_ZERO/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "cp932"
+        },
+        "pyemuera-emuera.log": {
+          "path": "evidence/mixed-text-array-original-historical/ARRAYREMOVE278_END_ZERO/pyemuera-emuera.log",
+          "sha256": "5c941271313153f8fbb50e4a3580cec190a897a9e3ccf83e23a5855a46cf4d18",
+          "encoding": "utf-16"
+        }
+      }
+    }
+  }
+}

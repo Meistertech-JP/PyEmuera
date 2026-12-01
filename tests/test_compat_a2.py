@@ -131,7 +131,12 @@ class TrainTests(Harness):
     def test_stopcalltrain_callback_inline_then_resume(self):
         vm = self.train_vm('@CALLTRAINEND\nA=A*10+2\nRETURN',
             event='SELECTCOM:1=3,7\nCALLTRAIN 2\nA=1\nSTOPCALLTRAIN\nA=A*10+3\nQUIT')
-        vm.run(); self.assertEqual(vm.get('A'),123)
+        with self.assertRaisesRegex(EraError, 'System[.]NullReferenceException'):
+            vm.run()
+        self.assertEqual(vm.get('A'), 12)
+        absent = self.train_vm('', event='SELECTCOM:1=3,7\nCALLTRAIN 2\nA=1\nSTOPCALLTRAIN\nA=A*10+3\nQUIT')
+        absent.run()
+        self.assertEqual(absent.get('A'), 13)
 
     def test_stopcalltrain_inactive_is_noop(self):
         vm = self.script('STOPCALLTRAIN\nA=7')
@@ -151,8 +156,8 @@ class TrainTests(Harness):
 
     def test_dotrain_abandons_frames_without_reinitializing_train(self):
         vm = self.train_vm('@HELPER\nDOTRAIN 7\n@COM7\nA=TFLAG:1\nB=UP:0\nC=SELECTCOM\nQUIT\n@COM_ABLE7\nTHROW must not run',
-            event='TFLAG:1=42\nUP:0=99\nCALL HELPER\nTHROW must not resume')
-        vm.run(); self.assertEqual((vm.get('A'),vm.get('B'),vm.get('C')), (42,0,7))
+            event='TFLAG:1=42\nUP:0=99\nCALL HELPER\nTFLAG:1+=1')
+        vm.run(); self.assertEqual((vm.get('A'),vm.get('B'),vm.get('C')), (43,0,7))
 
     def test_dotrain_allows_unnamed_but_in_range_csv_id(self):
         vm = self.train_vm('@COM50\nA=SELECTCOM\nQUIT', event='DOTRAIN 50')
@@ -232,20 +237,40 @@ class SkipTests(Harness):
 
     def test_noskip_guard_restores_on_early_return(self):
         vm=self.make('@MAIN\nSKIPDISP 1\nCALL F\nA=ISSKIP()\nRETURN\n@F\nNOSKIP\nRETURN\nENDNOSKIP')
-        vm.call('MAIN');self.assertEqual(vm.get('A'),1)
+        vm.call('MAIN');self.assertEqual(vm.get('A'),0)
 
     def test_noskip_guard_survives_tail_jump(self):
         vm=self.make('@MAIN\nSKIPDISP 1\nCALL F\nA=ISSKIP()\nRETURN\n@F\nNOSKIP\nJUMP G\nENDNOSKIP\n@G\nRETURN')
-        vm.call('MAIN');self.assertEqual(vm.get('A'),1)
+        vm.call('MAIN');self.assertEqual(vm.get('A'),0)
 
     def test_unmatched_noskip_detected_during_load(self):
-        for body in ('NOSKIP','ENDNOSKIP'):
-            with self.subTest(body=body),self.assertRaises(EraError) as caught:self.make('@MAIN\n'+body)
-            self.assertEqual(caught.exception.code,'E_SYNTAX')
+        for body, message in (
+            ('NOSKIP', 'NOSKIPに対応するENDNOSKIPが見つかりません'),
+            ('ENDNOSKIP', '対応するNOSKIP系命令のないENDNOSKIPです'),
+        ):
+            with self.subTest(body=body):
+                vm=self.make('@MAIN\nRETURN\n'+body)
+                self.assertEqual(vm.program.load_errors, [])
+                self.assertEqual(vm.program.load_diagnostic_events[-1].reference_message,message)
+                vm.call('MAIN')
+                self.assertEqual(vm.program.load_diagnostic_events[-1].reference_message,message)
+                reached=self.make('@MAIN\n'+body)
+                with self.assertRaises(EraError) as caught:reached.call('MAIN')
+                self.assertEqual(caught.exception.code,'E_SYNTAX')
+                self.assertEqual(caught.exception.location.line,2)
+                self.assertEqual(caught.exception.message,message)
 
     def test_nested_noskip_explicitly_rejected(self):
-        with self.assertRaises(EraError) as caught:self.make('@MAIN\nNOSKIP\nNOSKIP\nENDNOSKIP\nENDNOSKIP')
-        self.assertEqual(caught.exception.code,'E_UNSUPPORTED')
+        vm=self.make('@MAIN\nNOSKIP\nNOSKIP\nENDNOSKIP\nRETURN')
+        self.assertEqual(vm.program.load_errors, [])
+        self.assertEqual(len(vm.program.load_diagnostic_events),1)
+        self.assertEqual(
+            [event.reference_message for event in vm.program.load_diagnostic_events],
+            ['NOSKIP系命令が入れ子にされています'],
+        )
+        with self.assertRaises(EraError) as caught:vm.call('MAIN')
+        self.assertEqual(caught.exception.message,'NOSKIP系命令が入れ子にされています')
+        self.assertEqual(caught.exception.location.line,3)
 
 
 class EvidenceTests(Harness):

@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import errno
+import stat
 from pathlib import Path
 import tempfile
 from .errors import EraError
@@ -210,6 +211,14 @@ class Saves:
                 f'Save validation failed; state unchanged: {e}', code='E_SAVE'
             ) from e
         # All validations complete before mutating any live variable.
+        # Native LoadFromStream calls SetDefaultValue/SetDefaultLocalValue
+        # before restoring. VM.reset covers data.variables, function-scoped
+        # static/private, and legacy LOCAL/ARG; audit SL-4 found the old
+        # inline loop only reset data.variables, leaving private/static and
+        # LOCAL/ARG stale after a JSON load. Saved variables are reset to
+        # defaults and then overwritten by the parsed state below.
+        if not isglobal:
+            self.vm.reset()
         for name, values in parsed.items():
             self.vm.data.variables[name].values = values
         if not isglobal:
@@ -360,15 +369,9 @@ class Saves:
             state = self._inspect_json(slot)
             return 0, state['description']
         except EraError as exc:
-            if exc.code == 'E_SAVE_CHECK_TEXT':
-                return 4, exc.message
-            status = {'E_SAVE_GAME': 2, 'E_SAVE_VERSION': 3}.get(exc.code, 4)
-            messages = {
-                2: '異なるゲームのセーブデータです',
-                3: 'セーブデータのバーションが異なります',
-                4: '読み込み中にエラーが発生しました',
-            }
-            return status, messages[status]
+            from .native_store import check_error
+
+            return check_error(exc)
         except (OSError, UnicodeError):
             return 4, '読み込み中にエラーが発生しました'
 
@@ -402,9 +405,22 @@ class Saves:
         marker = self._tombstone(slot)
         self.atomic_write(marker, b'{"format":"PyEmueraDeletedSave1"}\n')
         for p in (self.path(slot), self.native_path(slot)):
-            if p.exists():
-                p.unlink()
+            try:
+                info = p.stat()
+            except FileNotFoundError:
+                continue
+            # VariableEvaluator.DelData checks the slot's read-only attribute
+            # before File.Delete. POSIX unlink alone only checks the directory.
+            if stat.S_ISREG(info.st_mode):
+                readonly = (info.st_file_attributes & stat.FILE_ATTRIBUTE_READONLY
+                            if os.name == 'nt' else not (info.st_mode & 0o222))
+                if readonly:
+                    slot_name = p.relative_to(self.vm.data.root).as_posix()
+                    message = f'指定されたファイル"{slot_name}"は読み込み専用のため削除できません'
+                    raise EraError(message, code='E_SAVE_IO', diagnostic_message=message)
+            p.unlink()
         self.vm.console.warning(
             'delete-original-policy',
             'DELDATA removes private saves and masks the original in .pyemuera/deleted-saves; original .sav files are not deleted.',
         )
+

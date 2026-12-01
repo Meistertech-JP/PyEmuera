@@ -356,6 +356,7 @@ class AssignmentASTIdentity(unittest.TestCase):
                     for module, rt in ((FROZEN, FROZEN_RT), (TARGET, RT)):
                         vm = fixture(rt, backend)
                         results = []
+                        first_turn_events = None
                         for turn in range(3):
                             if mode == 'readonly-source':
                                 vm.variables['B'].readonly = True
@@ -370,10 +371,24 @@ class AssignmentASTIdentity(unittest.TestCase):
                                 results.append('ok')
                             except EraError as error:
                                 results.append((error.code, str(error)))
+                            if turn == 0:
+                                first_turn_events = list(vm.events)
                         outcomes.append((results, list(vm.events),
-                                         vm.variables['A'].get((0,))))
+                                         vm.variables['A'].get((0,)), first_turn_events))
                     with self.subTest(backend=backend, text=text, mode=mode):
-                        self.assertEqual(*outcomes)
+                        if mode != 'readonly-destination':
+                            self.assertEqual(*outcomes)
+                            continue
+
+                        # The frozen Beta 4 evaluator attempted the write last.
+                        # v24 SP_SET rejects a constant before either operand is read.
+                        frozen, current = outcomes
+                        self.assertEqual(current[3], frozen[3])
+                        self.assertEqual(current[2], frozen[2])
+                        self.assertEqual(frozen[0], ['ok'] + [('E_READONLY', 'E_READONLY: A is read-only')] * 2)
+                        error = ('E_TYPE', 'E_TYPE: 代入文の左辺に変更できない変数を指定することはできません')
+                        self.assertEqual(current[0], ['ok', error, error])
+                        self.assertEqual(current[1], frozen[3] + [('lookup', 'A')] * 2)
 
 
 if __name__ == '__main__':

@@ -1,6 +1,7 @@
 from __future__ import annotations
 from pathlib import Path
 from functools import lru_cache
+import re
 from .errors import EraError
 
 
@@ -130,25 +131,28 @@ def conditional_end(text: str, start: int, level=0) -> int:
     raise EraError('Unclosed FORM conditional', code='E_FORMAT')
 
 
+# Only commas can separate fields when the text contains no quoting or nesting.
+_ARGUMENT_SYNTAX = re.compile(r'["\\()\[\]{}]')
+
+
 def split_args(text: str, sep: str = ',') -> list[str]:
     """Split expression arguments, retaining nested quoted FORM tokens."""
+    if sep == ',' and not _ARGUMENT_SYNTAX.search(text):
+        return [field.strip() for field in text.split(',')]
     out = []
     start = 0
     depth = 0
     i = 0
     while i < len(text):
-        if text.startswith('@"', i):
+        c = text[i]
+        if c == '@' and text.startswith('@"', i):
             i = quoted_end(text, i, True)
             continue
-        if text.startswith('\\@', i):
-            i = conditional_end(text, i)
-            continue
-        c = text[i]
         if c == '"':
             i = quoted_end(text, i)
             continue
         if c == '\\':
-            i += 2
+            i = conditional_end(text, i) if text.startswith('\\@', i) else i + 2
             continue
         if c in '({[':
             depth += 1
@@ -164,6 +168,14 @@ def split_args(text: str, sep: str = ',') -> list[str]:
         raise EraError('Unclosed delimiter: ' + text, code='E_SYNTAX')
     out.append(text[start:].strip())
     return out
+
+
+def split_assignment_values(text: str) -> list[str]:
+    """Split SP_SET expression operands, allowing a final list terminator."""
+    values = split_args(text)
+    if len(values) > 1 and values[-1] == '':
+        values.pop()
+    return values
 
 
 def split_form_args(text: str) -> list[str]:
@@ -198,22 +210,9 @@ def find_assignment(
     if '=' not in text:
         return None
     quote, escape, depth = False, False, 0
-    operators = (
-        "<<=",
-        ">>=",
-        "'=",
-        "+=",
-        "-=",
-        "*=",
-        "/=",
-        "%=",
-        "&=",
-        "|=",
-        "^=",
-        "=",
-    )
-    if legacy:
-        operators = ("==",) + operators
+    # Native LexicalAnalyzer.ReadAssignmentOperator selects by the current
+    # character before inspecting its continuation. Keep the same operator
+    # lengths and rejection order; do not scan every operator at every unit.
     for i, c in enumerate(text):
         if escape:
             escape = False
@@ -231,26 +230,49 @@ def find_assignment(
             depth -= 1
         if depth:
             continue
-        for op in operators:
-            if text.startswith(op, i):
-                if op == "==" and (
-                    text[i : i + 3] == "===" or (i and text[i - 1] in "!<>=\'")
-                ):
-                    continue
-                if op == '=' and (
-                    text[i : i + 2] == '==' or (i and text[i - 1] in "!<>=+'-*/%&|^")
-                ):
-                    continue
-                rhs = text[i + len(op) :]
-                # Native raw '=' skips ASCII space/TAB, not Unicode space.
-                rhs = rhs.lstrip(' \t') if preserve_rhs else rhs.lstrip()
-                return text[:i].strip(), op, rhs
+        op = None
+        nxt = text[i + 1] if i + 1 < len(text) else ''
+        if c == '<' and text.startswith('<<=', i):
+            op = '<<='
+        elif c == '>' and text.startswith('>>=', i):
+            op = '>>='
+        elif c == "'" and nxt == '=':
+            op = "'="
+        elif c in '+-*/%&|^' and nxt == '=':
+            op = c + '='
+        elif c == '=' and legacy and nxt == '=' and not (
+            text.startswith('===', i) or (i and text[i - 1] in "!<>='")
+        ):
+            op = '=='
+        elif c == '=' and not (
+            nxt == '=' or (i and text[i - 1] in "!<>=+'-*/%&|^")
+        ):
+            op = '='
+        if op is None:
+            continue
+        rhs = text[i + len(op):]
+        # Native raw '=' skips ASCII space/TAB, not Unicode space.
+        rhs = rhs.lstrip(' \t') if preserve_rhs else rhs.lstrip()
+        return text[:i].strip(), op, rhs
     return None
 
 
+# Width differences between the Python CP932 codec and the Framework 932
+# encoder used by LangManager.GetStrlenLang. Each supplementary scalar
+# contributes two replacement bytes, one per UTF-16 code unit.
+_NARROWER_932 = '\u2016\u2212\u301c'
+_WIDTH_DIFFERENCES_932 = re.compile(
+    '[\u00ab\u00af\u00b5\u00b7\u00b8\u00bb\u3094' + _NARROWER_932 + '\U00010000-\U0010ffff]'
+)
+
+
 def display_width(text: str) -> int:
-    # Legacy Emuera string widths are CP932 byte counts (not Unicode graphemes).
-    return len(text.encode('cp932', errors='replace'))
+    if text.isascii():
+        return len(text)
+    width = len(text.encode('cp932', errors='replace'))
+    for match in _WIDTH_DIFFERENCES_932.finditer(text):
+        width += -1 if match[0] in _NARROWER_932 else 1
+    return width
 
 
 def legacy_substring(text: str, start: int, length: int = -1) -> str:
@@ -362,3 +384,4 @@ def _case_arguments(text):
     if not parts or any(not part.strip() for part in parts):
         raise EraError('CASEの引数は省略できません', code='E_SYNTAX')
     return tuple(parts)
+

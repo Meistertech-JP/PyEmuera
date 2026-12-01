@@ -28,7 +28,7 @@ class InputA8(Harness):
     def test_toneinput_negative_fallback_abs(self):
         vm=self.script('TONEINPUT 100,-7,0,""\nA=RESULT',inputs=[{'kind':'timed_one_integer','text':'','timeout':True}]);self.assertEqual(vm.get('A'),7)
     def test_toneinputs_expression_default_truncated(self):
-        vm=self.script('TONEINPUTS 100,"text",0,"expired"',inputs=[{'kind':'timed_one_string','text':'','timeout':True}]);self.assertEqual(vm.get('RESULTS'),'t');self.assertEqual(self.output.getvalue(),'expired\n')
+        vm=self.script('TONEINPUTS 100,"text",0,"expired"',inputs=[{'kind':'timed_one_string','text':'','timeout':True}]);self.assertEqual(vm.get('RESULTS'),'t');self.assertEqual(self.output.getvalue(),'expired\nt\n')
     def test_tinput_zero_waits_for_input(self):
         vm=self.script('TINPUT 0,-3,0,""\nA=RESULT',inputs=['8']);self.assertEqual(vm.get('A'),8)
     def test_tinput_negative_waits_for_input(self):
@@ -58,6 +58,52 @@ class InputA8(Harness):
         with self.assertRaises(EraError):vm.call('MAIN')
 
 class HtmlA8(Harness):
+    def test_print_buffer_limit_allows_first_append_after_style_change(self):
+        # Native OUTPUTLOG: LEN=2091 FIND_Q=-1 FIND_Z=2090 FIND_Y=-1.
+        vm = self.script('PRINT ' + 'A' * 2001 + '''
+PRINT Q
+SETCOLOR 255,0,0
+PRINT Z
+PRINT Y
+RESULTS '= HTML_TOPLAINTEXT(HTML_POPPRINTINGSTR())
+''')
+        value = vm.get('RESULTS')
+        self.assertEqual(len(value), 2051)
+        self.assertTrue(value.endswith('Z'))
+        self.assertNotIn('Q', value)
+        self.assertNotIn('Y', value)
+        self.assertEqual(vm.eval('STRLENS(RESULTS)'), 2091)
+
+    def test_html_print_flushes_pending_carriage_return_as_logical_row(self):
+        vm = self.script('''PRINTFORM %UNICODE(13)%
+A = LINEISEMPTY()
+B = LINECOUNT
+HTML_PRINT "VISIBLE"
+C = LINECOUNT-B
+RESULTS:1 '= HTML_TOPLAINTEXT(HTML_GETPRINTEDSTR(1))
+RESULTS:2 '= HTML_TOPLAINTEXT(HTML_GETPRINTEDSTR(0))
+''')
+        self.assertEqual((vm.get('A'), vm.get('C')), (0, 2))
+        self.assertEqual(vm.get('RESULTS:1'), '\r')
+        self.assertEqual(vm.get('RESULTS:2'), 'VISIBLE')
+        self.assertEqual(self.output.getvalue(), '\nVISIBLE\n')
+
+    def test_print_button_label_and_background_color_at_text_limit(self):
+        long_text = 'A' * 2001
+        cases = (
+            (f'PRINTBUTTON "{long_text}", 12\nPRINT Z', 2002, 2001),
+            (f'PRINT {long_text}\nSETBGCOLOR 255,0,0\nPRINT Z', 2090, -1),
+        )
+        for commands, length, position in cases:
+            with self.subTest(commands=commands.split()[0]):
+                vm = self.script(commands + "\nRESULTS '= HTML_TOPLAINTEXT(HTML_POPPRINTINGSTR())")
+                self.assertEqual(vm.eval('STRLENS(RESULTS)'), length)
+                self.assertEqual(vm.eval('STRFIND(RESULTS,"Z")'), position)
+
+    def test_setfont_empty_value_restores_default(self):
+        vm = self.script('SETFONT "Arial"\nSETFONT ""')
+        self.assertEqual(vm.eval('GETFONT()'), vm.data.config.get('フォント名', 'ＭＳ ゴシック'))
+
     def test_escape_apostrophe_source_named_entity(self):self.assertEqual(h.escape("<&>'\""),'&lt;&amp;&gt;&apos;&quot;')
     def test_case_insensitive_entities(self):self.assertEqual(h.unescape('&NbSp;&AmP;&LT;&#x41;&#65;'),' &<AA')
     def test_br_to_plain_does_not_insert_line(self):self.assertEqual(h.to_plain('a<br>b'),'ab')
@@ -85,8 +131,43 @@ class HtmlA8(Harness):
         vm=self.script('RESULTS=keep\nHTML_TAGSPLIT "a<bad"\nA=RESULT');self.assertEqual(vm.get('A'),-1);self.assertEqual(vm.get('RESULTS'),'keep')
     def test_printedstr_excludes_pending_line(self):
         vm=self.script('PRINTL complete\nPRINT pending');self.assertEqual(vm.eval('HTML_GETPRINTEDSTR()'),"<p align='left'><nobr>complete</nobr></p>")
+        vm = self.make(
+            '@MAIN\n'
+            'PRINTVKL EMPTYV()\n'
+            'RESULTS = %HTML_TOPLAINTEXT(HTML_GETPRINTEDSTR())%\n'
+            'A = STRLENS(RESULTS)\n'
+            'PRINT pending\n'
+            'PRINTVKL EMPTYV()\n'
+            'RETURN\n'
+            '@EMPTYV\n#FUNCTIONS\nRETURNF ""\n'
+        )
+        vm.call('MAIN')
+        self.assertEqual(self.output.getvalue(), ' \npending\n')
+        self.assertEqual(list(vm.console.log_lines), [' ', 'pending'])
+        self.assertEqual(vm.get('RESULTS'), ' ')
+        self.assertEqual(vm.get('A'), 1)
     def test_printedstr_backwards_index(self):
         vm=self.script('PRINTL first\nPRINTL second');self.assertIn('first',vm.eval('HTML_GETPRINTEDSTR(1)'));self.assertEqual(vm.eval('HTML_GETPRINTEDSTR(2)'),'')
+        for host_echo in (False, True):
+            with self.subTest(host_echo=host_echo):
+                vm = self.make(
+                    '@MAIN\nPRINTL BEFORE\nINPUTS\n'
+                    'RESULTS:1 = %HTML_TOPLAINTEXT(HTML_GETPRINTEDSTR())%\n'
+                    'RETURN\n'
+                )
+
+                def host_read(deadline, one, any_key):
+                    vm.console._host_line_echo = host_echo
+                    return 'received', False
+
+                with patch.object(vm.console, '_read_input_entry', side_effect=host_read):
+                    vm.call('MAIN')
+                self.assertEqual(vm.get('RESULTS:1'), 'received')
+                self.assertEqual(h.to_plain(vm.eval('HTML_GETPRINTEDSTR(1)')), 'BEFORE')
+                self.assertEqual(list(vm.console.log_lines), ['BEFORE', 'received'])
+                self.assertEqual(list(vm.console._screen_rows), [1, 1])
+                self.assertEqual(self.output.getvalue(), 'BEFORE\n' if host_echo else 'BEFORE\nreceived\n')
+
     def test_printedstr_negative_error(self):
         with self.assertRaises(EraError):self.make().eval('HTML_GETPRINTEDSTR(-1)')
     def test_pop_pending_buffer_only(self):
@@ -95,6 +176,15 @@ class HtmlA8(Harness):
         vm=self.make('@MAIN\nPRINT pending\nRETURN');vm.console.layout='terminal';vm.call('MAIN');vm.eval('HTML_POPPRINTINGSTR()');vm.console.flush();self.assertEqual(self.output.getvalue(),'')
     def test_printedstr_captures_color_and_style(self):
         vm=self.script('SETCOLOR 0xff0000\nFONTBOLD\nPRINTL red');s=vm.eval('HTML_GETPRINTEDSTR()');self.assertIn("color='#FF0000'",s);self.assertIn('<b>red</b>',s)
+    def test_pop_shape_preserves_markup_without_retyping_plain_text(self):
+        vm = self.script("PRINT <shape type='space'>\nSETCOLOR 0x123456\nPRINT_SPACE 0")
+        self.assertEqual(self.output.getvalue(), "<shape type='space'>")
+        self.assertEqual(
+            vm.eval('HTML_POPPRINTINGSTR()'),
+            '&lt;shape type=&apos;space&apos;&gt;'
+            "<shape type='space' param='0' color='#123456'>",
+        )
+        self.assertEqual(vm.eval('HTML_POPPRINTINGSTR()'), '')
     def test_printbutton_value_roundtrips_in_html_not_plaintext(self):
         vm=self.script('PRINTBUTTON "go",42\nPRINTL');self.assertEqual(self.output.getvalue(),'go\n');self.assertIn("<button value='42'>go</button>",vm.eval('HTML_GETPRINTEDSTR()'))
     def test_html_print_style_applied_and_restored(self):
@@ -109,8 +199,32 @@ class HtmlA8(Harness):
         vm=self.script('A=0\nSKIPDISP 1\nHTML_PRINT @"{A++}"\nSKIPDISP 0');self.assertEqual(vm.get('A'),0)
     def test_clearline_html_history(self):
         vm=self.script('PRINTL a\nPRINTL b\nCLEARLINE 1');self.assertIn('a',vm.eval('HTML_GETPRINTEDSTR()'));self.assertEqual(h.to_plain(vm.eval('HTML_GETPRINTEDSTR()')),'a')
+    def test_html_breaks_count_clear_and_index_as_one_logical_line(self):
+        vm = self.script(
+            'PRINTL before\n'
+            'A = LINECOUNT\n'
+            'HTML_PRINT "<p align=\'right\'><b>first</b><br><br>last</p>"\n'
+            'B = LINECOUNT\n'
+            'PRINTL after'
+        )
+        self.assertEqual(vm.get('B') - vm.get('A'), 1)
+        self.assertEqual(h.to_plain(vm.eval('HTML_GETPRINTEDSTR()')), 'after')
+        self.assertEqual(
+            vm.eval('HTML_GETPRINTEDSTR(1)'),
+            "<p align='right'><nobr><b>first</b><br><br>last</nobr></p>",
+        )
+        self.assertEqual(h.to_plain(vm.eval('HTML_GETPRINTEDSTR(2)')), 'before')
+        vm.console.clear_lines(2)
+        self.assertEqual(list(vm.console.lines), ['before'])
+        self.assertEqual(h.to_plain(vm.eval('HTML_GETPRINTEDSTR()')), 'before')
+        self.assertEqual(self.output.getvalue(), 'before\nfirst\n\nlast\nafter\n')
     def test_reuse_pending_markup(self):
-        vm=self.script('PRINT old\nREUSELASTLINE new');self.assertEqual(vm.eval('HTML_POPPRINTINGSTR()'),'new')
+        vm = self.script('PRINT old\nREUSELASTLINE new')
+        self.assertEqual(vm.eval('HTML_POPPRINTINGSTR()'), '')
+        self.assertEqual(h.to_plain(vm.eval('HTML_GETPRINTEDSTR()')), 'new')
+        self.assertEqual(h.to_plain(vm.eval('HTML_GETPRINTEDSTR(1)')), 'old')
+        vm.console.write('next', True)
+        self.assertEqual(list(vm.console.lines), ['old', 'next'])
     def test_printedstr_plain_escapes_literal_markup(self):
         vm=self.script('PRINTL <b>plain</b>');self.assertIn('&lt;b&gt;plain&lt;/b&gt;',vm.eval('HTML_GETPRINTEDSTR()'))
 

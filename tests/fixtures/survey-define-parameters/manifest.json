@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "case_id": "DEFINE_BAD_ARGUMENT_SEPARATOR_20261115",
+      "input_files": {
+        "ERB/DEFINEEDGE.ERH": "c6c9205629b121819a518d7ba9db55e7507cc20c5c97f39828eca6528fa15ea7",
+        "ERB/SEARCHBOUND01.ERB": "d5892fe5b746b52fc7aeaebbcbac934cd126467b9ebd49c646824754aec8a05f",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "5ac33208c12b5e685f1eb0d4b6ee4eebc66a1ef0915ff92f4a24ec6cca48c410",
+      "baseline_stderr_sha256": "1442007712e0a4335013fc6e1151041bafc34113d83fb84afd53ee5df1f1fb59"
+    },
+    {
+      "case_id": "DEFINE_UNCLOSED_ARGUMENT_LIST_20261115",
+      "input_files": {
+        "ERB/DEFINEEDGE.ERH": "82ef988186297af853369ec749dbc9879f9223e3cb895b9592b2bed805fe0f65",
+        "ERB/SEARCHBOUND01.ERB": "a240eedd499aa61f540aa53dcd5eb2dce41e4b6918ce8960543056aeb8bb3707",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "791c9e46b540ecd22a258128ea3425877cc7307543b2da46e8a48fdda9694e1e",
+      "baseline_stderr_sha256": "1442007712e0a4335013fc6e1151041bafc34113d83fb84afd53ee5df1f1fb59"
+    },
+    {
+      "case_id": "MACROFUNC01",
+      "input_files": {
+        "ERB/Header.ERH": "cb7f5efab8e62f7295af14a9c73398a220bdd2a6d3f984771c61f70226b42150",
+        "ERB/MACROFUNC01.ERB": "8b7c76afef45440b8c60760aea17e596e1a86900e3f8d492d85e1520ca246ede",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "1fda50e9e8417d247e4d1e017266e7eacfdea649d25d8fea27bea780be90c345",
+      "native_probe_sha256": "181d8937e3f224006523b178d91bab6a8dd9fad3da8a9fd916fe61bbc6f8c180",
+      "native_capture_sha256": "64b1bf0e9549bd46d80a92e9bf4667156d836742db8613e913b36f0dfef5c2aa",
+      "visible_prefix": [
+        "Now Loading...",
+        "警告Lv2:Header.ERH:1行目:関数型マクロは宣言できません",
+        "ERHの読み込み中にエラーが発生したため処理を終了しました"
+      ],
+      "scope": "Read-time header diagnostic and stop from the original Native log with the original config. Natural GUI exit and the OUTPUTLOG notice remain outside this comparison.",
+      "baseline_stderr_sha256": "5ca8e25eb5bc5a7cd05e299e6b4754be6a2ec74bfd45334f37790bf3cc9b30d0"
+    }
+  ]
+}

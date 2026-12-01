@@ -20,6 +20,37 @@ EOF_CHECKPOINT_SECONDS = CHECKPOINT_SECONDS
 _unfinished = {}  # A failed host cancellation must not acquire stdin twice.
 
 
+def pipe_request_lines(stream):
+    """Read UTF-8 JSONL from a Windows pipe, checking signals even mid-frame."""
+    import msvcrt
+    import os
+
+    fd = stream.fileno()
+    handle = wintypes.HANDLE(msvcrt.get_osfhandle(fd))
+    peek = ctypes.WinDLL("kernel32", use_last_error=True).PeekNamedPipe
+    available = wintypes.DWORD()
+    pending = bytearray()
+    while True:
+        if not peek(handle, None, 0, None, ctypes.byref(available), None):
+            error = ctypes.get_last_error()
+            if error not in (109, 232):  # ERROR_BROKEN_PIPE, ERROR_NO_DATA
+                raise ctypes.WinError(error)
+            break
+        if not available.value:
+            time.sleep(CHECKPOINT_SECONDS)
+            continue
+        block = os.read(fd, min(65536, available.value))
+        if not block:
+            break
+        chunks = block.split(b"\n")
+        pending.extend(chunks[0])
+        for chunk in chunks[1:]:
+            yield pending.decode("utf-8") + "\n"
+            pending = bytearray(chunk)
+    if pending:
+        yield pending.decode("utf-8")
+
+
 def _empty_read_checkpoint(status):
     """Give Python one bounded delivery window; never invent a signal receipt."""
     status['empty_read_signal_checkpoint_seconds'] = EOF_CHECKPOINT_SECONDS
@@ -163,6 +194,22 @@ class Win32ConsoleLine:
             )
 
 
+def _preserve_wait_interrupt(wait, *args):
+    try:
+        return wait(*args)
+    except RuntimeError as exc:
+        # SIGINT can arrive after Condition.wait releases its lock but before
+        # its restoration handler starts. Event.wait then masks the interrupt
+        # while exiting the condition. Preserve the signal for reader cleanup.
+        if exc.args == ('release unlocked lock',) and isinstance(exc.__context__, KeyboardInterrupt):
+            raise exc.__context__ from None
+        raise
+
+
+def _wait_for_reader(done, timeout):
+    return _preserve_wait_interrupt(done.wait, timeout)
+
+
 def read_console_line(backend, status):
     """Wait without spinning; check cancellation completion before reuse.
 
@@ -200,10 +247,11 @@ def read_console_line(backend, status):
         reader_start_completed=False,
     )
     try:
-        worker.start()
+        # Thread.start also waits on a threading.Event for its startup handshake.
+        _preserve_wait_interrupt(worker.start)
         start_completed = True
         status['reader_start_completed'] = True
-        while not done.wait(CHECKPOINT_SECONDS):
+        while not _wait_for_reader(done, CHECKPOINT_SECONDS):
             pass  # Every iteration slept in an event wait; Python checks signals.
         observation = getattr(backend, 'read_observation', None)
         if observation and observation['classification'] == 'empty_read':
@@ -232,7 +280,7 @@ def read_console_line(backend, status):
             try:
                 if worker.native_id is None:
                     status['cancellation_waiting_for_reader_start'] = True
-                    done.wait(min(CHECKPOINT_SECONDS, max(0, end - time.monotonic())))
+                    _wait_for_reader(done, min(CHECKPOINT_SECONDS, max(0, end - time.monotonic())))
                     continue
                 # Retrying handles the tiny gap before ReadConsoleW is pending.
                 error = backend.cancel(worker.native_id)
@@ -247,7 +295,7 @@ def read_console_line(backend, status):
                 )
                 if error:
                     status['cancel_error'] = error
-                done.wait(min(CHECKPOINT_SECONDS, max(0, end - time.monotonic())))
+                _wait_for_reader(done, min(CHECKPOINT_SECONDS, max(0, end - time.monotonic())))
             except KeyboardInterrupt:
                 attempt = getattr(backend, 'cancel_observation', None)
                 if attempt is not None:
@@ -263,7 +311,7 @@ def read_console_line(backend, status):
                 # A host cancellation error must not replace the initial
                 # interruption. Wait before another bounded cancellation try.
                 try:
-                    done.wait(min(CHECKPOINT_SECONDS, max(0, end - time.monotonic())))
+                    _wait_for_reader(done, min(CHECKPOINT_SECONDS, max(0, end - time.monotonic())))
                 except KeyboardInterrupt:
                     continue
         raise

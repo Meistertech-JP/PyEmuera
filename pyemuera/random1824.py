@@ -87,9 +87,12 @@ class SFMT19937:
     def uint32(self):
         if self.index >= 624:
             self._generate()
-        value = self.words[self.index]
+        index = self.index
+        # MTRandom indexes sfmt[idx++]. Even an out-of-range read advances idx.
         self.index += 1
-        return value
+        if index < 0:
+            raise fail('System.IndexOutOfRangeException:インデックスが配列の境界外です。')
+        return self.words[index]
 
     def uint64(self):
         return (self.uint32() << 32) | self.uint32()
@@ -105,17 +108,16 @@ class SFMT19937:
     def get_words(self):
         return self.words[:] + [self.index]
 
-    def set_words(self, values):
+    def set_words(self, values, *, allow_negative_index=False):
         if (
             not isinstance(values, (list, tuple))
             or len(values) != 625
             or any(type(x) is not int or not -(1 << 63) <= x < 1 << 63 for x in values)
         ):
             raise fail('RANDDATA must contain exactly 625 Int64 elements')
-        # Source casts the words to UInt32; retain that behavior. A negative
-        # index would crash the host: reject it before mutating the live RNG.
+        # SetRand casts words to UInt32 and stores the cursor as a signed Int32.
         index = ((values[624] + (1 << 31)) % (1 << 32)) - (1 << 31)
-        if index < 0:
+        if index < 0 and not allow_negative_index:
             raise fail('RANDDATA index is negative after Int32 conversion')
         self.words = [x & MASK for x in values[:624]]
         self.index = index
@@ -158,7 +160,12 @@ class EngineRandom:
             ):
                 raise fail('Unsupported RNG state schema or algorithm')
             trial = SFMT19937(0)
-            trial.set_words(state['state'])
+            # getstate emits the signed cursor verbatim, including a cursor
+            # installed by INITRAND before the first unsuccessful draw.
+            words = state['state']
+            signed_cursor = (isinstance(words, (tuple, list)) and len(words) == 625
+                             and type(words[-1]) is int and -(1 << 31) <= words[-1] < 0)
+            trial.set_words(words, allow_negative_index=signed_cursor)
             self.impl = trial
             self.algorithm = ALGORITHM
         else:
@@ -174,7 +181,7 @@ class EngineRandom:
 
     def set_native(self, values):
         trial = SFMT19937(0)
-        trial.set_words(values)
+        trial.set_words(values, allow_negative_index=True)
         self.impl = trial
         self.algorithm = ALGORITHM
 

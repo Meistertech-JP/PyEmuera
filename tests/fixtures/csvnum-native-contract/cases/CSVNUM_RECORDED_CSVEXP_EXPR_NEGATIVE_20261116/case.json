@@ -1,0 +1,35 @@
+{
+  "schema": "csvnum-native-contract-case.v1",
+  "case_id": "CSVNUM_RECORDED_CSVEXP_EXPR_NEGATIVE_20261116",
+  "source_condition_id": "CSVEXP_EXPR_NEGATIVE",
+  "batch_id": "B018",
+  "historical_verdict": "different_scoped",
+  "input_sha256": {
+    "ERB/MAIN.ERB": "ad1ff6a41238252e66081c21eb3e5f6f53a7e5df385492edae9260073a8d8153",
+    "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+    "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+  },
+  "expected_returncode": 1,
+  "expected_public_stdout_sha256": "3d68254c6bbb2f41b26b49f928c7cdd770e3547096e4b0affe63ccdb99bad0bf",
+  "stdout_markers": [
+    "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+    "BEFORE_CSVEXP_EXPR_NEGATIVE_0",
+    "HELPER_1 COUNT=1 ORDER=1",
+    "HELPER_2 COUNT=2 ORDER=12"
+  ],
+  "stdout_must_not_emit": [
+    "AFTER_CSVEXP_EXPR_NEGATIVE_0",
+    "DONE_CSVEXP_EXPR_NEGATIVE"
+  ],
+  "native_stop_line": 8,
+  "native_diagnostic": "参照可能範囲外を参照しました",
+  "native_warning_lines": [],
+  "native_warning_source_lines": [],
+  "baseline_94126ec": {
+    "returncode": 1,
+    "native_stop_line_matches": true,
+    "native_diagnostic_present": true,
+    "native_warnings_present": true,
+    "public_stdout_matches_after_newline_normalization": true
+  }
+}

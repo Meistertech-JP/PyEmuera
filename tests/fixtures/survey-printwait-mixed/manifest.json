@@ -1,0 +1,66 @@
+{
+  "survey_sha256": "f28751412a9386a630e33eecc764e44ad27c68d927f5f8beaa1dea46f7e5c111",
+  "survey_receipt": "evidence/printwait-mixed-20261127/readback.json",
+  "survey_receipt_sha256": "a30fcbdade5d147a306f6d51bc2c16c4644f16c7eb53c34312f3534cc26990c0",
+  "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+  "cases": [
+    {
+      "case_id": "PRINTVKWC15",
+      "conditions": [
+        "PRINTVKW-kana2",
+        "PRINTVKW-kana3"
+      ]
+    },
+    {
+      "case_id": "PRINTVDWC15",
+      "conditions": [
+        "PRINTVDW-kana0"
+      ]
+    }
+  ],
+  "conditions": {
+    "PRINTVKW-kana2": {
+      "case_id": "PRINTVKWC15",
+      "fixture": "PRINTVKW-kana2.bin",
+      "fixture_sha256": "7ac68292fbed5e2370f04bea40cbc9bacf2871df18719b594b986411e0e701e7",
+      "native_log_sha256": "c42947e7bb889f72145bb90225f73e921cbfd336872ba13ec986edc5974fa403",
+      "native_log_member": "evidence/printwait-mixed-20261127/PRINTVKW-kana2/native-after.log",
+      "expected_lines": [
+        "BEFORE_EMPTY_PRINTVKW",
+        "1|ああｱ ヴｳﾞ  X|3",
+        "AFTER_EMPTY_PRINTVKW",
+        "STATE A=123 R=701 RS=[sentinel]",
+        "SERIALIZED [<p align='left'><nobr><font color='#00FF00'>1|ああｱ ヴｳﾞ  X|3</font></nobr></p>]"
+      ]
+    },
+    "PRINTVKW-kana3": {
+      "case_id": "PRINTVKWC15",
+      "fixture": "PRINTVKW-kana3.bin",
+      "fixture_sha256": "d184c75ff5a4faa6a50f445e3756019bfd2d82e0f6e901db1767b934b7d4488e",
+      "native_log_sha256": "7062e5f6c8c30577ff2285df1757dba7fcad390a44ee16c641c77611014ea435",
+      "native_log_member": "evidence/printwait-mixed-20261127/PRINTVKW-kana3/native-after.log",
+      "expected_lines": [
+        "BEFORE_EMPTY_PRINTVKW",
+        "１｜あああ　ヴヴ　　Ｘ｜３",
+        "AFTER_EMPTY_PRINTVKW",
+        "STATE A=123 R=701 RS=[sentinel]",
+        "SERIALIZED [<p align='left'><nobr><font color='#00FF00'>１｜あああ　ヴヴ　　Ｘ｜３</font></nobr></p>]"
+      ]
+    },
+    "PRINTVDW-kana0": {
+      "case_id": "PRINTVDWC15",
+      "fixture": "PRINTVDW-kana0.bin",
+      "fixture_sha256": "0c333607f3cdf8c12c890d2c8d587dda40cd4f6cee6813823d2971db1b1d5f2f",
+      "native_log_sha256": "2163ba4e4d615c64ea045935ba46cd8e019059d434d6d2326765003548461500",
+      "native_log_member": "evidence/printwait-mixed-20261127/PRINTVDW-kana0/native-after.log",
+      "expected_lines": [
+        "BEFORE_EMPTY_PRINTVDW",
+        "1|あアｱ ヴｳﾞ  X|3",
+        "AFTER_EMPTY_PRINTVDW",
+        "STATE A=123 R=701 RS=[sentinel]",
+        "SERIALIZED [<p align='left'><nobr>1|あアｱ ヴｳﾞ  X|3</nobr></p>]"
+      ]
+    }
+  }
+}

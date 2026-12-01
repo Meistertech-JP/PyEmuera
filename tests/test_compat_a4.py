@@ -37,6 +37,16 @@ class CompatA4(Harness):
     def test_increment_string_rejected(self):
         vm=self.make()
         with self.assertRaises(EraError):vm.eval('STR++')
+        vm.set('A', 2)
+        for expression, message in [
+            ('--STR:(A++)', "文字列型に単項演算子'--'は適用できません"),
+            ('STR:(A++)--', "文字列型に後置単項演算子'--'は適用できません"),
+        ]:
+            with self.subTest(expression=expression):
+                with self.assertRaises(EraError) as caught:
+                    vm.eval(expression)
+                self.assertEqual(caught.exception.message, message)
+                self.assertEqual(vm.get('A'), 2)
     def test_increment_literal_rejected(self):
         vm=self.make()
         with self.assertRaises(EraError):vm.eval('1++')

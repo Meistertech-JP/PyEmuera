@@ -89,7 +89,12 @@ class EagerArgumentsR5(unittest.TestCase):
         self.assertEqual(len(vm.program.argument_diagnostics),1);self.assertEqual(vm.program.argument_coverage[1]['trigger'],'AnalysisMode')
     def test_fatal_unmatched_block_not_downgraded(self):
         for mode in ['YES','NO']:
-            with self.assertRaises(EraError):self.make('@MAIN\nIF 1\nRETURN\n',mode=mode)
+            vm=self.make('@MAIN\nPRINTL BEFORE\nIF 1\nPRINTL BODY\nELSE\nPRINTL ELSE_BODY\n',mode=mode)
+            with self.assertRaises(EraError) as caught:vm.run('MAIN')
+            self.assertEqual((caught.exception.code,caught.exception.location.line),('E_SYNTAX',3))
+            output=self.output.getvalue()
+            self.assertIn('警告Lv2:Different.ERB:3行目:IFに対応するENDIFが見つかりません',output)
+            self.assertIn('BEFORE',output);self.assertNotIn('BODY',output);self.assertNotIn('ELSE_BODY',output)
     def test_case_nested_strings_and_multiple_conditions_eager(self):
         vm=self.make('@MAIN\nSELECTCASE "GO TO X"\nCASE "NO",("GO TO X")\nA=1\nCASEELSE\nA=2\nENDSELECT\nRETURN\n')
         self.assertEqual(vm.program.argument_diagnostics,[]);vm.run('MAIN');self.assertEqual(vm.eval('A'),1)

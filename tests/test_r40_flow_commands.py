@@ -13,7 +13,7 @@ class R40FlowCommands(Harness):
     def test_begin_title_callee_returns_to_system_title(self):
         vm = self.make('@SYSTEM_TITLE\nA=1\nRESULT=77\nCALL PROBE\nB=RESULT\nA+=10\nQUIT\n@PROBE\nBEGIN TITLE\nA=999', max_steps=40)
         vm.run()
-        self.assertEqual((vm.get('A'), vm.get('B'), vm.exit_reason), (11, 0, 'quit'))
+        self.assertEqual((vm.get('A'), vm.get('B'), vm.exit_reason), (11, 77, 'quit'))
         self.assertEqual(vm.frames, [])
 
     def test_begin_nested_calls_continue_until_outer_return(self):

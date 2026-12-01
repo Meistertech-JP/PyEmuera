@@ -45,15 +45,57 @@ def _join(ref, variable, values):
         if len(values) > 3 and values[3] is not None
         else ref.size() - start
     )
-    end = start + count
-    if not 0 <= start <= end <= ref.size():
-        raise EraError('STRJOIN range', code='E_INDEX')
+    if count < 0:
+        raise EraError('STRJOIN range', code='E_INDEX',
+                           diagnostic_message=f'STRJOINの第4引数({count})が負の値になっています')
+    end = i64(start + count)
+    size = ref.size()
+    for position, bound in ((2, start), (3, end)):
+        if bound < 0 or bound > size:
+            raise EraError(
+                'STRJOIN range', code='E_INDEX',
+                diagnostic_message=f'STRJOIN命令の第{position}引数({bound})は配列{variable.name}の範囲外です',
+            )
     return delimiter.join(
         str(variable.get(ref.key[:-1] + (index,))) for index in range(start, end)
     )
 
 
-def function(vm, name, values):
+def validate_match_range(vm, name, ref, start, end):
+    """Apply the bounds used by Creator.Method.cs MatchMethod."""
+    variable = ref.variable
+    if name == 'MATCH':
+        size = ref.size()
+        if start < 0 or start > size:
+            raise EraError(
+                f'MATCH命令の第3引数({start})は配列{variable.name}の範囲外です',
+                code='E_INDEX',
+            )
+        if end < 0 or end > size:
+            raise EraError(
+                f'MATCH命令の第4引数({end})は配列{variable.name}の範囲外です',
+                code='E_INDEX',
+            )
+        return
+
+    character_count = vm.data.character_count
+    if (
+        start >= character_count
+        or start < 0
+        or end > character_count
+        or end < 0
+    ):
+        raise EraError(
+            'CMATCH関数の範囲指定がキャラクタ配列の範囲を超えています('
+            + str(start)
+            + '～'
+            + str(end)
+            + ')',
+            code='E_INDEX',
+        )
+
+
+def function(vm, name, values, *, match_range_validated=False):
     """Read an ordinary last axis or a character axis from an existing Ref.
 
     Returns an Int64-compatible aggregate/index/count or a joined string.
@@ -69,6 +111,35 @@ def function(vm, name, values):
     if name == 'STRJOIN':
         return _join(ref, variable, values)
 
+    if name in ('MATCH', 'CMATCH'):
+        start = (
+            integer(values[2])
+            if len(values) > 2 and values[2] is not None
+            else 0
+        )
+        end = (
+            integer(values[3])
+            if len(values) > 3 and values[3] is not None
+            else vm.data.character_count if name == 'CMATCH' else ref.size()
+        )
+        if not match_range_validated:
+            validate_match_range(vm, name, ref, start, end)
+        if name == 'CMATCH' and not variable.character:
+            raise EraError('Character variable required', code='E_TYPE')
+        if variable.string != isinstance(values[1], str):
+            raise EraError(name + ': target type differs from array type', code='E_TYPE')
+        if len(variable.dims) > 1:
+            raise Unsupported(name + ' multidimensional matching')
+        items = [
+            variable.get(
+                (index,) + ref.key[1:]
+                if name == 'CMATCH'
+                else ref.key[:-1] + (index,)
+            )
+            for index in range(start, end)
+        ]
+        return sum(value == values[1] for value in items)
+
     offset = 3 if in_range else 2 if matching else 1
     size = vm.data.character_count if character_axis else ref.size()
     start = (
@@ -81,7 +152,22 @@ def function(vm, name, values):
         if len(values) > offset + 1 and values[offset + 1] is not None
         else size
     )
-    if not 0 <= start <= end <= size:
+    aggregate = name in ('SUMARRAY', 'SUMCARRAY', 'MAXARRAY', 'MAXCARRAY', 'MINARRAY', 'MINCARRAY')
+    if not character_axis and (aggregate or in_range):
+        # IsArrayRangeValid identifies the first invalid endpoint by argument.
+        for position, bound in enumerate((start, end), start=offset + 1):
+            if not 0 <= bound <= size:
+                raise EraError(
+                    f'{name}: invalid range {start}:{end}', code='E_INDEX',
+                    diagnostic_message=f'{name}命令の第{position}引数({bound})は配列{variable.name}の範囲外です',
+                )
+    elif in_range:
+        if not (0 <= start < size and 0 <= end <= size):
+            raise EraError(
+                f'{name}: invalid range {start}:{end}', code='E_INDEX',
+                diagnostic_message=f'{name}関数の範囲指定がキャラクタ配列の範囲を超えています({start}～{end})',
+            )
+    elif not (0 <= start <= size and 0 <= end <= size) or (start > end and not aggregate):
         raise EraError(f'{name}: invalid range {start}:{end}', code='E_INDEX')
     if character_axis and not variable.character:
         raise EraError('Character variable required', code='E_TYPE')
@@ -101,6 +187,11 @@ def function(vm, name, values):
 
     # Materialize once before reducing. Do not short-circuit matching or make
     # these reads lazy: doing so would change the observable read/error order.
+    # GetMaxArray/GetMinArray seed the result with the element at start,
+    # including an empty or reversed interval. Read that element only once.
+    if aggregate and start >= end and not name.startswith('SUM'):
+        key = (start,) + ref.key[1:] if character_axis else ref.key[:-1] + (start,)
+        return variable.get(key)
     items = [
         (
             index,
@@ -112,13 +203,11 @@ def function(vm, name, values):
     ]
     if matching:
         hits = [index for index, value in items if value == values[1]]
-        if name in ('MATCH', 'CMATCH'):
-            return len(hits)
         if not hits:
             return -1
         return hits[-1] if 'LAST' in name else hits[0]
     if in_range:
-        return sum(values[1] <= value <= values[2] for _, value in items)
+        return sum(values[1] <= value < values[2] for _, value in items)
 
     elements = [value for _, value in items]
     if name.startswith('SUM'):

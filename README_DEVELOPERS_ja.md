@@ -71,7 +71,7 @@ python -X utf8 -B tools/run_final_tests_r47.py --pyz PyEmuera.pyz --suite releas
 
 - `--pyz` で指定した pyz からエンジンを読み込んでテストします（ソースの `pyemuera/` は使いません）。ソースを変更した場合は、先に pyz をビルドし（次の章）、そのファイルを `--pyz` に指定してください。なお `test_r35_diagnostics` は、このフォルダーの `PyEmuera.pyz` を直接実行します。ソースを変更したときは、原本を保管した別の開発用コピーで、直下の `PyEmuera.pyz` と `--pyz` の両方を変更後の pyz に揃えてテストしてください。
 - テストIDの一覧とscopeは、ソース内の `tests/fixtures/public_suite/` から読みます。`--baseline-ids` を省略すると同梱の初期3,384 IDsを使い、IDの削除・改名があれば実行前に停止します。明示的な別一覧も指定できます。
-- 全3,678 IDsを保持し、release 3,656件とcharacterization 22件を重複なく分けます。releaseには、新規状態の `NEXTCOM`・`PREVCOM` が0である検証も含みます。`BEGIN TRAIN` で-1になる条件とは別です。
+- 全3,860 IDsを保持し、release 3,838件とcharacterization 22件を重複なく分けます。releaseには、新規状態の `NEXTCOM`・`PREVCOM` が0である検証と、40件のCSVNUM native-contract回帰を含みます。`BEGIN TRAIN` で-1になる条件とは別です。
 - 結果は `--out` の JSON（全テストID・成否・スキップ理由・失敗の詳細）と、同名の `.log`（詳細なログ）に保存されます。`--out` はこのフォルダーの外を指定することをおすすめします。
 - 画面の最後に要約が表示され、`"successful": true` で終了コード 0 なら、選択したsuiteで失敗・エラーはありません。失敗・エラーが1件でもあれば終了コードは 1 です。SKIPの有無と理由は結果JSONで別に確認してください。
 - テストはテストデータを UTF-8 として読みます。runner はUTF-8モードでの実行を確保し、子プロセスにも `PYTHONUTF8=1` を引き継ぎます。既に `-X utf8` などでUTF-8モードになっている場合は再起動せず、そのまま実行します。
@@ -86,7 +86,7 @@ python -X utf8 -B tools/run_final_tests_r47.py --pyz PyEmuera.pyz --suite charac
 
 この22件はPython内部のメソッド置き換え・呼び出し回数など、NativeのERB互換契約外の条件を記録します。元のテストID・本文を残して実行し、FAIL・ERRORはそのまま出力して終了コード1を返します。スキップ・xfailによって成功扱いにはしません。releaseの成否と混ぜず、元の失敗ログも保存してください。新規状態のsentinelを0とする検証はreleaseに含み、この22件には含めません。
 
-必要なら `--suite all` で元の3,678 IDs全体を選択できます。その場合もcharacterizationの失敗は失敗のままなので、全体を無条件にPASSと解釈しないでください。標準runnerは、指定したpyzをテストとソースより先に読み込みます。通常の `unittest` discoveryでは展開したソース内の実装を使用します。
+必要なら `--suite all` で全3,860 IDsを選択できます。その場合もcharacterizationの失敗は失敗のままなので、全体を無条件にPASSと解釈しないでください。標準runnerは、指定したpyzをテストとソースより先に読み込みます。通常の `unittest` discoveryでは展開したソース内の実装を使用します。
 
 ### 一部のテストだけを実行する
 
@@ -95,6 +95,7 @@ python -X utf8 -B tools/run_final_tests_r47.py --pyz PyEmuera.pyz --suite charac
 ```console
 python -m unittest discover -s tests -t tests -p "test_r50_arraysort.py"
 python -m unittest discover -s tests -t tests -p "test_r50_*.py" -v
+python -m unittest discover -s tests -t tests -p "test_survey_printdata53.py"
 ```
 
 Windows のコマンド プロンプトで実行すると、入力処理を検査する一部のテストがキーボード入力を待って止まることがあります。標準入力を空にして実行してください（コマンド プロンプト：末尾に `< nul`、Linux：`< /dev/null`）。全テストの runner は、この処理を自動で行います。
@@ -114,6 +115,16 @@ python -m unittest discover -s tests -t tests -p "test_r45_windows_interrupts.py
 ```
 
 これは通常プレイの中断失敗率を示す値ではありません。実利用への影響がないとも断定していません。異なる失敗をこの既知事象にまとめず、最初の結果と再実行結果を分けて記録します。
+
+### SAVE/LOADの保存観測を照合する（3.1.0開発版）
+
+ソースルートから次のコマンドを実行すると、同梱した入力と期待値を使って、指定したpyzを検査できます。出力先はソースツリーの外に指定してください。
+
+```text
+python -X utf8 tools/replay_survey_save_load.py --all --run --pyz PyEmuera.pyz --output-root ../save-load-results
+```
+
+36ケースを38回実行します。破損したグローバルセーブの2ケースは、本家テキスト形式をEmuera1824+v24の保存観測、JSON形式をPyEmuera 3.0.0の保存観測と照合します。ケースごとの照合範囲は `tests/fixtures/survey-save-load/inputs/manifest.json` の `replay` にあります。各実行の `result.json` には使用したエンジン、入力のSHA-256、終了コード、比較項目ごとの結果が残ります。個別に再実行するときは `--all` を `--case ケースID` に置き換えてください。
 
 ## pyz をビルドする
 
@@ -183,7 +194,7 @@ python tools/verify_arraysort_native.py --installed --out ../arraysort-installed
 python tools/build_release_archives.py --out ../release3-dist
 ```
 
-生成される分割ZIP名は `PyEmuera-3.0.0-runtime.zip` と `PyEmuera-3.0.0-source.zip` です。公開用の分割ZIPは `packaging/public/source-files.txt` に列挙されたソースだけを含み、作業ディレクトリの未登録ファイルは取り込みません。
+生成物は `PyEmuera-3.1.0-runtime.zip`、`PyEmuera-3.1.0-source.zip`、単独配布用の `PyEmuera.pyz` と `SHA256SUMS.txt` です。公開用の分割ZIPは `packaging/public/source-files.txt` に列挙されたソースだけを含み、作業ディレクトリの未登録ファイルは取り込みません。
 
 `tools/assemble_public.py` と `packaging/public/selection.json` は、旧来の一体型ZIPを作る互換ツールです。現在の正式な分割配布物には使用しません。
 

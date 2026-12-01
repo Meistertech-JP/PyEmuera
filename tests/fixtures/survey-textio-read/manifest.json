@@ -1,0 +1,93 @@
+{
+  "scope": "Original input and repeated Native log; four ERB marker lines include both result registers, local destination, helper count and order. The GUI and CLI OUTPUTLOG notices differ.",
+  "cases": [
+    {
+      "case_id": "TEXTIO_PARENT_MALFORMED_CMD_E0_20261116",
+      "inputs": {
+        "emuera.config": "objects/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/TEXTIO.ERB": "objects/0710563039b5de9489438f3e054549217d360b9d09813fe80ba2c32b3716e448",
+        "txt07.txt": "objects/523a8c7a2658779be02272510b20720d3a29f473fa40a443b8e68f965d244601"
+      },
+      "native_log": "objects/97695a5c52f3df450192ffd7e38a9543c65b0646c6166d6038b2499547c6826e",
+      "native_log_sha256": "97695a5c52f3df450192ffd7e38a9543c65b0646c6166d6038b2499547c6826e",
+      "native_archive_member": "command-coverage-20261111/evidence/text-io-malformed-followup-20261116/runs/MALFORMED_CMD_E0_V2/native-01/emuera.log",
+      "public_3_0_0": {
+        "markers": [
+          "BEGIN MALFORMED_CMD_E0_V2",
+          "BEFORE LOADTEXT_CMD_E0",
+          "AFTER LOADTEXT_CMD_E0 C=-999 INT=777 STR=[] OUT=[OUT_SENTINEL] COUNT=3 ORDER=123",
+          "DONE MALFORMED_CMD_E0_V2"
+        ],
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "match": false,
+        "exit": 0
+      }
+    },
+    {
+      "case_id": "TEXTIO_PARENT_MALFORMED_CMD_E1_20261116",
+      "inputs": {
+        "emuera.config": "objects/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/TEXTIO.ERB": "objects/c839315c4f5a218b7849eb4340be96b306a1f51142e3b8f7657a690ff87c420d",
+        "txt07.txt": "objects/e7ee374f83cafe488aca0492f16e17c8a208c2a08dc527b9fcd725ada7fd9df0"
+      },
+      "native_log": "objects/0fbe1af4e79cc0669bdffc96abe568ae11839f9cb178e445c9bf8392ebd78086",
+      "native_log_sha256": "0fbe1af4e79cc0669bdffc96abe568ae11839f9cb178e445c9bf8392ebd78086",
+      "native_archive_member": "command-coverage-20261111/evidence/text-io-malformed-followup-20261116/runs/MALFORMED_CMD_E1_V2/native-01/emuera.log",
+      "public_3_0_0": {
+        "markers": [
+          "BEGIN MALFORMED_CMD_E1_V2",
+          "BEFORE LOADTEXT_CMD_E1",
+          "AFTER LOADTEXT_CMD_E1 C=-999 INT=777 STR=[] OUT=[OUT_SENTINEL] COUNT=3 ORDER=123",
+          "DONE MALFORMED_CMD_E1_V2"
+        ],
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "match": false,
+        "exit": 0
+      }
+    },
+    {
+      "case_id": "TEXTIO_PARENT_MALFORMED_EXPR_E0_20261116",
+      "inputs": {
+        "emuera.config": "objects/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/TEXTIO.ERB": "objects/58c2c23aed7a09ab0f78d9f66dd77a835b9e7a82c74981c03499958ad34f73f1",
+        "txt07.txt": "objects/523a8c7a2658779be02272510b20720d3a29f473fa40a443b8e68f965d244601"
+      },
+      "native_log": "objects/93552a2a5b33780ccdd30ce2e8ef8eab162ebde11e5e5d4e820d63fc763bb1a5",
+      "native_log_sha256": "93552a2a5b33780ccdd30ce2e8ef8eab162ebde11e5e5d4e820d63fc763bb1a5",
+      "native_archive_member": "command-coverage-20261111/evidence/text-io-malformed-followup-20261116/runs/MALFORMED_EXPR_E0_V2/native-01/emuera.log",
+      "public_3_0_0": {
+        "markers": [
+          "BEGIN MALFORMED_EXPR_E0_V2",
+          "BEFORE LOADTEXT_EXPR_E0",
+          "AFTER LOADTEXT_EXPR_E0 C=-999 INT=777 STR=[SENTINEL] OUT=[] COUNT=3 ORDER=123",
+          "DONE MALFORMED_EXPR_E0_V2"
+        ],
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "match": false,
+        "exit": 0
+      }
+    },
+    {
+      "case_id": "TEXTIO_PARENT_MALFORMED_EXPR_E1_20261116",
+      "inputs": {
+        "emuera.config": "objects/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/TEXTIO.ERB": "objects/2d3a2a1b04be6b6c7ea4f9e40f32dab2be25414fae01815358abe79c82d969b9",
+        "txt07.txt": "objects/e7ee374f83cafe488aca0492f16e17c8a208c2a08dc527b9fcd725ada7fd9df0"
+      },
+      "native_log": "objects/79cc184bc13e81cb19b335087e8708dbebacaa3245619d2ee2a02e400062d3fa",
+      "native_log_sha256": "79cc184bc13e81cb19b335087e8708dbebacaa3245619d2ee2a02e400062d3fa",
+      "native_archive_member": "command-coverage-20261111/evidence/text-io-malformed-followup-20261116/runs/MALFORMED_EXPR_E1_V2/native-01/emuera.log",
+      "public_3_0_0": {
+        "markers": [
+          "BEGIN MALFORMED_EXPR_E1_V2",
+          "BEFORE LOADTEXT_EXPR_E1",
+          "AFTER LOADTEXT_EXPR_E1 C=-999 INT=777 STR=[SENTINEL] OUT=[] COUNT=3 ORDER=123",
+          "DONE MALFORMED_EXPR_E1_V2"
+        ],
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "match": false,
+        "exit": 0
+      }
+    }
+  ]
+}

@@ -3,6 +3,24 @@
 from .errors import EraError
 
 
+class PartialArrayIndices(EraError):
+    """A multidimensional reference with some required indices absent."""
+
+
+def check_multidimensional_indices(name, rank, character, count):
+    # VariableParser accepts a bare name as a descriptor. A partially
+    # indexed multidimensional term fails even in a descriptor argument.
+    if 0 < count < rank + character:
+        kind = 'キャラクタ二次元' if character else ('二次元' if rank == 2 else '三次元')
+        raise PartialArrayIndices(f'{kind}配列変数{name}の引数は省略できません', code='E_INDEX')
+
+
+class MissingElementIndices(EraError):
+    # VariableNoArgTerm raises only when an operation requests an element.
+    def __init__(self, name):
+        super().__init__(f'変数{name}に必要な引数が不足しています', code='E_REFERENCE')
+
+
 def write_many(refs, values):
     for position, (ref, value) in enumerate(zip(refs, values)):
         try:

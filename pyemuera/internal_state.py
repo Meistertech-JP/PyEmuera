@@ -29,6 +29,7 @@ SYNTAX_CACHE_ATTRIBUTES = (
     "_expression_cache",
     "_assignment_cache",
     "_loop_cache",
+    "_array_index_arities",
 )
 
 LAZY_VALIDATION_CACHE_ATTRIBUTES = (
@@ -54,6 +55,12 @@ VM_CACHE_CONTRACTS = (
         "_loop_cache", "VM", "VM.__init__/_execute_loop",
         "FOR source text", ("split argument syntax",),
         "eager per-instance dict", "invalid argument count does not insert; live reference/value failures may retain the tuple",
+    ),
+    CacheContract(
+        "_array_index_arities", "VM", "VM.__init__/partial_index_terms",
+        "variable name", ("global and private declaration ranks",),
+        "per-instance dict, populated after declaration initialization",
+        "variable bindings, dimensions and failed checks are never cached",
     ),
     CacheContract(
         "_r13_command_argument_cache", "VM", "command_arguments.lazy",
@@ -91,10 +98,10 @@ VM_CACHE_CONTRACTS = (
         "failed key absent; validation precedes every substitution side effect",
     ),
     CacheContract(
-        "_resource_catalog_checked", "VM", "resources1824.function",
-        "one catalog snapshot per VM", ("game root", "resource CSV bytes", "program encoding"),
-        "absent=unscanned; None=scan complete with no active declaration; Location=active declaration",
-        "scan error leaves it absent; an active snapshot survives the query's Unsupported result",
+        "_resource_catalog_checked", "VM", "resources1824._lookup",
+        "one catalog snapshot per VM", ("game root", "resource CSV and image bytes", "program encoding"),
+        "absent=unscanned; None=empty catalog; dict=registered sprite metadata",
+        "scan error leaves it absent; successful lookups share the catalog snapshot",
     ),
 )
 

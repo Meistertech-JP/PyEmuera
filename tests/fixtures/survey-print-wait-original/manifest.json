@@ -1,0 +1,119 @@
+{
+  "source": {
+    "survey_sha256": "a776ee0c810174687224f90de9deca5b23e62eda891ea4ea8458628674dc2e93",
+    "catalog": "results/survey.json",
+    "catalog_sha256": "499652bad50c7e39576df8cbbc7d718d2aabd23d3c79298c8dfbdfd6dca4501f",
+    "input_index": "evidence/shared-run-readback-20261127/grouped-launch-index.json",
+    "input_index_sha256": "7c6bdd93a525b521796a74cfb074b6e1580dc4ab53f4939928c39bc258bbd873",
+    "original_batch": "evidence/multi-group-second-72-20261117/index.json",
+    "original_batch_sha256": "5e6d5bf4cc105b4253bd71400c364d90fd5a2c5ff4d308bdf211585620f92c9d",
+    "batch_pointer": "/batches/35",
+    "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "native_logs": [
+      {
+        "path": "evidence/multi-group-second-72-20261117/assets/6b3d88ae42c07478829b28af3a49b89c364e267deb5246a576e92d6c01d5d0c9.bin",
+        "sha256": "6b3d88ae42c07478829b28af3a49b89c364e267deb5246a576e92d6c01d5d0c9",
+        "mode": "native-01"
+      },
+      {
+        "path": "evidence/multi-group-second-72-20261117/assets/6b3d88ae42c07478829b28af3a49b89c364e267deb5246a576e92d6c01d5d0c9.bin",
+        "sha256": "6b3d88ae42c07478829b28af3a49b89c364e267deb5246a576e92d6c01d5d0c9",
+        "mode": "native-02"
+      }
+    ],
+    "native_action": "Return (eight stages)",
+    "public_replay": "evidence/shared-run-readback-20261127/grouped-replay.json",
+    "public_replay_sha256": "70e25fb0ae4cd4df681745e87ac783c7b8cff7fd1085308b1d0785df5aefcbe2"
+  },
+  "inputs": {
+    "ERB/SEARCHBOUND01.ERB": "4eed9730d71f108112368cb6f7bced9a5ae28eab25359c002d41685c220ff133",
+    "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+  },
+  "native_log_sha256": "6b3d88ae42c07478829b28af3a49b89c364e267deb5246a576e92d6c01d5d0c9",
+  "stdin_hex": "0a0a0a0a0a0a0a0a",
+  "stdin_sha256": "79488488398f5f5aed236dd6e9f914599370d04dfe70fda61b8c83bf739b1088",
+  "native_arm_sequence": [
+    "ARM240 1 PRINTFORMSKW",
+    "ARM240 2 PRINTDATAKW",
+    "ARM240 3 PRINTDW",
+    "ARM240 4 PRINTVDW",
+    "ARM240 5 PRINTSDW",
+    "ARM240 6 PRINTFORMDW",
+    "ARM240 7 PRINTFORMSDW",
+    "ARM240 8 PRINTDATADW"
+  ],
+  "cases": {
+    "PRINTNORMAL240_PRINTFORMSKW": {
+      "stage": "1",
+      "command": "PRINTFORMSKW",
+      "survey_case_pointer": "/main_scenarios/1245",
+      "original_batch_case_pointer": "/batches/35/cases/3",
+      "targets": [
+        {
+          "kind": "command_or_syntax",
+          "name": "PRINTFORMSKW"
+        }
+      ]
+    },
+    "PRINTNORMAL240_PRINTDW": {
+      "stage": "3",
+      "command": "PRINTDW",
+      "survey_case_pointer": "/main_scenarios/1247",
+      "original_batch_case_pointer": "/batches/35/cases/0",
+      "targets": [
+        {
+          "kind": "command_or_syntax",
+          "name": "PRINTDW"
+        }
+      ]
+    },
+    "PRINTNORMAL240_PRINTVDW": {
+      "stage": "4",
+      "command": "PRINTVDW",
+      "survey_case_pointer": "/main_scenarios/1248",
+      "original_batch_case_pointer": "/batches/35/cases/5",
+      "targets": [
+        {
+          "kind": "command_or_syntax",
+          "name": "PRINTVDW"
+        }
+      ]
+    },
+    "PRINTNORMAL240_PRINTSDW": {
+      "stage": "5",
+      "command": "PRINTSDW",
+      "survey_case_pointer": "/main_scenarios/1249",
+      "original_batch_case_pointer": "/batches/35/cases/4",
+      "targets": [
+        {
+          "kind": "command_or_syntax",
+          "name": "PRINTSDW"
+        }
+      ]
+    },
+    "PRINTNORMAL240_PRINTFORMDW": {
+      "stage": "6",
+      "command": "PRINTFORMDW",
+      "survey_case_pointer": "/main_scenarios/1250",
+      "original_batch_case_pointer": "/batches/35/cases/1",
+      "targets": [
+        {
+          "kind": "command_or_syntax",
+          "name": "PRINTFORMDW"
+        }
+      ]
+    },
+    "PRINTNORMAL240_PRINTFORMSDW": {
+      "stage": "7",
+      "command": "PRINTFORMSDW",
+      "survey_case_pointer": "/main_scenarios/1251",
+      "original_batch_case_pointer": "/batches/35/cases/2",
+      "targets": [
+        {
+          "kind": "command_or_syntax",
+          "name": "PRINTFORMSDW"
+        }
+      ]
+    }
+  }
+}

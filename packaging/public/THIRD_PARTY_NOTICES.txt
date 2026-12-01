@@ -86,30 +86,29 @@ are listed in the source ZIP in SOURCES.md and THIRD_PARTY_NOTICES.md.
 6. Not included / 同梱していないもの
 --------------------------------------------------------------
 This package does not include Emuera.exe or save data. It includes the sample
-game in "sample" and ZORKERB r29 in "ZORKERB" (source ZIP: examples/zorkerb).
+game in "sample" and the ZORKERB-I and ZORKERB-II folders (source ZIP: examples/zorkerb).
 The runtime ZIP contains no Emuera source code. The separate source ZIP
 contains only the five test files listed in section 1. The sample game in the "sample" folder was written for PyEmuera.
-本パッケージには散歩帳と ZORKERB r29 を含みます。Emuera.exe とセーブデータは含みません。
+本パッケージには散歩帳と ZORKERB I・II を含みます。Emuera.exe とセーブデータは含みません。
 実行用ZIPにEmueraのソースコードは含まれません。ソース用ZIPには1章の5ファイルを含みます。
 sample フォルダーのサンプルは PyEmuera 用に作成したものです。
 
 
-7. ZORKERB r29 / Zork I
+7. ZORKERB I / ZORKERB II (r30)
 --------------------------------------------------------------
-ZORKERB is an unofficial ERB port of Zork I. Its adaptation is
-Copyright (c) 2026 Meistertech-JP, MIT License. Original Zork I text and
-source-derived material: Copyright (c) 2025 Microsoft, MIT License,
-https://github.com/historicalsource/zork1 . These licenses are separate
-from PyEmuera’s. Full notices and permission texts accompany the game:
-ZORKERB/LICENSE, ZORKERB/THIRD_PARTY_NOTICES.md, and
-ZORKERB/licenses/ZORK1-MIT.txt (source ZIP: examples/zorkerb/).
-https://github.com/Meistertech-JP/ZORKERB/releases/tag/r29
-Zork and Infocom may be trademarks of their respective owners; use of their
-names identifies the work and does not imply endorsement.
-The retained upstream notice describes the original r29 distribution and its
-PyEmuera 3.0.0b2 pyz; this package uses the single engine at its root instead.
+The ERB adaptations are Copyright (c) 2026 Meistertech-JP, MIT License.
+The original Zork I and II text and source-derived materials are
+Copyright (c) 2025 Microsoft, MIT License. Zork and Infocom may be
+trademarks of their respective owners. Both ports are unofficial.
+https://github.com/Meistertech-JP/ZORKERB/releases/tag/r30
 
-ZORKERB は Zork I の非公式移植です。権利表示とライセンス本文は上記の
-ZORKERB フォルダー内にあります。Zork・Infocom 等は各権利者の商標である
-場合があり、名称の使用は公式の承認を意味しません。原版の権利表示にある
-同梱 PyEmuera 3.0.0b2 は r29 原版の説明で、本配布物のエンジンはルートの1個です。
+Full notices are in zorkerb/LICENSE, zorkerb/THIRD_PARTY_NOTICES.md,
+zorkerb/licenses/ZORK1-MIT.txt and zorkerb/licenses/ZORK2-MIT.txt.
+The source ZIP places these files under examples/zorkerb/.
+Use the root SHA256SUMS.txt to verify this ZIP. The checksum list
+in zorkerb/ describes the original r30 package, including its engine.
+
+ZORKERB I・II は非公式の ERB 移植です。移植部分は Meistertech-JP、
+原作に由来する文章・コードは Microsoft の著作物で、各 MIT License
+の全文を上記のパスに収録しています。本配布物の照合には ZIP 直下の
+SHA256SUMS.txt を使用します。zorkerb 内の一覧は原版 r30 の記録です。

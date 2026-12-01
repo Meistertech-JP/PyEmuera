@@ -99,15 +99,15 @@ class DynamicReferencePaths(Harness):
         self.assertEqual(vm.get('I'), 0)
 
     def test_dynamic_single_index_zero_fills_and_validates_trailing_axis(self):
-        vm, var = self.make_array()
+        # v24 rejects the partial term before its first index is evaluated.
+        vm, _ = self.make_array()
         vm.set('I', 1)
-        self.assertEqual(vm._resolve_ref(parse('A:I')), (var, (1, 0)))
-        vm.data.variables['A'] = Variable('A', (2, 0))
-        with self.assertRaises(EraError) as error:
-            vm._resolve_ref(parse('A:I'))
-        with self.assertRaises(EraError) as expected:
-            vm.data.variables['A'].validate((1, 0))
-        self.assertEqual(error.exception.as_dict(), expected.exception.as_dict())
+        for dims in ((2, 3), (2, 0)):
+            with self.subTest(dims=dims):
+                vm.data.variables['A'].dims = dims
+                with self.assertRaisesRegex(EraError, '二次元配列変数Aの引数は省略できません'):
+                    vm._resolve_ref(parse('A:(I++)'))
+                self.assertEqual(vm.get('I'), 1)
 
     def test_zero_base_ref_rebinding_and_writes_observe_live_target(self):
         vm, old = self.make_array((3,))
@@ -136,14 +136,17 @@ class DynamicReferencePaths(Harness):
         self.assertIs(vm._resolve_ref(node)[0], old)
         new = Variable('A', (3, 2))
         vm.data.variables['A'] = new
-        actual, key = vm._resolve_ref(node)
+        with self.assertRaisesRegex(EraError, '二次元配列変数Aの引数は省略できません'):
+            vm._resolve_ref(node)
+        complete = parse('A:I:0')
+        actual, key = vm._resolve_ref(complete)
         self.assertIs(actual, new)
         self.assertEqual(key, (1, 0))
         vm.set('I', 2)
-        self.assertEqual(vm._resolve_ref(node)[1], (2, 0))
+        self.assertEqual(vm._resolve_ref(complete)[1], (2, 0))
         new.dims = (2, 2)
         with self.assertRaises(EraError) as error:
-            vm._resolve_ref(node)
+            vm._resolve_ref(complete)
         self.assertEqual(error.exception.code, 'E_INDEX')
 
     def test_lookup_and_ref_errors_precede_dynamic_effects(self):
@@ -190,7 +193,9 @@ class DynamicReferencePaths(Harness):
         self.assertEqual(vm.read_node(node), 10)
         new = Variable('NEW', (1, 1), default=30)
         scope['ALIAS'] = Ref(new, (0, 0))
-        self.assertEqual(vm.read_node(node), 30)
+        with self.assertRaisesRegex(EraError, '変数ALIASに必要な引数が不足しています'):
+            vm.read_node(node)
+        self.assertEqual(vm.read_node(parse('ALIAS:0:0')), 30)
         scope['ALIAS'] = Ref(new, (1, 0))
         with self.assertRaises(EraError) as error:
             vm.read_node(node)

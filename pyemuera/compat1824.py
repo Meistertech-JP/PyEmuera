@@ -9,7 +9,7 @@ import math
 import re
 from pathlib import Path
 from .errors import EraError, Unsupported
-from .expr import integer, evaluate, i64
+from .expr import _number_token, integer, evaluate, i64
 from .text import display_width, legacy_substring
 
 from .registry import FUNCTION_SPECS
@@ -40,10 +40,19 @@ def units(text):
     return [int.from_bytes(raw[i : i + 2], 'little') for i in range(0, len(raw), 2)]
 
 
-def scalar_at(text, index):
+def scalar_at(text, index, *, encode_to_uni=False):
     a = units(text)
     if not 0 <= index < len(a):
+        if encode_to_uni:
+            prefix = f'ENCOIDETOUNI関数の第２引数({index})が'
+            reason = '負の値です' if index < 0 else f'第１引数の文字列({text})の文字数を超えています'
+            raise error(prefix + reason, 'E_INDEX')
         raise error('UTF-16 index outside string', 'E_INDEX')
+    return scalar_from_units(a, index)
+
+
+def scalar_from_units(a, index):
+    """Convert one in-range UTF-16 position to a scalar."""
     n = a[index]
     if 0xD800 <= n <= 0xDBFF:
         if index + 1 >= len(a) or not 0xDC00 <= a[index + 1] <= 0xDFFF:
@@ -64,9 +73,26 @@ def rule_string(vm, pattern):
     )
 
 
+def digit_overflow(token):
+    # LexicalAnalyzer.readDigits reports the consumed digits, without a radix prefix.
+    return EraError('Int64 text overflow', code='E_ARITH',
+                    diagnostic_message=f'"{token}"は64ビット符号付き整数の範囲を超えています')
+
+
 def int_text(text):
     # Fullwidth digits, whitespace and trailing junk are not accepted by 1824.
     text = string(text)
+    # ToIntMethod uses LexicalAnalyzer.ReadInt64 for e/E and p/P scaling.
+    scaled = re.fullmatch(
+        r'([+-]?[0-9]+[eEpP][+-]?[0-9]+|0[xX][0-9A-Fa-f]+[pP][+]?[0-9A-Fa-f]+'
+        r'|0[bB][01]+[eEpP][+]?[01]+)(?:\.[0-9]*)?', text
+    )
+    if scaled:
+        try:
+            return _number_token(scaled[1])
+        except EraError as exc:
+            raise EraError('Int64 text overflow', code='E_ARITH',
+                           diagnostic_message=exc.diagnostic_message) from exc
     if (
         re.fullmatch(r'[+-]?(?:0[xX][0-9a-fA-F]+|0[bB][01]+|[0-9]+)(?:\.[0-9]*)?', text)
         is None
@@ -82,7 +108,7 @@ def int_text(text):
     )
     n = sign * int(digits, base)
     if not -(1 << 63) <= n < 1 << 63:
-        raise error('Int64 text overflow', 'E_ARITH')
+        raise digit_overflow(head if base == 10 else digits[2:])
     return n
 
 
@@ -144,7 +170,7 @@ def numeric_check(text):
         if base != 10 and 0 <= n < 1 << 64:
             n = i64(n)
         elif not -(1 << 63) <= n < 1 << 63:
-            raise error('Int64 text overflow', 'E_ARITH')
+            raise digit_overflow(text[start:pos])
         return n, pos
 
     significand, pos = digits(pos)
@@ -178,7 +204,59 @@ def call(vm, name, nodes):
         return array_msort(vm, nodes)
     if name in ('FINDELEMENT', 'FINDLASTELEMENT'):
         return find_element(vm, name, nodes)
-    a = [evaluate(n, vm) for n in nodes]
+    if name == 'CONVERT':
+        # ConvertIntMethod.GetStrValue validates the radix before reading the value.
+        base = integer(evaluate(nodes[1], vm))
+        if base not in (2, 8, 10, 16):
+            raise error('CONVERT関数の第２引数は2, 8, 10, 16のいずれかでなければなりません')
+        n = integer(evaluate(nodes[0], vm))
+        if base == 10:
+            return str(n)
+        return format(n & ((1 << 64) - 1), {2: 'b', 8: 'o', 16: 'x'}[base])
+    if name == 'COLOR_FROMRGB':
+        rgb = 0
+        for slot, node in zip('１２３', nodes):
+            component = integer(evaluate(node, vm))
+            if not 0 <= component <= 255:
+                raise error(f'第{slot}引数が0から255の範囲外です')
+            rgb = (rgb << 8) + component
+        return rgb
+    if name == 'GETNUMB':
+        # GetnumBMethod resolves the complete name with a null subKey.
+        # On a lookup miss it evaluates the name again for the diagnostic.
+        variable_name = string(evaluate(nodes[0], vm))
+        found = False
+        if '@' not in variable_name:
+            try:
+                vm.lookup(variable_name.upper())
+                found = True
+            except EraError as exc:
+                if exc.code != 'E_VARIABLE':
+                    raise
+        if not found:
+            reported = string(evaluate(nodes[0], vm))
+            raise error(f'GETNUMBの1番目の引数("{reported}")が変数名ではありません', 'E_VARIABLE')
+        return vm.data.keyword_number(variable_name, string(evaluate(nodes[1], vm)))
+    if name == 'ENCODETOUNI':
+        # The native method returns on empty text before it reads the index.
+        text = string(evaluate(nodes[0], vm))
+        if not text:
+            return -1
+        index = 0
+        if len(nodes) > 1 and nodes[1][0] != 'missing':
+            index = integer(evaluate(nodes[1], vm))
+        return scalar_at(text, index, encode_to_uni=True)
+    if name in ('LOADTEXT', 'SAVETEXT'):
+        writing = name == 'SAVETEXT'
+        a = [string(evaluate(nodes[0], vm))] if writing else []
+        pos = len(a)
+        index = integer(evaluate(nodes[pos], vm))
+        if not 0 <= index <= 0x7fffffff:
+            return 0 if writing else ''
+        a.append(index)
+        a.extend(evaluate(node, vm) for node in nodes[pos + 1:])
+    else:
+        a = [evaluate(n, vm) for n in nodes]
 
     def optional(i, default):
         return a[i] if len(a) > i and a[i] is not None else default
@@ -189,6 +267,8 @@ def call(vm, name, nodes):
         return power_value(*a)
     if name == 'SQRT':
         x = integer(a[0])
+        if x < 0:
+            raise error('SQRT関数の引数に負の値が指定されました', 'E_ARITH')
         try:
             y = math.sqrt(x)
         except (OverflowError, ValueError) as exc:
@@ -196,32 +276,30 @@ def call(vm, name, nodes):
         if not math.isfinite(y) or not -(1 << 63) < y < (1 << 63):
             raise error('Math overflow', 'E_ARITH')
         return int(y)
-    if name in ('CBRT', 'LOG', 'LOG10', 'EXPONENT'):
+    if name == 'CBRT':
         x = integer(a[0])
-        if (name == 'CBRT' and x < 0) or (name in ('LOG', 'LOG10') and x <= 0):
-            raise error('Math domain error', 'E_ARITH')
+        if x < 0:
+            raise EraError('Math domain error', code='E_ARITH',
+                           diagnostic_message='CBRT関数の引数に負の値が指定されました')
+        return int(x ** (1 / 3))
+    if name == 'EXPONENT':
         try:
-            y = (
-                x ** (1 / 3)
-                if name == 'CBRT'
-                else (
-                    math.log(x)
-                    if name == 'LOG'
-                    else math.log10(x) if name == 'LOG10' else math.exp(x)
-                )
-            )
-        except OverflowError as exc:
-            raise error('Math overflow', 'E_ARITH') from exc
-        if not math.isfinite(y) or not -(1 << 63) < y < (1 << 63):
-            raise error('Math overflow', 'E_ARITH')
+            y = math.exp(integer(a[0]))
+        except OverflowError:
+            # System.Math.Exp returns positive infinity on overflow.
+            y = math.inf
+        if math.isinf(y):
+            raise EraError('Math overflow', code='E_ARITH', diagnostic_message='計算値が無限大です')
+        if y >= 1 << 63:
+            raise EraError('Math overflow', code='E_ARITH',
+                           diagnostic_message=f'計算結果({y:.15G})が64ビット符号付き整数の範囲外です')
         return int(y)
-    if name == 'CONVERT':
-        n, base = map(integer, a)
-        if base not in (2, 8, 10, 16):
-            raise error('CONVERT base must be 2,8,10,16')
-        if base == 10:
-            return str(n)
-        return format(n & ((1 << 64) - 1), {2: 'b', 8: 'o', 16: 'x'}[base])
+    if name in ('LOG', 'LOG10'):
+        x = integer(a[0])
+        if x <= 0:
+            raise EraError('Math domain error', code='E_ARITH',
+                           diagnostic_message='対数関数の引数に0以下の値が指定されました')
+        return int(math.log(x) if name == 'LOG' else math.log10(x))
     if name == 'UNICODE':
         n = integer(a[0])
         if not 0 <= n <= 65535:
@@ -276,9 +354,10 @@ def call(vm, name, nodes):
         )
     if name == 'STRFINDU':
         hay, needle = units(a[0]), units(a[1])
-        start = integer(optional(2, 0))
-        if not 0 <= start <= len(hay):
-            raise error('STRFINDU start outside string', 'E_INDEX')
+        # StrfindMethod casts the offset to Int32 and checks it before IndexOf.
+        start = ((integer(optional(2, 0)) + (1 << 31)) & 0xffffffff) - (1 << 31)
+        if not 0 <= start < len(hay):
+            return -1
         return next(
             (
                 i
@@ -287,12 +366,6 @@ def call(vm, name, nodes):
             ),
             -1,
         )
-    if name == 'ENCODETOUNI':
-        s = string(a[0])
-        index = integer(optional(1, 0))
-        if not s:
-            return -1
-        return scalar_at(s, index)
     if name == 'ISNUMERIC':
         return numeric_check(a[0])
     if name == 'TOINT':
@@ -303,18 +376,9 @@ def call(vm, name, nodes):
     if name == 'GETSTYLE':
         return vm.ui['style']
     if name == 'GETFOCUSCOLOR':
-        return (
-            int(vm.data.config.get('選択中文字色', '16776960'), 0)
-            if vm.data.config.get('選択中文字色', '').startswith('0x')
-            else 0xFFFF00
-        )
+        return vm.default_focus
     if name == 'CURRENTALIGN':
         return vm.ui['alignment']
-    if name == 'COLOR_FROMRGB':
-        rgb = list(map(integer, a))
-        if any(not 0 <= x <= 255 for x in rgb):
-            raise error('RGB component outside 0..255')
-        return rgb[0] * 65536 + rgb[1] * 256 + rgb[2]
     if name == 'COLOR_FROMNAME':
         from .named_colors import COLORS
 
@@ -326,10 +390,6 @@ def call(vm, name, nodes):
         status, description = vm.saves.check(integer(a[0]))
         vm.set('RESULTS', description)
         return status
-    if name == 'GETNUMB':
-        name_string = string(a[0])
-        vm.lookup(name_string.upper())
-        return vm.data.keyword_number(name_string, string(a[1]))
     if name == 'GETLINESTR':
         return rule_string(vm, a[0])
     if name in ('SAVETEXT', 'LOADTEXT'):
@@ -356,44 +416,103 @@ def call(vm, name, nodes):
                 data = string(a[0]).encode(codec)
                 if len(data) > 16 * 1024 * 1024:
                     raise error('SAVETEXT size limit', 'E_LIMIT')
-                vm.saves.atomic_write(dest, data)
+                try:
+                    vm.saves.atomic_write(dest, data)
+                except EraError as failure:
+                    if failure.code != 'E_SAVE_IO':
+                        raise
+                    return 0
                 return 1
             p = dest if dest.is_file() else original
             if not p.is_file():
                 return ''
             if p.stat().st_size > 16 * 1024 * 1024:
                 raise error('LOADTEXT size limit', 'E_LIMIT')
-            raw = p.read_bytes()
-            if raw.startswith(b'\xef\xbb\xbf'):
-                codec = 'utf-8-sig'
-            elif raw.startswith((b'\xff\xfe', b'\xfe\xff')):
-                codec = 'utf-16'
-            return raw.decode(codec)
+            # LoadTextMethod uses File.ReadAllText, then removes every CR.
+            from .source_encoding import decode_stream_reader
+
+            default_codec = 'utf-8' if codec == 'utf-8-sig' else codec
+            text, _ = decode_stream_reader(p.read_bytes(), default_codec)
+            return text.replace('\r', '')
         except (OSError, UnicodeError):
             return 0 if writing else ''
     raise Unsupported('Source-compat function ' + name)
 
 
+def find_character(vm, name, nodes):
+    # FindcharaMethod.GetIntValue reads only the element axes of its first
+    # operand. The character axis is supplied by VariableEvaluator.FindChara.
+    _, variable_name, indices = nodes[0]
+    var = vm.lookup(variable_name)
+    rank = len(var.dims)
+    if len(indices) > rank + 1:
+        raise error(f'{variable_name}: too many array indices', 'E_INDEX')
+    elements = []
+    for axis, node in enumerate(indices[1:] if len(indices) > rank else indices, 1):
+        try:
+            value = vm.eval_node(node)
+        except EraError as exc:
+            if exc.code != 'E_VARIABLE' or node[0] != 'var' or node[2]:
+                raise
+            value = vm.data.index_of(variable_name, node[1], axis)
+        if isinstance(value, str):
+            value = vm.data.index_of(variable_name, value, axis)
+        elements.append(integer(value))
+    elements.extend([0] * (rank - len(elements)))
+    if rank == 2:
+        packed = i64((elements[0] << 32) + elements[1])
+        elements = [packed >> 32, packed & 0x7fffffff]
+    key = tuple(elements)
+    end = vm.data.character_count
+    start = integer(evaluate(nodes[2], vm)) if len(nodes) > 2 and nodes[2][0] != 'missing' else 0
+    if len(nodes) > 3 and nodes[3][0] != 'missing':
+        end = integer(evaluate(nodes[3], vm))
+    size = vm.data.character_count
+    if not 0 <= start < size:
+        raise error(f'関数の第3引数({start})はキャラクタ位置の範囲外です', 'E_INDEX')
+    if not 0 <= end <= size:
+        raise error(f'関数の第4引数({end})はキャラクタ位置の範囲外です', 'E_INDEX')
+    target = evaluate(nodes[1], vm)
+    positions = range(start, end)
+    if name == 'FINDLASTCHARA':
+        positions = reversed(positions)
+    for pos in positions:
+        if var.get((pos,) + key) == target:
+            return pos
+    return -1
+
+
 def find_element(vm, name, nodes):
+    # FindElementMethod.GetIntValue evaluates slots 3, 4 and 5 before
+    # resolving the fixed reference and checking bounds, then reads slot 2.
+    def present(index):
+        return len(nodes) > index and nodes[index][0] != 'missing'
+
+    start = integer(evaluate(nodes[2], vm)) if present(2) else 0
+    if present(3):
+        end = integer(evaluate(nodes[3], vm))
+    else:
+        dims = vm.lookup(nodes[0][1]).dims
+        end = dims[-1] if dims else 1
+    exact = bool(integer(evaluate(nodes[4], vm))) if present(4) else False
     ref = vm.ref_node(nodes[0])
     var = ref.variable
     if len(var.dims) != 1:
         raise error('FINDELEMENT requires a one-dimensional array', 'E_TYPE')
+    for slot, bound in ((3, start), (4, end)):
+        if not 0 <= bound <= ref.size():
+            raise error(f'{name}命令の第{slot}引数({bound})は配列{var.name}の範囲外です', 'E_INDEX')
     target = evaluate(nodes[1], vm)
     if var.string != isinstance(target, str):
         raise error('FINDELEMENT type mismatch', 'E_TYPE')
-    a = [evaluate(n, vm) for n in nodes[2:]]
-    start = integer(a[0]) if a and a[0] is not None else 0
-    end = integer(a[1]) if len(a) > 1 and a[1] is not None else ref.size()
-    exact = bool(integer(a[2])) if len(a) > 2 and a[2] is not None else False
-    if not 0 <= start <= end <= ref.size():
-        raise error('FINDELEMENT range', 'E_INDEX')
     from .regex1824 import Pattern, unit_string
 
     try:
         pattern = Pattern(target) if var.string else None
-    except re.error as exc:
-        raise error('Invalid regular expression') from exc
+    except EraError as exc:
+        if exc.code != 'E_REGEX':
+            raise
+        raise error('第2引数が正規表現として不正です', 'E_REGEX') from exc
     for i in range(end - 1, start - 1, -1) if 'LAST' in name else range(start, end):
         value = var.get(ref.key[:-1] + (i,))
         if pattern:

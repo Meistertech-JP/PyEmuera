@@ -94,7 +94,14 @@ class AnalysisMode(unittest.TestCase):
         self.assertTrue(result.lines[-1].startswith('ファイル解析終了'))
     def test_structural_error_retained(self):
         self.source('@SYSTEM_TITLE\nIF 1\nQUIT\n');result=self.analyze()
-        self.assertTrue(result.report['load_errors']);self.assertEqual(result.vm.steps,0)
+        diagnostic, = result.report['diagnostics']
+        self.assertEqual((diagnostic['severity'], diagnostic['category'], diagnostic['line'],
+                          diagnostic['source_text'], diagnostic['reference_message']),
+                         (2, 'E_SYNTAX', 2, 'IF 1', 'IFに対応するENDIFが見つかりません'))
+        self.assertEqual(diagnostic['diagnostic_phase'], 'load-time')
+        self.assertIn(f"警告Lv2:{self.root / 'ERB/Main.ERB'}:2行目:"
+                      + diagnostic['reference_message'], result.lines)
+        self.assertEqual(result.vm.steps, 0)
     def test_cli_and_json(self):
         self.source('@SYSTEM_TITLE\nQUIT\n');report=self.root/'analysis.json'
         with contextlib.redirect_stdout(io.StringIO()):code=main(['--analysis',str(self.root/'ERB'),'--report',str(report)])

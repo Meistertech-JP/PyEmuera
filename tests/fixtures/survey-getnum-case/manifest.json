@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {
+      "case_id": "GETNUMCASE01",
+      "input_sha256": {
+        "ERB/GETNUMCASE01.ERB": "5e75e9cb68d2b8823a3332e42dde3315f47735426a1b8411da254e7f392f0794",
+        "csv/TALENT.CSV": "94177e805be584f4ba5451533d06511a89b8319eddbaac6c1015c5ef0c69b66e"
+      },
+      "native_log_sha256": "19edb4363127b98bfa54fae16ad93a02ae3a16eda4f52ead7cf36f460cc1fc02"
+    }
+  ]
+}

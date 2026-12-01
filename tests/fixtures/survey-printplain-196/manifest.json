@@ -1,0 +1,136 @@
+{
+  "source": "evidence/printplain-single-20261113-196",
+  "comparison_sha256": "cf12c082a07f6898fdc16f94cf6e92af74dc82aa2dc49f052d3242d0e2b7c96e",
+  "native_observations": [
+    "native-01",
+    "native-02"
+  ],
+  "files": {
+    "native.log": "bbdfcba295b75e9aeb4106422889f6615054e7d8f7198a24ac9ce7855856725b",
+    "public-3.0.0.log": "21e3b1c81c747a125f5790f25104ede911879ca1e05db1895d8e76539bac639b",
+    "SEARCHBOUND01.ERB": "60d4874a8e3d7495a9d6adad8bdf11fb7cf11d8226ac94ab94fee7e7018237e3",
+    "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+  },
+  "cases": [
+    {
+      "case_id": "PRINTPLAIN196_C196_01",
+      "marker": "C196_01",
+      "command": "PRINTPLAIN",
+      "historical_layout_difference": false
+    },
+    {
+      "case_id": "PRINTPLAIN196_C196_02",
+      "marker": "C196_02",
+      "command": "PRINTPLAINFORM",
+      "historical_layout_difference": false
+    },
+    {
+      "case_id": "PRINTPLAIN196_C196_03",
+      "marker": "C196_03",
+      "command": "PRINTSINGLE",
+      "historical_layout_difference": false
+    },
+    {
+      "case_id": "PRINTPLAIN196_C196_04",
+      "marker": "C196_04",
+      "command": "PRINTSINGLEV",
+      "historical_layout_difference": false
+    },
+    {
+      "case_id": "PRINTPLAIN196_C196_05",
+      "marker": "C196_05",
+      "command": "PRINTSINGLES",
+      "historical_layout_difference": false
+    },
+    {
+      "case_id": "PRINTPLAIN196_C196_06",
+      "marker": "C196_06",
+      "command": "PRINTSINGLEFORM",
+      "historical_layout_difference": false
+    },
+    {
+      "case_id": "PRINTPLAIN196_C196_07",
+      "marker": "C196_07",
+      "command": "PRINTSINGLEFORMS",
+      "historical_layout_difference": false
+    },
+    {
+      "case_id": "PRINTPLAIN196_C196_08",
+      "marker": "C196_08",
+      "command": "PRINTLC",
+      "historical_layout_difference": false
+    },
+    {
+      "case_id": "PRINTPLAIN196_C196_09",
+      "marker": "C196_09",
+      "command": "PRINTFORMLC",
+      "historical_layout_difference": false
+    },
+    {
+      "case_id": "PRINTPLAIN196_C196_10",
+      "marker": "C196_10",
+      "command": "PRINTPLAIN",
+      "historical_layout_difference": false
+    },
+    {
+      "case_id": "PRINTPLAIN196_C196_11",
+      "marker": "C196_11",
+      "command": "PRINTPLAINFORM",
+      "historical_layout_difference": false
+    },
+    {
+      "case_id": "PRINTPLAIN196_C196_12",
+      "marker": "C196_12",
+      "command": "PRINTSINGLE",
+      "historical_layout_difference": true
+    },
+    {
+      "case_id": "PRINTPLAIN196_C196_13",
+      "marker": "C196_13",
+      "command": "PRINTSINGLEV",
+      "historical_layout_difference": true
+    },
+    {
+      "case_id": "PRINTPLAIN196_C196_14",
+      "marker": "C196_14",
+      "command": "PRINTSINGLES",
+      "historical_layout_difference": true
+    },
+    {
+      "case_id": "PRINTPLAIN196_C196_15",
+      "marker": "C196_15",
+      "command": "PRINTSINGLEFORM",
+      "historical_layout_difference": true
+    },
+    {
+      "case_id": "PRINTPLAIN196_C196_16",
+      "marker": "C196_16",
+      "command": "PRINTSINGLEFORMS",
+      "historical_layout_difference": true
+    },
+    {
+      "case_id": "PRINTPLAIN196_C196_17",
+      "marker": "C196_17",
+      "command": "PRINTPLAINFORM",
+      "historical_layout_difference": false
+    },
+    {
+      "case_id": "PRINTPLAIN196_C196_18",
+      "marker": "C196_18",
+      "command": "PRINTSINGLEV",
+      "historical_layout_difference": false
+    },
+    {
+      "case_id": "PRINTPLAIN196_C196_19",
+      "marker": "C196_19",
+      "command": "PRINTSINGLEFORMS",
+      "historical_layout_difference": false
+    },
+    {
+      "case_id": "PRINTPLAIN196_C196_20",
+      "marker": "C196_20",
+      "command": "PRINTFORMLC",
+      "historical_layout_difference": false
+    }
+  ]
+}

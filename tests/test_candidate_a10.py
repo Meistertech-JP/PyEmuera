@@ -48,10 +48,11 @@ class MethodEnds(Harness):
     def test_normal_fallthrough_sets_result_zero(self):
         vm=self.make('@MAIN\nA=1');vm.set('RESULT',55);self.assertEqual(vm.call('MAIN'),0);self.assertEqual(vm.get('RESULT'),0)
     def test_returnf_wrong_type_remains_error(self):
-        for attr,expr in [('FUNCTION','"text"'),('FUNCTIONS','22')]:
+        # Retain the historical ID. The two native OPPOSITE_RETURN cases
+        # establish the accessor defaults for an opposite-type payload.
+        for attr,expr,expected in [('FUNCTION','"text"',0),('FUNCTIONS','22','')]:
             vm=self.make('@F\n#'+attr+'\nRETURNF '+expr)
-            with self.assertRaises(EraError) as cm:vm.eval('F()')
-            self.assertEqual(cm.exception.code,'E_TYPE')
+            self.assertEqual(vm.eval('F()'),expected)
 
 class LexicalA10(Harness):
     def test_fullwidth_slash_csv_index(self):

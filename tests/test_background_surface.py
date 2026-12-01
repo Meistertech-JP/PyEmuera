@@ -168,10 +168,15 @@ class DisplayCommandContracts(Harness):
         self.assertEqual(list(v.console.log_lines), ['old'])
 
     def test_invalid_background_does_not_change_surface(self):
-        v = self.make('@MAIN\nSETBGCOLORBYNAME Blue\nSETBGCOLOR 1,2,999')
-        with self.assertRaises(EraError):
+        v = self.make('@MAIN\nSETBGCOLORBYNAME Blue\nA=999\nSETBGCOLOR 1,2,A')
+        with self.assertRaisesRegex(EraError, 'SETCOLORの引数に255を超える'):
             v.call('MAIN')
         self.assertEqual(v.ui['bgcolor'], 0xff)
+        v = self.script('SETBGCOLOR 1,2,999\nSETCOLOR -1')
+        self.assertEqual(v.ui['bgcolor'], (1 << 16) + (2 << 8) + 999)
+        self.assertEqual(v.ui['color'], 0xffffff)
+        v = self.script('SETBGCOLOR 128*2,0,0')
+        self.assertEqual(v.ui['bgcolor'], 0)
 
     def test_display_family_is_bound_to_dedicated_handler(self):
         from pyemuera.dispatcher import DISPATCH

@@ -1,0 +1,578 @@
+{
+  "scenario_register_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+  "survey_case_audit_sha256": "a40a61af36d638acfbbbf2c33b8f8079f272ee16521c2e0944f3e3dc02d4c176",
+  "cases": {
+    "UIQUERY236_cbgsetg-expr-direct": {
+      "files": {
+        "native.log": {
+          "path": "evidence/console-background-24-20261117/assets/C001/native-01/native-history.bin",
+          "sha256": "d651b1282c37335ae2bb2ea2ac19f7c2208ed61a4c89f59745475e88271cc53e",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetg-expr-direct/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_uiquery236_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetg-expr-direct/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "819ba9df6150e56b8d74b1e047f57afd9cdd1bc5f49811de9f647b0c30b6d638",
+          "role": "exact ERB fixture",
+          "source": "archived_uiquery236_original_historical"
+        }
+      },
+      "line": 7,
+      "condition": "cbgsetg-expr-direct",
+      "marker": "OBS236 V=0 R=701 A=0",
+      "complete": true
+    },
+    "UIQUERY236_cbgsetg-method-direct": {
+      "files": {
+        "native.log": {
+          "path": "evidence/console-background-24-20261117/assets/C002/native-01/native-history.bin",
+          "sha256": "ae522a854af15b2f1db78775daa0f416b4a70b2010d05133a9f8e7b09c934241",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetg-method-direct/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_uiquery236_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetg-method-direct/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "ee0993982e9732c3b357138d1abf10efce1436df340d957ff8a630bee436e9b7",
+          "role": "exact ERB fixture",
+          "source": "archived_uiquery236_original_historical"
+        }
+      },
+      "line": 7,
+      "condition": "cbgsetg-method-direct",
+      "marker": "OBS236 V=702 R=0 A=0",
+      "complete": true
+    },
+    "UIQUERY236_cbgsetsprite-expr-direct": {
+      "files": {
+        "native.log": {
+          "path": "evidence/console-background-24-20261117/assets/C003/native-01/native-history.bin",
+          "sha256": "c5503cc3051727cc0dd04a631c61eeff4ab6b16be49bc756360472803c538cfe",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetsprite-expr-direct/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_uiquery236_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetsprite-expr-direct/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "2079cc1f094b180e94648c1a633448916174ceea7c08665e198c58051d9513c6",
+          "role": "exact ERB fixture",
+          "source": "archived_uiquery236_original_historical"
+        }
+      },
+      "line": 7,
+      "condition": "cbgsetsprite-expr-direct",
+      "marker": "OBS236 V=0 R=701 A=0",
+      "complete": true
+    },
+    "UIQUERY236_cbgsetsprite-method-direct": {
+      "files": {
+        "native.log": {
+          "path": "evidence/console-background-24-20261117/assets/C004/native-01/native-history.bin",
+          "sha256": "7afb0341780649e8d490b7facab64dc5c94ac6b5d310d4dee8cb6e1f82c761a7",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetsprite-method-direct/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_uiquery236_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetsprite-method-direct/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "9c89dcc0d8e728b3493ab5f9061f533ee0b8c47f65a9b957a199ecb7a1a48c85",
+          "role": "exact ERB fixture",
+          "source": "archived_uiquery236_original_historical"
+        }
+      },
+      "line": 7,
+      "condition": "cbgsetsprite-method-direct",
+      "marker": "OBS236 V=702 R=0 A=0",
+      "complete": true
+    },
+    "UIQUERY236_cbgclear-expr-direct": {
+      "files": {
+        "native.log": {
+          "path": "evidence/console-background-24-20261117/assets/C005/native-01/native-history.bin",
+          "sha256": "8d01a3f13df6b145b041bf5150949d1d0b892060a293dc72e9dbd3213f2570a1",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgclear-expr-direct/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_uiquery236_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgclear-expr-direct/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "abfbbd9736fa295afb6c50a431b6c2ce9f3302e582a9d7a04e612baa2c6fff10",
+          "role": "exact ERB fixture",
+          "source": "archived_uiquery236_original_historical"
+        }
+      },
+      "line": 7,
+      "condition": "cbgclear-expr-direct",
+      "marker": "OBS236 V=1 R=701 A=0",
+      "complete": false
+    },
+    "UIQUERY236_cbgclear-method-direct": {
+      "files": {
+        "native.log": {
+          "path": "evidence/console-background-24-20261117/assets/C006/native-01/native-history.bin",
+          "sha256": "0516469faf14242c62564a29d1a86ce86af638b21305fe766d3150370c08e72c",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgclear-method-direct/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_uiquery236_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgclear-method-direct/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "26e16ec3e23488818e3ca7ab0971e4fe4e2293c02254f2d9f5f9cd4702bafaf0",
+          "role": "exact ERB fixture",
+          "source": "archived_uiquery236_original_historical"
+        }
+      },
+      "line": 7,
+      "condition": "cbgclear-method-direct",
+      "marker": "OBS236 V=702 R=1 A=0",
+      "complete": false
+    },
+    "UIQUERY236_cbgclearbutton-expr-direct": {
+      "files": {
+        "native.log": {
+          "path": "evidence/console-background-24-20261117/assets/C007/native-01/native-history.bin",
+          "sha256": "bd9d2fe51a46fe60929005d4692b7f45f9699d213925201b594bce6336f51d4d",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgclearbutton-expr-direct/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_uiquery236_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgclearbutton-expr-direct/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "ddcdf5479a51f06dc88a98f3f75fed865f5fe82c45575c299a229eabf8368e5c",
+          "role": "exact ERB fixture",
+          "source": "archived_uiquery236_original_historical"
+        }
+      },
+      "line": 7,
+      "condition": "cbgclearbutton-expr-direct",
+      "marker": "OBS236 V=1 R=701 A=0",
+      "complete": false
+    },
+    "UIQUERY236_cbgclearbutton-method-direct": {
+      "files": {
+        "native.log": {
+          "path": "evidence/console-background-24-20261117/assets/C008/native-01/native-history.bin",
+          "sha256": "3e9af7bf1a6a06596f69dbbf8cd2551fac1f4aece47b356cc9e16231b3572348",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgclearbutton-method-direct/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_uiquery236_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgclearbutton-method-direct/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "0cc2f9444584a30c9b38f00f8abe76f4cc78703482d6aed71e5ff4d17d31b21f",
+          "role": "exact ERB fixture",
+          "source": "archived_uiquery236_original_historical"
+        }
+      },
+      "line": 7,
+      "condition": "cbgclearbutton-method-direct",
+      "marker": "OBS236 V=702 R=1 A=0",
+      "complete": false
+    },
+    "UIQUERY236_cbgremoverange-expr-direct": {
+      "files": {
+        "native.log": {
+          "path": "evidence/console-background-24-20261117/assets/C009/native-01/native-history.bin",
+          "sha256": "7e2746a9c1edf57240cefd844ecd6ab0602f540e5380787bb8ea9feea2171709",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgremoverange-expr-direct/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_uiquery236_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgremoverange-expr-direct/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "c813df8df22e8437ba2c19376d74088e269d4f7cef72022e3ed2e458f1cdfdf7",
+          "role": "exact ERB fixture",
+          "source": "archived_uiquery236_original_historical"
+        }
+      },
+      "line": 7,
+      "condition": "cbgremoverange-expr-direct",
+      "marker": "OBS236 V=1 R=701 A=0",
+      "complete": false
+    },
+    "UIQUERY236_cbgremoverange-method-direct": {
+      "files": {
+        "native.log": {
+          "path": "evidence/console-background-24-20261117/assets/C010/native-01/native-history.bin",
+          "sha256": "46e18d294b4b236779fd7730ba908d8b4caba23635804c762a49a5cfb60d0759",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgremoverange-method-direct/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_uiquery236_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgremoverange-method-direct/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "382f8b069bd9953be56935e95d03ed8de1db9f364270c0cc3f4161a7b765959e",
+          "role": "exact ERB fixture",
+          "source": "archived_uiquery236_original_historical"
+        }
+      },
+      "line": 7,
+      "condition": "cbgremoverange-method-direct",
+      "marker": "OBS236 V=702 R=1 A=0",
+      "complete": false
+    },
+    "UIQUERY236_cbgremovebmap-expr-direct": {
+      "files": {
+        "native.log": {
+          "path": "evidence/console-background-24-20261117/assets/C011/native-01/native-history.bin",
+          "sha256": "3e6ebec74ca4de83b0314c8851d48a0db502c23df235f5bc7b16fc4cc491b937",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgremovebmap-expr-direct/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_uiquery236_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgremovebmap-expr-direct/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "82c49df8fdead0b7f6b261694ccc78f967f73a0b264113bfc4f7bdd00250d6f7",
+          "role": "exact ERB fixture",
+          "source": "archived_uiquery236_original_historical"
+        }
+      },
+      "line": 7,
+      "condition": "cbgremovebmap-expr-direct",
+      "marker": "OBS236 V=1 R=701 A=0",
+      "complete": false
+    },
+    "UIQUERY236_cbgremovebmap-method-direct": {
+      "files": {
+        "native.log": {
+          "path": "evidence/console-background-24-20261117/assets/C012/native-01/native-history.bin",
+          "sha256": "ec210f98a479cdc340e239f48a657eea25b78584993b2c918c2e4bcfa5abcadc",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgremovebmap-method-direct/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_uiquery236_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgremovebmap-method-direct/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "6f148e75120798244d38e882a3c85e684140f64f0906c785fd6003fc50558945",
+          "role": "exact ERB fixture",
+          "source": "archived_uiquery236_original_historical"
+        }
+      },
+      "line": 7,
+      "condition": "cbgremovebmap-method-direct",
+      "marker": "OBS236 V=702 R=1 A=0",
+      "complete": false
+    },
+    "UIQUERY236_cbgsetbmapg-expr-direct": {
+      "files": {
+        "native.log": {
+          "path": "evidence/console-background-24-20261117/assets/C013/native-01/native-history.bin",
+          "sha256": "5e496bc1b7965d0486a1bfc65dfeb57c76f9cebedbd927e5c74a9b12cf10ee5c",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetbmapg-expr-direct/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_uiquery236_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetbmapg-expr-direct/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "503d2305ea8e7d759a362acba470ed8f69e5eb988ef8c9af0f9ff7941647a4c4",
+          "role": "exact ERB fixture",
+          "source": "archived_uiquery236_original_historical"
+        }
+      },
+      "line": 7,
+      "condition": "cbgsetbmapg-expr-direct",
+      "marker": "OBS236 V=0 R=701 A=0",
+      "complete": true
+    },
+    "UIQUERY236_cbgsetbmapg-method-direct": {
+      "files": {
+        "native.log": {
+          "path": "evidence/console-background-24-20261117/assets/C014/native-01/native-history.bin",
+          "sha256": "b8a820884cc125e7168d3486a37904d1701e4e7d947cc5e0ac1604e419f6a1a6",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetbmapg-method-direct/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_uiquery236_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetbmapg-method-direct/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "55dbc4a7808b115015824a1f32902f65714541b1399e9e605da855035e88e2a8",
+          "role": "exact ERB fixture",
+          "source": "archived_uiquery236_original_historical"
+        }
+      },
+      "line": 7,
+      "condition": "cbgsetbmapg-method-direct",
+      "marker": "OBS236 V=702 R=0 A=0",
+      "complete": true
+    },
+    "UIQUERY236_cbgsetbuttonsprite-expr-direct": {
+      "files": {
+        "native.log": {
+          "path": "evidence/console-background-24-20261117/assets/C015/native-01/native-history.bin",
+          "sha256": "aa3b468dd26f243ed57791931be892c0ed1c7030da6693c5ff18da1f9bca81d1",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetbuttonsprite-expr-direct/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_uiquery236_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetbuttonsprite-expr-direct/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "6756e6d7696067a35475a634a79e6cdfd2f9de2f7eb8374fbb9478ddffac7863",
+          "role": "exact ERB fixture",
+          "source": "archived_uiquery236_original_historical"
+        }
+      },
+      "line": 7,
+      "condition": "cbgsetbuttonsprite-expr-direct",
+      "marker": "OBS236 V=1 R=701 A=0",
+      "complete": false
+    },
+    "UIQUERY236_cbgsetbuttonsprite-method-direct": {
+      "files": {
+        "native.log": {
+          "path": "evidence/console-background-24-20261117/assets/C016/native-01/native-history.bin",
+          "sha256": "5a9212928c609ce78bc94556b4137d69c06f071f86517e7e26da5b0c6f2bb858",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetbuttonsprite-method-direct/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_uiquery236_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetbuttonsprite-method-direct/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "dafbeaebec19c5d28a1a876a59602f915d9bd56a86aa0a3a17eff9bdae653d2b",
+          "role": "exact ERB fixture",
+          "source": "archived_uiquery236_original_historical"
+        }
+      },
+      "line": 7,
+      "condition": "cbgsetbuttonsprite-method-direct",
+      "marker": "OBS236 V=702 R=1 A=0",
+      "complete": false
+    },
+    "UIQUERY236_cbgsetg-expr-shortcircuit": {
+      "files": {
+        "native.log": {
+          "path": "evidence/console-background-24-20261117/assets/C019/native-01/native-history.bin",
+          "sha256": "9bcc683639d029a297b5aea01dc0380ae751439d86abf41ee79ff49f081aafe7",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetg-expr-shortcircuit/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_uiquery236_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetg-expr-shortcircuit/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "cb051b3d0d0fda98ceba9ea38aba42805ebc5e9ba02649fa4768ed830623d696",
+          "role": "exact ERB fixture",
+          "source": "archived_uiquery236_original_historical"
+        }
+      },
+      "line": 7,
+      "condition": "cbgsetg-expr-shortcircuit",
+      "marker": "OBS236 V=0 R=701 A=0",
+      "complete": true
+    },
+    "UIQUERY236_cbgsetg-method-shortcircuit": {
+      "files": {
+        "native.log": {
+          "path": "evidence/console-background-24-20261117/assets/C020/native-01/native-history.bin",
+          "sha256": "3280261b10fde4a5e492541d4297568342bb08cf2b1f28b98a0ad47888ccf637",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetg-method-shortcircuit/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_uiquery236_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetg-method-shortcircuit/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "8dd4eb35634fd4941201fe32cd8dbe4d292a992e6778868c460a707075af6b61",
+          "role": "exact ERB fixture",
+          "source": "archived_uiquery236_original_historical"
+        }
+      },
+      "line": 7,
+      "condition": "cbgsetg-method-shortcircuit",
+      "marker": "OBS236 V=702 R=0 A=0",
+      "complete": true
+    },
+    "UIQUERY236_cbgsetsprite-expr-shortcircuit": {
+      "files": {
+        "native.log": {
+          "path": "evidence/console-background-24-20261117/assets/C021/native-01/native-history.bin",
+          "sha256": "ad0b7da8416d2e175a4aced98e76ee2c105903621118a98a83768d772e96b88e",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetsprite-expr-shortcircuit/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_uiquery236_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetsprite-expr-shortcircuit/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "2d4fe05284027c8c4d0470987df50a4f2da9e340091740cc85e477cde54c94ea",
+          "role": "exact ERB fixture",
+          "source": "archived_uiquery236_original_historical"
+        }
+      },
+      "line": 7,
+      "condition": "cbgsetsprite-expr-shortcircuit",
+      "marker": "OBS236 V=0 R=701 A=0",
+      "complete": true
+    },
+    "UIQUERY236_cbgsetsprite-method-shortcircuit": {
+      "files": {
+        "native.log": {
+          "path": "evidence/console-background-24-20261117/assets/C022/native-01/native-history.bin",
+          "sha256": "1dab6e09cfaea3b2fba6fb45d7483a4a2914d5f2400818e6118577abbb3c5bd2",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetsprite-method-shortcircuit/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_uiquery236_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetsprite-method-shortcircuit/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "13ba36b2e13eba90b3aee3f1f5f55a0a1ea8e90af15e5623c72efd56816e1c14",
+          "role": "exact ERB fixture",
+          "source": "archived_uiquery236_original_historical"
+        }
+      },
+      "line": 7,
+      "condition": "cbgsetsprite-method-shortcircuit",
+      "marker": "OBS236 V=702 R=0 A=0",
+      "complete": true
+    },
+    "UIQUERY236_cbgsetbuttonsprite-expr-shortcircuit": {
+      "files": {
+        "native.log": {
+          "path": "evidence/console-background-24-20261117/assets/C023/native-01/native-history.bin",
+          "sha256": "c239dfe7c0a854628a686b0686860bce04acf081a835c12f4105ea97fd9d2286",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetbuttonsprite-expr-shortcircuit/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_uiquery236_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetbuttonsprite-expr-shortcircuit/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "2410336af3df2d5f85462f7ec0e148749ece3eeba7e9db55d0498f746b12dc90",
+          "role": "exact ERB fixture",
+          "source": "archived_uiquery236_original_historical"
+        }
+      },
+      "line": 7,
+      "condition": "cbgsetbuttonsprite-expr-shortcircuit",
+      "marker": "OBS236 V=0 R=701 A=0",
+      "complete": true
+    },
+    "UIQUERY236_cbgsetbuttonsprite-method-shortcircuit": {
+      "files": {
+        "native.log": {
+          "path": "evidence/console-background-24-20261117/assets/C024/native-01/native-history.bin",
+          "sha256": "8a7d43aed0013c885c66e1c9106ed2cdcfc68fe80256f5e45b0e710767e85095",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetbuttonsprite-method-shortcircuit/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_uiquery236_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/uiquery236-original-historical/UIQUERY236_cbgsetbuttonsprite-method-shortcircuit/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "e0b457303a7209fa59a7c4f7cab019f1748f3960027e53ab04e3da1d795281f9",
+          "role": "exact ERB fixture",
+          "source": "archived_uiquery236_original_historical"
+        }
+      },
+      "line": 7,
+      "condition": "cbgsetbuttonsprite-method-shortcircuit",
+      "marker": "OBS236 V=702 R=0 A=0",
+      "complete": true
+    }
+  }
+}

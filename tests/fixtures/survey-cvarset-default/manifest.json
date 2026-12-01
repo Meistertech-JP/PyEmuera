@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {
+      "case_id": "VARCVARSET192_C192X13",
+      "marker": "C192X13",
+      "archive": "default-int.zip",
+      "source_directory": "evidence/varset-cvarset-20261113-192/default-int",
+      "sha256": "6360098d07ebef7391405f6fc4aee333bfa939b6be49a3bfb0f50f0e46ce2615",
+      "native_log_sha256": "0e00865c6f8c5c119ce930e74f29cb98495714209e1b592989912978b8ac612a"
+    },
+    {
+      "case_id": "VARCVARSET192_C192X17",
+      "marker": "C192X17",
+      "archive": "default-string.zip",
+      "source_directory": "evidence/varset-cvarset-20261113-192/default-string",
+      "sha256": "5219f5a148e4003b6ece4b635c37e3c8b5a9f084d6713e128537c4cd96bcb27d",
+      "native_log_sha256": "f2f2bdcc236c8288fb54ded7f28ce14a6e833616ab8e215613ed24574d92cb09"
+    }
+  ]
+}

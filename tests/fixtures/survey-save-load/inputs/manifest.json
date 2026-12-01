@@ -1,0 +1,1395 @@
+{
+  "schema": "survey-save-load-inputs.v1",
+  "case_count": 36,
+  "case_name_authority": "dev/save-load-difference-ledger.json",
+  "case_order_follows_authority": true,
+  "evidence_file": "tests/fixtures/survey-save-load/observations.json",
+  "evidence_file_role": "retained observations only; never used as replay input",
+  "frozen_private_archive": {
+    "name": "Emuera1824+v24-命令網羅調査.7z",
+    "size": 364167680,
+    "sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+    "member_identity": "Recovered input bytes rehashed after extraction."
+  },
+  "cases": [
+    {
+      "case_id": "SAVEDENY01",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/savegame-loadgame-permission-20261112/variants/SAVEDENY"
+      },
+      "files": [
+        {
+          "path": "ERB/SAVEDENY.ERB",
+          "sha256": "3882e4c80d2f94192c21bb5fdc7ae70c96593ba6a29c30bd0054a43de741a63a",
+          "size": 91
+        }
+      ],
+      "replay": {
+        "native_log_sha256": "6f9afd8e34bbd85314d68a0e2e83b315b42ae984d9ea8f3a5a557543d832fe19",
+        "before": "BEFORE",
+        "after": "RETURNED",
+        "file": "SAVEDENY.ERB",
+        "line": 8,
+        "diagnostic": "@EVENTTRAIN中でSAVEGAME/LOADGAME命令を実行することはできません"
+      }
+    },
+    {
+      "case_id": "SAVEDENYREPLAY01",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/savegame-deny-replay-20261113-57/variants/SAVEDENYREPLAY"
+      },
+      "files": [
+        {
+          "path": "ERB/SAVEDENYREPLAY.ERB",
+          "sha256": "3882e4c80d2f94192c21bb5fdc7ae70c96593ba6a29c30bd0054a43de741a63a",
+          "size": 91
+        }
+      ],
+      "replay": {
+        "native_log_sha256": "5a69c8f1277db70308a8e24f9f114b7ba0663c2f86d31c34c3c6d281cb0affb7",
+        "before": "BEFORE",
+        "after": "RETURNED",
+        "file": "SAVEDENYREPLAY.ERB",
+        "line": 8,
+        "diagnostic": "@EVENTTRAIN中でSAVEGAME/LOADGAME命令を実行することはできません"
+      }
+    },
+    {
+      "case_id": "LOADDENY01",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/savegame-deny-replay-20261113-57/variants/LOADDENY"
+      },
+      "files": [
+        {
+          "path": "ERB/LOADDENY.ERB",
+          "sha256": "a997d5db4ad3779e3af94a8fcdc351fa10a3118255a884cea21badb320375ad1",
+          "size": 99
+        }
+      ],
+      "replay": {
+        "native_log_sha256": "6dbf3f3a2a7b1b13c5c586644174d5cd9e0b0119db8dba401d5bd7e6aee2e918",
+        "before": "BEFORE",
+        "after": "RETURNED",
+        "file": "LOADDENY.ERB",
+        "line": 8,
+        "diagnostic": "@EVENTTRAIN中でSAVEGAME/LOADGAME命令を実行することはできません"
+      }
+    },
+    {
+      "case_id": "DECL28_DIAGNOSTICS",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "runs/declaration-28"
+      },
+      "files": [
+        {
+          "path": "ERB/DECL28.ERB",
+          "sha256": "83ffa7d077fe87daf70e742f670393a1846dbbb3932e51c57e9eeb58649827cb",
+          "size": 300
+        },
+        {
+          "path": "ERB/DECL28.ERH",
+          "sha256": "d728135dcaf84ad4b4810b5c4d22124e447abdcfbe8318d59991e0fa1f7b0143",
+          "size": 100
+        },
+        {
+          "path": "csv/_fixed.config",
+          "sha256": "7ce7722a509fc16c0ca5407823dedf87e4bab6766e69303ba40715141dbb246a",
+          "size": 42
+        }
+      ],
+      "replay": {
+        "kind": "visual_transcript",
+        "save_format": "emuera-binary",
+        "image_sha256": "b426e3ae76eb07d9478e1aaa8d2160607d9afcfe61decf76f6737d14abb2d868",
+        "source_image": "runs/native-fresh-DECL28-98dcb218-display.bmp",
+        "comparison_sha256": "2bfcdc720f4f151a103e8161d6d6fa8fcd7a45344e2b7fada9cc243a9d0e13f7",
+        "lines": [
+          "Now Loading...",
+          "AFTER=31,HELLO,0",
+          "DONE"
+        ]
+      }
+    },
+    {
+      "case_id": "SAVEIO204_save_directory_collision",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/save-io-boundaries-20261113-204/save_directory_collision/native-01"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "f686b004162125aaa8af1752c30f549afce1c0d5b284a2146c5d512eef3920ff",
+          "size": 186
+        }
+      ],
+      "replay": {
+        "kind": "io_warning",
+        "native_log_sha256": "70a627fbcd431b6e4a1259dddbba119714e4c9b4e94e6d70595433ce13696897",
+        "occupied_slot": 3,
+        "before": "BEFORE",
+        "after": "AFTER",
+        "diagnostic": "SAVEDATA命令によるセーブ中に予期しないエラーが発生しました"
+      }
+    },
+    {
+      "case_id": "SAVEIO204_save_negative_before_caption",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/save-io-boundaries-20261113-204/save_negative_before_caption/native-01"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "5c3329989055cdb944d15c83be668f832bfe364d945b520ef61d1dc5035f541e",
+          "size": 196
+        }
+      ],
+      "replay": {
+        "native_log_sha256": "782463a9bbd88a88b4c6f68ac72f6f285dcd074ea9e9da2e401b4cd56c19de2f",
+        "before": "BEFORE",
+        "after": "AFTER",
+        "file": "SEARCHBOUND01.ERB",
+        "line": 5,
+        "diagnostic": "SAVEDATAの引数に負の値(-1)が指定されました"
+      }
+    },
+    {
+      "case_id": "SAVEIO204_load_missing",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/save-io-boundaries-20261113-204/load_missing/native-01"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "1f01f0eb2363461be3901d255385aaefea066ebd9a929629ee42abfa9c529cb7",
+          "size": 171
+        }
+      ],
+      "replay": {
+        "native_log_sha256": "960ef0a5638e7e4a2080dd767aee5b9281bfdbf7887fbb98694be328f29f79d8",
+        "before": "BEFORE",
+        "after": "AFTER",
+        "file": "SEARCHBOUND01.ERB",
+        "line": 5,
+        "diagnostic": "不正なデータをロードしようとしました"
+      }
+    },
+    {
+      "case_id": "GLOBALSAVE205_global_only_RESULT",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/global-save-roundtrip-20261113-205/native-01"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/GLOBAL205.ERH",
+          "sha256": "e42ceecd2ee942236c97495e9efe5267d031d349e88f1794f6cf72dbb221a63b",
+          "size": 123
+        },
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "0a9b88c2fce9375a41e04be1296ee6050c3715402c284e91c8fa2e8d1af93911",
+          "size": 6819
+        }
+      ],
+      "replay": {
+        "kind": "outputlog",
+        "native_log_sha256": "95b754cf6ad359792b3480ef288811fe89c76620b4b1d8ff277db2f172c9c654"
+      }
+    },
+    {
+      "case_id": "GLOBALSAVE205_global_savedata_RESULT",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/global-save-roundtrip-20261113-205/persisted/native-01"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/GLOBAL205.ERH",
+          "sha256": "822d11bc9a96a4fa705664ecfde784ecdc9c522b9b4258bfe163f1595869e5a3",
+          "size": 141
+        },
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "0a9b88c2fce9375a41e04be1296ee6050c3715402c284e91c8fa2e8d1af93911",
+          "size": 6819
+        }
+      ],
+      "replay": {
+        "kind": "outputlog",
+        "native_log_sha256": "9565523ac5eda77ccccaf7bd7685a482823d440280444422d22a23a850d49153"
+      }
+    },
+    {
+      "case_id": "LOADGLOBAL_CORRUPT_TRUNCATION_20261115",
+      "status": "published_fixture_candidate",
+      "fixture_directory": "LOADGLOBAL_CORRUPT_TRUNCATION_20261115/fixture",
+      "historical_original_identity": "ERB, ERH, config and both corrupt seeds matched recorded SHA-256 in the two original run conditions",
+      "source": {
+        "repository": "Meistertech-JP/Emuera-Compatibility-Survey",
+        "commit": "1306dcfe74a1b4fb0b6f42e08c8683b377cbf415",
+        "archive": "PyEmuera-Emuera1824-v24-survey-review-12.zip",
+        "archive_sha256": "50d3f67a817a02dc9d35ac7ca42f6f5a57767f35e5010fe3cf2e80c09c9c0cd1",
+        "fixture_member_prefix": "candidate/evidence/loadglobal-corrupt-20261117/fixture/",
+        "bundle_manifest_member": "candidate/evidence/loadglobal-corrupt-20261117/manifest.json",
+        "bundle_manifest_sha256": "72bd6a499d44fab8e8243059b8b1928974a7373e6544bcdafe9402da4315ad60",
+        "case_record_member": "candidate/evidence/loadglobal-corrupt-20261117/records.json",
+        "case_record_sha256": "fcd98a1d9bbc3d83f3da10978d0ff5ce735a0c0ceccc75e9e0d6f77f770d79aa"
+      },
+      "files": [
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "size": 644,
+          "sha256": "2b4bdfe59743906e2d8e65310663cb73c433dd3025f76262cea7f34b0ab17e02"
+        },
+        {
+          "path": "ERB/GLOBAL205.ERH",
+          "size": 141,
+          "sha256": "822d11bc9a96a4fa705664ecfde784ecdc9c522b9b4258bfe163f1595869e5a3"
+        },
+        {
+          "path": "emuera.config",
+          "size": 2164,
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "path": "native/global.sav",
+          "size": 163,
+          "sha256": "0350f7dde4d161714a29785b825b9bc96937ec9baf0075b5a6b9c8df2ad82539"
+        },
+        {
+          "path": "public/global.json",
+          "size": 441,
+          "sha256": "991f88eb242fefbe97358d1bbf027332d437c9fe25de5f0593626c9fd00daca9"
+        }
+      ],
+      "run_notes": [
+        "Native and PyEmuera save files are separate engine-specific truncated inputs.",
+        "The json replay loads public/global.json from .pyemuera/saves/global.json and compares the complete OUTPUTLOG with the saved PyEmuera 3.0.0 log.",
+        "The emuera-text replay loads native/global.sav from global.sav and compares the complete OUTPUTLOG with the saved Emuera1824+v24 log.",
+        "The published bundle states that historical source binding is not proof of the original execution."
+      ],
+      "replay": {
+        "kind": "format_outputlog",
+        "formats": {
+          "emuera-text": {
+            "engine": "Emuera1824+v24",
+            "log_sha256": "a7f28042801bb4a6cae0776ac4de444d042c0aaa3d5ed4476852563216c6e1a3",
+            "source_log": "evidence/loadglobal-corrupt-20261115/native/emuera.log",
+            "source_seed": "evidence/loadglobal-corrupt-20261115/native/global.sav",
+            "conditions_sha256": "f2202c13ef6dff5b7afa7fbbf3dbd9c0e1773af254f5c78a35f5c6740744226c"
+          },
+          "json": {
+            "engine": "PyEmuera 3.0.0",
+            "log_sha256": "32d3593789b109d6fe1a143c874236ca0bdff35d2a444b60cc19063ad539945b",
+            "source_log": "evidence/loadglobal-corrupt-20261115/public/logs/emuera.log",
+            "source_seed": "evidence/loadglobal-corrupt-20261115/public/saves/global.json",
+            "conditions_sha256": "3fd1cb7d63d5493bf0f35142336767d788338273c1cdb5a53f520ce610ebc94d"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "LOADGLOBAL_CORRUPT_SECOND_VALUE_20261115",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/loadglobal-corrupt-20261115/value-corruption/native-value"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/GLOBAL205.ERH",
+          "sha256": "822d11bc9a96a4fa705664ecfde784ecdc9c522b9b4258bfe163f1595869e5a3",
+          "size": 141
+        },
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "2b4bdfe59743906e2d8e65310663cb73c433dd3025f76262cea7f34b0ab17e02",
+          "size": 644
+        },
+        {
+          "path": "native/global.sav",
+          "size": 273,
+          "sha256": "f66000e2b56051e9f489a4686e719beda311c5555aac61ad8bf092a0961904e3"
+        },
+        {
+          "path": "public/global.json",
+          "size": 559,
+          "sha256": "b4124759c57e9abd80b2d5ae81228ea057703d70dc5a8fbc23268256a081ad05"
+        }
+      ],
+      "replay": {
+        "kind": "format_outputlog",
+        "formats": {
+          "emuera-text": {
+            "engine": "Emuera1824+v24",
+            "log_sha256": "f6b6af64980601c5c9b7f09bc3e462de26a057b40760e19486b72da4b282b61a",
+            "source_log": "evidence/loadglobal-corrupt-20261115/value-corruption/native-value/emuera.log",
+            "source_seed": "evidence/loadglobal-corrupt-20261115/value-corruption/native-value/global.sav",
+            "conditions_sha256": "0002f4ef739a416f775c4a168097c9260870675c0d3c95ba711a4f3bc4fb19b6"
+          },
+          "json": {
+            "engine": "PyEmuera 3.0.0",
+            "log_sha256": "32d3593789b109d6fe1a143c874236ca0bdff35d2a444b60cc19063ad539945b",
+            "source_log": "evidence/loadglobal-corrupt-20261115/value-corruption/public-value/.pyemuera/logs/emuera.log",
+            "source_seed": "evidence/loadglobal-corrupt-20261115/value-corruption/public-value/.pyemuera/saves/global.json",
+            "conditions_sha256": "211d74b1a3ad02e55c9df3048fbe3f704c678fa8fece3ca8ddc1fc4b45a11353"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "LOADVAR_PARSER_OMITTED_20261115",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/loadvar-parser-20261115/omitted/native"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "33ad9dcc8b7e50f32f8bc21c28b03f1eafe6c6a528c29bf5a9b1e89713428453",
+          "size": 75
+        }
+      ],
+      "replay": {
+        "native_log_sha256": "be7aaf24f39c073ced9017a047db631e695a8085b91106977ee21d84e0d5a7bf",
+        "before": "BEFORE_LOADVAR",
+        "after": "AFTER_LOADVAR",
+        "file": "SEARCHBOUND01.ERB",
+        "line": 3,
+        "diagnostic": "LOADVAR命令:引数が足りません"
+      }
+    },
+    {
+      "case_id": "LOADVAR_PARSER_NUMERIC_20261115",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/loadvar-parser-20261115/numeric/native"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "d27f5ed29593cd57ab9ea03788a5864499ad639e84f712736a08fbbb0e602fb3",
+          "size": 77
+        }
+      ],
+      "replay": {
+        "native_log_sha256": "33eda63e724bb2c24c3ea04d7e9412d4964611b5e8fc2260708438c9faf659aa",
+        "before": "BEFORE_LOADVAR",
+        "after": "AFTER_LOADVAR",
+        "file": "SEARCHBOUND01.ERB",
+        "line": 3,
+        "diagnostic": "LOADVAR命令:第1引数の型が正しくありません"
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_arity_two",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/savevar-parser-boundaries-20261115-agent/arity_two/native"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "66dbc7464b43c4cd5b83cf3c393847169a4723fd8bbd97613970831a9ce5e39c",
+          "size": 102
+        },
+        {
+          "path": "ERB/VARS207.ERH",
+          "sha256": "2eefa329300f2311347a51075e0dedff8795779c2b68c8186f6f74d7efc73076",
+          "size": 14
+        }
+      ],
+      "replay": {
+        "native_log_sha256": "bcbf0bd98b8694c02ab3a752a2c035092bc8f4e9cf38a64718fda1cc34cf5b9e",
+        "before": "BEFORE_ARITY_TWO",
+        "after": "AFTER_ARITY_TWO",
+        "file": "SEARCHBOUND01.ERB",
+        "line": 3,
+        "diagnostic": "SAVEVAR命令:引数が足りません",
+        "comparison_record_sha256": "f44d739404bc8da646969ba9b22fd6ce097679fa7e3370dc90a1c3801a85096b"
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_filename_numeric",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/savevar-parser-boundaries-20261115-agent/filename_numeric/native"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "08281e89a2f10bcaf520b6f051c379488e1b6713a0cdf0e965b3323bcfb07c7c",
+          "size": 112
+        },
+        {
+          "path": "ERB/VARS207.ERH",
+          "sha256": "2eefa329300f2311347a51075e0dedff8795779c2b68c8186f6f74d7efc73076",
+          "size": 14
+        }
+      ],
+      "replay": {
+        "native_log_sha256": "834f182f533cb665200ac2d7b245a5f8bdc2cd569cafd936d4b662b216fce7c4",
+        "before": "BEFORE_FILENAME_TYPE",
+        "after": "AFTER_FILENAME_TYPE",
+        "file": "SEARCHBOUND01.ERB",
+        "line": 3,
+        "diagnostic": "SAVEVAR命令:第1引数の型が正しくありません",
+        "comparison_record_sha256": "f44d739404bc8da646969ba9b22fd6ce097679fa7e3370dc90a1c3801a85096b"
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_caption_numeric",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/savevar-parser-boundaries-20261115-agent/caption_numeric/native"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "bc3f802e971eec14473c65d04ed04b5a30b9847449a1983398083f5d4f34c0dc",
+          "size": 107
+        },
+        {
+          "path": "ERB/VARS207.ERH",
+          "sha256": "2eefa329300f2311347a51075e0dedff8795779c2b68c8186f6f74d7efc73076",
+          "size": 14
+        }
+      ],
+      "replay": {
+        "native_log_sha256": "6ce01f47ec24d348de4511804ab74dabab932cdcdc1767c794001503a7fdcac2",
+        "before": "BEFORE_CAPTION_TYPE",
+        "after": "AFTER_CAPTION_TYPE",
+        "file": "SEARCHBOUND01.ERB",
+        "line": 3,
+        "diagnostic": "SAVEVAR命令:第2引数の型が正しくありません",
+        "comparison_record_sha256": "f44d739404bc8da646969ba9b22fd6ce097679fa7e3370dc90a1c3801a85096b"
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_omitted_variable",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/savevar-parser-boundaries-20261115-agent/omitted_variable/native"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "3a1e2f685d2b5a298d56bca8cf06ef9b37547b0257277cbab8ce38b394ac8fd4",
+          "size": 113
+        },
+        {
+          "path": "ERB/VARS207.ERH",
+          "sha256": "2eefa329300f2311347a51075e0dedff8795779c2b68c8186f6f74d7efc73076",
+          "size": 14
+        }
+      ],
+      "replay": {
+        "native_log_sha256": "cce584198cba85f3916906ad681e7164381e6bb413d6c8832cf084b9a68c2044",
+        "before": "BEFORE_OMITTED_VAR",
+        "after": "AFTER_OMITTED_VAR",
+        "file": "SEARCHBOUND01.ERB",
+        "line": 3,
+        "diagnostic": "SAVEVAR命令:第3引数を認識できません",
+        "comparison_record_sha256": "f44d739404bc8da646969ba9b22fd6ce097679fa7e3370dc90a1c3801a85096b"
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_expression_variable",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/savevar-parser-boundaries-20261115-agent/expression_variable/native"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "f4c9522c7dcf7446a1738f41c2fb75010f4102888f54e20bbcf12092623f76c9",
+          "size": 117
+        },
+        {
+          "path": "ERB/VARS207.ERH",
+          "sha256": "2eefa329300f2311347a51075e0dedff8795779c2b68c8186f6f74d7efc73076",
+          "size": 14
+        }
+      ],
+      "replay": {
+        "native_log_sha256": "67abd5cd32a513ec8612d7bcc36faeca0335296b3a68b8a4afe47b902a598946",
+        "before": "BEFORE_EXPRESSION_VAR",
+        "after": "AFTER_EXPRESSION_VAR",
+        "file": "SEARCHBOUND01.ERB",
+        "line": 3,
+        "diagnostic": "SAVEVAR命令:第3引数に変数以外を指定することはできません",
+        "comparison_record_sha256": "f44d739404bc8da646969ba9b22fd6ce097679fa7e3370dc90a1c3801a85096b"
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_character_variable",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/savevar-parser-boundaries-20261115-agent/character_variable/native"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "ca7691ac61ce61b7a9042d467e981ec075b080c415aebea405f6890a3ec011d5",
+          "size": 121
+        },
+        {
+          "path": "ERB/VARS207.ERH",
+          "sha256": "2eefa329300f2311347a51075e0dedff8795779c2b68c8186f6f74d7efc73076",
+          "size": 14
+        }
+      ],
+      "replay": {
+        "native_log_sha256": "a0f9bd17f62248e92d316236be195a7275e99729224ea5958592cf3096ca8d12",
+        "before": "BEFORE_CHARACTER_VAR",
+        "after": "AFTER_CHARACTER_VAR",
+        "file": "SEARCHBOUND01.ERB",
+        "line": 3,
+        "diagnostic": "SAVEVAR命令:キャラクタ変数CFLAGはセーブできません(キャラクタ変数のSAVEにはSAVECHARAを使用します)",
+        "comparison_record_sha256": "f44d739404bc8da646969ba9b22fd6ce097679fa7e3370dc90a1c3801a85096b"
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_duplicate_variable",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/savevar-parser-boundaries-20261115-agent/duplicate_variable/native"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "5500036f9b28ca116756da2f196c25357294a484b32695ad58c3a5c57d723a43",
+          "size": 122
+        },
+        {
+          "path": "ERB/VARS207.ERH",
+          "sha256": "2eefa329300f2311347a51075e0dedff8795779c2b68c8186f6f74d7efc73076",
+          "size": 14
+        }
+      ],
+      "replay": {
+        "native_log_sha256": "d4453a8cca43ea5cb0d5ac22be8ca5157e99eacd267d812404f57970ff1e15cb",
+        "before": "BEFORE_DUPLICATE_VAR",
+        "after": "AFTER_DUPLICATE_VAR",
+        "file": "SEARCHBOUND01.ERB",
+        "line": 3,
+        "diagnostic": "命令の引数解析中に特定できないエラーが発生",
+        "comparison_record_sha256": "f44d739404bc8da646969ba9b22fd6ce097679fa7e3370dc90a1c3801a85096b"
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_calc_token_charanum",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/savevar-parser-boundaries-20261115-agent/calc_token_charanum/native"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "287f1c404f84f18f6e43b68bd95a4a54b7704f3896b582879f8f7cb964237521",
+          "size": 114
+        }
+      ],
+      "replay": {
+        "native_log_sha256": "23c7649bd196137ae8bd2348b7c60a70493176a07dc0712b8054fc9fabcada84",
+        "before": "BEFORE_CALC_TOKEN",
+        "after": "AFTER_CALC_TOKEN",
+        "file": "SEARCHBOUND01.ERB",
+        "line": 3,
+        "diagnostic": "SAVEVAR命令:第3引数に変更できない変数を指定することはできません",
+        "comparison_record_sha256": "f44d739404bc8da646969ba9b22fd6ce097679fa7e3370dc90a1c3801a85096b"
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_local_token",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/savevar-parser-boundaries-20261115-agent/local_token/native"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "daf01f47cfc7dd2c151a4d862a35294a90befd855101db90f6e183b3bfad0f20",
+          "size": 115
+        }
+      ],
+      "replay": {
+        "native_log_sha256": "19a0a715c41084e7a4796bd8aecea9cbe8c25d54dfbbf60199e5de5e3097eec5",
+        "before": "BEFORE_LOCAL_TOKEN",
+        "after": "AFTER_LOCAL_TOKEN",
+        "file": "SEARCHBOUND01.ERB",
+        "line": 3,
+        "diagnostic": "SAVEVAR命令:ローカル変数LOCALはセーブできません",
+        "comparison_record_sha256": "f44d739404bc8da646969ba9b22fd6ce097679fa7e3370dc90a1c3801a85096b"
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_calc_token_window_title",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/savevar-parser-boundaries-20261115-agent/calc_token_window_title/native"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "1d9c6a482c4fd94827c057ec920b9b59c3fdce656c2468f66074468e3602a5d5",
+          "size": 118
+        }
+      ],
+      "replay": {
+        "native_log_sha256": "a37a55123f8d67768b732dbf925f89285d6d9f26d21e1bf72ef797761e01067b",
+        "before": "BEFORE_CALC_TOKEN",
+        "after": "AFTER_CALC_TOKEN",
+        "file": "SEARCHBOUND01.ERB",
+        "line": 3,
+        "diagnostic": "SAVEVAR命令:疑似変数はセーブできません",
+        "comparison_record_sha256": "f44d739404bc8da646969ba9b22fd6ce097679fa7e3370dc90a1c3801a85096b"
+      }
+    },
+    {
+      "case_id": "MODIFIER_CONST_SAVEDATA_20261115",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/modifier-const-dynamic-audit-20261115/fixtures/const-savedata"
+      },
+      "files": [
+        {
+          "path": "ERB/MODIFIER.ERB",
+          "sha256": "e7dedeef9d9011bf684665b310f5010aab11f6df54c9e00d249e5931e175ab5e",
+          "size": 73
+        },
+        {
+          "path": "ERB/MODIFIER.ERH",
+          "sha256": "9964f56aceaa1f07a95fa616561cfa255b972f50b30b76c257cdb708a67d678a",
+          "size": 35
+        }
+      ],
+      "replay": {
+        "kind": "declaration",
+        "file": "MODIFIER.ERH",
+        "line": 1,
+        "diagnostic": "CONSTとSAVEDATAキーワードは同時に指定できません",
+        "unreached_markers": [
+          "AUDIT_BEFORE",
+          "AUDIT_AFTER"
+        ],
+        "native_log_sha256": "b49e8238f0e5cdc8c3eddcd226890504770f45292130d4501286ba48c10a11fe"
+      }
+    },
+    {
+      "case_id": "REF_ref03_savedata_20261115",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/ref-modifier-comparison-20261115/ref03-savedata/native-01"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/REFGUARD.ERH",
+          "sha256": "220c6a0711308bb76f6a6516e8146e5fe4e6a2977ea6e3d8287cebf24f8d6f2e",
+          "size": 25
+        },
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "afb35a44fdcdac63b9987d4ec282128cd7d22fde6d28858fa905fd043d8f574b",
+          "size": 63
+        }
+      ],
+      "replay": {
+        "kind": "declaration",
+        "file": "REFGUARD.ERH",
+        "line": 1,
+        "diagnostic": "SAVEDATAとREFキーワードは同時に指定できません",
+        "unreached_markers": [
+          "REF_PREP_TITLE_REACHED"
+        ],
+        "native_log_sha256": "aa4e9d8e9501320e659ce24e0090d752557f3d6543ed5d2c4750ab6240910e35"
+      }
+    },
+    {
+      "case_id": "PERSIST_LOCAL_SAVEDATA_DIM_20261115",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/persistent-modifier-comparison-20261115/local-savedata-dim/native-01/probe"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "366cb6a014c912fda0745ca67bd5c312039bfe8af494a07694abbe88e39fcdbe",
+          "size": 2164
+        },
+        {
+          "path": "ERB/PROBE.ERB",
+          "sha256": "17b1aa11aaf6ab2009dc84e6f4208d2fce93ecd1e9f39d07a6c9dfb35e25d198",
+          "size": 153
+        },
+        {
+          "path": "csv/_fixed.config",
+          "sha256": "a1b1f411089f012d154f0c677925b7a650ac9fcfc2ee572c45dcb3e0560cf7f3",
+          "size": 67
+        }
+      ],
+      "replay": {
+        "kind": "declaration",
+        "file": "PROBE.ERB",
+        "line": 9,
+        "diagnostic": "ローカル変数の宣言にSAVEDATAキーワードは指定できません",
+        "unreached_markers": [
+          "BEFORE_CALL",
+          "AFTER_CALL",
+          "LOCAL_BODY"
+        ],
+        "native_log_sha256": "044ca1e2a0d80bd8fecfe1e048cf135541d46967dc9a42561b3c02c608881b13"
+      }
+    },
+    {
+      "case_id": "PERSIST_LOCAL_SAVEDATA_DIMS_20261115",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/persistent-modifier-comparison-20261115/local-savedata-dims/native-01/probe"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "366cb6a014c912fda0745ca67bd5c312039bfe8af494a07694abbe88e39fcdbe",
+          "size": 2164
+        },
+        {
+          "path": "ERB/PROBE.ERB",
+          "sha256": "0a8727bd10766e1b29630fd96754c51742a52cbcd962c2ac5bd43500803c4776",
+          "size": 154
+        },
+        {
+          "path": "csv/_fixed.config",
+          "sha256": "a1b1f411089f012d154f0c677925b7a650ac9fcfc2ee572c45dcb3e0560cf7f3",
+          "size": 67
+        }
+      ],
+      "replay": {
+        "kind": "declaration",
+        "file": "PROBE.ERB",
+        "line": 9,
+        "diagnostic": "ローカル変数の宣言にSAVEDATAキーワードは指定できません",
+        "unreached_markers": [
+          "BEFORE_CALL",
+          "AFTER_CALL",
+          "LOCAL_BODY"
+        ],
+        "native_log_sha256": "9385b8ef99d463350f4ca12cb079014569fea9aa7563b4fb836b72a9c3ccefd7"
+      }
+    },
+    {
+      "case_id": "PERSIST_SAVEDATA_DUPLICATE_20261115",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/persistent-modifier-comparison-20261115/savedata-duplicate/native-01/probe"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "366cb6a014c912fda0745ca67bd5c312039bfe8af494a07694abbe88e39fcdbe",
+          "size": 2164
+        },
+        {
+          "path": "ERB/PROBE.ERB",
+          "sha256": "cd82e5b0f72ee769c1147b8d313f44842a4c77e8695a6da7c3c0f6d598ff6b78",
+          "size": 60
+        },
+        {
+          "path": "ERB/PROBE.ERH",
+          "sha256": "8a0c4dff23571f06437d7dcf30945efe2687d5986765d3a47c843ff4f0ff8e98",
+          "size": 33
+        },
+        {
+          "path": "csv/_fixed.config",
+          "sha256": "a1b1f411089f012d154f0c677925b7a650ac9fcfc2ee572c45dcb3e0560cf7f3",
+          "size": 67
+        }
+      ],
+      "replay": {
+        "kind": "declaration",
+        "file": "PROBE.ERH",
+        "line": 1,
+        "diagnostic": "SAVEDATAキーワードが二重に指定されています",
+        "unreached_markers": [
+          "HEADER_BODY_REACHED"
+        ],
+        "native_log_sha256": "48114b7e1f09df11bc06f6518f50993bc80c624b4c2fdf41365deeb32b039554"
+      }
+    },
+    {
+      "case_id": "PERSIST_BINARY_CHAR_INT_OFF_20261115",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/persistent-modifier-comparison-20261115/binary-char-int-off/native-01/probe"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "0526b7a7806c97472349fa784ee6069ce53b02ab5a7cabc8cfa3c1440e2b8187",
+          "size": 2163
+        },
+        {
+          "path": "ERB/PROBE.ERB",
+          "sha256": "cd82e5b0f72ee769c1147b8d313f44842a4c77e8695a6da7c3c0f6d598ff6b78",
+          "size": 60
+        },
+        {
+          "path": "ERB/PROBE.ERH",
+          "sha256": "a7ac3323eb9d92e8e7ea6f3b73fd7cdd242718564eed8e357a1299aead46bd92",
+          "size": 35
+        },
+        {
+          "path": "csv/_fixed.config",
+          "sha256": "2b0efe99f8a51ae2ce50fa0191e5037d0caedd312d66cb3d23ecab245025674f",
+          "size": 66
+        }
+      ],
+      "replay": {
+        "kind": "declaration",
+        "file": "PROBE.ERH",
+        "line": 1,
+        "diagnostic": "キャラ型変数にSAVEDATAフラグを付ける場合には「バイナリ型セーブ」オプションが必須です",
+        "unreached_markers": [
+          "HEADER_BODY_REACHED"
+        ],
+        "native_log_sha256": "93a8de322c1b223b622714e39dbe73d6a0879688c034e2bbaca6fcab9942a550"
+      }
+    },
+    {
+      "case_id": "PERSIST_BINARY_CHAR_STR_OFF_20261115",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/persistent-modifier-comparison-20261115/binary-char-str-off/native-01/probe"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "0526b7a7806c97472349fa784ee6069ce53b02ab5a7cabc8cfa3c1440e2b8187",
+          "size": 2163
+        },
+        {
+          "path": "ERB/PROBE.ERB",
+          "sha256": "cd82e5b0f72ee769c1147b8d313f44842a4c77e8695a6da7c3c0f6d598ff6b78",
+          "size": 60
+        },
+        {
+          "path": "ERB/PROBE.ERH",
+          "sha256": "94cc6759c59546606d6413de3706246b660cf3a04e628ebdd5c9a1fb93acd22e",
+          "size": 36
+        },
+        {
+          "path": "csv/_fixed.config",
+          "sha256": "2b0efe99f8a51ae2ce50fa0191e5037d0caedd312d66cb3d23ecab245025674f",
+          "size": 66
+        }
+      ],
+      "replay": {
+        "kind": "declaration",
+        "file": "PROBE.ERH",
+        "line": 1,
+        "diagnostic": "キャラ型変数にSAVEDATAフラグを付ける場合には「バイナリ型セーブ」オプションが必須です",
+        "unreached_markers": [
+          "HEADER_BODY_REACHED"
+        ],
+        "native_log_sha256": "93a8de322c1b223b622714e39dbe73d6a0879688c034e2bbaca6fcab9942a550"
+      }
+    },
+    {
+      "case_id": "PERSIST_BINARY_STRING_RANK2_OFF_20261115",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/persistent-modifier-comparison-20261115/binary-string-rank2-off/native-01/probe"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "0526b7a7806c97472349fa784ee6069ce53b02ab5a7cabc8cfa3c1440e2b8187",
+          "size": 2163
+        },
+        {
+          "path": "ERB/PROBE.ERB",
+          "sha256": "cd82e5b0f72ee769c1147b8d313f44842a4c77e8695a6da7c3c0f6d598ff6b78",
+          "size": 60
+        },
+        {
+          "path": "ERB/PROBE.ERH",
+          "sha256": "d9b89abb91bf977399fbaca03006de815f187888dbefca784712950bad86d47f",
+          "size": 28
+        },
+        {
+          "path": "csv/_fixed.config",
+          "sha256": "2b0efe99f8a51ae2ce50fa0191e5037d0caedd312d66cb3d23ecab245025674f",
+          "size": 66
+        }
+      ],
+      "replay": {
+        "kind": "declaration",
+        "file": "PROBE.ERH",
+        "line": 1,
+        "diagnostic": "文字列型の多次元配列変数にSAVEDATAフラグを付ける場合には「バイナリ型セーブ」オプションが必須です",
+        "unreached_markers": [
+          "HEADER_BODY_REACHED"
+        ],
+        "native_log_sha256": "21e34ca7a6bf0f2950b55ad0390424c9e61676e88f57ebd3b7ce0d4e491f9816"
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PREP_PRIVATE_LOCAL_20261116",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/ref-savevar-parser-followup-execution-20261116/runs/private-local/native-01"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "23096bfcf426999cd32c0b66cb4ec5ed0580b626f0c6de1d01967061d5f39765",
+          "size": 352
+        }
+      ],
+      "replay": {
+        "native_log_sha256": "94e7d90530ef9228b189195188b8b39d8d452c809053d4cedace2b8fbafc1dc7",
+        "before": "SAVEVAR_PRIVATE_BEFORE|V=11|R0=761116|R1=861116|RS=[STRING_METHOD_UNUSED]",
+        "after": "SAVEVAR_PRIVATE_AFTER_UNEXPECTED",
+        "file": "SEARCHBOUND01.ERB",
+        "line": 9,
+        "diagnostic": "SAVEVAR命令:プライベート変数ZZSV_PRIVATEはセーブできません"
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PREP_CONST_HEADER_20261116",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/ref-savevar-parser-followup-execution-20261116/runs/const-header/native-01"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "4c2600b68b43b833dd07ebd5e9e55c551693d618077eed147359dd88e335dfa3",
+          "size": 299
+        },
+        {
+          "path": "ERB/VARS.ERH",
+          "sha256": "1aeb8e3ab1fe6b990d2ac65f1985f059c5e7599914e9112d8e4d75ae5b9cdeb7",
+          "size": 30
+        }
+      ],
+      "replay": {
+        "native_log_sha256": "820d4c7b17dcbe72cbaed9b342c39f6f469e4ce99de4b7acc1a07586632c263a",
+        "before": "SAVEVAR_CONST_BEFORE|C=7|R0=761116|R1=861116|RS=[STRING_METHOD_UNUSED]",
+        "after": "SAVEVAR_CONST_AFTER_UNEXPECTED",
+        "file": "SEARCHBOUND01.ERB",
+        "line": 7,
+        "diagnostic": "SAVEVAR命令:第3引数に変数以外を指定することはできません"
+      }
+    },
+    {
+      "case_id": "DATA_QUERY_BOUNDARY_20261116_CHKDATA_EXPR_CORRUPT",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/data-query-expression-boundary-followup-20261116/runs/CORRUPT/native-01"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/MAIN.ERB",
+          "sha256": "f451da710aa1be411afc285ea69535339eef411accb80ee2193ae6d5bee1504d",
+          "size": 3565
+        },
+        {
+          "path": "csv/CHARA0.CSV",
+          "sha256": "ef39075ccf3e23b154d829e93d8f3974aa056b631e4d0adb829a470a0201f849",
+          "size": 65
+        },
+        {
+          "path": "csv/CHARA10.CSV",
+          "sha256": "919a2a05731f99155e45b6212f4ac13c1b7fc721b2acc3725eea85f01a73430f",
+          "size": 70
+        },
+        {
+          "path": "csv/CHARA20.CSV",
+          "sha256": "e6ed3e246c890d17a4cfd6b5ef10c2c959a06bd2ea153cd9c657e52ec62e0074",
+          "size": 70
+        },
+        {
+          "path": "native/save71.sav",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "native/dat/chara_dqb_corrupt_20261116.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "public/saves/71.json",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source_member": "evidence/data-query-expression-boundary-followup-20261116/runs/CORRUPT/public-01/.pyemuera/saves/71.json"
+        },
+        {
+          "path": "public/character-data/chara_dqb_corrupt_20261116.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source_member": "evidence/data-query-expression-boundary-followup-20261116/runs/CORRUPT/public-01/.pyemuera/character-data/chara_dqb_corrupt_20261116.dat"
+        }
+      ],
+      "replay": {
+        "kind": "output_section",
+        "native_setup_sha256": "0d73faef5ab243d44c091f7e0692b2899033c73d665b0a08aacfc9b9e07de3d8",
+        "formats": {
+          "emuera-text": {
+            "engine": "Emuera1824+v24",
+            "log_sha256": "8abbe9f548ec875cd6b66564772764f705265946d7ce2ffe0a4103e99ff60275",
+            "lines": [
+              "BEFORE CHKDATA_EXPR_CORRUPT D0=666 R0=777 R1=778 R2=779",
+              "S0_BEFORE CHKDATA_EXPR_CORRUPT [SENTINEL0]",
+              "S1_BEFORE CHKDATA_EXPR_CORRUPT [SENTINEL1]",
+              "S2_BEFORE CHKDATA_EXPR_CORRUPT [SENTINEL2]",
+              "GUARD_BEFORE CHKDATA_EXPR_CORRUPT A0=761116 F9=861116 M=951116",
+              "TRACE_BEFORE CHKDATA_EXPR_CORRUPT E=0 F=0",
+              "※※※ログファイルをemuera.logに出力しました※※※",
+              "HELP ZZSLOT E=1 F=1",
+              "AFTER CHKDATA_EXPR_CORRUPT",
+              "OBS CHKDATA_EXPR_CORRUPT D0=4 R0=777 R1=778 R2=779",
+              "S0_OBS CHKDATA_EXPR_CORRUPT [読み取るべき数値がありません]",
+              "S1_OBS CHKDATA_EXPR_CORRUPT [SENTINEL1]",
+              "S2_OBS CHKDATA_EXPR_CORRUPT [SENTINEL2]",
+              "GUARD_OBS CHKDATA_EXPR_CORRUPT A0=761116 F9=861116 M=951116",
+              "TRACE_OBS CHKDATA_EXPR_CORRUPT E=1 F=1"
+            ]
+          },
+          "json": {
+            "engine": "PyEmuera 3.0.0",
+            "log_sha256": "fc661f49fb1b40e31ef79efa1271ffc6457a1ccf0de9e0690d04c768ca140692",
+            "source_member": "evidence/data-query-expression-boundary-followup-20261116/runs/CORRUPT/public-01/.pyemuera/logs/emuera.log",
+            "lines": [
+              "BEFORE CHKDATA_EXPR_CORRUPT D0=666 R0=777 R1=778 R2=779",
+              "S0_BEFORE CHKDATA_EXPR_CORRUPT [SENTINEL0]",
+              "S1_BEFORE CHKDATA_EXPR_CORRUPT [SENTINEL1]",
+              "S2_BEFORE CHKDATA_EXPR_CORRUPT [SENTINEL2]",
+              "GUARD_BEFORE CHKDATA_EXPR_CORRUPT A0=761116 F9=861116 M=951116",
+              "TRACE_BEFORE CHKDATA_EXPR_CORRUPT E=0 F=0",
+              "※※※ログファイルをemuera.logに出力しました※※※",
+              "HELP ZZSLOT E=1 F=1",
+              "AFTER CHKDATA_EXPR_CORRUPT",
+              "OBS CHKDATA_EXPR_CORRUPT D0=4 R0=777 R1=778 R2=779",
+              "S0_OBS CHKDATA_EXPR_CORRUPT [読み込み中にエラーが発生しました]",
+              "S1_OBS CHKDATA_EXPR_CORRUPT [SENTINEL1]",
+              "S2_OBS CHKDATA_EXPR_CORRUPT [SENTINEL2]",
+              "GUARD_OBS CHKDATA_EXPR_CORRUPT A0=761116 F9=861116 M=951116",
+              "TRACE_OBS CHKDATA_EXPR_CORRUPT E=1 F=1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case_id": "DATA_QUERY_BOUNDARY_20261116_CHKDATA_METHOD_CORRUPT",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/data-query-expression-boundary-followup-20261116/runs/CORRUPT/native-01"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/MAIN.ERB",
+          "sha256": "f451da710aa1be411afc285ea69535339eef411accb80ee2193ae6d5bee1504d",
+          "size": 3565
+        },
+        {
+          "path": "csv/CHARA0.CSV",
+          "sha256": "ef39075ccf3e23b154d829e93d8f3974aa056b631e4d0adb829a470a0201f849",
+          "size": 65
+        },
+        {
+          "path": "csv/CHARA10.CSV",
+          "sha256": "919a2a05731f99155e45b6212f4ac13c1b7fc721b2acc3725eea85f01a73430f",
+          "size": 70
+        },
+        {
+          "path": "csv/CHARA20.CSV",
+          "sha256": "e6ed3e246c890d17a4cfd6b5ef10c2c959a06bd2ea153cd9c657e52ec62e0074",
+          "size": 70
+        },
+        {
+          "path": "native/save71.sav",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "native/dat/chara_dqb_corrupt_20261116.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "public/saves/71.json",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source_member": "evidence/data-query-expression-boundary-followup-20261116/runs/CORRUPT/public-01/.pyemuera/saves/71.json"
+        },
+        {
+          "path": "public/character-data/chara_dqb_corrupt_20261116.dat",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source_member": "evidence/data-query-expression-boundary-followup-20261116/runs/CORRUPT/public-01/.pyemuera/character-data/chara_dqb_corrupt_20261116.dat"
+        }
+      ],
+      "replay": {
+        "kind": "output_section",
+        "native_setup_sha256": "0d73faef5ab243d44c091f7e0692b2899033c73d665b0a08aacfc9b9e07de3d8",
+        "formats": {
+          "emuera-text": {
+            "engine": "Emuera1824+v24",
+            "log_sha256": "8abbe9f548ec875cd6b66564772764f705265946d7ce2ffe0a4103e99ff60275",
+            "lines": [
+              "BEFORE CHKDATA_METHOD_CORRUPT D0=666 R0=777 R1=778 R2=779",
+              "S0_BEFORE CHKDATA_METHOD_CORRUPT [SENTINEL0]",
+              "S1_BEFORE CHKDATA_METHOD_CORRUPT [SENTINEL1]",
+              "S2_BEFORE CHKDATA_METHOD_CORRUPT [SENTINEL2]",
+              "GUARD_BEFORE CHKDATA_METHOD_CORRUPT A0=761116 F9=861116 M=951116",
+              "TRACE_BEFORE CHKDATA_METHOD_CORRUPT E=0 F=0",
+              "※※※ログファイルをemuera.logに出力しました※※※",
+              "HELP ZZSLOT E=1 F=1",
+              "AFTER CHKDATA_METHOD_CORRUPT",
+              "OBS CHKDATA_METHOD_CORRUPT D0=666 R0=4 R1=778 R2=779",
+              "S0_OBS CHKDATA_METHOD_CORRUPT [読み取るべき数値がありません]",
+              "S1_OBS CHKDATA_METHOD_CORRUPT [SENTINEL1]",
+              "S2_OBS CHKDATA_METHOD_CORRUPT [SENTINEL2]",
+              "GUARD_OBS CHKDATA_METHOD_CORRUPT A0=761116 F9=861116 M=951116",
+              "TRACE_OBS CHKDATA_METHOD_CORRUPT E=1 F=1"
+            ]
+          },
+          "json": {
+            "engine": "PyEmuera 3.0.0",
+            "log_sha256": "fc661f49fb1b40e31ef79efa1271ffc6457a1ccf0de9e0690d04c768ca140692",
+            "source_member": "evidence/data-query-expression-boundary-followup-20261116/runs/CORRUPT/public-01/.pyemuera/logs/emuera.log",
+            "lines": [
+              "BEFORE CHKDATA_METHOD_CORRUPT D0=666 R0=777 R1=778 R2=779",
+              "S0_BEFORE CHKDATA_METHOD_CORRUPT [SENTINEL0]",
+              "S1_BEFORE CHKDATA_METHOD_CORRUPT [SENTINEL1]",
+              "S2_BEFORE CHKDATA_METHOD_CORRUPT [SENTINEL2]",
+              "GUARD_BEFORE CHKDATA_METHOD_CORRUPT A0=761116 F9=861116 M=951116",
+              "TRACE_BEFORE CHKDATA_METHOD_CORRUPT E=0 F=0",
+              "※※※ログファイルをemuera.logに出力しました※※※",
+              "HELP ZZSLOT E=1 F=1",
+              "AFTER CHKDATA_METHOD_CORRUPT",
+              "OBS CHKDATA_METHOD_CORRUPT D0=666 R0=4 R1=778 R2=779",
+              "S0_OBS CHKDATA_METHOD_CORRUPT [読み込み中にエラーが発生しました]",
+              "S1_OBS CHKDATA_METHOD_CORRUPT [SENTINEL1]",
+              "S2_OBS CHKDATA_METHOD_CORRUPT [SENTINEL2]",
+              "GUARD_OBS CHKDATA_METHOD_CORRUPT A0=761116 F9=861116 M=951116",
+              "TRACE_OBS CHKDATA_METHOD_CORRUPT E=1 F=1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case_id": "SAVEVAR_ANALYSIS_DUPLICATE_DISTINCT_INDICES_20261116",
+      "status": "recovered_input",
+      "source": {
+        "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+        "folder": "evidence/savevar-parser-remaining-followup-20261116/runs/DUPLICATE_DISTINCT_INDICES/native-analysis-01"
+      },
+      "files": [
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "ERB/MAIN.ERB",
+          "sha256": "ecb54badfb83f98d21b8591b137495dfd7e7a16bab4a2fae0462d415c803f9cd",
+          "size": 128
+        },
+        {
+          "path": "ERB/STATE.ERH",
+          "sha256": "d7f93d5aab2e55485f6f0e39c778c1e3c8a13ecb73943130b316704d1d077846",
+          "size": 19
+        }
+      ],
+      "replay": {
+        "kind": "analysis",
+        "analysis_input": "ERB/MAIN.ERB",
+        "native_log_sha256": "3568dbef985f84c24503815ca5ec481a81445193ffcd97a0d8346d56a2e1c010",
+        "lines": [
+          "Now Loading...",
+          "{ERB}読み込み中・・・",
+          "　",
+          "@SYSTEM_TITLE             ",
+          "警告Lv1:{ERB}:2行目:SAVEVAR命令:変数ZZSVDUPを二度以上保存しようとしています",
+          "警告Lv2:{ERB}:2行目:命令の引数解析中に特定できないエラーが発生",
+          "ファイル解析終了：Analysis.logに出力します"
+        ]
+      }
+    }
+  ],
+  "native_attribution_eight": {
+    "survey_commit": "da76cd4f258014406cfd6bccd11da5ebbcb7029a",
+    "path": "evidence/save-input-attribution-eight/cases.json",
+    "sha256": "3e20b564072203676d6ab35eca1e67b1cec565ca67afd7c226d2e444a7f0b258",
+    "case_index": {
+      "PERSIST_LOCAL_SAVEDATA_DIM_20261115": 0,
+      "PERSIST_LOCAL_SAVEDATA_DIMS_20261115": 1,
+      "PERSIST_SAVEDATA_DUPLICATE_20261115": 2,
+      "PERSIST_BINARY_CHAR_INT_OFF_20261115": 3,
+      "PERSIST_BINARY_CHAR_STR_OFF_20261115": 4,
+      "PERSIST_BINARY_STRING_RANK2_OFF_20261115": 5,
+      "DATA_QUERY_BOUNDARY_20261116_CHKDATA_EXPR_CORRUPT": 6,
+      "DATA_QUERY_BOUNDARY_20261116_CHKDATA_METHOD_CORRUPT": 7
+    }
+  }
+}

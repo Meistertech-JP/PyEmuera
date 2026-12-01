@@ -1,0 +1,48 @@
+{
+  "comparison_source": "evidence/arrayshift-order-effects-20261113-181/COMPARISON.json",
+  "comparison_sha256": "a0d537bd76a1b4e0edb436616679930de04900ff127b95b7e4856300b5c88dde",
+  "before_pyz": "52f5cf598f618b18cd6ac058d89825015453289c4b145b209e372640a7cce971",
+  "after_pyz": "30211dc722390cb053f606d3118dbafccb11353aa8846efcd3568f3c7e35beb3",
+  "cases": [
+    {
+      "case_id": "ARRAYSHIFTEFFECT181_fill_after_start",
+      "files": {
+        "ERB/SEARCHBOUND01.ERB": "375a472099fc8fae01b5c3c380f8b6a6ea380b695ac0e238869331b4f872f0a3.ERB",
+        "ERB/ARRAY181.ERH": "f6a0c5169240aed9bb0107e79cd6f50ebdfebfa1e2fc5d4be527e0e54bf8598a.ERH",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config"
+      },
+      "native_log": "bb79b1e9b87339c9273bd81b2772e03b6617fe812fc2bb5d6da3066565ef4927.log",
+      "before_markers": [
+        "BEFORE",
+        "AFTER DATA=[0,1,2,3,4] C=9 COUNT=5 ORDER=12345"
+      ],
+      "before_exit": 0
+    },
+    {
+      "case_id": "ARRAYSHIFTEFFECT181_zero_shift_bad_fill",
+      "files": {
+        "ERB/SEARCHBOUND01.ERB": "8718936b59c8a9873eefc76582763de71aff869dd6ffaa662db94f31b1c2b9e3.ERB",
+        "ERB/ARRAY181.ERH": "f6a0c5169240aed9bb0107e79cd6f50ebdfebfa1e2fc5d4be527e0e54bf8598a.ERH",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config"
+      },
+      "native_log": "e3037bbd713b08ed3216a1f978e58ebc24b17c1e2b809e64201c46872e986c30.log",
+      "before_markers": [
+        "BEFORE"
+      ],
+      "before_exit": 1
+    },
+    {
+      "case_id": "ARRAYSHIFTEFFECT181_zero_count_bad_fill",
+      "files": {
+        "ERB/SEARCHBOUND01.ERB": "1e4ec9bccbc534a974cb1855bc55dc8a48fe4f35553e1a3549e1c1863b7431c5.ERB",
+        "ERB/ARRAY181.ERH": "f6a0c5169240aed9bb0107e79cd6f50ebdfebfa1e2fc5d4be527e0e54bf8598a.ERH",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config"
+      },
+      "native_log": "df46fb8cf3fc76f5e8ee93593d014fc405a3dc4dfab449b8ec25285b06b2ef98.log",
+      "before_markers": [
+        "BEFORE"
+      ],
+      "before_exit": 1
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "cases": [
+    {
+      "case_id": "FIND_BOUNDARY_FINDCHARA_END_OUT_OF_RANGE_20261115",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "ERB/SEARCHBOUND01.ERB": "4d2d836e3eec8be99a64c0602e6f9a19cac01551f1ce2ba2d75c327986713f12"
+      },
+      "native_log_sha256": "eb85fd9e68549bca5f66239bbb9ba8d60666977e38a609b30c325981353e279a"
+    },
+    {
+      "case_id": "FIND_BOUNDARY_FINDCHARA_REVERSE_ISOLATED_20261115",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "ERB/SEARCHBOUND01.ERB": "a3c447d9bcd6e38d8d64c5f1e6cbb229609bd2be65a0bdfcf208cd8d7b00078b"
+      },
+      "native_log_sha256": "a3f121c36b1c86c410b9f0f164ec7718902662dd549a3f2205a44bb934378c64"
+    },
+    {
+      "case_id": "FIND_BOUNDARY_FINDLASTCHARA_END_OUT_OF_RANGE_20261115",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "ERB/SEARCHBOUND01.ERB": "57b74d812fe06b655e723b9d475c658fdae1a0743198ed82d39a8d2b43031fca"
+      },
+      "native_log_sha256": "62fc9c62311995069c6c0e1ed10856b3fd47bf43156381b6857e5e94bf8436d6"
+    },
+    {
+      "case_id": "FIND_BOUNDARY_FINDLASTCHARA_REVERSE_ISOLATED_20261115",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "ERB/SEARCHBOUND01.ERB": "3fa12712d3a7565255bd3d2f3de189fb6cdb529e34495efd5b69bebaeace5267"
+      },
+      "native_log_sha256": "c99c56efb88fd0d705d2caabe623e0730bd6a6293c6b310aedc9d95cdcfb3cc8"
+    },
+    {
+      "case_id": "FIND_BOUNDARY_NORMAL_20261115",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "ERB/SEARCHBOUND01.ERB": "af5206195485f22697442a2cb7f9e9ed37aab05bf63042f1f9a87b2b4937d2b2"
+      },
+      "native_log_sha256": "4fb92207b261f8cb7fdd0ecc69616487d00568c06946c1e30568669cf4bc51c9"
+    },
+    {
+      "case_id": "FIND_BOUNDARY_NORMAL_REMAINING_20261115",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "ERB/SEARCHBOUND01.ERB": "2e2c74a814749bad7c6084ea30bd2367eab44271cd74ffa8eb435289930193ad"
+      },
+      "native_log_sha256": "2ecffbded814e168e250772a61197c915ce98994de581fcd3f813f5da302a09e"
+    },
+    {
+      "case_id": "FINDCHARA_METHOD_BOUNDARY_20261116_FC_END4",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA10.CSV": "fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12",
+        "csv/CHARA20.CSV": "66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245",
+        "ERB/MAIN.ERB": "f6815dd4561b86b7b782854f8581a551995ebe1567d5fa2e0e124584ab577cd6"
+      },
+      "native_log_sha256": "c14dd7a66f41a1cc665140d7015dcacc351006a82594d3fe5e9709b732601391"
+    },
+    {
+      "case_id": "FINDCHARA_METHOD_BOUNDARY_20261116_FC_NEGATIVE",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA10.CSV": "fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12",
+        "csv/CHARA20.CSV": "66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245",
+        "ERB/MAIN.ERB": "f579c7e31ba1472f61b5388e6dea2f126d9dd75231d4fc9165c068253da456d2"
+      },
+      "native_log_sha256": "6d518cde1224b7b6c57aefd1b5ec839ffb9db9792ace82fff993116a8c628149"
+    },
+    {
+      "case_id": "FINDCHARA_METHOD_BOUNDARY_20261116_FC_REVERSE",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA10.CSV": "fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12",
+        "csv/CHARA20.CSV": "66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245",
+        "ERB/MAIN.ERB": "0f0fb455dec42084442ea71e769623048f3abbee9e948be5f844b340d0447dd1"
+      },
+      "native_log_sha256": "2020092fb643c4c18d0d7022ca3f7bb8c0c6db4ab54637bd6d0011bdf597c69b"
+    },
+    {
+      "case_id": "FINDCHARA_METHOD_BOUNDARY_20261116_FL_END4",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA10.CSV": "fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12",
+        "csv/CHARA20.CSV": "66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245",
+        "ERB/MAIN.ERB": "f3b4e4e3670e561fd977978676737fc4a87d056e4f078849e2ecee417ada8c34"
+      },
+      "native_log_sha256": "6679ad62e20b5f47657b81729b4917e761c99631b0ccef989ef33fa7a94285cc"
+    },
+    {
+      "case_id": "FINDCHARA_METHOD_BOUNDARY_20261116_FL_NEGATIVE",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA10.CSV": "fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12",
+        "csv/CHARA20.CSV": "66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245",
+        "ERB/MAIN.ERB": "f40603a94398ad50e4402ae6c6aaa52d9e784fd1c804862d469258397eee9b2f"
+      },
+      "native_log_sha256": "773403252bd5ba94e6cc98732a652a8ff5d3a3c5b5457fbcd9059078d93504b7"
+    },
+    {
+      "case_id": "FINDCHARA_METHOD_BOUNDARY_20261116_FL_REVERSE",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA10.CSV": "fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12",
+        "csv/CHARA20.CSV": "66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245",
+        "ERB/MAIN.ERB": "36b5c9bd61b9d43062755d7f44c763bb826ca293a2b07b65bb9e4e0aa039c888"
+      },
+      "native_log_sha256": "32e0bd1c032b8e3aa29ca90aecfc4d9cbe47faa3289ec2b9d2c1fa5cf600724c"
+    },
+    {
+      "case_id": "FINDCHARA_METHOD_BOUNDARY_20261116_NORMAL",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA10.CSV": "fd63013e2f180dd1747d84041203c6e2feb4601a07a3be0f22585a85bc590c12",
+        "csv/CHARA20.CSV": "66ec1638e70d513a6348854a54884892677818a48db6727eeaab934266d9a245",
+        "ERB/MAIN.ERB": "de1c205e7c055eea3291c01fc7e49d7616c58cb7bceb452d2142f463a002aa85"
+      },
+      "native_log_sha256": "076436c88b8a1d39080240d7d90b6bb9d2c4d56f99e1c633f6e3c8f40690c80d"
+    }
+  ]
+}

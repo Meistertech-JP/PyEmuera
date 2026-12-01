@@ -37,7 +37,8 @@ def escape(text):
 
 
 class Pattern:
-    def __init__(self, source):
+    def __init__(self, source, *, argument_label=None):
+        original = source
         source = unit_string(source)
         if len(source) > 65536:
             raise EraError('Regex pattern budget', code='E_LIMIT')
@@ -68,8 +69,12 @@ class Pattern:
         try:
             self.pattern = re.compile(source)
         except re.error as exc:
+            diagnostic = None
+            if argument_label is not None and exc.msg == 'unterminated character set':
+                diagnostic = f'{argument_label}が正規表現として不正です：解析中 "{original}" - 未終了の [] セットです。'
             raise EraError(
-                'Invalid/unsupported regex: ' + str(exc), code='E_REGEX'
+                'Invalid/unsupported regex: ' + str(exc), code='E_REGEX',
+                diagnostic_message=diagnostic,
             ) from exc
         named = set(self.pattern.groupindex.values())
         unnamed = [i for i in range(1, self.pattern.groups + 1) if i not in named]
@@ -153,10 +158,11 @@ class Pattern:
 def function(vm, name, nodes):
     from .expr import evaluate
 
-    a = [evaluate(n, vm) for n in nodes]
     if name == 'ESCAPE':
-        return escape(a[0])
-    p = Pattern(a[1])
+        return escape(evaluate(nodes[0], vm))
     if name == 'STRCOUNT':
-        return p.count(a[0])
-    return p.replace(a[0], a[2])
+        pattern = Pattern(evaluate(nodes[1], vm), argument_label='第2引数')
+        return pattern.count(evaluate(nodes[0], vm))
+    text = evaluate(nodes[0], vm)
+    pattern = Pattern(evaluate(nodes[1], vm), argument_label='第２引数')
+    return pattern.replace(text, evaluate(nodes[2], vm))

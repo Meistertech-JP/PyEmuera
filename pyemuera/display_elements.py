@@ -5,47 +5,59 @@ reference log tags. Cell reservations are explicitly approximate. Tooltip
 configuration is retained; there is no pointer/hover surface on CLI.
 """
 
-import csv, hashlib, struct
-from pathlib import Path
 from .errors import EraError
 from .expr import integer
-from .text import read_text
-from .source_lines import source_lines
-
-
-def image_resource(vm, name):
-    root = vm.data.root.resolve()
-    resources = root / 'resources'
-    for p in sorted(resources.glob('*.csv')):
-        for row in csv.reader(source_lines(read_text(p)[0])):
-            if len(row) < 2 or row[0] != name:
-                continue
-            q = (resources / row[1]).resolve()
-            if not q.is_relative_to(root):
-                raise EraError('Resource leaves game root', code='E_PATH')
-            if not q.is_file():
-                return None
-            raw = q.read_bytes()
-            if raw[:8] != b'\x89PNG\r\n\x1a\n' or len(raw) < 24:
-                return None
-            w, h = struct.unpack('>II', raw[16:24])
-            crop = [0, 0, w, h]
-            if len(row) >= 6:
-                crop = list(map(int, row[2:6]))
-            return dict(
-                path=q.relative_to(root).as_posix(),
-                sha256=hashlib.sha256(raw).hexdigest(),
-                width=w,
-                height=h,
-                crop=crop,
-            )
-    return None
+from .html1824 import shape_tag, write_display_element
+from .resources1824 import image_resource
+from .text import split_args
 
 
 def execute(vm, spec, arg):
     n = spec['name']
     con = vm.console
     if n.startswith('PRINT_') and con.skip_print:
+        return True
+    if n == 'PRINT_RECT':
+        vals = []
+        parts = split_args(arg) if arg.strip() else []
+        for index, part in enumerate(parts, 1):
+            value = vm.eval(part) if part else None
+            value = integer(value)
+            if value < 0:
+                raise EraError(
+                    f'PRINT_RECTの第{index}引数に負の値({value})が指定されました',
+                    code='E_ARGUMENT',
+                )
+            if value > 0x7FFFFFFF:
+                raise EraError(
+                    f'PRINT_RECTの第{index}引数の値({value})が大きすぎます',
+                    code='E_ARGUMENT',
+                )
+            vals.append(value)
+        valid = (len(vals) == 1 and vals[0] > 0) or (
+            len(vals) == 4 and vals[0] >= 0 and vals[2] > 0 and vals[3] > 0
+        )
+        tag = shape_tag(vm, 'rect', vals)
+        extent = (
+            vals[0] if len(vals) == 1 else vals[0] + vals[2] if len(vals) == 4 else 0
+        )
+        element = dict(
+            kind='rect',
+            param=vals,
+            valid_geometry=valid,
+            line=con.line_count,
+            unit='font-em/100',
+            color=vm.ui['color'],
+            background=vm.ui['bgcolor'],
+            pixel_rendered=False,
+        )
+        con.display_elements.append(element)
+        con.warning(
+            'graphics-backend',
+            'Rectangle/image model is retained; terminal bitmap drawing is unsupported.',
+        )
+        text = ' ' * min(10000, max(0, extent) // 50) if valid else tag
+        write_display_element(con, text, tag)
         return True
     a = vm.args(arg)
     if n.startswith('TOOLTIP_'):
@@ -78,36 +90,6 @@ def execute(vm, spec, arg):
             'Tooltip settings are retained; terminal hover popup is unsupported.',
         )
         return True
-    if n == 'PRINT_RECT':
-        vals = [integer(v) for v in a]
-        if any(not -0x80000000 <= v <= 0x7FFFFFFF for v in vals):
-            raise EraError('PRINT_RECT引数が32bit範囲外です', code='E_ARGUMENT')
-        valid = (len(vals) == 1 and vals[0] > 0) or (
-            len(vals) == 4 and vals[0] >= 0 and vals[2] > 0 and vals[3] > 0
-        )
-        tag = "<shape type='rect' param='" + ', '.join(map(str, vals)) + "'>"
-        extent = (
-            vals[0] if len(vals) == 1 else vals[0] + vals[2] if len(vals) == 4 else 0
-        )
-        element = dict(
-            kind='rect',
-            param=vals,
-            valid_geometry=valid,
-            line=con.line_count,
-            unit='font-em/100',
-            color=vm.ui['color'],
-            background=vm.ui['bgcolor'],
-            pixel_rendered=False,
-        )
-        con.display_elements.append(element)
-        con.warning(
-            'graphics-backend',
-            'Rectangle/image model is retained; terminal bitmap drawing is unsupported.',
-        )
-        con.write(
-            ' ' * min(10000, max(0, extent) // 50) if valid else tag, log_text=tag
-        )
-        return True
     if n == 'PRINT_IMG':
         if len(a) != 1 or not isinstance(a[0], str):
             raise EraError('PRINT_IMG requires one string expression', code='E_TYPE')
@@ -129,8 +111,7 @@ def execute(vm, spec, arg):
         )
         # Missing resource is the reference's visible error element. A valid
         # bitmap reserves cells only; no invented ASCII image or fake pixels.
-        con.write(
-            ' ' * min(10000, max(0, res['crop'][2]) // 8) if res else tag, log_text=tag
-        )
+        text = ' ' * min(10000, max(0, res['crop'][2]) // 8) if res else tag
+        write_display_element(con, text, tag)
         return True
     return False

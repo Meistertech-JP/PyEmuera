@@ -1,0 +1,619 @@
+{
+  "scope": "Original records and candidate execution. Uncalled controls earn no executed-body credit.",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "survey_sha256": "9a9497c5cff98477e17d068d10e06a97f29f0dd2306650d8bd64b3041c943124",
+  "fixture_manifest_sha256": "4fa17812b6fa530b000cdfccd2589f29945879f2b50a9299fa617e176bcf22e0",
+  "counts": {
+    "stop": 8,
+    "return": 2
+  },
+  "cases": {
+    "OPISOLATED263_type-mixed-reached": {
+      "observation_scope": "reached boundary",
+      "target_statement": "C=1+\"x\"",
+      "target_line": 13,
+      "requirement_scopes": [
+        "REQ2919"
+      ],
+      "survey_index": "evidence/mixed-text-array-original-historical/index.json",
+      "native_bindings": [
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPISOLATED263_type-mixed-reached/native.log",
+          "sha256": "30ec90701380304daaa1dbe51c08fa7223dc5e5d18acaa0fc66592dee1f7daeb",
+          "encoding": "utf-16"
+        }
+      ],
+      "historical_3_0_0_bindings": [
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPISOLATED263_type-mixed-reached/stdout.bin",
+          "sha256": "a0ac5aff6493a2e2841ec2d3138b36991288a049eafc4aafbfdc4517105fceb9",
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPISOLATED263_type-mixed-reached/stderr.bin",
+          "sha256": "babe1628bf032f472d5e76a06ccb9b589686fcdda849173a5f856d96447a4ed0",
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPISOLATED263_type-mixed-reached/pyemuera-emuera.log",
+          "sha256": "c2b8f386eb4b4a8698bda3504e39f59f1fa8b688ef5d730eee7692862c1499c4",
+          "encoding": "utf-16"
+        }
+      ],
+      "native_candidate_markers": [
+        "REVIEW BEFORE type-mixed-reached"
+      ],
+      "diagnostic": "ERB/REVIEW.ERB:13: E_TYPE: 数値型と文字列型の演算に二項演算子'+'は適用できません",
+      "stop_line": 13,
+      "old_markers_match": true,
+      "old_has_equivalent_cli_diagnostic": false,
+      "candidate_stdout_sha256": "9596215246e1b3577012dc0d766eefd3180858c7f511c502ca5054ec0734ce00",
+      "candidate_stderr_sha256": "1ac0f3c766ff35f574ca1e87bb2a2cfad410b15fa29afb6b7de8c9cdb23afaf2"
+    },
+    "OPRETRY267_ternary-mixed-reached": {
+      "observation_scope": "reached boundary",
+      "target_statement": "C=1?2#\"x\"",
+      "target_line": 13,
+      "requirement_scopes": [
+        "REQ3019",
+        "REQ3023"
+      ],
+      "survey_index": "evidence/opretry267-historical/index.json",
+      "native_bindings": [
+        {
+          "path": "evidence/opretry267-historical/ternary-mixed-reached/native-01/emuera.log",
+          "sha256": "552c2853a8bdc6d1e4e6523b589b18538398dbd0982a76b8e2cfcd5aa4a982bb",
+          "role": "native-01/emuera.log",
+          "source": "archived_267_execution"
+        },
+        {
+          "path": "evidence/opretry267-historical/ternary-mixed-reached/native-02/emuera.log",
+          "sha256": "552c2853a8bdc6d1e4e6523b589b18538398dbd0982a76b8e2cfcd5aa4a982bb",
+          "role": "native-02/emuera.log",
+          "source": "archived_267_execution"
+        }
+      ],
+      "historical_3_0_0_bindings": [
+        {
+          "path": "evidence/opretry267-historical/ternary-mixed-reached/public-01/verified.stdout.bin",
+          "sha256": "25ac36660faac164d713297f589fd773aee86b2073704ed1d15fbe9a0097dff8",
+          "role": "public-01/verified.stdout.bin",
+          "source": "archived_267_execution"
+        },
+        {
+          "path": "evidence/opretry267-historical/ternary-mixed-reached/public-01/verified.stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "role": "public-01/verified.stderr.bin",
+          "source": "archived_267_execution"
+        }
+      ],
+      "native_candidate_markers": [
+        "REVIEW BEFORE ternary-mixed-reached"
+      ],
+      "diagnostic": "ERB/REVIEW.ERB:13: E_TYPE: 三項演算子の使用法が不正です",
+      "stop_line": 13,
+      "old_markers_match": false,
+      "old_has_equivalent_cli_diagnostic": false,
+      "candidate_stdout_sha256": "8016f4042fa8258eef2edf5bb170386686abbea318a00e3fc8f5cf5d9cadc380",
+      "candidate_stderr_sha256": "78be6420432812b1c65751227f499871a036bed032110d9106df098fe6d66e2d"
+    },
+    "OPSEM272_mixed-nor-reached": {
+      "observation_scope": "reached boundary",
+      "target_statement": "C=1!|\"x\"",
+      "target_line": 13,
+      "requirement_scopes": [
+        "REQ2987"
+      ],
+      "survey_index": "evidence/mixed-text-array-original-historical/index.json",
+      "native_bindings": [
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPSEM272_mixed-nor-reached/native.log",
+          "sha256": "1e57381daa2bb957dad612769686f3f39186e7f185472678191367ce469db77f",
+          "encoding": "utf-16"
+        }
+      ],
+      "historical_3_0_0_bindings": [
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPSEM272_mixed-nor-reached/stdout.bin",
+          "sha256": "f1dee69131f2a569b5b183edc687fb47f8d9533e52f27bd2ca35db3cd27a10a2",
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPSEM272_mixed-nor-reached/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPSEM272_mixed-nor-reached/pyemuera-emuera.log",
+          "sha256": "c6a2410998312069b39e9f0264bd3eb27369cd2107ceafaf1a76125f69204d3d",
+          "encoding": "utf-16"
+        }
+      ],
+      "native_candidate_markers": [
+        "C272 mixed-nor-reached BEFORE"
+      ],
+      "diagnostic": "ERB/REVIEW.ERB:13: E_TYPE: 数値型と文字列型の演算に二項演算子'!|'は適用できません",
+      "stop_line": 13,
+      "old_markers_match": false,
+      "old_has_equivalent_cli_diagnostic": false,
+      "candidate_stdout_sha256": "9efe9eba4e6ef75ea077667deaf6aadc2cab78157f8d9abad57fcd8980591741",
+      "candidate_stderr_sha256": "0b6c1148cb6836061ce3a2b7515f124d9b3776bc8edeae91a7fd843865ad762f"
+    },
+    "OPSEM272_mixed-or-reached": {
+      "observation_scope": "reached boundary",
+      "target_statement": "C=1||\"x\"",
+      "target_line": 13,
+      "requirement_scopes": [
+        "REQ2975"
+      ],
+      "survey_index": "evidence/mixed-text-array-original-historical/index.json",
+      "native_bindings": [
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPSEM272_mixed-or-reached/native.log",
+          "sha256": "7c962d3f61a2bbe13b4adc3117afdeb89fd989c18cfeff54a8bab57e8392c413",
+          "encoding": "utf-16"
+        }
+      ],
+      "historical_3_0_0_bindings": [
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPSEM272_mixed-or-reached/stdout.bin",
+          "sha256": "7e5b69cb0cfe0a9e505d807798a7cc5a0a45ac9ce6d77c3624615e98bdcebb4a",
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPSEM272_mixed-or-reached/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPSEM272_mixed-or-reached/pyemuera-emuera.log",
+          "sha256": "186add21916ff35294320bbeb6f27326a1a44a04699e48262e170a84a1e89719",
+          "encoding": "utf-16"
+        }
+      ],
+      "native_candidate_markers": [
+        "C272 mixed-or-reached BEFORE"
+      ],
+      "diagnostic": "ERB/REVIEW.ERB:13: E_TYPE: 数値型と文字列型の演算に二項演算子'||'は適用できません",
+      "stop_line": 13,
+      "old_markers_match": false,
+      "old_has_equivalent_cli_diagnostic": false,
+      "candidate_stdout_sha256": "c5a3e5c19e5803d91544e10fb6e40aec285c8e9140b5e634ac5dcfa0a76fc066",
+      "candidate_stderr_sha256": "c00b6162cdee3b157c5a2520ae0faa750efc86609fa919b49ff51f464a7f1d87"
+    },
+    "OPSEM272_mixed-ternary-false-reached": {
+      "observation_scope": "reached boundary",
+      "target_statement": "C=0?2#\"x\"",
+      "target_line": 13,
+      "requirement_scopes": [
+        "REQ3019",
+        "REQ3023"
+      ],
+      "survey_index": "evidence/mixed-text-array-original-historical/index.json",
+      "native_bindings": [
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPSEM272_mixed-ternary-false-reached/native.log",
+          "sha256": "7c60d15dfe2dd7b82a7241a91c1f4a2115a49579ac993a4eb164c18aafda3d4e",
+          "encoding": "utf-16"
+        }
+      ],
+      "historical_3_0_0_bindings": [
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPSEM272_mixed-ternary-false-reached/stdout.bin",
+          "sha256": "f526b33d88e815d3c608267715f1c488bf39f881794f04a149cef19e85e756a2",
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPSEM272_mixed-ternary-false-reached/stderr.bin",
+          "sha256": "26b86c26fb5b25c5b3fcd20915460bc67eb4b33a2687b09f35d788d1ca5b4b83",
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPSEM272_mixed-ternary-false-reached/pyemuera-emuera.log",
+          "sha256": "3984efe8945e7c6269b5e7a581dfa3495741f71629177559f070a67d362a6db0",
+          "encoding": "utf-16"
+        }
+      ],
+      "native_candidate_markers": [
+        "C272 mixed-ternary-false-reached BEFORE"
+      ],
+      "diagnostic": "ERB/REVIEW.ERB:13: E_TYPE: 三項演算子の使用法が不正です",
+      "stop_line": 13,
+      "old_markers_match": true,
+      "old_has_equivalent_cli_diagnostic": false,
+      "candidate_stdout_sha256": "de86bcd8e1cdb9359831ecd9efcf235504f6e96653a48d84471b57bfc29b2c94",
+      "candidate_stderr_sha256": "78be6420432812b1c65751227f499871a036bed032110d9106df098fe6d66e2d"
+    },
+    "OPISOLATED263_type-strstr-reached": {
+      "observation_scope": "reached boundary",
+      "target_statement": "C=\"x\"*\"y\"",
+      "target_line": 13,
+      "requirement_scopes": [
+        "REQ2927"
+      ],
+      "survey_index": "evidence/mixed-text-array-original-historical/index.json",
+      "native_bindings": [
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPISOLATED263_type-strstr-reached/native.log",
+          "sha256": "23360fbe3ad0ab442462a9edf17d847bdfa1ad979dfa9df7bd2998d5b8393eab",
+          "encoding": "utf-16"
+        }
+      ],
+      "historical_3_0_0_bindings": [
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPISOLATED263_type-strstr-reached/stdout.bin",
+          "sha256": "8d1fdc2cf79b5ca6ce12a2664b2199c3cb0961114ff0523a1b7d659443990a24",
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPISOLATED263_type-strstr-reached/stderr.bin",
+          "sha256": "babe1628bf032f472d5e76a06ccb9b589686fcdda849173a5f856d96447a4ed0",
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPISOLATED263_type-strstr-reached/pyemuera-emuera.log",
+          "sha256": "097a098e20a8ad11ed5a30ec319e646654f0b040886f42b6f0df2ba8b843f511",
+          "encoding": "utf-16"
+        }
+      ],
+      "native_candidate_markers": [
+        "REVIEW BEFORE type-strstr-reached"
+      ],
+      "diagnostic": "ERB/REVIEW.ERB:13: E_TYPE: 文字列型と文字列型の演算に二項演算子'*'は適用できません",
+      "stop_line": 13,
+      "old_markers_match": true,
+      "old_has_equivalent_cli_diagnostic": false,
+      "candidate_stdout_sha256": "e49b85e4a6dbacc88fe1974c8b1458d9b78cc2db0073bb678e6a1a428ad8fa44",
+      "candidate_stderr_sha256": "0ff6de7cbca3bed7584c7e7d6514be4995a2d05d380fb055af530870e4293602"
+    },
+    "OPISOLATED263_eager-left-fails": {
+      "observation_scope": "reached boundary",
+      "target_statement": "C=ZZBAD()&ZZR()",
+      "target_line": 15,
+      "requirement_scopes": [
+        "REQ2991"
+      ],
+      "survey_index": "evidence/mixed-text-array-original-historical/index.json",
+      "native_bindings": [
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPISOLATED263_eager-left-fails/native.log",
+          "sha256": "a711330458a4c0f0de6ba2681f6fd28f2bc31369a43612d072dee6a6ed6edc4c",
+          "encoding": "utf-16"
+        }
+      ],
+      "historical_3_0_0_bindings": [
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPISOLATED263_eager-left-fails/stdout.bin",
+          "sha256": "40858b250d1c6120fe38d4ce1913673510288b2ad547165e9825d799575c9edb",
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPISOLATED263_eager-left-fails/stderr.bin",
+          "sha256": "14dc5c3f6263b73354fa72e4d0ff248edb19a033ba9c54941fb3bc7cd32a61a1",
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPISOLATED263_eager-left-fails/pyemuera-emuera.log",
+          "sha256": "2f664d1064e00cac540a195ef6f6bd32ddbaa4362b51bfb43d0e81988d0bed6f",
+          "encoding": "utf-16"
+        }
+      ],
+      "native_candidate_markers": [
+        "REVIEW BEFORE eager-left-fails",
+        "EVENT BAD A=1"
+      ],
+      "diagnostic": "ERB/REVIEW.ERB:36: E_ARITH: 0による除算が行なわれました",
+      "stop_line": 36,
+      "old_markers_match": true,
+      "old_has_equivalent_cli_diagnostic": true,
+      "candidate_stdout_sha256": "16fd6e6e4e1504f8525d09909cbfa5e6aaff300931369025394d2bfdccfcee22",
+      "candidate_stderr_sha256": "9ba5c8e89df8f14bd3b3dde9b7a3564bb309cc30a4240917535dc969d244e376"
+    },
+    "OPISOLATED265_assignment-common-const": {
+      "observation_scope": "reached boundary",
+      "target_statement": "ZZCONST=ZZL()",
+      "target_line": 12,
+      "requirement_scopes": [
+        "REQ3035"
+      ],
+      "survey_index": "evidence/operator264-265-historical/index.json",
+      "native_bindings": [
+        {
+          "bytes": 400,
+          "sha256": "5dfdd505d9014648b625239f03471dce53bc780d44742a309bf5d791da034328",
+          "sealed_member": "evidence/operator-isolated-slice-265-20261113/runs/assignment-common-const/native-01/emuera.log",
+          "codec": "utf-16",
+          "decode_validated": true,
+          "path": "evidence/operator-265-20261117/raw/C011/native-01/emuera.log"
+        },
+        {
+          "bytes": 400,
+          "sha256": "5dfdd505d9014648b625239f03471dce53bc780d44742a309bf5d791da034328",
+          "sealed_member": "evidence/operator-isolated-slice-265-20261113/runs/assignment-common-const/native-02/emuera.log",
+          "codec": "utf-16",
+          "decode_validated": true,
+          "path": "evidence/operator-265-20261117/raw/C011/native-02/emuera.log"
+        }
+      ],
+      "historical_3_0_0_bindings": [
+        {
+          "bytes": 75,
+          "sha256": "183bf5ce8f8da0e1bb1bcc7a3027444704689cb6bdcf200aa0cbf841903dd0c2",
+          "sealed_member": "evidence/operator-isolated-slice-265-20261113/runs/assignment-common-const/public-01/verified.stdout.bin",
+          "codec": "cp932",
+          "decode_validated": true,
+          "path": "evidence/operator-265-20261117/raw/C011/public-01/verified.stdout.bin"
+        },
+        {
+          "bytes": 111,
+          "sha256": "cfd5bac232b0e58c0a87ec7d05d80b6c8593b731e34c8046ff6f889d036e69fa",
+          "sealed_member": "evidence/operator-isolated-slice-265-20261113/runs/assignment-common-const/public-01/verified.stderr.bin",
+          "codec": "cp932",
+          "decode_validated": true,
+          "path": "evidence/operator-265-20261117/raw/C011/public-01/verified.stderr.bin"
+        }
+      ],
+      "native_candidate_markers": [
+        "REVIEW BEFORE assignment-common-const"
+      ],
+      "diagnostic": "ERB/REVIEW.ERB:12: E_TYPE: 代入文の左辺に変更できない変数を指定することはできません",
+      "stop_line": 12,
+      "old_markers_match": false,
+      "old_has_equivalent_cli_diagnostic": false,
+      "candidate_stdout_sha256": "1a3c3c4810774dfa0faaaf7a11b64d5cc8e088f7c0fa3c29994b5a7a28791cf4",
+      "candidate_stderr_sha256": "f19a3696c9d473ab2bf5138cc1998aa33449eb0b7a41e14eeea185209c01be90"
+    },
+    "OPISOLATED265_compound-string-trailing": {
+      "observation_scope": "reached boundary",
+      "target_statement": "LOCALS+=\"ab\",",
+      "target_line": 12,
+      "requirement_scopes": [
+        "REQ3043"
+      ],
+      "survey_index": "evidence/operator264-265-historical/index.json",
+      "native_bindings": [
+        {
+          "bytes": 286,
+          "sha256": "221787a5219a588bc5d7dcffd0c0d216f88366619bf62eca9dbd38843702fd55",
+          "sealed_member": "evidence/operator-isolated-slice-265-20261113/runs/compound-string-trailing/native-01/emuera.log",
+          "codec": "utf-16",
+          "decode_validated": true,
+          "path": "evidence/operator-265-20261117/raw/C023/native-01/emuera.log"
+        },
+        {
+          "bytes": 286,
+          "sha256": "221787a5219a588bc5d7dcffd0c0d216f88366619bf62eca9dbd38843702fd55",
+          "sealed_member": "evidence/operator-isolated-slice-265-20261113/runs/compound-string-trailing/native-02/emuera.log",
+          "codec": "utf-16",
+          "decode_validated": true,
+          "path": "evidence/operator-265-20261117/raw/C023/native-02/emuera.log"
+        }
+      ],
+      "historical_3_0_0_bindings": [
+        {
+          "bytes": 56,
+          "sha256": "6a93f8362f6f8acf001941b0417ca3450190e24b8b68b94cab2cd4edd31faa92",
+          "sealed_member": "evidence/operator-isolated-slice-265-20261113/runs/compound-string-trailing/public-01/verified.stdout.bin",
+          "codec": "cp932",
+          "decode_validated": true,
+          "path": "evidence/operator-265-20261117/raw/C023/public-01/verified.stdout.bin"
+        },
+        {
+          "bytes": 107,
+          "sha256": "94130b029c9d2ace9aabaf9097eef01cc9f4503193898c0c4551806d22cab4f2",
+          "sealed_member": "evidence/operator-isolated-slice-265-20261113/runs/compound-string-trailing/public-01/verified.stderr.bin",
+          "codec": "cp932",
+          "decode_validated": true,
+          "path": "evidence/operator-265-20261117/raw/C023/public-01/verified.stderr.bin"
+        }
+      ],
+      "native_candidate_markers": [
+        "REVIEW BEFORE compound-string-trailing",
+        "REVIEW AFTER C=701 A=0 B=0 D0=6 D1=99 S=[abab]",
+        "REVIEW DONE compound-string-trailing"
+      ],
+      "diagnostic": null,
+      "stop_line": null,
+      "old_markers_match": false,
+      "old_has_equivalent_cli_diagnostic": null,
+      "candidate_stdout_sha256": "27f3dbf38305d6ce5da2f6678920b643afded6ebf3cbb60d9ff828e7f09b6599",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "OPISOLATED265_compound-trailing-comma": {
+      "observation_scope": "reached boundary",
+      "target_statement": "ZZREVD:0*=7,",
+      "target_line": 12,
+      "requirement_scopes": [
+        "REQ3051"
+      ],
+      "survey_index": "evidence/operator264-265-historical/index.json",
+      "native_bindings": [
+        {
+          "bytes": 280,
+          "sha256": "bf5201ce38858205d809a9fd9e6cfd3032199ec23ce905f26b232245cca62675",
+          "sealed_member": "evidence/operator-isolated-slice-265-20261113/runs/compound-trailing-comma/native-01/emuera.log",
+          "codec": "utf-16",
+          "decode_validated": true,
+          "path": "evidence/operator-265-20261117/raw/C022/native-01/emuera.log"
+        },
+        {
+          "bytes": 280,
+          "sha256": "bf5201ce38858205d809a9fd9e6cfd3032199ec23ce905f26b232245cca62675",
+          "sealed_member": "evidence/operator-isolated-slice-265-20261113/runs/compound-trailing-comma/native-02/emuera.log",
+          "codec": "utf-16",
+          "decode_validated": true,
+          "path": "evidence/operator-265-20261117/raw/C022/native-02/emuera.log"
+        }
+      ],
+      "historical_3_0_0_bindings": [
+        {
+          "bytes": 55,
+          "sha256": "84e894b6055c0d4fb2e21b70c91668fe5a6a0de6172974b992170b146bf26bcd",
+          "sealed_member": "evidence/operator-isolated-slice-265-20261113/runs/compound-trailing-comma/public-01/verified.stdout.bin",
+          "codec": "cp932",
+          "decode_validated": true,
+          "path": "evidence/operator-265-20261117/raw/C022/public-01/verified.stdout.bin"
+        },
+        {
+          "bytes": 104,
+          "sha256": "e81912127ea4bd1ff8dd9f02c624f1356d7060ca9d50473d3967e533a51fd0f6",
+          "sealed_member": "evidence/operator-isolated-slice-265-20261113/runs/compound-trailing-comma/public-01/verified.stderr.bin",
+          "codec": "cp932",
+          "decode_validated": true,
+          "path": "evidence/operator-265-20261117/raw/C022/public-01/verified.stderr.bin"
+        }
+      ],
+      "native_candidate_markers": [
+        "REVIEW BEFORE compound-trailing-comma",
+        "REVIEW AFTER C=701 A=0 B=0 D0=42 D1=99 S=[ab]",
+        "REVIEW DONE compound-trailing-comma"
+      ],
+      "diagnostic": null,
+      "stop_line": null,
+      "old_markers_match": false,
+      "old_has_equivalent_cli_diagnostic": null,
+      "candidate_stdout_sha256": "85250e8bb69862d347b2fdff7b839e64bf68cbc9bb6d37ac17f42dbe8ca7bfdf",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    }
+  },
+  "controls": {
+    "OPSEM272_mixed-nor-uncalled": {
+      "observation_scope": "uncalled continuation",
+      "target_statement": "C=1!|\"x\"",
+      "target_line": 19,
+      "requirement_scopes": [
+        "REQ2987"
+      ],
+      "survey_index": "evidence/mixed-text-array-original-historical/index.json",
+      "native_bindings": [
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPSEM272_mixed-nor-uncalled/native.log",
+          "sha256": "501497833caa2c124abe582ac3c809c8ef67985fa83f5b7089b33d5d6235c367",
+          "encoding": "utf-16"
+        }
+      ],
+      "historical_3_0_0_bindings": [
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPSEM272_mixed-nor-uncalled/stdout.bin",
+          "sha256": "1088c69bf440217875d396b462ccca73f45f70de14160d0623231064fdbfdb7c",
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPSEM272_mixed-nor-uncalled/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPSEM272_mixed-nor-uncalled/pyemuera-emuera.log",
+          "sha256": "501497833caa2c124abe582ac3c809c8ef67985fa83f5b7089b33d5d6235c367",
+          "encoding": "utf-16"
+        }
+      ],
+      "native_candidate_markers": [
+        "C272 mixed-nor-uncalled BEFORE",
+        "C272 mixed-nor-uncalled AFTER C=701",
+        "C272 mixed-nor-uncalled COUNTS A=0 B=0",
+        "C272 mixed-nor-uncalled DONE"
+      ],
+      "diagnostic": null,
+      "stop_line": null,
+      "old_markers_match": true,
+      "old_has_equivalent_cli_diagnostic": null,
+      "candidate_stdout_sha256": "31530a311dde7534e861ba15031205ccce70ae0963badbe14c5aeccfdd560896",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "OPSEM272_mixed-or-uncalled": {
+      "observation_scope": "uncalled continuation",
+      "target_statement": "C=1||\"x\"",
+      "target_line": 19,
+      "requirement_scopes": [
+        "REQ2975"
+      ],
+      "survey_index": "evidence/mixed-text-array-original-historical/index.json",
+      "native_bindings": [
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPSEM272_mixed-or-uncalled/native.log",
+          "sha256": "3ef7e58a8cb8a6d2f55332fc5610484c6e8a8ea4fa2b759e96298c156670a7dd",
+          "encoding": "utf-16"
+        }
+      ],
+      "historical_3_0_0_bindings": [
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPSEM272_mixed-or-uncalled/stdout.bin",
+          "sha256": "7a4f051f4991a0bda648292caa53c75ca99489b37c2f9f7e8f36349b38860c36",
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPSEM272_mixed-or-uncalled/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/mixed-text-array-original-historical/OPSEM272_mixed-or-uncalled/pyemuera-emuera.log",
+          "sha256": "3ef7e58a8cb8a6d2f55332fc5610484c6e8a8ea4fa2b759e96298c156670a7dd",
+          "encoding": "utf-16"
+        }
+      ],
+      "native_candidate_markers": [
+        "C272 mixed-or-uncalled BEFORE",
+        "C272 mixed-or-uncalled AFTER C=701",
+        "C272 mixed-or-uncalled COUNTS A=0 B=0",
+        "C272 mixed-or-uncalled DONE"
+      ],
+      "diagnostic": null,
+      "stop_line": null,
+      "old_markers_match": true,
+      "old_has_equivalent_cli_diagnostic": null,
+      "candidate_stdout_sha256": "01e34cd6d4a9953ffef04beae47b81db9a9a69ef36d2f2848bccf47160583824",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "OPRETRY267_type-strstr-uncalled": {
+      "observation_scope": "uncalled continuation",
+      "target_statement": "C=\"x\"*\"y\"",
+      "target_line": 18,
+      "requirement_scopes": [
+        "REQ2927"
+      ],
+      "survey_index": "evidence/opretry267-historical/index.json",
+      "native_bindings": [
+        {
+          "path": "evidence/opretry267-historical/type-strstr-uncalled/native-01/emuera.log",
+          "sha256": "cf8037620b9c02c3831b0d8b6373878fbc0c3e89e5b5783867414702835ecca8",
+          "role": "native-01/emuera.log",
+          "source": "archived_267_execution"
+        },
+        {
+          "path": "evidence/opretry267-historical/type-strstr-uncalled/native-02/emuera.log",
+          "sha256": "cf8037620b9c02c3831b0d8b6373878fbc0c3e89e5b5783867414702835ecca8",
+          "role": "native-02/emuera.log",
+          "source": "archived_267_execution"
+        }
+      ],
+      "historical_3_0_0_bindings": [
+        {
+          "path": "evidence/opretry267-historical/type-strstr-uncalled/public-01/verified.stdout.bin",
+          "sha256": "1c1e7705d31d0ff4838be49aa5bcff5934ac083ebf4d51771cf124ff3749a02d",
+          "role": "public-01/verified.stdout.bin",
+          "source": "archived_267_execution"
+        },
+        {
+          "path": "evidence/opretry267-historical/type-strstr-uncalled/public-01/verified.stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "role": "public-01/verified.stderr.bin",
+          "source": "archived_267_execution"
+        }
+      ],
+      "native_candidate_markers": [
+        "REVIEW BEFORE type-strstr-uncalled",
+        "REVIEW AFTER C=701 A=0 B=0 D0=6 D1=99 SLEN=2",
+        "REVIEW DONE type-strstr-uncalled"
+      ],
+      "diagnostic": null,
+      "stop_line": null,
+      "old_markers_match": true,
+      "old_has_equivalent_cli_diagnostic": null,
+      "candidate_stdout_sha256": "050acb573d8f0698018f260be2b13c374da7d4c4ffa6d3597721e1350d341a83",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    }
+  }
+}

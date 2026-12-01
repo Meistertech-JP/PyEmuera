@@ -149,13 +149,53 @@ class SpriteAbsenceContracts(Harness):
         self.assertEqual(vm.eval('SPRITECREATED("name")'),0)
 
     def test_active_catalog_does_not_return_false_zero(self):
-        vm=self.make();r=vm.root/'RESOURCES';r.mkdir();(r/'resource.csv').write_text(';comment\nname,image.png\n')
-        with self.assertRaises(EraError) as cm:vm.eval('SPRITECREATED("name")')
-        self.assertEqual(cm.exception.code,'E_UNSUPPORTED');self.assertEqual(cm.exception.location.line,2)
+        vm = self.make()
+        r = vm.root / 'RESOURCES'
+        r.mkdir()
+        (r / 'resource.csv').write_text(';comment\nname,image.bmp\n')
+        self.assertEqual(vm.eval('SPRITECREATED("name")'), 0)
+        del vm._resource_catalog_checked
+        (r / 'image.bmp').write_bytes(b'BM')
+        for method in ('SPRITECREATED', 'SPRITEWIDTH', 'SPRITEHEIGHT', 'SPRITEPOSX', 'SPRITEPOSY'):
+            with self.subTest(method=method), self.assertRaises(EraError) as caught:
+                vm.eval(f'{method}("name")')
+            self.assertEqual(caught.exception.code, 'E_RESOURCE')
+            self.assertEqual(caught.exception.location.line, 2)
+            self.assertFalse(hasattr(vm, '_resource_catalog_checked'))
 
     def test_query_wrong_type_is_rejected(self):
         vm=self.make()
         with self.assertRaises(EraError):vm.eval('SPRITECREATED(3)')
+
+    def test_catalog_crop_offsets_and_duplicate_names(self):
+        import json
+        from pathlib import Path
+
+        fixture = Path(__file__).parent / 'fixtures/survey-sprite-created'
+        digest = json.loads((fixture / 'manifest.json').read_bytes())['cases'][
+            'SHAPEIMG229_image_presence_control']['files']['resources/PIX221.BMP']
+        vm = self.make()
+        folder = vm.root / 'RESOURCES' / 'nested'
+        folder.mkdir(parents=True)
+        (folder / 'Sprite.BMP').write_bytes((fixture / 'objects' / digest).read_bytes())
+        (folder / 'table.csv').write_text(
+            'Crop,sprite.bmp,1,1,2,2,-3,4\n'
+            'CROP,sprite.bmp\n'
+            'WHOLE,sprite.bmp,invalid,0,0,0\n'
+            'OUTSIDE,sprite.bmp,20,20,3,3\n'
+            'ANIM,ANIME,5,6\n'
+            'ANIM,sprite.bmp,0,0,1,1\n',
+            encoding='ascii',
+        )
+        for sprite, expected in {
+            'crop': (1, 2, 2, -3, 4),
+            'WHOLE': (1, 4, 3, 0, 0),
+            'OUTSIDE': (0, 0, 0, 0, 0),
+            'anim': (1, 5, 6, 0, 0),
+        }.items():
+            methods = ('SPRITECREATED', 'SPRITEWIDTH', 'SPRITEHEIGHT', 'SPRITEPOSX', 'SPRITEPOSY')
+            with self.subTest(sprite=sprite):
+                self.assertEqual(tuple(vm.eval(f'{method}("{sprite}")') for method in methods), expected)
 
     def test_query_arity_is_not_silently_ignored(self):
         vm=self.make()

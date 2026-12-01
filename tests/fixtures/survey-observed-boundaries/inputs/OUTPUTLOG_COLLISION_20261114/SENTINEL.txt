@@ -1,0 +1,2 @@
+OUTPUTLOG-COLLISION-SENTINEL v1
+Keep this directory entry and file hash for post-run comparison.

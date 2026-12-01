@@ -13,13 +13,15 @@ class CompileFailures(unittest.TestCase):
 
     def test_unclosed_loop_keeps_emitted_body_and_active_patch_context(self):
         compiler = self.compiler(['IF 1','FOR A,0,3','B = 1'])
-        with self.assertRaises(EraError) as caught:
-            compiler.compile()
-        self.assertEqual(caught.exception.message, 'Unclosed FOR')
-        self.assertEqual(caught.exception.location.line, 3)
+        compiler.compile()
         self.assertEqual([i.op for i in compiler.code], ['_IF','_FOR','_ASSIGN'])
         self.assertEqual(compiler.i, 3)
-        self.assertEqual(len(compiler.loops), 1)
+        self.assertEqual(compiler.loops, [])
+        self.assertEqual(compiler.func.structure_diagnostics, [
+            (1, 2, 'FORに対応するNEXTが見つかりません'),
+            (0, 2, 'IFに対応するENDIFが見つかりません'),
+        ])
+        self.assertEqual(compiler.code[1].location.line, 3)
 
     def test_bad_case_reports_marker_and_retains_select_prefix(self):
         compiler = self.compiler(['SELECTCASE A','PRINTL bad'])
@@ -31,13 +33,28 @@ class CompileFailures(unittest.TestCase):
         self.assertEqual(compiler.i, 2)
 
     def test_unclosed_data_group_reports_opening_without_emitting_data(self):
+        # Keep the initial inventory ID. The deferred fault is attached to the
+        # emitted instruction so the runtime can decide whether the body is reached.
         compiler = self.compiler(['PRINTDATAL','DATALIST','DATA first','ENDDATA'])
-        with self.assertRaises(EraError) as caught:
-            compiler.compile()
-        self.assertEqual(caught.exception.message, 'Unclosed DATALIST')
-        self.assertEqual(caught.exception.location.line, 2)
-        self.assertEqual(compiler.code, [])
+        compiler.compile()
+        self.assertEqual([ins.op for ins in compiler.code], ['_DATA'])
+        self.assertEqual(compiler.func.structure_diagnostics, [
+            (0, 2, 'PRINTDATALに対応するENDDATAが見つかりません')
+        ])
         self.assertEqual(compiler.i, 4)
+
+        orphan_messages = {
+            'DATA first': '対応するPRINTDATA系命令のないDATAです',
+            'DATAFORM first': '対応するPRINTDATA系命令のないDATAFORMです',
+            'DATALIST': '対応するPRINTDATA系命令のないDATALISTです',
+            'ENDLIST': '対応するDATALISTのないENDLISTです',
+        }
+        for orphan, message in orphan_messages.items():
+            with self.subTest(orphan=orphan):
+                compiler = self.compiler([orphan])
+                compiler.compile()
+                self.assertEqual(len(compiler.code), 1)
+                self.assertEqual(compiler.func.structure_diagnostics, [(0, 2, message)])
 
 
 class NestedExecution(Harness):

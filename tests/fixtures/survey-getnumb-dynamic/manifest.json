@@ -1,0 +1,30 @@
+{
+  "source_batch": "getnum-command-queries-20261113-222",
+  "scope": "Dynamic name lookup failure, evaluation order, nested arithmetic error, caller and physical stopping line.",
+  "cases": [
+    {
+      "case_id": "GETNUM222_invalid_dynamic_name",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/ABL.CSV": "96c32b4c13a2f2b3a91efe4c3bff8b2c47998f68304dc073064d66e81c40b78f",
+        "csv/CHARA0.CSV": "36eba93a83514316810761bcd23049880b79fbefc1d3b418f8848420ab916e3c",
+        "ERB/SEARCHBOUND01.ERB": "a8d12e0950fc9a6dd8b519bc1e2cd74f8197081904d272e44f66ab9f11280395"
+      },
+      "mode": "expression",
+      "native_log_sha256": "611465332a4cbfca8cea666e9e1671b86384ceaa1832ed467a182602a98c40c1",
+      "public_stderr_sha256": "bd436e69541e22b998ae25617755e9129769f1d29f17e9e413bcc9afea19bd29"
+    },
+    {
+      "case_id": "GETNUM222_invalid_dynamic_name_method",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/ABL.CSV": "96c32b4c13a2f2b3a91efe4c3bff8b2c47998f68304dc073064d66e81c40b78f",
+        "csv/CHARA0.CSV": "36eba93a83514316810761bcd23049880b79fbefc1d3b418f8848420ab916e3c",
+        "ERB/SEARCHBOUND01.ERB": "8ec4307588611ad72dcb90f6e56ea4e5701e62b7d4d86bf61d4ca1847911ee2c"
+      },
+      "mode": "method",
+      "native_log_sha256": "611465332a4cbfca8cea666e9e1671b86384ceaa1832ed467a182602a98c40c1",
+      "public_stderr_sha256": "bd436e69541e22b998ae25617755e9129769f1d29f17e9e413bcc9afea19bd29"
+    }
+  ]
+}

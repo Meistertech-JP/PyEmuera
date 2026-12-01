@@ -1,0 +1,94 @@
+{
+  "cases": [
+    {
+      "case_id": "HTMLBUFFER219_RULE_O01",
+      "run": "rule_strings",
+      "marker": "O01",
+      "scope": "Original Native logical rule at matched width of 84 columns. Default host widths differ."
+    },
+    {
+      "case_id": "HTMLBUFFER219_RULE_O02",
+      "run": "rule_strings",
+      "marker": "O02",
+      "scope": "Original Native logical rule at matched width of 84 columns. Default host widths differ."
+    },
+    {
+      "case_id": "HTMLBUFFER219_RULE_O03",
+      "run": "rule_strings",
+      "marker": "O03",
+      "scope": "Original Native logical rule at matched width of 84 columns. Default host widths differ."
+    },
+    {
+      "case_id": "HTMLBUFFER219_METHOD_HTML_GETPRINTEDSTR",
+      "run": "printed_html",
+      "scope": "Whole retained output log for expression and command calls, including continuation."
+    },
+    {
+      "case_id": "HTMLBUFFER219_METHOD_HTML_POPPRINTINGSTR",
+      "run": "pop_html",
+      "scope": "Whole retained output log for expression and command calls, including continuation."
+    }
+  ],
+  "runs": {
+    "html_negative": {
+      "erb": "html_negative.ERB",
+      "native": "html_negative.log",
+      "config": "emuera.config"
+    },
+    "html_plain_command_only_expr_control": {
+      "erb": "html_plain_command_only_expr_control.ERB",
+      "native": "html_plain_command_only_expr_control.log",
+      "config": "emuera.config"
+    },
+    "pop_html": {
+      "erb": "pop_html.ERB",
+      "native": "pop_html.log",
+      "config": "emuera.config"
+    },
+    "pop_html_expr_control": {
+      "erb": "pop_html_expr_control.ERB",
+      "native": "pop_html_expr_control.log",
+      "config": "emuera.config"
+    },
+    "printed_html": {
+      "erb": "printed_html.ERB",
+      "native": "printed_html.log",
+      "config": "emuera.config"
+    },
+    "printed_html_expr_control": {
+      "erb": "printed_html_expr_control.ERB",
+      "native": "printed_html_expr_control.log",
+      "config": "emuera.config"
+    },
+    "rule_empty": {
+      "erb": "rule_empty.ERB",
+      "native": "rule_empty.log",
+      "config": "emuera.config"
+    },
+    "rule_strings": {
+      "erb": "rule_strings.ERB",
+      "native": "rule_strings.log",
+      "config": "emuera.config"
+    }
+  },
+  "files": {
+    "html_negative.ERB": "22907e6acefeede31dbe14519c94c24b0970b833c957958496fedc888200389b",
+    "html_negative.log": "7bec986c5e4e4a2b7452c3d5cf91ca73b47d527dcba1a90bad2fb0bddab89291",
+    "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "html_plain_command_only_expr_control.ERB": "4997f8a18e71aff77a1e6e91d9d7b9188c6be73873c37c1b7ce96c8a0f7623a9",
+    "html_plain_command_only_expr_control.log": "d55c3769e16371dd04da5996330603cc676709e06d55b57408845ccc4a58d732",
+    "pop_html.ERB": "4b1fb88f38ddfe32b11bc81d297398bf1a9342d01de133494ee818cec333126a",
+    "pop_html.log": "746c53b524f2dd91a8191237d609ca81a539a663e828a98dd6ac08e115b7fd78",
+    "pop_html_expr_control.ERB": "76455731ce59e1cde07024cc53dbb972b7947541e88ac5f37343f0f81ac36624",
+    "pop_html_expr_control.log": "746c53b524f2dd91a8191237d609ca81a539a663e828a98dd6ac08e115b7fd78",
+    "printed_html.ERB": "837f53836d2e3c38d150fadff11349b2a58b8c1c8646874dba9d0d8176efcdb4",
+    "printed_html.log": "d55c3769e16371dd04da5996330603cc676709e06d55b57408845ccc4a58d732",
+    "printed_html_expr_control.ERB": "a9c9a2c2afa00abd92f3c6aa9e96f7eac4f4364553a7a11abb18e32fe3e6c77e",
+    "printed_html_expr_control.log": "d55c3769e16371dd04da5996330603cc676709e06d55b57408845ccc4a58d732",
+    "rule_empty.ERB": "57cda4ad8f8d8a70cf9a3bb31a245596670504b17cf1f3c6bd35486116275ecb",
+    "rule_empty.log": "b427d409d7d8412487273e1811457c832dc2ad7f5d7a965fb9a0b2b817ebcace",
+    "rule_strings.ERB": "43692632646502a6c1076e07bf766c7ccc60ea4f135fcb62cc839c049cbd55bd",
+    "rule_strings.log": "d3aa9830c217999600ddda843b9c2b14630651b80e9c8f6e4991e9193fd8d607"
+  },
+  "comparison_sha256": "67bb17d25a6150702df1035ec5dd5e4978eefc0eb01d569dd6c2fb472f753ebd"
+}

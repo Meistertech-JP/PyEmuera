@@ -5,11 +5,18 @@ from dataclasses import dataclass, field
 from pathlib import Path
 import re
 from functools import lru_cache
-from .errors import EraError, Location, Unsupported
+from .errors import EraError, HeaderDeclarationError, LoadDiagnostic, Location, Unsupported
 from .text import read_text, strip_comment, split_args, find_assignment, load_config
 from .source_lines import source_lines
 from .expr import IDENT
 from .registry import command_spec, SYNTAX_SPECS
+
+
+# IdentifierDictionary.IsEventLabelName in Emuera1824+v24.
+EVENT_LABELS_V24 = frozenset({
+    'EVENTFIRST', 'EVENTTRAIN', 'EVENTSHOP', 'EVENTBUY', 'EVENTCOM',
+    'EVENTTURNEND', 'EVENTCOMEND', 'EVENTEND', 'EVENTLOAD',
+})
 
 
 @dataclass
@@ -44,6 +51,7 @@ class Function:
     locals_size: str = ''
     uid: int = 0
     entry_error: EraError | None = None
+    structure_diagnostics: list = field(default_factory=list)
 
 
 @lru_cache(maxsize=65536)
@@ -80,7 +88,10 @@ def command(text: str) -> tuple[str, str]:
     if text.startswith(('++', '--')):
         from .expr import parse
 
-        node = parse(text)
+        # Validate the prefix target now. SP_SET reports extra top-level
+        # arguments when the statement is reached (including after PRINT).
+        prefix = split_args(text)[0] if ',' in text else text
+        node = parse(prefix)
         if node[0] == 'inc' and not node[3]:
             return '_ASSIGN', text
     # When no space separates a variable and '=', inspect its leading identifier.
@@ -130,7 +141,8 @@ def parse_signature(text: str):
         raise EraError('Invalid function header', code='E_SYNTAX')
     name, tail = m.group(1).upper(), m.group(2).strip()
     if not IDENT.fullmatch(name) or '@' in name:
-        raise EraError('Invalid function header', code='E_SYNTAX')
+        raise EraError('Invalid function header', code='E_SYNTAX',
+                       diagnostic_message='関数名が不正であるか存在しません')
     if tail.startswith('('):
         if not tail.endswith(')'):
             raise EraError('Unclosed parameter list', code='E_SYNTAX')
@@ -145,6 +157,59 @@ def parse_signature(text: str):
 
 
 class Program:
+    def _method_attribute(self, function, attribute, source):
+        from .errors import LoadDiagnostic
+        from .load_reachability import is_system_label
+
+        flags = function.attributes
+        previous = next((a for a in ('FUNCTION', 'FUNCTIONS') if a in flags), None)
+        if previous:
+            same = previous == attribute
+            message = f'関数{function.name}にはすでに#{previous}が宣言されています'
+            if same:
+                message += '(この行は無視されます)'
+            level = 1 if same else 2
+        elif is_system_label(function.name):
+            message = f'システム関数に#{attribute}が指定されています'
+            level = 2
+        else:
+            flags.difference_update(('PRI', 'LATER', 'SINGLE', 'ONLY'))
+            flags.add(attribute)
+            return
+        self.definition_diagnostics.append(LoadDiagnostic(
+            level, 'method_attribute', source.location, source.text, message,
+            len(self.definition_diagnostics), phase='lexical-registration',
+        ))
+
+    def _event_attribute(self, function, attribute, source):
+        from .errors import LoadDiagnostic
+
+        def warn(message):
+            self.definition_diagnostics.append(LoadDiagnostic(
+                1, 'event_attribute', source.location, source.text, message,
+                len(self.definition_diagnostics), phase='lexical-registration',
+            ))
+
+        flags = function.attributes
+        if flags.intersection(('FUNCTION', 'FUNCTIONS')):
+            warn(f'式中関数では#{attribute}は機能しません')
+        elif not function.name.startswith('EVENT'):
+            warn(f'イベント関数以外では#{attribute}は機能しません')
+        elif attribute in flags:
+            warn(f'#{attribute}が重複して使われています')
+        elif 'ONLY' in flags:
+            warn(f'#ONLYが指定されたイベント関数では#{attribute}は機能しません')
+        else:
+            if attribute == 'ONLY':
+                for previous in ('PRI', 'LATER', 'SINGLE'):
+                    if previous in flags:
+                        warn(f'このイベント関数には#{previous}が宣言されていますが無視されます')
+                        flags.remove(previous)
+            elif (attribute == 'PRI' and 'LATER' in flags
+                  or attribute == 'LATER' and 'PRI' in flags):
+                warn('#PRIと#LATERが重複して使われています(この関数は2度呼ばれます)')
+            flags.add(attribute)
+
     def __init__(
         self,
         root: Path,
@@ -208,7 +273,7 @@ class Program:
                     'analysis_files requires analysis_mode', code='E_ARGUMENT'
                 )
             erb = [Path(path).resolve() for path in analysis_files]
-            from .analysis_mode import directory_files, _EVENT_LABELS
+            from .analysis_mode import directory_files
 
             erh = list(directory_files(folder, self.config, '.erh')) if folder else []
         elif single_file:
@@ -235,28 +300,13 @@ class Program:
         headers = []
         for path in erh:
             try:
-                headers.extend(self._lines(path))
+                for line in self._lines(path):
+                    headers.append(line)
+                    op, arg = command(line.text)
+                    if op == '#DEFINE':
+                        self._define_header_macro(line, arg.strip())
             except EraError as e:
                 self.load_errors.append(e)
-        for line in headers:
-            if command(line.text)[0] == '#DEFINE':
-                rest = command(line.text)[1].strip()
-                m = IDENT.match(rest)
-                if not m:
-                    self.load_errors.append(
-                        EraError('Invalid #DEFINE', line.location, 'E_SYNTAX')
-                    )
-                    continue
-                name = m.group().upper()
-                tail = rest[m.end() :]
-                if tail.startswith('('):
-                    self.load_errors.append(
-                        Unsupported(
-                            'Parameterized #DEFINE is not implemented', line.location
-                        )
-                    )
-                    continue
-                self.macros[name] = tail.strip()
         for line in headers:
             if command(line.text)[0] in ('#DIM', '#DIMS'):
                 self.globals.append(SourceLine(self.expand(line.text), line.location))
@@ -296,10 +346,8 @@ class Program:
                         if (
                             self.analysis_driver
                             and name in self.functions
-                            and name not in _EVENT_LABELS
+                            and name not in EVENT_LABELS_V24
                         ):
-                            from .errors import LoadDiagnostic
-
                             senior = self.functions[name][0]
                             message = (
                                 '関数@'
@@ -349,31 +397,28 @@ class Program:
                             '#SINGLE',
                         ):
                             attr = op[1:]
-                            if attr == 'ONLY':
-                                current.attributes.discard('PRI')
-                                current.attributes.discard('LATER')
-                                current.attributes.discard('SINGLE')
-                                current.attributes.add('ONLY')
-                            elif 'ONLY' in current.attributes and attr in {
-                                'PRI',
-                                'LATER',
-                                'SINGLE',
-                            }:
-                                self.warnings.append(
-                                    f'{raw.location}: #{attr} ignored because #ONLY is already set'
-                                )
-                            elif attr in {'FUNCTION', 'FUNCTIONS'}:
-                                current.attributes.discard('PRI')
-                                current.attributes.discard('LATER')
-                                current.attributes.discard('SINGLE')
-                                current.attributes.discard('ONLY')
-                                current.attributes.add(attr)
+                            if attr in {'FUNCTION', 'FUNCTIONS'}:
+                                self._method_attribute(current, attr, raw)
                             else:
-                                current.attributes.add(attr)
-                        elif op == '#LOCALSIZE':
-                            current.local_size = arg
-                        elif op == '#LOCALSSIZE':
-                            current.locals_size = arg
+                                self._event_attribute(current, attr, raw)
+                        elif op in ('#LOCALSIZE', '#LOCALSSIZE'):
+                            if current.name in EVENT_LABELS_V24:
+                                if arg.strip():
+                                    diagnostics = (
+                                        (1, f'イベント関数では{op}による{op[1:-4]}のサイズ指定は無視されます'),
+                                        (1, '#の識別子の後に余分な文字があります'),
+                                    )
+                                else:
+                                    diagnostics = ((2, f'{op}の後に有効な数値が指定されていません'),)
+                                for level, message in diagnostics:
+                                    self.definition_diagnostics.append(LoadDiagnostic(
+                                        level, 'event_local_size', line.location, line.text, message,
+                                        len(self.definition_diagnostics), phase='lexical-registration',
+                                    ))
+                            elif op == '#LOCALSIZE':
+                                current.local_size = arg
+                            else:
+                                current.locals_size = arg
                         else:
                             raise Unsupported(f'Function directive {op}', raw.location)
                     else:
@@ -392,7 +437,7 @@ class Program:
                     f'Duplicate non-event function @{name}; using first definition at {funcs[0].location}; later definitions retained for diagnostics.'
                 )
             for func in funcs:
-                compiler = Compiler(func, self.warnings)
+                compiler = Compiler(func, self.warnings, self.definition_diagnostics)
                 try:
                     compiler.compile()
                 except EraError as e:
@@ -401,6 +446,48 @@ class Program:
         from .load_registration import check_lines
 
         check_lines(self)
+
+    def _define_header_macro(self, line, rest):
+        from .errors import LoadDiagnostic
+
+        if not rest:
+            # v24 continues past a bare #DEFINE in an ERH file.
+            return
+        match = IDENT.match(rest)
+        if not match:
+            self.load_errors.append(EraError('Invalid #DEFINE', line.location, 'E_SYNTAX'))
+            return
+        name = match.group().upper()
+        if name in self.macros:
+            # HeaderFileLoader checks the name before parsing the replacement.
+            self.definition_diagnostics.append(LoadDiagnostic(
+                2, 'duplicate_macro', line.location, '',
+                f'マクロ名{name}は既にマクロ名に使用されています',
+                len(self.definition_diagnostics), phase='lexical-registration',
+            ))
+            return
+        tail = rest[match.end():]
+        if tail.startswith('('):
+            # v24 checks the parameter declaration before rejecting function macros.
+            parameters, close, replacement = tail[1:].partition(')')
+            names = [name.strip() for name in parameters.split(',')]
+            code = 'E_SYNTAX'
+            if not close:
+                message = "字句解析中に対応する')'のない'('を発見しました"
+            elif not parameters.strip():
+                message = '関数型マクロの引数を0個にすることはできません'
+            elif not all(IDENT.fullmatch(name) for name in names):
+                message = '置換元の引数指定の書式が間違っています'
+            elif len(set(names)) != len(names):
+                message = '置換元の引数に同じ文字が2回以上使われています'
+            elif not replacement.strip():
+                message = '置換先の式がありません'
+            else:
+                message = '関数型マクロは宣言できません'
+                code = 'E_UNSUPPORTED'
+            self.load_errors.append(HeaderDeclarationError(message, line.location, code))
+            return
+        self.macros[name] = tail.strip()
 
     def _lines(self, path):
         if not self.analysis_driver and not path.resolve().is_relative_to(self.root):
@@ -490,7 +577,7 @@ class Program:
             except EraError as e:
                 e.location = e.location or loc
                 raise
-            if line_op == '#DEFINE':
+            if line_op == '#DEFINE' and path.suffix.lower() != '.erh':
                 rest = line_arg.strip()
                 m = IDENT.match(rest)
                 if m and not rest[m.end() :].startswith('('):
@@ -527,6 +614,22 @@ class Program:
         if not self.macros:
             return text
         for _ in range(64):
+            if '"' not in text and '\\' not in text:
+                pieces = []
+                end = 0
+                for match in IDENT.finditer(text):
+                    word = match.group()
+                    replacement = self.macros.get(word.upper(), word)
+                    if replacement != word:
+                        pieces.extend((text[end:match.start()], replacement))
+                        end = match.end()
+                if not pieces:
+                    return text
+                pieces.append(text[end:])
+                text = ''.join(pieces)
+                if len(text) > 1_000_000:
+                    raise EraError('Macro expansion size limit', code='E_MACRO')
+                continue
             output = []
             i = 0
             changed = False
@@ -583,8 +686,9 @@ class Program:
 
 
 class Compiler:
-    def __init__(self, func, warnings=None):
+    def __init__(self, func, warnings=None, definition_diagnostics=None):
         self.warnings = warnings if warnings is not None else []
+        self.definition_diagnostics = definition_diagnostics if definition_diagnostics is not None else []
         self.func = func
         self.lines = func.lines
         self.i = 0
@@ -599,21 +703,27 @@ class Compiler:
 
     def compile(self):
         noskip = None
+        invalid_noskip = {}
         for line in self.lines:
             self.location = line.location
             op, arg = command(line.text)
             if op == 'NOSKIP':
                 if noskip:
-                    raise Unsupported('Nested NOSKIP blocks', line.location)
-                noskip = line.location
+                    invalid_noskip[line.location] = (
+                        'NOSKIP系命令が入れ子にされています'
+                    )
+                else:
+                    noskip = line.location
             elif op == 'ENDNOSKIP':
                 if noskip is None:
-                    raise EraError(
-                        'ENDNOSKIP without NOSKIP', line.location, 'E_SYNTAX'
+                    invalid_noskip[line.location] = (
+                        '対応するNOSKIP系命令のないENDNOSKIPです'
                     )
-                noskip = None
-        if noskip:
-            raise EraError('NOSKIP without ENDNOSKIP', noskip, 'E_SYNTAX')
+                else:
+                    noskip = None
+        if noskip is not None:
+            invalid_noskip[noskip] = 'NOSKIPに対応するENDNOSKIPが見つかりません'
+        self.invalid_noskip = invalid_noskip
         self.block(set())
 
     def _compile_conditional(self, line, arg):
@@ -625,10 +735,12 @@ class Compiler:
         """
         exits = []
         cond = self.emit('_IF', arg, line.location)
+        opening_cond = cond
         while True:
             stop = self.block({'ELSEIF', 'ELSE', 'ENDIF'})
             if stop is None:
-                raise EraError('Unclosed IF', line.location, 'E_SYNTAX')
+                self.code[cond].jump = len(self.code)
+                break
             marker = self.lines[self.i]
             _, tail = command(marker.text)
             self.i += 1
@@ -638,12 +750,18 @@ class Compiler:
             exits.append(self.emit('_JMP', '', marker.location))
             self.code[cond].jump = len(self.code)
             if stop == 'ELSE':
-                end = self.block({'ENDIF'})
-                if end is None:
-                    raise EraError('Unclosed ELSE', marker.location, 'E_SYNTAX')
-                self.i += 1
+                stop = self.block({'ENDIF'})
+                if stop is None:
+                    self.code[cond].jump = len(self.code)
+                else:
+                    self.i += 1
                 break
             cond = self.emit('_IF', tail, marker.location)
+        if stop is None:
+            # v24 warns at load and faults at the opening IF if it is reached.
+            self.func.structure_diagnostics.append((
+                opening_cond, 2, 'IFに対応するENDIFが見つかりません'
+            ))
         for n in exits:
             self.code[n].jump = len(self.code)
 
@@ -656,21 +774,48 @@ class Compiler:
         """
         start = len(self.code)
         begin = self.emit(construct['primitive'], arg, line.location)
-        self.loops.append({'break': [], 'continue': []})
+        if op == 'REPEAT':
+            # ErbLoader checks every enclosing REPEAT on the nesting stack.
+            for loop in self.loops:
+                if loop['op'] == 'REPEAT':
+                    self.func.structure_diagnostics.append((
+                        begin, 1, 'REPEAT文が入れ子にされています（無限ループの恐れがあります）'
+                    ))
+        self.loops.append({'op': op, 'break': [], 'continue': []})
         ending = construct['closes_with']
         stop = self.block({ending})
-        if stop is None:
-            raise EraError(f'Unclosed {op}', line.location, 'E_SYNTAX')
-        endline = self.lines[self.i]
-        self.i += 1
-        _, test = command(endline.text)
         step = len(self.code)
-        if op == 'WHILE':
-            self.emit('_JMP', '', endline.location, start)
-        elif op == 'DO':
-            self.emit('_LOOP', test, endline.location, start + 1, data=start)
+        if stop is None:
+            # ErbLoader warns for each opener left on the nesting stack. The
+            # opener faults only when reached, before evaluating its operands.
+            self.func.structure_diagnostics.append((
+                begin, 2, f'{op}に対応する{ending}が見つかりません'
+            ))
         else:
-            self.emit('_STEP', '', endline.location, start + 1, data=start)
+            endline = self.lines[self.i]
+            self.i += 1
+            if op == 'WHILE' or (op == 'DO' and self.loops[-1]['continue']):
+                sites = [(None, endline.location)]
+                sites.extend((p, self.code[p].location) for p in self.loops[-1]['continue'])
+                condition = arg if op == 'WHILE' else command(endline.text)[1]
+                budget_site = line.location if op == 'WHILE' else endline.location
+                tests = []
+                for branch, site in sites:
+                    if branch is not None:
+                        self.code[branch].jump = len(self.code)
+                    if op == 'WHILE':
+                        # WEND consumes a VM step before the repeated WHILE.
+                        self.emit('_JMP', '', endline.location, len(self.code) + 1)
+                    # v24 evaluates the condition at the reached closer or CONTINUE.
+                    test = self.emit('_LOOP_TEST', condition, budget_site, start + 1)
+                    tests.append((test, site))
+                for test, site in tests:
+                    self.code[test].data = (len(self.code), site)
+            elif op == 'DO':
+                _, test = command(endline.text)
+                self.emit('_LOOP', test, endline.location, start + 1, data=start)
+            else:
+                self.emit('_STEP', '', endline.location, start + 1, data=start)
         end = len(self.code)
         self.code[begin].jump = end
         self.code[begin].data = step
@@ -678,8 +823,9 @@ class Compiler:
         for p in loop['break']:
             self.code[p].jump = end
             self.code[p].data = start
-        for p in loop['continue']:
-            self.code[p].jump = step
+        if op not in ('WHILE', 'DO') or stop is None:
+            for p in loop['continue']:
+                self.code[p].jump = step
 
     def _compile_select(self, line, arg):
         """Build CASE search links and select-exit markers before ENDSELECT.
@@ -691,9 +837,7 @@ class Compiler:
         select = self.emit('_SELECT', arg, line.location)
         exits = []
         previous = None
-        while True:
-            if self.i >= len(self.lines):
-                raise EraError('Unclosed SELECTCASE', line.location, 'E_SYNTAX')
+        while self.i < len(self.lines):
             mark = self.lines[self.i]
             case, val = command(mark.text)
             self.i += 1
@@ -708,9 +852,14 @@ class Compiler:
                 '_CASE', val, mark.location, data=(select, case == 'CASEELSE')
             )
             stop = self.block({'CASE', 'CASEELSE', 'ENDSELECT'})
-            if stop is None:
-                raise EraError('Unclosed SELECTCASE', mark.location, 'E_SYNTAX')
-            exits.append(self.emit('_JMP', '', mark.location))
+            if stop is not None:
+                exits.append(self.emit('_JMP', '', mark.location))
+        else:
+            # ErbLoader marks the opener. The VM stops only if it is reached.
+            self.func.structure_diagnostics.append((
+                select, 2, 'SELECTCASEに対応するENDSELECTが見つかりません'
+            ))
+            return
         end = len(self.code)
         if previous is not None:
             self.code[previous].jump = end
@@ -723,15 +872,26 @@ class Compiler:
 
         The opening line is already consumed. Recursive block calls leave their
         stop marker unconsumed; this construct consumes it at the existing point.
-        Generated code/labels and compiler position are retained on failure.
+        Malformed terminators become runtime faults so uncalled bodies remain
+        loadable, matching src1824's reached-versus-uncalled behavior.
         """
         alternatives = []
         group = None
+        nested = None
         while self.i < len(self.lines):
             d = self.lines[self.i]
             self.i += 1
             dop, darg = command(d.text)
             if dop == 'ENDDATA':
+                if nested is not None:
+                    # src1824 keeps collecting after the warned inner opener,
+                    # so this closer ends the outer block here.
+                    break
+                if group is not None:
+                    # Inside a DATALIST the closer is an unusable command; the
+                    # cascade still ends in an unclosed block at EOF, which
+                    # faults when the opener is reached.
+                    continue
                 break
             if dop == 'DATALIST':
                 if group is not None:
@@ -748,13 +908,48 @@ class Compiler:
                     alternatives.append([item])
                 else:
                     group.append(item)
+            elif dop in SYNTAX_SPECS and SYNTAX_SPECS[dop].get('kind') == 'data':
+                # src1824 warns and skips a nested PRINTDATA/STRDATA opener,
+                # but keeps collecting the following DATA lines for the outer
+                # block; the closer after them ends the outer block.
+                if nested is None:
+                    nested = d
             else:
                 raise Unsupported(f'{dop} inside {op}', d.location)
         else:
-            raise EraError('Unclosed PRINTDATA/STRDATA', line.location, 'E_SYNTAX')
+            # EOF without a closer: src1824 loads on with a Lv2 warning and
+            # faults only when the malformed block is actually reached.
+            marker = self.emit('_DATA', arg, line.location, data=(op, alternatives))
+            self.func.structure_diagnostics.append((
+                marker, 2, f'{op}に対応するENDDATAが見つかりません'
+            ))
+            return
         if group is not None:
-            raise EraError('Unclosed DATALIST', line.location, 'E_SYNTAX')
-        self.emit('_DATA', arg, line.location, data=(op, alternatives))
+            marker = self.emit('_DATA', arg, line.location, data=(op, alternatives))
+            if nested is not None:
+                inner = nested.text.split()[0]
+                self.func.structure_diagnostics.append((
+                    marker, 1,
+                    f"{op}構文に使用できない命令'{inner}'が含まれています",
+                ))
+            self.func.structure_diagnostics.append((
+                marker, 2, f'{op}に対応するENDDATAが見つかりません'
+            ))
+            return
+        marker = self.emit('_DATA', arg, line.location, data=(op, alternatives))
+        if nested is not None:
+            inner = nested.text.split()[0]
+            self.func.structure_diagnostics.append((
+                marker, 1,
+                f"{op}構文に使用できない命令'{inner}'が含まれています",
+            ))
+        if not alternatives:
+            # ErbLoader warns at ENDDATA for a block with no alternatives.
+            self.func.structure_diagnostics.append((
+                marker, 1,
+                f'{op}命令に表示データがありません（この命令は無視されます）',
+                d.location,
+            ))
 
     def block(self, stops):
         """Consume source lines until an unconsumed stop marker or EOF.
@@ -786,10 +981,23 @@ class Compiler:
             if kind == 'single_if':
                 cond = self.emit('_IF', arg, line.location)
                 if self.i >= len(self.lines):
-                    raise EraError('SIF without statement', line.location, 'E_SYNTAX')
+                    self.func.structure_diagnostics.append((
+                        cond, 2, 'SIF文の次の行がありません'
+                    ))
+                    self.code[cond].jump = len(self.code)
+                    continue
                 n = self.lines[self.i]
-                self.i += 1
                 nop, narg = command(n.text)
+                if nop == 'IF' or n.text.startswith('$'):
+                    # SIF_Instruction.SetJumpTo marks the SIF itself as faulty.
+                    # Leave the following IF or label for ordinary lowering.
+                    invalid_target = 'IF文' if nop == 'IF' else 'ラベル行'
+                    self.func.structure_diagnostics.append((
+                        cond, 2, f'SIF文の次の行を{invalid_target}にすることはできません'
+                    ))
+                    self.code[cond].jump = len(self.code)
+                    continue
+                self.i += 1
                 if (SYNTAX_SPECS.get(nop) or {}).get('kind') in {
                     'conditional',
                     'single_if',
@@ -815,17 +1023,46 @@ class Compiler:
             if kind == 'data':
                 self._compile_data(line, op, arg)
                 continue
+            if op in {'DATA', 'DATAFORM', 'DATALIST', 'ENDLIST'}:
+                # These lines are meaningful only inside a PRINTDATA/STRDATA
+                # block. Preserve them as deferred faults so uncalled bodies
+                # remain loadable and reached orphans stop at their own line.
+                messages = {
+                    'DATA': '対応するPRINTDATA系命令のないDATAです',
+                    'DATAFORM': '対応するPRINTDATA系命令のないDATAFORMです',
+                    'DATALIST': '対応するPRINTDATA系命令のないDATALISTです',
+                    'ENDLIST': '対応するDATALISTのないENDLISTです',
+                }
+                marker = self.emit(op, arg, line.location)
+                self.func.structure_diagnostics.append((
+                    marker, 2, messages[op]
+                ))
+                continue
+            if op == 'ENDDATA':
+                # src1824 warns at load and faults only when it is reached.
+                marker = self.emit(op, arg, line.location)
+                self.func.structure_diagnostics.append((
+                    marker, 2, '対応するPRINTDATA系命令もしくはSTRDATAのないENDDATAです'
+                ))
+                continue
             if kind == 'try_catch':
                 n = self.emit(op, arg, line.location)
                 stop = self.block({'CATCH'})
                 if stop is None:
                     raise EraError('TRYC without CATCH', line.location, 'E_SYNTAX')
+                catch_location = self.lines[self.i].location
                 self.i += 1
                 skip = self.emit('_JMP', '', line.location)
                 self.code[n].jump = len(self.code)
                 if self.block({'ENDCATCH'}) is None:
-                    raise EraError('Unclosed CATCH', line.location, 'E_SYNTAX')
-                self.i += 1
+                    # ErbLoader marks the unmatched CATCH itself. A failed
+                    # TRYCCALL jumps past that marker into its handler.
+                    self.code[skip].location = catch_location
+                    self.func.structure_diagnostics.append((
+                        skip, 2, 'CATCHに対応するENDCATCHが見つかりません'
+                    ))
+                else:
+                    self.i += 1
                 self.code[skip].jump = len(self.code)
                 continue
             if kind == 'try_list':
@@ -842,23 +1079,49 @@ class Compiler:
                         )
                     choices.append(darg)
                 else:
-                    raise EraError('Unclosed TRYLIST', line.location, 'E_SYNTAX')
+                    # The loader warns at the opening instruction. The VM
+                    # faults there only if execution reaches the list.
+                    marker = self.emit('_TRYLIST', op, line.location, data=choices)
+                    self.func.structure_diagnostics.append((
+                        marker, 2, f'{op}に対応するENDFUNCが見つかりません'
+                    ))
+                    continue
                 self.emit('_TRYLIST', op, line.location, data=choices)
+                continue
+            if op in {'CATCH', 'ENDCATCH'}:
+                # ErbLoader warns at load and faults only upon reaching it.
+                marker = self.emit(op, arg, line.location)
+                message = (
+                    '対応するTRYC系命令がありません' if op == 'CATCH'
+                    else '対応するCATCHのないENDCATCHです'
+                )
+                self.func.structure_diagnostics.append((marker, 2, message))
+                continue
+            if op in {'NOSKIP', 'ENDNOSKIP'}:
+                marker = self.emit(op, arg, line.location)
+                message = self.invalid_noskip.get(line.location)
+                if message is not None:
+                    self.func.structure_diagnostics.append((marker, 2, message))
+                continue
+            if op in {'WEND', 'NEXT', 'REND', 'LOOP'}:
+                # A mismatched closer leaves the enclosing construct open.
+                parent = {'WEND': 'WHILE', 'NEXT': 'FOR', 'REND': 'REPEAT', 'LOOP': 'DO'}[op]
+                marker = self.emit(op, arg, line.location)
+                self.func.structure_diagnostics.append((
+                    marker, 2, f'対応する{parent}の無い{op}文です'
+                ))
+                continue
+            if op in {'CASE', 'CASEELSE'}:
+                marker = self.emit(op, arg, line.location)
+                self.func.structure_diagnostics.append((
+                    marker, 2, f'SELECTCASE～ENDSELECTの外で{op}文が使われました'
+                ))
                 continue
             if op in {
                 'ELSEIF',
                 'ELSE',
                 'ENDIF',
-                'WEND',
-                'NEXT',
-                'REND',
-                'LOOP',
-                'CASE',
-                'CASEELSE',
                 'ENDSELECT',
-                'CATCH',
-                'ENDCATCH',
-                'ENDDATA',
                 'ENDFUNC',
             }:
                 raise EraError(f'Unmatched {op}', line.location, 'E_SYNTAX')
@@ -879,13 +1142,20 @@ class Compiler:
                         loc,
                         'E_SYNTAX',
                     )
-                self.warnings.append(
-                    f'{loc}: 代入演算子に"=="が使われています（eramaker互換として代入）'
-                )
+                message = '代入演算子に"=="が使われています'
+                self.warnings.append(f'{loc}: {message}（eramaker互換として代入）')
+                self.definition_diagnostics.append(LoadDiagnostic(
+                    0, 'assignment_alias', loc, arg, message,
+                    len(self.definition_diagnostics), phase='lexical-registration',
+                ))
                 arg = found[0] + ' = ' + found[2]
         if op in ('BREAK', 'CONTINUE'):
             if not self.loops:
-                raise EraError(f'{op} outside loop', loc, 'E_SYNTAX')
+                marker = self.emit(op, arg, loc)
+                self.func.structure_diagnostics.append((
+                    marker, 2, f'REPEAT, FOR, WHILE, DOの中以外で{op}文が使われました'
+                ))
+                return
             p = self.emit('_BREAK' if op == 'BREAK' else '_JMP', '', loc)
             self.loops[-1]['break' if op == 'BREAK' else 'continue'].append(p)
         else:

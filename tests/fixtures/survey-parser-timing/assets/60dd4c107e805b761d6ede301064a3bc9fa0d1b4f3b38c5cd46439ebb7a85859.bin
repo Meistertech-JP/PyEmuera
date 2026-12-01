@@ -1,0 +1,3 @@
+[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.
+ERB/PARFORCE01.ERB:3: E_ARGUMENT: FORCEKANA requires 0..3
+  at @SYSTEM_TITLE ERB/PARFORCE01.ERB:3

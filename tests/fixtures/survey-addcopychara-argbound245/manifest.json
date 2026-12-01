@@ -1,0 +1,241 @@
+{
+  "schema": "survey-addcopychara-argbound245-replay.v1",
+  "source_origin": "evidence/addcopy-argument-boundaries-20261113-245",
+  "corrected_observations_member": "corrected.json",
+  "corrected_observations_sha256": "536539eea3943a0ffc5d2c6f85c678250c0c0e89a9d6030e0fa2afc522af8206",
+  "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+  "implementation_commit": "78a03e713c8f8b52bb4c14cfbca93db981fe9fe3",
+  "test_id": "test_survey_addcopychara_argbound245.AddCopyCharaArgbound245.test_six_cases_match_native_observations",
+  "case_count": 6,
+  "historical_1071_matches": 5,
+  "historical_differences": 5,
+  "new_survey_cases": 1,
+  "control_cases": 1,
+  "target_case_ids": [
+    "ARGBOUND245_empty",
+    "ARGBOUND245_triple",
+    "ARGBOUND245_hole_middle",
+    "ARGBOUND245_string_numeric",
+    "ARGBOUND245_trailing_hole",
+    "ARGBOUND245_dead_hole"
+  ],
+  "cases": [
+    {
+      "case_id": "ARGBOUND245_empty",
+      "name": "empty",
+      "classification": "historical_difference",
+      "historical_1071_case_id": "ARGBOUND245_empty",
+      "compatibility_resolution": "fixed",
+      "case_pointer": "/cases/0",
+      "fixture_main_member": "cases/empty.ERB",
+      "fixture_main_sha256": "2536d4b392f5ffbaa1e95ea164064d3c3b1108a68d2580f9c708f569714a1a57",
+      "fixture_config_member": "emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "expected_error_code": "E_ARGUMENT",
+      "native_error_body": "ADDCOPYCHARA命令:引数が設定されていません",
+      "native_stop_line": 9,
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "critical_native_lines": [
+        "BEGIN245 empty",
+        "BEFORE245 N=1 R=701"
+      ],
+      "baseline_failed_checks": [
+        "diagnostic_body"
+      ],
+      "corrected_observation_key": "empty",
+      "native_log_sha256": "e039706f6cdc43e92b856f04ddeab0b8986be31fd584554189110810ee52afe2",
+      "native02_log_sha256": "e039706f6cdc43e92b856f04ddeab0b8986be31fd584554189110810ee52afe2",
+      "public_stdout_member": "public/empty.verified.stdout.bin",
+      "public_stdout_sha256": "30ac86489018198a8555b0861ccba31e873e3c07dad4b9f69ee00fd5c9a6901c",
+      "public_stderr_member": "public/empty.verified.stderr.bin",
+      "public_stderr_sha256": "5d2f7a8512cb3cacce79f4eca10bbd690213d2f865bb2acf1c16a5c892ece75e",
+      "expected_cli_exit": 1
+    },
+    {
+      "case_id": "ARGBOUND245_triple",
+      "name": "triple",
+      "classification": "historical_difference",
+      "historical_1071_case_id": "ARGBOUND245_triple",
+      "compatibility_resolution": "fixed",
+      "case_pointer": "/cases/1",
+      "fixture_main_member": "cases/triple.ERB",
+      "fixture_main_sha256": "e25d6e4570bb0bbe95fd01d498f4505f23375d0d585a4de7e423ba1778844607",
+      "fixture_config_member": "emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "expected_error_code": null,
+      "native_error_body": null,
+      "native_stop_line": null,
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "critical_native_lines": [
+        "BEGIN245 triple",
+        "BEFORE245 N=1 R=701",
+        "AFTER245 N=4 R=701",
+        "FIRST245 F=173 NAME=[SRC245]",
+        "LAST245 F=173 NAME=[SRC245]",
+        "DONE245"
+      ],
+      "baseline_failed_checks": [
+        "exit",
+        "markers"
+      ],
+      "corrected_observation_key": "triple",
+      "native_log_sha256": "f44c5715c2e8d1a069227099a38fb624f947f971c4d4bb59f7ce827e3b4ded1b",
+      "native02_log_sha256": "f44c5715c2e8d1a069227099a38fb624f947f971c4d4bb59f7ce827e3b4ded1b",
+      "public_stdout_member": "public/triple.verified.stdout.bin",
+      "public_stdout_sha256": "0eb4563cdc89dbe2fbe49ab3779df48e6e2ed2c405acad490b94cad9a4f986ab",
+      "public_stderr_member": "public/triple.verified.stderr.bin",
+      "public_stderr_sha256": "00e038995fabf83f3bb581643250da13f6d35d67b1850af0b13102f2f42f67a6",
+      "expected_cli_exit": 0
+    },
+    {
+      "case_id": "ARGBOUND245_hole_middle",
+      "name": "hole_middle",
+      "classification": "historical_difference",
+      "historical_1071_case_id": "ARGBOUND245_hole_middle",
+      "compatibility_resolution": "fixed",
+      "case_pointer": "/cases/2",
+      "fixture_main_member": "cases/hole_middle.ERB",
+      "fixture_main_sha256": "6cf3aee2cdb154756209e9da543233b936a7de4c9e9bf1f928e740da63d73e42",
+      "fixture_config_member": "emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "expected_error_code": "E_ARGUMENT",
+      "native_error_body": "ADDCOPYCHARA命令:第2引数を認識できません",
+      "native_stop_line": 9,
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "critical_native_lines": [
+        "BEGIN245 hole_middle",
+        "BEFORE245 N=1 R=701"
+      ],
+      "baseline_failed_checks": [
+        "error_code",
+        "diagnostic_body"
+      ],
+      "corrected_observation_key": "hole_middle",
+      "native_log_sha256": "a9dbc5de8f2d05e0dcac33e9fe1f76ad68994b5a20c3519890da50fca470dfb2",
+      "native02_log_sha256": "a9dbc5de8f2d05e0dcac33e9fe1f76ad68994b5a20c3519890da50fca470dfb2",
+      "public_stdout_member": "public/hole_middle.verified.stdout.bin",
+      "public_stdout_sha256": "168675858b9f3d19dbce84840cf79295150b42d49f5355350010f3aa0cc82f7b",
+      "public_stderr_member": "public/hole_middle.verified.stderr.bin",
+      "public_stderr_sha256": "e319a40132558220daae96f0c76a93a7f7ef47601c7d87eb797fbcaa5a08b32b",
+      "expected_cli_exit": 1
+    },
+    {
+      "case_id": "ARGBOUND245_string_numeric",
+      "name": "string_numeric",
+      "classification": "historical_difference",
+      "historical_1071_case_id": "ARGBOUND245_string_numeric",
+      "compatibility_resolution": "fixed",
+      "case_pointer": "/cases/3",
+      "fixture_main_member": "cases/string_numeric.ERB",
+      "fixture_main_sha256": "e9cc18847fcd927d2f77358747d43d9ca2e88092c4b1ca6697b5d0e5f1e633d5",
+      "fixture_config_member": "emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "expected_error_code": "E_TYPE",
+      "native_error_body": "ADDCOPYCHARA命令:第1引数の型が正しくありません",
+      "native_stop_line": 9,
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "critical_native_lines": [
+        "BEGIN245 string_numeric",
+        "BEFORE245 N=1 R=701"
+      ],
+      "baseline_failed_checks": [
+        "diagnostic_body"
+      ],
+      "corrected_observation_key": "string_numeric",
+      "native_log_sha256": "7ef9c74ca10777d2bdbba55b7dc282c819651ea6d4a73bc7a8001577c8437fc9",
+      "native02_log_sha256": "7ef9c74ca10777d2bdbba55b7dc282c819651ea6d4a73bc7a8001577c8437fc9",
+      "public_stdout_member": "public/string_numeric.verified.stdout.bin",
+      "public_stdout_sha256": "7cba605b0d90e6089a73d6e370840fe300a379773a02f8226502662a3c8bb6d6",
+      "public_stderr_member": "public/string_numeric.verified.stderr.bin",
+      "public_stderr_sha256": "8d2d087dd950e961abdc40a240db88c27654448d41702dad22b480d293cb7081",
+      "expected_cli_exit": 1
+    },
+    {
+      "case_id": "ARGBOUND245_trailing_hole",
+      "name": "trailing_hole",
+      "classification": "historical_difference",
+      "historical_1071_case_id": "ARGBOUND245_trailing_hole",
+      "compatibility_resolution": "fixed",
+      "case_pointer": "/cases/4",
+      "fixture_main_member": "cases/trailing_hole.ERB",
+      "fixture_main_sha256": "4236e45bb951ab339b6046a75a015040c9835e5b207b7167f1450b0d6d452cfd",
+      "fixture_config_member": "emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "expected_error_code": null,
+      "native_error_body": null,
+      "native_stop_line": null,
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "critical_native_lines": [
+        "BEGIN245 trailing_hole",
+        "BEFORE245 N=1 R=701",
+        "AFTER245 N=2 R=701",
+        "FIRST245 F=173 NAME=[SRC245]",
+        "LAST245 F=173 NAME=[SRC245]",
+        "DONE245"
+      ],
+      "baseline_failed_checks": [
+        "exit",
+        "markers"
+      ],
+      "corrected_observation_key": "trailing_hole",
+      "native_log_sha256": "f9037bfc4a090299fa882cf4b1df526c7091cfa99742c00f57dac71c5be89db1",
+      "native02_log_sha256": "f9037bfc4a090299fa882cf4b1df526c7091cfa99742c00f57dac71c5be89db1",
+      "public_stdout_member": "public/trailing_hole.verified.stdout.bin",
+      "public_stdout_sha256": "9d10d49ea5d5655922cfd8cfe563de2f23decb6730958c12d7761f551a8554e3",
+      "public_stderr_member": "public/trailing_hole.verified.stderr.bin",
+      "public_stderr_sha256": "e319a40132558220daae96f0c76a93a7f7ef47601c7d87eb797fbcaa5a08b32b",
+      "expected_cli_exit": 0
+    },
+    {
+      "case_id": "ARGBOUND245_dead_hole",
+      "name": "dead_hole",
+      "classification": "control",
+      "historical_1071_case_id": null,
+      "compatibility_resolution": "control",
+      "case_pointer": "/cases/5",
+      "fixture_main_member": "cases/dead_hole.ERB",
+      "fixture_main_sha256": "f76f5fe7ca9f3dce0d5edef4f739c43187897d8cea2d748e7bb6216ad11eb77e",
+      "fixture_config_member": "emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "expected_error_code": null,
+      "native_error_body": null,
+      "native_stop_line": null,
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "critical_native_lines": [
+        "BEGIN245 dead_hole",
+        "BEFORE245 N=1 R=701",
+        "AFTER245 N=1 R=701",
+        "FIRST245 F=173 NAME=[SRC245]",
+        "LAST245 F=173 NAME=[SRC245]",
+        "DONE245"
+      ],
+      "baseline_failed_checks": [],
+      "corrected_observation_key": "dead_hole",
+      "native_log_sha256": "20fbe2bbdc649d5454771748e29a6ef4b1e373b36010bd5555443e044fad147f",
+      "native02_log_sha256": "20fbe2bbdc649d5454771748e29a6ef4b1e373b36010bd5555443e044fad147f",
+      "public_stdout_member": "public/dead_hole.verified.stdout.bin",
+      "public_stdout_sha256": "87026c519c4488d0eb0bceb8a63d07ed461c0f2c5811b379f52ac11585b1acf0",
+      "public_stderr_member": "public/dead_hole.verified.stderr.bin",
+      "public_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "expected_cli_exit": 0
+    }
+  ]
+}

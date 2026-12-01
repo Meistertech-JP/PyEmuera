@@ -1,0 +1,36 @@
+{
+  "schema": "csvnum-native-contract-case.v1",
+  "case_id": "CSVNUM_RECORDED_CSVBASE_CMD_THIRD_FAULT_0_20261116",
+  "source_condition_id": "CSVBASE_CMD_THIRD_FAULT_0",
+  "batch_id": "B041",
+  "historical_verdict": "different_scoped",
+  "input_sha256": {
+    "ERB/MAIN.ERB": "5fc89e8e26847d77917d82a531dd1c38eb7ed682582df92344a77cf0a8a19a45",
+    "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+    "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+  },
+  "expected_returncode": 1,
+  "expected_public_stdout_sha256": "f3ee454743d7e5b3d816b2f5c684658c8fd71e70a985277e3d8afc26edb7c05d",
+  "stdout_markers": [
+    "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+    "BEFORE_CSVBASE_CMD_THIRD_FAULT_0_0",
+    "HELPER_1 COUNT=1 ORDER=1",
+    "HELPER_2 COUNT=2 ORDER=12",
+    "HELPER_3 COUNT=3 ORDER=123"
+  ],
+  "stdout_must_not_emit": [
+    "AFTER_CSVBASE_CMD_THIRD_FAULT_0_0",
+    "DONE_CSVBASE_CMD_THIRD_FAULT_0"
+  ],
+  "native_stop_line": 29,
+  "native_diagnostic": "0による除算が行なわれました",
+  "native_warning_lines": [],
+  "native_warning_source_lines": [],
+  "baseline_94126ec": {
+    "returncode": 1,
+    "native_stop_line_matches": true,
+    "native_diagnostic_present": true,
+    "native_warnings_present": true,
+    "public_stdout_matches_after_newline_normalization": true
+  }
+}

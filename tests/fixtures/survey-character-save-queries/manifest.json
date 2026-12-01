@@ -1,0 +1,251 @@
+{
+  "cases": [
+    {
+      "case_id": "CHARQUERY226_01",
+      "row_labels": [
+        "D01",
+        "S01",
+        "G01",
+        "H01"
+      ]
+    },
+    {
+      "case_id": "CHARQUERY226_02",
+      "row_labels": [
+        "D02",
+        "S02",
+        "G02",
+        "H02"
+      ]
+    },
+    {
+      "case_id": "CHARQUERY226_03",
+      "row_labels": [
+        "D03",
+        "S03",
+        "G03",
+        "H03"
+      ]
+    },
+    {
+      "case_id": "CHARQUERY226_04",
+      "row_labels": [
+        "D04",
+        "S04",
+        "G04",
+        "H04"
+      ]
+    },
+    {
+      "case_id": "CHARQUERY226_05",
+      "row_labels": [
+        "D05",
+        "S05",
+        "G05",
+        "H05"
+      ]
+    },
+    {
+      "case_id": "CHARQUERY226_06",
+      "row_labels": [
+        "D06",
+        "S06",
+        "G06",
+        "H06"
+      ]
+    },
+    {
+      "case_id": "CHARQUERY226_07",
+      "row_labels": [
+        "D07",
+        "S07",
+        "G07",
+        "H07"
+      ]
+    },
+    {
+      "case_id": "CHARQUERY226_08",
+      "row_labels": [
+        "D08",
+        "S08",
+        "G08",
+        "H08"
+      ]
+    },
+    {
+      "case_id": "CHARQUERY226_09",
+      "row_labels": [
+        "D09",
+        "S09",
+        "G09",
+        "H09"
+      ]
+    },
+    {
+      "case_id": "CHARQUERY226_10",
+      "row_labels": [
+        "D10",
+        "S10",
+        "G10",
+        "H10"
+      ]
+    },
+    {
+      "case_id": "CHARQUERY226_11",
+      "row_labels": [
+        "D11",
+        "S11",
+        "G11",
+        "H11"
+      ]
+    },
+    {
+      "case_id": "CHARQUERY_CORRUPT_METHOD_20261116_CHK",
+      "stage": "CHK"
+    },
+    {
+      "case_id": "CHARQUERY_CORRUPT_METHOD_20261116_FIND",
+      "stage": "FIND"
+    },
+    {
+      "case_id": "DATA_QUERY_BOUNDARY_20261116_CHKCHARA_EXPR_CORRUPT",
+      "stage": "CORRUPT",
+      "inputs": {
+        "SEED": {
+          "emuera.config": [
+            "emuera.config",
+            "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          ],
+          "csv/CHARA0.CSV": [
+            "csv/CHARA0.CSV",
+            "ef39075ccf3e23b154d829e93d8f3974aa056b631e4d0adb829a470a0201f849"
+          ],
+          "csv/CHARA10.CSV": [
+            "csv/CHARA10.CSV",
+            "919a2a05731f99155e45b6212f4ac13c1b7fc721b2acc3725eea85f01a73430f"
+          ],
+          "csv/CHARA20.CSV": [
+            "csv/CHARA20.CSV",
+            "e6ed3e246c890d17a4cfd6b5ef10c2c959a06bd2ea153cd9c657e52ec62e0074"
+          ],
+          "ERB/MAIN.ERB": [
+            "expression/SEED/ERB/MAIN.ERB",
+            "2a5f02210d28105eba97e7f269bdf62a766e8fd88bb59fad1ee286a61104bb4f"
+          ]
+        },
+        "CORRUPT": {
+          "emuera.config": [
+            "emuera.config",
+            "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          ],
+          "csv/CHARA0.CSV": [
+            "csv/CHARA0.CSV",
+            "ef39075ccf3e23b154d829e93d8f3974aa056b631e4d0adb829a470a0201f849"
+          ],
+          "csv/CHARA10.CSV": [
+            "csv/CHARA10.CSV",
+            "919a2a05731f99155e45b6212f4ac13c1b7fc721b2acc3725eea85f01a73430f"
+          ],
+          "csv/CHARA20.CSV": [
+            "csv/CHARA20.CSV",
+            "e6ed3e246c890d17a4cfd6b5ef10c2c959a06bd2ea153cd9c657e52ec62e0074"
+          ],
+          "ERB/MAIN.ERB": [
+            "expression/CORRUPT/ERB/MAIN.ERB",
+            "f451da710aa1be411afc285ea69535339eef411accb80ee2193ae6d5bee1504d"
+          ]
+        }
+      },
+      "native_log_sha256": "8abbe9f548ec875cd6b66564772764f705265946d7ce2ffe0a4103e99ff60275",
+      "historical_public_stdout_sha256": "e0b982a300d08172938cc6d38ae5515f427b97023454fc0a7a2054ebf5d2824f"
+    }
+  ],
+  "inputs": {
+    "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "csv/CHARA0.CSV": "ef39075ccf3e23b154d829e93d8f3974aa056b631e4d0adb829a470a0201f849",
+    "csv/CHARA10.CSV": "919a2a05731f99155e45b6212f4ac13c1b7fc721b2acc3725eea85f01a73430f",
+    "csv/CHARA20.CSV": "e6ed3e246c890d17a4cfd6b5ef10c2c959a06bd2ea153cd9c657e52ec62e0074",
+    "ERB/SEARCHBOUND01.ERB": "3066cd62eb5ee053c6a26e36abb8e87deb769c924fe194a80dcb9e53adfdcf60"
+  },
+  "native_log_sha256": "005cbce8e5a7d3cc79390d014e1ee1afb33da951a02d4e072084ad226516700c",
+  "corrupt_fixture": {
+    "SEED": {
+      "csv/CHARA0.CSV": [
+        "csv/CHARA0.CSV",
+        "ef39075ccf3e23b154d829e93d8f3974aa056b631e4d0adb829a470a0201f849"
+      ],
+      "csv/CHARA10.CSV": [
+        "csv/CHARA10.CSV",
+        "919a2a05731f99155e45b6212f4ac13c1b7fc721b2acc3725eea85f01a73430f"
+      ],
+      "csv/CHARA20.CSV": [
+        "csv/CHARA20.CSV",
+        "e6ed3e246c890d17a4cfd6b5ef10c2c959a06bd2ea153cd9c657e52ec62e0074"
+      ],
+      "emuera.config": [
+        "emuera.config",
+        "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      ],
+      "ERB/MAIN.ERB": [
+        "corrupt/SEED/ERB/MAIN.ERB",
+        "682e0773909100e9d40d152449c314ae6264d9cb60efb92a739b53b2ae2cee2a"
+      ],
+      "native.log": [
+        "corrupt/SEED/native.log",
+        "4a9624b082a76f061fe54dffa1abe90189ca4cdf925e34f55cadd1d3d864272f"
+      ]
+    },
+    "CHK": {
+      "csv/CHARA0.CSV": [
+        "csv/CHARA0.CSV",
+        "ef39075ccf3e23b154d829e93d8f3974aa056b631e4d0adb829a470a0201f849"
+      ],
+      "csv/CHARA10.CSV": [
+        "csv/CHARA10.CSV",
+        "919a2a05731f99155e45b6212f4ac13c1b7fc721b2acc3725eea85f01a73430f"
+      ],
+      "csv/CHARA20.CSV": [
+        "csv/CHARA20.CSV",
+        "e6ed3e246c890d17a4cfd6b5ef10c2c959a06bd2ea153cd9c657e52ec62e0074"
+      ],
+      "emuera.config": [
+        "emuera.config",
+        "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      ],
+      "ERB/MAIN.ERB": [
+        "corrupt/CHK/ERB/MAIN.ERB",
+        "f0a30a952fd627346aaf1c7a77db640eca23e5254f55488865a3a3c37a172bcc"
+      ],
+      "native.log": [
+        "corrupt/CHK/native.log",
+        "53ac3696f337d176b4a287dfbddc7f75684135cfc4f775ef9b1eea443a7cd759"
+      ]
+    },
+    "FIND": {
+      "csv/CHARA0.CSV": [
+        "csv/CHARA0.CSV",
+        "ef39075ccf3e23b154d829e93d8f3974aa056b631e4d0adb829a470a0201f849"
+      ],
+      "csv/CHARA10.CSV": [
+        "csv/CHARA10.CSV",
+        "919a2a05731f99155e45b6212f4ac13c1b7fc721b2acc3725eea85f01a73430f"
+      ],
+      "csv/CHARA20.CSV": [
+        "csv/CHARA20.CSV",
+        "e6ed3e246c890d17a4cfd6b5ef10c2c959a06bd2ea153cd9c657e52ec62e0074"
+      ],
+      "emuera.config": [
+        "emuera.config",
+        "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      ],
+      "ERB/MAIN.ERB": [
+        "corrupt/FIND/ERB/MAIN.ERB",
+        "9170819456dbbee212114fa6a1c2eb115557c74caf1467e8beb1219c8fddeabd"
+      ],
+      "native.log": [
+        "corrupt/FIND/native.log",
+        "cbf3b5e5c4bdc38551ac28c90854ab6f0c8450ac4e323fca8df1355d736380f5"
+      ]
+    }
+  }
+}

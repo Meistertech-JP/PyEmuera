@@ -1,0 +1,54 @@
+{
+  "origin": "Supplemental Emuera1824+v24 observations; all six processes were terminated after the log was written.",
+  "exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "base_inputs": {
+    "emuera.config": "366cb6a014c912fda0745ca67bd5c312039bfe8af494a07694abbe88e39fcdbe",
+    "csv/_fixed.config": "a1b1f411089f012d154f0c677925b7a650ac9fcfc2ee572c45dcb3e0560cf7f3",
+    "ERB/PROBE.ERB": "cd82e5b0f72ee769c1147b8d313f44842a4c77e8695a6da7c3c0f6d598ff6b78"
+  },
+  "header_path": "ERB/PROBE.ERH",
+  "cases": [
+    {
+      "case_id": "bad_first",
+      "header": "#DIM CHARADATA PM_BAD,0,1/0",
+      "header_sha256": "9083c7111362dc2e85d5c91ac052d879862e73f982018435067deee792254e1e",
+      "native_log_sha256": "776080ab16c56bdc1339726cea52ab095e25770c862eeadd17c6b46213ec1b91",
+      "native_exit": "forced_termination"
+    },
+    {
+      "case_id": "init_rank",
+      "header": "#DIM CHARADATA PM_BAD,2,2 = 1/0",
+      "header_sha256": "105283cd17f33f2de7c50cae13ae6320d40edfa7f8df31684254d226190bf120",
+      "native_log_sha256": "e5899b826b579d36d73e5f9894098dc6d33b6faaa6fcf9be709b902ef38a034d",
+      "native_exit": "forced_termination"
+    },
+    {
+      "case_id": "init_scalar",
+      "header": "#DIM CHARADATA PM_BAD,2 = 1/0",
+      "header_sha256": "07cfc17cbd37537c508a498a08df471d269038af1fcbd1d2eebef7b6016dd969",
+      "native_log_sha256": "21f305f626b6fbecc91f697c6bcadcf1034bd3ed016b78c1d7b13201b65342b5",
+      "native_exit": "forced_termination"
+    },
+    {
+      "case_id": "max_ok",
+      "header": "#DIM CHARADATA PM_BAD,2000,500",
+      "header_sha256": "773bc5766ff3fc1ca3feb2fc171c4904bbbb93b8e62b929b439c5ac266638233",
+      "native_log_sha256": "056dbe5f12e291f2342b58cf375d68d7e1462d5c8028e0fd18e61e7a6ab95f54",
+      "native_exit": "forced_termination"
+    },
+    {
+      "case_id": "oversize",
+      "header": "#DIM CHARADATA PM_BAD,2000,501",
+      "header_sha256": "cd6889f3660db39ff394d8a2c6e62aadd03d5ceeb12ab33f2ab0e64867f719f1",
+      "native_log_sha256": "776080ab16c56bdc1339726cea52ab095e25770c862eeadd17c6b46213ec1b91",
+      "native_exit": "forced_termination"
+    },
+    {
+      "case_id": "rank_before_total",
+      "header": "#DIM CHARADATA PM_BAD,1000,1000,2",
+      "header_sha256": "1dfd8a3f09bd968f62995bb2d335f2dadbc53547ad4039921485ac1211004bbe",
+      "native_log_sha256": "01f6da7507d7e825d4c8b62181dfcfdb7e969998cb3e88f13db051c033549322",
+      "native_exit": "forced_termination"
+    }
+  ]
+}

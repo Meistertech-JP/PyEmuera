@@ -1,0 +1,109 @@
+{
+  "before_pyz": "30211dc722390cb053f606d3118dbafccb11353aa8846efcd3568f3c7e35beb3",
+  "after_pyz": "9dad6e529bec36ebb24d15aef37f4c2744ab2853efc3f8a941c84ccccc121084",
+  "batches": {
+    "bit-index-write-effects-20261113-185": {
+      "files": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+        "ERB/BIT185.ERH": "31e6db4ae1144afa9603005bdc89da7fe26297a558156937981c893d06147376.ERH",
+        "ERB/SEARCHBOUND01.ERB": "f0fa84dd7a58ad2b49b4bb81506c2dd44b1ef1ff4d060e71db34cefdf65668ef.ERB"
+      },
+      "native_log": "b78eb8512570ee5568a9121f1ea9fae3f7db3c031b5ec5b9ffcd699639aa80bf.log",
+      "comparison_sha256": "b8783ed63495baf48b41dc06a35c8e097cd254cc06e760cbb7dfcadba662808f"
+    },
+    "bit-power-swap-20261113-184": {
+      "files": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+        "ERB/SEARCHBOUND01.ERB": "4f754d6b99dcd0830fe5982188976a639d709ec4d2df2e5e4cfcd220b69aeb36.ERB"
+      },
+      "native_log": "91ac365da8fe3ca604f6f21c04926479ee6fc729322c7936e9d49ca5d23a5a77.log",
+      "comparison_sha256": "52bae9b956928881e8124ada00d2af8e639e3e9998a4a9a41e564a6e348d6a6f"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "BITINDEXEFFECT185_SETBIT",
+      "batch": "bit-index-write-effects-20261113-185",
+      "baseline": [
+        "INDEXBIT0 DATA=1,8,16,32 IDX=1 COUNT=2 ORDER=12",
+        "INDEXBIT1 DATA=5,8,16,32 IDX=1 COUNT=3 ORDER=123"
+      ],
+      "markers": [
+        "INDEXBIT0",
+        "INDEXBIT1"
+      ]
+    },
+    {
+      "case_id": "BITINDEXEFFECT185_CLEARBIT",
+      "batch": "bit-index-write-effects-20261113-185",
+      "baseline": [
+        "INDEXBIT2 DATA=6,8,16,32 IDX=1 COUNT=2 ORDER=12",
+        "INDEXBIT3 DATA=2,8,16,32 IDX=1 COUNT=3 ORDER=123"
+      ],
+      "markers": [
+        "INDEXBIT2",
+        "INDEXBIT3"
+      ]
+    },
+    {
+      "case_id": "BITINDEXEFFECT185_INVERTBIT",
+      "batch": "bit-index-write-effects-20261113-185",
+      "baseline": [
+        "INDEXBIT4 DATA=6,8,16,32 IDX=1 COUNT=2 ORDER=12",
+        "INDEXBIT5 DATA=2,8,16,32 IDX=1 COUNT=3 ORDER=123"
+      ],
+      "markers": [
+        "INDEXBIT4",
+        "INDEXBIT5"
+      ]
+    },
+    {
+      "case_id": "BITPOWERSWAP184_SETBIT",
+      "batch": "bit-power-swap-20261113-184",
+      "baseline": [
+        "BIT0 VALUE=1 OTHER=99 COUNT=2 ORDER=12",
+        "BIT1 VALUE=5 OTHER=99 COUNT=3 ORDER=123",
+        "BIT2 VALUE=2 OTHER=99 COUNT=3 ORDER=123",
+        "BIT3 VALUE=-9223372036854775808 OTHER=99 COUNT=2 ORDER=12"
+      ],
+      "markers": [
+        "BIT0",
+        "BIT1",
+        "BIT2",
+        "BIT3"
+      ]
+    },
+    {
+      "case_id": "BITPOWERSWAP184_CLEARBIT",
+      "batch": "bit-power-swap-20261113-184",
+      "baseline": [
+        "BIT4 VALUE=-2 OTHER=99 COUNT=2 ORDER=12",
+        "BIT5 VALUE=9223372036854775806 OTHER=99 COUNT=3 ORDER=123",
+        "BIT6 VALUE=0 OTHER=99 COUNT=3 ORDER=123",
+        "BIT7 VALUE=5 OTHER=99 COUNT=3 ORDER=123"
+      ],
+      "markers": [
+        "BIT4",
+        "BIT5",
+        "BIT6",
+        "BIT7"
+      ]
+    },
+    {
+      "case_id": "BITPOWERSWAP184_INVERTBIT",
+      "batch": "bit-power-swap-20261113-184",
+      "baseline": [
+        "BIT8 VALUE=1 OTHER=99 COUNT=2 ORDER=12",
+        "BIT9 VALUE=5 OTHER=99 COUNT=3 ORDER=123",
+        "BIT10 VALUE=0 OTHER=99 COUNT=3 ORDER=123",
+        "BIT11 VALUE=9223372036854775807 OTHER=99 COUNT=2 ORDER=12"
+      ],
+      "markers": [
+        "BIT8",
+        "BIT9",
+        "BIT10",
+        "BIT11"
+      ]
+    }
+  ]
+}

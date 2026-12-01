@@ -1,0 +1,96 @@
+{
+  "source_batch": "string-invocation-20261113-157",
+  "native_runs": [
+    "native-01",
+    "native-02"
+  ],
+  "scope": "Complete OUTPUTLOG including helper order and DONE. Native natural termination unobserved.",
+  "assets": {
+    "erb": {
+      "path": "SEARCHBOUND01.ERB",
+      "sha256": "9b991786a83c8306f6872f14021e7f403c849ecf3c5ea5d0e3bc3c288f6b293c"
+    },
+    "config": {
+      "path": "emuera.config",
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+    },
+    "native": {
+      "path": "native.bin",
+      "sha256": "8d86fc5f760b7635b4f39cff180b0ae2bca08b18067afba3c321e0e4c571b939"
+    },
+    "baseline": {
+      "path": "public-300.bin",
+      "sha256": "22dd10293f9dd02d746578bc2fccf56f79374f36a620c22e9ce478e400a4f49d"
+    },
+    "conditions": {
+      "path": "conditions.json",
+      "sha256": "e1517a50b634c51ee957240f93de0abd5b5db9f6228ef237cff3643bcd8929c4"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "STRINGINVOKE_STRFINDEXPR",
+      "markers": [
+        "STR28",
+        "STR30",
+        "STR32",
+        "STR34",
+        "STR36",
+        "STR38"
+      ],
+      "divergent_markers": [
+        "STR34",
+        "STR36"
+      ],
+      "native_log_sha256": "8d86fc5f760b7635b4f39cff180b0ae2bca08b18067afba3c321e0e4c571b939"
+    },
+    {
+      "case_id": "STRINGINVOKE_STRFINDCMD",
+      "markers": [
+        "STR29",
+        "STR31",
+        "STR33",
+        "STR35",
+        "STR37",
+        "STR39"
+      ],
+      "divergent_markers": [
+        "STR35",
+        "STR37"
+      ],
+      "native_log_sha256": "8d86fc5f760b7635b4f39cff180b0ae2bca08b18067afba3c321e0e4c571b939"
+    },
+    {
+      "case_id": "STRINGINVOKE_STRFINDUEXPR",
+      "markers": [
+        "STR40",
+        "STR42",
+        "STR44",
+        "STR46",
+        "STR48",
+        "STR50"
+      ],
+      "divergent_markers": [
+        "STR46",
+        "STR48"
+      ],
+      "native_log_sha256": "8d86fc5f760b7635b4f39cff180b0ae2bca08b18067afba3c321e0e4c571b939"
+    },
+    {
+      "case_id": "STRINGINVOKE_STRFINDUCMD",
+      "markers": [
+        "STR41",
+        "STR43",
+        "STR45",
+        "STR47",
+        "STR49",
+        "STR51"
+      ],
+      "divergent_markers": [
+        "STR47",
+        "STR49"
+      ],
+      "native_log_sha256": "8d86fc5f760b7635b4f39cff180b0ae2bca08b18067afba3c321e0e4c571b939"
+    }
+  ]
+}

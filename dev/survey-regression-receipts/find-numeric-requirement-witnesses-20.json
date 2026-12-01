@@ -1,0 +1,956 @@
+{
+  "scope": "Numeric four-element array and printed observations; no post-error state.",
+  "survey_sha256": "0cb00c78882f3a8b6496ce81fdb9deff775babb05ed7e6630297373704a5962c",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "requirements_sha256": "dfb37832a1aca187edb0de8948d74da1d1bb3bc365d865445d93155a381bd8ca",
+  "fixture_manifest_sha256": "a542f58d5f223f8e43bc82afd2c393a375c95e3fc7dabcace5cb34379b047801",
+  "counts": {
+    "GATE": 4,
+    "EMPTY": 4,
+    "REVERSE": 4,
+    "STARTNEG": 4,
+    "END5": 4
+  },
+  "cases": {
+    "FIND_NUMERIC_SIZE4_20261116_N4_GATE_R0": {
+      "requirement_scope": "REQ1719",
+      "axis": "GATE",
+      "line": 21,
+      "statement": "ZZFNOUT=FINDELEMENT(ZZFNARR:ZZFNH0X1(),ZZFNH0X2(),ZZFNH0X3(),ZZFNH0X4(),ZZFNH0X5())",
+      "native_sha256": "0eb217ac5fbdc793d5bb0dbb542f3979d970aec73920f853fd827bb1f2a5ff28",
+      "original_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "formal_test_uses_default_config": true,
+      "native_markers": [
+        "INIT N4_GATE_R0 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_GATE_R0",
+        "ARG N4_GATE_R0 SLOT=3 VALUE=0 COUNT=1 ORDER=3",
+        "ARG N4_GATE_R0 SLOT=4 VALUE=4 COUNT=2 ORDER=34",
+        "ARG N4_GATE_R0 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_GATE_R0 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_GATE_R0 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_GATE_R0 OUT=0 R=777 R1=776 SK=1 SENT=999",
+        "ARRAY N4_GATE_R0 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_GATE_R0 COUNT=5 ORDER=34512",
+        "FOLLOW N4_GATE_R0"
+      ],
+      "public_3_0_0_stdout": {
+        "file": "public-01/stdout.bin",
+        "sha256": "c0b2cbb06256f4e5d127ef02e2443572de6cf38c28171323852d4f5491578cec",
+        "role": "original PyEmuera recorded output"
+      },
+      "public_3_0_0_argument_markers": [
+        "ARG N4_GATE_R0 SLOT=1 VALUE=0 COUNT=1 ORDER=1",
+        "ARG N4_GATE_R0 SLOT=2 VALUE=1 COUNT=2 ORDER=12",
+        "ARG N4_GATE_R0 SLOT=3 VALUE=0 COUNT=3 ORDER=123",
+        "ARG N4_GATE_R0 SLOT=4 VALUE=4 COUNT=4 ORDER=1234",
+        "ARG N4_GATE_R0 SLOT=5 VALUE=1 COUNT=5 ORDER=12345"
+      ],
+      "diagnostic": null,
+      "candidate_stdout_sha256": "89f65a465d7ff492b8ff231435debbedfd57464d5ff48cf9444f365df743648d",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "candidate_markers": [
+        "INIT N4_GATE_R0 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_GATE_R0",
+        "ARG N4_GATE_R0 SLOT=3 VALUE=0 COUNT=1 ORDER=3",
+        "ARG N4_GATE_R0 SLOT=4 VALUE=4 COUNT=2 ORDER=34",
+        "ARG N4_GATE_R0 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_GATE_R0 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_GATE_R0 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_GATE_R0 OUT=0 R=777 R1=776 SK=1 SENT=999",
+        "ARRAY N4_GATE_R0 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_GATE_R0 COUNT=5 ORDER=34512",
+        "FOLLOW N4_GATE_R0"
+      ]
+    },
+    "FIND_NUMERIC_SIZE4_20261116_N4_GATE_R1": {
+      "requirement_scope": "REQ2494",
+      "axis": "GATE",
+      "line": 41,
+      "statement": "FINDELEMENT ZZFNARR:ZZFNH1X1(),ZZFNH1X2(),ZZFNH1X3(),ZZFNH1X4(),ZZFNH1X5()",
+      "native_sha256": "0eb217ac5fbdc793d5bb0dbb542f3979d970aec73920f853fd827bb1f2a5ff28",
+      "original_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "formal_test_uses_default_config": true,
+      "native_markers": [
+        "INIT N4_GATE_R1 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_GATE_R1",
+        "ARG N4_GATE_R1 SLOT=3 VALUE=0 COUNT=1 ORDER=3",
+        "ARG N4_GATE_R1 SLOT=4 VALUE=4 COUNT=2 ORDER=34",
+        "ARG N4_GATE_R1 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_GATE_R1 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_GATE_R1 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_GATE_R1 OUT=888 R=0 R1=776 SK=1 SENT=999",
+        "ARRAY N4_GATE_R1 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_GATE_R1 COUNT=5 ORDER=34512",
+        "FOLLOW N4_GATE_R1"
+      ],
+      "public_3_0_0_stdout": {
+        "file": "public-01/stdout.bin",
+        "sha256": "c0b2cbb06256f4e5d127ef02e2443572de6cf38c28171323852d4f5491578cec",
+        "role": "original PyEmuera recorded output"
+      },
+      "public_3_0_0_argument_markers": [
+        "ARG N4_GATE_R1 SLOT=1 VALUE=0 COUNT=1 ORDER=1",
+        "ARG N4_GATE_R1 SLOT=2 VALUE=1 COUNT=2 ORDER=12",
+        "ARG N4_GATE_R1 SLOT=3 VALUE=0 COUNT=3 ORDER=123",
+        "ARG N4_GATE_R1 SLOT=4 VALUE=4 COUNT=4 ORDER=1234",
+        "ARG N4_GATE_R1 SLOT=5 VALUE=1 COUNT=5 ORDER=12345"
+      ],
+      "diagnostic": null,
+      "candidate_stdout_sha256": "89f65a465d7ff492b8ff231435debbedfd57464d5ff48cf9444f365df743648d",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "candidate_markers": [
+        "INIT N4_GATE_R1 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_GATE_R1",
+        "ARG N4_GATE_R1 SLOT=3 VALUE=0 COUNT=1 ORDER=3",
+        "ARG N4_GATE_R1 SLOT=4 VALUE=4 COUNT=2 ORDER=34",
+        "ARG N4_GATE_R1 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_GATE_R1 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_GATE_R1 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_GATE_R1 OUT=888 R=0 R1=776 SK=1 SENT=999",
+        "ARRAY N4_GATE_R1 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_GATE_R1 COUNT=5 ORDER=34512",
+        "FOLLOW N4_GATE_R1"
+      ]
+    },
+    "FIND_NUMERIC_SIZE4_20261116_N4_GATE_R2": {
+      "requirement_scope": "REQ1724",
+      "axis": "GATE",
+      "line": 61,
+      "statement": "ZZFNOUT=FINDLASTELEMENT(ZZFNARR:ZZFNH2X1(),ZZFNH2X2(),ZZFNH2X3(),ZZFNH2X4(),ZZFNH2X5())",
+      "native_sha256": "0eb217ac5fbdc793d5bb0dbb542f3979d970aec73920f853fd827bb1f2a5ff28",
+      "original_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "formal_test_uses_default_config": true,
+      "native_markers": [
+        "INIT N4_GATE_R2 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_GATE_R2",
+        "ARG N4_GATE_R2 SLOT=3 VALUE=0 COUNT=1 ORDER=3",
+        "ARG N4_GATE_R2 SLOT=4 VALUE=4 COUNT=2 ORDER=34",
+        "ARG N4_GATE_R2 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_GATE_R2 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_GATE_R2 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_GATE_R2 OUT=2 R=777 R1=776 SK=1 SENT=999",
+        "ARRAY N4_GATE_R2 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_GATE_R2 COUNT=5 ORDER=34512",
+        "FOLLOW N4_GATE_R2"
+      ],
+      "public_3_0_0_stdout": {
+        "file": "public-01/stdout.bin",
+        "sha256": "c0b2cbb06256f4e5d127ef02e2443572de6cf38c28171323852d4f5491578cec",
+        "role": "original PyEmuera recorded output"
+      },
+      "public_3_0_0_argument_markers": [
+        "ARG N4_GATE_R2 SLOT=1 VALUE=0 COUNT=1 ORDER=1",
+        "ARG N4_GATE_R2 SLOT=2 VALUE=1 COUNT=2 ORDER=12",
+        "ARG N4_GATE_R2 SLOT=3 VALUE=0 COUNT=3 ORDER=123",
+        "ARG N4_GATE_R2 SLOT=4 VALUE=4 COUNT=4 ORDER=1234",
+        "ARG N4_GATE_R2 SLOT=5 VALUE=1 COUNT=5 ORDER=12345"
+      ],
+      "diagnostic": null,
+      "candidate_stdout_sha256": "89f65a465d7ff492b8ff231435debbedfd57464d5ff48cf9444f365df743648d",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "candidate_markers": [
+        "INIT N4_GATE_R2 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_GATE_R2",
+        "ARG N4_GATE_R2 SLOT=3 VALUE=0 COUNT=1 ORDER=3",
+        "ARG N4_GATE_R2 SLOT=4 VALUE=4 COUNT=2 ORDER=34",
+        "ARG N4_GATE_R2 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_GATE_R2 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_GATE_R2 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_GATE_R2 OUT=2 R=777 R1=776 SK=1 SENT=999",
+        "ARRAY N4_GATE_R2 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_GATE_R2 COUNT=5 ORDER=34512",
+        "FOLLOW N4_GATE_R2"
+      ]
+    },
+    "FIND_NUMERIC_SIZE4_20261116_N4_GATE_R3": {
+      "requirement_scope": "REQ2499",
+      "axis": "GATE",
+      "line": 81,
+      "statement": "FINDLASTELEMENT ZZFNARR:ZZFNH3X1(),ZZFNH3X2(),ZZFNH3X3(),ZZFNH3X4(),ZZFNH3X5()",
+      "native_sha256": "0eb217ac5fbdc793d5bb0dbb542f3979d970aec73920f853fd827bb1f2a5ff28",
+      "original_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "formal_test_uses_default_config": true,
+      "native_markers": [
+        "INIT N4_GATE_R3 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_GATE_R3",
+        "ARG N4_GATE_R3 SLOT=3 VALUE=0 COUNT=1 ORDER=3",
+        "ARG N4_GATE_R3 SLOT=4 VALUE=4 COUNT=2 ORDER=34",
+        "ARG N4_GATE_R3 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_GATE_R3 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_GATE_R3 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_GATE_R3 OUT=888 R=2 R1=776 SK=1 SENT=999",
+        "ARRAY N4_GATE_R3 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_GATE_R3 COUNT=5 ORDER=34512",
+        "FOLLOW N4_GATE_R3"
+      ],
+      "public_3_0_0_stdout": {
+        "file": "public-01/stdout.bin",
+        "sha256": "c0b2cbb06256f4e5d127ef02e2443572de6cf38c28171323852d4f5491578cec",
+        "role": "original PyEmuera recorded output"
+      },
+      "public_3_0_0_argument_markers": [
+        "ARG N4_GATE_R3 SLOT=1 VALUE=0 COUNT=1 ORDER=1",
+        "ARG N4_GATE_R3 SLOT=2 VALUE=1 COUNT=2 ORDER=12",
+        "ARG N4_GATE_R3 SLOT=3 VALUE=0 COUNT=3 ORDER=123",
+        "ARG N4_GATE_R3 SLOT=4 VALUE=4 COUNT=4 ORDER=1234",
+        "ARG N4_GATE_R3 SLOT=5 VALUE=1 COUNT=5 ORDER=12345"
+      ],
+      "diagnostic": null,
+      "candidate_stdout_sha256": "89f65a465d7ff492b8ff231435debbedfd57464d5ff48cf9444f365df743648d",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "candidate_markers": [
+        "INIT N4_GATE_R3 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_GATE_R3",
+        "ARG N4_GATE_R3 SLOT=3 VALUE=0 COUNT=1 ORDER=3",
+        "ARG N4_GATE_R3 SLOT=4 VALUE=4 COUNT=2 ORDER=34",
+        "ARG N4_GATE_R3 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_GATE_R3 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_GATE_R3 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_GATE_R3 OUT=888 R=2 R1=776 SK=1 SENT=999",
+        "ARRAY N4_GATE_R3 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_GATE_R3 COUNT=5 ORDER=34512",
+        "FOLLOW N4_GATE_R3"
+      ]
+    },
+    "FIND_NUMERIC_SIZE4_20261116_N4_EMPTY_R0_R0": {
+      "requirement_scope": "REQ1719",
+      "axis": "EMPTY",
+      "line": 21,
+      "statement": "ZZFNOUT=FINDELEMENT(ZZFNARR:ZZFNH0X1(),ZZFNH0X2(),ZZFNH0X3(),ZZFNH0X4(),ZZFNH0X5())",
+      "native_sha256": "8d573e4536eebd3020cd87ecf3d81f97d4d23045f12bc7511fc6fa5c0e3cdae9",
+      "original_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "formal_test_uses_default_config": true,
+      "native_markers": [
+        "INIT N4_EMPTY_R0_R0 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_EMPTY_R0_R0",
+        "ARG N4_EMPTY_R0_R0 SLOT=3 VALUE=2 COUNT=1 ORDER=3",
+        "ARG N4_EMPTY_R0_R0 SLOT=4 VALUE=2 COUNT=2 ORDER=34",
+        "ARG N4_EMPTY_R0_R0 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_EMPTY_R0_R0 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_EMPTY_R0_R0 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_EMPTY_R0_R0 OUT=-1 R=777 R1=776 SK=1 SENT=999",
+        "ARRAY N4_EMPTY_R0_R0 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_EMPTY_R0_R0 COUNT=5 ORDER=34512",
+        "FOLLOW N4_EMPTY_R0_R0"
+      ],
+      "public_3_0_0_stdout": {
+        "file": "FIND_NUMERIC_SIZE4_20261116_N4_EMPTY_R0_R0/public-01/stdout.bin",
+        "sha256": "4942d70f15296edd5add177e3249a12a16e2f4acf558986c7524f2ba8a44d5bd",
+        "role": "original PyEmuera recorded output"
+      },
+      "public_3_0_0_argument_markers": [
+        "ARG N4_EMPTY_R0_R0 SLOT=1 VALUE=0 COUNT=1 ORDER=1",
+        "ARG N4_EMPTY_R0_R0 SLOT=2 VALUE=1 COUNT=2 ORDER=12",
+        "ARG N4_EMPTY_R0_R0 SLOT=3 VALUE=2 COUNT=3 ORDER=123",
+        "ARG N4_EMPTY_R0_R0 SLOT=4 VALUE=2 COUNT=4 ORDER=1234",
+        "ARG N4_EMPTY_R0_R0 SLOT=5 VALUE=1 COUNT=5 ORDER=12345"
+      ],
+      "diagnostic": null,
+      "candidate_stdout_sha256": "085ec8583a6fd17a8c44a0e480166b97f8ae83f977e5aea32b3454d96481b2bc",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "candidate_markers": [
+        "INIT N4_EMPTY_R0_R0 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_EMPTY_R0_R0",
+        "ARG N4_EMPTY_R0_R0 SLOT=3 VALUE=2 COUNT=1 ORDER=3",
+        "ARG N4_EMPTY_R0_R0 SLOT=4 VALUE=2 COUNT=2 ORDER=34",
+        "ARG N4_EMPTY_R0_R0 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_EMPTY_R0_R0 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_EMPTY_R0_R0 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_EMPTY_R0_R0 OUT=-1 R=777 R1=776 SK=1 SENT=999",
+        "ARRAY N4_EMPTY_R0_R0 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_EMPTY_R0_R0 COUNT=5 ORDER=34512",
+        "FOLLOW N4_EMPTY_R0_R0"
+      ]
+    },
+    "FIND_NUMERIC_SIZE4_20261116_N4_EMPTY_R1_R1": {
+      "requirement_scope": "REQ2494",
+      "axis": "EMPTY",
+      "line": 21,
+      "statement": "FINDELEMENT ZZFNARR:ZZFNH1X1(),ZZFNH1X2(),ZZFNH1X3(),ZZFNH1X4(),ZZFNH1X5()",
+      "native_sha256": "2e8ee24ec99fe7c6f22658626e0d6b035eb9e8e7b6684418618f1ea9b5929961",
+      "original_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "formal_test_uses_default_config": true,
+      "native_markers": [
+        "INIT N4_EMPTY_R1_R1 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_EMPTY_R1_R1",
+        "ARG N4_EMPTY_R1_R1 SLOT=3 VALUE=2 COUNT=1 ORDER=3",
+        "ARG N4_EMPTY_R1_R1 SLOT=4 VALUE=2 COUNT=2 ORDER=34",
+        "ARG N4_EMPTY_R1_R1 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_EMPTY_R1_R1 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_EMPTY_R1_R1 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_EMPTY_R1_R1 OUT=888 R=-1 R1=776 SK=1 SENT=999",
+        "ARRAY N4_EMPTY_R1_R1 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_EMPTY_R1_R1 COUNT=5 ORDER=34512",
+        "FOLLOW N4_EMPTY_R1_R1"
+      ],
+      "public_3_0_0_stdout": {
+        "file": "FIND_NUMERIC_SIZE4_20261116_N4_EMPTY_R1_R1/public-01/stdout.bin",
+        "sha256": "3c88dbeb13966ad9f02cfa1fe5fadd6501cb6174e8fe6ded8f413f8dc0bb4d46",
+        "role": "original PyEmuera recorded output"
+      },
+      "public_3_0_0_argument_markers": [
+        "ARG N4_EMPTY_R1_R1 SLOT=1 VALUE=0 COUNT=1 ORDER=1",
+        "ARG N4_EMPTY_R1_R1 SLOT=2 VALUE=1 COUNT=2 ORDER=12",
+        "ARG N4_EMPTY_R1_R1 SLOT=3 VALUE=2 COUNT=3 ORDER=123",
+        "ARG N4_EMPTY_R1_R1 SLOT=4 VALUE=2 COUNT=4 ORDER=1234",
+        "ARG N4_EMPTY_R1_R1 SLOT=5 VALUE=1 COUNT=5 ORDER=12345"
+      ],
+      "diagnostic": null,
+      "candidate_stdout_sha256": "4f0505dea6335d9f1b4d9ce4dc6a19be7aaaf9a6da83599adfece812fa2bfe56",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "candidate_markers": [
+        "INIT N4_EMPTY_R1_R1 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_EMPTY_R1_R1",
+        "ARG N4_EMPTY_R1_R1 SLOT=3 VALUE=2 COUNT=1 ORDER=3",
+        "ARG N4_EMPTY_R1_R1 SLOT=4 VALUE=2 COUNT=2 ORDER=34",
+        "ARG N4_EMPTY_R1_R1 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_EMPTY_R1_R1 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_EMPTY_R1_R1 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_EMPTY_R1_R1 OUT=888 R=-1 R1=776 SK=1 SENT=999",
+        "ARRAY N4_EMPTY_R1_R1 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_EMPTY_R1_R1 COUNT=5 ORDER=34512",
+        "FOLLOW N4_EMPTY_R1_R1"
+      ]
+    },
+    "FIND_NUMERIC_SIZE4_20261116_N4_EMPTY_R2_R2": {
+      "requirement_scope": "REQ1724",
+      "axis": "EMPTY",
+      "line": 21,
+      "statement": "ZZFNOUT=FINDLASTELEMENT(ZZFNARR:ZZFNH2X1(),ZZFNH2X2(),ZZFNH2X3(),ZZFNH2X4(),ZZFNH2X5())",
+      "native_sha256": "7eebde7e34ae902cd6582428636acac308192613f6e64bd37354d84a3c531793",
+      "original_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "formal_test_uses_default_config": true,
+      "native_markers": [
+        "INIT N4_EMPTY_R2_R2 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_EMPTY_R2_R2",
+        "ARG N4_EMPTY_R2_R2 SLOT=3 VALUE=2 COUNT=1 ORDER=3",
+        "ARG N4_EMPTY_R2_R2 SLOT=4 VALUE=2 COUNT=2 ORDER=34",
+        "ARG N4_EMPTY_R2_R2 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_EMPTY_R2_R2 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_EMPTY_R2_R2 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_EMPTY_R2_R2 OUT=-1 R=777 R1=776 SK=1 SENT=999",
+        "ARRAY N4_EMPTY_R2_R2 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_EMPTY_R2_R2 COUNT=5 ORDER=34512",
+        "FOLLOW N4_EMPTY_R2_R2"
+      ],
+      "public_3_0_0_stdout": {
+        "file": "FIND_NUMERIC_SIZE4_20261116_N4_EMPTY_R2_R2/public-01/stdout.bin",
+        "sha256": "ffcfddbd1427465aec7321da70eb7db222db5deff5d9ba21b5ccd940782016ed",
+        "role": "original PyEmuera recorded output"
+      },
+      "public_3_0_0_argument_markers": [
+        "ARG N4_EMPTY_R2_R2 SLOT=1 VALUE=0 COUNT=1 ORDER=1",
+        "ARG N4_EMPTY_R2_R2 SLOT=2 VALUE=1 COUNT=2 ORDER=12",
+        "ARG N4_EMPTY_R2_R2 SLOT=3 VALUE=2 COUNT=3 ORDER=123",
+        "ARG N4_EMPTY_R2_R2 SLOT=4 VALUE=2 COUNT=4 ORDER=1234",
+        "ARG N4_EMPTY_R2_R2 SLOT=5 VALUE=1 COUNT=5 ORDER=12345"
+      ],
+      "diagnostic": null,
+      "candidate_stdout_sha256": "9fe6e02539873702f6a18b06e59e5c9e60cb17c2e10a4de2c2fce18e180e6722",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "candidate_markers": [
+        "INIT N4_EMPTY_R2_R2 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_EMPTY_R2_R2",
+        "ARG N4_EMPTY_R2_R2 SLOT=3 VALUE=2 COUNT=1 ORDER=3",
+        "ARG N4_EMPTY_R2_R2 SLOT=4 VALUE=2 COUNT=2 ORDER=34",
+        "ARG N4_EMPTY_R2_R2 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_EMPTY_R2_R2 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_EMPTY_R2_R2 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_EMPTY_R2_R2 OUT=-1 R=777 R1=776 SK=1 SENT=999",
+        "ARRAY N4_EMPTY_R2_R2 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_EMPTY_R2_R2 COUNT=5 ORDER=34512",
+        "FOLLOW N4_EMPTY_R2_R2"
+      ]
+    },
+    "FIND_NUMERIC_SIZE4_20261116_N4_EMPTY_R3_R3": {
+      "requirement_scope": "REQ2499",
+      "axis": "EMPTY",
+      "line": 21,
+      "statement": "FINDLASTELEMENT ZZFNARR:ZZFNH3X1(),ZZFNH3X2(),ZZFNH3X3(),ZZFNH3X4(),ZZFNH3X5()",
+      "native_sha256": "6771d7ccd6eef4ab4f8a889deb1dda2af1d8dd34996992e8134108963d32643e",
+      "original_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "formal_test_uses_default_config": true,
+      "native_markers": [
+        "INIT N4_EMPTY_R3_R3 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_EMPTY_R3_R3",
+        "ARG N4_EMPTY_R3_R3 SLOT=3 VALUE=2 COUNT=1 ORDER=3",
+        "ARG N4_EMPTY_R3_R3 SLOT=4 VALUE=2 COUNT=2 ORDER=34",
+        "ARG N4_EMPTY_R3_R3 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_EMPTY_R3_R3 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_EMPTY_R3_R3 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_EMPTY_R3_R3 OUT=888 R=-1 R1=776 SK=1 SENT=999",
+        "ARRAY N4_EMPTY_R3_R3 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_EMPTY_R3_R3 COUNT=5 ORDER=34512",
+        "FOLLOW N4_EMPTY_R3_R3"
+      ],
+      "public_3_0_0_stdout": {
+        "file": "FIND_NUMERIC_SIZE4_20261116_N4_EMPTY_R3_R3/public-01/stdout.bin",
+        "sha256": "485ed3fc9df6a1b5358f030c402552c9732ff6d8478f54e682f4f3626cca6d48",
+        "role": "original PyEmuera recorded output"
+      },
+      "public_3_0_0_argument_markers": [
+        "ARG N4_EMPTY_R3_R3 SLOT=1 VALUE=0 COUNT=1 ORDER=1",
+        "ARG N4_EMPTY_R3_R3 SLOT=2 VALUE=1 COUNT=2 ORDER=12",
+        "ARG N4_EMPTY_R3_R3 SLOT=3 VALUE=2 COUNT=3 ORDER=123",
+        "ARG N4_EMPTY_R3_R3 SLOT=4 VALUE=2 COUNT=4 ORDER=1234",
+        "ARG N4_EMPTY_R3_R3 SLOT=5 VALUE=1 COUNT=5 ORDER=12345"
+      ],
+      "diagnostic": null,
+      "candidate_stdout_sha256": "6c7c965f0f56b9b6a9e8d190f485978de95cfa153eb2a47b2304e0d1f54fa1b0",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "candidate_markers": [
+        "INIT N4_EMPTY_R3_R3 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_EMPTY_R3_R3",
+        "ARG N4_EMPTY_R3_R3 SLOT=3 VALUE=2 COUNT=1 ORDER=3",
+        "ARG N4_EMPTY_R3_R3 SLOT=4 VALUE=2 COUNT=2 ORDER=34",
+        "ARG N4_EMPTY_R3_R3 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_EMPTY_R3_R3 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_EMPTY_R3_R3 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_EMPTY_R3_R3 OUT=888 R=-1 R1=776 SK=1 SENT=999",
+        "ARRAY N4_EMPTY_R3_R3 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_EMPTY_R3_R3 COUNT=5 ORDER=34512",
+        "FOLLOW N4_EMPTY_R3_R3"
+      ]
+    },
+    "FIND_NUMERIC_SIZE4_20261116_N4_REVERSE_R0_R0": {
+      "requirement_scope": "REQ1719",
+      "axis": "REVERSE",
+      "line": 21,
+      "statement": "ZZFNOUT=FINDELEMENT(ZZFNARR:ZZFNH0X1(),ZZFNH0X2(),ZZFNH0X3(),ZZFNH0X4(),ZZFNH0X5())",
+      "native_sha256": "0f94c9059787318548d76d4ba7244120de971980b2c4ec48fa7037ac314f160c",
+      "original_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "formal_test_uses_default_config": true,
+      "native_markers": [
+        "INIT N4_REVERSE_R0_R0 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_REVERSE_R0_R0",
+        "ARG N4_REVERSE_R0_R0 SLOT=3 VALUE=3 COUNT=1 ORDER=3",
+        "ARG N4_REVERSE_R0_R0 SLOT=4 VALUE=1 COUNT=2 ORDER=34",
+        "ARG N4_REVERSE_R0_R0 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_REVERSE_R0_R0 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_REVERSE_R0_R0 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_REVERSE_R0_R0 OUT=-1 R=777 R1=776 SK=1 SENT=999",
+        "ARRAY N4_REVERSE_R0_R0 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_REVERSE_R0_R0 COUNT=5 ORDER=34512",
+        "FOLLOW N4_REVERSE_R0_R0"
+      ],
+      "public_3_0_0_stdout": {
+        "file": "FIND_NUMERIC_SIZE4_20261116_N4_REVERSE_R0_R0/public-01/stdout.bin",
+        "sha256": "df570921d11e4c4aef5eb298e6f392da7794a257f8d563ce9a96608b82c64723",
+        "role": "original PyEmuera recorded output"
+      },
+      "public_3_0_0_argument_markers": [
+        "ARG N4_REVERSE_R0_R0 SLOT=1 VALUE=0 COUNT=1 ORDER=1",
+        "ARG N4_REVERSE_R0_R0 SLOT=2 VALUE=1 COUNT=2 ORDER=12",
+        "ARG N4_REVERSE_R0_R0 SLOT=3 VALUE=3 COUNT=3 ORDER=123",
+        "ARG N4_REVERSE_R0_R0 SLOT=4 VALUE=1 COUNT=4 ORDER=1234",
+        "ARG N4_REVERSE_R0_R0 SLOT=5 VALUE=1 COUNT=5 ORDER=12345"
+      ],
+      "diagnostic": null,
+      "candidate_stdout_sha256": "6a97cccaf1d3345ab1ae033380106a02fde81823e71b9fdd872de5e59202cd5e",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "candidate_markers": [
+        "INIT N4_REVERSE_R0_R0 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_REVERSE_R0_R0",
+        "ARG N4_REVERSE_R0_R0 SLOT=3 VALUE=3 COUNT=1 ORDER=3",
+        "ARG N4_REVERSE_R0_R0 SLOT=4 VALUE=1 COUNT=2 ORDER=34",
+        "ARG N4_REVERSE_R0_R0 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_REVERSE_R0_R0 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_REVERSE_R0_R0 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_REVERSE_R0_R0 OUT=-1 R=777 R1=776 SK=1 SENT=999",
+        "ARRAY N4_REVERSE_R0_R0 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_REVERSE_R0_R0 COUNT=5 ORDER=34512",
+        "FOLLOW N4_REVERSE_R0_R0"
+      ]
+    },
+    "FIND_NUMERIC_SIZE4_20261116_N4_REVERSE_R1_R1": {
+      "requirement_scope": "REQ2494",
+      "axis": "REVERSE",
+      "line": 21,
+      "statement": "FINDELEMENT ZZFNARR:ZZFNH1X1(),ZZFNH1X2(),ZZFNH1X3(),ZZFNH1X4(),ZZFNH1X5()",
+      "native_sha256": "eed0639b2e6a75ce949f0c6d119e8b440e620c4b697a595dec63b21637ea9ec4",
+      "original_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "formal_test_uses_default_config": true,
+      "native_markers": [
+        "INIT N4_REVERSE_R1_R1 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_REVERSE_R1_R1",
+        "ARG N4_REVERSE_R1_R1 SLOT=3 VALUE=3 COUNT=1 ORDER=3",
+        "ARG N4_REVERSE_R1_R1 SLOT=4 VALUE=1 COUNT=2 ORDER=34",
+        "ARG N4_REVERSE_R1_R1 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_REVERSE_R1_R1 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_REVERSE_R1_R1 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_REVERSE_R1_R1 OUT=888 R=-1 R1=776 SK=1 SENT=999",
+        "ARRAY N4_REVERSE_R1_R1 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_REVERSE_R1_R1 COUNT=5 ORDER=34512",
+        "FOLLOW N4_REVERSE_R1_R1"
+      ],
+      "public_3_0_0_stdout": {
+        "file": "FIND_NUMERIC_SIZE4_20261116_N4_REVERSE_R1_R1/public-01/stdout.bin",
+        "sha256": "44088961f8f99cb0d5f17f7f90efd98dd40206cad441e9b9661bf567c5be55ae",
+        "role": "original PyEmuera recorded output"
+      },
+      "public_3_0_0_argument_markers": [
+        "ARG N4_REVERSE_R1_R1 SLOT=1 VALUE=0 COUNT=1 ORDER=1",
+        "ARG N4_REVERSE_R1_R1 SLOT=2 VALUE=1 COUNT=2 ORDER=12",
+        "ARG N4_REVERSE_R1_R1 SLOT=3 VALUE=3 COUNT=3 ORDER=123",
+        "ARG N4_REVERSE_R1_R1 SLOT=4 VALUE=1 COUNT=4 ORDER=1234",
+        "ARG N4_REVERSE_R1_R1 SLOT=5 VALUE=1 COUNT=5 ORDER=12345"
+      ],
+      "diagnostic": null,
+      "candidate_stdout_sha256": "ac9d7dd666261c032ff925d055818304a9d1272f8e06746c6c7ff8745910c3cf",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "candidate_markers": [
+        "INIT N4_REVERSE_R1_R1 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_REVERSE_R1_R1",
+        "ARG N4_REVERSE_R1_R1 SLOT=3 VALUE=3 COUNT=1 ORDER=3",
+        "ARG N4_REVERSE_R1_R1 SLOT=4 VALUE=1 COUNT=2 ORDER=34",
+        "ARG N4_REVERSE_R1_R1 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_REVERSE_R1_R1 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_REVERSE_R1_R1 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_REVERSE_R1_R1 OUT=888 R=-1 R1=776 SK=1 SENT=999",
+        "ARRAY N4_REVERSE_R1_R1 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_REVERSE_R1_R1 COUNT=5 ORDER=34512",
+        "FOLLOW N4_REVERSE_R1_R1"
+      ]
+    },
+    "FIND_NUMERIC_SIZE4_20261116_N4_REVERSE_R2_R2": {
+      "requirement_scope": "REQ1724",
+      "axis": "REVERSE",
+      "line": 21,
+      "statement": "ZZFNOUT=FINDLASTELEMENT(ZZFNARR:ZZFNH2X1(),ZZFNH2X2(),ZZFNH2X3(),ZZFNH2X4(),ZZFNH2X5())",
+      "native_sha256": "3fb0f119bb869bb9d9734af80c62a58d46d344311aaa648719f91ae076f61573",
+      "original_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "formal_test_uses_default_config": true,
+      "native_markers": [
+        "INIT N4_REVERSE_R2_R2 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_REVERSE_R2_R2",
+        "ARG N4_REVERSE_R2_R2 SLOT=3 VALUE=3 COUNT=1 ORDER=3",
+        "ARG N4_REVERSE_R2_R2 SLOT=4 VALUE=1 COUNT=2 ORDER=34",
+        "ARG N4_REVERSE_R2_R2 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_REVERSE_R2_R2 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_REVERSE_R2_R2 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_REVERSE_R2_R2 OUT=-1 R=777 R1=776 SK=1 SENT=999",
+        "ARRAY N4_REVERSE_R2_R2 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_REVERSE_R2_R2 COUNT=5 ORDER=34512",
+        "FOLLOW N4_REVERSE_R2_R2"
+      ],
+      "public_3_0_0_stdout": {
+        "file": "FIND_NUMERIC_SIZE4_20261116_N4_REVERSE_R2_R2/public-01/stdout.bin",
+        "sha256": "7c05cfb2229ea45e568f4253d41b75e7dbc87cc820ed2cb05ce4afab4092878b",
+        "role": "original PyEmuera recorded output"
+      },
+      "public_3_0_0_argument_markers": [
+        "ARG N4_REVERSE_R2_R2 SLOT=1 VALUE=0 COUNT=1 ORDER=1",
+        "ARG N4_REVERSE_R2_R2 SLOT=2 VALUE=1 COUNT=2 ORDER=12",
+        "ARG N4_REVERSE_R2_R2 SLOT=3 VALUE=3 COUNT=3 ORDER=123",
+        "ARG N4_REVERSE_R2_R2 SLOT=4 VALUE=1 COUNT=4 ORDER=1234",
+        "ARG N4_REVERSE_R2_R2 SLOT=5 VALUE=1 COUNT=5 ORDER=12345"
+      ],
+      "diagnostic": null,
+      "candidate_stdout_sha256": "96d151d8f615b619fd82113eb233c5623fb29af8cc84abd00727bc715ad918b8",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "candidate_markers": [
+        "INIT N4_REVERSE_R2_R2 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_REVERSE_R2_R2",
+        "ARG N4_REVERSE_R2_R2 SLOT=3 VALUE=3 COUNT=1 ORDER=3",
+        "ARG N4_REVERSE_R2_R2 SLOT=4 VALUE=1 COUNT=2 ORDER=34",
+        "ARG N4_REVERSE_R2_R2 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_REVERSE_R2_R2 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_REVERSE_R2_R2 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_REVERSE_R2_R2 OUT=-1 R=777 R1=776 SK=1 SENT=999",
+        "ARRAY N4_REVERSE_R2_R2 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_REVERSE_R2_R2 COUNT=5 ORDER=34512",
+        "FOLLOW N4_REVERSE_R2_R2"
+      ]
+    },
+    "FIND_NUMERIC_SIZE4_20261116_N4_REVERSE_R3_R3": {
+      "requirement_scope": "REQ2499",
+      "axis": "REVERSE",
+      "line": 21,
+      "statement": "FINDLASTELEMENT ZZFNARR:ZZFNH3X1(),ZZFNH3X2(),ZZFNH3X3(),ZZFNH3X4(),ZZFNH3X5()",
+      "native_sha256": "d56ff3c996469b1a7a1b16524baa977a16888a3590a38b8b093c8e5b6e931acf",
+      "original_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "formal_test_uses_default_config": true,
+      "native_markers": [
+        "INIT N4_REVERSE_R3_R3 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_REVERSE_R3_R3",
+        "ARG N4_REVERSE_R3_R3 SLOT=3 VALUE=3 COUNT=1 ORDER=3",
+        "ARG N4_REVERSE_R3_R3 SLOT=4 VALUE=1 COUNT=2 ORDER=34",
+        "ARG N4_REVERSE_R3_R3 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_REVERSE_R3_R3 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_REVERSE_R3_R3 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_REVERSE_R3_R3 OUT=888 R=-1 R1=776 SK=1 SENT=999",
+        "ARRAY N4_REVERSE_R3_R3 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_REVERSE_R3_R3 COUNT=5 ORDER=34512",
+        "FOLLOW N4_REVERSE_R3_R3"
+      ],
+      "public_3_0_0_stdout": {
+        "file": "FIND_NUMERIC_SIZE4_20261116_N4_REVERSE_R3_R3/public-01/stdout.bin",
+        "sha256": "38fd2c03afac5e3f6a1e756af301e50bb03f274ef405365b4bec0ba6170da917",
+        "role": "original PyEmuera recorded output"
+      },
+      "public_3_0_0_argument_markers": [
+        "ARG N4_REVERSE_R3_R3 SLOT=1 VALUE=0 COUNT=1 ORDER=1",
+        "ARG N4_REVERSE_R3_R3 SLOT=2 VALUE=1 COUNT=2 ORDER=12",
+        "ARG N4_REVERSE_R3_R3 SLOT=3 VALUE=3 COUNT=3 ORDER=123",
+        "ARG N4_REVERSE_R3_R3 SLOT=4 VALUE=1 COUNT=4 ORDER=1234",
+        "ARG N4_REVERSE_R3_R3 SLOT=5 VALUE=1 COUNT=5 ORDER=12345"
+      ],
+      "diagnostic": null,
+      "candidate_stdout_sha256": "a251b3f81b51e39c82eeb1fce6dc66d383d19f5b9d81d487fbdf8cfbdf84cd66",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "candidate_markers": [
+        "INIT N4_REVERSE_R3_R3 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_REVERSE_R3_R3",
+        "ARG N4_REVERSE_R3_R3 SLOT=3 VALUE=3 COUNT=1 ORDER=3",
+        "ARG N4_REVERSE_R3_R3 SLOT=4 VALUE=1 COUNT=2 ORDER=34",
+        "ARG N4_REVERSE_R3_R3 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_REVERSE_R3_R3 SLOT=1 VALUE=0 COUNT=4 ORDER=3451",
+        "ARG N4_REVERSE_R3_R3 SLOT=2 VALUE=1 COUNT=5 ORDER=34512",
+        "AFTER N4_REVERSE_R3_R3 OUT=888 R=-1 R1=776 SK=1 SENT=999",
+        "ARRAY N4_REVERSE_R3_R3 SIZE=4 DATA=1,2,1,0 REF0=1",
+        "EVAL N4_REVERSE_R3_R3 COUNT=5 ORDER=34512",
+        "FOLLOW N4_REVERSE_R3_R3"
+      ]
+    },
+    "FIND_NUMERIC_SIZE4_20261116_N4_STARTNEG_R0_R0": {
+      "requirement_scope": "REQ1719",
+      "axis": "STARTNEG",
+      "line": 21,
+      "statement": "ZZFNOUT=FINDELEMENT(ZZFNARR:ZZFNH0X1(),ZZFNH0X2(),ZZFNH0X3(),ZZFNH0X4(),ZZFNH0X5())",
+      "native_sha256": "d0722078adea285d0c3d4fea7df4658a5913c02f03baf352af63589bcc09fe81",
+      "original_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "formal_test_uses_default_config": true,
+      "native_markers": [
+        "INIT N4_STARTNEG_R0_R0 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_STARTNEG_R0_R0",
+        "ARG N4_STARTNEG_R0_R0 SLOT=3 VALUE=-1 COUNT=1 ORDER=3",
+        "ARG N4_STARTNEG_R0_R0 SLOT=4 VALUE=4 COUNT=2 ORDER=34",
+        "ARG N4_STARTNEG_R0_R0 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_STARTNEG_R0_R0 SLOT=1 VALUE=0 COUNT=4 ORDER=3451"
+      ],
+      "public_3_0_0_stdout": {
+        "file": "FIND_NUMERIC_SIZE4_20261116_N4_STARTNEG_R0_R0/public-01/stdout.bin",
+        "sha256": "334d4ca69ce50124ea915f1fe5d85b95409811e33d89d1cdaf1c93db19e96177",
+        "role": "original PyEmuera recorded output"
+      },
+      "public_3_0_0_argument_markers": [
+        "ARG N4_STARTNEG_R0_R0 SLOT=1 VALUE=0 COUNT=1 ORDER=1",
+        "ARG N4_STARTNEG_R0_R0 SLOT=2 VALUE=1 COUNT=2 ORDER=12",
+        "ARG N4_STARTNEG_R0_R0 SLOT=3 VALUE=-1 COUNT=3 ORDER=123",
+        "ARG N4_STARTNEG_R0_R0 SLOT=4 VALUE=4 COUNT=4 ORDER=1234",
+        "ARG N4_STARTNEG_R0_R0 SLOT=5 VALUE=1 COUNT=5 ORDER=12345"
+      ],
+      "diagnostic": "エラー内容：FINDELEMENT命令の第3引数(-1)は配列ZZFNARRの範囲外です",
+      "candidate_stdout_sha256": "73b9bcd167856bef10867836544d1bee7883d2e1b38f956f86654409619392aa",
+      "candidate_stderr_sha256": "360fe76b539d00d9d2d6f8ccd52304a2f4ece63d55330fc1057d0544888d33f1",
+      "candidate_returncode": 1,
+      "candidate_markers": [
+        "INIT N4_STARTNEG_R0_R0 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_STARTNEG_R0_R0",
+        "ARG N4_STARTNEG_R0_R0 SLOT=3 VALUE=-1 COUNT=1 ORDER=3",
+        "ARG N4_STARTNEG_R0_R0 SLOT=4 VALUE=4 COUNT=2 ORDER=34",
+        "ARG N4_STARTNEG_R0_R0 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_STARTNEG_R0_R0 SLOT=1 VALUE=0 COUNT=4 ORDER=3451"
+      ]
+    },
+    "FIND_NUMERIC_SIZE4_20261116_N4_STARTNEG_R1_R1": {
+      "requirement_scope": "REQ2494",
+      "axis": "STARTNEG",
+      "line": 21,
+      "statement": "FINDELEMENT ZZFNARR:ZZFNH1X1(),ZZFNH1X2(),ZZFNH1X3(),ZZFNH1X4(),ZZFNH1X5()",
+      "native_sha256": "85e3335de5bed96584114ce6e2585871a543b075dd76c843fba669782c70396e",
+      "original_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "formal_test_uses_default_config": true,
+      "native_markers": [
+        "INIT N4_STARTNEG_R1_R1 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_STARTNEG_R1_R1",
+        "ARG N4_STARTNEG_R1_R1 SLOT=3 VALUE=-1 COUNT=1 ORDER=3",
+        "ARG N4_STARTNEG_R1_R1 SLOT=4 VALUE=4 COUNT=2 ORDER=34",
+        "ARG N4_STARTNEG_R1_R1 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_STARTNEG_R1_R1 SLOT=1 VALUE=0 COUNT=4 ORDER=3451"
+      ],
+      "public_3_0_0_stdout": {
+        "file": "FIND_NUMERIC_SIZE4_20261116_N4_STARTNEG_R1_R1/public-01/stdout.bin",
+        "sha256": "2aec618ae90f9a623246ef7fbcd054810b26718c624f4591b90f91cf6cc0bbbd",
+        "role": "original PyEmuera recorded output"
+      },
+      "public_3_0_0_argument_markers": [
+        "ARG N4_STARTNEG_R1_R1 SLOT=1 VALUE=0 COUNT=1 ORDER=1",
+        "ARG N4_STARTNEG_R1_R1 SLOT=2 VALUE=1 COUNT=2 ORDER=12",
+        "ARG N4_STARTNEG_R1_R1 SLOT=3 VALUE=-1 COUNT=3 ORDER=123",
+        "ARG N4_STARTNEG_R1_R1 SLOT=4 VALUE=4 COUNT=4 ORDER=1234",
+        "ARG N4_STARTNEG_R1_R1 SLOT=5 VALUE=1 COUNT=5 ORDER=12345"
+      ],
+      "diagnostic": "エラー内容：FINDELEMENT命令の第3引数(-1)は配列ZZFNARRの範囲外です",
+      "candidate_stdout_sha256": "f5468205d0c1b788c930a28e10c7791a188a5b52d5742366130d9f045c25727c",
+      "candidate_stderr_sha256": "360fe76b539d00d9d2d6f8ccd52304a2f4ece63d55330fc1057d0544888d33f1",
+      "candidate_returncode": 1,
+      "candidate_markers": [
+        "INIT N4_STARTNEG_R1_R1 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_STARTNEG_R1_R1",
+        "ARG N4_STARTNEG_R1_R1 SLOT=3 VALUE=-1 COUNT=1 ORDER=3",
+        "ARG N4_STARTNEG_R1_R1 SLOT=4 VALUE=4 COUNT=2 ORDER=34",
+        "ARG N4_STARTNEG_R1_R1 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_STARTNEG_R1_R1 SLOT=1 VALUE=0 COUNT=4 ORDER=3451"
+      ]
+    },
+    "FIND_NUMERIC_SIZE4_20261116_N4_STARTNEG_R2_R2": {
+      "requirement_scope": "REQ1724",
+      "axis": "STARTNEG",
+      "line": 21,
+      "statement": "ZZFNOUT=FINDLASTELEMENT(ZZFNARR:ZZFNH2X1(),ZZFNH2X2(),ZZFNH2X3(),ZZFNH2X4(),ZZFNH2X5())",
+      "native_sha256": "d9ce236d9d4b8c9a87381b43cfd3dabe96c3a7a7991bb9db965c449d4449acf2",
+      "original_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "formal_test_uses_default_config": true,
+      "native_markers": [
+        "INIT N4_STARTNEG_R2_R2 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_STARTNEG_R2_R2",
+        "ARG N4_STARTNEG_R2_R2 SLOT=3 VALUE=-1 COUNT=1 ORDER=3",
+        "ARG N4_STARTNEG_R2_R2 SLOT=4 VALUE=4 COUNT=2 ORDER=34",
+        "ARG N4_STARTNEG_R2_R2 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_STARTNEG_R2_R2 SLOT=1 VALUE=0 COUNT=4 ORDER=3451"
+      ],
+      "public_3_0_0_stdout": {
+        "file": "FIND_NUMERIC_SIZE4_20261116_N4_STARTNEG_R2_R2/public-01/stdout.bin",
+        "sha256": "334822a7a756780ace5b0c97b38a400f41a007d75e7ca6e0576b95b05860a53f",
+        "role": "original PyEmuera recorded output"
+      },
+      "public_3_0_0_argument_markers": [
+        "ARG N4_STARTNEG_R2_R2 SLOT=1 VALUE=0 COUNT=1 ORDER=1",
+        "ARG N4_STARTNEG_R2_R2 SLOT=2 VALUE=1 COUNT=2 ORDER=12",
+        "ARG N4_STARTNEG_R2_R2 SLOT=3 VALUE=-1 COUNT=3 ORDER=123",
+        "ARG N4_STARTNEG_R2_R2 SLOT=4 VALUE=4 COUNT=4 ORDER=1234",
+        "ARG N4_STARTNEG_R2_R2 SLOT=5 VALUE=1 COUNT=5 ORDER=12345"
+      ],
+      "diagnostic": "エラー内容：FINDLASTELEMENT命令の第3引数(-1)は配列ZZFNARRの範囲外です",
+      "candidate_stdout_sha256": "4b6658d60ae55d4d00cffd7a289dc727ed7e51f7896c5ee09cb1cb645a8bb2db",
+      "candidate_stderr_sha256": "e10e1b6690135dcb3c5ddabf5f22c78e24e14451e39442cfa1233ed8a170c494",
+      "candidate_returncode": 1,
+      "candidate_markers": [
+        "INIT N4_STARTNEG_R2_R2 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_STARTNEG_R2_R2",
+        "ARG N4_STARTNEG_R2_R2 SLOT=3 VALUE=-1 COUNT=1 ORDER=3",
+        "ARG N4_STARTNEG_R2_R2 SLOT=4 VALUE=4 COUNT=2 ORDER=34",
+        "ARG N4_STARTNEG_R2_R2 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_STARTNEG_R2_R2 SLOT=1 VALUE=0 COUNT=4 ORDER=3451"
+      ]
+    },
+    "FIND_NUMERIC_SIZE4_20261116_N4_STARTNEG_R3_R3": {
+      "requirement_scope": "REQ2499",
+      "axis": "STARTNEG",
+      "line": 21,
+      "statement": "FINDLASTELEMENT ZZFNARR:ZZFNH3X1(),ZZFNH3X2(),ZZFNH3X3(),ZZFNH3X4(),ZZFNH3X5()",
+      "native_sha256": "599b0bc2c06ce438184c13e2ec5d033ac6325c67d03cd85dac49c2cc2fc4fef5",
+      "original_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "formal_test_uses_default_config": true,
+      "native_markers": [
+        "INIT N4_STARTNEG_R3_R3 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_STARTNEG_R3_R3",
+        "ARG N4_STARTNEG_R3_R3 SLOT=3 VALUE=-1 COUNT=1 ORDER=3",
+        "ARG N4_STARTNEG_R3_R3 SLOT=4 VALUE=4 COUNT=2 ORDER=34",
+        "ARG N4_STARTNEG_R3_R3 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_STARTNEG_R3_R3 SLOT=1 VALUE=0 COUNT=4 ORDER=3451"
+      ],
+      "public_3_0_0_stdout": {
+        "file": "FIND_NUMERIC_SIZE4_20261116_N4_STARTNEG_R3_R3/public-01/stdout.bin",
+        "sha256": "35225e243be63bcea465e032d21ce4c777daf313775184d6a971c3ba36262d31",
+        "role": "original PyEmuera recorded output"
+      },
+      "public_3_0_0_argument_markers": [
+        "ARG N4_STARTNEG_R3_R3 SLOT=1 VALUE=0 COUNT=1 ORDER=1",
+        "ARG N4_STARTNEG_R3_R3 SLOT=2 VALUE=1 COUNT=2 ORDER=12",
+        "ARG N4_STARTNEG_R3_R3 SLOT=3 VALUE=-1 COUNT=3 ORDER=123",
+        "ARG N4_STARTNEG_R3_R3 SLOT=4 VALUE=4 COUNT=4 ORDER=1234",
+        "ARG N4_STARTNEG_R3_R3 SLOT=5 VALUE=1 COUNT=5 ORDER=12345"
+      ],
+      "diagnostic": "エラー内容：FINDLASTELEMENT命令の第3引数(-1)は配列ZZFNARRの範囲外です",
+      "candidate_stdout_sha256": "fc5bff5e3e7528c9e27cf38910122a79b0f818f285db1732be53eb861aad0850",
+      "candidate_stderr_sha256": "e10e1b6690135dcb3c5ddabf5f22c78e24e14451e39442cfa1233ed8a170c494",
+      "candidate_returncode": 1,
+      "candidate_markers": [
+        "INIT N4_STARTNEG_R3_R3 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_STARTNEG_R3_R3",
+        "ARG N4_STARTNEG_R3_R3 SLOT=3 VALUE=-1 COUNT=1 ORDER=3",
+        "ARG N4_STARTNEG_R3_R3 SLOT=4 VALUE=4 COUNT=2 ORDER=34",
+        "ARG N4_STARTNEG_R3_R3 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_STARTNEG_R3_R3 SLOT=1 VALUE=0 COUNT=4 ORDER=3451"
+      ]
+    },
+    "FIND_NUMERIC_SIZE4_20261116_N4_END5_R0_R0": {
+      "requirement_scope": "REQ1719",
+      "axis": "END5",
+      "line": 21,
+      "statement": "ZZFNOUT=FINDELEMENT(ZZFNARR:ZZFNH0X1(),ZZFNH0X2(),ZZFNH0X3(),ZZFNH0X4(),ZZFNH0X5())",
+      "native_sha256": "247e85ab277d31997ed06e90a53b0a09130bdbb5e2727586fcf347246ab9de91",
+      "original_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "formal_test_uses_default_config": true,
+      "native_markers": [
+        "INIT N4_END5_R0_R0 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_END5_R0_R0",
+        "ARG N4_END5_R0_R0 SLOT=3 VALUE=0 COUNT=1 ORDER=3",
+        "ARG N4_END5_R0_R0 SLOT=4 VALUE=5 COUNT=2 ORDER=34",
+        "ARG N4_END5_R0_R0 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_END5_R0_R0 SLOT=1 VALUE=0 COUNT=4 ORDER=3451"
+      ],
+      "public_3_0_0_stdout": {
+        "file": "FIND_NUMERIC_SIZE4_20261116_N4_END5_R0_R0/public-01/stdout.bin",
+        "sha256": "9b23818cb1ff094f1b0578185b4aaf421c49c912d3f2510d9d3735985e3f1d15",
+        "role": "original PyEmuera recorded output"
+      },
+      "public_3_0_0_argument_markers": [
+        "ARG N4_END5_R0_R0 SLOT=1 VALUE=0 COUNT=1 ORDER=1",
+        "ARG N4_END5_R0_R0 SLOT=2 VALUE=1 COUNT=2 ORDER=12",
+        "ARG N4_END5_R0_R0 SLOT=3 VALUE=0 COUNT=3 ORDER=123",
+        "ARG N4_END5_R0_R0 SLOT=4 VALUE=5 COUNT=4 ORDER=1234",
+        "ARG N4_END5_R0_R0 SLOT=5 VALUE=1 COUNT=5 ORDER=12345"
+      ],
+      "diagnostic": "エラー内容：FINDELEMENT命令の第4引数(5)は配列ZZFNARRの範囲外です",
+      "candidate_stdout_sha256": "f89a4cb1bba60ee43c34a34e05b75e4a9aae7b53074912cb512bb686e76ee51c",
+      "candidate_stderr_sha256": "12659ba871ec502a0be51d420f8e59e820c861f2e14800414f15e3e3ff9acb62",
+      "candidate_returncode": 1,
+      "candidate_markers": [
+        "INIT N4_END5_R0_R0 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_END5_R0_R0",
+        "ARG N4_END5_R0_R0 SLOT=3 VALUE=0 COUNT=1 ORDER=3",
+        "ARG N4_END5_R0_R0 SLOT=4 VALUE=5 COUNT=2 ORDER=34",
+        "ARG N4_END5_R0_R0 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_END5_R0_R0 SLOT=1 VALUE=0 COUNT=4 ORDER=3451"
+      ]
+    },
+    "FIND_NUMERIC_SIZE4_20261116_N4_END5_R1_R1": {
+      "requirement_scope": "REQ2494",
+      "axis": "END5",
+      "line": 21,
+      "statement": "FINDELEMENT ZZFNARR:ZZFNH1X1(),ZZFNH1X2(),ZZFNH1X3(),ZZFNH1X4(),ZZFNH1X5()",
+      "native_sha256": "bde9053f33df2e1b8c0b1c0434e9f8b3c432fd9114e243c49a257cd02ff256c2",
+      "original_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "formal_test_uses_default_config": true,
+      "native_markers": [
+        "INIT N4_END5_R1_R1 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_END5_R1_R1",
+        "ARG N4_END5_R1_R1 SLOT=3 VALUE=0 COUNT=1 ORDER=3",
+        "ARG N4_END5_R1_R1 SLOT=4 VALUE=5 COUNT=2 ORDER=34",
+        "ARG N4_END5_R1_R1 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_END5_R1_R1 SLOT=1 VALUE=0 COUNT=4 ORDER=3451"
+      ],
+      "public_3_0_0_stdout": {
+        "file": "FIND_NUMERIC_SIZE4_20261116_N4_END5_R1_R1/public-01/stdout.bin",
+        "sha256": "e07503a37b270d40a6f07b6165a71b124a2c3bef3f3860411e4ff37d28370b2f",
+        "role": "original PyEmuera recorded output"
+      },
+      "public_3_0_0_argument_markers": [
+        "ARG N4_END5_R1_R1 SLOT=1 VALUE=0 COUNT=1 ORDER=1",
+        "ARG N4_END5_R1_R1 SLOT=2 VALUE=1 COUNT=2 ORDER=12",
+        "ARG N4_END5_R1_R1 SLOT=3 VALUE=0 COUNT=3 ORDER=123",
+        "ARG N4_END5_R1_R1 SLOT=4 VALUE=5 COUNT=4 ORDER=1234",
+        "ARG N4_END5_R1_R1 SLOT=5 VALUE=1 COUNT=5 ORDER=12345"
+      ],
+      "diagnostic": "エラー内容：FINDELEMENT命令の第4引数(5)は配列ZZFNARRの範囲外です",
+      "candidate_stdout_sha256": "f49069a14e514d03fa2c5881a69b06f335d13722c65fe03d645bcdff6f0bfb1c",
+      "candidate_stderr_sha256": "12659ba871ec502a0be51d420f8e59e820c861f2e14800414f15e3e3ff9acb62",
+      "candidate_returncode": 1,
+      "candidate_markers": [
+        "INIT N4_END5_R1_R1 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_END5_R1_R1",
+        "ARG N4_END5_R1_R1 SLOT=3 VALUE=0 COUNT=1 ORDER=3",
+        "ARG N4_END5_R1_R1 SLOT=4 VALUE=5 COUNT=2 ORDER=34",
+        "ARG N4_END5_R1_R1 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_END5_R1_R1 SLOT=1 VALUE=0 COUNT=4 ORDER=3451"
+      ]
+    },
+    "FIND_NUMERIC_SIZE4_20261116_N4_END5_R2_R2": {
+      "requirement_scope": "REQ1724",
+      "axis": "END5",
+      "line": 21,
+      "statement": "ZZFNOUT=FINDLASTELEMENT(ZZFNARR:ZZFNH2X1(),ZZFNH2X2(),ZZFNH2X3(),ZZFNH2X4(),ZZFNH2X5())",
+      "native_sha256": "8c83c2ba3844debd65df01fb6114a39162237036744bf4bdb18f7ee8c7889824",
+      "original_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "formal_test_uses_default_config": true,
+      "native_markers": [
+        "INIT N4_END5_R2_R2 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_END5_R2_R2",
+        "ARG N4_END5_R2_R2 SLOT=3 VALUE=0 COUNT=1 ORDER=3",
+        "ARG N4_END5_R2_R2 SLOT=4 VALUE=5 COUNT=2 ORDER=34",
+        "ARG N4_END5_R2_R2 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_END5_R2_R2 SLOT=1 VALUE=0 COUNT=4 ORDER=3451"
+      ],
+      "public_3_0_0_stdout": {
+        "file": "FIND_NUMERIC_SIZE4_20261116_N4_END5_R2_R2/public-01/stdout.bin",
+        "sha256": "de80c6b2196c9a2ed135ab13db1060741aa1bed9a47e869becbdccfd9de5c914",
+        "role": "original PyEmuera recorded output"
+      },
+      "public_3_0_0_argument_markers": [
+        "ARG N4_END5_R2_R2 SLOT=1 VALUE=0 COUNT=1 ORDER=1",
+        "ARG N4_END5_R2_R2 SLOT=2 VALUE=1 COUNT=2 ORDER=12",
+        "ARG N4_END5_R2_R2 SLOT=3 VALUE=0 COUNT=3 ORDER=123",
+        "ARG N4_END5_R2_R2 SLOT=4 VALUE=5 COUNT=4 ORDER=1234",
+        "ARG N4_END5_R2_R2 SLOT=5 VALUE=1 COUNT=5 ORDER=12345"
+      ],
+      "diagnostic": "エラー内容：FINDLASTELEMENT命令の第4引数(5)は配列ZZFNARRの範囲外です",
+      "candidate_stdout_sha256": "fcb25ce97501f90c04dc8d932ba76ffa781197c2f1f07dc97eed9151560da2aa",
+      "candidate_stderr_sha256": "250311c0713989a1aa133085bac1bd0d06b4086b8b72df1e9ce530528f27fcd3",
+      "candidate_returncode": 1,
+      "candidate_markers": [
+        "INIT N4_END5_R2_R2 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_END5_R2_R2",
+        "ARG N4_END5_R2_R2 SLOT=3 VALUE=0 COUNT=1 ORDER=3",
+        "ARG N4_END5_R2_R2 SLOT=4 VALUE=5 COUNT=2 ORDER=34",
+        "ARG N4_END5_R2_R2 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_END5_R2_R2 SLOT=1 VALUE=0 COUNT=4 ORDER=3451"
+      ]
+    },
+    "FIND_NUMERIC_SIZE4_20261116_N4_END5_R3_R3": {
+      "requirement_scope": "REQ2499",
+      "axis": "END5",
+      "line": 21,
+      "statement": "FINDLASTELEMENT ZZFNARR:ZZFNH3X1(),ZZFNH3X2(),ZZFNH3X3(),ZZFNH3X4(),ZZFNH3X5()",
+      "native_sha256": "67d31c35e5f774376368a0862dd1bef6777f76b834a5d03ada58c710948b1fd2",
+      "original_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "formal_test_uses_default_config": true,
+      "native_markers": [
+        "INIT N4_END5_R3_R3 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_END5_R3_R3",
+        "ARG N4_END5_R3_R3 SLOT=3 VALUE=0 COUNT=1 ORDER=3",
+        "ARG N4_END5_R3_R3 SLOT=4 VALUE=5 COUNT=2 ORDER=34",
+        "ARG N4_END5_R3_R3 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_END5_R3_R3 SLOT=1 VALUE=0 COUNT=4 ORDER=3451"
+      ],
+      "public_3_0_0_stdout": {
+        "file": "FIND_NUMERIC_SIZE4_20261116_N4_END5_R3_R3/public-01/stdout.bin",
+        "sha256": "7097eb8da9963fbe5ed476ff2a8ad24c73768a3f0ee926cb8d90fd9ebe697f58",
+        "role": "original PyEmuera recorded output"
+      },
+      "public_3_0_0_argument_markers": [
+        "ARG N4_END5_R3_R3 SLOT=1 VALUE=0 COUNT=1 ORDER=1",
+        "ARG N4_END5_R3_R3 SLOT=2 VALUE=1 COUNT=2 ORDER=12",
+        "ARG N4_END5_R3_R3 SLOT=3 VALUE=0 COUNT=3 ORDER=123",
+        "ARG N4_END5_R3_R3 SLOT=4 VALUE=5 COUNT=4 ORDER=1234",
+        "ARG N4_END5_R3_R3 SLOT=5 VALUE=1 COUNT=5 ORDER=12345"
+      ],
+      "diagnostic": "エラー内容：FINDLASTELEMENT命令の第4引数(5)は配列ZZFNARRの範囲外です",
+      "candidate_stdout_sha256": "b3a2d93089ecf9b0510398252307a782f3cb9ef62c25f8d71dc3895cf32789ae",
+      "candidate_stderr_sha256": "250311c0713989a1aa133085bac1bd0d06b4086b8b72df1e9ce530528f27fcd3",
+      "candidate_returncode": 1,
+      "candidate_markers": [
+        "INIT N4_END5_R3_R3 SIZE=4 DATA=1,2,1,0 REF0=1 R=777 R1=776 SK=1 OUT=888 SENT=999",
+        "BEFORE N4_END5_R3_R3",
+        "ARG N4_END5_R3_R3 SLOT=3 VALUE=0 COUNT=1 ORDER=3",
+        "ARG N4_END5_R3_R3 SLOT=4 VALUE=5 COUNT=2 ORDER=34",
+        "ARG N4_END5_R3_R3 SLOT=5 VALUE=1 COUNT=3 ORDER=345",
+        "ARG N4_END5_R3_R3 SLOT=1 VALUE=0 COUNT=4 ORDER=3451"
+      ]
+    }
+  }
+}

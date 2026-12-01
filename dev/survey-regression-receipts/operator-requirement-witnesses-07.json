@@ -1,0 +1,429 @@
+{
+  "scope": "The listed source forms only. Binary operators inside assignments do not witness compound assignment operators += or *=.",
+  "survey_sha256": "0cb00c78882f3a8b6496ce81fdb9deff775babb05ed7e6630297373704a5962c",
+  "product_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "candidate_replay_sha256": "8cb398b21b869cfbf2778a62d5991b4571da8ecd87a0e7e7c8b3fc56368c808c",
+  "formal_replay_links_sha256": "2fc7a4712fbe57af825a895a9972d34ca8e6a21e10482eb4d4871b11f315028f",
+  "cases": {
+    "OPCONT268_strcmp-ge": {
+      "requirement_ids": [
+        "REQ2950",
+        "REQ2951"
+      ],
+      "observed_condition": "string_comparison_results_and_helper_order",
+      "source_statements": {
+        "211": "C=ZZSL()>=ZZSR()",
+        "215": "C=ZZSL()>=\"ab\""
+      },
+      "original_failed_observer": "OPCONT262_strcmp-ge",
+      "input_sha256": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/REVIEW.ERB": "43ac1896429d9d7c9b5d84273f5ea153f504ec1a3881084f714a954362388069",
+        "ERB/REVIEW.ERH": "4561155315b212c08dbae23d7440bd6884c156bd86e61ae473dd16d09bdfd28a"
+      },
+      "native_trace": [
+        "C262 10 BEFORE",
+        "C262 10 EQ C=0 A=2 B=12",
+        "C262 10 C=1",
+        "C262 10 A=3 B=121",
+        "C262 10 D0=6",
+        "C262 10 D1=99",
+        "C262 10 S=[]",
+        "C262 10 DONE"
+      ],
+      "candidate_trace": [
+        "C262 10 BEFORE",
+        "C262 10 EQ C=0 A=2 B=12",
+        "C262 10 C=1",
+        "C262 10 A=3 B=121",
+        "C262 10 D0=6",
+        "C262 10 D1=99",
+        "C262 10 S=[]",
+        "C262 10 DONE"
+      ],
+      "native_stop_line": null,
+      "recorded_comparison_member": "evidence/opcont268-historical/index.json",
+      "recorded_comparison_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+      "formal_regression": {
+        "original": "OPCONT262_strcmp-ge",
+        "fixture_inputs": {
+          "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "ERB/REVIEW.ERB": "43ac1896429d9d7c9b5d84273f5ea153f504ec1a3881084f714a954362388069",
+          "ERB/REVIEW.ERH": "4561155315b212c08dbae23d7440bd6884c156bd86e61ae473dd16d09bdfd28a"
+        },
+        "formal_results": {
+          "Windows": {
+            "test_survey_observed_boundaries.ObservedBoundaries.test_native_markers_values_and_stops": {
+              "outcome": "PASS"
+            }
+          },
+          "Linux": {
+            "test_survey_observed_boundaries.ObservedBoundaries.test_native_markers_values_and_stops": {
+              "outcome": "PASS"
+            }
+          }
+        },
+        "fixture_condition": {
+          "manifest": "tests/fixtures/survey-observed-boundaries/manifest.json",
+          "manifest_sha256": "909aec474f3da22cb30494c4d1acccb3fd6c4f0dc79e44b7faa2e792efbcfd8d",
+          "pointer": "/cases/268",
+          "condition_sha256": "c7716bdeff52db4cd9ef534787e341bd50c6228b53d1c38193d185838ed20042"
+        },
+        "implementation_or_replay_commit": "852fb54cdcb5193cca49cdf78fa8bf02c61875a4"
+      }
+    },
+    "OPCONT268_strcmp-le": {
+      "requirement_ids": [
+        "REQ2954",
+        "REQ2955"
+      ],
+      "observed_condition": "string_comparison_results_and_helper_order",
+      "source_statements": {
+        "234": "C=ZZSL()<=ZZSR()",
+        "238": "C=ZZSL()<=\"ab\""
+      },
+      "original_failed_observer": "OPCONT262_strcmp-le",
+      "input_sha256": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/REVIEW.ERB": "43ac1896429d9d7c9b5d84273f5ea153f504ec1a3881084f714a954362388069",
+        "ERB/REVIEW.ERH": "4561155315b212c08dbae23d7440bd6884c156bd86e61ae473dd16d09bdfd28a"
+      },
+      "native_trace": [
+        "C262 11 BEFORE",
+        "C262 11 EQ C=0 A=2 B=12",
+        "C262 11 C=1",
+        "C262 11 A=3 B=121",
+        "C262 11 D0=6",
+        "C262 11 D1=99",
+        "C262 11 S=[]",
+        "C262 11 DONE"
+      ],
+      "candidate_trace": [
+        "C262 11 BEFORE",
+        "C262 11 EQ C=0 A=2 B=12",
+        "C262 11 C=1",
+        "C262 11 A=3 B=121",
+        "C262 11 D0=6",
+        "C262 11 D1=99",
+        "C262 11 S=[]",
+        "C262 11 DONE"
+      ],
+      "native_stop_line": null,
+      "recorded_comparison_member": "evidence/opcont268-historical/index.json",
+      "recorded_comparison_sha256": "a76d91f71854a813b4917fa8cd9dffb3f1f4bb852e3e61c7159a089b65875f1f",
+      "formal_regression": {
+        "original": "OPCONT262_strcmp-le",
+        "fixture_inputs": {
+          "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "ERB/REVIEW.ERB": "43ac1896429d9d7c9b5d84273f5ea153f504ec1a3881084f714a954362388069",
+          "ERB/REVIEW.ERH": "4561155315b212c08dbae23d7440bd6884c156bd86e61ae473dd16d09bdfd28a"
+        },
+        "formal_results": {
+          "Windows": {
+            "test_survey_observed_boundaries.ObservedBoundaries.test_native_markers_values_and_stops": {
+              "outcome": "PASS"
+            }
+          },
+          "Linux": {
+            "test_survey_observed_boundaries.ObservedBoundaries.test_native_markers_values_and_stops": {
+              "outcome": "PASS"
+            }
+          }
+        },
+        "fixture_condition": {
+          "manifest": "tests/fixtures/survey-observed-boundaries/manifest.json",
+          "manifest_sha256": "909aec474f3da22cb30494c4d1acccb3fd6c4f0dc79e44b7faa2e792efbcfd8d",
+          "pointer": "/cases/269",
+          "condition_sha256": "31e35e1569694517411a43954fe71a72277e4909c9b7a63d0cc413168fd96cec"
+        },
+        "implementation_or_replay_commit": "852fb54cdcb5193cca49cdf78fa8bf02c61875a4"
+      }
+    },
+    "OPRETRY267_repeat-str-int-10000": {
+      "requirement_ids": [
+        "REQ2927"
+      ],
+      "observed_condition": "str_int_repeat_limit_after_both_operands",
+      "source_statements": {
+        "13": "F=10000",
+        "14": "LOCALS '= ZZSL()*ZZR()"
+      },
+      "original_failed_observer": "OPISOLATED263_repeat-str-int-10000",
+      "input_sha256": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/REVIEW.ERB": "54783bc41420a71ae27fe5dcc4c89ccca63ae2b7ef19da3ae554bf3b7a448a8e",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+      },
+      "native_trace": [
+        "REVIEW BEFORE repeat-str-int-10000",
+        "EVENT STRLEFT A=1 B=1",
+        "EVENT RIGHT A=2 B=12"
+      ],
+      "candidate_trace": [
+        "REVIEW BEFORE repeat-str-int-10000",
+        "EVENT STRLEFT A=1 B=1",
+        "EVENT RIGHT A=2 B=12"
+      ],
+      "native_stop_line": 14,
+      "recorded_comparison_member": "evidence/opretry267-historical/index.json",
+      "recorded_comparison_sha256": "a22960dc37cebb338ad7ec3df256429ae347fa953981b67464050b6250b8e78b",
+      "formal_regression": {
+        "original": "OPISOLATED263_repeat-str-int-10000",
+        "fixture_inputs": {
+          "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "ERB/REVIEW.ERB": "54783bc41420a71ae27fe5dcc4c89ccca63ae2b7ef19da3ae554bf3b7a448a8e",
+          "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+        },
+        "formal_results": {
+          "Windows": {
+            "test_survey_string_repeat.StringRepeat.test_native_routes": {
+              "outcome": "PASS"
+            }
+          },
+          "Linux": {
+            "test_survey_string_repeat.StringRepeat.test_native_routes": {
+              "outcome": "PASS"
+            }
+          }
+        },
+        "fixture_condition": {
+          "manifest": "tests/fixtures/survey-string-repeat/manifest.json",
+          "manifest_sha256": "caf0464dc02576361e3a79843353314915e5192cff5223807cf138f254d44bcb",
+          "pointer": "/cases/3",
+          "condition_sha256": "289ca44901a5ed1104c98a59717484605ea409353bdde2748da0c7196dc9a1c6"
+        },
+        "implementation_or_replay_commit": "a463e7afeafdef30987c09163965476ae79d5c81"
+      }
+    },
+    "OPRETRY267_repeat-int-str-2": {
+      "requirement_ids": [
+        "REQ2924",
+        "REQ2926",
+        "REQ2927"
+      ],
+      "observed_condition": "int_str_repeat_result_and_operand_order",
+      "source_statements": {
+        "13": "F=2",
+        "14": "LOCALS '= ZZR()*ZZSL()"
+      },
+      "original_failed_observer": "OPISOLATED263_repeat-int-str-2",
+      "input_sha256": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/REVIEW.ERB": "6e04bfd109fa3646b51b5a6f19a223124072b50f86d82931871dfa3f8aee1b53",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+      },
+      "native_trace": [
+        "REVIEW BEFORE repeat-int-str-2",
+        "EVENT RIGHT A=1 B=2",
+        "EVENT STRLEFT A=2 B=21",
+        "REVIEW AFTER C=4 A=2 B=21 D0=6 D1=99 SLEN=4",
+        "REVIEW DONE repeat-int-str-2"
+      ],
+      "candidate_trace": [
+        "REVIEW BEFORE repeat-int-str-2",
+        "EVENT RIGHT A=1 B=2",
+        "EVENT STRLEFT A=2 B=21",
+        "REVIEW AFTER C=4 A=2 B=21 D0=6 D1=99 SLEN=4",
+        "REVIEW DONE repeat-int-str-2"
+      ],
+      "native_stop_line": null,
+      "recorded_comparison_member": "evidence/opretry267-historical/index.json",
+      "recorded_comparison_sha256": "a22960dc37cebb338ad7ec3df256429ae347fa953981b67464050b6250b8e78b",
+      "formal_regression": {
+        "original": "OPISOLATED263_repeat-int-str-2",
+        "fixture_inputs": {
+          "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "ERB/REVIEW.ERB": "6e04bfd109fa3646b51b5a6f19a223124072b50f86d82931871dfa3f8aee1b53",
+          "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+        },
+        "formal_results": {
+          "Windows": {
+            "test_survey_string_repeat.StringRepeat.test_native_routes": {
+              "outcome": "PASS"
+            }
+          },
+          "Linux": {
+            "test_survey_string_repeat.StringRepeat.test_native_routes": {
+              "outcome": "PASS"
+            }
+          }
+        },
+        "fixture_condition": {
+          "manifest": "tests/fixtures/survey-string-repeat/manifest.json",
+          "manifest_sha256": "caf0464dc02576361e3a79843353314915e5192cff5223807cf138f254d44bcb",
+          "pointer": "/cases/2",
+          "condition_sha256": "30a464b01017d2e5cd320adb54654dde85abdaa4336a174fb81b7d2f3d6a3b35"
+        },
+        "implementation_or_replay_commit": "a463e7afeafdef30987c09163965476ae79d5c81"
+      }
+    },
+    "OPRETRY267_repeat-empty-10000": {
+      "requirement_ids": [
+        "REQ2927"
+      ],
+      "observed_condition": "empty_str_repeat_limit_after_both_operands",
+      "source_statements": {
+        "13": "LOCALS '= \"\"",
+        "15": "F=10000",
+        "16": "LOCALS '= ZZSL()*ZZR()"
+      },
+      "original_failed_observer": "OPISOLATED263_repeat-empty-10000",
+      "input_sha256": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/REVIEW.ERB": "86827320c2872a27569de8c71e9671d97ab327cdde2a83a1fd56ce2c0b671c0e",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+      },
+      "native_trace": [
+        "REVIEW BEFORE repeat-empty-10000",
+        "EVENT STRLEFT A=1 B=1",
+        "EVENT RIGHT A=2 B=12"
+      ],
+      "candidate_trace": [
+        "REVIEW BEFORE repeat-empty-10000",
+        "EVENT STRLEFT A=1 B=1",
+        "EVENT RIGHT A=2 B=12"
+      ],
+      "native_stop_line": 16,
+      "recorded_comparison_member": "evidence/opretry267-historical/index.json",
+      "recorded_comparison_sha256": "a22960dc37cebb338ad7ec3df256429ae347fa953981b67464050b6250b8e78b",
+      "formal_regression": {
+        "original": "OPISOLATED263_repeat-empty-10000",
+        "fixture_inputs": {
+          "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "ERB/REVIEW.ERB": "86827320c2872a27569de8c71e9671d97ab327cdde2a83a1fd56ce2c0b671c0e",
+          "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+        },
+        "formal_results": {
+          "Windows": {
+            "test_survey_string_repeat.StringRepeat.test_native_routes": {
+              "outcome": "PASS"
+            }
+          },
+          "Linux": {
+            "test_survey_string_repeat.StringRepeat.test_native_routes": {
+              "outcome": "PASS"
+            }
+          }
+        },
+        "fixture_condition": {
+          "manifest": "tests/fixtures/survey-string-repeat/manifest.json",
+          "manifest_sha256": "caf0464dc02576361e3a79843353314915e5192cff5223807cf138f254d44bcb",
+          "pointer": "/cases/1",
+          "condition_sha256": "654353924d0d3100a22ff64d2f591cc00773ee9e62df0ca1cf2a7088919c3be8"
+        },
+        "implementation_or_replay_commit": "a463e7afeafdef30987c09163965476ae79d5c81"
+      }
+    },
+    "OPRETRY267_concat-public-limit": {
+      "requirement_ids": [
+        "REQ2918",
+        "REQ2919"
+      ],
+      "observed_condition": "long_string_concatenation_and_length",
+      "source_statements": {
+        "17": "LOCALS '= LOCALS+LOCALS",
+        "18": "C=STRLENSU(LOCALS)"
+      },
+      "original_failed_observer": "OPISOLATED263_concat-public-limit",
+      "input_sha256": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/REVIEW.ERB": "18b85a74788ebc792daf91113c4c400338687d09235f8ca9be326202137e7d5b",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+      },
+      "native_trace": [
+        "REVIEW BEFORE concat-public-limit",
+        "REVIEW AFTER C=10000002 A=0 B=0 D0=6 D1=99 SLEN=10000002",
+        "REVIEW DONE concat-public-limit"
+      ],
+      "candidate_trace": [
+        "REVIEW BEFORE concat-public-limit",
+        "REVIEW AFTER C=10000002 A=0 B=0 D0=6 D1=99 SLEN=10000002",
+        "REVIEW DONE concat-public-limit"
+      ],
+      "native_stop_line": null,
+      "recorded_comparison_member": "evidence/opretry267-historical/index.json",
+      "recorded_comparison_sha256": "a22960dc37cebb338ad7ec3df256429ae347fa953981b67464050b6250b8e78b",
+      "formal_regression": {
+        "original": "OPISOLATED263_concat-public-limit",
+        "fixture_inputs": {
+          "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "ERB/REVIEW.ERB": "18b85a74788ebc792daf91113c4c400338687d09235f8ca9be326202137e7d5b",
+          "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+        },
+        "formal_results": {
+          "Windows": {
+            "test_survey_observed_boundaries.ObservedBoundaries.test_native_markers_values_and_stops": {
+              "outcome": "PASS"
+            }
+          },
+          "Linux": {
+            "test_survey_observed_boundaries.ObservedBoundaries.test_native_markers_values_and_stops": {
+              "outcome": "PASS"
+            }
+          }
+        },
+        "fixture_condition": {
+          "manifest": "tests/fixtures/survey-observed-boundaries/manifest.json",
+          "manifest_sha256": "909aec474f3da22cb30494c4d1acccb3fd6c4f0dc79e44b7faa2e792efbcfd8d",
+          "pointer": "/cases/304",
+          "condition_sha256": "0a53964e51ec5b14c68c004b6f745fba2e891b403dc029a371c4c305ffe207e9"
+        },
+        "implementation_or_replay_commit": "852fb54cdcb5193cca49cdf78fa8bf02c61875a4"
+      }
+    },
+    "OPRETRY267_ternary-mixed-reached": {
+      "requirement_ids": [
+        "REQ3016",
+        "REQ3019",
+        "REQ3020",
+        "REQ3023"
+      ],
+      "observed_condition": "mixed_ternary_branch_type_rejection",
+      "source_statements": {
+        "13": "C=1?2#\"x\""
+      },
+      "original_failed_observer": "OPISOLATED263_ternary-mixed-reached",
+      "input_sha256": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/REVIEW.ERB": "1ec50af948f83821b5ec96375cff5e66dfdb77f680aa374821e31e9942ea67b3",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+      },
+      "native_trace": [
+        "REVIEW BEFORE ternary-mixed-reached"
+      ],
+      "candidate_trace": [
+        "REVIEW BEFORE ternary-mixed-reached"
+      ],
+      "native_stop_line": 13,
+      "recorded_comparison_member": "evidence/opretry267-historical/index.json",
+      "recorded_comparison_sha256": "a22960dc37cebb338ad7ec3df256429ae347fa953981b67464050b6250b8e78b",
+      "formal_regression": {
+        "original": "OPISOLATED263_ternary-mixed-reached",
+        "fixture_inputs": {
+          "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "ERB/REVIEW.ERB": "1ec50af948f83821b5ec96375cff5e66dfdb77f680aa374821e31e9942ea67b3",
+          "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+        },
+        "formal_results": {
+          "Windows": {
+            "test_survey_mixed_operators.MixedOperators.test_reached_and_uncalled": {
+              "outcome": "PASS"
+            }
+          },
+          "Linux": {
+            "test_survey_mixed_operators.MixedOperators.test_reached_and_uncalled": {
+              "outcome": "PASS"
+            }
+          }
+        },
+        "fixture_condition": {
+          "manifest": "tests/fixtures/survey-mixed-operators/manifest.json",
+          "manifest_sha256": "4fa17812b6fa530b000cdfccd2589f29945879f2b50a9299fa617e176bcf22e0",
+          "pointer": "/cases/1",
+          "condition_sha256": "2d08d82a9a68c92dabac1928b3d49523f9ce5ba983acdaaeaf00d9c2b2b91ffd"
+        },
+        "implementation_or_replay_commit": "d8ff0ba5cd536484f918f9ceeabbec717bcbd7ac"
+      }
+    }
+  }
+}

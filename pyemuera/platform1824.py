@@ -8,7 +8,9 @@ No hooks, background polling, event collection, or recording of inactive keys.
 
 import os
 from .expr import integer, evaluate
-from .errors import EraError
+from .config1824 import BY_NAME
+from .errors import EraError, Unsupported
+from .html1824 import shape_tag, write_display_element
 
 
 def unavailable(what):
@@ -75,6 +77,20 @@ def host(vm):
 
 
 def function(vm, name, nodes):
+    if name in _CLI_GRAPHICS:
+        from .expression_arguments import restructure_runtime
+
+        return graphics_boundary(vm, name, restructure_runtime(vm, nodes, name))
+    if name == 'CBGREMOVERANGE':
+        from .expression_arguments import restructure_runtime
+
+        for node in restructure_runtime(vm, nodes, name):
+            integer(evaluate(node, vm))
+        # Native CBG_ClearRange only removes layers that already exist.
+        # The CLI has no background layers, so the call returns 1 after evaluation.
+        return 1
+    if name in ('MOUSEX', 'MOUSEY'):
+        raise Unsupported(f'{name} requires the Emuera GUI viewport')
     h = host(vm)
     if name == 'ISACTIVE':
         return int(h.active())
@@ -93,6 +109,221 @@ def function(vm, name, nodes):
     current = (value & 1) + 1
     vm.key_toggles[key] = current
     return int(value < 0 and (name == 'GETKEY' or previous != current))
+
+
+_GRAPHICS_DESTINATION_FIRST = frozenset({
+    'CBGSETBMAPG', 'CBGSETG', 'GCLEAR', 'GCREATE', 'GCREATED', 'GCREATEFROMFILE',
+    'GDISPOSE', 'GDRAWG', 'GDRAWGWITHMASK',
+    'GDRAWSPRITE', 'GFILLRECTANGLE', 'GGETCOLOR', 'GHEIGHT', 'GLOAD',
+    'GSAVE', 'GSETBRUSH', 'GSETCOLOR', 'GSETFONT', 'GSETPEN', 'GWIDTH',
+})
+_CLI_GRAPHICS = frozenset({
+    'CBGSETBUTTONSPRITE', 'GCLEAR', 'GCREATE', 'GCREATED', 'GCREATEFROMFILE',
+    'GDISPOSE', 'GGETCOLOR', 'GHEIGHT', 'GLOAD', 'GSAVE', 'GSETCOLOR',
+    'GWIDTH', 'SETANIMETIMER',
+})
+# These methods check the destination before executing any drawing steps.
+_UNCREATED_BITMAP_ZERO = frozenset({
+    'CBGSETBMAPG', 'CBGSETG', 'GCLEAR', 'GCREATED', 'GDISPOSE', 'GDRAWG', 'GDRAWGWITHMASK',
+    'GDRAWSPRITE', 'GFILLRECTANGLE', 'GHEIGHT', 'GSAVE', 'GSETBRUSH',
+    'GSETCOLOR', 'GSETFONT', 'GSETPEN', 'GWIDTH',
+})
+_SPRITE_EMPTY_NAME = frozenset({'SPRITECREATE', 'SPRITEANIMECREATE', 'SPRITEANIMEADDFRAME'})
+
+
+def _check_drawing_interface(vm, name):
+    alias, canonical, _, default = BY_NAME['TextDrawingMode']
+    mode = vm.data.config.get(canonical, vm.data.config.get(alias, default))
+    if mode == 'WINAPI':
+        raise EraError(
+            f'{name}関数:描画オプションがWINAPIの時には使用できません',
+            code='E_ARGUMENT',
+        )
+
+
+def _read_coordinate(vm, name, nodes, index, *, nonzero=False):
+    value = integer(evaluate(nodes[index], vm))
+    if not -(1 << 31) <= value < (1 << 31) or (nonzero and value == 0):
+        raise EraError(
+            f'{name}関数:第{index + 1}引数に不適切な値({value})が指定されました',
+            code='E_ARGUMENT',
+        )
+    return value
+
+
+def read_graphics_position(vm, name, nodes, start, *, depth=False):
+    """Read Point in source order, followed by a nonzero depth when present."""
+    x = _read_coordinate(vm, name, nodes, start)
+    y = _read_coordinate(vm, name, nodes, start + 1)
+    if depth:
+        _read_coordinate(vm, name, nodes, start + 2, nonzero=True)
+    return x, y
+
+
+def _read_graphics_id(vm, name, node):
+    target = integer(evaluate(node, vm))
+    if target < 0:
+        raise EraError(
+            f'{name}関数:GraphicsIDに負の値({target})が指定されました',
+            code='E_ARGUMENT',
+        )
+    if target > 0x7FFFFFFF:
+        raise EraError(
+            f'{name}関数:GraphicsIDの値({target})が大きすぎます',
+            code='E_ARGUMENT',
+        )
+    return target
+
+
+def _read_bitmap_size(vm, name, nodes):
+    width, height = read_graphics_position(vm, name, nodes, 1)
+    for dimension, extent in (('Width', width), ('Height', height)):
+        if extent <= 0:
+            raise EraError(f'{name}関数:Graphicsの{dimension}に0以下の値({extent})が指定されました',
+                           code='E_ARGUMENT')
+        if extent > 8192:
+            raise EraError(f'{name}関数:Graphicsの{dimension}に8192以上の値({extent})が指定されました',
+                           code='E_ARGUMENT')
+    return width, height
+
+
+def _register_animation(vm, name, nodes, sprite_name):
+    from .resources1824 import register_animation
+
+    width, height = _read_bitmap_size(vm, name, nodes)
+    register_animation(vm, sprite_name, width, height)
+    return 1
+
+
+def _read_graphics_color(vm, name, node):
+    color = integer(evaluate(node, vm))
+    if not 0 <= color <= 0xFFFFFFFF:
+        raise EraError(
+            f'{name}関数:ColorARGB引数に不適切な値(0x{color & 0xFFFFFFFFFFFFFFFF:08X})が指定されました',
+            code='E_ARGUMENT',
+        )
+    return color
+
+
+def _bitmap_pixel(vm, name, nodes, bitmaps, image_id):
+    writing = name == 'GSETCOLOR'
+    color = _read_graphics_color(vm, name, nodes[1]) if writing else None
+    x, y = read_graphics_position(vm, name, nodes, 2 if writing else 1)
+    # These operands can dispose or replace the same numbered bitmap.
+    bitmap = bitmaps.get(image_id)
+    if bitmap is None or not 0 <= x < bitmap.width or y >= bitmap.height:
+        return 0 if writing else -1
+    if y < 0:
+        # v24 checks X twice, so a negative Y reaches the pixel accessor.
+        raise EraError('Bitmap pixel Y coordinate is out of range', code='E_INTERNAL')
+    if writing:
+        bitmap.set_color(x, y, color)
+        return 1
+    return bitmap.color(x, y)
+
+
+def graphics_boundary(vm, name, nodes):
+    if name in _SPRITE_EMPTY_NAME:
+        _check_drawing_interface(vm, name)
+        sprite_name = evaluate(nodes[0], vm)
+        if sprite_name == '':
+            return 0
+        from .resources1824 import sprite_exists, validate_animation_target
+
+        if name == 'SPRITEANIMEADDFRAME':
+            validate_animation_target(vm, sprite_name)
+            _read_graphics_id(vm, name, nodes[1])
+        elif sprite_exists(vm, sprite_name):
+            return 0
+        elif name == 'SPRITEANIMECREATE':
+            return _register_animation(vm, name, nodes, sprite_name)
+        else:
+            _read_graphics_id(vm, name, nodes[1])
+        return 0
+    elif name in _GRAPHICS_DESTINATION_FIRST:
+        from .graphics_memory import Bitmap, bitmap_slots
+
+        _check_drawing_interface(vm, name)
+        image_id = _read_graphics_id(vm, name, nodes[0])
+        bitmaps = bitmap_slots(vm)
+        if name == 'GCREATE':
+            if image_id in bitmaps:
+                return 0
+            width, height = _read_bitmap_size(vm, name, nodes)
+            bitmaps[image_id] = Bitmap(width, height)
+            return 1
+        if name == 'GCLEAR':
+            color = _read_graphics_color(vm, name, nodes[1])
+            bitmap = bitmaps.get(image_id)
+            if bitmap is None:
+                return 0
+            bitmap.clear(color)
+            return 1
+        bitmap = bitmaps.get(image_id)
+        if bitmap is None and name in _UNCREATED_BITMAP_ZERO:
+            return 0
+        if name in ('GGETCOLOR', 'GSETCOLOR'):
+            if bitmap is None:
+                return -1
+            return _bitmap_pixel(vm, name, nodes, bitmaps, image_id)
+        if name == 'GCREATED':
+            return 1
+        if name == 'GWIDTH':
+            return bitmap.width
+        if name == 'GHEIGHT':
+            return bitmap.height
+        if name == 'GDISPOSE':
+            del bitmaps[image_id]
+            return 1
+        if name in ('GCREATEFROMFILE', 'GLOAD') and bitmap is not None:
+            return 0
+        if name == 'GCREATEFROMFILE':
+            from .graphics_file import load_resource
+
+            loaded = load_resource(vm, evaluate(nodes[1], vm))
+            if loaded is None:
+                return 0
+            bitmaps[image_id] = loaded
+            return 1
+        if name in ('GLOAD', 'GSAVE'):
+            from .graphics_file import load_slot, save_bitmap
+
+            slot = integer(evaluate(nodes[1], vm))
+            if not 0 <= slot <= 0x7FFFFFFF:
+                return 0
+            if name == 'GSAVE':
+                return save_bitmap(vm, slot, bitmaps.get(image_id))
+            loaded = load_slot(vm, slot)
+            if loaded is None:
+                return 0
+            bitmaps[image_id] = loaded
+            return 1
+    elif name == 'CBGSETBUTTONSPRITE':
+        _check_drawing_interface(vm, name)
+        if not 0 <= integer(evaluate(nodes[0], vm)) <= 0xFFFFFF:
+            return 0
+        # The sprite lookups do not gate any remaining operand, including
+        # when either sprite is absent.
+        evaluate(nodes[1], vm)
+        evaluate(nodes[2], vm)
+        read_graphics_position(vm, name, nodes, 3, depth=True)
+        if len(nodes) == 7:
+            evaluate(nodes[6], vm)
+        # Native always accepts the layer, even when both sprite lookups miss.
+        # The resulting layer is used by the GUI for painting and hit testing.
+        return 1
+    elif name == 'SETANIMETIMER':
+        # SetAnimeTimerMethod reads the operand before checking the range
+        # and calling the GUI's redraw timer.
+        interval = integer(evaluate(nodes[0], vm))
+        if not -(1 << 31) <= interval <= (1 << 15) - 1:
+            raise EraError(
+                f'{name}関数:第1引数に不適切な値({interval})が指定されました',
+                code='E_ARGUMENT',
+            )
+        # The Native timer only refreshes the window during an untimed input wait.
+        return 1
+    raise Unsupported(f'{name} requires the Emuera graphics host')
 
 
 def execute(vm, spec, arg):
@@ -124,7 +355,7 @@ def execute(vm, spec, arg):
         con.shape_remainder = (con.line_count, remainder)
         con.warning(
             'print-space-cells',
-            'PRINT_SPACE is quantized to logical cells (100 units = 2 cells); pixel positioning/shape HTML is not reproduced.',
+            'PRINT_SPACE is quantized to logical cells (100 units = 2 cells); pixel positioning is not reproduced.',
         )
         con.display_elements.append(
             {
@@ -135,7 +366,8 @@ def execute(vm, spec, arg):
                 'pixel_rendered': False,
             }
         )
-        con.write(' ' * cells, log_text="<shape type='space' param='" + str(n) + "'>")
+        tag = shape_tag(vm, 'space', [n])
+        write_display_element(con, ' ' * cells, tag)
         return True
     if name == 'CLEARTEXTBOX':
         if arg.strip():

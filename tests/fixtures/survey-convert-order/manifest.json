@@ -1,0 +1,71 @@
+{
+  "cases": [
+    {
+      "case_id": "COVCONVERT02",
+      "fixture_sha256": "44cffb8e817675bbad25c5fcac4ec50671d9653de7ea227ced049858ac7fcc60",
+      "native_source_sha256": "11478f79d086562bf32e08fbe6fd42a6db6f802d550ca3b2f9aa863cff418a26",
+      "lines": [
+        "BEFORE",
+        "BASE_EVAL"
+      ],
+      "diagnostic": "CONVERT関数の第２引数は2, 8, 10, 16のいずれかでなければなりません",
+      "error_line": 3
+    },
+    {
+      "case_id": "COVCONVERT03",
+      "fixture_sha256": "65851c9699aca28585be83cc6aa57a1ed5a2366246e05b15bf6061ac8e1cd6c1",
+      "native_source_sha256": "71e2ad661bdbf02c7ff3208969d2a3817551fbb33a4af1d252caebe15e66d323",
+      "lines": [
+        "BEFORE",
+        "BASE_EVAL",
+        "VALUE_EVAL",
+        "RESULT=a"
+      ],
+      "diagnostic": null,
+      "error_line": null
+    },
+    {
+      "case_id": "COVCONVERT04",
+      "fixture_sha256": "8ae4d0a6768edf99b66f5ddda26b819f3bd73c0c77cbce1f82f526cf00120250",
+      "native_source_sha256": "9406f0b869c95092a0f7219c2651205fada6f33767998e23535e8c1585f21e3b",
+      "lines": [
+        "RESULT=a,ORDER=21"
+      ],
+      "diagnostic": null,
+      "error_line": null
+    },
+    {
+      "case_id": "COVCONVERTCMD01",
+      "fixture_sha256": "ff052675b66a9fddea5f0b2fb46feb3a2d8ee64d6737da927c996458950faabe",
+      "native_source_sha256": "9406f0b869c95092a0f7219c2651205fada6f33767998e23535e8c1585f21e3b",
+      "lines": [
+        "RESULT=a,ORDER=21"
+      ],
+      "diagnostic": null,
+      "error_line": null
+    },
+    {
+      "case_id": "COVCONVERTCMD02",
+      "fixture_sha256": "8d6b0677d3d242d9ed82b9c1742b04fae0e02ad2e525c94fb9bfaa560a4e26c0",
+      "native_source_sha256": "e92006140d8fbd677bd55cb0ce044bdc2a7af5bc23204493bfb886bc17d1513e",
+      "lines": [
+        "BEFORE",
+        "BASE_EVAL"
+      ],
+      "diagnostic": "CONVERT関数の第２引数は2, 8, 10, 16のいずれかでなければなりません",
+      "error_line": 3
+    },
+    {
+      "case_id": "COVCONVERT01",
+      "fixture_sha256": "3bff0066dfa6bd8ab8216507fb9787c34727f32f3857f72c4f0e1448f236dcda",
+      "native_source_sha256": "572d1c73af2429d3835c1d2f5dd4ded7a560b27ce9d2079ba29a62d3a5e604cf",
+      "lines": [
+        "BEGIN",
+        "POS=1a",
+        "NEG=ffffffffffffffff"
+      ],
+      "diagnostic": null,
+      "error_line": null
+    }
+  ]
+}

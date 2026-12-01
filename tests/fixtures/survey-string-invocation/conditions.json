@@ -1,0 +1,606 @@
+[
+  {
+    "marker": "STR0",
+    "function": "SUBSTRING",
+    "context": "EXPR",
+    "arguments": [
+      "abc"
+    ]
+  },
+  {
+    "marker": "STR1",
+    "function": "SUBSTRING",
+    "context": "CMD",
+    "arguments": [
+      "abc"
+    ]
+  },
+  {
+    "marker": "STR2",
+    "function": "SUBSTRING",
+    "context": "EXPR",
+    "arguments": [
+      "abc",
+      0,
+      2
+    ]
+  },
+  {
+    "marker": "STR3",
+    "function": "SUBSTRING",
+    "context": "CMD",
+    "arguments": [
+      "abc",
+      0,
+      2
+    ]
+  },
+  {
+    "marker": "STR4",
+    "function": "SUBSTRING",
+    "context": "EXPR",
+    "arguments": [
+      "abc",
+      1,
+      20
+    ]
+  },
+  {
+    "marker": "STR5",
+    "function": "SUBSTRING",
+    "context": "CMD",
+    "arguments": [
+      "abc",
+      1,
+      20
+    ]
+  },
+  {
+    "marker": "STR6",
+    "function": "SUBSTRING",
+    "context": "EXPR",
+    "arguments": [
+      "abc",
+      3,
+      1
+    ]
+  },
+  {
+    "marker": "STR7",
+    "function": "SUBSTRING",
+    "context": "CMD",
+    "arguments": [
+      "abc",
+      3,
+      1
+    ]
+  },
+  {
+    "marker": "STR8",
+    "function": "SUBSTRING",
+    "context": "EXPR",
+    "arguments": [
+      "abc",
+      0,
+      0
+    ]
+  },
+  {
+    "marker": "STR9",
+    "function": "SUBSTRING",
+    "context": "CMD",
+    "arguments": [
+      "abc",
+      0,
+      0
+    ]
+  },
+  {
+    "marker": "STR10",
+    "function": "SUBSTRING",
+    "context": "EXPR",
+    "arguments": [
+      "",
+      0,
+      1
+    ]
+  },
+  {
+    "marker": "STR11",
+    "function": "SUBSTRING",
+    "context": "CMD",
+    "arguments": [
+      "",
+      0,
+      1
+    ]
+  },
+  {
+    "marker": "STR12",
+    "function": "SUBSTRING",
+    "context": "EXPR",
+    "arguments": [
+      "AあB",
+      1,
+      2
+    ]
+  },
+  {
+    "marker": "STR13",
+    "function": "SUBSTRING",
+    "context": "CMD",
+    "arguments": [
+      "AあB",
+      1,
+      2
+    ]
+  },
+  {
+    "marker": "STR14",
+    "function": "SUBSTRINGU",
+    "context": "EXPR",
+    "arguments": [
+      "abc"
+    ]
+  },
+  {
+    "marker": "STR15",
+    "function": "SUBSTRINGU",
+    "context": "CMD",
+    "arguments": [
+      "abc"
+    ]
+  },
+  {
+    "marker": "STR16",
+    "function": "SUBSTRINGU",
+    "context": "EXPR",
+    "arguments": [
+      "abc",
+      0,
+      2
+    ]
+  },
+  {
+    "marker": "STR17",
+    "function": "SUBSTRINGU",
+    "context": "CMD",
+    "arguments": [
+      "abc",
+      0,
+      2
+    ]
+  },
+  {
+    "marker": "STR18",
+    "function": "SUBSTRINGU",
+    "context": "EXPR",
+    "arguments": [
+      "abc",
+      1,
+      20
+    ]
+  },
+  {
+    "marker": "STR19",
+    "function": "SUBSTRINGU",
+    "context": "CMD",
+    "arguments": [
+      "abc",
+      1,
+      20
+    ]
+  },
+  {
+    "marker": "STR20",
+    "function": "SUBSTRINGU",
+    "context": "EXPR",
+    "arguments": [
+      "abc",
+      3,
+      1
+    ]
+  },
+  {
+    "marker": "STR21",
+    "function": "SUBSTRINGU",
+    "context": "CMD",
+    "arguments": [
+      "abc",
+      3,
+      1
+    ]
+  },
+  {
+    "marker": "STR22",
+    "function": "SUBSTRINGU",
+    "context": "EXPR",
+    "arguments": [
+      "abc",
+      0,
+      0
+    ]
+  },
+  {
+    "marker": "STR23",
+    "function": "SUBSTRINGU",
+    "context": "CMD",
+    "arguments": [
+      "abc",
+      0,
+      0
+    ]
+  },
+  {
+    "marker": "STR24",
+    "function": "SUBSTRINGU",
+    "context": "EXPR",
+    "arguments": [
+      "",
+      0,
+      1
+    ]
+  },
+  {
+    "marker": "STR25",
+    "function": "SUBSTRINGU",
+    "context": "CMD",
+    "arguments": [
+      "",
+      0,
+      1
+    ]
+  },
+  {
+    "marker": "STR26",
+    "function": "SUBSTRINGU",
+    "context": "EXPR",
+    "arguments": [
+      "AあB",
+      1,
+      2
+    ]
+  },
+  {
+    "marker": "STR27",
+    "function": "SUBSTRINGU",
+    "context": "CMD",
+    "arguments": [
+      "AあB",
+      1,
+      2
+    ]
+  },
+  {
+    "marker": "STR28",
+    "function": "STRFIND",
+    "context": "EXPR",
+    "arguments": [
+      "abc",
+      "b"
+    ]
+  },
+  {
+    "marker": "STR29",
+    "function": "STRFIND",
+    "context": "CMD",
+    "arguments": [
+      "abc",
+      "b"
+    ]
+  },
+  {
+    "marker": "STR30",
+    "function": "STRFIND",
+    "context": "EXPR",
+    "arguments": [
+      "abc",
+      "z"
+    ]
+  },
+  {
+    "marker": "STR31",
+    "function": "STRFIND",
+    "context": "CMD",
+    "arguments": [
+      "abc",
+      "z"
+    ]
+  },
+  {
+    "marker": "STR32",
+    "function": "STRFIND",
+    "context": "EXPR",
+    "arguments": [
+      "abc",
+      "",
+      0
+    ]
+  },
+  {
+    "marker": "STR33",
+    "function": "STRFIND",
+    "context": "CMD",
+    "arguments": [
+      "abc",
+      "",
+      0
+    ]
+  },
+  {
+    "marker": "STR34",
+    "function": "STRFIND",
+    "context": "EXPR",
+    "arguments": [
+      "abc",
+      "",
+      3
+    ]
+  },
+  {
+    "marker": "STR35",
+    "function": "STRFIND",
+    "context": "CMD",
+    "arguments": [
+      "abc",
+      "",
+      3
+    ]
+  },
+  {
+    "marker": "STR36",
+    "function": "STRFIND",
+    "context": "EXPR",
+    "arguments": [
+      "",
+      "",
+      0
+    ]
+  },
+  {
+    "marker": "STR37",
+    "function": "STRFIND",
+    "context": "CMD",
+    "arguments": [
+      "",
+      "",
+      0
+    ]
+  },
+  {
+    "marker": "STR38",
+    "function": "STRFIND",
+    "context": "EXPR",
+    "arguments": [
+      "AあB",
+      "B",
+      0
+    ]
+  },
+  {
+    "marker": "STR39",
+    "function": "STRFIND",
+    "context": "CMD",
+    "arguments": [
+      "AあB",
+      "B",
+      0
+    ]
+  },
+  {
+    "marker": "STR40",
+    "function": "STRFINDU",
+    "context": "EXPR",
+    "arguments": [
+      "abc",
+      "b"
+    ]
+  },
+  {
+    "marker": "STR41",
+    "function": "STRFINDU",
+    "context": "CMD",
+    "arguments": [
+      "abc",
+      "b"
+    ]
+  },
+  {
+    "marker": "STR42",
+    "function": "STRFINDU",
+    "context": "EXPR",
+    "arguments": [
+      "abc",
+      "z"
+    ]
+  },
+  {
+    "marker": "STR43",
+    "function": "STRFINDU",
+    "context": "CMD",
+    "arguments": [
+      "abc",
+      "z"
+    ]
+  },
+  {
+    "marker": "STR44",
+    "function": "STRFINDU",
+    "context": "EXPR",
+    "arguments": [
+      "abc",
+      "",
+      0
+    ]
+  },
+  {
+    "marker": "STR45",
+    "function": "STRFINDU",
+    "context": "CMD",
+    "arguments": [
+      "abc",
+      "",
+      0
+    ]
+  },
+  {
+    "marker": "STR46",
+    "function": "STRFINDU",
+    "context": "EXPR",
+    "arguments": [
+      "abc",
+      "",
+      3
+    ]
+  },
+  {
+    "marker": "STR47",
+    "function": "STRFINDU",
+    "context": "CMD",
+    "arguments": [
+      "abc",
+      "",
+      3
+    ]
+  },
+  {
+    "marker": "STR48",
+    "function": "STRFINDU",
+    "context": "EXPR",
+    "arguments": [
+      "",
+      "",
+      0
+    ]
+  },
+  {
+    "marker": "STR49",
+    "function": "STRFINDU",
+    "context": "CMD",
+    "arguments": [
+      "",
+      "",
+      0
+    ]
+  },
+  {
+    "marker": "STR50",
+    "function": "STRFINDU",
+    "context": "EXPR",
+    "arguments": [
+      "AあB",
+      "B",
+      0
+    ]
+  },
+  {
+    "marker": "STR51",
+    "function": "STRFINDU",
+    "context": "CMD",
+    "arguments": [
+      "AあB",
+      "B",
+      0
+    ]
+  },
+  {
+    "marker": "STR52",
+    "function": "REPLACE",
+    "context": "EXPR",
+    "arguments": [
+      "ababa",
+      "a",
+      "X"
+    ]
+  },
+  {
+    "marker": "STR53",
+    "function": "REPLACE",
+    "context": "CMD",
+    "arguments": [
+      "ababa",
+      "a",
+      "X"
+    ]
+  },
+  {
+    "marker": "STR54",
+    "function": "REPLACE",
+    "context": "EXPR",
+    "arguments": [
+      "ab12cd",
+      "[0-9]+",
+      "X"
+    ]
+  },
+  {
+    "marker": "STR55",
+    "function": "REPLACE",
+    "context": "CMD",
+    "arguments": [
+      "ab12cd",
+      "[0-9]+",
+      "X"
+    ]
+  },
+  {
+    "marker": "STR56",
+    "function": "REPLACE",
+    "context": "EXPR",
+    "arguments": [
+      "abc",
+      "z",
+      "X"
+    ]
+  },
+  {
+    "marker": "STR57",
+    "function": "REPLACE",
+    "context": "CMD",
+    "arguments": [
+      "abc",
+      "z",
+      "X"
+    ]
+  },
+  {
+    "marker": "STR58",
+    "function": "REPLACE",
+    "context": "EXPR",
+    "arguments": [
+      "",
+      "a",
+      "X"
+    ]
+  },
+  {
+    "marker": "STR59",
+    "function": "REPLACE",
+    "context": "CMD",
+    "arguments": [
+      "",
+      "a",
+      "X"
+    ]
+  },
+  {
+    "marker": "STR60",
+    "function": "REPLACE",
+    "context": "EXPR",
+    "arguments": [
+      "abc",
+      "",
+      "X"
+    ]
+  },
+  {
+    "marker": "STR61",
+    "function": "REPLACE",
+    "context": "CMD",
+    "arguments": [
+      "abc",
+      "",
+      "X"
+    ]
+  }
+]

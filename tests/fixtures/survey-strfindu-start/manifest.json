@@ -1,0 +1,110 @@
+{
+  "cases": [
+    {
+      "case_id": "SEARCH02_STRFINDU_A_NEG1",
+      "fixture_sha256": "269d7a97eadc63043382b15eea49a3c244268cb505000d7e833d1b876580953c",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log_sha256": "ada6da2135af92bebd00c41cc869def6dae83746c74324badbe7bcb809934a7c"
+    },
+    {
+      "case_id": "SEARCH02_STRFINDU_A_5",
+      "fixture_sha256": "11539d7abe313e6191ba54c56c0297714124c823ec8f83034e01d890098b5ecd",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log_sha256": "4ce3f97cc0356b7cb2b137635c51ccf9aa4ccda0ac7a3cab109c0d7e83430566"
+    },
+    {
+      "case_id": "SEARCH02_STRFINDU_EMPTY_NEG1",
+      "fixture_sha256": "e93cc4e2152fb3f5860ba3f7d4f2e3fc836f73338eb078aeb9a691a555b204a0",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log_sha256": "20e6ee13db89b1085daa43a0d40bf0b540c00674d4b1d2e9505c2e6ce5e3cf43"
+    },
+    {
+      "case_id": "SEARCH02_STRFINDU_EMPTY_5",
+      "fixture_sha256": "b99c295dd32a77cc1bf50772cfd780011d1001cee04c2d06afc90a83d2b94b4b",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log_sha256": "f32d10a242fdc7e86c16c071bbeb939caa139ad5914d83b9a58bfe072418b1be"
+    },
+    {
+      "case_id": "STRFINDU_EMPTY_END01",
+      "fixture_sha256": "6c9687acfc388696710c7904bdb0799ed611ae60d3563a2c222074ba2fa3a6e1",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log_sha256": "92bf83bdec3615c91594bbedd5649becea1dec8ed1b2c8c3c0c2637e10d21c71",
+      "erb": "STRFINDU01.ERB",
+      "expected_eof": "ERB/STRFINDU01.ERB:5: E_INPUT_EOF"
+    },
+    {
+      "case_id": "SEARCHBOUND01",
+      "fixture_sha256": "51af02ed13969a5e5a960e48908512741466f600440416208daf1078c45f6632",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log_sha256": "2f4b9532c03f460ef0db5e9817800e0ffdda34460123b52e234ad23cb9dc39ce",
+      "erb": "SEARCHBOUND01.ERB"
+    },
+    {
+      "case_id": "SEARCHRANGE_UNEG",
+      "fixture_sha256": "9e94e5dd92142a901c8845d51229643f687845d7598403f7832552f4c6150e55",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log_sha256": "e79f12eb21089722764fb67c0d9c18928254b099624d75cd4ab9146fb2c547db",
+      "erb": "SEARCHBOUND01.ERB"
+    },
+    {
+      "case_id": "SEARCHRANGE_UOVER",
+      "fixture_sha256": "5c107bbc38cf387c3221ee2313d8736eda8ae0c1f63bd688d7e55c6f2a550cc2",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log_sha256": "e79f12eb21089722764fb67c0d9c18928254b099624d75cd4ab9146fb2c547db",
+      "erb": "SEARCHBOUND01.ERB"
+    },
+    {
+      "case_id": "SEARCH02_STRFINDU_EMPTY_4",
+      "fixture_sha256": "0d7ba6f3c166490ac8929b32c4fbd66113b2b7e335b35e238e9e7f42b8703562",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log_sha256": "904b59ddbb00a3a27366353bd97c95b0e44be7f91ce60280a39e9f2a77d14ede",
+      "erb": "SEARCHBOUND01.ERB",
+      "conditions": [
+        {
+          "case_id": "SEARCH02_STRFIND_A_NEG1",
+          "markers": [
+            "BEGIN",
+            "OBS_value=[0]",
+            "OBS_result0=[701]",
+            "OBS_result1=[702]",
+            "OBS_results=[AUTO_SENT]",
+            "END"
+          ]
+        },
+        {
+          "case_id": "SEARCH02_STRFIND_EMPTY_NEG1",
+          "markers": [
+            "BEGIN",
+            "OBS_value=[0]",
+            "OBS_result0=[701]",
+            "OBS_result1=[702]",
+            "OBS_results=[AUTO_SENT]",
+            "END"
+          ]
+        },
+        {
+          "case_id": "SEARCH02_STRFIND_EMPTY_5",
+          "markers": [
+            "BEGIN",
+            "OBS_value=[-1]",
+            "OBS_result0=[701]",
+            "OBS_result1=[702]",
+            "OBS_results=[AUTO_SENT]",
+            "END"
+          ]
+        },
+        {
+          "case_id": "SEARCH02_STRFIND_EMPTY_6",
+          "markers": [
+            "BEGIN",
+            "OBS_value=[-1]",
+            "OBS_result0=[701]",
+            "OBS_result1=[702]",
+            "OBS_results=[AUTO_SENT]",
+            "END"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -58,6 +58,18 @@ class EraError(Exception):
         return result
 
 
+class HeaderDeclarationError(EraError):
+    """A native header diagnostic that ends loading before script execution."""
+
+
+class ReferenceDeclarationError(EraError):
+    """An invalid private REF declaration reported by the ERB loader."""
+
+
+class SpriteAnimationTargetError(EraError):
+    """Native SPRITEANIMEADDFRAME fails before reading the bitmap ID."""
+
+
 class Unsupported(EraError):
     def __init__(self, message: str, location: Location | None = None):
         super().__init__(message, location, "E_UNSUPPORTED")

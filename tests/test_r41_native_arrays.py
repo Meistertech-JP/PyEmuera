@@ -8,7 +8,7 @@ class NativeAdditionalArrays(Harness):
     def test_saved_integer_and_string_multidimensional_arrays(self):
         for fmt in ('emuera-binary',):
             with self.subTest(format=fmt):
-                vm = self.make(csv=CHARA, headers='#DIM SAVEDATA I2,2,3\n#DIM SAVEDATA I3,2,2,3\n#DIMS SAVEDATA S2,2,3\n#DIMS SAVEDATA S3,2,2,3')
+                vm = self.make(csv=CHARA, headers='#DIM SAVEDATA I2,2,3\n#DIM SAVEDATA I3,2,2,3\n#DIMS SAVEDATA S2,2,3\n#DIMS SAVEDATA S3,2,2,3', config='セーブデータをバイナリ形式で保存する:YES\n')
                 vm.saves.format=fmt
                 items={'I2:1:2':-(1<<63),'I3:1:1:2':(1<<63)-1,'S2:1:2':'日本語|array','S3:1:1:2':'quoted "string"'}
                 for name,value in items.items():vm.set(name,value)
@@ -35,7 +35,7 @@ class NativeAdditionalArrays(Harness):
     def test_character_user_arrays_and_character_count(self):
         for fmt in ('emuera-binary',):
             with self.subTest(format=fmt):
-                vm=self.script('ADDCHARA 0\nADDCHARA 0',csv=CHARA,headers='#DIM SAVEDATA CHARADATA CI,3\n#DIMS SAVEDATA CHARADATA CS,3')
+                vm=self.script('ADDCHARA 0\nADDCHARA 0',csv=CHARA,headers='#DIM SAVEDATA CHARADATA CI,3\n#DIMS SAVEDATA CHARADATA CS,3',config='セーブデータをバイナリ形式で保存する:YES\n')
                 vm.saves.format=fmt
                 vm.set('CI:1:2',(1<<63)-1);vm.set('CS:0:1','character 日本語')
                 vm.saves.write(0)
@@ -58,7 +58,7 @@ class NativeAdditionalArrays(Harness):
     def test_text_unsupported_schema_rejected_before_atomic_write(self):
         for headers in ('#DIMS SAVEDATA S2,2,3','#DIM SAVEDATA CHARADATA CI,3'):
             with self.subTest(headers=headers):
-                vm=self.make(csv=CHARA,headers=headers)
+                vm=self.make(csv=CHARA,headers=headers,config='セーブデータをバイナリ形式で保存する:YES\n')
                 vm.data.add_default_character(0)
                 vm.saves.format='emuera-binary';vm.saves.write(0)
                 path=vm.saves.native_path(0);before=path.read_bytes()

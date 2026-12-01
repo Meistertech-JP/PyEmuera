@@ -1,0 +1,118 @@
+{
+  "cases": [
+    {
+      "case_id": "ARRAY_BOUNDARY_MAXARRAY_END_OVERRUN_20261115",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/SEARCHBOUND01.ERB": "0bfd61816a382aefc9d146e6a3fc93e261f1157f82af0bdb55acc5a357b6ea76"
+      },
+      "native_log_sha256": "7252fdfa5c640bf2d900eaca899d0cd1709ab29309f6eeec424cd3d469dd9f49"
+    },
+    {
+      "case_id": "ARRAY_BOUNDARY_MAXARRAY_NEGATIVE_START_20261115",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/SEARCHBOUND01.ERB": "9ae210b6f21598ff160a07632434f98476eb6612a457c6e3e840d584962b46f5"
+      },
+      "native_log_sha256": "d0fdf74acdf558da38196e68eb1066ef9ff861a545b04b8690260d33ac70a485"
+    },
+    {
+      "case_id": "ARRAY_BOUNDARY_MINARRAY_END_OVERRUN_20261115",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/SEARCHBOUND01.ERB": "21b42329e563b9f871cdbe3e77485aebf2c391ec83181c5a50d8243b349aeff7"
+      },
+      "native_log_sha256": "abdc9432f68ffccf5b6b2a1f383ca75563583fd431ea52e790f4b2288e6c84c3"
+    },
+    {
+      "case_id": "ARRAY_BOUNDARY_MINARRAY_NEGATIVE_START_20261115",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/SEARCHBOUND01.ERB": "8db56f44f11040db8512124ac96a0ce112665fd783174b328e37e4e19c47bcce"
+      },
+      "native_log_sha256": "39d4f45c57518b000aa52268f18210c13e6aa462aba5759082f8827a2d113428"
+    },
+    {
+      "case_id": "ARRAY_BOUNDARY_SUMARRAY_END_OVERRUN_20261115",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/SEARCHBOUND01.ERB": "05ec84ec762667264c605255fb64202322b9474e09114ea7c73d1b7cb073087f"
+      },
+      "native_log_sha256": "d9a5fa5f72882b5b18d0d39e4a70181dd4ef7a838d8199d606fb9ca8768adab9"
+    },
+    {
+      "case_id": "ARRAY_BOUNDARY_SUMARRAY_NEGATIVE_START_20261115",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/SEARCHBOUND01.ERB": "247608813ddef0dcf9dee321cee6a7470d51418899a2b144639b4242b8306ed8"
+      },
+      "native_log_sha256": "742061a5cbead7ab26ff3ff94e645629291ace572e74e96c3ffdb348ea0c4674"
+    },
+    {
+      "case_id": "AGGMETHOD_SUMARRAY_NEGATIVE_START_20261116",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/CASE.ERB": "aa53e74fa21962c4b9133e98d734ede3ebea8f4143e2fb0f471d5f473085a7a2",
+        "ERB/ENDPOINT_READBACK.ERH": "1fce751bd3347f0e90a6ac9d87fe15a90d6b47e7b206622c71eb6d03810f2412"
+      },
+      "native_log_sha256": "a7ee4607ac9cd1eb4da725d4d4e69f9494c1ba16914104ddefc9601f8c0d2b2d"
+    },
+    {
+      "case_id": "AGGMETHOD_SUMARRAY_END_OVERRUN_20261116",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/CASE.ERB": "b3f67b177746f8658813e496219d28bf4f9fae05ac4a051e4b9d2b3d3543a8f0",
+        "ERB/ENDPOINT_READBACK.ERH": "1fce751bd3347f0e90a6ac9d87fe15a90d6b47e7b206622c71eb6d03810f2412"
+      },
+      "native_log_sha256": "729538ef43682a4e119878ebf2a8dd2ba6d36a2098b20fa0a2514f2339c44a73"
+    },
+    {
+      "case_id": "AGGMETHOD_MAXARRAY_NEGATIVE_START_20261116",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/CASE.ERB": "0172cecb1c092078e316a52c86b3a17db204237e6d323a0c9c1671aceacb0eba",
+        "ERB/ENDPOINT_READBACK.ERH": "1fce751bd3347f0e90a6ac9d87fe15a90d6b47e7b206622c71eb6d03810f2412"
+      },
+      "native_log_sha256": "11c99949fc5245a1db4e8afc9f8999324490cde4411c4748193be4128f59a143"
+    },
+    {
+      "case_id": "AGGMETHOD_MAXARRAY_END_OVERRUN_20261116",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/CASE.ERB": "def5704bb5ebb9eb1b6385b8f5c826f418787e70dbf43a054c32d9297745664b",
+        "ERB/ENDPOINT_READBACK.ERH": "1fce751bd3347f0e90a6ac9d87fe15a90d6b47e7b206622c71eb6d03810f2412"
+      },
+      "native_log_sha256": "5527580851805376f86fe6b9fa9ee2a4cfaf8aefa669957b6542d9273b9e876e"
+    },
+    {
+      "case_id": "AGGMETHOD_MINARRAY_NEGATIVE_START_20261116",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/CASE.ERB": "1bd0e1fbfaf7a06ec481c9df77b879a341b281f496626096051faf5e694f62c1",
+        "ERB/ENDPOINT_READBACK.ERH": "1fce751bd3347f0e90a6ac9d87fe15a90d6b47e7b206622c71eb6d03810f2412"
+      },
+      "native_log_sha256": "5f5a369cc9082dd0add9899e13f9b6ffe2d5192c9be352c0b1a5ea2ce48b2cd2"
+    },
+    {
+      "case_id": "AGGMETHOD_MINARRAY_END_OVERRUN_20261116",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAYMSORT176.ERH": "deb3307b5de9131f605384f2b4a6b9a74d67cbfd0a6ed6cbf4a13446db3fdee7",
+        "ERB/CASE.ERB": "0595d0f69845b73d441aa4a92af38a5aa018726b6137d35b2c0e3941cbeecb7f",
+        "ERB/ENDPOINT_READBACK.ERH": "1fce751bd3347f0e90a6ac9d87fe15a90d6b47e7b206622c71eb6d03810f2412"
+      },
+      "native_log_sha256": "6cb2d65c998b220e3f7b65332229c6908c74b6761739a32243c37770fe256ca2"
+    }
+  ]
+}

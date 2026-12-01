@@ -1,0 +1,114 @@
+{
+  "schema": "pyemuera-print-rect-order.v1",
+  "base_commit": "494ec76db968a32a9518db39497408ad63b4f42b",
+  "survey_status_revision": "ec2d861",
+  "comparison_member": "pinned-comparison.json.gz",
+  "comparison_sha256": "12809aa14d224b69fc4eb1ac530137b9088ead5d90cdd272c0897546572a44d6",
+  "fixtures": {
+    "full": "SEARCHBOUND01.ERB.gz",
+    "full_sha256": "e0572181f7697f84bea64e066e82a64c701936b1f50a6a7de911d92ea59fdc90",
+    "minimal": "MINIMAL_REPRO.ERB.gz",
+    "minimal_sha256": "c26c75f68b665e036db325ce95deb61aef2a37bc12c06db20493d27d72445579",
+    "skip": "SKIP_ALL.ERB.gz",
+    "skip_sha256": "882ab6dd56e08a581a66a7846d6eb2776defa9a96877e3791e4e2adfb7b7ab55",
+    "config": "emuera.config.gz",
+    "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+  },
+  "native_observations": {
+    "full_members": [
+      "pinned-native-01.log",
+      "pinned-native-02.log"
+    ],
+    "full_sha256": "4ca64c9c0d75af964fd3d3c108dd336ae09fc1e93924ecb91b95e913a4fb204f",
+    "full_stop_line": 8,
+    "full_error": "PRINT_RECTの第1引数に負の値(-1)が指定されました",
+    "minimal_stop_line": 4,
+    "skip_member": "pinned-skip-native.log",
+    "skip_sha256": "d1a9450d4028a2534171a799af2a51f6697bee0c580ff670e0d146dd02d45e4f",
+    "minimal_members": [
+      "pinned-minimal-native-01.log",
+      "pinned-minimal-native-02.log"
+    ],
+    "minimal_sha256": "bc2d04e41b30f514d1cfe872f232a179ce356a7f7e84440e1f58fa65e845ea77"
+  },
+  "published_pyemuera_observations": {
+    "full_stderr_sha256": "3db95337542e01077f9f650e87d197e5cfd64c60db8fba17e72d2f95021ef3c4",
+    "full_stop_line": 30,
+    "full_error_code": "E_ARITH",
+    "minimal_stderr_sha256": "a2a2e84a136798c543eb1f3dad19bcc76e5abb53a57f0fe56d44175a8285a4ff",
+    "minimal_stop_line": 4,
+    "minimal_error_code": "E_ARITH",
+    "skip_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+    "skip_reaches_done": true
+  },
+  "clone_494ec76_before": {
+    "stdout_member": "baseline-494ec76-full.stdout.bin.gz",
+    "stdout_sha256": "4ca05cd6428ae18d57d78122765ec948960102afc6d2fc6896c82bbe86c57803",
+    "stderr_member": "baseline-494ec76-full.stderr.bin.gz",
+    "stderr_sha256": "eac11000861de6531f91579eccfd5d3bbf8afe97b2c0409d6887740e92ef9a6f",
+    "exit_code": 1,
+    "full_stop_line": 30,
+    "error_code": "E_ARITH",
+    "pyz_sha256": "58034cfa804713691de0a8437a71b41e412d6fc0ac4aff743e785c74ee03b228",
+    "minimal_stdout_member": "baseline-494ec76-minimal.stdout.bin.gz",
+    "minimal_stdout_sha256": "dccf9fb9085c2b1c5c7f40333e536b85759b142d7e6f0dca788c9f823269a814",
+    "minimal_stderr_member": "baseline-494ec76-minimal.stderr.bin.gz",
+    "minimal_stderr_sha256": "60eeebe8619cae41d967ff57883f7850657f231f9f14de091c4e5ad9ed9a302f",
+    "minimal_stop_line": 4,
+    "minimal_error_code": "E_ARITH"
+  },
+  "scope": "Two catalog records share the proven PRINT_RECT per-operand validation order: the full invalid-first-argument fixture and its separately retained minimal reproduction. Skip-print remains a control.",
+  "survey_case_ids": [
+    "SHAPEIMG229_rect_first_invalid",
+    "SHAPEIMG229_minimal-order"
+  ],
+  "cases": [
+    {
+      "case_id": "SHAPEIMG229_rect_first_invalid",
+      "comparison_record": "/rows/6",
+      "comparison_id": "rect_first_invalid",
+      "input_member": "SEARCHBOUND01.ERB.gz",
+      "input_sha256": "e0572181f7697f84bea64e066e82a64c701936b1f50a6a7de911d92ea59fdc90",
+      "native_log_sha256": "4ca64c9c0d75af964fd3d3c108dd336ae09fc1e93924ecb91b95e913a4fb204f",
+      "native_stop_line": 8,
+      "public_stderr_sha256": "3db95337542e01077f9f650e87d197e5cfd64c60db8fba17e72d2f95021ef3c4",
+      "public_stop_line": 30,
+      "public_error_code": "E_ARITH",
+      "after_stdout_sha256": "4ca05cd6428ae18d57d78122765ec948960102afc6d2fc6896c82bbe86c57803",
+      "after_stderr_sha256": "340864b944eb5984d3e7b93a78309fd9d6a015fa71f903c7998bda093bfc1ecf"
+    },
+    {
+      "case_id": "SHAPEIMG229_minimal-order",
+      "comparison_record": "/rows/9",
+      "comparison_id": "minimal-order",
+      "input_member": "MINIMAL_REPRO.ERB.gz",
+      "input_sha256": "c26c75f68b665e036db325ce95deb61aef2a37bc12c06db20493d27d72445579",
+      "native_log_sha256": "bc2d04e41b30f514d1cfe872f232a179ce356a7f7e84440e1f58fa65e845ea77",
+      "native_stop_line": 4,
+      "public_stderr_sha256": "a2a2e84a136798c543eb1f3dad19bcc76e5abb53a57f0fe56d44175a8285a4ff",
+      "public_stop_line": 4,
+      "public_error_code": "E_ARITH",
+      "triage_join": "The frozen per-case effect join is unresolved; this resolution links the separately retained minimal-order comparison row.",
+      "after_stdout_sha256": "dccf9fb9085c2b1c5c7f40333e536b85759b142d7e6f0dca788c9f823269a814",
+      "after_stderr_sha256": "f2c25e6bcab942e73f4954572b17f7305fd776d718f8bc70d27ebd034309ab18"
+    }
+  ],
+  "implementation_commit": "77510b3fba7a1767600ac3af93f086198819e3e0",
+  "clone_494ec76_after": {
+    "pyz_sha256": "02b6bad3072087e7d365edbc55be2cc9220909eb353ac53dd3cbfe4ccc6c04e6",
+    "full_exit_code": 1,
+    "full_stdout_sha256": "4ca05cd6428ae18d57d78122765ec948960102afc6d2fc6896c82bbe86c57803",
+    "full_stderr_sha256": "340864b944eb5984d3e7b93a78309fd9d6a015fa71f903c7998bda093bfc1ecf",
+    "full_stop_line": 8,
+    "full_error_code": "E_ARGUMENT",
+    "minimal_exit_code": 1,
+    "minimal_stdout_sha256": "dccf9fb9085c2b1c5c7f40333e536b85759b142d7e6f0dca788c9f823269a814",
+    "minimal_stderr_sha256": "f2c25e6bcab942e73f4954572b17f7305fd776d718f8bc70d27ebd034309ab18",
+    "minimal_stop_line": 4,
+    "minimal_error_code": "E_ARGUMENT",
+    "skip_exit_code": 0,
+    "skip_stdout_sha256": "d4cf123b364c85a74499ba7f1e918171c17963b18290fb1814f9c0ff9953024a",
+    "skip_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+    "skip_done_marker": "DONE229"
+  }
+}

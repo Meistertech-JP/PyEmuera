@@ -1,0 +1,483 @@
+{
+  "schema": "dev-3.1.0-save-load-difference-ledger.v1",
+  "source": "https://github.com/Meistertech-JP/Emuera-Compatibility-Survey commit 1306dcf / differences/catalog.json",
+  "case_count": 36,
+  "cases": [
+    {
+      "case_id": "SAVEDENY01",
+      "targets": [
+        "command_or_syntax:SAVEGAME"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/observations.json#/cases/0/saved_observation",
+      "fix": "finite survey condition covered",
+      "regression_test": "tests/test_survey_save_runtime.py::test_savegame_is_rejected_during_eventtrain",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "SAVEDENYREPLAY01",
+      "targets": [
+        "command_or_syntax:SAVEGAME"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/observations.json#/cases/1/saved_observation",
+      "fix": "finite survey condition covered",
+      "regression_test": "tests/test_survey_save_runtime.py::test_savegame_is_rejected_during_eventtrain",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "LOADDENY01",
+      "targets": [
+        "command_or_syntax:LOADGAME"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/observations.json#/cases/2/saved_observation",
+      "fix": "finite survey condition covered",
+      "regression_test": "tests/test_survey_save_runtime.py::test_loadgame_is_rejected_during_eventtrain",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "DECL28_DIAGNOSTICS",
+      "targets": [
+        "declaration_modifier:SAVEDATA",
+        "declaration_modifier:CHARADATA"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/observations.json#/cases/3/saved_observation",
+      "fix": "finite survey condition covered",
+      "regression_test": "tests/test_survey_save_declarations.py::test_decl28_binary_character_savedata_round_trip_has_no_extra_warning",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "SAVEIO204_save_directory_collision",
+      "targets": [
+        "command_or_syntax:SAVEDATA"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/inputs/manifest.json#/cases/4/replay",
+      "fix": "fixed_io_continue",
+      "regression_test": "tests/test_sc17_contracts.py::test_store_error_is_same_object_and_does_not_set_result",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "SAVEIO204_save_negative_before_caption",
+      "targets": [
+        "command_or_syntax:SAVEDATA"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/inputs/manifest.json#/cases/5/replay",
+      "fix": "Native reports the negative slot at line 5 before the caption can divide by zero. BEFORE is visible and AFTER is absent.",
+      "regression_test": "python tools/replay_survey_save_load.py --case SAVEIO204_save_negative_before_caption --run",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "SAVEIO204_load_missing",
+      "targets": [
+        "command_or_syntax:LOADDATA"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/observations.json#/cases/6/saved_observation",
+      "fix": "native finite condition covered",
+      "regression_test": "tests/test_survey_save_faults.py::test_missing_loaddata_stops_before_continuation",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "GLOBALSAVE205_global_only_RESULT",
+      "targets": [
+        "command_or_syntax:SAVEGLOBAL"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/inputs/manifest.json#/cases/7/replay",
+      "fix": "fixed_result_preserved",
+      "regression_test": "tests/test_sc17_contracts.py::test_saveglobal_and_failed_load_keep_existing_result_contracts",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "GLOBALSAVE205_global_savedata_RESULT",
+      "targets": [
+        "command_or_syntax:SAVEGLOBAL"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/inputs/manifest.json#/cases/8/replay",
+      "fix": "fixed_result_preserved",
+      "regression_test": "tests/test_sc17_contracts.py::test_saveglobal_and_failed_load_keep_existing_result_contracts",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "LOADGLOBAL_CORRUPT_TRUNCATION_20261115",
+      "targets": [
+        "command_or_syntax:LOADGLOBAL"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/observations.json#/cases/9/joint_adjudication",
+      "fix": "native finite condition covered",
+      "regression_test": "tests/test_survey_save_faults.py::test_truncated_native_global_keeps_builtin_prefix",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "LOADGLOBAL_CORRUPT_SECOND_VALUE_20261115",
+      "targets": [
+        "command_or_syntax:LOADGLOBAL"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/observations.json#/cases/10/saved_observation",
+      "fix": "native finite condition covered",
+      "regression_test": "tests/test_survey_save_faults.py::test_invalid_second_global_keeps_first_cell",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "LOADVAR_PARSER_OMITTED_20261115",
+      "targets": [
+        "command_or_syntax:LOADVAR"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/inputs/manifest.json#/cases/11/replay",
+      "fix": "fixed_argument_count",
+      "regression_test": "python tools/replay_survey_save_load.py --case LOADVAR_PARSER_OMITTED_20261115 --run",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "LOADVAR_PARSER_NUMERIC_20261115",
+      "targets": [
+        "command_or_syntax:LOADVAR"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/inputs/manifest.json#/cases/12/replay",
+      "fix": "fixed_type_check",
+      "regression_test": "python tools/replay_survey_save_load.py --case LOADVAR_PARSER_NUMERIC_20261115 --run",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_arity_two",
+      "targets": [
+        "command_or_syntax:SAVEVAR"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/inputs/manifest.json#/cases/13/replay",
+      "fix": "fixed_argument_count",
+      "regression_test": "python tools/replay_survey_save_load.py --case SAVEVAR_PARSER_20261115_arity_two --run",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_filename_numeric",
+      "targets": [
+        "command_or_syntax:SAVEVAR"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/inputs/manifest.json#/cases/14/replay",
+      "fix": "fixed_type_check",
+      "regression_test": "python tools/replay_survey_save_load.py --case SAVEVAR_PARSER_20261115_filename_numeric --run",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_caption_numeric",
+      "targets": [
+        "command_or_syntax:SAVEVAR"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/inputs/manifest.json#/cases/15/replay",
+      "fix": "fixed_type_check",
+      "regression_test": "python tools/replay_survey_save_load.py --case SAVEVAR_PARSER_20261115_caption_numeric --run",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_omitted_variable",
+      "targets": [
+        "command_or_syntax:SAVEVAR"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/inputs/manifest.json#/cases/16/replay",
+      "fix": "fixed_omitted_check",
+      "regression_test": "python tools/replay_survey_save_load.py --case SAVEVAR_PARSER_20261115_omitted_variable --run",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_expression_variable",
+      "targets": [
+        "command_or_syntax:SAVEVAR"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/inputs/manifest.json#/cases/17/replay",
+      "fix": "fixed_ast_var_check",
+      "regression_test": "python tools/replay_survey_save_load.py --case SAVEVAR_PARSER_20261115_expression_variable --run",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_character_variable",
+      "targets": [
+        "command_or_syntax:SAVEVAR"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/inputs/manifest.json#/cases/18/replay",
+      "fix": "fixed_character_check",
+      "regression_test": "python tools/replay_survey_save_load.py --case SAVEVAR_PARSER_20261115_character_variable --run",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_duplicate_variable",
+      "targets": [
+        "command_or_syntax:SAVEVAR"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/inputs/manifest.json#/cases/19/replay",
+      "fix": "fixed_duplicate_check",
+      "regression_test": "python tools/replay_survey_save_load.py --case SAVEVAR_PARSER_20261115_duplicate_variable --run",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_calc_token_charanum",
+      "targets": [
+        "command_or_syntax:SAVEVAR"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/inputs/manifest.json#/cases/20/replay",
+      "fix": "fixed_pseudo_check",
+      "regression_test": "python tools/replay_survey_save_load.py --case SAVEVAR_PARSER_20261115_calc_token_charanum --run",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_local_token",
+      "targets": [
+        "command_or_syntax:SAVEVAR"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/inputs/manifest.json#/cases/21/replay",
+      "fix": "fixed_local_check",
+      "regression_test": "python tools/replay_survey_save_load.py --case SAVEVAR_PARSER_20261115_local_token --run",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_calc_token_window_title",
+      "targets": [
+        "command_or_syntax:SAVEVAR"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/inputs/manifest.json#/cases/22/replay",
+      "fix": "fixed_pseudo_check",
+      "regression_test": "python tools/replay_survey_save_load.py --case SAVEVAR_PARSER_20261115_calc_token_window_title --run",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "MODIFIER_CONST_SAVEDATA_20261115",
+      "targets": [
+        "declaration_modifier:CONST",
+        "declaration_modifier:SAVEDATA"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/observations.json#/cases/23/saved_observation",
+      "fix": "finite survey condition covered",
+      "regression_test": "tests/test_survey_save_declarations.py::test_const_savedata_conflict_preserves_native_modifier_order",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "REF_ref03_savedata_20261115",
+      "targets": [
+        "declaration_modifier:REF",
+        "declaration_modifier:SAVEDATA"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/observations.json#/cases/24/saved_observation",
+      "fix": "finite survey condition covered",
+      "regression_test": "tests/test_survey_save_declarations.py::test_ref_savedata_conflict_is_checked_before_global_ref_fallback",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "PERSIST_LOCAL_SAVEDATA_DIM_20261115",
+      "targets": [
+        "declaration_modifier:SAVEDATA"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/observations.json#/cases/25/saved_observation",
+      "fix": "finite survey condition covered",
+      "regression_test": "tests/test_survey_save_declarations.py::test_private_savedata_is_rejected_for_numeric_and_string_declarations",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "PERSIST_LOCAL_SAVEDATA_DIMS_20261115",
+      "targets": [
+        "declaration_modifier:SAVEDATA"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/observations.json#/cases/26/saved_observation",
+      "fix": "finite survey condition covered",
+      "regression_test": "tests/test_survey_save_declarations.py::test_private_savedata_is_rejected_for_numeric_and_string_declarations",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "PERSIST_SAVEDATA_DUPLICATE_20261115",
+      "targets": [
+        "declaration_modifier:SAVEDATA"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/observations.json#/cases/27/saved_observation",
+      "fix": "finite survey condition covered",
+      "regression_test": "tests/test_survey_save_declarations.py::test_duplicate_savedata_is_rejected",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "PERSIST_BINARY_CHAR_INT_OFF_20261115",
+      "targets": [
+        "declaration_modifier:SAVEDATA",
+        "declaration_modifier:CHARADATA"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/observations.json#/cases/28/saved_observation",
+      "fix": "finite survey condition covered",
+      "regression_test": "tests/test_survey_save_declarations.py::test_savedata_schema_requires_binary_config",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "PERSIST_BINARY_CHAR_STR_OFF_20261115",
+      "targets": [
+        "declaration_modifier:SAVEDATA",
+        "declaration_modifier:CHARADATA"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/observations.json#/cases/29/saved_observation",
+      "fix": "finite survey condition covered",
+      "regression_test": "tests/test_survey_save_declarations.py::test_savedata_schema_requires_binary_config",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "PERSIST_BINARY_STRING_RANK2_OFF_20261115",
+      "targets": [
+        "declaration_modifier:SAVEDATA"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/observations.json#/cases/30/saved_observation",
+      "fix": "finite survey condition covered",
+      "regression_test": "tests/test_survey_save_declarations.py::test_savedata_schema_requires_binary_config",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "SAVEVAR_PREP_PRIVATE_LOCAL_20261116",
+      "targets": [
+        "command_or_syntax:SAVEVAR"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/inputs/manifest.json#/cases/31/replay",
+      "fix": "fixed_local_check",
+      "regression_test": "python tools/replay_survey_save_load.py --case SAVEVAR_PREP_PRIVATE_LOCAL_20261116 --run",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "SAVEVAR_PREP_CONST_HEADER_20261116",
+      "targets": [
+        "command_or_syntax:SAVEVAR"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/inputs/manifest.json#/cases/32/replay",
+      "fix": "fixed_const_check",
+      "regression_test": "python tools/replay_survey_save_load.py --case SAVEVAR_PREP_CONST_HEADER_20261116 --run",
+      "remaining": "fixed"
+    },
+    {
+      "case_id": "DATA_QUERY_BOUNDARY_20261116_CHKDATA_EXPR_CORRUPT",
+      "targets": [
+        "expression_function:CHKDATA"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/observations.json#/cases/33/saved_observation",
+      "fix": "Replayed empty original slots in both formats. The text diagnostic matches Native and the JSON diagnostic matches the public 3.0.0 stream.",
+      "regression_test": "tests/test_survey_save_faults.py::test_chkdata_numeric_gap_uses_native_message_for_both_forms",
+      "remaining": "format_specific_difference"
+    },
+    {
+      "case_id": "DATA_QUERY_BOUNDARY_20261116_CHKDATA_METHOD_CORRUPT",
+      "targets": [
+        "method_as_command:CHKDATA"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/observations.json#/cases/34/saved_observation",
+      "fix": "Replayed empty original slots in both formats. The text diagnostic matches Native and the JSON diagnostic matches the public 3.0.0 stream.",
+      "regression_test": "tests/test_survey_save_faults.py::test_chkdata_numeric_gap_uses_native_message_for_both_forms",
+      "remaining": "format_specific_difference"
+    },
+    {
+      "case_id": "SAVEVAR_ANALYSIS_DUPLICATE_DISTINCT_INDICES_20261116",
+      "targets": [
+        "command_or_syntax:SAVEVAR"
+      ],
+      "survey_verdict": "different_scoped",
+      "root_cause_candidate": null,
+      "observed_expectation": "tests/fixtures/survey-save-load/inputs/manifest.json#/cases/35/replay",
+      "fix": "fixed_duplicate_check",
+      "regression_test": "python tools/replay_survey_save_load.py --case SAVEVAR_ANALYSIS_DUPLICATE_DISTINCT_INDICES_20261116 --run",
+      "remaining": "fixed"
+    }
+  ],
+  "implementation_order": [
+    {
+      "id": "SL-1",
+      "topic": "SAVEVAR array/text save scope",
+      "depends_on": [],
+      "note": "SAVEVAR appears in 13 different-scoped rows; inspect each case requirement before choosing the first code change."
+    },
+    {
+      "id": "SL-2",
+      "topic": "SAVEDATA text encoding and array element alignment",
+      "depends_on": [
+        "SL-1"
+      ],
+      "note": "With emuera-text, rank-one string elements retain embedded line breaks in the byte stream. Reloading the slot reads the resulting physical lines as successive elements. JSON and emuera-binary preserve the string and its following element. The slot caption is checked separately.",
+      "regression_test": "tests/test_native_save.py::NativeCodec::test_text_global_custom_arrays"
+    },
+    {
+      "id": "SL-3",
+      "topic": "CHKDATA scope and corrupt LOADDATA diagnostics",
+      "depends_on": [
+        "SL-2"
+      ],
+      "note": "Fixed: LOADDATA now raises E_SAVE on failed check matching Native CodeEE stop behavior (Process.ScriptProc.cs:786-787). All 218 tests pass."
+    },
+    {
+      "id": "SL-4",
+      "topic": "post-LOAD non-GLOBAL/non-SAVEDATA variable reset",
+      "depends_on": [],
+      "note": "Fixed in commit 92fc0b8: JSON load now calls VM.reset() which covers data.variables, function-scoped static/private, and legacy LOCAL/ARG, matching Native SetDefaultValue plus SetDefaultLocalValue. Audit SL-4 found the previous inline loop only reset data.variables. Regression: tests/test_native_save.py LoadResetScope."
+    },
+    {
+      "id": "SL-5",
+      "topic": "RNG state across LOAD and --native-rng",
+      "depends_on": [
+        "SL-4"
+      ],
+      "note": "The previous no-diff judgment is retracted. The three RNG probes recorded in the session log ended with ERROR because they called a nonexistent EngineRandom.randint API. The actual behaviors differ by format and mode: JSON load restores the saved RNG state, native-binary/source keeps the active RNG, and native-binary/restore applies the saved RANDDATA. These are distinct contracts, not a no-diff. O-2 should be reclassified as format-conditional until each contract has a passing regression test."
+    }
+  ]
+}

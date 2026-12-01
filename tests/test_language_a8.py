@@ -47,20 +47,42 @@ class ScopeArrayA8(Harness):
     def test_varsize_statement_writes_all_dimensions(self):
         vm=self.script('VARSIZE ARR\nA=RESULT\nB=RESULT:1\nC=RESULT:2',headers='#DIM ARR,2,3,4');self.assertEqual((vm.get('A'),vm.get('B'),vm.get('C')),(2,3,4))
     def test_varsize_expression_rejects_negative_axis(self):
-        with self.assertRaises(EraError):self.make().eval('VARSIZE("A",-1)')
+        vm = self.make()
+        with self.assertRaises(EraError):
+            vm.eval('VARSIZE("A",-1)')
+        self.assertEqual(vm.eval('VARSIZE("A",4294967296)'), 1000)
+        with self.assertRaises(EraError) as fault:
+            vm.eval('VARSIZE("missing" + TOSTR(++B), ++C)')
+        self.assertEqual((vm.get('B'), vm.get('C')), (2, 0))
+        self.assertEqual(fault.exception.diagnostic_message,
+                         'VARSIZEの1番目の引数("missing2")が変数名ではありません')
     def test_varsize_omitted_axis(self):self.assertEqual(self.make().eval('VARSIZE("A",)'),1000)
     def test_cvarset_csv_named_index(self):
         vm=self.script('ADDCHARA 0\nADDCHARA 0\nCVARSET ABL,"会話",7',csv={**CHARA,'ABL.csv':'2,会話\n'});self.assertEqual(vm.get('ABL:0:2'),7);self.assertEqual(vm.get('ABL:1:2'),7)
     def test_cvarset_array_descriptor(self):
         vm=self.script('ADDCHARA 0\nCVARSET ABL:0:0,2,7',csv=CHARA);self.assertEqual(vm.get('ABL:0:2'),7)
+    def test_cvarset_range_order_and_narrowing(self):
+        # v24 CVARSET narrows each endpoint and validates start before reading end.
+        body = 'ADDCHARA 0\nADDCHARA 5\n'
+        vm = self.script(body + 'CVARSET CFLAG,0,17,4294967297,0', csv=CHARA)
+        self.assertEqual([vm.get('CFLAG:0:0'), vm.get('CFLAG:1:0')], [17, 0])
+        for args, position in [('2,++B', '４引数(2)'), ('0,3', '５引数(3)')]:
+            with self.subTest(arguments=args):
+                vm = self.make('@MAIN\n' + body + 'CVARSET CFLAG,0,++A,' + args, csv=CHARA)
+                with self.assertRaises(EraError) as fault:
+                    vm.call('MAIN')
+                self.assertEqual(fault.exception.code, 'E_INDEX')
+                self.assertIn(position, str(fault.exception))
+                self.assertEqual((vm.get('A'), vm.get('B'), vm.get('CFLAG:0:0')), (0, 0, 0))
     def test_cvarset_badtype_atomic(self):
         vm=self.make('@MAIN\nADDCHARA 0\nCVARSET ABL,2,"bad"',csv=CHARA)
         with self.assertRaises(EraError):vm.call('MAIN')
         self.assertEqual(vm.get('ABL:0:2'),0)
     def test_reversed_varset_source_empty_range(self):
-        vm=self.script('A=1,2,3\nVARSET A,9,2,1');self.assertEqual([vm.get(f'A:{i}') for i in range(3)],[1,2,3])
+        # Historical test ID retained. The v24 executable swaps the bounds.
+        vm=self.script('A=1,2,3\nVARSET A,9,2,1');self.assertEqual([vm.get(f'A:{i}') for i in range(3)],[1,9,3])
     def test_varset_end_evaluated_before_start(self):
-        vm=self.script('A=3\nVARSET B,A++,A++,A++');self.assertEqual(vm.get('A'),6);self.assertEqual(vm.get('B:3'),0)
+        vm=self.script('A=3\nVARSET B,A++,A++,A++');self.assertEqual(vm.get('A'),6);self.assertEqual(vm.get('B:3'),5)
     def test_strjoin_default_comma(self):
         vm=self.script('A=1,2,3');self.assertEqual(vm.eval('STRJOIN(A,,0,3)'),'1,2,3')
     def test_strjoin_last_argument_is_end_not_count(self):

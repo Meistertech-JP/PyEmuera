@@ -1,0 +1,469 @@
+{
+  "scope": "Original ERB and configuration; original native logs from two byte-identical runs. Guard diagnostics, call site, helper order and result sentinels compared with the CLI; output-channel and display differences retained.",
+  "cases": [
+    {
+      "case_id": "CONFIGQUERY_GETCONFIG_EXPR_UNKNOWN_20261116",
+      "fixture": "GETCONFIG_EXPR_UNKNOWN",
+      "original_inputs": {
+        "ERB/CONFIGGUARD.ERB": "0bf5e07f00283373b63cb2dd8acf953439434f3fa9b63d20dcea428192167cb8",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_core": "GETCONFIG関数:文字列\"ZZ_NO_CONFIG\"は適切なコンフィグ名ではありません",
+      "cli_diagnostic": "ERB/CONFIGGUARD.ERB:13: E_ARGUMENT: GETCONFIG関数:文字列\"ZZ_NO_CONFIG\"は適切なコンフィグ名ではありません",
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_stop": "CONFIGGUARD.ERBの13行目でエラーが発生しました:Emuera1824+v24",
+      "historical_comparison_sha256": "410e5d48ef9aff9f087125ee25b79b6c9b88b18da15915a4edfb2fc2b8643ccd",
+      "native_log_sha256": "60930fd491a069f6c647342c65b2d569cc7498cd46a601f77056d016381dfea0",
+      "source_observations": [
+        {
+          "mode": "native-01",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIG_EXPR_UNKNOWN_native-01.json",
+          "sha256": "4ecdf8ab9d531d81bc63268daceb32b208569473ca3c640ca17850b101d864dc"
+        },
+        {
+          "mode": "native-02",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIG_EXPR_UNKNOWN_native-02.json",
+          "sha256": "ce04b3f18556b232217684875896ea6597381687d63b18e65b7b5b923cedf0a2"
+        }
+      ]
+    },
+    {
+      "case_id": "CONFIGQUERY_GETCONFIG_EXPR_EMPTY_20261116",
+      "fixture": "GETCONFIG_EXPR_EMPTY",
+      "original_inputs": {
+        "ERB/CONFIGGUARD.ERB": "7c04f0f072c21953d9af7170ce27072d5f044f0e5cf5784b4ea4529b3b581498",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_core": "GETCONFIG関数に空文字列が渡されました",
+      "cli_diagnostic": "ERB/CONFIGGUARD.ERB:13: E_ARGUMENT: GETCONFIG関数に空文字列が渡されました",
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_stop": "CONFIGGUARD.ERBの13行目でエラーが発生しました:Emuera1824+v24",
+      "historical_comparison_sha256": "aa601fd43637235df1ded597eb7dd0ae432dc0e747befe536c69513f7c5e4a29",
+      "native_log_sha256": "464e0dedacb2717e7024d8178ad70e57671cdb07275f9f9aa779fb742865803a",
+      "source_observations": [
+        {
+          "mode": "native-01",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIG_EXPR_EMPTY_native-01.json",
+          "sha256": "c59a8b7afd0c7e4fa7a027242f671b1401672102db96c216072d981e513874eb"
+        },
+        {
+          "mode": "native-02",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIG_EXPR_EMPTY_native-02.json",
+          "sha256": "5d311361bfb47d57616bc10fd764f75f96d5ce4e1b60868458aeee5624242c2c"
+        }
+      ]
+    },
+    {
+      "case_id": "CONFIGQUERY_GETCONFIG_EXPR_OPPOSITE_20261116",
+      "fixture": "GETCONFIG_EXPR_OPPOSITE",
+      "original_inputs": {
+        "ERB/CONFIGGUARD.ERB": "b168cdc60534d5461ac6d62be2925fa0b96534cfb871f322f905c5189decb1d2",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_core": "GETCONFIG関数:型が違います（GETCONFIGS関数を使用してください）",
+      "cli_diagnostic": "ERB/CONFIGGUARD.ERB:13: E_TYPE: GETCONFIG関数:型が違います（GETCONFIGS関数を使用してください）",
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_stop": "CONFIGGUARD.ERBの13行目でエラーが発生しました:Emuera1824+v24",
+      "historical_comparison_sha256": "ca4c598d063687ee15fe6727cbde0121156c5c62adcfb4d51051fd89d405a582",
+      "native_log_sha256": "5eb6d0b0c4cdbb92c86ec69ee5048564cb120de9563b5f9ef9fd7366c05a2c55",
+      "source_observations": [
+        {
+          "mode": "native-01",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIG_EXPR_OPPOSITE_native-01.json",
+          "sha256": "67441b2222104e3293cd2e1e944f75d621716469e3117af48ea8a31a2edd80d4"
+        },
+        {
+          "mode": "native-02",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIG_EXPR_OPPOSITE_native-02.json",
+          "sha256": "68a49afc56fd783568d57b16af2f5baeb6a89b72789742ee78f4f29cfdaec9a4"
+        }
+      ]
+    },
+    {
+      "case_id": "CONFIGQUERY_GETCONFIG_EXPR_DISALLOWED_20261116",
+      "fixture": "GETCONFIG_EXPR_DISALLOWED",
+      "original_inputs": {
+        "ERB/CONFIGGUARD.ERB": "9b21a50ea9870a6e3f067d654b4ebb5aa021613ee699a50ac3fdad7e56363a9b",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_core": "GETCONFIG関数:コンフィグ文字列\"ウィンドウ高さ\"の値の取得は許可されていません",
+      "cli_diagnostic": "ERB/CONFIGGUARD.ERB:13: E_ARGUMENT: GETCONFIG関数:コンフィグ文字列\"ウィンドウ高さ\"の値の取得は許可されていません",
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_stop": "CONFIGGUARD.ERBの13行目でエラーが発生しました:Emuera1824+v24",
+      "historical_comparison_sha256": "3822088cc35c859fed14678d4f77a0f84bdc4aebaba2d2dccc0658eb34b96a50",
+      "native_log_sha256": "4e8363e31a88d987b54cec6d05cdb30f4eba2a87fed849b92be66c330175122e",
+      "source_observations": [
+        {
+          "mode": "native-01",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIG_EXPR_DISALLOWED_native-01.json",
+          "sha256": "4f141e39d772f35526de9cda3a2ffe075cb15514994968da99333ec0623f9def"
+        },
+        {
+          "mode": "native-02",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIG_EXPR_DISALLOWED_native-02.json",
+          "sha256": "d16099fd4d07ab2889616d5d5ea2bfebb523216c2f9327e18879f03cdda578e1"
+        }
+      ]
+    },
+    {
+      "case_id": "CONFIGQUERY_GETCONFIGS_EXPR_UNKNOWN_20261116",
+      "fixture": "GETCONFIGS_EXPR_UNKNOWN",
+      "original_inputs": {
+        "ERB/CONFIGGUARD.ERB": "d226c6d1a3e58b92636b17ccdb8e58650d14a83ed29b766eaaec0eca483e7807",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_core": "GETCONFIGS関数:文字列\"ZZ_NO_CONFIG\"は適切なコンフィグ名ではありません",
+      "cli_diagnostic": "ERB/CONFIGGUARD.ERB:13: E_ARGUMENT: GETCONFIGS関数:文字列\"ZZ_NO_CONFIG\"は適切なコンフィグ名ではありません",
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_stop": "CONFIGGUARD.ERBの13行目でエラーが発生しました:Emuera1824+v24",
+      "historical_comparison_sha256": "f1f43fd87ccdd1500f4d651570587160a434f11398a369896b340587799a574b",
+      "native_log_sha256": "45d3eed7bcd5b8a3e09b9bdc221b89448b1451168ddfd587ffffd209a447ea68",
+      "source_observations": [
+        {
+          "mode": "native-01",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIGS_EXPR_UNKNOWN_native-01.json",
+          "sha256": "79dbc60ccf23172be9f0982c03d0681e12d6050899c21909630c69139ba5df3b"
+        },
+        {
+          "mode": "native-02",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIGS_EXPR_UNKNOWN_native-02.json",
+          "sha256": "da790b1329224b96a1f50d99ef76111f92a0f47c978b0934c291a8d5a1b888d2"
+        }
+      ]
+    },
+    {
+      "case_id": "CONFIGQUERY_GETCONFIGS_EXPR_EMPTY_20261116",
+      "fixture": "GETCONFIGS_EXPR_EMPTY",
+      "original_inputs": {
+        "ERB/CONFIGGUARD.ERB": "44650bd865741004bd18b3d613c82330f5fb4fd34ffefc7e4ace4e8e29216413",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_core": "GETCONFIGS関数に空文字列が渡されました",
+      "cli_diagnostic": "ERB/CONFIGGUARD.ERB:13: E_ARGUMENT: GETCONFIGS関数に空文字列が渡されました",
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_stop": "CONFIGGUARD.ERBの13行目でエラーが発生しました:Emuera1824+v24",
+      "historical_comparison_sha256": "f6342fe1e7c884b99225fd484627d0b4d439de559b6496110f440771158c2312",
+      "native_log_sha256": "01d27cfaf66c204cf3bae13973dc17e1956aab04e8f4bc9c0a19652e653d6cc9",
+      "source_observations": [
+        {
+          "mode": "native-01",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIGS_EXPR_EMPTY_native-01.json",
+          "sha256": "ccc4fd548caeaf5eb9f6c1efda4810ed1a2b86ce0d5d56cc5b44d64cc05c6741"
+        },
+        {
+          "mode": "native-02",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIGS_EXPR_EMPTY_native-02.json",
+          "sha256": "7761b39eda7bb3e6b9c8a3f606a251528451bbfc854521dcb528e491e8d49737"
+        }
+      ]
+    },
+    {
+      "case_id": "CONFIGQUERY_GETCONFIGS_EXPR_OPPOSITE_20261116",
+      "fixture": "GETCONFIGS_EXPR_OPPOSITE",
+      "original_inputs": {
+        "ERB/CONFIGGUARD.ERB": "e1a3fb2adf545a96a24aedbd51465c93615fa5e7674ca266371adfbde6ef48c7",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_core": "GETCONFIGS関数:型が違います（GETCONFIG関数を使用してください）",
+      "cli_diagnostic": "ERB/CONFIGGUARD.ERB:13: E_TYPE: GETCONFIGS関数:型が違います（GETCONFIG関数を使用してください）",
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_stop": "CONFIGGUARD.ERBの13行目でエラーが発生しました:Emuera1824+v24",
+      "historical_comparison_sha256": "d2c1e0c78b243f470ffbd9a8546396769dfd9fee0e3b5d79cd676aa8f56fb293",
+      "native_log_sha256": "3b0e939ce9e8eb5cb835c2ed46c2d92fecda09707899ded726ba02b46e59fd32",
+      "source_observations": [
+        {
+          "mode": "native-01",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIGS_EXPR_OPPOSITE_native-01.json",
+          "sha256": "c03a34168011dced82179c6337054af2acd72b9c3487cf5c3422ba908c0866cd"
+        },
+        {
+          "mode": "native-02",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIGS_EXPR_OPPOSITE_native-02.json",
+          "sha256": "61fe6aa3098c2cb4c8186816921144771f3c697fd8065a2f002df69682a240a5"
+        }
+      ]
+    },
+    {
+      "case_id": "CONFIGQUERY_GETCONFIGS_EXPR_DISALLOWED_20261116",
+      "fixture": "GETCONFIGS_EXPR_DISALLOWED",
+      "original_inputs": {
+        "ERB/CONFIGGUARD.ERB": "97d5e1b4a77945da4dbc382f44fccbca92bed659eccfaacdfdc551522d205a17",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_core": "GETCONFIGS関数:コンフィグ文字列\"ウィンドウ高さ\"の値の取得は許可されていません",
+      "cli_diagnostic": "ERB/CONFIGGUARD.ERB:13: E_ARGUMENT: GETCONFIGS関数:コンフィグ文字列\"ウィンドウ高さ\"の値の取得は許可されていません",
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_stop": "CONFIGGUARD.ERBの13行目でエラーが発生しました:Emuera1824+v24",
+      "historical_comparison_sha256": "45a942dae770fc82d9807465736610304515ac02454706f5befe38399faa389c",
+      "native_log_sha256": "a248bd80a62f28ca02d0557a341a5fccd948e2c2702f5254820e124d682297a9",
+      "source_observations": [
+        {
+          "mode": "native-01",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIGS_EXPR_DISALLOWED_native-01.json",
+          "sha256": "f92cae271d3d04c41afb06d04a5a12b9015ef3f4ca8d2870652b3aeddf6109e4"
+        },
+        {
+          "mode": "native-02",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIGS_EXPR_DISALLOWED_native-02.json",
+          "sha256": "ed2c4a7325028abd185c8d5c70a27db3faf4d30438168bb87e66311b434eaa71"
+        }
+      ]
+    },
+    {
+      "case_id": "CONFIGQUERY_GETCONFIG_CMD_UNKNOWN_20261116",
+      "fixture": "GETCONFIG_CMD_UNKNOWN",
+      "original_inputs": {
+        "ERB/CONFIGGUARD.ERB": "0e81c07a47e8b7544abb399a81d2a275409b00bec17a01550e2dd2443ccc2fcb",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_core": "GETCONFIG関数:文字列\"ZZ_NO_CONFIG\"は適切なコンフィグ名ではありません",
+      "cli_diagnostic": "ERB/CONFIGGUARD.ERB:13: E_ARGUMENT: GETCONFIG関数:文字列\"ZZ_NO_CONFIG\"は適切なコンフィグ名ではありません",
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_stop": "CONFIGGUARD.ERBの13行目でエラーが発生しました:Emuera1824+v24",
+      "historical_comparison_sha256": "24eca7871bb916b25a117842891fb407f1b92f517ac087b6d92ce187b99349de",
+      "native_log_sha256": "8f74dd19603a31238209989af267f01b148c69ae927d9289c3d8c4a1f6baeec4",
+      "source_observations": [
+        {
+          "mode": "native-01",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIG_CMD_UNKNOWN_native-01.json",
+          "sha256": "badb122f5843fdcefd7f6f2e23c4fbdadd42c78b43073c5ef97c1f4241d04f3b"
+        },
+        {
+          "mode": "native-02",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIG_CMD_UNKNOWN_native-02.json",
+          "sha256": "01cca9fad319a57e662ae15743ae1ada517c8456dee8672cee7ba67ab0ecef9a"
+        }
+      ]
+    },
+    {
+      "case_id": "CONFIGQUERY_GETCONFIG_CMD_EMPTY_20261116",
+      "fixture": "GETCONFIG_CMD_EMPTY",
+      "original_inputs": {
+        "ERB/CONFIGGUARD.ERB": "43350ff00fcd81f4280d20826fa26b677c444bd604bba9fd1c29df5705b9beb2",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_core": "GETCONFIG関数に空文字列が渡されました",
+      "cli_diagnostic": "ERB/CONFIGGUARD.ERB:13: E_ARGUMENT: GETCONFIG関数に空文字列が渡されました",
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_stop": "CONFIGGUARD.ERBの13行目でエラーが発生しました:Emuera1824+v24",
+      "historical_comparison_sha256": "656e4f3b78f505e529c7a987a181813fce1dec65e5832adf1dcfc131929916cc",
+      "native_log_sha256": "2ef0945ecd480bb86c6a58ba936aae2cf42ee531ca5335d74b8ac4b4f5c9dcf3",
+      "source_observations": [
+        {
+          "mode": "native-01",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIG_CMD_EMPTY_native-01.json",
+          "sha256": "0554d14a4e673cee787fba9946fef366031bef3330f1ffe2b228ba7aa05ab884"
+        },
+        {
+          "mode": "native-02",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIG_CMD_EMPTY_native-02.json",
+          "sha256": "a59b378715cb43e2f0b49f88471f78286145a9599f721fa4ed770cfb6699cea0"
+        }
+      ]
+    },
+    {
+      "case_id": "CONFIGQUERY_GETCONFIG_CMD_OPPOSITE_20261116",
+      "fixture": "GETCONFIG_CMD_OPPOSITE",
+      "original_inputs": {
+        "ERB/CONFIGGUARD.ERB": "16b89f545e33f46f9b73f4926ce131a6d406e27e827d6889c5445efed51b21ca",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_core": "GETCONFIG関数:型が違います（GETCONFIGS関数を使用してください）",
+      "cli_diagnostic": "ERB/CONFIGGUARD.ERB:13: E_TYPE: GETCONFIG関数:型が違います（GETCONFIGS関数を使用してください）",
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_stop": "CONFIGGUARD.ERBの13行目でエラーが発生しました:Emuera1824+v24",
+      "historical_comparison_sha256": "760571dbfe35d434b4214276805036a4c812c5386417aa76d829c130bfb436e6",
+      "native_log_sha256": "c63f586e8612080eba949b796aebb65f80dc6568a2a5c1f4c419a6d8a6cfcfc4",
+      "source_observations": [
+        {
+          "mode": "native-01",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIG_CMD_OPPOSITE_native-01.json",
+          "sha256": "b8a70f7243468fbe05bcaa261c2ea12511e320849026f427039275ab59f3aa4a"
+        },
+        {
+          "mode": "native-02",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIG_CMD_OPPOSITE_native-02.json",
+          "sha256": "6c488b11d22e70bea2d42200c783fb37a186ffd3fd3d762cfe4ccbb1d2eca462"
+        }
+      ]
+    },
+    {
+      "case_id": "CONFIGQUERY_GETCONFIG_CMD_DISALLOWED_20261116",
+      "fixture": "GETCONFIG_CMD_DISALLOWED",
+      "original_inputs": {
+        "ERB/CONFIGGUARD.ERB": "6bd33a26fd223310f5fd9894b31ba6d873792b69dbead369b58c985c9a0e5fea",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_core": "GETCONFIG関数:コンフィグ文字列\"ウィンドウ高さ\"の値の取得は許可されていません",
+      "cli_diagnostic": "ERB/CONFIGGUARD.ERB:13: E_ARGUMENT: GETCONFIG関数:コンフィグ文字列\"ウィンドウ高さ\"の値の取得は許可されていません",
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_stop": "CONFIGGUARD.ERBの13行目でエラーが発生しました:Emuera1824+v24",
+      "historical_comparison_sha256": "b74e7ea162fcf7d4d1d2ba90bee76ee8169777c44cc957c89df8075e6fb07c50",
+      "native_log_sha256": "00845060891cfe26d3ed18340181290e3532339457a2e9ed176506d7508dbb4d",
+      "source_observations": [
+        {
+          "mode": "native-01",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIG_CMD_DISALLOWED_native-01.json",
+          "sha256": "bd225b225d07a30d2aa7a5b2edb55664240fb8ac5dab6bc624aca65a76414ddd"
+        },
+        {
+          "mode": "native-02",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIG_CMD_DISALLOWED_native-02.json",
+          "sha256": "3a7afc516deaabba5f68011afa65327c05fbe553c21ab5413db556cb2f65fb92"
+        }
+      ]
+    },
+    {
+      "case_id": "CONFIGQUERY_GETCONFIGS_CMD_UNKNOWN_20261116",
+      "fixture": "GETCONFIGS_CMD_UNKNOWN",
+      "original_inputs": {
+        "ERB/CONFIGGUARD.ERB": "8c300ecadd55888242392a9e5677286da4d69078983e1214259088cb384bd76d",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_core": "GETCONFIGS関数:文字列\"ZZ_NO_CONFIG\"は適切なコンフィグ名ではありません",
+      "cli_diagnostic": "ERB/CONFIGGUARD.ERB:13: E_ARGUMENT: GETCONFIGS関数:文字列\"ZZ_NO_CONFIG\"は適切なコンフィグ名ではありません",
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_stop": "CONFIGGUARD.ERBの13行目でエラーが発生しました:Emuera1824+v24",
+      "historical_comparison_sha256": "1ed13172be60026f22341174d14f6a59fdb9c2ff0f2c0e33a416e651888bafa0",
+      "native_log_sha256": "598962e5638e2fe88dd7479510d0c893f4bfbf2b1b5d45a1405739a002c30471",
+      "source_observations": [
+        {
+          "mode": "native-01",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIGS_CMD_UNKNOWN_native-01.json",
+          "sha256": "9b5c4d4a813d6b2328ff063841a686ab931a425128d96a2c72c4f27c45763f08"
+        },
+        {
+          "mode": "native-02",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIGS_CMD_UNKNOWN_native-02.json",
+          "sha256": "0f944b7c701488871907b94ac5b4e5517c67aad9692edf23ab2eb14d7e7ee7e8"
+        }
+      ]
+    },
+    {
+      "case_id": "CONFIGQUERY_GETCONFIGS_CMD_EMPTY_20261116",
+      "fixture": "GETCONFIGS_CMD_EMPTY",
+      "original_inputs": {
+        "ERB/CONFIGGUARD.ERB": "f42171b9b1678bbcf0016d522d1db1454493526bfd090bc2ef7e4369ac654bf1",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_core": "GETCONFIGS関数に空文字列が渡されました",
+      "cli_diagnostic": "ERB/CONFIGGUARD.ERB:13: E_ARGUMENT: GETCONFIGS関数に空文字列が渡されました",
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_stop": "CONFIGGUARD.ERBの13行目でエラーが発生しました:Emuera1824+v24",
+      "historical_comparison_sha256": "e79f51ce588bf6edd8ae69a324dd0032cb287a9fa94a02014ba6e032babf14d5",
+      "native_log_sha256": "290918622263c3da0eef5f16701166ff52d262bf139ee5ea748b041abba71d3d",
+      "source_observations": [
+        {
+          "mode": "native-01",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIGS_CMD_EMPTY_native-01.json",
+          "sha256": "09d3f3edc6015577b1d391a645e4cb8e46ade4db3b39900e49a0563d1e7bfdb2"
+        },
+        {
+          "mode": "native-02",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIGS_CMD_EMPTY_native-02.json",
+          "sha256": "3c89def8fc2b61aa2358773c711fd62a942d3b0909a74c03ec0404daeaf026bc"
+        }
+      ]
+    },
+    {
+      "case_id": "CONFIGQUERY_GETCONFIGS_CMD_OPPOSITE_20261116",
+      "fixture": "GETCONFIGS_CMD_OPPOSITE",
+      "original_inputs": {
+        "ERB/CONFIGGUARD.ERB": "48b41568b4a0be83993d6fbadf60dbdbb18262f9437e78c6496500108d2bc8fb",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_core": "GETCONFIGS関数:型が違います（GETCONFIG関数を使用してください）",
+      "cli_diagnostic": "ERB/CONFIGGUARD.ERB:13: E_TYPE: GETCONFIGS関数:型が違います（GETCONFIG関数を使用してください）",
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_stop": "CONFIGGUARD.ERBの13行目でエラーが発生しました:Emuera1824+v24",
+      "historical_comparison_sha256": "6ed091bdc8bb8fa4b54182f72df7a453e9008c4540915b8c097ae77441d762eb",
+      "native_log_sha256": "4febbd2c97b953d2ca085355c1f0359ae2244e39b76677fb4c34a4b33ae638b0",
+      "source_observations": [
+        {
+          "mode": "native-01",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIGS_CMD_OPPOSITE_native-01.json",
+          "sha256": "12fdef7e9e5a6bfd8eebdda9c541b45403a5e9b5d28c7e520ecdb4ce6475e036"
+        },
+        {
+          "mode": "native-02",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIGS_CMD_OPPOSITE_native-02.json",
+          "sha256": "085d66d2b8172cdee6caa1ee4ef8b8b04260efabe7db68169d136c33047f1f88"
+        }
+      ]
+    },
+    {
+      "case_id": "CONFIGQUERY_GETCONFIGS_CMD_DISALLOWED_20261116",
+      "fixture": "GETCONFIGS_CMD_DISALLOWED",
+      "original_inputs": {
+        "ERB/CONFIGGUARD.ERB": "6c02369e151ac71838cc4e74e061b3a36271408a64145976162b34c629b5c497",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_core": "GETCONFIGS関数:コンフィグ文字列\"ウィンドウ高さ\"の値の取得は許可されていません",
+      "cli_diagnostic": "ERB/CONFIGGUARD.ERB:13: E_ARGUMENT: GETCONFIGS関数:コンフィグ文字列\"ウィンドウ高さ\"の値の取得は許可されていません",
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_stop": "CONFIGGUARD.ERBの13行目でエラーが発生しました:Emuera1824+v24",
+      "historical_comparison_sha256": "0a7f476faa6651f02f4b6221710399fa1c4d994e1dabaff503d0ba9d9f97fdc3",
+      "native_log_sha256": "00147dfb12bf15965c230ef7d8a2669f5e214ec1cbcd579233bd53776700f58f",
+      "source_observations": [
+        {
+          "mode": "native-01",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIGS_CMD_DISALLOWED_native-01.json",
+          "sha256": "48b187198002d7e6b73a0e7672a4ae825abb8d88d2b0c963f221ba0005b22e52"
+        },
+        {
+          "mode": "native-02",
+          "observation_path": "evidence/config-query-guards-followup-20261116/observations/GETCONFIGS_CMD_DISALLOWED_native-02.json",
+          "sha256": "7d54eff4585f7791eff3c1f00b9ce33226580be6f4f59e26fcc42340f68b9916"
+        }
+      ]
+    }
+  ]
+}

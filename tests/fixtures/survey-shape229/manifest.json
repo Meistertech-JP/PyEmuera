@@ -1,0 +1,48 @@
+{
+  "source_collection": "print-shapes-images-20261113-229",
+  "native_repetitions_identical": 2,
+  "cases": {
+    "space_valid": {
+      "native_wraps": 2,
+      "files": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "emuera.log": "d8ff4b9e002132f3e8d3f19c254668a39e21c0473714f2046058abd58f3e0784",
+        "ERB/SEARCHBOUND01.ERB": "4adc185c212453a68daf8446cf48f3b89fa65ba259ab9898fd67a3e991122d4f"
+      }
+    },
+    "rect_valid": {
+      "native_wraps": 1,
+      "files": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "emuera.log": "d117ce84f90391f417b365ba920c5f0d03005a2bd433575e5d2df552852b1aa9",
+        "ERB/SEARCHBOUND01.ERB": "2406571e5f151b446a1153c93e95bf632d913abe20f6b6c78bc2746d90ad5718"
+      }
+    },
+    "rect_shape_fallback": {
+      "native_wraps": 1,
+      "files": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "emuera.log": "3fdaa2d8854a68b769984b9d2559c132f167ff368911cc30b9d421679882adf6",
+        "ERB/SEARCHBOUND01.ERB": "9299052d50b0af154dee6f1d3aee9478442515843cab33d2bbe72a2c10b0e58b"
+      }
+    },
+    "image_existing": {
+      "native_wraps": 1,
+      "files": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "emuera.log": "92c409278033a22623a4644ad56725e0d94c63267a678e870d98209ae07de69c",
+        "ERB/SEARCHBOUND01.ERB": "8a76a49e043bc93d3b140fc32c1147975ccb00eaa082f6e68a253e89d92151bf",
+        "resources/PIX221.BMP": "38ed6e6bf1c90a869cffed28a65fcf7b14c8eb6f0ae95762219f073e05ca5210",
+        "resources/SPRITE229.csv": "c45d4c56da40c85ac5306df93be15a0dbf87eb31251f4f15444bca1c7866f2c7"
+      }
+    },
+    "image_missing": {
+      "native_wraps": 0,
+      "files": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "emuera.log": "3485fe4ded0feb68497fcfbad02a6fd0bdb8c7c7c711d2b02cbd25426a20a7ee",
+        "ERB/SEARCHBOUND01.ERB": "2c0ce63aecf9e0425bb37fa2ac6accf5dc27e07681e4c72e938746a31f0263ce"
+      }
+    }
+  }
+}

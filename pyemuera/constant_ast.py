@@ -8,6 +8,7 @@ Uncovered CanRestructure/UniqueRestructure contracts stay runtime expressions.
 
 from .expr import apply_binary, integer, i64
 from .errors import EraError
+from .custom_function_arguments import COLOR_MATRIX_POSITION
 
 
 def _unary(op, value):
@@ -83,6 +84,7 @@ class Reducer:
     def arguments(self, name, nodes):
         """Source UniqueRestructure exceptions for descriptor operands."""
         skip_first = name in ('GETNUM', 'STRJOIN')
+        matrix_position = COLOR_MATRIX_POSITION.get(name)
         retain_first = name in (
             'MATCH',
             'CMATCH',
@@ -96,7 +98,7 @@ class Reducer:
                 args.append(node)
                 continue
             reduced = self.reduce(node)
-            args.append(node if i == 0 and retain_first else reduced)
+            args.append(node if i == matrix_position or (i == 0 and retain_first) else reduced)
         return tuple(args)
 
 
@@ -206,3 +208,71 @@ LIMIT LOG LOG10 MAX MIN MONEYSTR POWER PRINTCLENGTH PRINTCPERLINE REPLACE SAVENO
 SIGN SQRT STRCOUNT STRFIND STRFINDU STRFORM STRJOIN STRLENS STRLENSU SUBSTRING
 SUBSTRINGU TOFULL TOHALF TOINT TOLOWER TOSTR TOUPPER UNICODE UNICODEBYTE VARSIZE""".split()
 )
+
+
+def validate_declaration_constant(vm, node, evaluate_base):
+    from .function_resolution import expression_user_method
+
+    def check(node):
+        kind = node[0]
+        if kind == 'lit':
+            return
+        if kind == 'var':
+            name, indices = node[1:]
+            for index in indices:
+                check(index)
+            if name in {'__INT_MAX__', '__INT_MIN__'}:
+                return
+            variable = vm.active_init.get(name) or vm.data.variables.get(name)
+            if variable is None and name != 'RAND':
+                # Resolve through the VM so forward declarations retain
+                # the loader's retryable unknown-variable diagnostic.
+                variable = vm.lookup(name)
+            if variable is not None and variable.readonly:
+                return
+            raise EraError(
+                '配列の初期値には定数のみ指定できます', code='E_DECLARATION'
+            )
+        if kind == 'call':
+            name, args = node[1:]
+            if name == 'RAND' or expression_user_method(
+                vm.program.functions, name
+            ):
+                raise EraError(
+                    '配列の初期値には定数のみ指定できます', code='E_DECLARATION'
+                )
+            if name not in LOAD_CONSTANT_METHODS:
+                raise EraError(
+                    '配列の初期値には定数のみ指定できます', code='E_DECLARATION'
+                )
+            for i, child in enumerate(args):
+                if child[0] == 'missing':
+                    continue
+                if name == 'GETNUM' and i == 0 and child[0] == 'var':
+                    # Getnum.UniqueRestructure only reduces its keyword;
+                    # the first descriptor contributes its immutable CSV code.
+                    continue
+                check(child)
+            if name == 'STRFORM' and args:
+                from .expr import parse
+                from .formatting import form_expression_sources
+
+                text = evaluate_base(args[0])
+                for expression, _ in form_expression_sources(text):
+                    check(parse(expression))
+            return
+        if kind in {'unary', 'binary', 'ternary'}:
+            children = node[2:] if kind != 'ternary' else node[1:]
+            for child in children:
+                check(child)
+            return
+        if kind == 'form':
+            from .expr import parse
+            from .formatting import form_expression_sources
+
+            for expression, _ in form_expression_sources(node[1]):
+                check(parse(expression))
+            return
+        raise EraError('配列の初期値には定数のみ指定できます', code='E_DECLARATION')
+
+    check(node)

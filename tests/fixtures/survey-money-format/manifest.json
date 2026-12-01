@@ -1,0 +1,105 @@
+{
+  "config": "r41_analysis_native/syntax-error/emuera.config",
+  "cases": [
+    {
+      "case_id": "MONEY_FORMAT_20261116_PEBAD",
+      "fixture": {
+        "ERB/MAIN.ERB": "PEBAD.ERB",
+        "csv/_Replace.csv": "P.csv"
+      },
+      "input_sha256": {
+        "ERB/MAIN.ERB": "790528e67847b7e1f876629fa82a15d3c6b34b574fd21d51fb143e3826134bb6",
+        "csv/_Replace.csv": "451adf990fa8f914cfc89e639413bd47de44b6b37d7aff55bb82ef35fdbb1508",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_logs": [
+        "92567c91144b8809e879b9f56c696bb49b06184826e5f3bc7888ef3fe272cb50",
+        "92567c91144b8809e879b9f56c696bb49b06184826e5f3bc7888ef3fe272cb50"
+      ],
+      "public_stdout": "f0b0788398ab9c3215d7d92fd0b3725ed703d44ea99ed2af346236d1836b2f7d",
+      "public_stderr": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+      "trace": [
+        "ARG PEBAD SLOT=1 COUNT=1 ORDER=1",
+        "ARG PEBAD SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "stop_line": 13,
+      "diagnostic": "MONEYSTR関数の第2引数の書式指定が間違っています",
+      "post_error_values": "unobserved"
+    },
+    {
+      "case_id": "MONEY_FORMAT_20261116_PMBAD",
+      "fixture": {
+        "ERB/MAIN.ERB": "PMBAD.ERB",
+        "csv/_Replace.csv": "P.csv"
+      },
+      "input_sha256": {
+        "ERB/MAIN.ERB": "2ee0b7a6a4916158b01893c2656b6982df2a89814fa55bfa800c041a47df5e69",
+        "csv/_Replace.csv": "451adf990fa8f914cfc89e639413bd47de44b6b37d7aff55bb82ef35fdbb1508",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_logs": [
+        "78e4fdbce4b34661f3066895945d79f1abb35fbb53d069ab4e8bbe61e607daba",
+        "78e4fdbce4b34661f3066895945d79f1abb35fbb53d069ab4e8bbe61e607daba"
+      ],
+      "public_stdout": "fdab1b0ba4acea1231252a7ceb58e9d90485dc029580546e6cd0aaecbd8ab597",
+      "public_stderr": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+      "trace": [
+        "ARG PMBAD SLOT=1 COUNT=1 ORDER=1",
+        "ARG PMBAD SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "stop_line": 13,
+      "diagnostic": "MONEYSTR関数の第2引数の書式指定が間違っています",
+      "post_error_values": "unobserved"
+    },
+    {
+      "case_id": "MONEY_FORMAT_20261116_SEBAD",
+      "fixture": {
+        "ERB/MAIN.ERB": "SEBAD.ERB",
+        "csv/_Replace.csv": "S.csv"
+      },
+      "input_sha256": {
+        "ERB/MAIN.ERB": "2890b2f9e31428a28012e225458d2f4fe6471ae69262fef2f8d2fe1cb83c3734",
+        "csv/_Replace.csv": "201c0b2f88da9a4ea63cedc57067423550b42f6266ed42099af90316b547e2a9",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_logs": [
+        "a21925d810e068b741cbb9f1bf27f9590d00390d6b20ccaf80cd44c1bdd1207f",
+        "a21925d810e068b741cbb9f1bf27f9590d00390d6b20ccaf80cd44c1bdd1207f"
+      ],
+      "public_stdout": "b185ee30b5d8842742baf19490862f528da152644ca66e3cb7b6b4043f5bd186",
+      "public_stderr": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+      "trace": [
+        "ARG SEBAD SLOT=1 COUNT=1 ORDER=1",
+        "ARG SEBAD SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "stop_line": 13,
+      "diagnostic": "MONEYSTR関数の第2引数の書式指定が間違っています",
+      "post_error_values": "unobserved"
+    },
+    {
+      "case_id": "MONEY_FORMAT_20261116_SMBAD",
+      "fixture": {
+        "ERB/MAIN.ERB": "SMBAD.ERB",
+        "csv/_Replace.csv": "S.csv"
+      },
+      "input_sha256": {
+        "ERB/MAIN.ERB": "df0607f981edb5c8166b56c5077c0265389465366ba5b44cd548909fb96ea42d",
+        "csv/_Replace.csv": "201c0b2f88da9a4ea63cedc57067423550b42f6266ed42099af90316b547e2a9",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_logs": [
+        "7ef772904931931f98c85ee80ef08d506b41d619179306b8346bb4e2bad9449c",
+        "7ef772904931931f98c85ee80ef08d506b41d619179306b8346bb4e2bad9449c"
+      ],
+      "public_stdout": "ee8298d3ce60d552ae1ab58f22b9d1290c9f53368274b21ce5da8628f2141456",
+      "public_stderr": "67bb30196dff2e06ab5873c296e59b0a07180ceda7d176a0e674c3a0451468cb",
+      "trace": [
+        "ARG SMBAD SLOT=1 COUNT=1 ORDER=1",
+        "ARG SMBAD SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "stop_line": 13,
+      "diagnostic": "MONEYSTR関数の第2引数の書式指定が間違っています",
+      "post_error_values": "unobserved"
+    }
+  ]
+}

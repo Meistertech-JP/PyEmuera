@@ -1,0 +1,147 @@
+{
+  "source": {
+    "member": "Emuera1824+v24/src1824+v24/src1824/Emuera/GameData/Function/Creator.Method.cs",
+    "archive_sha256": "fd0dd5b83ab3f929e69de0b9af739fa9bf785b6f510b30d11aaf44db35af182a",
+    "member_sha256": "e4efac8f8a81734e9cc75f893008dd8d5120e44e3391c44c075a582c0661cf08",
+    "excerpt_sha256": "c799b9533c36e7bccd588cd3b8b2fc6410513bf886ad4b671fe2320ca39038ae",
+    "start_line": 4109,
+    "end_line": 4125
+  },
+  "cases": {
+    "GRAPHICS234_timer-expression-outofrange": {
+      "native_log": {
+        "path": "evidence/graphics-native-saved-20261117/assets/TIMERERR/raw/native-01.bin",
+        "sha256": "872767cfc0e8a231dde7081c38a15612a03d4fcfcc87fdeb1a0a3840b2e8eb93",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/e5f1e30522870998868c0a9baf5351505c9ec86dc81af63f29de4371c142e3d5.bin",
+        "sha256": "e5f1e30522870998868c0a9baf5351505c9ec86dc81af63f29de4371c142e3d5",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:timer-expression-outofrange"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:timer-expression-outofrange"
+      },
+      "archived_native_repeat_links": [
+        {
+          "path": "evidence/sprite-lifecycle-animation-20261113-234/timer-expression-outofrange/native-01/emuera.log",
+          "sha256_current": "872767cfc0e8a231dde7081c38a15612a03d4fcfcc87fdeb1a0a3840b2e8eb93"
+        },
+        {
+          "path": "evidence/sprite-lifecycle-animation-20261113-234/timer-expression-outofrange/native-02/emuera.log",
+          "sha256_current": "872767cfc0e8a231dde7081c38a15612a03d4fcfcc87fdeb1a0a3840b2e8eb93"
+        }
+      ],
+      "native_invocation_line": 9,
+      "native_value": 32768,
+      "form": "expression"
+    },
+    "GRAPHICS234_timer-method-outofrange": {
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/8f68e4003134ede50740fd52da9550d6229adc1cf175e888935a321e4ca0f9ff.bin",
+        "sha256": "8f68e4003134ede50740fd52da9550d6229adc1cf175e888935a321e4ca0f9ff",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/4b69a4982d98bedee787a9b8462a42cde891372a92e0b6cf08fb6a35f6e51436.bin",
+        "sha256": "4b69a4982d98bedee787a9b8462a42cde891372a92e0b6cf08fb6a35f6e51436",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:timer-method-outofrange"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:timer-method-outofrange"
+      },
+      "archived_native_repeat_links": [
+        {
+          "path": "evidence/sprite-lifecycle-animation-20261113-234/timer-method-outofrange-resume01/native-01/emuera.log",
+          "sha256_current": "8f68e4003134ede50740fd52da9550d6229adc1cf175e888935a321e4ca0f9ff"
+        },
+        {
+          "path": "evidence/sprite-lifecycle-animation-20261113-234/timer-method-outofrange-resume01/native-02/emuera.log",
+          "sha256_current": "8f68e4003134ede50740fd52da9550d6229adc1cf175e888935a321e4ca0f9ff"
+        }
+      ],
+      "native_invocation_line": 9,
+      "native_value": 32768,
+      "form": "method"
+    }
+  },
+  "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "scope": "Saved Native diagnostic and stop line. The observation window does not contain the post-error operand accumulator.",
+  "candidate_comparison": {
+    "GRAPHICS234_timer-expression-outofrange": {
+      "public_3_0_0": {
+        "candidate_pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "returncode": 1,
+        "stdout_sha256": "df9a6b104d18dfc173575d05315df5a56b584d98951d08e0ad8f4982fe999aab",
+        "stderr_sha256": "ae4e71f1f9c727ec8cec4d007537d1abcfd002ca6538ec216515f069b3985144",
+        "native_diagnostic": "SETANIMETIMER関数:第1引数に不適切な値(32768)が指定されました",
+        "diagnostic_matches_native_line_and_text": false,
+        "reached_before_marker": true,
+        "reached_continuation": false
+      },
+      "gsetpen_candidate": {
+        "candidate_pyz_sha256": "cbc20c5e29629d423b7487460915eda9bb9a230506b3c0ebda6db12fbd6d9804",
+        "returncode": 1,
+        "stdout_sha256": "df9a6b104d18dfc173575d05315df5a56b584d98951d08e0ad8f4982fe999aab",
+        "stderr_sha256": "ae4e71f1f9c727ec8cec4d007537d1abcfd002ca6538ec216515f069b3985144",
+        "native_diagnostic": "SETANIMETIMER関数:第1引数に不適切な値(32768)が指定されました",
+        "diagnostic_matches_native_line_and_text": false,
+        "reached_before_marker": true,
+        "reached_continuation": false
+      },
+      "new_candidate": {
+        "candidate_pyz_sha256": "84f88006eab9c42684a1fdc6b124efac35f7cdfffbae60c560b5a7e1c0b47edc",
+        "returncode": 1,
+        "stdout_sha256": "df9a6b104d18dfc173575d05315df5a56b584d98951d08e0ad8f4982fe999aab",
+        "stderr_sha256": "11d1e62e3a0cda0f2dca1127222d4f22f1070ec800a203712cdd9c066c4bd66b",
+        "native_diagnostic": "SETANIMETIMER関数:第1引数に不適切な値(32768)が指定されました",
+        "diagnostic_matches_native_line_and_text": true,
+        "reached_before_marker": true,
+        "reached_continuation": false
+      }
+    },
+    "GRAPHICS234_timer-method-outofrange": {
+      "public_3_0_0": {
+        "candidate_pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "returncode": 1,
+        "stdout_sha256": "d9b041f6f62c20909ab2639b5718f98559cceea59c626251f9acd50cac96524a",
+        "stderr_sha256": "9afb9cd20a9663712ec180562638ad19d84965a8827d840db0236dd21f7732db",
+        "native_diagnostic": "SETANIMETIMER関数:第1引数に不適切な値(32768)が指定されました",
+        "diagnostic_matches_native_line_and_text": false,
+        "reached_before_marker": false,
+        "reached_continuation": false
+      },
+      "gsetpen_candidate": {
+        "candidate_pyz_sha256": "cbc20c5e29629d423b7487460915eda9bb9a230506b3c0ebda6db12fbd6d9804",
+        "returncode": 1,
+        "stdout_sha256": "d9b041f6f62c20909ab2639b5718f98559cceea59c626251f9acd50cac96524a",
+        "stderr_sha256": "9afb9cd20a9663712ec180562638ad19d84965a8827d840db0236dd21f7732db",
+        "native_diagnostic": "SETANIMETIMER関数:第1引数に不適切な値(32768)が指定されました",
+        "diagnostic_matches_native_line_and_text": false,
+        "reached_before_marker": false,
+        "reached_continuation": false
+      },
+      "new_candidate": {
+        "candidate_pyz_sha256": "84f88006eab9c42684a1fdc6b124efac35f7cdfffbae60c560b5a7e1c0b47edc",
+        "returncode": 1,
+        "stdout_sha256": "df9a6b104d18dfc173575d05315df5a56b584d98951d08e0ad8f4982fe999aab",
+        "stderr_sha256": "11d1e62e3a0cda0f2dca1127222d4f22f1070ec800a203712cdd9c066c4bd66b",
+        "native_diagnostic": "SETANIMETIMER関数:第1引数に不適切な値(32768)が指定されました",
+        "diagnostic_matches_native_line_and_text": true,
+        "reached_before_marker": true,
+        "reached_continuation": false
+      }
+    }
+  },
+  "candidate_comparison_sha256": "789789e71d64ec874a766c738850803ce7246cc9b3424f2f9b28cf3545606012"
+}

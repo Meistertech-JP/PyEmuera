@@ -12,11 +12,12 @@ from pyemuera.text import read_text,split_args,find_assignment,strip_comment
 ROOT=Path(__file__).resolve().parents[1]
 
 class Harness(unittest.TestCase):
-    def make(self,source='@MAIN\nRETURN\n',headers='',csv=None,encoding='utf-8-sig',inputs=None,**kw):
+    def make(self,source='@MAIN\nRETURN\n',headers='',csv=None,encoding='utf-8-sig',inputs=None,config=None,**kw):
         temp=tempfile.TemporaryDirectory();self.addCleanup(temp.cleanup);root=Path(temp.name)
         (root/'ERB').mkdir();(root/'CSV').mkdir()
         (root/'ERB'/'Main.ERB').write_text(source,encoding=encoding,newline='\n')
         if headers:(root/'ERB'/'Header.ERH').write_text(headers,encoding=encoding,newline='\n')
+        if config is not None:(root/'emuera.config').write_text(config,encoding=encoding,newline='\n')
         for name,content in (csv or {}).items():(root/'CSV'/name).write_text(content,encoding=encoding,newline='\n')
         self.output=io.StringIO();console=Console(inputs,self.output,no_wait=True)
         vm=VM(Program(root),GameData(root),console,seed=123,**kw)
@@ -58,6 +59,13 @@ for name,expr,expected in EXPR_CASES:
 class Runtime(Harness):
     def test_assignment_arrays(self):
         vm=self.script('A:3 = 4,5,6\nA:4 += 2\nA:5--');self.assertEqual([vm.get('A:'+str(i)) for i in range(3,6)],[4,7,5])
+        vm = self.script('A=7,\nA:1=MAX(2,3),5,\n'
+                         'STR = raw,\nSTR:1 \'= "x,", "y",')
+        self.assertEqual([vm.get(f'A:{i}') for i in range(3)], [7, 3, 5])
+        self.assertEqual([vm.get(f'STR:{i}') for i in range(3)], ['raw,', 'x,', 'y'])
+        from pyemuera.text import split_assignment_values
+        self.assertEqual(split_assignment_values('1,,3,'), ['1', '', '3'])
+        self.assertEqual(split_assignment_values('1,,'), ['1', ''])
     def test_array_write_preserves_prefix_before_bounds_error(self):
         vm=self.make('@MAIN\nA:999 = 1,2\nRETURN')
         with self.assertRaises(EraError):vm.call('MAIN')
@@ -73,11 +81,47 @@ class Runtime(Harness):
     def test_for_both_directions(self):
         vm=self.script('FOR A,0,5\nB+=A\nNEXT\nFOR A,5,0,-2\nC+=A\nNEXT')
         self.assertEqual((vm.get('B'),vm.get('C')),(10,9))
+        # v24 reads the index again after NEXT/CONTINUE increments the
+        # counter. BREAK increments once and leaves without that final read.
+        for body, reads in [('NEXT', 4), ('CONTINUE\nNEXT', 4), ('BREAK\nNEXT', 3)]:
+            with self.subTest(body=body):
+                vm = self.make('@MAIN\nA:4=10\nFOR A:(SLOT()),7,10\nB++\n'
+                               + body + '\nRETURN\n@SLOT\n#FUNCTION\nD++\nRETURNF D')
+                vm.call('MAIN')
+                self.assertEqual([vm.get(name) for name in ('D', 'B', 'A:1', 'A:3')],
+                                 [reads, 1, 7, 1])
     def test_repeat_count_doc(self):
         self.script('REPEAT 5\nSIF COUNT==2\nCONTINUE\nSIF COUNT==4\nBREAK\nPRINTFORML {COUNT}\nREND\nPRINTFORML {COUNT}')
         self.assertEqual(self.output.getvalue(),'0\n1\n3\n5\n')
     def test_while_and_do(self):
         vm=self.script('WHILE A<3\nA++\nWEND\nDO\nB++\nLOOP B<2');self.assertEqual((vm.get('A'),vm.get('B')),(3,2))
+        # The condition runs once at entry and once per CONTINUE, including
+        # the final false test. The remainder of the CASE is never reached.
+        vm = self.make(
+            '@MAIN\nWHILE COND()\nSELECTCASE 1\nCASE 1\nB++\n'
+            'CONTINUE\nC++\nENDSELECT\nWEND\nD++\nRETURN\n'
+            '@COND()\n#FUNCTION\nA++\nRETURNF A<3', max_steps=50)
+        vm.call('MAIN')
+        self.assertEqual([vm.get(k) for k in ('A', 'B', 'C', 'D')], [3, 2, 0, 1])
+        # v24 evaluates the WHILE operand on the reached CONTINUE line.
+        vm = self.make(
+            '@MAIN\nWHILE COND()\nA=1\nCONTINUE\nWEND\nRETURN\n'
+            '@COND()\n#FUNCTION\nRETURNF 1/(1-A)', max_steps=30)
+        with self.assertRaises(EraError) as caught:
+            vm.call('MAIN')
+        self.assertEqual((caught.exception.code, caught.exception.location.line), ('E_ARITH', 9))
+        self.assertEqual([frame['line'] for frame in caught.exception.era_stack], [4, 9])
+        # From the 3.0.0 step-budget oracle: WEND and the repeated test
+        # consume separate steps, with the condition evaluated at the closer.
+        for limit, line in [(4, 4), (5, 2)]:
+            with self.subTest(limit=limit):
+                vm = self.make('@MAIN\nWHILE FN()\nB++\nWEND\nRETURN\n'
+                               '@FN()\n#FUNCTION\nA++\nRETURNF A<3', max_steps=limit)
+                with self.assertRaises(EraError) as caught:
+                    vm.call('MAIN')
+                self.assertEqual((caught.exception.code, caught.exception.location.line),
+                                 ('E_LIMIT', line))
+                self.assertEqual((vm.steps, vm.get('A'), vm.get('B')), (limit + 1, 1, 1))
     def test_nested_break(self):
         vm=self.script('FOR A,0,3\nFOR B,0,9\nC++\nBREAK\nNEXT\nNEXT');self.assertEqual(vm.get('C'),3)
     def test_select_range(self):
@@ -90,12 +134,28 @@ class Runtime(Harness):
     def test_call_missing_optional(self):
         vm=self.make('@MAIN\nCALL F,,8\nRETURN\n@F(ARG=3,ARG:1=4)\nRETURN ARG+ARG:1');self.assertEqual(vm.call('MAIN'),0)
         self.assertEqual(vm.get('ARG@F'),3)
+        from pyemuera.expr import parse
+        # v24 ReduceArguments stops at the right parenthesis before adding a term.
+        for expression, args in [
+            ('F()', ()),
+            ('F(,)', (('missing',),)),
+            ('F(1,,)', (('lit', 1), ('missing',))),
+            ('F(,2,)', (('missing',), ('lit', 2))),
+            ('F(G(1,),2,)', (('call', 'G', (('lit', 1),)), ('lit', 2))),
+        ]:
+            with self.subTest(expression=expression):
+                self.assertEqual(parse(expression), ('call', 'F', args))
     def test_static_local(self):
         vm=self.make('@MAIN\nCALL F\nCALL F\nRETURN RESULT\n@F\nLOCAL++\nRETURN LOCAL');self.assertEqual(vm.call('MAIN'),2)
     def test_dynamic_private(self):
         vm=self.make('@MAIN\nCALL F\nCALL F\nRETURN RESULT\n@F\n#DIM DYNAMIC TEMP\nTEMP++\nRETURN TEMP');self.assertEqual(vm.call('MAIN'),1)
+        for modifiers in ('DYNAMIC STATIC', 'STATIC DYNAMIC'):
+            with self.subTest(modifiers=modifiers), self.assertRaisesRegex(EraError, 'STATICとDYNAMICキーワードは同時に指定できません'):
+                self.make('@MAIN\nPRINTL BEFORE_BAD_DECL\n@F\n#DIM '+modifiers+' TEMP\nRETURN')
     def test_static_private(self):
         vm=self.make('@MAIN\nCALL F\nCALL F\nRETURN RESULT\n@F\n#DIM TEMP\nTEMP++\nRETURN TEMP');self.assertEqual(vm.call('MAIN'),2)
+        vm=self.make('@MAIN\nCALL F\nCALL F\nRETURN RESULT\n@F\n#DIM STATIC TEMP\nTEMP++\nRETURN TEMP')
+        self.assertEqual(vm.call('MAIN'),2)
     def test_expression_method(self):
         vm=self.make('@MAIN\nA=DOUBLE(6)\nRETURN\n@DOUBLE(ARG)\n#FUNCTION\nRETURNF ARG*2');vm.call('MAIN');self.assertEqual(vm.get('A'),12)
     def test_string_method(self):
@@ -238,7 +298,7 @@ class FlowAndCLI(Harness):
     def test_cli_report(self):
         vm=self.make('@MAIN\nNOT_YET\nRETURN');report=vm.root/'report.json'
         p=subprocess.run([sys.executable,'-m','pyemuera',str(vm.root),'--check','--report',str(report)],cwd=ROOT,text=True,capture_output=True)
-        self.assertEqual(p.returncode,2,p.stderr);self.assertTrue(report.exists());self.assertIn('NOT_YET',report.read_text())
+        self.assertEqual(p.returncode,2,p.stderr);self.assertTrue(report.exists());self.assertIn('NOT_YET',report.read_text(encoding='utf-8'))
     def test_cli_single_erb(self):
         vm=self.make('@MAIN\nPRINTL single\nRETURN')
         p=subprocess.run([sys.executable,'-m','pyemuera',str(vm.root/'ERB/Main.ERB'),'--entry','MAIN'],cwd=ROOT,text=True,capture_output=True)

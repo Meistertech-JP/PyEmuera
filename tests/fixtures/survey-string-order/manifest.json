@@ -1,0 +1,51 @@
+{
+  "survey_commit": "1306dcfe74a1b4fb0b6f42e08c8683b377cbf415",
+  "survey_member": "evidence/saved-case-observations/observations.json",
+  "survey_member_sha256": "f87b3ae79bbd97a09e69c5a05801fe0a39054afc61e8683ddac70913a4198fe6",
+  "comparison": "Exact result lines from the Native window for the same CP932 fixture. Excludes prompt, exit status, and rendering.",
+  "cases": [
+    {
+      "case_id": "STRCMP02",
+      "fixture": "STRCMP02.ERB",
+      "fixture_sha256": "13b83abd128bb942ce6e26ad4cb41f366f32645b3f8bf8e77288e2aba4fc3b28",
+      "native_screen_sha256": "a7885ab772aa582485b7ab4996372bca1e77c566e7489765aa5b2f40c594641a",
+      "expected_lines": [
+        "CASE=1,0",
+        "EMPTY=1,0",
+        "JP=1,1"
+      ]
+    },
+    {
+      "case_id": "STRCMP03",
+      "fixture": "STRCMP03.ERB",
+      "fixture_sha256": "7a82963d79662dddd4bcfc0275fa1bdb23a3c801f0570d4ff7e85172b21a27e6",
+      "native_screen_sha256": "bdb424b8e0d5c3be1375194eb9e742e20c73b966c5aec13808314eae26c73e3e",
+      "expected_lines": [
+        "A=0,B=1,C=1,D=1"
+      ]
+    },
+    {
+      "case_id": "STRCMP04",
+      "fixture": "STRCMP04.ERB",
+      "fixture_sha256": "dcc4ced169e3e1d8b8c5aa37718379642fe1d14fd3dbf5fdb425eaee0d1028e7",
+      "native_screen_sha256": "3d2623215e53ec0c31022cb2d0196e13677681731259b6b9595217747bd91f01",
+      "expected_lines": [
+        "A=0,B=0,C=1,D=0,E=1"
+      ]
+    },
+    {
+      "case_id": "STRCMP05",
+      "fixture": "STRCMP05.ERB",
+      "fixture_sha256": "19b7fcfd598d027b9303ffe65bad36cc6da9671d6c03a38c77abc34f862163d6",
+      "native_screen_sha256": "20171260c8e308b8f19598c4f9a96ed6619884c7c656f70dd001f3b9fc365af5",
+      "expected_lines": [
+        "A=1,B=0,C=0,D=1,E=0,F=1"
+      ]
+    }
+  ],
+  "original_evidence": {
+    "commit": "eca6c6c3bdd488c0320e00f7fa1d63676ae456f6",
+    "path": "evidence/string-order-four/cases.json",
+    "sha256": "f952b2aa9d6a41b3f08e0ce5eeb7e8871ffdb0035444b4d4a2c7f41c09dde423"
+  }
+}

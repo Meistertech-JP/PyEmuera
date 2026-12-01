@@ -1,0 +1,27 @@
+{
+  "cases": [
+    {
+      "case_id": "E143E",
+      "native_capture": "native-display.bmp",
+      "native_observation": "Transcribed from the retained native display crop; spaces after commas are not inserted.",
+      "native_lines": [
+        "Now Loading...",
+        "MONO=2,2",
+        "TABLE=0,10,30,20,40,50",
+        "PTABLE=0,10,30,20,40,50",
+        "NONMONO=1,1",
+        "DONE"
+      ],
+      "archive_image_member": "runs/native-fresh-E143E-4a04a68c-display.bmp",
+      "native_run_member": "runs\\isolated-native-349fd61d1ad7457fa8dfa63e7271da4e\\probe.json",
+      "public_run": "runs/e143e-recheck",
+      "input_sha256": "48703c8a6ec0a9c2c00e7670353460021237f4bd39fe7db931ecd04e2401e2f6"
+    }
+  ],
+  "files": {
+    "E143E.ERB": "48703c8a6ec0a9c2c00e7670353460021237f4bd39fe7db931ecd04e2401e2f6",
+    "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "native-display.bmp": "780e3ef7d70d7fd672f7976761ac0bd324e9aeb0ba758bb3b3758da1b8d9f359",
+    "public.stdout.txt": "977cb4f231d55f90cd0c3bab3eb5ff2f104c3faa6ebe2d4c194bae33072bf8d1"
+  }
+}

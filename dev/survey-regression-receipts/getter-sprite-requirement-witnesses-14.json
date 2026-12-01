@@ -1,0 +1,481 @@
+{
+  "survey_sha256": "9a9497c5cff98477e17d068d10e06a97f29f0dd2306650d8bd64b3041c943124",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "fixtures": 10,
+  "cases": {
+    "RECEIPT252_expression_function_SPRITEWIDTH": {
+      "requirement_scope": "REQ1914",
+      "scope": "selected missing-sprite default",
+      "target_line": [
+        2,
+        "B=SPRITEWIDTH(\"ZZ_MISSING\")"
+      ],
+      "native_and_candidate_rows": [
+        "AFTER=0",
+        "DONE"
+      ],
+      "historical_cli_rows": null,
+      "historical_cli_error": [
+        "ERB/SEARCHBOUND01.ERB:2: E_FUNCTION: Unknown function @SPRITEWIDTH",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:2"
+      ],
+      "bindings": {
+        "native.log": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_expression_function_SPRITEWIDTH/native.log",
+          "sha256": "34a3d88ac0fa08af7991acc3686300639cb4e5c1b424bd32aea17831305ee1d7"
+        },
+        "stdout.bin": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_expression_function_SPRITEWIDTH/stdout.bin",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+        },
+        "stderr.bin": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_expression_function_SPRITEWIDTH/stderr.bin",
+          "sha256": "e8f22e05c8a390b2232f8200f2c325da95ec554ebe0572e3cb45eabc788e79f4"
+        }
+      },
+      "candidate_stdout_sha256": "8b2c1d0671ac71b4c814984c4f3dc99ba023978418c3c943113c565b604cf45c",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "RECEIPT252_expression_function_SPRITEHEIGHT": {
+      "requirement_scope": "REQ1919",
+      "scope": "selected missing-sprite default",
+      "target_line": [
+        2,
+        "B=SPRITEHEIGHT(\"ZZ_MISSING\")"
+      ],
+      "native_and_candidate_rows": [
+        "AFTER=0",
+        "DONE"
+      ],
+      "historical_cli_rows": null,
+      "historical_cli_error": [
+        "ERB/SEARCHBOUND01.ERB:2: E_FUNCTION: Unknown function @SPRITEHEIGHT",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:2"
+      ],
+      "bindings": {
+        "native.log": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_expression_function_SPRITEHEIGHT/native.log",
+          "sha256": "34a3d88ac0fa08af7991acc3686300639cb4e5c1b424bd32aea17831305ee1d7"
+        },
+        "stdout.bin": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_expression_function_SPRITEHEIGHT/stdout.bin",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+        },
+        "stderr.bin": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_expression_function_SPRITEHEIGHT/stderr.bin",
+          "sha256": "9ca0be3691c5293aff2ad0adce3cc3e04028b291078f55690e1aa5668eb42974"
+        }
+      },
+      "candidate_stdout_sha256": "8b2c1d0671ac71b4c814984c4f3dc99ba023978418c3c943113c565b604cf45c",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "RECEIPT252_expression_function_SPRITEPOSX": {
+      "requirement_scope": "REQ1934",
+      "scope": "selected missing-sprite default",
+      "target_line": [
+        2,
+        "B=SPRITEPOSX(\"ZZ_MISSING\")"
+      ],
+      "native_and_candidate_rows": [
+        "AFTER=0",
+        "DONE"
+      ],
+      "historical_cli_rows": null,
+      "historical_cli_error": [
+        "ERB/SEARCHBOUND01.ERB:2: E_FUNCTION: Unknown function @SPRITEPOSX",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:2"
+      ],
+      "bindings": {
+        "native.log": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_expression_function_SPRITEPOSX/native.log",
+          "sha256": "34a3d88ac0fa08af7991acc3686300639cb4e5c1b424bd32aea17831305ee1d7"
+        },
+        "stdout.bin": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_expression_function_SPRITEPOSX/stdout.bin",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+        },
+        "stderr.bin": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_expression_function_SPRITEPOSX/stderr.bin",
+          "sha256": "3e4050430b02454df023fb70619fd0098ad13488ce8801c0ddc3e707ba939980"
+        }
+      },
+      "candidate_stdout_sha256": "8b2c1d0671ac71b4c814984c4f3dc99ba023978418c3c943113c565b604cf45c",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "RECEIPT252_expression_function_SPRITEPOSY": {
+      "requirement_scope": "REQ1939",
+      "scope": "selected missing-sprite default",
+      "target_line": [
+        2,
+        "B=SPRITEPOSY(\"ZZ_MISSING\")"
+      ],
+      "native_and_candidate_rows": [
+        "AFTER=0",
+        "DONE"
+      ],
+      "historical_cli_rows": null,
+      "historical_cli_error": [
+        "ERB/SEARCHBOUND01.ERB:2: E_FUNCTION: Unknown function @SPRITEPOSY",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:2"
+      ],
+      "bindings": {
+        "native.log": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_expression_function_SPRITEPOSY/native.log",
+          "sha256": "34a3d88ac0fa08af7991acc3686300639cb4e5c1b424bd32aea17831305ee1d7"
+        },
+        "stdout.bin": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_expression_function_SPRITEPOSY/stdout.bin",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+        },
+        "stderr.bin": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_expression_function_SPRITEPOSY/stderr.bin",
+          "sha256": "9e17153aab0bab21cdc03059cb5352d4203d24a445794e879006e98813128792"
+        }
+      },
+      "candidate_stdout_sha256": "8b2c1d0671ac71b4c814984c4f3dc99ba023978418c3c943113c565b604cf45c",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "RECEIPT252_method_as_command_SPRITEWIDTH": {
+      "requirement_scope": "REQ2684",
+      "scope": "selected missing-sprite default",
+      "target_line": [
+        2,
+        "SPRITEWIDTH \"ZZ_MISSING\""
+      ],
+      "native_and_candidate_rows": [
+        "AFTER=0",
+        "DONE"
+      ],
+      "historical_cli_rows": null,
+      "historical_cli_error": [
+        "ERB/SEARCHBOUND01.ERB:2: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します"
+      ],
+      "bindings": {
+        "native.log": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_method_as_command_SPRITEWIDTH/native.log",
+          "sha256": "34a3d88ac0fa08af7991acc3686300639cb4e5c1b424bd32aea17831305ee1d7"
+        },
+        "stdout.bin": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_method_as_command_SPRITEWIDTH/stdout.bin",
+          "sha256": "776680a023f06af4f106d312d35d61138ede4908283fd45ea138291f7c38c8a7"
+        },
+        "stderr.bin": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_method_as_command_SPRITEWIDTH/stderr.bin",
+          "sha256": "5121b0c81b485f5ed78ab86941f00ec061d49d500543729915ea142d3616e512"
+        }
+      },
+      "candidate_stdout_sha256": "8b2c1d0671ac71b4c814984c4f3dc99ba023978418c3c943113c565b604cf45c",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "RECEIPT252_method_as_command_SPRITEHEIGHT": {
+      "requirement_scope": "REQ2689",
+      "scope": "selected missing-sprite default",
+      "target_line": [
+        2,
+        "SPRITEHEIGHT \"ZZ_MISSING\""
+      ],
+      "native_and_candidate_rows": [
+        "AFTER=0",
+        "DONE"
+      ],
+      "historical_cli_rows": null,
+      "historical_cli_error": [
+        "ERB/SEARCHBOUND01.ERB:2: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します"
+      ],
+      "bindings": {
+        "native.log": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_method_as_command_SPRITEHEIGHT/native.log",
+          "sha256": "34a3d88ac0fa08af7991acc3686300639cb4e5c1b424bd32aea17831305ee1d7"
+        },
+        "stdout.bin": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_method_as_command_SPRITEHEIGHT/stdout.bin",
+          "sha256": "b662ac4a4a49458b15220517ec651d3fa839d6580c88e0fbc6a0b20d08f658a1"
+        },
+        "stderr.bin": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_method_as_command_SPRITEHEIGHT/stderr.bin",
+          "sha256": "5121b0c81b485f5ed78ab86941f00ec061d49d500543729915ea142d3616e512"
+        }
+      },
+      "candidate_stdout_sha256": "8b2c1d0671ac71b4c814984c4f3dc99ba023978418c3c943113c565b604cf45c",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "RECEIPT252_method_as_command_SPRITEPOSX": {
+      "requirement_scope": "REQ2704",
+      "scope": "selected missing-sprite default",
+      "target_line": [
+        2,
+        "SPRITEPOSX \"ZZ_MISSING\""
+      ],
+      "native_and_candidate_rows": [
+        "AFTER=0",
+        "DONE"
+      ],
+      "historical_cli_rows": null,
+      "historical_cli_error": [
+        "ERB/SEARCHBOUND01.ERB:2: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します"
+      ],
+      "bindings": {
+        "native.log": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_method_as_command_SPRITEPOSX/native.log",
+          "sha256": "34a3d88ac0fa08af7991acc3686300639cb4e5c1b424bd32aea17831305ee1d7"
+        },
+        "stdout.bin": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_method_as_command_SPRITEPOSX/stdout.bin",
+          "sha256": "81a9901032196df3375b6ffd7fd5ab4197d59c55337efc9981881a15e26066ba"
+        },
+        "stderr.bin": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_method_as_command_SPRITEPOSX/stderr.bin",
+          "sha256": "5121b0c81b485f5ed78ab86941f00ec061d49d500543729915ea142d3616e512"
+        }
+      },
+      "candidate_stdout_sha256": "8b2c1d0671ac71b4c814984c4f3dc99ba023978418c3c943113c565b604cf45c",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "RECEIPT252_method_as_command_SPRITEPOSY": {
+      "requirement_scope": "REQ2709",
+      "scope": "selected missing-sprite default",
+      "target_line": [
+        2,
+        "SPRITEPOSY \"ZZ_MISSING\""
+      ],
+      "native_and_candidate_rows": [
+        "AFTER=0",
+        "DONE"
+      ],
+      "historical_cli_rows": null,
+      "historical_cli_error": [
+        "ERB/SEARCHBOUND01.ERB:2: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します"
+      ],
+      "bindings": {
+        "native.log": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_method_as_command_SPRITEPOSY/native.log",
+          "sha256": "34a3d88ac0fa08af7991acc3686300639cb4e5c1b424bd32aea17831305ee1d7"
+        },
+        "stdout.bin": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_method_as_command_SPRITEPOSY/stdout.bin",
+          "sha256": "a4814663bc4ef1f634cfdfd268dd8e49f0a87ff9b85d622c7298358ef71a6a9f"
+        },
+        "stderr.bin": {
+          "path": "evidence/sprite-eight-original-historical/RECEIPT252_method_as_command_SPRITEPOSY/stderr.bin",
+          "sha256": "5121b0c81b485f5ed78ab86941f00ec061d49d500543729915ea142d3616e512"
+        }
+      },
+      "candidate_stdout_sha256": "8b2c1d0671ac71b4c814984c4f3dc99ba023978418c3c943113c565b604cf45c",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "GETTER251_expression_0": {
+      "requirement_scope": "REQ1464",
+      "scope": "selected configured getter row",
+      "target_line": [
+        12,
+        "ZZ250V:0 = GETDEFCOLOR()"
+      ],
+      "native_and_candidate_rows": [
+        "C251 expression I=0 V=[1122867]",
+        "C251 expression I=0 R0=725000 R1=825000",
+        "C251 expression I=0 S=[ZZ250_SENT_expression_0]"
+      ],
+      "historical_cli_rows": [
+        "C251 expression I=0 V=[12632256]",
+        "C251 expression I=0 R0=725000 R1=825000",
+        "C251 expression I=0 S=[ZZ250_SENT_expression_0]"
+      ],
+      "historical_cli_error": null,
+      "bindings": {
+        "native-01": {
+          "path": "evidence/grouped-original-output-20261125/getter-explicit-reset-20261113-251/expression-native.log",
+          "sha256": "d89b9c58d24be6b825570156e0e0f577a32786a3d8a576f6ea9efe6441e4ae28"
+        },
+        "native-02": {
+          "path": "evidence/grouped-original-output-20261125/getter-explicit-reset-20261113-251/expression-native.log",
+          "sha256": "d89b9c58d24be6b825570156e0e0f577a32786a3d8a576f6ea9efe6441e4ae28"
+        },
+        "public-01": {
+          "path": "evidence/grouped-original-output-20261125/getter-explicit-reset-20261113-251/expression-public.bin",
+          "sha256": "8cc2be9f74304800a57cf58bd7d77c345899f425c1068c724b067d5dab9c80d3"
+        }
+      },
+      "candidate_stdout_sha256": "f19b0a287a167751ccc606222dec1ab8768230f59805ca221ad1dc338195aca5",
+      "candidate_stderr_sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+    },
+    "GETTER251_expression_1": {
+      "requirement_scope": "REQ1479",
+      "scope": "selected configured getter row",
+      "target_line": [
+        19,
+        "ZZ250V:1 = GETDEFBGCOLOR()"
+      ],
+      "native_and_candidate_rows": [
+        "C251 expression I=1 V=[263430]",
+        "C251 expression I=1 R0=725001 R1=825001",
+        "C251 expression I=1 S=[ZZ250_SENT_expression_1]"
+      ],
+      "historical_cli_rows": [
+        "C251 expression I=1 V=[0]",
+        "C251 expression I=1 R0=725001 R1=825001",
+        "C251 expression I=1 S=[ZZ250_SENT_expression_1]"
+      ],
+      "historical_cli_error": null,
+      "bindings": {
+        "native-01": {
+          "path": "evidence/grouped-original-output-20261125/getter-explicit-reset-20261113-251/expression-native.log",
+          "sha256": "d89b9c58d24be6b825570156e0e0f577a32786a3d8a576f6ea9efe6441e4ae28"
+        },
+        "native-02": {
+          "path": "evidence/grouped-original-output-20261125/getter-explicit-reset-20261113-251/expression-native.log",
+          "sha256": "d89b9c58d24be6b825570156e0e0f577a32786a3d8a576f6ea9efe6441e4ae28"
+        },
+        "public-01": {
+          "path": "evidence/grouped-original-output-20261125/getter-explicit-reset-20261113-251/expression-public.bin",
+          "sha256": "8cc2be9f74304800a57cf58bd7d77c345899f425c1068c724b067d5dab9c80d3"
+        }
+      },
+      "candidate_stdout_sha256": "f19b0a287a167751ccc606222dec1ab8768230f59805ca221ad1dc338195aca5",
+      "candidate_stderr_sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+    },
+    "GETTER251_expression_2": {
+      "requirement_scope": "REQ1469",
+      "scope": "selected configured getter row",
+      "target_line": [
+        26,
+        "ZZ250V:2 = GETFOCUSCOLOR()"
+      ],
+      "native_and_candidate_rows": [
+        "C251 expression I=2 V=[460809]",
+        "C251 expression I=2 R0=725002 R1=825002",
+        "C251 expression I=2 S=[ZZ250_SENT_expression_2]"
+      ],
+      "historical_cli_rows": [
+        "C251 expression I=2 V=[16776960]",
+        "C251 expression I=2 R0=725002 R1=825002",
+        "C251 expression I=2 S=[ZZ250_SENT_expression_2]"
+      ],
+      "historical_cli_error": null,
+      "bindings": {
+        "native-01": {
+          "path": "evidence/grouped-original-output-20261125/getter-explicit-reset-20261113-251/expression-native.log",
+          "sha256": "d89b9c58d24be6b825570156e0e0f577a32786a3d8a576f6ea9efe6441e4ae28"
+        },
+        "native-02": {
+          "path": "evidence/grouped-original-output-20261125/getter-explicit-reset-20261113-251/expression-native.log",
+          "sha256": "d89b9c58d24be6b825570156e0e0f577a32786a3d8a576f6ea9efe6441e4ae28"
+        },
+        "public-01": {
+          "path": "evidence/grouped-original-output-20261125/getter-explicit-reset-20261113-251/expression-public.bin",
+          "sha256": "8cc2be9f74304800a57cf58bd7d77c345899f425c1068c724b067d5dab9c80d3"
+        }
+      },
+      "candidate_stdout_sha256": "f19b0a287a167751ccc606222dec1ab8768230f59805ca221ad1dc338195aca5",
+      "candidate_stderr_sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+    },
+    "GETTER251_method_0": {
+      "requirement_scope": "REQ2274",
+      "scope": "selected configured getter row",
+      "target_line": [
+        12,
+        "GETDEFCOLOR"
+      ],
+      "native_and_candidate_rows": [
+        "C251 method I=0 V=[1122867]",
+        "C251 method I=0 R0=1122867 R1=825000",
+        "C251 method I=0 S=[ZZ250_SENT_method_0]"
+      ],
+      "historical_cli_rows": [
+        "C251 method I=0 V=[12632256]",
+        "C251 method I=0 R0=12632256 R1=825000",
+        "C251 method I=0 S=[ZZ250_SENT_method_0]"
+      ],
+      "historical_cli_error": null,
+      "bindings": {
+        "native-01": {
+          "path": "evidence/grouped-original-output-20261125/getter-explicit-reset-20261113-251/method-native.log",
+          "sha256": "24dd054ca45a74492bb61b0aa5ed6f15cb5d5a067a09ca958497c1d4cfbd0ac5"
+        },
+        "native-02": {
+          "path": "evidence/grouped-original-output-20261125/getter-explicit-reset-20261113-251/method-native.log",
+          "sha256": "24dd054ca45a74492bb61b0aa5ed6f15cb5d5a067a09ca958497c1d4cfbd0ac5"
+        },
+        "public-01": {
+          "path": "evidence/grouped-original-output-20261125/getter-explicit-reset-20261113-251/method-public.bin",
+          "sha256": "8bec5405bc511f1e36a241766860b501b52895ee1bbf4c4dc569e24cbf111d05"
+        }
+      },
+      "candidate_stdout_sha256": "5588c9b7e28ee65619efb17ce51bb987129910f6a5ede67e33491dc7d7d455b4",
+      "candidate_stderr_sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+    },
+    "GETTER251_method_1": {
+      "requirement_scope": "REQ2289",
+      "scope": "selected configured getter row",
+      "target_line": [
+        20,
+        "GETDEFBGCOLOR"
+      ],
+      "native_and_candidate_rows": [
+        "C251 method I=1 V=[263430]",
+        "C251 method I=1 R0=263430 R1=825001",
+        "C251 method I=1 S=[ZZ250_SENT_method_1]"
+      ],
+      "historical_cli_rows": [
+        "C251 method I=1 V=[0]",
+        "C251 method I=1 R0=0 R1=825001",
+        "C251 method I=1 S=[ZZ250_SENT_method_1]"
+      ],
+      "historical_cli_error": null,
+      "bindings": {
+        "native-01": {
+          "path": "evidence/grouped-original-output-20261125/getter-explicit-reset-20261113-251/method-native.log",
+          "sha256": "24dd054ca45a74492bb61b0aa5ed6f15cb5d5a067a09ca958497c1d4cfbd0ac5"
+        },
+        "native-02": {
+          "path": "evidence/grouped-original-output-20261125/getter-explicit-reset-20261113-251/method-native.log",
+          "sha256": "24dd054ca45a74492bb61b0aa5ed6f15cb5d5a067a09ca958497c1d4cfbd0ac5"
+        },
+        "public-01": {
+          "path": "evidence/grouped-original-output-20261125/getter-explicit-reset-20261113-251/method-public.bin",
+          "sha256": "8bec5405bc511f1e36a241766860b501b52895ee1bbf4c4dc569e24cbf111d05"
+        }
+      },
+      "candidate_stdout_sha256": "5588c9b7e28ee65619efb17ce51bb987129910f6a5ede67e33491dc7d7d455b4",
+      "candidate_stderr_sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+    },
+    "GETTER251_method_2": {
+      "requirement_scope": "REQ2279",
+      "scope": "selected configured getter row",
+      "target_line": [
+        28,
+        "GETFOCUSCOLOR"
+      ],
+      "native_and_candidate_rows": [
+        "C251 method I=2 V=[460809]",
+        "C251 method I=2 R0=460809 R1=825002",
+        "C251 method I=2 S=[ZZ250_SENT_method_2]"
+      ],
+      "historical_cli_rows": [
+        "C251 method I=2 V=[16776960]",
+        "C251 method I=2 R0=16776960 R1=825002",
+        "C251 method I=2 S=[ZZ250_SENT_method_2]"
+      ],
+      "historical_cli_error": null,
+      "bindings": {
+        "native-01": {
+          "path": "evidence/grouped-original-output-20261125/getter-explicit-reset-20261113-251/method-native.log",
+          "sha256": "24dd054ca45a74492bb61b0aa5ed6f15cb5d5a067a09ca958497c1d4cfbd0ac5"
+        },
+        "native-02": {
+          "path": "evidence/grouped-original-output-20261125/getter-explicit-reset-20261113-251/method-native.log",
+          "sha256": "24dd054ca45a74492bb61b0aa5ed6f15cb5d5a067a09ca958497c1d4cfbd0ac5"
+        },
+        "public-01": {
+          "path": "evidence/grouped-original-output-20261125/getter-explicit-reset-20261113-251/method-public.bin",
+          "sha256": "8bec5405bc511f1e36a241766860b501b52895ee1bbf4c4dc569e24cbf111d05"
+        }
+      },
+      "candidate_stdout_sha256": "5588c9b7e28ee65619efb17ce51bb987129910f6a5ede67e33491dc7d7d455b4",
+      "candidate_stderr_sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+    }
+  },
+  "scopes": {
+    "selected missing-sprite default": 8,
+    "selected configured getter row": 6
+  }
+}

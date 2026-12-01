@@ -1,0 +1,85 @@
+{
+  "source_directory": "evidence/varset-cvarset-20261113-192/completed18",
+  "archive": "completed18.zip",
+  "archive_sha256": "33ea9fe36db515d2c29f69381c479a6f415d1f17e677aaaea660e7660623193d",
+  "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "native_log_sha256": [
+    "552cfd4b1d717bc3f85f17c25e5c41cb163c57ecab92748a9e00bfc6f2c3bedc",
+    "552cfd4b1d717bc3f85f17c25e5c41cb163c57ecab92748a9e00bfc6f2c3bedc"
+  ],
+  "instruction_evidence": "VARSET_Instruction.DoInstruction IL_0067..006f exchanges start and end when start exceeds end",
+  "cases": [
+    {
+      "case_id": "VARCVARSET192_C192X00",
+      "marker": "C192X00"
+    },
+    {
+      "case_id": "VARCVARSET192_C192X01",
+      "marker": "C192X01"
+    },
+    {
+      "case_id": "VARCVARSET192_C192X02",
+      "marker": "C192X02"
+    },
+    {
+      "case_id": "VARCVARSET192_C192X03",
+      "marker": "C192X03"
+    },
+    {
+      "case_id": "VARCVARSET192_C192X04",
+      "marker": "C192X04"
+    },
+    {
+      "case_id": "VARCVARSET192_C192X05",
+      "marker": "C192X05"
+    },
+    {
+      "case_id": "VARCVARSET192_C192X06",
+      "marker": "C192X06"
+    },
+    {
+      "case_id": "VARCVARSET192_C192X07",
+      "marker": "C192X07"
+    },
+    {
+      "case_id": "VARCVARSET192_C192X08",
+      "marker": "C192X08"
+    },
+    {
+      "case_id": "VARCVARSET192_C192X09",
+      "marker": "C192X09"
+    },
+    {
+      "case_id": "VARCVARSET192_C192X10",
+      "marker": "C192X10"
+    },
+    {
+      "case_id": "VARCVARSET192_C192X11",
+      "marker": "C192X11"
+    },
+    {
+      "case_id": "VARCVARSET192_C192X12",
+      "marker": "C192X12"
+    },
+    {
+      "case_id": "VARCVARSET192_C192X14",
+      "marker": "C192X14"
+    },
+    {
+      "case_id": "VARCVARSET192_C192X15",
+      "marker": "C192X15"
+    },
+    {
+      "case_id": "VARCVARSET192_C192X16",
+      "marker": "C192X16"
+    },
+    {
+      "case_id": "VARCVARSET192_C192X18",
+      "marker": "C192X18"
+    },
+    {
+      "case_id": "VARCVARSET192_C192X19",
+      "marker": "C192X19"
+    }
+  ]
+}

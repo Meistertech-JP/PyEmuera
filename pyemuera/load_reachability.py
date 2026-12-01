@@ -17,16 +17,19 @@ from .registry import command_spec
 from .text import split_args
 
 
+SYSTEM_ROOT_POLICY = json.loads(
+    files('pyemuera').joinpath('specs/load_roots_v24.json').read_text(encoding='utf-8')
+)
+
+
+def is_system_label(name, policy=SYSTEM_ROOT_POLICY):
+    return name in policy['system_labels'] or any(
+        re.fullmatch(pattern, name) for pattern in policy['system_patterns']
+    )
+
+
 def _system_roots(ordered, policy):
-    return [
-        function
-        for function in ordered
-        if function.name in policy['system_labels']
-        or any(
-            re.fullmatch(pattern, function.name)
-            for pattern in policy['system_patterns']
-        )
-    ]
+    return [function for function in ordered if is_system_label(function.name, policy)]
 
 
 def method_roots(program):
@@ -182,6 +185,9 @@ def _function_references(program, function, method_uids):
             # Native setArgument marks an unsafe method line before jump analysis.
             # Its rejected CALL/FORM text must not add children or dynamic scope.
             continue
+        if op in ('TRYCALLLIST', 'TRYJUMPLIST'):
+            # ErbLoader sets useCallForm for lists that can enter another function.
+            dynamic = True
         expanded = program.expand(argument)
         expression_sources = [expanded]
         if spec.get('family') == 'call':

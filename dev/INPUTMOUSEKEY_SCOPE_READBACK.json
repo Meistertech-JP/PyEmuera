@@ -1,0 +1,114 @@
+{
+  "product_commit": "a3be061edc6a287b0e3ad88fce98448b69324f59",
+  "candidate_pyz_sha256": "a88ba937c3bb82dd42caa5abb3674729b40f56f301497fb168cc9aac5c14a9cf",
+  "historical_public_pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+  "frozen_archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+  "original_comparison_sha256": "18e8bf6a6551f38b666928353c7d7a512ac60b94f8ede03b175a8efd188c982c",
+  "scope": "Native INPUTMOUSEKEY uses GUI pointer/key events. The saved timeout, SKIPDISP overwrite and runtime evaluation error are native observations. CLI rejects this instruction during load and does not reach evaluation or waiting.",
+  "cases": {
+    "UIQUERY239_timeout100": {
+      "archive_member_root": "command-coverage-20261111/evidence/inputmousekey-timeout-20261113-239/timeout100",
+      "fixture_sha256": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/SEARCHBOUND01.ERB": "32814f0202cd4ce83cb50d8ed351057335521b98480ec7ff9f9c247df757d5ea"
+      },
+      "native_log_sha256": [
+        "231783b653a60c5c560f8d68d8b592fc305953a398d9ffc03fe39245ebcaf355",
+        "231783b653a60c5c560f8d68d8b592fc305953a398d9ffc03fe39245ebcaf355"
+      ],
+      "native_result": {
+        "A": 1,
+        "R0": 4,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 706,
+        "RS": "sentinel239"
+      },
+      "native_done": true,
+      "native_natural_exit": false,
+      "cli_exit": 1,
+      "cli_stdout_sha256": "05f9f8c08140d711ee76627cbbae0fe731890c5b00260b55a67b9d7439f71f33",
+      "cli_stderr_sha256": "a37ec99a616c66d89705e156485f2b228629b315f4c01764000b62ff1750ad1e",
+      "cli_diagnostic": "ERB/SEARCHBOUND01.ERB:12: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "target_runtime_reached": false
+    },
+    "UIQUERY239_timeout100-skip": {
+      "archive_member_root": "command-coverage-20261111/evidence/inputmousekey-timeout-20261113-239/timeout100-skip",
+      "fixture_sha256": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/SEARCHBOUND01.ERB": "8bc06dd24bbdd97e0bae7ec45ebacc3f59102dfa3b5ad4d777a9d65aad221331"
+      },
+      "native_log_sha256": [
+        "83559dda676dbf8e84840eb26b116946b5d0eaaacf0d6ea1061706291c5e2ed7",
+        "83559dda676dbf8e84840eb26b116946b5d0eaaacf0d6ea1061706291c5e2ed7"
+      ],
+      "native_result": {
+        "A": 1,
+        "R0": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 706,
+        "RS": "sentinel239"
+      },
+      "native_done": true,
+      "native_natural_exit": false,
+      "cli_exit": 1,
+      "cli_stdout_sha256": "4dd14a0721d48cb8e8bc4fe1d8fbf12033d4faa3594cb5c79b76129648964872",
+      "cli_stderr_sha256": "fd40f5b8bf34e800e25a89b75ad3eb7258b517e24706a5804d9b0144ef6a6e5b",
+      "cli_diagnostic": "ERB/SEARCHBOUND01.ERB:13: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "target_runtime_reached": false
+    },
+    "UIQUERY239_timeout100-skip-presnapshot": {
+      "archive_member_root": "command-coverage-20261111/evidence/inputmousekey-timeout-20261113-239/timeout100-skip-presnapshot",
+      "fixture_sha256": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/SEARCHBOUND01.ERB": "d528085bae6210f7949963c5292ea3f3e362ea7cc087911407f5559ea163cb88"
+      },
+      "native_log_sha256": [
+        "9594fbf005f017ebde2ba46658bf0652186fe0294a6149ea4de7da0df03d010a",
+        "9594fbf005f017ebde2ba46658bf0652186fe0294a6149ea4de7da0df03d010a"
+      ],
+      "native_result": {
+        "A": 1,
+        "R0": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 706,
+        "RS": "sentinel239",
+        "BEFORE_SKIP_R0": 4
+      },
+      "native_done": true,
+      "native_natural_exit": false,
+      "cli_exit": 1,
+      "cli_stdout_sha256": "4dd14a0721d48cb8e8bc4fe1d8fbf12033d4faa3594cb5c79b76129648964872",
+      "cli_stderr_sha256": "fd40f5b8bf34e800e25a89b75ad3eb7258b517e24706a5804d9b0144ef6a6e5b",
+      "cli_diagnostic": "ERB/SEARCHBOUND01.ERB:13: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "target_runtime_reached": false
+    },
+    "UIQUERY239_evaluation-error": {
+      "archive_member_root": "command-coverage-20261111/evidence/inputmousekey-timeout-20261113-239/evaluation-error",
+      "fixture_sha256": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/SEARCHBOUND01.ERB": "11683b77df3c84b5ce483b076ae041b9dd17505008db72d29b26b147b87eb9e4"
+      },
+      "native_log_sha256": [
+        "89bea4c413ac6d6f9f47f2513169f5e7261b4dfc778fa0be324ac0ba31cd2cf4",
+        "89bea4c413ac6d6f9f47f2513169f5e7261b4dfc778fa0be324ac0ba31cd2cf4"
+      ],
+      "native_result": null,
+      "native_done": false,
+      "native_natural_exit": false,
+      "cli_exit": 1,
+      "cli_stdout_sha256": "64b277fe72758c36aee707b3ffcde1438cc2165a8fc73ec143dbd6feb06735d2",
+      "cli_stderr_sha256": "a37ec99a616c66d89705e156485f2b228629b315f4c01764000b62ff1750ad1e",
+      "cli_diagnostic": "ERB/SEARCHBOUND01.ERB:12: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "target_runtime_reached": false
+    }
+  }
+}

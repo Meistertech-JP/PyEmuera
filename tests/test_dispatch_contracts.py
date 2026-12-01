@@ -44,9 +44,9 @@ class DispatchContracts(Harness):
         self.assertEqual(caught.exception.code, 'E_CHARACTER')
         self.assertEqual(vm.eval('SUMARRAY(A,0,0)'), 0)
         self.assertEqual(vm.eval('STRJOIN(A,"/",0,0)'), '')
-        with self.assertRaises(EraError) as caught:
-            vm.eval('MAXARRAY(A,0,0)')
-        self.assertEqual(caught.exception.message, 'Empty array range')
+        # Native MAXARRAY seeds the reduction from start even at an empty range.
+        vm.set('A:0', 17)
+        self.assertEqual(vm.eval('MAXARRAY(A,0,0)'), 17)
 
     def test_matching_materializes_all_reads_before_selecting_first_hit(self):
         reads = []
@@ -79,17 +79,21 @@ class DispatchContracts(Harness):
     def test_save_evaluates_arguments_before_count_check_without_store_write(self):
         vm, events = self.save_vm([1, 'description', 3])
         with self.assertRaises(EraError) as caught:
-            save_commands.execute(vm, {'name': 'SAVEDATA'}, 'source')
+            save_commands.execute(vm, {'name': 'SAVEDATA'}, '1,"description",3')
         self.assertEqual(caught.exception.message, 'SAVEDATA: expected 1..2 arguments, got 3')
-        self.assertEqual(events, [('evaluate', 'source')])
+        self.assertEqual(events, [('evaluate', '1,"description",3')])
 
     def test_save_store_failure_does_not_commit_result(self):
         failure = EraError('store failure', code='E_SAVE')
         vm, events = self.save_vm([2, 'description'], failure=failure)
+        def evaluate(text):
+            events.append(('evaluate', text))
+            return {'slot': 2, 'caption': 'description'}[text]
+        vm.eval = evaluate
         with self.assertRaises(EraError) as caught:
-            save_commands.execute(vm, {'name': 'SAVEDATA'}, 'source')
+            save_commands.execute(vm, {'name': 'SAVEDATA'}, 'slot,caption')
         self.assertIs(caught.exception, failure)
-        self.assertEqual(events, [('evaluate', 'source'), ('write', 2, 'description')])
+        self.assertEqual(events, [('evaluate', 'slot'), ('evaluate', 'caption'), ('write', 2, 'description')])
 
     def test_successful_slot_load_transfers_without_result_overwrite(self):
         vm, events = self.save_vm([2], loaded=True)

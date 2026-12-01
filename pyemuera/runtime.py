@@ -4,18 +4,28 @@ This is an explicit, fail-closed subset, not a claim of complete Emuera compatib
 """
 
 from __future__ import annotations
+from collections import deque
 from dataclasses import dataclass, field
 from pathlib import Path
 import copy
+import math
 import random
 import re
 import os
 from . import builtins
+from .config1824 import packed_color
 from .console import Console
 from .data import GameData, Variable, Ref
+from .array_diagnostics import (
+    MissingElementIndices,
+    PartialArrayIndices,
+    check_multidimensional_indices,
+)
 from .errors import (
     EraError,
+    HeaderDeclarationError,
     InternalError,
+    ReferenceDeclarationError,
     Unsupported,
     FlowSignal,
     QuitSignal,
@@ -24,16 +34,19 @@ from .errors import (
 )
 from .expr import (
     parse,
+    indexed_variable_terms,
     parse_case_condition,
+    check_increment_target,
     evaluate,
     integer,
     i64,
     apply_binary,
+    case_range_le,
     IDENT,
 )
 from .formatting import render
 from .program import Program, Function, Instruction
-from .text import split_args, split_form_args, split_dynamic_call, find_assignment
+from .text import split_args, split_assignment_values, split_form_args, split_dynamic_call, find_assignment
 from .persistence import Saves
 
 from .registry import COMMAND_SPECS, SYNTAX_SPECS
@@ -44,10 +57,17 @@ CALL_OPS = frozenset(n for n, s in COMMAND_SPECS.items() if s['family'] == 'call
 DISPLAY_OPS = frozenset(n for n, s in COMMAND_SPECS.items() if s['family'] == 'display')
 COMMANDS = frozenset(COMMAND_SPECS)
 INTERNAL_OPS = frozenset(
-    '_ASSIGN _IF _JMP _FOR _REPEAT _STEP _BREAK _DO _LOOP _SELECT _CASE _ENDSELECT _DATA _TRYLIST'.split()
+    '_ASSIGN _IF _JMP _FOR _REPEAT _STEP _BREAK _DO _LOOP _LOOP_TEST _SELECT _CASE _ENDSELECT _DATA _TRYLIST'.split()
 )
 
 _LOOKUP_MISSING = object()
+
+_DECLARATION_CONFLICTS = {
+    'GLOBAL': ('CHARADATA', 'REF', 'CONST'),
+    'CHARADATA': ('REF', 'CONST', 'GLOBAL'),
+    'CONST': ('CHARADATA', 'GLOBAL', 'SAVEDATA', 'REF', 'DYNAMIC'),
+    'REF': ('STATIC', 'CHARADATA', 'GLOBAL', 'SAVEDATA', 'CONST'),
+}
 
 _SPECIAL_NAMES = frozenset(
     (
@@ -85,9 +105,8 @@ class Declaration:
             'CONST' in self.flags,
             'SAVEDATA' in self.flags,
             'GLOBAL' in self.flags,
+            script_declared=True,
         )
-        if var.character and self.values:
-            raise Unsupported('CHARADATA initializers')
         for i, v in enumerate(self.values):
             var.set((i,), v, True)
         return var
@@ -105,7 +124,6 @@ class Frame:
     finished: bool = False
     entry_checked: bool = False
     method: bool = False
-    skip_marks: list = field(default_factory=list)
     call_site_location: Location | None = None
     instruction_location: Location | None = None
 
@@ -136,6 +154,7 @@ class VM:
         self.data = data
         self.root = data.root
         self.console = console or Console()
+        self.saved_skip_print = False
         from .random1824 import EngineRandom
 
         self.rng = EngineRandom(seed)
@@ -151,6 +170,7 @@ class VM:
         self.active_init = {}
         # Per-VM syntax plans: never cache values, character indices or bindings.
         self._expression_cache = {}
+        self._array_index_arities = {}
         self._assignment_cache = {}
         self._loop_cache = {}
         self.expression_backend = (
@@ -173,9 +193,12 @@ class VM:
 
                 if 'eval_node' not in self.__dict__ and type(self).eval_node is VM._LEGACY_EVAL_NODE:
                     self.eval_node = eval_node.__get__(self, type(self))
+        self.default_color = packed_color(data.config, 'ForeColor')
+        self.default_background = packed_color(data.config, 'BackColor')
+        self.default_focus = packed_color(data.config, 'FocusColor')
         self.ui = {
-            'color': 0xC0C0C0,
-            'bgcolor': 0,
+            'color': self.default_color,
+            'bgcolor': self.default_background,
             'font': data.config.get('フォント名', 'ＭＳ ゴシック'),
             'alignment': 'LEFT',
             'redraw': 1,
@@ -183,11 +206,10 @@ class VM:
             'kana': 0,
         }
         self.console.ui = self.ui
-        self.default_color = 0xC0C0C0
-        self.default_background = 0
         self.journal = journal
         self.train_context = None
         self.train_phase = None
+        self.pending_train_command = None
         self.flow_state = None
         self.pending_begin = None
         self._event_depth = 0
@@ -227,9 +249,13 @@ class VM:
         node = self._expression_cache.get(text)
         if node is None:
             node = parse(self.program.expand(text))
-            if len(self._expression_cache) >= 131072:
-                self._expression_cache.clear()
-            self._expression_cache[text] = node
+            terms = self.partial_index_terms(node)
+            if terms:
+                self._validate_index_terms(terms)
+            else:
+                if len(self._expression_cache) >= 131072:
+                    self._expression_cache.clear()
+                self._expression_cache[text] = node
         return node
 
     def invalidate_execution_cache(self):
@@ -249,6 +275,55 @@ class VM:
 
     def eval_node(self, node):
         return evaluate(node, self)
+
+    def partial_index_terms(self, node):
+        terms = indexed_variable_terms(node)
+        if not terms or self.initializing_declarations:
+            return terms
+        arities = self._array_index_arities
+        if not arities:
+            for name, variable in self.data.variables.items():
+                rank = len(variable.dims)
+                if rank > 1:
+                    arities[name] = rank + variable.character
+            for declarations in self.declarations.values():
+                for declaration in declarations:
+                    rank = len(declaration.dims)
+                    if rank > 1:
+                        count = rank + ('CHARADATA' in declaration.flags)
+                        arities[declaration.name] = max(arities.get(declaration.name, 0), count)
+        # A cached AST may be shared by several functions. Cache it only
+        # when the index counts are sufficient in every declaring scope.
+        return tuple((name, count) for name, count in terms if count < arities.get(name, 0))
+
+    def _validate_index_terms(self, terms):
+        # Parse shape only. Variable lookup errors retain their evaluation
+        # position, and no index or expression operand is evaluated here.
+        for name, count in terms:
+            var = self.data.variables.get(name)
+            if var is None:
+                try:
+                    var = self.lookup(name)
+                except EraError as error:
+                    if error.code == 'E_REFERENCE' and self.frames:
+                        function = self.frames[-1].function
+                        for declaration in self.declarations.get(function.uid, ()):
+                            if declaration.name == name and 'REF' in declaration.flags:
+                                check_multidimensional_indices(name, len(declaration.dims), False, count)
+                                break
+                    continue
+            if var is None or var.forbidden:
+                continue
+            rank = len(var.dims)
+            if rank > 1:
+                check_multidimensional_indices(name, rank, var.character, count)
+
+    def eval_get_value(self, text):
+        """GetValue preserves a root method's actual RETURNF payload."""
+        node = self.expression_node(text)
+        if node[0] == 'call' and node[1] in self.program.functions:
+            return self.call_expr(node[1], node[2], preserve_actual=True)
+        return self.eval(text)
 
     # Original public entry identity, independent of later host replacements.
     _LEGACY_EVAL_NODE = eval_node
@@ -318,7 +393,7 @@ class VM:
                 return var
         raise EraError(f'Unknown variable {name}', code='E_VARIABLE')
 
-    def _resolve_ref(self, node, allow_character_descriptor=False):
+    def _resolve_ref(self, node, allow_character_descriptor=False, *, allow_whole_array=False):
         if node[0] != 'var':
             raise EraError('Expected a variable reference', code='E_REFERENCE')
         name, indices = node[1], node[2]
@@ -345,18 +420,20 @@ class VM:
         # variables use the separate bounded path below or the general path.
         if not var.character:
             if not indices:
+                if rank > 1 and not allow_whole_array:
+                    raise MissingElementIndices(name)
                 key = (0,) * rank
-                if not (rank == 1 and 0 <= key[0] < var.dims[0]):
+                if not (rank == 1 and 0 <= key[0] < var.dims[0]) and rank < 2:
                     var.validate(key)
                 return var, key
-            if rank and len(indices) == 1 and indices[0][0] == 'lit':
+            if rank == 1 and len(indices) == 1 and indices[0][0] == 'lit':
                 value = indices[0][1]
                 if isinstance(value, int):
-                    key = (value,) + (0,) * (rank - 1)
-                    if not (rank == 1 and 0 <= key[0] < var.dims[0]):
+                    key = (value,)
+                    if not 0 <= value < var.dims[0]:
                         var.validate(key)
                     return var, key
-            if rank in (1, 2) and len(indices) == 1:
+            if rank == 1 and len(indices) == 1:
                 # The common dynamic single index needs no iterator or
                 # index list. Preserve the bare-name fallback boundary.
                 node_index = indices[0]
@@ -375,8 +452,8 @@ class VM:
                     value = self.data.index_of(name, value, 0)
                 if type(value) is not int:
                     value = integer(value)
-                key = (value,) if rank == 1 else (value, 0)
-                if not (rank == 1 and 0 <= key[0] < var.dims[0]):
+                key = (value,)
+                if not 0 <= value < var.dims[0]:
                     var.validate(key)
                 return var, key
         if (
@@ -411,14 +488,21 @@ class VM:
                     character = integer(character)
             key = (character, indices[-1][1])
         else:
+            if rank > 1:
+                check_multidimensional_indices(name, rank, var.character, len(indices))
+                if not indices and not allow_whole_array:
+                    raise MissingElementIndices(name)
             total = rank + bool(var.character)
             implicit = bool(var.character and len(indices) <= rank)
             if len(indices) + implicit > total:
                 raise EraError(f'{name}: too many array indices', code='E_INDEX')
             values = []
             if implicit:
+                descriptor = allow_character_descriptor or (
+                    allow_whole_array and rank > 1 and not indices
+                )
                 values.append(
-                    0 if allow_character_descriptor else self.lookup('TARGET').get((0,))
+                    0 if descriptor else self.lookup('TARGET').get((0,))
                 )
             for position, node_index in enumerate(indices):
                 axis = position + implicit
@@ -453,11 +537,17 @@ class VM:
             raise EraError(
                 f'{name}: character index {key[0]} outside 0..{self.data.character_count-1}',
                 code='E_CHARACTER',
+                diagnostic_message=(
+                    f'キャラクタ配列変数{name}の第１引数({key[0]})は'
+                    'キャラ登録番号の範囲外です'
+                ),
             )
         return var, key
 
-    def ref_node(self, node, allow_character_descriptor=False):
-        var, key = self._resolve_ref(node, allow_character_descriptor)
+    def ref_node(self, node, allow_character_descriptor=False, *, allow_whole_array=False):
+        var, key = self._resolve_ref(
+            node, allow_character_descriptor, allow_whole_array=allow_whole_array
+        )
         return Ref(var, key)
 
     def ref(self, text):
@@ -526,6 +616,8 @@ class VM:
                 # Empty/negative dimensions and other ranks keep original validation.
                 if rank == 1 and var.dims[0] > 0:
                     return var.values.get((0,), var.default)
+                if rank > 1:
+                    raise MissingElementIndices(name)
                 key = (0,) if rank == 1 else (0,) * rank
                 var.validate(key)
                 return var.values.get(key, var.default)
@@ -540,15 +632,61 @@ class VM:
         string = directive[0].upper() == '#DIMS'
         rest = directive[1].strip()
         flags = set()
-        known = {'CONST', 'DYNAMIC', 'REF', 'SAVEDATA', 'GLOBAL', 'CHARADATA'}
+        known = {'CONST', 'DYNAMIC', 'STATIC', 'REF', 'SAVEDATA', 'GLOBAL', 'CHARADATA'}
         while rest.split(None, 1)[0].upper() in known:
             parts = rest.split(None, 1)
-            flag = parts[0]
+            flag = parts[0].upper()
             rest = parts[1] if len(parts) > 1 else ''
-            flags.add(flag.upper())
             rest = rest.lstrip()
+            if flag in ('DYNAMIC', 'STATIC'):
+                if not private:
+                    raise EraError(f'広域変数の宣言に{flag}キーワードは指定できません', code='E_DECLARATION')
+                if 'CHARADATA' in flags or (flag == 'DYNAMIC' and 'CONST' in flags):
+                    previous = 'CHARADATA' if 'CHARADATA' in flags else 'CONST'
+                    raise EraError(f'{flag}と{previous}キーワードは同時に指定できません', code='E_DECLARATION')
+                if flag in flags:
+                    raise EraError(f'{flag}キーワードが二重に指定されています', code='E_DECLARATION')
+                if flags & {'DYNAMIC', 'STATIC'}:
+                    raise EraError('STATICとDYNAMICキーワードは同時に指定できません', code='E_DECLARATION')
+                if flag == 'STATIC' and 'REF' in flags:
+                    raise EraError('STATICとREFキーワードは同時に指定できません', code='E_DECLARATION')
+            if private and flag in ('GLOBAL', 'CHARADATA'):
+                raise EraError(f'ローカル変数の宣言に{flag}キーワードは指定できません', code='E_DECLARATION')
+            # UserDefinedVariable checks each keyword as it is read,
+            # before evaluating the declaration's dimensions or initializer.
+            conflicts = _DECLARATION_CONFLICTS.get(flag, ())
+            for previous in conflicts:
+                if previous in flags:
+                    message = f'{flag}と{previous}キーワードは同時に指定できません'
+                    if not private and {flag, previous} == {'REF', 'CHARADATA'}:
+                        raise HeaderDeclarationError(message, code='E_DECLARATION')
+                    raise EraError(message, code='E_DECLARATION')
+            if flag in ('CHARADATA', 'CONST', 'REF') and flag in flags:
+                raise EraError(f'{flag}キーワードが二重に指定されています', code='E_DECLARATION')
             if not rest:
                 raise EraError('Missing declaration name', code='E_DECLARATION')
+            if flag == 'SAVEDATA':
+                if private:
+                    raise EraError(
+                        'ローカル変数の宣言にSAVEDATAキーワードは指定できません',
+                        code='E_DECLARATION',
+                    )
+                if 'REF' in flags:
+                    raise EraError(
+                        'SAVEDATAとREFキーワードは同時に指定できません',
+                        code='E_DECLARATION',
+                    )
+                if 'CONST' in flags:
+                    raise EraError(
+                        'SAVEDATAとCONSTキーワードは同時に指定できません',
+                        code='E_DECLARATION',
+                    )
+                if 'SAVEDATA' in flags:
+                    raise EraError(
+                        'SAVEDATAキーワードが二重に指定されています',
+                        code='E_DECLARATION',
+                    )
+            flags.add(flag)
         assign = find_assignment(rest)
         if assign:
             head, op, value = assign
@@ -558,51 +696,111 @@ class VM:
                 )
             # ReduceArguments stops at EOL after a final comma. Interior
             # missing operands are still rejected by UserDefinedVariable.
-            initializers = split_args(value)
-            if initializers and not initializers[-1]:
-                initializers.pop()
-            if not initializers or any(not x for x in initializers):
-                raise EraError(
-                    'Array initializer cannot be omitted', code='E_DECLARATION'
-                )
-            vals = [self.eval(x) for x in initializers]
+            initializers = []
+            # UserDefinedVariable rejects a character initializer before
+            # parsing its terms, after checking the explicit dimensions.
+            if not flags & {'CHARADATA', 'REF'}:
+                initializers = split_args(value)
+                if initializers and not initializers[-1]:
+                    initializers.pop()
+                if not initializers or any(not x for x in initializers):
+                    raise EraError(
+                        'Array initializer cannot be omitted', code='E_DECLARATION'
+                    )
         else:
             head = rest
-            vals = []
+            initializers = []
         parts = split_args(head)
         name = parts[0].upper()
         if not IDENT.fullmatch(name) or '@' in name:
             raise EraError(f'Invalid variable name {name}', code='E_DECLARATION')
-        if private and flags & {'GLOBAL', 'SAVEDATA', 'CHARADATA'}:
-            raise EraError(
-                'Storage flag not valid for a private variable', code='E_DECLARATION'
-            )
         if not private and flags & {'DYNAMIC', 'REF'}:
             raise Unsupported('Global DYNAMIC / REF declarations')
         if 'REF' in flags:
-            if vals:
-                raise EraError('REF cannot have an initializer', code='E_DECLARATION')
-            dims = tuple(0 for x in parts[1:]) or (0,)
+            from .constant_ast import validate_declaration_constant
+
+            for expression in parts[1:]:
+                if not expression:
+                    continue
+                try:
+                    node = self.expression_node(expression)
+                    validate_declaration_constant(self, node, self.eval_node)
+                    size = integer(self.eval_node(node))
+                except EraError as exc:
+                    raise ReferenceDeclarationError(
+                        'カンマの後に有効な定数式が指定されていません', code='E_DECLARATION'
+                    ) from exc
+                if size != 0:
+                    raise ReferenceDeclarationError(
+                        '参照型変数にはサイズを指定できません(サイズを省略するか0を指定してください)',
+                        code='E_DECLARATION',
+                    )
+            if assign:
+                raise ReferenceDeclarationError(
+                    'REF cannot have an initializer',
+                    code='E_DECLARATION',
+                    diagnostic_message='参照型変数には初期値を設定できません',
+                )
+            dims = (0,) * max(1, len(parts) - 1)
+            if len(dims) > 3:
+                raise ReferenceDeclarationError(
+                    '4次元以上の配列変数を宣言することはできません', code='E_DECLARATION'
+                )
         else:
-            dims = (
-                tuple(integer(self.eval(x)) for x in parts[1:])
-                if len(parts) > 1
-                else (max(1, len(vals)),)
-            )
-            if not 1 <= len(dims) <= 3 or any(x < 1 or x > 1_000_000 for x in dims):
+            sizes = []
+            for expression in parts[1:]:
+                size = integer(self.eval(expression))
+                if not 1 <= size <= 1_000_000:
+                    raise EraError('ユーザー定義変数のサイズは1以上1000000以下でなければなりません', code='E_DECLARATION')
+                sizes.append(size)
+            dims = tuple(sizes) or (max(1, len(initializers)),)
+            if 'CHARADATA' in flags:
+                if assign:
+                    if len(dims) > 1:
+                        raise EraError('多次元変数には初期値を設定できません', code='E_DECLARATION')
+                    raise EraError('キャラ型変数には初期値を設定できません', code='E_DECLARATION')
+                if len(dims) > 2:
+                    raise EraError('3次元以上のキャラ型変数を宣言することはできません', code='E_DECLARATION')
+            if not 1 <= len(dims) <= 3:
                 raise EraError(
                     f'Invalid dimensions of {name}: {dims}', code='E_DECLARATION'
                 )
-        if vals and (len(dims) != 1 or len(vals) > dims[0]):
-            raise EraError('Initializer does not fit a 1D array', code='E_DECLARATION')
-        if any(isinstance(v, str) != string for v in vals):
-            raise EraError('Initializer type mismatch', code='E_TYPE')
-        if 'CONST' in flags and (not vals or len(vals) != dims[0]):
-            raise EraError(
-                'CONST requires a complete initializer', code='E_DECLARATION'
-            )
-        if 'CONST' in flags and flags & {'DYNAMIC', 'REF', 'GLOBAL', 'CHARADATA'}:
-            raise EraError('Invalid CONST flags', code='E_DECLARATION')
+        if initializers and len(dims) != 1:
+            raise EraError('多次元変数には初期値を設定できません', code='E_DECLARATION')
+        if len(initializers) > dims[0]:
+            raise EraError('初期値の数が配列のサイズを超えています', code='E_DECLARATION')
+        if 'CONST' in flags:
+            if not initializers:
+                raise EraError('CONSTキーワードが指定されていますが初期値が設定されていません', code='E_DECLARATION')
+            if len(initializers) != dims[0]:
+                raise EraError('定数の初期値の数が配列のサイズと一致しません', code='E_DECLARATION')
+        vals = []
+        for expression in initializers:
+            node = self.expression_node(expression)
+            if 'CONST' in flags and not self.data.analysis_mode:
+                from .constant_ast import validate_declaration_constant
+
+                validate_declaration_constant(self, node, self.eval_node)
+            value = self.eval_node(node)
+            if isinstance(value, str) != string:
+                raise EraError('変数の型と初期値の型が一致していません', code='E_TYPE')
+            vals.append(value)
+        if 'REF' not in flags and math.prod(dims) > 1_000_000:
+            raise EraError('ユーザー定義変数のサイズは1以上1000000以下でなければなりません', code='E_DECLARATION')
+        if (
+            'SAVEDATA' in flags
+            and self.data.config.get('SystemSaveInBinary', 'NO').upper() != 'YES'
+        ):
+            if string and len(dims) > 1:
+                raise EraError(
+                    '文字列型の多次元配列変数にSAVEDATAフラグを付ける場合には「バイナリ型セーブ」オプションが必須です',
+                    code='E_DECLARATION',
+                )
+            if 'CHARADATA' in flags:
+                raise EraError(
+                    'キャラ型変数にSAVEDATAフラグを付ける場合には「バイナリ型セーブ」オプションが必須です',
+                    code='E_DECLARATION',
+                )
         return Declaration(name, dims, string, flags, vals)
 
     def _private_declaration(self, line):
@@ -692,7 +890,13 @@ class VM:
                 try:
                     for line in f.declarations:
                         self.location = line.location
-                        d = self._private_declaration(line)
+                        try:
+                            d = self._private_declaration(line)
+                        except ReferenceDeclarationError as error:
+                            from .load_registration import register
+
+                            register(self.program, line, error)
+                            continue
                         if d is None:
                             continue
                         self.declarations[f.uid].append(d)
@@ -723,14 +927,23 @@ class VM:
             if node is None or node[0] == 'missing':
                 captured.append(None)
             elif d and 'REF' in d.flags:
-                ref = self.ref_node(node)
-                if ref.variable.character or any(ref.key):
+                if node[0] != 'var':
+                    raise EraError('Expected a variable reference', code='E_REFERENCE')
+                var = self.lookup(node[1])
+                if var.character:
                     raise Unsupported('REF requires a complete non-character array')
-                if ref.variable.string != d.string or len(ref.variable.dims) != len(
-                    d.dims
-                ):
+                if var.string != d.string or len(var.dims) != len(d.dims):
                     raise EraError('REF type/rank mismatch', code='E_REFERENCE')
-                captured.append(ref)
+                if node[2] and self.frames:
+                    from .load_arguments import StaticContext
+
+                    # Native Restructure validates constant indices. The
+                    # non-character transporter then takes Identifier.GetArray
+                    # without evaluating the indices or applying an offset.
+                    context = StaticContext(self, self.frames[-1].function)
+                    context.infer(node)
+                    context.reduce(node)
+                captured.append(Ref(var, (0,) * len(var.dims)))
             else:
                 captured.append(self.eval_node(node))
         return captured
@@ -875,7 +1088,7 @@ class VM:
             state, self.pending_begin = self.pending_begin, None
             raise FlowSignal(state)
 
-    def call_expr(self, name, nodes):
+    def call_expr(self, name, nodes, *, preserve_actual=False):
         from .function_resolution import resolve_expression_method
 
         f = resolve_expression_method(self.program.functions, name, builtins.NAMES)
@@ -896,7 +1109,11 @@ class VM:
                 )
             frame = self._new_frame(f, list(nodes), method=True)
             self._run_until(depth)
-            return frame.result
+            if preserve_actual:
+                return frame.result
+            if 'FUNCTIONS' in f.attributes:
+                return frame.result if isinstance(frame.result, str) else ''
+            return frame.result if isinstance(frame.result, int) else 0
         except BaseException:
             # _run_until has already captured the callee's position and stack.
             # Process.GetValue's finally releases private dynamic scope; never
@@ -920,25 +1137,42 @@ class VM:
                 if values
                 else '' if 'FUNCTIONS' in frame.function.attributes else 0
             )
-            if isinstance(value, str) != ('FUNCTIONS' in frame.function.attributes):
-                raise EraError('RETURNF type mismatch', code='E_TYPE')
         else:
             values = values or [0]
             for i, v in enumerate(values):
                 self.data.variables['RESULT'].set((i,), integer(v))
             value = values[0]
+        self._return_frame(value)
+
+    def _return_frame(self, value):
+        frame = self.frames[-1]
         frame.result = value
         frame.finished = True
         if hasattr(frame, 'tail_parent'):
             frame.tail_parent.result = value
             frame.tail_parent.finished = True
-        while frame.skip_marks:
-            self.console.skip_print = frame.skip_marks.pop()
         self.frames.pop()
         # Process.State.Return/ReturnF restore the saved return address only on
         # successful return. Exceptions inside the callee keep its instruction.
         self.location = frame.call_site_location
         self.complete_begin()
+
+    def _diagnostic_stack(self, *, internal=False):
+        stack = deque(maxlen=32)
+        for frame in self.frames[-32:]:
+            stack.extend(getattr(frame, 'jump_sites', ()))
+            pos = frame.instruction_location if internal else None
+            if not internal and frame.function.code:
+                index = max(0, min(frame.pc - 1, len(frame.function.code) - 1))
+                current = frame.function.code[index]
+                pos = current.location
+                if current.op == '_LOOP_TEST':
+                    # The step limit uses the original instruction line. Once evaluation
+                    # begins, its caller is the reached WEND or CONTINUE.
+                    pos = frame.instruction_location or pos
+            pos = pos or frame.function.location
+            stack.append((frame.function.name, frame.function.location.path, pos.line))
+        return [dict(function=name, file=path, line=line) for name, path, line in stack]
 
     def _run_until(self, depth):
         """Run frames to depth, capturing ERB diagnostics before unwinding.
@@ -995,37 +1229,13 @@ class VM:
             if e.location is None:
                 e.location = self.location
             if not e.era_stack:
-                e.era_stack = [
-                    {
-                        'function': f.function.name,
-                        'file': f.function.location.path,
-                        'line': (
-                            f.function.code[
-                                max(0, min(f.pc - 1, len(f.function.code) - 1))
-                            ].location.line
-                            if f.function.code
-                            else f.function.location.line
-                        ),
-                    }
-                    for f in self.frames[-32:]
-                ]
+                e.era_stack = self._diagnostic_stack()
             raise
         except (FlowSignal, QuitSignal, TrainRequest):
             raise
         except Exception as e:
             err = InternalError(e, self.location)
-            err.era_stack = [
-                {
-                    'function': f.function.name,
-                    'file': f.function.location.path,
-                    'line': (
-                        f.instruction_location.line
-                        if f.instruction_location
-                        else f.function.location.line
-                    ),
-                }
-                for f in self.frames[-32:]
-            ]
+            err.era_stack = self._diagnostic_stack(internal=True)
             raise err from e
         else:
             # Also covers host-level calls/events with no remaining caller frame.
@@ -1044,8 +1254,8 @@ class VM:
                 if apply_binary(plan[1], value, self.eval_node(plan[2])):
                     return True
             elif plan[0] == 'range':
-                if apply_binary('<=', self.eval_node(plan[1]), value) and apply_binary(
-                    '<=', value, self.eval_node(plan[2])
+                if case_range_le(self.eval_node(plan[1]), value) and case_range_le(
+                    value, self.eval_node(plan[2])
                 ):
                     return True
             elif apply_binary('==', value, self.eval_node(plan[1])):
@@ -1071,7 +1281,7 @@ class VM:
                 (self.format(syntax.target) if form else syntax.target).strip().upper()
             )
             nodes = [
-                parse(self.program.expand(term)) if term else ('missing',)
+                self.expression_node(term) if term else ('missing',)
                 for term in syntax.arguments
             ]
         else:
@@ -1080,13 +1290,27 @@ class VM:
                 raise EraError('Missing call target', code='E_ARGUMENT')
             name = (self.format(parts[0]) if form else parts[0]).strip().upper()
             nodes = [
-                parse(self.program.expand(term)) if term else ('missing',)
+                self.expression_node(term) if term else ('missing',)
                 for term in parts[1:]
             ]
         isgoto = 'GOTO' in op
         exists = name in (frame.function.labels if isgoto else self.program.functions)
         if not exists:
             if op.startswith('TRY'):
+                # GOTO_Instruction returns at an unresolved constant label.
+                # Only a failed dynamic lookup transfers control to CATCH.
+                if isgoto and jump >= 0:
+                    if not form:
+                        return False
+                    from .call_syntax import constant_form_name
+                    from .load_reachability import constant_resolver
+
+                    if constant_form_name(
+                        parts[0], self.program.functions,
+                        constant_resolver(self.program, frame.function),
+                        getattr(self.program, 'load_form_methods', None),
+                    ) is not None:
+                        return False
                 if jump >= 0:
                     frame.pc = jump
                 return False
@@ -1094,7 +1318,7 @@ class VM:
                 f'Unknown {"label $" if isgoto else "function @"}{name}',
                 code='E_FUNCTION',
                 diagnostic_message=(
-                    None
+                    f'指定されたラベル名"${name}"は現在の関数内に存在しません'
                     if isgoto
                     else ('式中関数' if op.endswith('F') else '関数')
                     + '"@'
@@ -1121,10 +1345,14 @@ class VM:
         if 'JUMP' in op:
             # Tail call: transfer the result back to the same caller.
             frame.finished = True
-            # Carry the lexical display guard to the tail-called frame so it is
-            # restored when that logical call returns, not lost on JUMP.
-            child.skip_marks[:0] = frame.skip_marks
-            frame.skip_marks = []
+            # Native retains the jump's return address for diagnostics. Transfer
+            # only the bounded location history; do not retain discarded scopes.
+            sites = getattr(frame, 'jump_sites', None)
+            if sites is None:
+                sites = deque(maxlen=31)
+            pos = frame.instruction_location or frame.function.location
+            sites.append((frame.function.name, pos.path, pos.line))
+            child.jump_sites = sites
             del self.frames[-2]
             child.tail_parent = getattr(frame, 'tail_parent', frame)
             child.call_site_location = frame.call_site_location
@@ -1135,13 +1363,15 @@ class VM:
         if plan is None:
             raw = text.rstrip()
             if raw.startswith(('++', '--')):
+                if ',' in raw and len(split_args(raw)) > 1:
+                    raise EraError("代入文の左辺に余分な','があります", code='E_SYNTAX')
                 node = self.expression_node(raw)
                 if node[0] != 'inc':
                     raise EraError('Invalid prefix assignment', code='E_SYNTAX')
-                plan = ['inc', node, None, None]
+                plan = ['step', node[1], node[2], None]
             elif raw.endswith(('++', '--')) and find_assignment(raw) is None:
                 plan = [
-                    'post',
+                    'step',
                     self.expression_node(raw[:-2]),
                     1 if raw.endswith('++') else -1,
                     None,
@@ -1151,15 +1381,22 @@ class VM:
                 if not found:
                     raise EraError('Invalid assignment', code='E_SYNTAX')
                 lhs, op, rhs = found
+                # ReduceArguments accepts a final separator after the compound operand.
+                if op not in ('=', "'=") and rhs.endswith(','):
+                    rhs = rhs[:-1].rstrip()
                 plan = [op, self.expression_node(lhs), rhs, None]
-            if len(self._assignment_cache) >= 65536:
-                self._assignment_cache.clear()
-            self._assignment_cache[text] = plan
+            # Keep a shared plan only if the left side also parses in every
+            # scope. In particular a matching name can be 1D in one function
+            # and 2D in another.
+            if not self.partial_index_terms(plan[1]):
+                if len(self._assignment_cache) >= 65536:
+                    self._assignment_cache.clear()
+                self._assignment_cache[text] = plan
         op, lhs, rhs, nodes = plan
-        if op == 'inc':
-            self.eval_node(lhs)
-            return
-        if op == 'post':
+        if op == 'step':
+            if lhs[0] != 'var':
+                raise EraError('代入文の左辺に変数以外を指定することはできません', code='E_REFERENCE')
+            check_increment_target(self.lookup(lhs[1]), rhs, False, statement=True)
             ref = self.ref_node(lhs)
             ref.set(i64(integer(ref.get()) + rhs))
             return
@@ -1168,6 +1405,9 @@ class VM:
         if lhs[0] != 'var':
             raise EraError('Expected a variable reference', code='E_REFERENCE')
         variable = self.lookup(lhs[1])
+        # SP_SET rejects a constant destination before touching either its indices or the RHS.
+        if variable.readonly and not (self.frames and isinstance(self.frames[-1].scope.get(lhs[1]), Ref)):
+            raise EraError('代入文の左辺に変更できない変数を指定することはできません', code='E_TYPE')
         if op == '=' and variable.string:
             # Rescan only a live string destination; numeric plans stay unchanged.
             # Trim boundary literal segments after decoding, not substituted values.
@@ -1177,7 +1417,7 @@ class VM:
             return
         if op in ('=', "'="):
             if nodes is None:
-                nodes = tuple(split_args(rhs))
+                nodes = tuple(split_assignment_values(rhs))
                 plan[3] = nodes
             if len(nodes) == 1:
                 value = self.eval(nodes[0])
@@ -1191,6 +1431,15 @@ class VM:
                     )
                 ref.set(value)
                 return
+            # A partial array term invalidates the parsed assignment. Keep
+            # the prior per-value evaluation order for other syntax errors.
+            try:
+                for expression in nodes:
+                    self.expression_node(expression)
+            except PartialArrayIndices:
+                raise
+            except EraError:
+                pass
             vals = [self.eval(x) for x in nodes]
             ref = self.ref_node(lhs)
             refs = [ref.shifted(i) if i else ref for i in range(len(vals))]
@@ -1234,8 +1483,8 @@ class VM:
     def _execute_loop(self, frame, ins, pc):
         """Execute compiler loop primitives; mutate counters before control PC.
 
-        FOR resolves its destination before start/end/step. REPEAT reads shared
-        COUNT before evaluating its bound. BREAK increments the active counter;
+        FOR stores the start value before evaluating end and step. REPEAT
+        resets shared COUNT before evaluating its bound. BREAK increments the active counter;
         ending a loop does not restore COUNT. Int64 step wrapping is preserved.
         """
         op, arg = ins.op, ins.arg
@@ -1250,30 +1499,33 @@ class VM:
                         )
                     args = tuple(parts)
                     self._loop_cache[arg] = args
-                ref = self.ref(args[0])
+                counter = self.expression_node(args[0])
+                # SP_FOR_NEXT_ArgumentBuilder requires a variable term before
+                # any bound runs. Its indices still execute at SetValue time.
+                if counter[0] != 'var':
+                    raise EraError('Expected a variable reference', code='E_REFERENCE')
                 start = integer(self.eval(args[1]))
+                self.ref_node(counter).set(start)
                 end = integer(self.eval(args[2]))
                 step = integer(self.eval(args[3])) if len(args) > 3 else 1
-                old = 0
-                kind = 'for'
             else:
-                ref = self.ref('COUNT')
-                old = ref.get()
-                start = 0
+                counter = self.expression_node('COUNT')
+                self.ref_node(counter).set(0)
                 end = integer(self.eval(arg))
                 step = 1
-                kind = 'repeat'
-            if step == 0:
-                raise EraError('FOR step cannot be zero', code='E_ARGUMENT')
-            ref.set(start)
-            frame.loops[pc] = {
-                'ref': ref,
-                'end': end,
-                'step': step,
-                'old': old,
-                'kind': kind,
-            }
-            if (step > 0 and start >= end) or (step < 0 and start <= end):
+            # REPEAT_Instruction reads the live counter after both helper calls.
+            # A zero step enters neither directional branch and skips the body.
+            # SingleTerm indices have no evaluation side effects in VariableTerm.
+            indices = counter[2]
+            fixed_key = None
+            if not indices:
+                fixed_key = (0,)
+            elif len(indices) == 1 and indices[0][0] == 'lit' and type(indices[0][1]) is int:
+                fixed_key = (indices[0][1],)
+            frame.loops[pc] = {'counter': counter, 'end': end, 'step': step, 'fixed_key': fixed_key}
+            if step == 0 or (step > 0 and self.ref_node(counter).get() >= end) or (
+                step < 0 and self.ref_node(counter).get() <= end
+            ):
                 self._end_loop(frame, pc)
                 frame.pc = ins.jump
             return
@@ -1281,8 +1533,27 @@ class VM:
             loop = frame.loops.get(ins.data)
             if loop is None:
                 raise EraError('Jump entered an inactive loop', code='E_CONTROL')
-            v = i64(loop['ref'].get() + loop['step'])
-            loop['ref'].set(v)
+            counter = loop['counter']
+            key = loop['fixed_key']
+            variable = None
+            if key is not None and '@' not in counter[1]:
+                # Resolve the binding anew on every iteration, including changes
+                # made by the loop body. Aliases and initializer scopes stay general.
+                name = counter[1]
+                variable = self.data.variables.get(name)
+                if variable is None and not self.active_init:
+                    variable = frame.scope.get(name)
+            if (type(variable) is Variable and not variable.character and not variable.forbidden
+                    and variable.write_observer is None and len(variable.dims) == 1
+                    and 0 <= key[0] < variable.dims[0]):
+                # REND calls PlusValue then GetIntValue. No callback or index
+                # expression can rebind this plain location during this write.
+                variable.set(key, i64(variable.values.get(key, variable.default) + loop['step']))
+                v = variable.values.get(key, variable.default)
+            else:
+                ref = self.ref_node(counter)
+                ref.set(i64(ref.get() + loop['step']))
+                v = self.ref_node(counter).get()
             if (loop['step'] > 0 and v < loop['end']) or (
                 loop['step'] < 0 and v > loop['end']
             ):
@@ -1293,7 +1564,8 @@ class VM:
         if op == '_BREAK':
             loop = frame.loops.get(ins.data)
             if loop:
-                loop['ref'].set(i64(loop['ref'].get() + loop['step']))
+                ref = self.ref_node(loop['counter'])
+                ref.set(i64(ref.get() + loop['step']))
             self._end_loop(frame, ins.data)
             frame.pc = ins.jump
             return
@@ -1302,6 +1574,11 @@ class VM:
         if op == '_LOOP':
             if integer(self.eval(arg)):
                 frame.pc = ins.jump
+            return
+        if op == '_LOOP_TEST':
+            end, site = ins.data
+            frame.instruction_location = self.location = site
+            frame.pc = ins.jump if integer(self.eval(arg)) else end
             return
 
     def execute(self, frame, ins, pc):
@@ -1328,7 +1605,7 @@ class VM:
         if op == '_JMP':
             frame.pc = exit_target(frame, ins)
             return
-        if op in {'_FOR', '_REPEAT', '_STEP', '_BREAK', '_DO', '_LOOP'}:
+        if op in {'_FOR', '_REPEAT', '_STEP', '_BREAK', '_DO', '_LOOP', '_LOOP_TEST'}:
             self._execute_loop(frame, ins, pc)
             return
         if op == '_SELECT':
@@ -1379,7 +1656,11 @@ class VM:
             return
         if op in {'RETURN', 'RETURNFORM', 'RETURNF'}:
             text = self.format(arg) if op == 'RETURNFORM' else arg
-            values = self.args(text)
+            if op == 'RETURNF':
+                parts = split_args(text) if text.strip() else []
+                values = [self.eval_get_value(parts[0])] if len(parts) == 1 and parts[0] else self.args(text)
+            else:
+                values = self.args(text)
             if op == 'RETURNF' and len(values) > 1:
                 raise EraError('RETURNF takes one value', code='E_ARGUMENT')
             self._finish(values, op == 'RETURNF')
@@ -1403,7 +1684,8 @@ class VM:
             if not self.program.debug:
                 return
             if not integer(self.eval(arg)):
-                raise EraError('ASSERT failed: ' + arg, code='E_ASSERT')
+                raise EraError('ASSERT failed: ' + arg, code='E_ASSERT',
+                               diagnostic_message='ASSERT文の引数が0です')
             return
         # Commands are kept separately so the VM/control layer remains auditable.
         from .dispatcher import execute
@@ -1427,9 +1709,6 @@ class VM:
                     v.values = copy.deepcopy(self.legacy_initial[fn][n].values)
 
     def _unwind_frames(self, depth):
-        for frame in reversed(self.frames[depth:]):
-            while frame.skip_marks:
-                self.console.skip_print = frame.skip_marks.pop()
         del self.frames[depth:]
 
     def clear_frames(self):

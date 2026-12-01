@@ -82,6 +82,5 @@ def lazy(vm, name: str, argument: str) -> None:
     context = StaticContext(vm, function)
     context.runtime = True
     check(context, name, argument)
-    for text, node in context.plans:
-        vm._expression_cache[text] = node
+    context.cache_plans()
     cache.add(key)

@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "case_id": "CP932LEN258_RAW_YEN",
+      "target": "STRLEN",
+      "scalar": "U+00A5",
+      "native_results": [
+        1,
+        1
+      ],
+      "public_result": 1
+    },
+    {
+      "case_id": "CP932LEN258_RAW_SUPP",
+      "target": "STRLEN",
+      "scalar": "U+1F600",
+      "native_results": [
+        2,
+        2
+      ],
+      "public_result": 1
+    },
+    {
+      "case_id": "CP932LEN258_FORM_YEN",
+      "target": "STRLENFORM",
+      "scalar": "U+00A5",
+      "native_results": [
+        1,
+        1
+      ],
+      "public_result": 1
+    },
+    {
+      "case_id": "CP932LEN258_FORM_SUPP",
+      "target": "STRLENFORM",
+      "scalar": "U+1F600",
+      "native_results": [
+        2,
+        2
+      ],
+      "public_result": 1
+    }
+  ],
+  "files": {
+    "ZZ258.ERB": "9f95888516420a621b5c5f5d34981cef5dd0f30a4c6405d91b85cf1fc9de758d",
+    "ZZ258.ERH": "231150a480f4efe696770c943647ed391a282f99c2bd673ed5f8e98527b024bf",
+    "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "native-01.log": "1f12d2a56698b9dd0730cfa51651293783edafe8b964997d0b3a7f47ce337fae",
+    "native-02.log": "1f12d2a56698b9dd0730cfa51651293783edafe8b964997d0b3a7f47ce337fae",
+    "public-3.0.0.log": "3a2f269aa4d5efb0fc344a828585abd549be41774c04f7469c630300decd7928"
+  },
+  "origin": "evidence/strlen-cp932-classes-20261113-258",
+  "framework_widths_sha256": "9735bdcdc965f2b3c2d8138df3b6af513639997501eab88f4c59aa1aeca72e13",
+  "native_source": "Emuera/GameProc/Function/Instraction.Child.cs:526; Emuera/_Library/LangManager.cs:17-20",
+  "scope": "Exactly STRLEN literal raw / STRLENFORM dynamic string helper for U+00A5 and U+1F600. No whole closure."
+}

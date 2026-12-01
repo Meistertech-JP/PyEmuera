@@ -1,0 +1,124 @@
+{
+  "cases": [
+    {
+      "case_id": "TRAINLIFE220_queue-copy",
+      "fixture": "queue-copy",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA0.CSV": "f461f62f5648ded4e3691064ead25c540ab52872ec7b6f2b101a6490934a7b21",
+        "csv/TRAIN.CSV": "343d692064e178eac3bc296b1394281893660e873a32412279e73f70dfe79025",
+        "ERB/SEARCHBOUND01.ERB": "afb2eb84847cb1eaf8e280aca3a634beb033261ee71b3287e0cfd12f1f39d563"
+      },
+      "native_sha256": "304b38a74db8b1b27b85f3f5bdf1276688d74738f18047105f01f3ff51f4dd97",
+      "exit": 0
+    },
+    {
+      "case_id": "TRAINLIFE220_queue-unavailable",
+      "fixture": "queue-unavailable",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA0.CSV": "f461f62f5648ded4e3691064ead25c540ab52872ec7b6f2b101a6490934a7b21",
+        "csv/TRAIN.CSV": "343d692064e178eac3bc296b1394281893660e873a32412279e73f70dfe79025",
+        "ERB/SEARCHBOUND01.ERB": "ddbf594a5404c8a7fefcf2889e9cecbfcbacaa429f1b3e8dde384a392ca24e93"
+      },
+      "native_sha256": "f41abf5184cb9358bbb739baa57518cd04398e82ce436f99363cf4bc0b6733f2",
+      "exit": 0
+    },
+    {
+      "case_id": "TRAINLIFE220_stop-active",
+      "fixture": "stop-active",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA0.CSV": "f461f62f5648ded4e3691064ead25c540ab52872ec7b6f2b101a6490934a7b21",
+        "csv/TRAIN.CSV": "343d692064e178eac3bc296b1394281893660e873a32412279e73f70dfe79025",
+        "ERB/SEARCHBOUND01.ERB": "2bcc91b3b399eb8400a7a437253f35a500321378971debdcf4a2be12ad98e59e"
+      },
+      "native_sha256": "c61f8f97a6af02127c8d4b27d549dbcf29ea11d9d795bea899a09a0555947753",
+      "exit": 1
+    },
+    {
+      "case_id": "TRAINLIFE220_stop-inactive",
+      "fixture": "stop-inactive",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA0.CSV": "f461f62f5648ded4e3691064ead25c540ab52872ec7b6f2b101a6490934a7b21",
+        "csv/TRAIN.CSV": "343d692064e178eac3bc296b1394281893660e873a32412279e73f70dfe79025",
+        "ERB/SEARCHBOUND01.ERB": "4e91cde8232d0669059b34ce22ec97a85f17c1bc63bbb69b5d07108316cec938"
+      },
+      "native_sha256": "a41cec06e2195b6a748a4148e7747dcf3249a5895df04c338b95b545bc079aa7",
+      "exit": 0
+    },
+    {
+      "case_id": "TRAINLIFE220_dot-eventtrain",
+      "fixture": "dot-eventtrain",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA0.CSV": "f461f62f5648ded4e3691064ead25c540ab52872ec7b6f2b101a6490934a7b21",
+        "csv/TRAIN.CSV": "343d692064e178eac3bc296b1394281893660e873a32412279e73f70dfe79025",
+        "ERB/SEARCHBOUND01.ERB": "29b0b37dc47aba2ded40e3eb2f768a2abf5fae521e7a22df84b0d2abe60569f1"
+      },
+      "native_sha256": "96dd70fd7ce0703ddab22c4ca8c162fb054844530e8e4b3db86efd278cd5888c",
+      "exit": 0
+    },
+    {
+      "case_id": "TRAINLIFE220_dot-showstatus",
+      "fixture": "dot-showstatus",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA0.CSV": "f461f62f5648ded4e3691064ead25c540ab52872ec7b6f2b101a6490934a7b21",
+        "csv/TRAIN.CSV": "343d692064e178eac3bc296b1394281893660e873a32412279e73f70dfe79025",
+        "ERB/SEARCHBOUND01.ERB": "663d6dc01b3a51c12848b395d6e14c4ecde3fcf21886d046c51d1066e7ccd534"
+      },
+      "native_sha256": "c9fe94c0a3a201c6619bcb6344d375197ca4c3148d21318c1612f483ba319b55",
+      "exit": 0
+    },
+    {
+      "case_id": "TRAINLIFE220_dot-showusercom",
+      "fixture": "dot-showusercom",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA0.CSV": "f461f62f5648ded4e3691064ead25c540ab52872ec7b6f2b101a6490934a7b21",
+        "csv/TRAIN.CSV": "343d692064e178eac3bc296b1394281893660e873a32412279e73f70dfe79025",
+        "ERB/SEARCHBOUND01.ERB": "5049b3028697492e4479256c24da67c1e7bcd4d27e65308f4c1bd726f5bce26d"
+      },
+      "native_sha256": "d04d3816b1497ea22b02f99e62ef933867d44cf23bca3ac3b07b0519ac83c2cc",
+      "exit": 0
+    },
+    {
+      "case_id": "TRAINLIFE220_dot-eventcomend",
+      "fixture": "dot-eventcomend",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA0.CSV": "f461f62f5648ded4e3691064ead25c540ab52872ec7b6f2b101a6490934a7b21",
+        "csv/TRAIN.CSV": "343d692064e178eac3bc296b1394281893660e873a32412279e73f70dfe79025",
+        "ERB/SEARCHBOUND01.ERB": "607e9b28eca94354df403c5ceed2f45b37ad127807b083ed546c5f23d66ebafc"
+      },
+      "native_sha256": "ce2d62e8a285b01a1737b2626efe10979f8e512551d919ae39c21ce053970ff9",
+      "exit": 0
+    },
+    {
+      "case_id": "TRAINLIFE220_stop-active-guard",
+      "fixture": "stop-active-guard",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA0.CSV": "f461f62f5648ded4e3691064ead25c540ab52872ec7b6f2b101a6490934a7b21",
+        "csv/TRAIN.CSV": "343d692064e178eac3bc296b1394281893660e873a32412279e73f70dfe79025",
+        "ERB/SEARCHBOUND01.ERB": "d2be1568fc8eeb8bf8c0745b452d58af409549da54de79379dd0a5b26666c340"
+      },
+      "native_sha256": "3a859915577cd5a620783eb356017c03b8f8d54bfd5dedd4701c1b207431fc23",
+      "exit": 0
+    },
+    {
+      "case_id": "TRAINLIFE220_dot-cancel-queue",
+      "fixture": "dot-cancel-queue",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/CHARA0.CSV": "f461f62f5648ded4e3691064ead25c540ab52872ec7b6f2b101a6490934a7b21",
+        "csv/TRAIN.CSV": "343d692064e178eac3bc296b1394281893660e873a32412279e73f70dfe79025",
+        "ERB/SEARCHBOUND01.ERB": "0cbdc44e7802ec8f9e66fbec8f0a99f22cb3a96e45e9c814c8057eb5c6e9b506"
+      },
+      "native_sha256": "0ce2af1163e9c34ec57fef8d14a1cba22161d1da49e7b90e29587b463dc39140",
+      "exit": 0
+    }
+  ]
+}

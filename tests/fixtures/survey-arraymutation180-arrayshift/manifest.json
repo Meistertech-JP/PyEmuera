@@ -1,0 +1,589 @@
+{
+  "format_version": 1,
+  "case_id": "ARRAYMUTATION180_ARRAYSHIFT",
+  "case_count": 1,
+  "scope": {
+    "mutation_markers": 18,
+    "arrayshift_invocations": 10,
+    "arrayremove_invocations": 4,
+    "arraycopy_invocations": 4,
+    "non_noop_arrayshift_invocations": 6,
+    "effective_written_index_slots": 26,
+    "arrayshift_markers": [
+      "MUT0",
+      "MUT1",
+      "MUT2",
+      "MUT3",
+      "MUT4",
+      "MUT7",
+      "MUT8",
+      "MUT9",
+      "MUT10",
+      "MUT11"
+    ],
+    "no_op_arrayshift_markers": [
+      "MUT2",
+      "MUT3",
+      "MUT9",
+      "MUT10"
+    ],
+    "nonshift_markers": [
+      "MUT5",
+      "MUT6",
+      "MUT12",
+      "MUT13",
+      "MUT14",
+      "MUT15",
+      "MUT16",
+      "MUT17"
+    ],
+    "historical_public_difference_markers": [
+      "MUT0",
+      "MUT1",
+      "MUT2",
+      "MUT3",
+      "MUT4",
+      "MUT7",
+      "MUT8",
+      "MUT9",
+      "MUT10",
+      "MUT11"
+    ],
+    "native_natural_exit_observed": false,
+    "arrayshift_count_definition": "Count source ARRAYSHIFT statements only; the 18 MUT marker rows also contain ARRAYREMOVE and ARRAYCOPY cases.",
+    "COUNT_field_definition": "COUNT in MUT output is the number of evaluated side-effect helper calls, not the number of shifted array indices or written slots.",
+    "effective_written_index_definition": "For non-noop ARRAYSHIFT calls, count the indices in [start, min(start+count, array_length)); offset=0 or count=0 writes no slots."
+  },
+  "provenance": {
+    "base_commit": "7ef87aa1c32c866e9a0eaa9aed3c518458b42ac3",
+    "engine_pyz_sha256": "c4ec76864db3cd224b48431e85fb475b60c03648dda9905f9f6ae01a98af32bb",
+    "source_game": "3.1.0-runner-verify/arrayshift-grouped-7ef87aa-01/game",
+    "native_receipt": {
+      "path": "3.1.0-runner-verify/grouped-array-recovery-054b370-01/evidence/legacy226-restored/assets/U0159.json",
+      "sha256": "2de58b161379b7c0011bea935efdfd77ada948535aaf9e49ea1c8291b4512789",
+      "fixture_sha256": "9dcb43b683089e05424e48762406fb76a15d50b5e718a129f720105924a007b7",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log_sha256": "85a9bc57a2af51ce2bf08100cb399ec3b8ae8563a437a46e32a443fe9fe443d0",
+      "natural_exit_observed": false,
+      "input_hashes": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/ARRAY180.ERH": "4dd362dcaf4ff8c57cff979af0fb77108d447a663207b5ef5d3eedb85145add4",
+        "ERB/SEARCHBOUND01.ERB": "9dcb43b683089e05424e48762406fb76a15d50b5e718a129f720105924a007b7"
+      }
+    },
+    "native_log": {
+      "path": "3.1.0-runner-verify/grouped-array-recovery-054b370-01/evidence/legacy226-restored/assets/U0158.log",
+      "sha256": "85a9bc57a2af51ce2bf08100cb399ec3b8ae8563a437a46e32a443fe9fe443d0"
+    },
+    "public_3_0_retained_log": {
+      "path": "3.1.0-runner-verify/grouped-array-recovery-054b370-01/evidence/legacy226-restored/assets/U0163.log",
+      "sha256": "4f9364085ebec8c4d3aafa0ae10d0b9f44dbc731b5cad65f5f347e587e0f7c3e",
+      "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+    },
+    "prior_comparison": {
+      "path": "3.1.0-runner-verify/arrayshift-grouped-7ef87aa-01/comparison.json",
+      "sha256": "cd36a5605730f30fe2e4b9d83bef9b477d4285d1865c4f2f6d8b90171f179c4e"
+    },
+    "historical_difference_record": {
+      "path": "3.1.0-runner-verify/arrayshift-grouped-7ef87aa-01/historical-differences.json",
+      "sha256": "23c308947f131566066a853abf375a7d962368bae871af5e7bcf5297f5d0e9d1"
+    },
+    "native_log_sha256": "85a9bc57a2af51ce2bf08100cb399ec3b8ae8563a437a46e32a443fe9fe443d0",
+    "public_3_0_retained_log_sha256": "4f9364085ebec8c4d3aafa0ae10d0b9f44dbc731b5cad65f5f347e587e0f7c3e",
+    "survey_catalog": {
+      "repository": "survey-revision-01",
+      "path": "differences/catalog.json",
+      "sha256": "5a67e49af3008b671d37b27f5fbac746fb7677d9d1cdc982b9d278ced38b4754",
+      "pointer": "/main_scenarios/144"
+    },
+    "survey_case_evidence_map": {
+      "repository": "survey-revision-01",
+      "commit": "4b4a95db73d28cf458faf4062c02fadb9ed91110",
+      "path": "results/SURVEY_CASE_EVIDENCE_MAP.json",
+      "sha256": "366d86f3ef25b99485deb5a17b6f61082bfce7926f40bc43829679001be8b6f5",
+      "pointer": "/cases/574",
+      "register_line": 575
+    },
+    "integration_target": {
+      "base_commit": "fe8802e5c83bd28392d8f76c14dc2a2c543c6f31",
+      "candidate_pyz_sha256": "c4b5813b9cdb7b0f8b3fc30d2747c5815894c115195caa0c3e4be6524c45b5b0",
+      "replay_status": "passed_native_log_byte_comparison"
+    }
+  },
+  "files": {
+    "inputs/emuera.config": {
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "size": 2164
+    },
+    "inputs/ERB/ARRAY180.ERH": {
+      "sha256": "4dd362dcaf4ff8c57cff979af0fb77108d447a663207b5ef5d3eedb85145add4",
+      "size": 64
+    },
+    "inputs/ERB/SEARCHBOUND01.ERB": {
+      "sha256": "9dcb43b683089e05424e48762406fb76a15d50b5e718a129f720105924a007b7",
+      "size": 7972
+    },
+    "native-U0158.log": {
+      "sha256": "85a9bc57a2af51ce2bf08100cb399ec3b8ae8563a437a46e32a443fe9fe443d0",
+      "size": 1680
+    },
+    "public-3.0.0-U0163.log": {
+      "sha256": "4f9364085ebec8c4d3aafa0ae10d0b9f44dbc731b5cad65f5f347e587e0f7c3e",
+      "size": 1696
+    }
+  },
+  "native_expected_mutation_lines": [
+    "MUT0 DATA=[0,1,2,3,4] COUNT=5 ORDER=12453",
+    "MUT1 DATA=[3,4,5,0,0] COUNT=5 ORDER=12453",
+    "MUT2 DATA=[1,2,3,4,5] COUNT=2 ORDER=12",
+    "MUT3 DATA=[1,2,3,4,5] COUNT=4 ORDER=1245",
+    "MUT4 DATA=[1,0,2,3,5] COUNT=5 ORDER=12453",
+    "MUT5 DATA=[1,4,5,0,0] COUNT=3 ORDER=123",
+    "MUT6 DATA=[1,2,3,4,5] COUNT=3 ORDER=123",
+    "MUT7 DATA=[X,S1,S2,S3,S4] COUNT=5 ORDER=12453",
+    "MUT8 DATA=[S3,S4,S5,X,X] COUNT=5 ORDER=12453",
+    "MUT9 DATA=[S1,S2,S3,S4,S5] COUNT=2 ORDER=12",
+    "MUT10 DATA=[S1,S2,S3,S4,S5] COUNT=4 ORDER=1245",
+    "MUT11 DATA=[S1,X,S2,S3,S5] COUNT=5 ORDER=12453",
+    "MUT12 DATA=[S1,S4,S5,,] COUNT=3 ORDER=123",
+    "MUT13 DATA=[S1,S2,S3,S4,S5] COUNT=3 ORDER=123",
+    "MUT14 DEST=[1,2,3,4,5,99,99] COUNT=0 ORDER=0",
+    "MUT15 DEST=[1,2,3,4,5,99,99] COUNT=2 ORDER=12",
+    "MUT16 DEST=[S1,S2,S3,S4,S5,OLD,OLD] COUNT=0 ORDER=0",
+    "MUT17 DEST=[S1,S2,S3,S4,S5,OLD,OLD] COUNT=2 ORDER=12"
+  ],
+  "public_3_0_retained_mutation_lines": [
+    "MUT0 DATA=[0,1,2,3,4] COUNT=5 ORDER=12345",
+    "MUT1 DATA=[3,4,5,0,0] COUNT=5 ORDER=12345",
+    "MUT2 DATA=[1,2,3,4,5] COUNT=5 ORDER=12345",
+    "MUT3 DATA=[1,2,3,4,5] COUNT=5 ORDER=12345",
+    "MUT4 DATA=[1,0,2,3,5] COUNT=5 ORDER=12345",
+    "MUT5 DATA=[1,4,5,0,0] COUNT=3 ORDER=123",
+    "MUT6 DATA=[1,2,3,4,5] COUNT=3 ORDER=123",
+    "MUT7 DATA=[X,S1,S2,S3,S4] COUNT=5 ORDER=12345",
+    "MUT8 DATA=[S3,S4,S5,X,X] COUNT=5 ORDER=12345",
+    "MUT9 DATA=[S1,S2,S3,S4,S5] COUNT=5 ORDER=12345",
+    "MUT10 DATA=[S1,S2,S3,S4,S5] COUNT=5 ORDER=12345",
+    "MUT11 DATA=[S1,X,S2,S3,S5] COUNT=5 ORDER=12345",
+    "MUT12 DATA=[S1,S4,S5,,] COUNT=3 ORDER=123",
+    "MUT13 DATA=[S1,S2,S3,S4,S5] COUNT=3 ORDER=123",
+    "MUT14 DEST=[1,2,3,4,5,99,99] COUNT=0 ORDER=0",
+    "MUT15 DEST=[1,2,3,4,5,99,99] COUNT=2 ORDER=12",
+    "MUT16 DEST=[S1,S2,S3,S4,S5,OLD,OLD] COUNT=0 ORDER=0",
+    "MUT17 DEST=[S1,S2,S3,S4,S5,OLD,OLD] COUNT=2 ORDER=12"
+  ],
+  "shift_invocations": [
+    {
+      "marker": "MUT0",
+      "source_line": 9,
+      "array": "ZZN",
+      "argument_helpers": [
+        "ZZH0X1",
+        "ZZH0X2",
+        "ZZH0X3",
+        "ZZH0X4",
+        "ZZH0X5"
+      ],
+      "helper_returns": [
+        0,
+        1,
+        0,
+        0,
+        5
+      ],
+      "array_reference_index": 0,
+      "offset": 1,
+      "fill": 0,
+      "start": 0,
+      "count": 5,
+      "evaluated_argument_order": [
+        1,
+        2,
+        4,
+        5,
+        3
+      ],
+      "native_count": 5,
+      "native_order": "12453",
+      "written_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "written_slot_count": 5
+    },
+    {
+      "marker": "MUT1",
+      "source_line": 18,
+      "array": "ZZN",
+      "argument_helpers": [
+        "ZZH1X1",
+        "ZZH1X2",
+        "ZZH1X3",
+        "ZZH1X4",
+        "ZZH1X5"
+      ],
+      "helper_returns": [
+        0,
+        -2,
+        0,
+        0,
+        5
+      ],
+      "array_reference_index": 0,
+      "offset": -2,
+      "fill": 0,
+      "start": 0,
+      "count": 5,
+      "evaluated_argument_order": [
+        1,
+        2,
+        4,
+        5,
+        3
+      ],
+      "native_count": 5,
+      "native_order": "12453",
+      "written_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "written_slot_count": 5
+    },
+    {
+      "marker": "MUT2",
+      "source_line": 27,
+      "array": "ZZN",
+      "argument_helpers": [
+        "ZZH2X1",
+        "ZZH2X2",
+        "ZZH2X3",
+        "ZZH2X4",
+        "ZZH2X5"
+      ],
+      "helper_returns": [
+        0,
+        0,
+        0,
+        1,
+        3
+      ],
+      "array_reference_index": 0,
+      "offset": 0,
+      "fill": 0,
+      "start": null,
+      "count": null,
+      "evaluated_argument_order": [
+        1,
+        2
+      ],
+      "native_count": 2,
+      "native_order": "12",
+      "written_indices": [],
+      "written_slot_count": 0
+    },
+    {
+      "marker": "MUT3",
+      "source_line": 36,
+      "array": "ZZN",
+      "argument_helpers": [
+        "ZZH3X1",
+        "ZZH3X2",
+        "ZZH3X3",
+        "ZZH3X4",
+        "ZZH3X5"
+      ],
+      "helper_returns": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "array_reference_index": 0,
+      "offset": 1,
+      "fill": 0,
+      "start": 1,
+      "count": 0,
+      "evaluated_argument_order": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "native_count": 4,
+      "native_order": "1245",
+      "written_indices": [],
+      "written_slot_count": 0
+    },
+    {
+      "marker": "MUT4",
+      "source_line": 45,
+      "array": "ZZN",
+      "argument_helpers": [
+        "ZZH4X1",
+        "ZZH4X2",
+        "ZZH4X3",
+        "ZZH4X4",
+        "ZZH4X5"
+      ],
+      "helper_returns": [
+        0,
+        1,
+        0,
+        1,
+        3
+      ],
+      "array_reference_index": 0,
+      "offset": 1,
+      "fill": 0,
+      "start": 1,
+      "count": 3,
+      "evaluated_argument_order": [
+        1,
+        2,
+        4,
+        5,
+        3
+      ],
+      "native_count": 5,
+      "native_order": "12453",
+      "written_indices": [
+        1,
+        2,
+        3
+      ],
+      "written_slot_count": 3
+    },
+    {
+      "marker": "MUT7",
+      "source_line": 72,
+      "array": "ZZS",
+      "argument_helpers": [
+        "ZZH7X1",
+        "ZZH7X2",
+        "ZZH7X3",
+        "ZZH7X4",
+        "ZZH7X5"
+      ],
+      "helper_returns": [
+        0,
+        1,
+        "X",
+        0,
+        5
+      ],
+      "array_reference_index": 0,
+      "offset": 1,
+      "fill": "X",
+      "start": 0,
+      "count": 5,
+      "evaluated_argument_order": [
+        1,
+        2,
+        4,
+        5,
+        3
+      ],
+      "native_count": 5,
+      "native_order": "12453",
+      "written_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "written_slot_count": 5
+    },
+    {
+      "marker": "MUT8",
+      "source_line": 81,
+      "array": "ZZS",
+      "argument_helpers": [
+        "ZZH8X1",
+        "ZZH8X2",
+        "ZZH8X3",
+        "ZZH8X4",
+        "ZZH8X5"
+      ],
+      "helper_returns": [
+        0,
+        -2,
+        "X",
+        0,
+        5
+      ],
+      "array_reference_index": 0,
+      "offset": -2,
+      "fill": "X",
+      "start": 0,
+      "count": 5,
+      "evaluated_argument_order": [
+        1,
+        2,
+        4,
+        5,
+        3
+      ],
+      "native_count": 5,
+      "native_order": "12453",
+      "written_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "written_slot_count": 5
+    },
+    {
+      "marker": "MUT9",
+      "source_line": 90,
+      "array": "ZZS",
+      "argument_helpers": [
+        "ZZH9X1",
+        "ZZH9X2",
+        "ZZH9X3",
+        "ZZH9X4",
+        "ZZH9X5"
+      ],
+      "helper_returns": [
+        0,
+        0,
+        "X",
+        1,
+        3
+      ],
+      "array_reference_index": 0,
+      "offset": 0,
+      "fill": "X",
+      "start": null,
+      "count": null,
+      "evaluated_argument_order": [
+        1,
+        2
+      ],
+      "native_count": 2,
+      "native_order": "12",
+      "written_indices": [],
+      "written_slot_count": 0
+    },
+    {
+      "marker": "MUT10",
+      "source_line": 99,
+      "array": "ZZS",
+      "argument_helpers": [
+        "ZZH10X1",
+        "ZZH10X2",
+        "ZZH10X3",
+        "ZZH10X4",
+        "ZZH10X5"
+      ],
+      "helper_returns": [
+        0,
+        1,
+        "X",
+        1,
+        0
+      ],
+      "array_reference_index": 0,
+      "offset": 1,
+      "fill": "X",
+      "start": 1,
+      "count": 0,
+      "evaluated_argument_order": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "native_count": 4,
+      "native_order": "1245",
+      "written_indices": [],
+      "written_slot_count": 0
+    },
+    {
+      "marker": "MUT11",
+      "source_line": 108,
+      "array": "ZZS",
+      "argument_helpers": [
+        "ZZH11X1",
+        "ZZH11X2",
+        "ZZH11X3",
+        "ZZH11X4",
+        "ZZH11X5"
+      ],
+      "helper_returns": [
+        0,
+        1,
+        "X",
+        1,
+        3
+      ],
+      "array_reference_index": 0,
+      "offset": 1,
+      "fill": "X",
+      "start": 1,
+      "count": 3,
+      "evaluated_argument_order": [
+        1,
+        2,
+        4,
+        5,
+        3
+      ],
+      "native_count": 5,
+      "native_order": "12453",
+      "written_indices": [
+        1,
+        2,
+        3
+      ],
+      "written_slot_count": 3
+    }
+  ],
+  "inputs": {
+    "emuera.config": "inputs/emuera.config",
+    "ERB/ARRAY180.ERH": "inputs/ERB/ARRAY180.ERH",
+    "ERB/SEARCHBOUND01.ERB": "inputs/ERB/SEARCHBOUND01.ERB"
+  },
+  "native_log": "native-U0158.log",
+  "public_3_0_retained_log": "public-3.0.0-U0163.log",
+  "array_length": 5,
+  "verified_current_run": {
+    "runner": "commit 7ef87aa PyEmuera.pyz",
+    "pyz_sha256": "c4ec76864db3cd224b48431e85fb475b60c03648dda9905f9f6ae01a98af32bb",
+    "exit": 0,
+    "log_sha256": "85a9bc57a2af51ce2bf08100cb399ec3b8ae8563a437a46e32a443fe9fe443d0",
+    "log_matches_native": true
+  },
+  "verified_public_3_0_run": {
+    "runner": "published PyEmuera-3.0.0.pyz",
+    "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "exit": 0,
+    "log_sha256": "4f9364085ebec8c4d3aafa0ae10d0b9f44dbc731b5cad65f5f347e587e0f7c3e",
+    "matches_retained_public_log": true
+  },
+  "public_3_0_vs_native": {
+    "different_shift_marker_ids": [
+      "MUT0",
+      "MUT1",
+      "MUT2",
+      "MUT3",
+      "MUT4",
+      "MUT7",
+      "MUT8",
+      "MUT9",
+      "MUT10",
+      "MUT11"
+    ],
+    "different_shift_marker_count": 10,
+    "nonshift_marker_lines_match": true
+  }
+}

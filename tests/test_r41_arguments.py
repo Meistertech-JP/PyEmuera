@@ -147,6 +147,102 @@ class ArgumentsR41(Harness):
         for expression in ('0x10000000000000000','0b'+'1'*65,'1e1000','0b102'):
             with self.subTest(expression=expression),self.assertRaises(EraError):parse(expression)
 
+    def test_scalar_reads_and_whole_array_consumers_keep_distinct_arity(self):
+        body = ('@MAIN\n#DIM MAT,2,2\nMAT:1:0 = 77\nA = MAT:1:0\n'
+                'VARSET MAT,31\nCALL READ,MAT\nRETURN\n'
+                '@READ(MATRIX)\n#DIM REF MATRIX,0,0\nB = MATRIX:1:1\nRETURN')
+        for quick in ('NO', 'YES'):
+            for argument in ('MAT', 'MAT:1:0', 'MAT:(C++):0'):
+                with self.subTest(load_arguments=quick, ref_argument=argument):
+                    source = body.replace('CALL READ,MAT', 'CALL READ,' + argument)
+                    vm = self.make(source, config=f'ロード時に引数を解析する:{quick}')
+                    self.assertEqual(vm.program.argument_diagnostics, [])
+                    vm.call('MAIN')
+                    self.assertEqual((vm.get('A'), vm.get('B'), vm.get('C')), (77, 31, 0))
+        for argument in ('MAT:9:0', 'MAT:1'):
+            with self.subTest(ref_argument=argument):
+                vm = self.make(body.replace('CALL READ,MAT', 'CALL READ,' + argument))
+                with self.assertRaises(EraError) as error:
+                    vm.call('MAIN')
+                self.assertEqual(error.exception.code, 'E_INDEX')
+                self.assertEqual(vm.get('B'), 0)
+
+    def test_partial_array_fails_before_effects_and_bare_value_fails_after(self):
+        template = ('@MAIN\n#DIM MAT,2,2\nA = EFFECT() + {term}\nRETURN\n'
+                    '@EFFECT\n#FUNCTION\nB++\nRETURNF 1')
+        for term, code, message, effects in (
+            ('MAT', 'E_REFERENCE', '変数MATに必要な引数が不足しています', 1),
+            ('MAT:1', 'E_INDEX', '二次元配列変数MATの引数は省略できません', 0),
+        ):
+            with self.subTest(term=term):
+                vm = self.make(template.format(term=term))
+                with self.assertRaises(EraError) as error:
+                    vm.call('MAIN')
+                self.assertEqual((error.exception.code, error.exception.message), (code, message))
+                self.assertEqual(error.exception.location.line, 3)
+                self.assertEqual(vm.get('B'), effects)
+        for statement in ('CALL SUB,EFFECT(),MAT:1', 'A:0 = EFFECT(),MAT:1'):
+            with self.subTest(statement=statement):
+                source = ('@MAIN\n#DIM MAT,2,2\n' + statement + '\nRETURN\n'
+                          '@SUB(ARG,ARG:1)\nRETURN\n'
+                          '@EFFECT\n#FUNCTION\nB++\nRETURNF 1')
+                vm = self.make(source)
+                with self.assertRaises(EraError) as error:
+                    vm.call('MAIN')
+                self.assertEqual(error.exception.code, 'E_INDEX')
+                self.assertEqual(error.exception.location.line, 3)
+                self.assertEqual(vm.get('B'), 0)
+
+        vm = self.make('@MAIN\n#DIM MAT,2,2\nMAT:0:0 = 77\n'
+                       'VARSET MAT,31,0\nRETURN')
+        with self.assertRaises(EraError) as error:
+            vm.call('MAIN')
+        self.assertEqual(error.exception.code, 'E_ARGUMENT')
+        main = vm.program.functions['MAIN'][0]
+        self.assertEqual(vm.static[main.uid]['MAT'].get((0, 0)), 77)
+
+        for command in ('VARSET A:((B++) + MAT),31', 'VARSET A:((B++) + MAT),31,0'):
+            with self.subTest(command=command):
+                vm = self.make('@MAIN\n#DIM MAT,2,2\n' + command + '\nRETURN')
+                with self.assertRaises(EraError) as error:
+                    vm.call('MAIN')
+                self.assertEqual(error.exception.code, 'E_REFERENCE')
+                self.assertEqual(vm.get('B'), 1)
+
+        expression = 'A = EFFECT() + MAT:1'
+        vm = self.make('@MAIN\nCALL FIRST\nCALL SECOND\nRETURN\n'
+                       f'@FIRST\n#DIM MAT,2\n{expression}\nRETURN\n'
+                       f'@SECOND\n#DIM MAT,2,2\n{expression}\nRETURN\n'
+                       '@EFFECT\n#FUNCTION\nB++\nRETURNF 1')
+        with self.assertRaises(EraError) as error:
+            vm.call('MAIN')
+        self.assertEqual(error.exception.code, 'E_INDEX')
+        self.assertEqual(vm.get('B'), 1)
+        for statement in ('MAT:1 = EFFECT()', 'MAT:1++'):
+            with self.subTest(statement=statement):
+                vm = self.make('@MAIN\nCALL FIRST\nCALL SECOND\nRETURN\n'
+                               f'@FIRST\n#DIM MAT,2\n{statement}\nRETURN\n'
+                               f'@SECOND\n#DIM MAT,2,2\n{statement}\nRETURN\n'
+                               '@EFFECT\n#FUNCTION\nB++\nRETURNF 1')
+                with self.assertRaises(EraError) as error:
+                    vm.call('MAIN')
+                self.assertEqual(error.exception.code, 'E_INDEX')
+                self.assertEqual(vm.get('B'), int('EFFECT' in statement))
+
+        vm = self.make('@MAIN\n#DIM REF MAT,0,0\nA = EFFECT() + MAT:1\nRETURN\n'
+                       '@EFFECT\n#FUNCTION\nB++\nRETURNF 1')
+        with self.assertRaises(EraError) as error:
+            vm.call('MAIN')
+        self.assertEqual(error.exception.code, 'E_INDEX')
+        self.assertEqual(vm.get('B'), 0)
+
+    def test_eager_arguments_flag_partial_term_but_allow_bare_descriptor(self):
+        source = ('@MAIN\n#DIM MAT,2,2\nVARSET MAT,31\nA = MAT\n'
+                  'A = MAT:1\nRETURN')
+        vm = self.make(source, config='ロード時に引数を解析する:YES')
+        self.assertEqual([d.reference_message for d in vm.program.argument_diagnostics],
+                         ['二次元配列変数MATの引数は省略できません'])
+
     def test_literal_method_adapter_without_functions_is_supported(self):
         from pyemuera.builtins import call
         vm=SimpleNamespace(program=SimpleNamespace(functions={}),declarations={})
@@ -172,6 +268,11 @@ class ArgumentsR41(Harness):
         self.assertEqual((vm.get('A'),vm.get('A:1')),(4,7))
         first=vm.program.functions['FIRST'][0]
         self.assertEqual(vm.static[first.uid]['HASH_TABLE'].get((1,)),'stored')
+        vm=self.make('@MAIN\n#DIM GRID,2,3\nA=VARSIZE("GRID",4294967297)\nRETURN',
+                     csv={'../emuera.config':'ロード時に引数を解析する:YES'})
+        self.assertEqual(vm.program.argument_diagnostics,[])
+        vm.call('MAIN')
+        self.assertEqual(vm.get('A'),3)
 
     def test_ref_varsize_remains_binding_dependent(self):
         source=('@MAIN\nCALL CHECK,A\nRETURN\n'

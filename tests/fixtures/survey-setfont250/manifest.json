@@ -1,0 +1,36 @@
+{
+  "sources": [
+    "getter-missing-branches-20261113-250",
+    "setfont-noninstalled-20261115"
+  ],
+  "native_repetitions_identical": 2,
+  "cases": {
+    "expression": {
+      "case_id": "SETFONT250_expression",
+      "native_wraps": 10,
+      "native_log_sha256": "12bde5c48e830aff16a7fbb805ec2cc103c876f56877640088bda21abb5354bc",
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "26e23da17f6021b4973f65950d8fe09f34b9656a1fd654757c6819e52bb83c73",
+        "emuera.config": "eac0acc37b8c717bc1bb7d4592e2cfa3a0615f864ddfccaad5306fbea41d5d20"
+      }
+    },
+    "method": {
+      "case_id": "SETFONT250_method",
+      "native_wraps": 5,
+      "native_log_sha256": "38cb375864e9c4afdb6b0fab198592cc76211995bf012399f529811a91c63221",
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "621b906fdf2904856003b634f1f76d83f0ed5d20bcbfe08716edb95e25cd46a3",
+        "emuera.config": "eac0acc37b8c717bc1bb7d4592e2cfa3a0615f864ddfccaad5306fbea41d5d20"
+      }
+    },
+    "noninstalled": {
+      "case_id": "SETFONT_NONINSTALLED_FONT_FALLBACK_20261115",
+      "native_wraps": 0,
+      "native_log_sha256": "afdae2d968096e36f88336f08840344685555df57a5e6172b4cbc18e4c097eda",
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "1532c1819220fba07751d558c0905c43802a8355b9a6095eaf5e114697e91a8a",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    }
+  }
+}

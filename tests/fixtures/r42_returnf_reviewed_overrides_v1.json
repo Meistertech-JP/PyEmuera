@@ -1,0 +1,41 @@
+{
+  "schema": "r42-returnf-reviewed-overrides-1",
+  "baseline_sha256": "9e2bce01adbf4af9f4735f2e6e0516c1f0cf09107aaa864b2678879d95544ab7",
+  "parent_overrides_sha256": "0fd03bac9cafb86f19de75aad3ab245cbd3b85a2ced70610189148dfe2654305",
+  "evidence_manifest_path": "tests/fixtures/survey-method-return-native/FUNCTION_OPPOSITE_RETURN_STRING/manifest.json",
+  "evidence_manifest_sha256": "5da742ecf89219409854844f4be8751afe4d688d74ba51e5afb454618d1ee7aa",
+  "rows": [
+    {
+      "name": "RETURNF",
+      "index": 10,
+      "case": {
+        "entry": "vm",
+        "raw": "\"wrong\"",
+        "skip": false
+      },
+      "verdict": "APPROVE_NATIVE_RETURNF_V1",
+      "original_source_case_id": "FUNCTION_OPPOSITE_RETURN_STRING",
+      "evidence_manifest_sha256": "5da742ecf89219409854844f4be8751afe4d688d74ba51e5afb454618d1ee7aa",
+      "delta": [
+        {
+          "path": [
+            "result"
+          ],
+          "before": null,
+          "after": 0
+        },
+        {
+          "path": [
+            "error"
+          ],
+          "before": {
+            "type": "EraError",
+            "code": "E_TYPE",
+            "message": "RETURNF type mismatch"
+          },
+          "after": null
+        }
+      ]
+    }
+  ]
+}

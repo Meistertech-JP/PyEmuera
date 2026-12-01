@@ -122,7 +122,8 @@ class RowProjectionLifecycle(unittest.TestCase):
                                   write=lambda text, **kwargs: calls.append((text, kwargs)))
         space(console, 25)
         space(console, 25)
-        self.assertEqual([text for text, _ in calls], ['', ' '])
+        self.assertEqual(calls, [(text, {'log_text': "<shape type='space' param='25'>"})
+                                 for text in ('', ' ')])
         self.assertEqual(console.shape_remainder, (0, 0))
 
     def test_startup_marker_stays_lazy_once_per_console(self):

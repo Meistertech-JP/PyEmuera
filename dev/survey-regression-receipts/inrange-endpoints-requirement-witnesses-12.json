@@ -1,0 +1,757 @@
+{
+  "scope": "Array and character index endpoints in two forms; stop-time observation only on error.",
+  "survey_sha256": "0cb00c78882f3a8b6496ce81fdb9deff775babb05ed7e6630297373704a5962c",
+  "survey_index_sha256": "473727aca33ffa4e38d1a9fe1ba6f021f351c348c6280d216a85fe0b10aff4d4",
+  "pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "regression_manifest_sha256": "614ca0a7c3bc92baa6c96e541bc4af2250bc79095885458b7496f0afca4c348d",
+  "cases": {
+    "INRANGE_PARENT_20261116_array-expression-reverse_3_1": {
+      "requirement_scope": "REQ1734",
+      "axis": "reverse_3_1",
+      "statement": "PRINTFORML RETURN array-expression-reverse_3_1={INRANGEARRAY(ZZINRANGE,1,2,3,1)}",
+      "line": 11,
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/inrange-config-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/INRANGEFOLLOWUP.ERB": {
+          "path": "evidence/inrange-config-original-historical/inputs/adbe3848bc70a9a60fa73711c536cef5b2606e2f1301dc6f25f3efa6a6dfe1db/INRANGEFOLLOWUP.ERB",
+          "sha256": "adbe3848bc70a9a60fa73711c536cef5b2606e2f1301dc6f25f3efa6a6dfe1db"
+        },
+        "ERB/VARS.ERH": {
+          "path": "evidence/inrange-config-original-historical/inputs/6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b/VARS.ERH",
+          "sha256": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b"
+        }
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_array-expression-reverse_3_1/native.log",
+        "sha256": "301bbee5ff0c671a60a4e62cd9c7658c5a5911af812cfe59bd71deb0d3249f5f",
+        "encoding": "utf-16"
+      },
+      "native_trace": [
+        "PRE array-expression-reverse_3_1 RESULT=777 RESULTS=[SENTINEL] CHARS=0 DATA=1,2,1,0",
+        "TARGET_BEFORE array-expression-reverse_3_1",
+        "RETURN array-expression-reverse_3_1=0",
+        "TARGET_AFTER array-expression-reverse_3_1",
+        "AFTER array-expression-reverse_3_1 RESULT=777 RESULTS=[SENTINEL] CHARS=0 DATA=1,2,1,0",
+        "DONE array-expression-reverse_3_1"
+      ],
+      "native_error": [],
+      "historical_cli": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_array-expression-reverse_3_1/stdout.bin",
+        "sha256": "9d026a0ca7a0683681f5a10480ef0a5377dab0597fb956cce815a1da61e2b1ba",
+        "encoding": "cp932"
+      },
+      "historical_trace": [
+        "PRE array-expression-reverse_3_1 RESULT=777 RESULTS=[SENTINEL] CHARS=0 DATA=1,2,1,0",
+        "TARGET_BEFORE array-expression-reverse_3_1"
+      ],
+      "historical_exit": 1,
+      "historical_same_core_diagnostic": null,
+      "candidate_exit": 0,
+      "candidate_stdout_sha256": "367f245180050ecfccb1811f480f887d7e0e97ace2fb87c2f9c4ddc5233fc52c",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "INRANGE_PARENT_20261116_array-expression-start_negative": {
+      "requirement_scope": "REQ1734",
+      "axis": "start_negative",
+      "statement": "PRINTFORML RETURN array-expression-start_negative={INRANGEARRAY(ZZINRANGE,1,2,-1,4)}",
+      "line": 11,
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/inrange-config-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/INRANGEFOLLOWUP.ERB": {
+          "path": "evidence/inrange-config-original-historical/inputs/69c9943fd9791d6e0c35ee7f55b725d63128c6d12127a2150e5217d66042506c/INRANGEFOLLOWUP.ERB",
+          "sha256": "69c9943fd9791d6e0c35ee7f55b725d63128c6d12127a2150e5217d66042506c"
+        },
+        "ERB/VARS.ERH": {
+          "path": "evidence/inrange-config-original-historical/inputs/6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b/VARS.ERH",
+          "sha256": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b"
+        }
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_array-expression-start_negative/native.log",
+        "sha256": "d50b37660b084f14d6cc709972c79fec37dddf4e052bf616bdccb517df3cd614",
+        "encoding": "utf-16"
+      },
+      "native_trace": [
+        "PRE array-expression-start_negative RESULT=777 RESULTS=[SENTINEL] CHARS=0 DATA=1,2,1,0",
+        "TARGET_BEFORE array-expression-start_negative"
+      ],
+      "native_error": [
+        "INRANGEARRAY命令の第4引数(-1)は配列ZZINRANGEの範囲外です"
+      ],
+      "historical_cli": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_array-expression-start_negative/stdout.bin",
+        "sha256": "e28cd73c08c0e1081c3df0eb31c88b5f1aadf35f30bb0c944dad89266017488e",
+        "encoding": "cp932"
+      },
+      "historical_trace": [
+        "PRE array-expression-start_negative RESULT=777 RESULTS=[SENTINEL] CHARS=0 DATA=1,2,1,0",
+        "TARGET_BEFORE array-expression-start_negative"
+      ],
+      "historical_exit": 1,
+      "historical_same_core_diagnostic": false,
+      "candidate_exit": 1,
+      "candidate_stdout_sha256": "05ec2daf8da7c11d5cf77fd6b9e1e7682c6f140744cd2b181a026a07c9096739",
+      "candidate_stderr_sha256": "815137dd7ebf4b463eb89f5962e082eb9ba25bfbb9371ad84f2d26438fb9a9c9"
+    },
+    "INRANGE_PARENT_20261116_array-expression-end_past_extent": {
+      "requirement_scope": "REQ1734",
+      "axis": "end_past_extent",
+      "statement": "PRINTFORML RETURN array-expression-end_past_extent={INRANGEARRAY(ZZINRANGE,1,2,0,5)}",
+      "line": 11,
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/inrange-config-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/INRANGEFOLLOWUP.ERB": {
+          "path": "evidence/inrange-config-original-historical/inputs/ad97a63ad14e0c63ab94b01d94af60be1e61616f4df2264b292963a3ae8693b4/INRANGEFOLLOWUP.ERB",
+          "sha256": "ad97a63ad14e0c63ab94b01d94af60be1e61616f4df2264b292963a3ae8693b4"
+        },
+        "ERB/VARS.ERH": {
+          "path": "evidence/inrange-config-original-historical/inputs/6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b/VARS.ERH",
+          "sha256": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b"
+        }
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_array-expression-end_past_extent/native.log",
+        "sha256": "bdff95ca49b4af4bd61ff191f1c90f2eb2edac0221f914aff90469d0800850db",
+        "encoding": "utf-16"
+      },
+      "native_trace": [
+        "PRE array-expression-end_past_extent RESULT=777 RESULTS=[SENTINEL] CHARS=0 DATA=1,2,1,0",
+        "TARGET_BEFORE array-expression-end_past_extent"
+      ],
+      "native_error": [
+        "INRANGEARRAY命令の第5引数(5)は配列ZZINRANGEの範囲外です"
+      ],
+      "historical_cli": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_array-expression-end_past_extent/stdout.bin",
+        "sha256": "96d9fb70721f1357079e845fcbddcf77da5475ee5205c4bd18663aaa5582c69a",
+        "encoding": "cp932"
+      },
+      "historical_trace": [
+        "PRE array-expression-end_past_extent RESULT=777 RESULTS=[SENTINEL] CHARS=0 DATA=1,2,1,0",
+        "TARGET_BEFORE array-expression-end_past_extent"
+      ],
+      "historical_exit": 1,
+      "historical_same_core_diagnostic": false,
+      "candidate_exit": 1,
+      "candidate_stdout_sha256": "a5c0fda1d614c2218269192827f7059802b225fe2c226d2814f7c979524703f6",
+      "candidate_stderr_sha256": "afa6f2994d4db35f3b49a87c888225140e17f683c87b18209f7ded584cf7741d"
+    },
+    "INRANGE_PARENT_20261116_array-method-reverse_3_1": {
+      "requirement_scope": "REQ2509",
+      "axis": "reverse_3_1",
+      "statement": "INRANGEARRAY ZZINRANGE,1,2,3,1",
+      "line": 11,
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/inrange-config-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/INRANGEFOLLOWUP.ERB": {
+          "path": "evidence/inrange-config-original-historical/inputs/fda67aaf139b5ad5c989bd72a4ad908ebd14f168035056682808c990bf1f1444/INRANGEFOLLOWUP.ERB",
+          "sha256": "fda67aaf139b5ad5c989bd72a4ad908ebd14f168035056682808c990bf1f1444"
+        },
+        "ERB/VARS.ERH": {
+          "path": "evidence/inrange-config-original-historical/inputs/6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b/VARS.ERH",
+          "sha256": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b"
+        }
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_array-method-reverse_3_1/native.log",
+        "sha256": "2c99737b6b10ef76abc6819e2466c1dd34d74b4403dc7e8c59edce2f26647a27",
+        "encoding": "utf-16"
+      },
+      "native_trace": [
+        "PRE array-method-reverse_3_1 RESULT=777 RESULTS=[SENTINEL] CHARS=0 DATA=1,2,1,0",
+        "TARGET_BEFORE array-method-reverse_3_1",
+        "TARGET_AFTER array-method-reverse_3_1",
+        "AFTER array-method-reverse_3_1 RESULT=0 RESULTS=[SENTINEL] CHARS=0 DATA=1,2,1,0",
+        "DONE array-method-reverse_3_1"
+      ],
+      "native_error": [],
+      "historical_cli": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_array-method-reverse_3_1/stdout.bin",
+        "sha256": "e359a1dbeab86e9e26840847240f09da098a62011399793a8a788969f755a88f",
+        "encoding": "cp932"
+      },
+      "historical_trace": [
+        "PRE array-method-reverse_3_1 RESULT=777 RESULTS=[SENTINEL] CHARS=0 DATA=1,2,1,0",
+        "TARGET_BEFORE array-method-reverse_3_1"
+      ],
+      "historical_exit": 1,
+      "historical_same_core_diagnostic": null,
+      "candidate_exit": 0,
+      "candidate_stdout_sha256": "3bf31731c976456f5b3435a74558d5e5e449610c22f6c844b62adcc60f63b20a",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "INRANGE_PARENT_20261116_array-method-start_negative": {
+      "requirement_scope": "REQ2509",
+      "axis": "start_negative",
+      "statement": "INRANGEARRAY ZZINRANGE,1,2,-1,4",
+      "line": 11,
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/inrange-config-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/INRANGEFOLLOWUP.ERB": {
+          "path": "evidence/inrange-config-original-historical/inputs/01352f3a4383a5723bf3c5c5339f9779c1dbb6d9d5891b35b2f448fa4aa545e3/INRANGEFOLLOWUP.ERB",
+          "sha256": "01352f3a4383a5723bf3c5c5339f9779c1dbb6d9d5891b35b2f448fa4aa545e3"
+        },
+        "ERB/VARS.ERH": {
+          "path": "evidence/inrange-config-original-historical/inputs/6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b/VARS.ERH",
+          "sha256": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b"
+        }
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_array-method-start_negative/native.log",
+        "sha256": "b344add71c086decd54dedcdbe067cce6eba53c95097c5931a24fb5506789fd1",
+        "encoding": "utf-16"
+      },
+      "native_trace": [
+        "PRE array-method-start_negative RESULT=777 RESULTS=[SENTINEL] CHARS=0 DATA=1,2,1,0",
+        "TARGET_BEFORE array-method-start_negative"
+      ],
+      "native_error": [
+        "INRANGEARRAY命令の第4引数(-1)は配列ZZINRANGEの範囲外です"
+      ],
+      "historical_cli": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_array-method-start_negative/stdout.bin",
+        "sha256": "3d178d95df027d40150674289ce79ee6a37a24c966a156182ca7b09f7fb30748",
+        "encoding": "cp932"
+      },
+      "historical_trace": [
+        "PRE array-method-start_negative RESULT=777 RESULTS=[SENTINEL] CHARS=0 DATA=1,2,1,0",
+        "TARGET_BEFORE array-method-start_negative"
+      ],
+      "historical_exit": 1,
+      "historical_same_core_diagnostic": false,
+      "candidate_exit": 1,
+      "candidate_stdout_sha256": "eacba7b7acfbd12d04f44f8ded26ba7bdeb0e12ac81872f421b41374a3f7904b",
+      "candidate_stderr_sha256": "815137dd7ebf4b463eb89f5962e082eb9ba25bfbb9371ad84f2d26438fb9a9c9"
+    },
+    "INRANGE_PARENT_20261116_array-method-end_past_extent": {
+      "requirement_scope": "REQ2509",
+      "axis": "end_past_extent",
+      "statement": "INRANGEARRAY ZZINRANGE,1,2,0,5",
+      "line": 11,
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/inrange-config-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/INRANGEFOLLOWUP.ERB": {
+          "path": "evidence/inrange-config-original-historical/inputs/836733f2981993062100162dbc0f452542eaed94a724fd4e2fd6cd370529d9cc/INRANGEFOLLOWUP.ERB",
+          "sha256": "836733f2981993062100162dbc0f452542eaed94a724fd4e2fd6cd370529d9cc"
+        },
+        "ERB/VARS.ERH": {
+          "path": "evidence/inrange-config-original-historical/inputs/6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b/VARS.ERH",
+          "sha256": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b"
+        }
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_array-method-end_past_extent/native.log",
+        "sha256": "da7febc5fc2c636aa65b58efd281e37876da64114fa9c4fc29ab15b3a983de23",
+        "encoding": "utf-16"
+      },
+      "native_trace": [
+        "PRE array-method-end_past_extent RESULT=777 RESULTS=[SENTINEL] CHARS=0 DATA=1,2,1,0",
+        "TARGET_BEFORE array-method-end_past_extent"
+      ],
+      "native_error": [
+        "INRANGEARRAY命令の第5引数(5)は配列ZZINRANGEの範囲外です"
+      ],
+      "historical_cli": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_array-method-end_past_extent/stdout.bin",
+        "sha256": "df4c51e9dc3e42517f1d9d0b581cd842bd4333b8d395024b9b5b91c630b85495",
+        "encoding": "cp932"
+      },
+      "historical_trace": [
+        "PRE array-method-end_past_extent RESULT=777 RESULTS=[SENTINEL] CHARS=0 DATA=1,2,1,0",
+        "TARGET_BEFORE array-method-end_past_extent"
+      ],
+      "historical_exit": 1,
+      "historical_same_core_diagnostic": false,
+      "candidate_exit": 1,
+      "candidate_stdout_sha256": "d1c0b6f90545e4e71b99d98d0225e34bfea968a0c44d5942a19f4802566f67e7",
+      "candidate_stderr_sha256": "afa6f2994d4db35f3b49a87c888225140e17f683c87b18209f7ded584cf7741d"
+    },
+    "INRANGE_PARENT_20261116_chara-expression-reverse_3_1": {
+      "requirement_scope": "REQ1739",
+      "axis": "reverse_3_1",
+      "statement": "PRINTFORML RETURN chara-expression-reverse_3_1={INRANGECARRAY(CFLAG:0,7,8,3,1)}",
+      "line": 20,
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/inrange-config-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/INRANGEFOLLOWUP.ERB": {
+          "path": "evidence/inrange-config-original-historical/inputs/e5719ea70e6c33062546e8c21a03e486a85dde4bf915a3e73ad582bc7fed6823/INRANGEFOLLOWUP.ERB",
+          "sha256": "e5719ea70e6c33062546e8c21a03e486a85dde4bf915a3e73ad582bc7fed6823"
+        }
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_chara-expression-reverse_3_1/native.log",
+        "sha256": "45495a55e8cfb30b29aa2764addda1e683e475ec487e98ff2371da1bd3659c88",
+        "encoding": "utf-16"
+      },
+      "native_trace": [
+        "CHARS=6",
+        "PRE chara-expression-reverse_3_1 RESULT=777 RESULTS=[SENTINEL] CHARS=6 DATA=7,0,7,2,7,0",
+        "TARGET_BEFORE chara-expression-reverse_3_1",
+        "RETURN chara-expression-reverse_3_1=0",
+        "TARGET_AFTER chara-expression-reverse_3_1",
+        "AFTER chara-expression-reverse_3_1 RESULT=777 RESULTS=[SENTINEL] CHARS=6 DATA=7,0,7,2,7,0",
+        "DONE chara-expression-reverse_3_1"
+      ],
+      "native_error": [],
+      "historical_cli": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_chara-expression-reverse_3_1/stdout.bin",
+        "sha256": "6232346906c7f2b203f4c713dfb8d16cdd39d1112802759c38349fb03ba53f83",
+        "encoding": "cp932"
+      },
+      "historical_trace": [
+        "CHARS=6",
+        "PRE chara-expression-reverse_3_1 RESULT=777 RESULTS=[SENTINEL] CHARS=6 DATA=7,0,7,2,7,0",
+        "TARGET_BEFORE chara-expression-reverse_3_1"
+      ],
+      "historical_exit": 1,
+      "historical_same_core_diagnostic": null,
+      "candidate_exit": 0,
+      "candidate_stdout_sha256": "61f78ffdd1955a663475d67d46e345f4cbb2e246802f2c34e967bcd1fdb693ab",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "INRANGE_PARENT_20261116_chara-expression-start_negative": {
+      "requirement_scope": "REQ1739",
+      "axis": "start_negative",
+      "statement": "PRINTFORML RETURN chara-expression-start_negative={INRANGECARRAY(CFLAG:0,7,8,-1,6)}",
+      "line": 20,
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/inrange-config-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/INRANGEFOLLOWUP.ERB": {
+          "path": "evidence/inrange-config-original-historical/inputs/d3f0a3422228bfebd095a40666ffc29a0e23d5bbb7a59fab3c46e502b4fcb64f/INRANGEFOLLOWUP.ERB",
+          "sha256": "d3f0a3422228bfebd095a40666ffc29a0e23d5bbb7a59fab3c46e502b4fcb64f"
+        }
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_chara-expression-start_negative/native.log",
+        "sha256": "88165023c27802aeee5057f49be9d1a84d630a0411556296ec4fcf2683a71858",
+        "encoding": "utf-16"
+      },
+      "native_trace": [
+        "CHARS=6",
+        "PRE chara-expression-start_negative RESULT=777 RESULTS=[SENTINEL] CHARS=6 DATA=7,0,7,2,7,0",
+        "TARGET_BEFORE chara-expression-start_negative"
+      ],
+      "native_error": [
+        "INRANGECARRAY関数の範囲指定がキャラクタ配列の範囲を超えています(-1～6)"
+      ],
+      "historical_cli": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_chara-expression-start_negative/stdout.bin",
+        "sha256": "3972f8c7436f624f77383ebf4c73b3a1acfffea87430fe4093cddb24cdc3b13f",
+        "encoding": "cp932"
+      },
+      "historical_trace": [
+        "CHARS=6",
+        "PRE chara-expression-start_negative RESULT=777 RESULTS=[SENTINEL] CHARS=6 DATA=7,0,7,2,7,0",
+        "TARGET_BEFORE chara-expression-start_negative"
+      ],
+      "historical_exit": 1,
+      "historical_same_core_diagnostic": false,
+      "candidate_exit": 1,
+      "candidate_stdout_sha256": "4b4f5f81027b22ff6c4eeb5b7b5c730cc9a9dbba82cc0ee8b3d2cc485ae3a227",
+      "candidate_stderr_sha256": "c5e839cbc37f48e981ca5fdce63a4af5c254862cb0469ccfeb66aad6184afb92"
+    },
+    "INRANGE_PARENT_20261116_chara-expression-end_past_extent": {
+      "requirement_scope": "REQ1739",
+      "axis": "end_past_extent",
+      "statement": "PRINTFORML RETURN chara-expression-end_past_extent={INRANGECARRAY(CFLAG:0,7,8,0,7)}",
+      "line": 20,
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/inrange-config-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/INRANGEFOLLOWUP.ERB": {
+          "path": "evidence/inrange-config-original-historical/inputs/23d4fb88260864f278894ecfd7435eaa127ac4951a61b4cfa9d0cabcaa7e7fca/INRANGEFOLLOWUP.ERB",
+          "sha256": "23d4fb88260864f278894ecfd7435eaa127ac4951a61b4cfa9d0cabcaa7e7fca"
+        }
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_chara-expression-end_past_extent/native.log",
+        "sha256": "d23d7411033cd8d35e77bdbfa9a9d24293e1bf59832ee301f0fc321f12456a73",
+        "encoding": "utf-16"
+      },
+      "native_trace": [
+        "CHARS=6",
+        "PRE chara-expression-end_past_extent RESULT=777 RESULTS=[SENTINEL] CHARS=6 DATA=7,0,7,2,7,0",
+        "TARGET_BEFORE chara-expression-end_past_extent"
+      ],
+      "native_error": [
+        "INRANGECARRAY関数の範囲指定がキャラクタ配列の範囲を超えています(0～7)"
+      ],
+      "historical_cli": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_chara-expression-end_past_extent/stdout.bin",
+        "sha256": "4842a1a8c3cdebd5cf7afb68ec3beb18c6c2f4b71f53ffb5d06bb54e9e2407cb",
+        "encoding": "cp932"
+      },
+      "historical_trace": [
+        "CHARS=6",
+        "PRE chara-expression-end_past_extent RESULT=777 RESULTS=[SENTINEL] CHARS=6 DATA=7,0,7,2,7,0",
+        "TARGET_BEFORE chara-expression-end_past_extent"
+      ],
+      "historical_exit": 1,
+      "historical_same_core_diagnostic": false,
+      "candidate_exit": 1,
+      "candidate_stdout_sha256": "b791c589f66e6325eb25ceefc46b7fa037b64e3f4638a6310166903b468bd36e",
+      "candidate_stderr_sha256": "f49c89739b621a93793904c07082fbc51da509122e2e2d133210ca3b9a980e40"
+    },
+    "INRANGE_PARENT_20261116_chara-method-reverse_3_1": {
+      "requirement_scope": "REQ2514",
+      "axis": "reverse_3_1",
+      "statement": "INRANGECARRAY CFLAG:0,7,8,3,1",
+      "line": 20,
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/inrange-config-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/INRANGEFOLLOWUP.ERB": {
+          "path": "evidence/inrange-config-original-historical/inputs/f51c6314a71baa46a6b9a10796a31545ef80dad653a33d72862f24eddce735ca/INRANGEFOLLOWUP.ERB",
+          "sha256": "f51c6314a71baa46a6b9a10796a31545ef80dad653a33d72862f24eddce735ca"
+        }
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_chara-method-reverse_3_1/native.log",
+        "sha256": "217992b9b833046fa5c8c9e2c6a90c5494354b7771964bb4956f91e87b288d37",
+        "encoding": "utf-16"
+      },
+      "native_trace": [
+        "CHARS=6",
+        "PRE chara-method-reverse_3_1 RESULT=777 RESULTS=[SENTINEL] CHARS=6 DATA=7,0,7,2,7,0",
+        "TARGET_BEFORE chara-method-reverse_3_1",
+        "TARGET_AFTER chara-method-reverse_3_1",
+        "AFTER chara-method-reverse_3_1 RESULT=0 RESULTS=[SENTINEL] CHARS=6 DATA=7,0,7,2,7,0",
+        "DONE chara-method-reverse_3_1"
+      ],
+      "native_error": [],
+      "historical_cli": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_chara-method-reverse_3_1/stdout.bin",
+        "sha256": "b440f2636613c94cad4e8624a97c329e42da5d582e1ca70bea2083ee1f12dc12",
+        "encoding": "cp932"
+      },
+      "historical_trace": [
+        "CHARS=6",
+        "PRE chara-method-reverse_3_1 RESULT=777 RESULTS=[SENTINEL] CHARS=6 DATA=7,0,7,2,7,0",
+        "TARGET_BEFORE chara-method-reverse_3_1"
+      ],
+      "historical_exit": 1,
+      "historical_same_core_diagnostic": null,
+      "candidate_exit": 0,
+      "candidate_stdout_sha256": "780271947a3b68376646ae2f05ed26070be781f5fa530ea97697996903914b02",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "INRANGE_PARENT_20261116_chara-method-start_negative": {
+      "requirement_scope": "REQ2514",
+      "axis": "start_negative",
+      "statement": "INRANGECARRAY CFLAG:0,7,8,-1,6",
+      "line": 20,
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/inrange-config-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/INRANGEFOLLOWUP.ERB": {
+          "path": "evidence/inrange-config-original-historical/inputs/a3d839a1655ef36112ab912c684ecdca01a2a53a01c7f2e3140dd96362eb8825/INRANGEFOLLOWUP.ERB",
+          "sha256": "a3d839a1655ef36112ab912c684ecdca01a2a53a01c7f2e3140dd96362eb8825"
+        }
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_chara-method-start_negative/native.log",
+        "sha256": "6776002f0038a32ad045bdf066c113dbb9af3ad805f81fb52aef299f6260854a",
+        "encoding": "utf-16"
+      },
+      "native_trace": [
+        "CHARS=6",
+        "PRE chara-method-start_negative RESULT=777 RESULTS=[SENTINEL] CHARS=6 DATA=7,0,7,2,7,0",
+        "TARGET_BEFORE chara-method-start_negative"
+      ],
+      "native_error": [
+        "INRANGECARRAY関数の範囲指定がキャラクタ配列の範囲を超えています(-1～6)"
+      ],
+      "historical_cli": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_chara-method-start_negative/stdout.bin",
+        "sha256": "80bdca4df2c5a219949c1b0ae5dcaa6885fdd2a75b1435db889bd0cb93972cb8",
+        "encoding": "cp932"
+      },
+      "historical_trace": [
+        "CHARS=6",
+        "PRE chara-method-start_negative RESULT=777 RESULTS=[SENTINEL] CHARS=6 DATA=7,0,7,2,7,0",
+        "TARGET_BEFORE chara-method-start_negative"
+      ],
+      "historical_exit": 1,
+      "historical_same_core_diagnostic": false,
+      "candidate_exit": 1,
+      "candidate_stdout_sha256": "e4c20d23dfc89eb4d809eed2bf684610905007ae0f6933ff34df72d101280f56",
+      "candidate_stderr_sha256": "c5e839cbc37f48e981ca5fdce63a4af5c254862cb0469ccfeb66aad6184afb92"
+    },
+    "INRANGE_PARENT_20261116_chara-method-end_past_extent": {
+      "requirement_scope": "REQ2514",
+      "axis": "end_past_extent",
+      "statement": "INRANGECARRAY CFLAG:0,7,8,0,7",
+      "line": 20,
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/inrange-config-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/INRANGEFOLLOWUP.ERB": {
+          "path": "evidence/inrange-config-original-historical/inputs/2e9fa05bdab49be90e34ce67c62ca4a4962403c02ace0bbabbf30a55bd1aca67/INRANGEFOLLOWUP.ERB",
+          "sha256": "2e9fa05bdab49be90e34ce67c62ca4a4962403c02ace0bbabbf30a55bd1aca67"
+        }
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_chara-method-end_past_extent/native.log",
+        "sha256": "ff9f0e313fda7c7b89078ffcc44b8b6e6f3cb3afd086fdab0594665d2e5345d1",
+        "encoding": "utf-16"
+      },
+      "native_trace": [
+        "CHARS=6",
+        "PRE chara-method-end_past_extent RESULT=777 RESULTS=[SENTINEL] CHARS=6 DATA=7,0,7,2,7,0",
+        "TARGET_BEFORE chara-method-end_past_extent"
+      ],
+      "native_error": [
+        "INRANGECARRAY関数の範囲指定がキャラクタ配列の範囲を超えています(0～7)"
+      ],
+      "historical_cli": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_chara-method-end_past_extent/stdout.bin",
+        "sha256": "0e98f2bc7e0f7698f9c78e7e24f57edecfd665e174bb7047433000c26b457914",
+        "encoding": "cp932"
+      },
+      "historical_trace": [
+        "CHARS=6",
+        "PRE chara-method-end_past_extent RESULT=777 RESULTS=[SENTINEL] CHARS=6 DATA=7,0,7,2,7,0",
+        "TARGET_BEFORE chara-method-end_past_extent"
+      ],
+      "historical_exit": 1,
+      "historical_same_core_diagnostic": false,
+      "candidate_exit": 1,
+      "candidate_stdout_sha256": "aa13ecbba7709008f30391e36f1ad4bd255ec0520805411e1d8d9316f75202e8",
+      "candidate_stderr_sha256": "f49c89739b621a93793904c07082fbc51da509122e2e2d133210ca3b9a980e40"
+    }
+  },
+  "matching_controls": {
+    "INRANGE_PARENT_20261116_array-expression-empty_2_2": {
+      "requirement_scope": "REQ1734",
+      "axis": "empty_2_2",
+      "statement": "PRINTFORML RETURN array-expression-empty_2_2={INRANGEARRAY(ZZINRANGE,1,2,2,2)}",
+      "line": 11,
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/inrange-config-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/INRANGEFOLLOWUP.ERB": {
+          "path": "evidence/inrange-config-original-historical/inputs/0b4a1186a708f9ad6aa50dd5146d41e2b5f4a3f44f8fb146cec392e605549cbb/INRANGEFOLLOWUP.ERB",
+          "sha256": "0b4a1186a708f9ad6aa50dd5146d41e2b5f4a3f44f8fb146cec392e605549cbb"
+        },
+        "ERB/VARS.ERH": {
+          "path": "evidence/inrange-config-original-historical/inputs/6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b/VARS.ERH",
+          "sha256": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b"
+        }
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_array-expression-empty_2_2/native.log",
+        "sha256": "adafc8e9e79ccd395b22a7212c4ee20d12ca1f29a20f75a41b587358aec94d64",
+        "encoding": "utf-16"
+      },
+      "native_trace": [
+        "PRE array-expression-empty_2_2 RESULT=777 RESULTS=[SENTINEL] CHARS=0 DATA=1,2,1,0",
+        "TARGET_BEFORE array-expression-empty_2_2",
+        "RETURN array-expression-empty_2_2=0",
+        "TARGET_AFTER array-expression-empty_2_2",
+        "AFTER array-expression-empty_2_2 RESULT=777 RESULTS=[SENTINEL] CHARS=0 DATA=1,2,1,0",
+        "DONE array-expression-empty_2_2"
+      ],
+      "native_error": [],
+      "historical_cli": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_array-expression-empty_2_2/stdout.bin",
+        "sha256": "b4654cde49e9163f0ce3b9e43dc8f6672905d477439d07b79da7c05ee2efd119",
+        "encoding": "cp932"
+      },
+      "historical_trace": [
+        "PRE array-expression-empty_2_2 RESULT=777 RESULTS=[SENTINEL] CHARS=0 DATA=1,2,1,0",
+        "TARGET_BEFORE array-expression-empty_2_2",
+        "RETURN array-expression-empty_2_2=0",
+        "TARGET_AFTER array-expression-empty_2_2",
+        "AFTER array-expression-empty_2_2 RESULT=777 RESULTS=[SENTINEL] CHARS=0 DATA=1,2,1,0",
+        "DONE array-expression-empty_2_2"
+      ],
+      "historical_exit": 0,
+      "historical_same_core_diagnostic": null,
+      "candidate_exit": 0,
+      "candidate_stdout_sha256": "425a8ada787055c646b552d4618423280a884dd01c8410a705d7dbdbca46c904",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "INRANGE_PARENT_20261116_array-method-empty_2_2": {
+      "requirement_scope": "REQ2509",
+      "axis": "empty_2_2",
+      "statement": "INRANGEARRAY ZZINRANGE,1,2,2,2",
+      "line": 11,
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/inrange-config-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/INRANGEFOLLOWUP.ERB": {
+          "path": "evidence/inrange-config-original-historical/inputs/e1837d41a2ab8c8b2a67219790731a1823e4cb5a06943fa8145160bd8c78d79d/INRANGEFOLLOWUP.ERB",
+          "sha256": "e1837d41a2ab8c8b2a67219790731a1823e4cb5a06943fa8145160bd8c78d79d"
+        },
+        "ERB/VARS.ERH": {
+          "path": "evidence/inrange-config-original-historical/inputs/6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b/VARS.ERH",
+          "sha256": "6c11cdbce7326a78f4e4305e73a834be5ef39b52829a7f35b3cff00c46c15e2b"
+        }
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_array-method-empty_2_2/native.log",
+        "sha256": "09590dbe45cced818b9cd95bb3bedbc0a8fa472644698795fb34295b6ac7dd93",
+        "encoding": "utf-16"
+      },
+      "native_trace": [
+        "PRE array-method-empty_2_2 RESULT=777 RESULTS=[SENTINEL] CHARS=0 DATA=1,2,1,0",
+        "TARGET_BEFORE array-method-empty_2_2",
+        "TARGET_AFTER array-method-empty_2_2",
+        "AFTER array-method-empty_2_2 RESULT=0 RESULTS=[SENTINEL] CHARS=0 DATA=1,2,1,0",
+        "DONE array-method-empty_2_2"
+      ],
+      "native_error": [],
+      "historical_cli": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_array-method-empty_2_2/stdout.bin",
+        "sha256": "f454874b419c805deaf29cf9829915003ff507879a06f8b24ddb441eb8203553",
+        "encoding": "cp932"
+      },
+      "historical_trace": [
+        "PRE array-method-empty_2_2 RESULT=777 RESULTS=[SENTINEL] CHARS=0 DATA=1,2,1,0",
+        "TARGET_BEFORE array-method-empty_2_2",
+        "TARGET_AFTER array-method-empty_2_2",
+        "AFTER array-method-empty_2_2 RESULT=0 RESULTS=[SENTINEL] CHARS=0 DATA=1,2,1,0",
+        "DONE array-method-empty_2_2"
+      ],
+      "historical_exit": 0,
+      "historical_same_core_diagnostic": null,
+      "candidate_exit": 0,
+      "candidate_stdout_sha256": "0102c8a33868708c9eb95a1681a5fbaa49e5bb579381011f4f991e792f974c3e",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "INRANGE_PARENT_20261116_chara-expression-empty_2_2": {
+      "requirement_scope": "REQ1739",
+      "axis": "empty_2_2",
+      "statement": "PRINTFORML RETURN chara-expression-empty_2_2={INRANGECARRAY(CFLAG:0,7,8,2,2)}",
+      "line": 20,
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/inrange-config-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/INRANGEFOLLOWUP.ERB": {
+          "path": "evidence/inrange-config-original-historical/inputs/20348c48a7fa73c0ba62e2072dcbdc3b5a6e26a27af27faf41c07d0c45959505/INRANGEFOLLOWUP.ERB",
+          "sha256": "20348c48a7fa73c0ba62e2072dcbdc3b5a6e26a27af27faf41c07d0c45959505"
+        }
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_chara-expression-empty_2_2/native.log",
+        "sha256": "3848a388928de76a7a06bf6761f323c83bf019170f7a9aced115d79f9ab30330",
+        "encoding": "utf-16"
+      },
+      "native_trace": [
+        "CHARS=6",
+        "PRE chara-expression-empty_2_2 RESULT=777 RESULTS=[SENTINEL] CHARS=6 DATA=7,0,7,2,7,0",
+        "TARGET_BEFORE chara-expression-empty_2_2",
+        "RETURN chara-expression-empty_2_2=0",
+        "TARGET_AFTER chara-expression-empty_2_2",
+        "AFTER chara-expression-empty_2_2 RESULT=777 RESULTS=[SENTINEL] CHARS=6 DATA=7,0,7,2,7,0",
+        "DONE chara-expression-empty_2_2"
+      ],
+      "native_error": [],
+      "historical_cli": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_chara-expression-empty_2_2/stdout.bin",
+        "sha256": "4c1ca76d09e0f40e0d58cd6172b2b8b13f50192d972d653923e749d8c258b025",
+        "encoding": "cp932"
+      },
+      "historical_trace": [
+        "CHARS=6",
+        "PRE chara-expression-empty_2_2 RESULT=777 RESULTS=[SENTINEL] CHARS=6 DATA=7,0,7,2,7,0",
+        "TARGET_BEFORE chara-expression-empty_2_2",
+        "RETURN chara-expression-empty_2_2=0",
+        "TARGET_AFTER chara-expression-empty_2_2",
+        "AFTER chara-expression-empty_2_2 RESULT=777 RESULTS=[SENTINEL] CHARS=6 DATA=7,0,7,2,7,0",
+        "DONE chara-expression-empty_2_2"
+      ],
+      "historical_exit": 0,
+      "historical_same_core_diagnostic": null,
+      "candidate_exit": 0,
+      "candidate_stdout_sha256": "20bef0d9101430879579606e0cdb1ca0846336362d1ba886e78c35a1f4622b02",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "INRANGE_PARENT_20261116_chara-method-empty_2_2": {
+      "requirement_scope": "REQ2514",
+      "axis": "empty_2_2",
+      "statement": "INRANGECARRAY CFLAG:0,7,8,2,2",
+      "line": 20,
+      "inputs": {
+        "emuera.config": {
+          "path": "evidence/inrange-config-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "ERB/INRANGEFOLLOWUP.ERB": {
+          "path": "evidence/inrange-config-original-historical/inputs/65ac165731bab15ec9748c45655d295c25ef98c5d274d3b2f5ad3a2d561fcd51/INRANGEFOLLOWUP.ERB",
+          "sha256": "65ac165731bab15ec9748c45655d295c25ef98c5d274d3b2f5ad3a2d561fcd51"
+        }
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_chara-method-empty_2_2/native.log",
+        "sha256": "3851cad87d66e82a9679fe434b59a6b406b6483d061e1e971c44ab6e39e035fa",
+        "encoding": "utf-16"
+      },
+      "native_trace": [
+        "CHARS=6",
+        "PRE chara-method-empty_2_2 RESULT=777 RESULTS=[SENTINEL] CHARS=6 DATA=7,0,7,2,7,0",
+        "TARGET_BEFORE chara-method-empty_2_2",
+        "TARGET_AFTER chara-method-empty_2_2",
+        "AFTER chara-method-empty_2_2 RESULT=0 RESULTS=[SENTINEL] CHARS=6 DATA=7,0,7,2,7,0",
+        "DONE chara-method-empty_2_2"
+      ],
+      "native_error": [],
+      "historical_cli": {
+        "path": "evidence/inrange-config-original-historical/INRANGE_PARENT_20261116_chara-method-empty_2_2/stdout.bin",
+        "sha256": "494cc628fc315bd2b4f8e2a49efa71366ab845a1eebb0937cc1cce24bd698813",
+        "encoding": "cp932"
+      },
+      "historical_trace": [
+        "CHARS=6",
+        "PRE chara-method-empty_2_2 RESULT=777 RESULTS=[SENTINEL] CHARS=6 DATA=7,0,7,2,7,0",
+        "TARGET_BEFORE chara-method-empty_2_2",
+        "TARGET_AFTER chara-method-empty_2_2",
+        "AFTER chara-method-empty_2_2 RESULT=0 RESULTS=[SENTINEL] CHARS=6 DATA=7,0,7,2,7,0",
+        "DONE chara-method-empty_2_2"
+      ],
+      "historical_exit": 0,
+      "historical_same_core_diagnostic": null,
+      "candidate_exit": 0,
+      "candidate_stdout_sha256": "b9706f60e0f5fc36ebb6c36f7ac067f4812dec620a7e6abf3f723c4c34f526b5",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    }
+  }
+}

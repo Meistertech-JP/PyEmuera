@@ -1,0 +1,420 @@
+{
+  "format_version": 1,
+  "source": {
+    "archive_relative_root": "command-coverage-20261111/evidence",
+    "case_order_sha256": "c50b70c529ab6b1e00c925e371dd56df947ea90bcc7b43148f2510aac3b624c5"
+  },
+  "replay": {
+    "test_id": "test_survey_timed_input.SurveyTimedInput.test_replays_all_native_cases",
+    "process": "isolated Python subprocess using -B -I -X utf8",
+    "runner_resolution": "Use the imported pyemuera zipapp archive when present, otherwise this checkout run_pyemuera.py",
+    "cli_arguments": [
+      ".",
+      "--no-wait"
+    ],
+    "injected_host_methods": [
+      "pyemuera.console.Console._timed_read",
+      "pyemuera.console.Console._read_key"
+    ],
+    "input_source": "Each case host_returns array is consumed in order by those host methods",
+    "all_scripted_actions_must_be_consumed": true,
+    "native_log_comparison": {
+      "generated_path": ".pyemuera/logs/emuera.log",
+      "comparison": "byte-for-byte against the preserved case native_log"
+    },
+    "ordinary_cli_stdin": "0\\n completes the final ordinary title INPUT after the script log is written",
+    "timed_host_actions": "Only Console._timed_read and Console._read_key are patched and audited"
+  },
+  "cases": [
+    {
+      "case_id": "TINPUTSDEFAULTSIDEFX01",
+      "script": "TINPUTSDEFAULTSIDEFX01/TINPUTSDEFAULTSIDEFX01.ERB",
+      "script_sha256": "dfa4b910afd34d320d031da28906bf5ec8a5c47cf6a2bc9d4ff4405ae92ae0f7",
+      "config": "TINPUTSDEFAULTSIDEFX01/emuera.config",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log": "TINPUTSDEFAULTSIDEFX01/native.log",
+      "native_log_sha256": "64b4db17bc3a178429f027b85152d3bd8979a2a5084d9824dbe74acbcd29425e",
+      "host_returns": [
+        null
+      ],
+      "native_run_evidence": {
+        "run01": {
+          "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "log_sha256": "64b4db17bc3a178429f027b85152d3bd8979a2a5084d9824dbe74acbcd29425e",
+          "probe_sha256": "d1e457b74e00913054d45a90c1563d483f86e8f01a163c10463eb120a1ad967b",
+          "probe_mode": "native",
+          "process_created": true,
+          "probe_closed": true,
+          "archive_members": {
+            "config": "tinputs-finite-20261115/native/default-sidefx/run01/emuera.config",
+            "log": "tinputs-finite-20261115/native/default-sidefx/run01/emuera.log",
+            "probe": "tinputs-finite-20261115/native/default-sidefx/run01/probe.json"
+          }
+        },
+        "run02": {
+          "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "log_sha256": "64b4db17bc3a178429f027b85152d3bd8979a2a5084d9824dbe74acbcd29425e",
+          "probe_sha256": "4a70e7c224c3bdabca2c87522e2a691f1a1bfdcea78a3cc9fe30e87dbdab8b5b",
+          "probe_mode": "native",
+          "process_created": true,
+          "probe_closed": true,
+          "archive_members": {
+            "config": "tinputs-finite-20261115/native/default-sidefx/run02/emuera.config",
+            "log": "tinputs-finite-20261115/native/default-sidefx/run02/emuera.log",
+            "probe": "tinputs-finite-20261115/native/default-sidefx/run02/probe.json"
+          }
+        }
+      },
+      "native_run01_run02_logs_byte_identical": true,
+      "native_run01_run02_configs_byte_identical": true,
+      "source_archive_members": {
+        "script": "tinputs-finite-20261115/fixtures/TINPUTSDEFAULTSIDEFX01.ERB",
+        "config_run01": "tinputs-finite-20261115/native/default-sidefx/run01/emuera.config",
+        "native_log_run01": "tinputs-finite-20261115/native/default-sidefx/run01/emuera.log"
+      },
+      "source_sha256": {
+        "script": "dfa4b910afd34d320d031da28906bf5ec8a5c47cf6a2bc9d4ff4405ae92ae0f7",
+        "config_run01": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "native_log_run01": "64b4db17bc3a178429f027b85152d3bd8979a2a5084d9824dbe74acbcd29425e"
+      }
+    },
+    {
+      "case_id": "TINPUTSEMPTY01",
+      "script": "TINPUTSEMPTY01/TINPUTSEMPTY01.ERB",
+      "script_sha256": "cb45bd4bd0195d2a777ad8eaca15e342d50cf83ac9a044a07495fbfaca94133c",
+      "config": "TINPUTSEMPTY01/emuera.config",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log": "TINPUTSEMPTY01/native.log",
+      "native_log_sha256": "049956dd01e1286e3af1e42f7c626c8c60df8f9335d4037a0e44cb16df7286e3",
+      "host_returns": [
+        ""
+      ],
+      "native_run_evidence": {
+        "run01": {
+          "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "log_sha256": "049956dd01e1286e3af1e42f7c626c8c60df8f9335d4037a0e44cb16df7286e3",
+          "probe_sha256": "d7b715906c3d48b06074a4519acee0982c2392edfe9c3b17a757794931f49836",
+          "probe_mode": "native",
+          "process_created": true,
+          "probe_closed": true,
+          "archive_members": {
+            "config": "tinputs-finite-20261115/native/empty-input/run01/emuera.config",
+            "log": "tinputs-finite-20261115/native/empty-input/run01/emuera.log",
+            "probe": "tinputs-finite-20261115/native/empty-input/run01/probe.json"
+          }
+        },
+        "run02": {
+          "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "log_sha256": "049956dd01e1286e3af1e42f7c626c8c60df8f9335d4037a0e44cb16df7286e3",
+          "probe_sha256": "07785c8ab64df0ae47656889fc7b9fb3ca2dcb41c3cbc19adf6994b0f16d678f",
+          "probe_mode": "native",
+          "process_created": true,
+          "probe_closed": true,
+          "archive_members": {
+            "config": "tinputs-finite-20261115/native/empty-input/run02/emuera.config",
+            "log": "tinputs-finite-20261115/native/empty-input/run02/emuera.log",
+            "probe": "tinputs-finite-20261115/native/empty-input/run02/probe.json"
+          }
+        }
+      },
+      "native_run01_run02_logs_byte_identical": true,
+      "native_run01_run02_configs_byte_identical": true,
+      "source_archive_members": {
+        "script": "tinputs-finite-20261115/fixtures/TINPUTSEMPTY01.ERB",
+        "config_run01": "tinputs-finite-20261115/native/empty-input/run01/emuera.config",
+        "native_log_run01": "tinputs-finite-20261115/native/empty-input/run01/emuera.log"
+      },
+      "source_sha256": {
+        "script": "cb45bd4bd0195d2a777ad8eaca15e342d50cf83ac9a044a07495fbfaca94133c",
+        "config_run01": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "native_log_run01": "049956dd01e1286e3af1e42f7c626c8c60df8f9335d4037a0e44cb16df7286e3"
+      }
+    },
+    {
+      "case_id": "TONEINPUTSDEFAULTSIDEFX01",
+      "script": "TONEINPUTSDEFAULTSIDEFX01/TONEINPUTSDEFAULTSIDEFX01.ERB",
+      "script_sha256": "2d0dce7b17bef8976da7714cda51490e91fba576008a0cdb410fa2a66293d2db",
+      "config": "TONEINPUTSDEFAULTSIDEFX01/emuera.config",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log": "TONEINPUTSDEFAULTSIDEFX01/native.log",
+      "native_log_sha256": "0e1921108dc66569deb7520bae2d2be97ac63e7e989fe73c35b80df0ff82862e",
+      "host_returns": [
+        null
+      ],
+      "native_run_evidence": {
+        "run01": {
+          "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "log_sha256": "0e1921108dc66569deb7520bae2d2be97ac63e7e989fe73c35b80df0ff82862e",
+          "probe_sha256": "f6dc94dea8f16c161437424cedb6a3e7b9698a851c9c326ca8768286029d5f95",
+          "probe_mode": "native",
+          "process_created": true,
+          "probe_closed": true,
+          "archive_members": {
+            "config": "toneinputs-finite-20261115/native/timeout-default/run01/emuera.config",
+            "log": "toneinputs-finite-20261115/native/timeout-default/run01/emuera.log",
+            "probe": "toneinputs-finite-20261115/native/timeout-default/run01/probe.json"
+          }
+        },
+        "run02": {
+          "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "log_sha256": "0e1921108dc66569deb7520bae2d2be97ac63e7e989fe73c35b80df0ff82862e",
+          "probe_sha256": "72a40245a783b21b8f928df18f5168178007906e141ea53d573acb972884fe4b",
+          "probe_mode": "native",
+          "process_created": true,
+          "probe_closed": true,
+          "archive_members": {
+            "config": "toneinputs-finite-20261115/native/timeout-default/run02/emuera.config",
+            "log": "toneinputs-finite-20261115/native/timeout-default/run02/emuera.log",
+            "probe": "toneinputs-finite-20261115/native/timeout-default/run02/probe.json"
+          }
+        }
+      },
+      "native_run01_run02_logs_byte_identical": true,
+      "native_run01_run02_configs_byte_identical": true,
+      "source_archive_members": {
+        "script": "toneinputs-finite-20261115/fixtures/TONEINPUTSDEFAULTSIDEFX01.ERB",
+        "config_run01": "toneinputs-finite-20261115/native/timeout-default/run01/emuera.config",
+        "native_log_run01": "toneinputs-finite-20261115/native/timeout-default/run01/emuera.log"
+      },
+      "source_sha256": {
+        "script": "2d0dce7b17bef8976da7714cda51490e91fba576008a0cdb410fa2a66293d2db",
+        "config_run01": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "native_log_run01": "0e1921108dc66569deb7520bae2d2be97ac63e7e989fe73c35b80df0ff82862e"
+      }
+    },
+    {
+      "case_id": "TONEINPUTSEMPTY01",
+      "script": "TONEINPUTSEMPTY01/TONEINPUTSEMPTY01.ERB",
+      "script_sha256": "a66c10c0a0aa7a90fda1fc65b68281a3b0eca44f313b123c39516201613984d4",
+      "config": "TONEINPUTSEMPTY01/emuera.config",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log": "TONEINPUTSEMPTY01/native.log",
+      "native_log_sha256": "f3388ae69795fa0729b3ee66e520eec0e2e5263c4156276617d9f594e07b2eaf",
+      "host_returns": [
+        ""
+      ],
+      "native_run_evidence": {
+        "run01": {
+          "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "log_sha256": "f3388ae69795fa0729b3ee66e520eec0e2e5263c4156276617d9f594e07b2eaf",
+          "probe_sha256": "3159738e6f32d3fb614aaa374f8dd64c1aef549ca74dc3e42fb3196e3737e69f",
+          "probe_mode": "native",
+          "process_created": true,
+          "probe_closed": true,
+          "archive_members": {
+            "config": "toneinputs-finite-20261115/native/empty-input/run01/emuera.config",
+            "log": "toneinputs-finite-20261115/native/empty-input/run01/emuera.log",
+            "probe": "toneinputs-finite-20261115/native/empty-input/run01/probe.json"
+          }
+        },
+        "run02": {
+          "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "log_sha256": "f3388ae69795fa0729b3ee66e520eec0e2e5263c4156276617d9f594e07b2eaf",
+          "probe_sha256": "dd1db5bcf5a02c5ae0c1e3b651fb52d4854d1fd4bef1acfe993b84efa25a54bb",
+          "probe_mode": "native",
+          "process_created": true,
+          "probe_closed": true,
+          "archive_members": {
+            "config": "toneinputs-finite-20261115/native/empty-input/run02/emuera.config",
+            "log": "toneinputs-finite-20261115/native/empty-input/run02/emuera.log",
+            "probe": "toneinputs-finite-20261115/native/empty-input/run02/probe.json"
+          }
+        }
+      },
+      "native_run01_run02_logs_byte_identical": true,
+      "native_run01_run02_configs_byte_identical": true,
+      "source_archive_members": {
+        "script": "toneinputs-finite-20261115/fixtures/TONEINPUTSEMPTY01.ERB",
+        "config_run01": "toneinputs-finite-20261115/native/empty-input/run01/emuera.config",
+        "native_log_run01": "toneinputs-finite-20261115/native/empty-input/run01/emuera.log"
+      },
+      "source_sha256": {
+        "script": "a66c10c0a0aa7a90fda1fc65b68281a3b0eca44f313b123c39516201613984d4",
+        "config_run01": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "native_log_run01": "f3388ae69795fa0729b3ee66e520eec0e2e5263c4156276617d9f594e07b2eaf"
+      }
+    },
+    {
+      "case_id": "TONEINPUTDEFAULTSIDEFX01",
+      "script": "TONEINPUTDEFAULTSIDEFX01/TONEINPUTDEFAULTSIDEFX01.ERB",
+      "script_sha256": "7e646d17c026fbd62f8d8ee62317c6653cd6cb90ad7b94ed7df7b7fec5b75d29",
+      "config": "TONEINPUTDEFAULTSIDEFX01/emuera.config",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log": "TONEINPUTDEFAULTSIDEFX01/native.log",
+      "native_log_sha256": "37d3e35226d68cd1557e9c87d9a2405664761f396a11b488934686e77720c87c",
+      "host_returns": [
+        null
+      ],
+      "native_run_evidence": {
+        "run01": {
+          "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "log_sha256": "37d3e35226d68cd1557e9c87d9a2405664761f396a11b488934686e77720c87c",
+          "probe_sha256": "0e17f7a43e0d1edfad2d7a8c130088f26216f01b1f1378860fbd3db3c5928be2",
+          "probe_mode": "native",
+          "process_created": true,
+          "probe_closed": true,
+          "archive_members": {
+            "config": "toneinput-finite-20261115/historical-partial/native/native-timeout-default/run01/emuera.config",
+            "log": "toneinput-finite-20261115/historical-partial/native/native-timeout-default/run01/emuera.log",
+            "probe": "toneinput-finite-20261115/historical-partial/native/native-timeout-default/run01/probe.json"
+          }
+        },
+        "run02": {
+          "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "log_sha256": "37d3e35226d68cd1557e9c87d9a2405664761f396a11b488934686e77720c87c",
+          "probe_sha256": "c52e37d61b22a1a82c5bc0214f73eb217301191c636b9c98591b3070827331ef",
+          "probe_mode": "native",
+          "process_created": true,
+          "probe_closed": true,
+          "archive_members": {
+            "config": "toneinput-finite-20261115/historical-partial/native/native-timeout-default/run02/emuera.config",
+            "log": "toneinput-finite-20261115/historical-partial/native/native-timeout-default/run02/emuera.log",
+            "probe": "toneinput-finite-20261115/historical-partial/native/native-timeout-default/run02/probe.json"
+          }
+        }
+      },
+      "native_run01_run02_logs_byte_identical": true,
+      "native_run01_run02_configs_byte_identical": true,
+      "source_archive_members": {
+        "script": "toneinput-finite-20261115/historical-partial/fixtures/TONEINPUTDEFAULTSIDEFX01.ERB",
+        "config_run01": "toneinput-finite-20261115/historical-partial/native/native-timeout-default/run01/emuera.config",
+        "native_log_run01": "toneinput-finite-20261115/historical-partial/native/native-timeout-default/run01/emuera.log"
+      },
+      "source_sha256": {
+        "script": "7e646d17c026fbd62f8d8ee62317c6653cd6cb90ad7b94ed7df7b7fec5b75d29",
+        "config_run01": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "native_log_run01": "37d3e35226d68cd1557e9c87d9a2405664761f396a11b488934686e77720c87c"
+      }
+    },
+    {
+      "case_id": "TONEINPUTEMPTY01",
+      "script": "TONEINPUTEMPTY01/TONEINPUTEMPTY01.ERB",
+      "script_sha256": "037d75673c4beba8517e13136174b24a7c7534443bcf935f5c8b51429a304294",
+      "config": "TONEINPUTEMPTY01/emuera.config",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log": "TONEINPUTEMPTY01/native.log",
+      "native_log_sha256": "f1513b20ac7868e43088cddaaa26283dfe5bc8cc9ef4aa1e8bdebe7198db62d2",
+      "host_returns": [
+        "",
+        "7"
+      ],
+      "native_run_evidence": {
+        "run01": {
+          "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "log_sha256": "f1513b20ac7868e43088cddaaa26283dfe5bc8cc9ef4aa1e8bdebe7198db62d2",
+          "probe_sha256": "f05bb1f96f1d005f608f284ae1205e07069a9bbd4789c4adc20bec218c20e706",
+          "probe_mode": "native",
+          "process_created": true,
+          "probe_closed": true,
+          "archive_members": {
+            "config": "toneinput-finite-20261115/historical-partial/native/native-empty-input/run01/emuera.config",
+            "log": "toneinput-finite-20261115/historical-partial/native/native-empty-input/run01/emuera.log",
+            "probe": "toneinput-finite-20261115/historical-partial/native/native-empty-input/run01/probe.json"
+          }
+        },
+        "run02": {
+          "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "log_sha256": "f1513b20ac7868e43088cddaaa26283dfe5bc8cc9ef4aa1e8bdebe7198db62d2",
+          "probe_sha256": "cf4cbecbbe7a5157881fdbe34d9780b68169ffc26c992d74684cd7f1ff4622e2",
+          "probe_mode": "native",
+          "process_created": true,
+          "probe_closed": true,
+          "archive_members": {
+            "config": "toneinput-finite-20261115/historical-partial/native/native-empty-input/run02/emuera.config",
+            "log": "toneinput-finite-20261115/historical-partial/native/native-empty-input/run02/emuera.log",
+            "probe": "toneinput-finite-20261115/historical-partial/native/native-empty-input/run02/probe.json"
+          }
+        }
+      },
+      "native_run01_run02_logs_byte_identical": true,
+      "native_run01_run02_configs_byte_identical": true,
+      "source_archive_members": {
+        "script": "toneinput-finite-20261115/historical-partial/fixtures/TONEINPUTEMPTY01.ERB",
+        "config_run01": "toneinput-finite-20261115/historical-partial/native/native-empty-input/run01/emuera.config",
+        "native_log_run01": "toneinput-finite-20261115/historical-partial/native/native-empty-input/run01/emuera.log"
+      },
+      "source_sha256": {
+        "script": "037d75673c4beba8517e13136174b24a7c7534443bcf935f5c8b51429a304294",
+        "config_run01": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "native_log_run01": "f1513b20ac7868e43088cddaaa26283dfe5bc8cc9ef4aa1e8bdebe7198db62d2"
+      }
+    },
+    {
+      "case_id": "TONEINPUTINVALIDRETRY01",
+      "script": "TONEINPUTINVALIDRETRY01/TONEINPUTINVALIDRETRY01.ERB",
+      "script_sha256": "686b0c3d84bd8b147e51ee4dfcd795c965cf9f55cb914bdd5ccb90f96f7aba09",
+      "config": "TONEINPUTINVALIDRETRY01/emuera.config",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log": "TONEINPUTINVALIDRETRY01/native.log",
+      "native_log_sha256": "0a2badaad952438d5e0d98591c50fd50bdc98adf6af7d1ecc3cb8f213f648611",
+      "host_returns": [
+        "A",
+        "",
+        "7"
+      ],
+      "native_run_evidence": {
+        "run01": {
+          "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "log_sha256": "0a2badaad952438d5e0d98591c50fd50bdc98adf6af7d1ecc3cb8f213f648611",
+          "probe_sha256": "5e94789653b0ab945d06b235a7304ca6c3d1b7b6efe9a7c8490c46a55567a02b",
+          "probe_mode": "native",
+          "process_created": true,
+          "probe_closed": true,
+          "archive_members": {
+            "config": "toneinput-finite-20261115/invalid-retry/native/run01/emuera.config",
+            "log": "toneinput-finite-20261115/invalid-retry/native/run01/emuera.log",
+            "probe": "toneinput-finite-20261115/invalid-retry/native/run01/probe.json"
+          }
+        },
+        "run02": {
+          "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "log_sha256": "0a2badaad952438d5e0d98591c50fd50bdc98adf6af7d1ecc3cb8f213f648611",
+          "probe_sha256": "f7f81235fb86f493977502c2f811e4f9293d3de509c7834dcbcc243ef4416e90",
+          "probe_mode": "native",
+          "process_created": true,
+          "probe_closed": true,
+          "archive_members": {
+            "config": "toneinput-finite-20261115/invalid-retry/native/run02/emuera.config",
+            "log": "toneinput-finite-20261115/invalid-retry/native/run02/emuera.log",
+            "probe": "toneinput-finite-20261115/invalid-retry/native/run02/probe.json"
+          }
+        }
+      },
+      "native_run01_run02_logs_byte_identical": true,
+      "native_run01_run02_configs_byte_identical": true,
+      "source_archive_members": {
+        "script": "toneinput-finite-20261115/fixtures/TONEINPUTINVALIDRETRY01.ERB",
+        "config_run01": "toneinput-finite-20261115/invalid-retry/native/run01/emuera.config",
+        "native_log_run01": "toneinput-finite-20261115/invalid-retry/native/run01/emuera.log"
+      },
+      "source_sha256": {
+        "script": "686b0c3d84bd8b147e51ee4dfcd795c965cf9f55cb914bdd5ccb90f96f7aba09",
+        "config_run01": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "native_log_run01": "0a2badaad952438d5e0d98591c50fd50bdc98adf6af7d1ecc3cb8f213f648611"
+      }
+    }
+  ],
+  "files": {
+    "TINPUTSDEFAULTSIDEFX01/TINPUTSDEFAULTSIDEFX01.ERB": "dfa4b910afd34d320d031da28906bf5ec8a5c47cf6a2bc9d4ff4405ae92ae0f7",
+    "TINPUTSDEFAULTSIDEFX01/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "TINPUTSDEFAULTSIDEFX01/native.log": "64b4db17bc3a178429f027b85152d3bd8979a2a5084d9824dbe74acbcd29425e",
+    "TINPUTSEMPTY01/TINPUTSEMPTY01.ERB": "cb45bd4bd0195d2a777ad8eaca15e342d50cf83ac9a044a07495fbfaca94133c",
+    "TINPUTSEMPTY01/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "TINPUTSEMPTY01/native.log": "049956dd01e1286e3af1e42f7c626c8c60df8f9335d4037a0e44cb16df7286e3",
+    "TONEINPUTSDEFAULTSIDEFX01/TONEINPUTSDEFAULTSIDEFX01.ERB": "2d0dce7b17bef8976da7714cda51490e91fba576008a0cdb410fa2a66293d2db",
+    "TONEINPUTSDEFAULTSIDEFX01/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "TONEINPUTSDEFAULTSIDEFX01/native.log": "0e1921108dc66569deb7520bae2d2be97ac63e7e989fe73c35b80df0ff82862e",
+    "TONEINPUTSEMPTY01/TONEINPUTSEMPTY01.ERB": "a66c10c0a0aa7a90fda1fc65b68281a3b0eca44f313b123c39516201613984d4",
+    "TONEINPUTSEMPTY01/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "TONEINPUTSEMPTY01/native.log": "f3388ae69795fa0729b3ee66e520eec0e2e5263c4156276617d9f594e07b2eaf",
+    "TONEINPUTDEFAULTSIDEFX01/TONEINPUTDEFAULTSIDEFX01.ERB": "7e646d17c026fbd62f8d8ee62317c6653cd6cb90ad7b94ed7df7b7fec5b75d29",
+    "TONEINPUTDEFAULTSIDEFX01/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "TONEINPUTDEFAULTSIDEFX01/native.log": "37d3e35226d68cd1557e9c87d9a2405664761f396a11b488934686e77720c87c",
+    "TONEINPUTEMPTY01/TONEINPUTEMPTY01.ERB": "037d75673c4beba8517e13136174b24a7c7534443bcf935f5c8b51429a304294",
+    "TONEINPUTEMPTY01/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "TONEINPUTEMPTY01/native.log": "f1513b20ac7868e43088cddaaa26283dfe5bc8cc9ef4aa1e8bdebe7198db62d2",
+    "TONEINPUTINVALIDRETRY01/TONEINPUTINVALIDRETRY01.ERB": "686b0c3d84bd8b147e51ee4dfcd795c965cf9f55cb914bdd5ccb90f96f7aba09",
+    "TONEINPUTINVALIDRETRY01/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "TONEINPUTINVALIDRETRY01/native.log": "0a2badaad952438d5e0d98591c50fd50bdc98adf6af7d1ecc3cb8f213f648611"
+  }
+}

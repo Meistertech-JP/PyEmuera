@@ -48,6 +48,8 @@ SAVE_NAMES = frozenset(
         'LOADGLOBAL',
         'SAVEGAME',
         'LOADGAME',
+        'SAVEVAR',
+        'LOADVAR',
     )
 )
 OWNERS = {
@@ -57,7 +59,7 @@ OWNERS = {
     'runtime_effect': runtime_effects.execute,
     'decimal_instruction': decimal_instruction.execute,
     'unicode_instruction': unicode_instruction.execute,
-    'console_history': console_history.execute,
+    'console_history': console_history.execute_direct,
     'status_display': status_display.execute_spec,
     'shop_display': shop_display.execute,
     'train': flow.execute_train,
@@ -96,6 +98,8 @@ def execute(vm, name, arg, clock_module):
         return input_commands.execute_direct(vm, name, arg, console)
     if name in state_commands.NAMES:
         return state_commands.execute(vm, name, arg, console, clock_module)
+    if name in ('PICKUPCHARA', 'SORTCHARA'):
+        return character_commands.execute(vm, name, arg, direct=True)
     if name in character_commands.COMMANDS:
         return character_commands.execute(vm, name, arg)
     if name in {'UPCHECK', 'CUPCHECK'}:
@@ -104,6 +108,8 @@ def execute(vm, name, arg, clock_module):
         return save_commands.execute(vm, spec, arg)
     if name == 'HTML_PRINT':
         return html1824.execute_direct(vm, spec, arg)
+    if name == 'VARSIZE':
+        return array_commands.execute(vm, spec, arg, direct=True)
     handler = OWNERS.get(spec.get('family'))
     if handler:
         return handler(vm, spec, arg)

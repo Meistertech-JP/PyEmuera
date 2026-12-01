@@ -1,0 +1,42 @@
+{
+  "source_batch": "chara-lookup-fault-isolation-20261115",
+  "scope": "All CL_ marker lines including state, helper effects and DONE. Native natural exit unobserved; OUTPUTLOG notification text is host-specific.",
+  "cases": [
+    {
+      "case_id": "CHARA_CURRENT_NORMAL_OFF_20261115",
+      "source_case": "normal-off",
+      "input_files": {
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "ERB/SEARCHBOUND01.ERB": "4b61247f548db68aeb10cda56530aec4316a379ca733cde2dbc1861f222605c5",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "512b9d14120dcde813715266b65212ae31212932fbd2590398f47c6ad78d54e6",
+      "baseline_log_sha256": "4ac874c8909e39246d1d7e12785b61f852e0052dc99643db5ddc42bbd9776b5b"
+    },
+    {
+      "case_id": "CHARA_CURRENT_GETCHARA_EXPR_OFF_FAULT_20261115",
+      "source_case": "getchara-expr-off-fault",
+      "input_files": {
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "ERB/SEARCHBOUND01.ERB": "f34ceecb2d5e60de8261dfa4162b41264adcecd5baea31b7f33b6ef001dec815",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "562b0b3b6d0657a7b5c2be3ad30080dc24d2d0169bd32b0a978a87539d7b2f17",
+      "baseline_log_sha256": "433189eafbd0ef72e04d6579287cad4cb659c16ad56e0f4fd75e45994c07ddaa"
+    },
+    {
+      "case_id": "CHARA_CURRENT_GETCHARA_CMD_OFF_FAULT_20261115",
+      "source_case": "getchara-cmd-off-fault",
+      "input_files": {
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "ERB/SEARCHBOUND01.ERB": "97ca25832776801099d92f5d3f087cb33aa762c2f850910cf5f32e93d5c2b1fb",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "a0c8a94717742dd19d90cc41fb7daaff47bb60b70137d1b99d49beaf5f786637",
+      "baseline_log_sha256": "6c620cab897968f29851f30d82e5de447fae9b58cfa4894f687f135107e91ba0"
+    }
+  ]
+}

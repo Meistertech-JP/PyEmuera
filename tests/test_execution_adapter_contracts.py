@@ -37,6 +37,25 @@ class ExecutionAdapterContracts(Harness):
             self.assertEqual(builtins._call_with_values(vm, 'GETMILLISECOND', []), 2500)
         self.assertEqual(events, ['now', [1, 1, 1], 'now', [1, 1, 1]])
 
+    def test_epoch_queries_truncate_before_the_next_tick(self):
+        vm = self.make()
+        for microsecond, seconds, milliseconds in (
+            (999, 63930169370, 63930169370000),
+            (1000, 63930169370, 63930169370001),
+            (999999, 63930169370, 63930169370999),
+        ):
+            instant = datetime.datetime(2026, 11, 13, 12, 22, 50, microsecond)
+            clock = types.SimpleNamespace(datetime=type(
+                'FixedClock', (datetime.datetime,), {'now': staticmethod(lambda: instant)}))
+            with self.subTest(microsecond=microsecond), patch.object(builtins, 'datetime', clock):
+                for name, expected in (('GETSECOND', seconds), ('GETMILLISECOND', milliseconds)):
+                    self.assertEqual(vm.eval(f'{name}()'), expected)
+                    vm.set('RESULT', -1)
+                    vm.set('RESULTS', 'KEEP')
+                    commands.execute_command(vm, name, '')
+                    self.assertEqual(vm.get('RESULT'), expected)
+                    self.assertEqual(vm.get('RESULTS'), 'KEEP')
+
     def test_gettime_keeps_numeric_write_when_string_write_fails(self):
         vm = self.make()
         instant = datetime.datetime(2026, 1, 2, 3, 4, 5, 123000)
@@ -84,12 +103,15 @@ class ExecutionAdapterContracts(Harness):
 
     def test_direct_nested_noskip_restores_frame_marks(self):
         vm = self.make()
-        vm.frames.append(types.SimpleNamespace(skip_marks=[], scope={}))
-        for op, raw in [('SKIPDISP', '1'), ('NOSKIP', ''), ('NOSKIP', ''),
-                        ('ENDNOSKIP', ''), ('ENDNOSKIP', '')]:
+        # Each entry checks the live flag and the single saved flag in v24.
+        for op, raw, active, saved in [
+            ('SKIPDISP', '1', True, False), ('NOSKIP', '', False, True),
+            ('NOSKIP', '', False, False), ('ENDNOSKIP', '', False, False),
+            ('ENDNOSKIP', '', False, False),
+        ]:
             commands.execute_command(vm, op, raw)
-        self.assertEqual(vm.frames[-1].skip_marks, [])
-        self.assertTrue(vm.console.skip_print)
+            self.assertEqual(vm.console.skip_print, active)
+            self.assertEqual(vm.saved_skip_print, saved)
         self.assertTrue(vm.console.user_skip)
 
     def test_direct_oneinput_rejects_whole_entry_without_result_write(self):

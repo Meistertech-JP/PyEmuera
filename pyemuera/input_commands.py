@@ -21,6 +21,7 @@ def execute(vm, spec, arg):
     name = spec['name']
     con = vm.console
     mode = spec['argument_mode']
+    string = spec['value_type'] == 'string'
     if mode == 'raw_form_default':
         default = vm.format(arg) if arg else None
         if spec.get('one') and default is not None:
@@ -45,7 +46,26 @@ def execute(vm, spec, arg):
             raise EraError(name + ' does not allow argument holes', code='E_ARGUMENT')
         a = [vm.eval(p) for p in parts]
         default = None
+    if name == 'INPUTMOUSEKEY':
+        interval = integer(a[0]) if a else 0
+        # The Native instruction casts positive Int64 values to signed Int32.
+        if interval > 0:
+            interval = ((interval + (1 << 31)) & 0xFFFFFFFF) - (1 << 31)
+        if interval <= 0:
+            raise Unsupported('INPUTMOUSEKEY primitive mouse/key input requires the native GUI')
+        if interval > 86400000:
+            raise EraError('Timed input budget (24 hours)', code='E_LIMIT')
+        # Native's primitive wait runs during SKIPDISP. Only the deadline
+        # path is available here, so console text must not consume the wait.
+        con.timed_wait(interval, force=True, skippable=False)
+        for index, value in enumerate((4, 0, 0, 0, 0)):
+            vm.set(f'RESULT:{index}', value)
+        return True
     if name in ('WAIT', 'FORCEWAIT', 'WAITANYKEY'):
+        if name == 'FORCEWAIT' and con.skip_print:
+            # Native dispatch skips this IS_PRINT instruction before its
+            # force flag can reach ReadAnyKey.
+            return True
         if name == 'WAITANYKEY':
             con.wait_count += 1
             if con.skip_print:
@@ -70,7 +90,6 @@ def execute(vm, spec, arg):
             con.timed_wait(ms, force)
         return True
     timed = spec.get('timed', False)
-    string = spec['value_type'] == 'string'
     one = spec.get('one', False)
     if timed:
         ms = integer(a[0])
@@ -119,8 +138,9 @@ def execute(vm, spec, arg):
                 default = None if default < 0 else int(str(default)[0])
         kind = ('one_' if one else '') + ('string' if string else 'integer')
         value = con.input(string, default, kind=kind, one=one)
-    if not con.last_timeout:
-        con._input_echo(str(value))
+    # Timer expiry submits the default after the timeout message. The native
+    # console prints that accepted value through the ordinary input echo.
+    con._input_echo(str(value))
     vm.set('RESULTS' if string else 'RESULT', value)
     return True
 

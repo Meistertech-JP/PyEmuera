@@ -1,0 +1,91 @@
+{
+  "source_batch": "bar-and-config-20261113-194",
+  "source_reference": "ExpressionMediator.CreateBar in src1824+v24",
+  "cast_origin": "New native run using the same config. Natural exit is outside the captured log.",
+  "files": {
+    "config.bin": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "survey-erb.bin": "9f4d5beb6160edc6a37500ff277ea944bb1cf54dfbf28f8e547cf9877d17384a",
+    "survey-native.bin": "8b06beb8e065a1dda3336ffcc5b463f24a1556b42c3cc63480c6b3e5b2ed6589",
+    "survey-public.bin": "51ade5600d49fb66138ab5edca7250b5591bd615d5bcb9719e532a168531e47a",
+    "cast-erb.bin": "1ebcc976c903dbeb3e73ba6601d48ddc9d72b1fda844e67b5b53d81f38a2d0f0",
+    "cast-native.bin": "197affa079a7d4263a5326ce422373c493eb8117be1abe5c7c53319b03a61cf7"
+  },
+  "cases": [
+    {
+      "case_id": "BARCONFIG194_expression_different_scoped",
+      "condition": {
+        "marker": "B194_24",
+        "mode": "expression",
+        "args": [
+          9223372036854775807,
+          9223372036854775807,
+          3
+        ]
+      },
+      "native": "[...]",
+      "public": "[***]",
+      "native_source_expected": "[...]",
+      "evaluation_count": 3,
+      "evaluation_order": 123,
+      "verdict": "different_scoped",
+      "native_log_sha256": "8b06beb8e065a1dda3336ffcc5b463f24a1556b42c3cc63480c6b3e5b2ed6589"
+    },
+    {
+      "case_id": "BARCONFIG194_method_command_different_scoped",
+      "condition": {
+        "marker": "B194_25",
+        "mode": "method_command",
+        "args": [
+          9223372036854775807,
+          9223372036854775807,
+          3
+        ]
+      },
+      "native": "[...]",
+      "public": "[***]",
+      "native_source_expected": "[...]",
+      "evaluation_count": 3,
+      "evaluation_order": 123,
+      "verdict": "different_scoped",
+      "native_log_sha256": "8b06beb8e065a1dda3336ffcc5b463f24a1556b42c3cc63480c6b3e5b2ed6589"
+    },
+    {
+      "case_id": "BARCONFIG194_BAR_different_scoped",
+      "condition": {
+        "marker": "B194_26",
+        "mode": "BAR",
+        "args": [
+          9223372036854775807,
+          9223372036854775807,
+          3
+        ]
+      },
+      "native": "[...]",
+      "public": "[***]",
+      "native_source_expected": "[...]",
+      "evaluation_count": 3,
+      "evaluation_order": 123,
+      "verdict": "different_scoped",
+      "native_log_sha256": "8b06beb8e065a1dda3336ffcc5b463f24a1556b42c3cc63480c6b3e5b2ed6589"
+    },
+    {
+      "case_id": "BARCONFIG194_BARL_different_scoped",
+      "condition": {
+        "marker": "B194_27",
+        "mode": "BARL",
+        "args": [
+          9223372036854775807,
+          9223372036854775807,
+          3
+        ]
+      },
+      "native": "[...]",
+      "public": "[***]",
+      "native_source_expected": "[...]",
+      "evaluation_count": 3,
+      "evaluation_order": 123,
+      "verdict": "different_scoped",
+      "native_log_sha256": "8b06beb8e065a1dda3336ffcc5b463f24a1556b42c3cc63480c6b3e5b2ed6589"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "case_id": "FCHRORDER01",
+    "fixture_sha256": "934304f57ef26da38ba3a7c86abc00fc5b4201ae5a365118f02c2348252e0e4b",
+    "native_source": {
+      "original": "runs/isolated-native-bfeac68d8f4f4e7ca7d08dc6b1e2bd47/emuera.log",
+      "path": "runs/isolated-native-bfeac68d8f4f4e7ca7d08dc6b1e2bd47/emuera.log",
+      "sha256": "68c8a2bdb260d4104085af52e8b7a01f571260fb83116138e1d041ab7bad4c9b"
+    },
+    "error": null,
+    "line": null,
+    "markers": [
+      "RESULT=1,AFTER=2"
+    ]
+  },
+  {
+    "case_id": "FCHRORDER02",
+    "fixture_sha256": "b62276808faa0552e13df002b11f4a63e976a40d1b13bcf02e0a7d816c8b466b",
+    "native_source": {
+      "original": "runs/isolated-native-5caa7b61202e4c0b8c82c2e08501a002/emuera.log",
+      "path": "runs/isolated-native-5caa7b61202e4c0b8c82c2e08501a002/emuera.log",
+      "sha256": "b446cf373e9e446e2a8559f9bb6ebd06d77ee0d019128599dc748e9cdfcd3f77"
+    },
+    "error": "関数の第3引数(-1)はキャラクタ位置の範囲外です",
+    "line": 9,
+    "markers": [
+      "BEFORE"
+    ]
+  },
+  {
+    "case_id": "FLCHRORDER01",
+    "fixture_sha256": "376c422b70d9160454801b4e1b3de5f057bbc9419f62bd4b58c4ae470e2dccf4",
+    "native_source": {
+      "original": "runs/isolated-native-bd99d014d7d446348b74ea5a759b7968/emuera.log",
+      "path": "runs/isolated-native-bd99d014d7d446348b74ea5a759b7968/emuera.log",
+      "sha256": "68c8a2bdb260d4104085af52e8b7a01f571260fb83116138e1d041ab7bad4c9b"
+    },
+    "error": null,
+    "line": null,
+    "markers": [
+      "RESULT=1,AFTER=2"
+    ]
+  },
+  {
+    "case_id": "FLCHRORDER02",
+    "fixture_sha256": "401c206fe9bab1973a5f61dee10e50fac96e32efff8dd732f3d04cd6d8212519",
+    "native_source": {
+      "original": "runs/isolated-native-13f735bdaa064218b58272f7fc65e114/emuera.log",
+      "path": "runs/isolated-native-13f735bdaa064218b58272f7fc65e114/emuera.log",
+      "sha256": "30d08d3c8d6b0f45af721f1cf2742fa55a6891ef15d4d356d8dd4e2599cbd48e"
+    },
+    "error": "関数の第3引数(-1)はキャラクタ位置の範囲外です",
+    "line": 9,
+    "markers": [
+      "BEFORE"
+    ]
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "historical_verdict": "blocked",
+  "new_observation_id": "CASE289_DEC_NONLVALUE_NEW_EXACT",
+  "target_statement": "C=--(A+1)",
+  "target_line": 20,
+  "engine_sha256": {
+    "native": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "3.0.0": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "3.1.0.dev1": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b"
+  },
+  "native_repetitions": 2,
+  "before_and_after_values": {
+    "A:0": "0",
+    "B:0": "0",
+    "C:0": "701",
+    "ZZREVD:0": "6",
+    "ZZREVD:1": "99"
+  },
+  "native_diagnostic_body": "変数以外をインクリメントすることはできません",
+  "related_historical_case": "CASE289_ABORT_DEC_NONLVALUE_RAW_TEXT_SERIALIZATION",
+  "inputs_sha256": {
+    "ERB/REVIEW.ERB": "74ac762ef28f30363fabfecf6a21559799312cfcfb7c2431a0da9f94081cbc9c",
+    "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93",
+    "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+  },
+  "comparison_receipt_sha256": "38cbd31f5c3bc739cfc34a6d0eeeb76356b964c29896a8b973adb312a463e6ad"
+}

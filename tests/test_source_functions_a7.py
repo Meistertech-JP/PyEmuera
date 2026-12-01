@@ -9,7 +9,10 @@ class SourceFunctionsA7(Harness):
     def test_currentalign_returns_string(self):
         vm=self.script('ALIGNMENT RIGHT');self.assertEqual(vm.eval('CURRENTALIGN()'),'RIGHT')
     def test_getstyle(self):
-        vm=self.script('FONTSTYLE 5');self.assertEqual(vm.eval('GETSTYLE()'),5)
+        for argument, expected in ((5, 5), (-1, 15), (16, 0)):
+            with self.subTest(argument=argument):
+                vm = self.script(f'FONTSTYLE {argument}')
+                self.assertEqual(vm.eval('GETSTYLE()'), expected)
     def test_named_rgb(self):
         vm=self.make();self.assertEqual(vm.eval('COLOR_FROMRGB(18,52,86)'),0x123456);self.assertEqual(vm.eval('COLOR_FROMNAME("AliceBlue")'),0xf0f8ff)
     def test_named_unknown(self):self.assertEqual(self.make().eval('COLOR_FROMNAME("not a color")'),-1)
@@ -18,8 +21,16 @@ class SourceFunctionsA7(Harness):
     def test_named_setcolor_keeps_literal_argument(self):
         vm=self.script('SETCOLORBYNAME DarkSlateBlue');self.assertEqual(vm.ui['color'],0x483d8b)
     def test_rgb_component_rejected(self):
-        for text in ['COLOR_FROMRGB(-1,0,0)','COLOR_FROMRGB(0,256,0)']:
-            with self.assertRaises(EraError):self.make().eval(text)
+        for text, slot, count in [
+            ('COLOR_FROMRGB(-1,A++,A++)', '１', 0),
+            ('COLOR_FROMRGB(A++,256,A++)', '２', 1),
+            ('COLOR_FROMRGB(A++,A++,256)', '３', 2),
+        ]:
+            with self.subTest(text=text):
+                vm = self.make()
+                with self.assertRaisesRegex(EraError, f'第{slot}引数が0から255の範囲外です'):
+                    vm.eval(text)
+                self.assertEqual(vm.get('A'), count)
     def test_gettimes_shape(self):self.assertRegex(self.make().eval('GETTIMES()'),r'^\d{4}/\d\d/\d\d \d\d:\d\d:\d\d$')
     def test_getlinestr_pattern_not_history(self):
         vm=self.make();vm.console.columns=12;self.assertEqual(vm.eval('GETLINESTR("ab")'),'abababababab')
@@ -37,6 +48,9 @@ class SourceFunctionsA7(Harness):
     def test_text_missing_returns_empty(self):self.assertEqual(self.make().eval('LOADTEXT(1)'), '')
     def test_text_index_outside_range(self):
         vm=self.make();self.assertEqual(vm.eval('LOADTEXT(-1)'), '');self.assertEqual(vm.eval('SAVETEXT("x",2147483648)'),0)
+        for index in (-1, 2147483648):
+            self.assertEqual(vm.eval(f'LOADTEXT({index},A++,A++)'), '')
+            self.assertEqual(vm.get('A'), 0)
     def test_text_argument_hole_rejected(self):
         with self.assertRaises(EraError):self.make().eval('LOADTEXT(1,,1)')
     def test_text_output_symlink_rejected(self):
@@ -86,6 +100,13 @@ class SourceFunctionsA7(Harness):
         vm=self.make();vm.set('STR','😀');self.assertEqual(vm.eval('CHARATU(STR,0)'),'\ud83d');self.assertEqual(vm.eval('CHARATU(STR,1)'),'\ude00')
     def test_utf16_find_index(self):
         vm=self.make();vm.set('STR','😀B');self.assertEqual(vm.eval('STRFINDU(STR,"B")'),2)
+    def test_utf16_find_start_uses_native_int32_and_excludes_end(self):
+        vm = self.make()
+        vm.set('STR', '😀B')
+        for offset, expected in [(2, 2), (3, -1), (4294967298, 2), (2147483648, -1)]:
+            with self.subTest(offset=offset):
+                self.assertEqual(vm.eval(f'STRFINDU(STR,"",{offset})'), expected)
+        self.assertEqual(vm.eval('STRFINDU("","",0)'), -1)
     def test_utf16_charat_outside_empty(self):self.assertEqual(self.make().eval('CHARATU("x",-1)'), '')
     def test_encoded_scalar_default_empty(self):self.assertEqual(self.make().eval('ENCODETOUNI("")'),-1)
     def test_awwait_skip_with_no_wait(self):self.script('AWAIT 10000')
@@ -106,3 +127,9 @@ class EvaluationOrderA7(Harness):
     def test_getnumb_argument_evaluated_once(self):
         vm=self.make('@MAIN\nRETURN\n@F\n#FUNCTIONS\nC+=1\nRETURNF "ABL"',csv={'Abl.csv':'1,技能'})
         self.assertEqual(vm.eval('GETNUMB(F(),"技能")'),1);self.assertEqual(vm.get('C'),1)
+        vm = self.make('@MAIN\nRETURN\n@F\n#FUNCTIONS\nC+=1\nRETURNF SAVESTR:C\n@K\n#FUNCTIONS\nD+=1\nRETURNF "key"')
+        vm.set('SAVESTR:1', 'UNKNOWN_FIRST')
+        vm.set('SAVESTR:2', 'UNKNOWN_SECOND')
+        with self.assertRaisesRegex(EraError, 'UNKNOWN_SECOND'):
+            vm.eval('GETNUMB(F(),K())')
+        self.assertEqual((vm.get('C'), vm.get('D')), (2, 0))

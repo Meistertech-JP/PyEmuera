@@ -1,0 +1,398 @@
+{
+  "cases": [
+    {
+      "case_id": "LEVEL_CURRENT_CMD_CUSTOM_E143E_20261115",
+      "script": "87ad546ba878ad5dbdbb21a819dd3d76cdcb7218497961f86aec75425b45d987.erb",
+      "config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+      "native_log": "62efaf72f8b0c4a8b93af1cf5a1cd350506aeea175190bfde12a6912970b2287.log",
+      "stop_line": null,
+      "before_pyz": "424415afaba5b05968a25d8c321cf92f445e19a70ff7b1b75064edb714de8302",
+      "after_pyz": "ce93d185375abec952f9e3fd98e73fe87d0b1652cc40fd214b5c361fd5f8a280",
+      "before": {
+        "exit": 0,
+        "markers": [
+          "CMD_EXP_MONO INT=2 STR=[SENTINEL]",
+          "CMD_PALAM_MONO INT=2 STR=[SENTINEL]",
+          "MONO=2,2",
+          "TABLE=0,10,30,20,40,50",
+          "PTABLE=0,10,30,20,40,50",
+          "CMD_EXP_NONMONO INT=3 STR=[SENTINEL]",
+          "CMD_PALAM_NONMONO INT=3 STR=[SENTINEL]",
+          "NONMONO=3,3",
+          "DONE"
+        ],
+        "diagnostics": [],
+        "stdout_sha256": "57dee830ac9be79863234c7f99ab20ab7a2986c4247a6fdfc3dc15c31a0e0646",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      },
+      "after": {
+        "exit": 0,
+        "markers": [
+          "CMD_EXP_MONO INT=2 STR=[SENTINEL]",
+          "CMD_PALAM_MONO INT=2 STR=[SENTINEL]",
+          "MONO=2,2",
+          "TABLE=0,10,30,20,40,50",
+          "PTABLE=0,10,30,20,40,50",
+          "CMD_EXP_NONMONO INT=1 STR=[SENTINEL]",
+          "CMD_PALAM_NONMONO INT=1 STR=[SENTINEL]",
+          "NONMONO=1,1",
+          "DONE"
+        ],
+        "diagnostics": [],
+        "stdout_sha256": "54ce448fa7bc8c520dd2d3e5ca73cc450058781357e8f567ebca4a8d0895f64c",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      }
+    },
+    {
+      "case_id": "LEVEL_CURRENT_REFRESH_E143E_20261115",
+      "script": "dbb833782d139a46bd0c5eec9c5ebe4905d21a5e2b1f5144467d7070bb96c710.erb",
+      "config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+      "native_log": "8f2d9a61e200cb513b61480efd13f833ccef7b26df36e2046656883391dcd91e.log",
+      "stop_line": null,
+      "before_pyz": "424415afaba5b05968a25d8c321cf92f445e19a70ff7b1b75064edb714de8302",
+      "after_pyz": "ce93d185375abec952f9e3fd98e73fe87d0b1652cc40fd214b5c361fd5f8a280",
+      "before": {
+        "exit": 0,
+        "markers": [
+          "MONO=2,2",
+          "TABLE=0,10,30,20,40,50",
+          "PTABLE=0,10,30,20,40,50",
+          "NONMONO=3,3",
+          "DONE"
+        ],
+        "diagnostics": [],
+        "stdout_sha256": "18d7ce4eed11a803b85d9bbab95f229287fc14123e33dc1053413d52590600e2",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      },
+      "after": {
+        "exit": 0,
+        "markers": [
+          "MONO=2,2",
+          "TABLE=0,10,30,20,40,50",
+          "PTABLE=0,10,30,20,40,50",
+          "NONMONO=1,1",
+          "DONE"
+        ],
+        "diagnostics": [],
+        "stdout_sha256": "a680d639b4141ff234e26287bc09b52039841a7c74ef0f3fd76771e3dffa032a",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      }
+    },
+    {
+      "case_id": "LEVEL_CURRENT_REFRESH_GETPALAMLV_NEGATIVE_20261115",
+      "script": "e303908e1b661c4503b969ddc86fafa4590fd60e16c1f269432d83090d7fd57c.erb",
+      "config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+      "native_log": "8395b33a1d90e6306d35696ae3c0a8ab782d52f32f9cd19996dee75b022bd79c.log",
+      "stop_line": null,
+      "before_pyz": "424415afaba5b05968a25d8c321cf92f445e19a70ff7b1b75064edb714de8302",
+      "after_pyz": "ce93d185375abec952f9e3fd98e73fe87d0b1652cc40fd214b5c361fd5f8a280",
+      "before": {
+        "exit": 0,
+        "markers": [
+          "CASE=GETPALAMLV_NEGATIVE",
+          "TABLE_SIZE=1000 TABLE_HEAD=0,100,500,3000 TABLE_LAST=0",
+          "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+          "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+          "HELPER_MAX COUNT=2 ORDER=12 MAX=-1 INT=777 STR=[SENTINEL]",
+          "AFTER COUNT=2 ORDER=12 INT=0 STR=[SENTINEL]",
+          "DONE_GETPALAMLV_NEGATIVE"
+        ],
+        "diagnostics": [],
+        "stdout_sha256": "17a86cf57df79477c6310c9e406a31d66993ca704269eef6ebb93aa284632563",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      },
+      "after": {
+        "exit": 0,
+        "markers": [
+          "CASE=GETPALAMLV_NEGATIVE",
+          "TABLE_SIZE=1000 TABLE_HEAD=0,100,500,3000 TABLE_LAST=0",
+          "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+          "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+          "HELPER_MAX COUNT=2 ORDER=12 MAX=-1 INT=777 STR=[SENTINEL]",
+          "AFTER COUNT=2 ORDER=12 INT=-1 STR=[SENTINEL]",
+          "DONE_GETPALAMLV_NEGATIVE"
+        ],
+        "diagnostics": [],
+        "stdout_sha256": "df574fed08f01e72fec691ca673211b07fd543e306235ad17c1ffd763784932c",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      }
+    },
+    {
+      "case_id": "LEVEL_CURRENT_REFRESH_GETPALAMLV_SIZEPLUS1_20261115",
+      "script": "9d23a85a541d6affad01840f0d8eb37321a4f5152b6705dcce337d3ee7763201.erb",
+      "config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+      "native_log": "f5e5cd9a772fbf5179fd0c072d266f18d18ff2c2696d5f3da02a77df1c8f3080.log",
+      "stop_line": 10,
+      "before_pyz": "424415afaba5b05968a25d8c321cf92f445e19a70ff7b1b75064edb714de8302",
+      "after_pyz": "ce93d185375abec952f9e3fd98e73fe87d0b1652cc40fd214b5c361fd5f8a280",
+      "before": {
+        "exit": 0,
+        "markers": [
+          "CASE=GETPALAMLV_SIZEPLUS1",
+          "TABLE_SIZE=1000 TABLE_HEAD=0,100,500,3000 TABLE_LAST=0",
+          "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+          "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+          "HELPER_MAX COUNT=2 ORDER=12 MAX=1001 INT=777 STR=[SENTINEL]",
+          "AFTER COUNT=2 ORDER=12 INT=999 STR=[SENTINEL]",
+          "DONE_GETPALAMLV_SIZEPLUS1"
+        ],
+        "diagnostics": [],
+        "stdout_sha256": "80dd59aa3a9cd8256a965e36ac505ab7f06f5837e78cdec104dc4868bb60d9c6",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      },
+      "after": {
+        "exit": 1,
+        "markers": [
+          "CASE=GETPALAMLV_SIZEPLUS1",
+          "TABLE_SIZE=1000 TABLE_HEAD=0,100,500,3000 TABLE_LAST=0",
+          "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+          "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+          "HELPER_MAX COUNT=2 ORDER=12 MAX=1001 INT=777 STR=[SENTINEL]"
+        ],
+        "diagnostics": [
+          "ERB/SEARCHBOUND01.ERB:10: E_INDEX: 配列変数PALAMLVの第１引数(1000)は配列の範囲外です",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:10"
+        ],
+        "stdout_sha256": "3e0fd42e8298d9ef3d093c78d264d345ac69b9a7fd005cf94e1fbf9372dae8d4",
+        "stderr_sha256": "8419428cbac63709de846ed76c1faa8d4739d15227b35b54ee8e75d146b1bdfa"
+      }
+    },
+    {
+      "case_id": "LEVEL_CURRENT_REFRESH_GETEXPLV_NEGATIVE_20261115",
+      "script": "d66607b6dec856b008351564152a81c6c7c43920722649961150b6c4fb2c450f.erb",
+      "config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+      "native_log": "3fec66505ee9be2055bc964ab5234d95374a3534c8aa752a5d0d9eb05bf0dbf7.log",
+      "stop_line": null,
+      "before_pyz": "424415afaba5b05968a25d8c321cf92f445e19a70ff7b1b75064edb714de8302",
+      "after_pyz": "ce93d185375abec952f9e3fd98e73fe87d0b1652cc40fd214b5c361fd5f8a280",
+      "before": {
+        "exit": 0,
+        "markers": [
+          "CASE=GETEXPLV_NEGATIVE",
+          "TABLE_SIZE=1000 TABLE_HEAD=0,1,4,20 TABLE_LAST=0",
+          "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+          "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+          "HELPER_MAX COUNT=2 ORDER=12 MAX=-1 INT=777 STR=[SENTINEL]",
+          "AFTER COUNT=2 ORDER=12 INT=0 STR=[SENTINEL]",
+          "DONE_GETEXPLV_NEGATIVE"
+        ],
+        "diagnostics": [],
+        "stdout_sha256": "3c8f1c5a2ee0e5318f7f8eba09b805d3a1cf1f1998eb8c33638096ea30238f89",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      },
+      "after": {
+        "exit": 0,
+        "markers": [
+          "CASE=GETEXPLV_NEGATIVE",
+          "TABLE_SIZE=1000 TABLE_HEAD=0,1,4,20 TABLE_LAST=0",
+          "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+          "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+          "HELPER_MAX COUNT=2 ORDER=12 MAX=-1 INT=777 STR=[SENTINEL]",
+          "AFTER COUNT=2 ORDER=12 INT=-1 STR=[SENTINEL]",
+          "DONE_GETEXPLV_NEGATIVE"
+        ],
+        "diagnostics": [],
+        "stdout_sha256": "5598243c14f0cb1ca3ea6598e860c0fdfcf7b7eb111d53ba3fd221f63a0ace57",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      }
+    },
+    {
+      "case_id": "LEVEL_CURRENT_REFRESH_GETEXPLV_SIZEPLUS1_20261115",
+      "script": "29dc4a7836a4b9c02b0a303dc794509a1856dbed17d8c92a967b67971738b976.erb",
+      "config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+      "native_log": "ac44fa630d6ecd3193962f41192229a92283599c26d1778d5307b77c04125bfe.log",
+      "stop_line": 10,
+      "before_pyz": "424415afaba5b05968a25d8c321cf92f445e19a70ff7b1b75064edb714de8302",
+      "after_pyz": "ce93d185375abec952f9e3fd98e73fe87d0b1652cc40fd214b5c361fd5f8a280",
+      "before": {
+        "exit": 0,
+        "markers": [
+          "CASE=GETEXPLV_SIZEPLUS1",
+          "TABLE_SIZE=1000 TABLE_HEAD=0,1,4,20 TABLE_LAST=0",
+          "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+          "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+          "HELPER_MAX COUNT=2 ORDER=12 MAX=1001 INT=777 STR=[SENTINEL]",
+          "AFTER COUNT=2 ORDER=12 INT=999 STR=[SENTINEL]",
+          "DONE_GETEXPLV_SIZEPLUS1"
+        ],
+        "diagnostics": [],
+        "stdout_sha256": "1f05ab5f2ac04d1164e1ecebdc679b2fb968e118cb89f8144f2145f1a9c89c28",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      },
+      "after": {
+        "exit": 1,
+        "markers": [
+          "CASE=GETEXPLV_SIZEPLUS1",
+          "TABLE_SIZE=1000 TABLE_HEAD=0,1,4,20 TABLE_LAST=0",
+          "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+          "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+          "HELPER_MAX COUNT=2 ORDER=12 MAX=1001 INT=777 STR=[SENTINEL]"
+        ],
+        "diagnostics": [
+          "ERB/SEARCHBOUND01.ERB:10: E_INDEX: 配列変数EXPLVの第１引数(1000)は配列の範囲外です",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:10"
+        ],
+        "stdout_sha256": "2b62c213f153aa087500e1530c5d7608aed9eea759876fc9e39572d23df0c392",
+        "stderr_sha256": "90ade1c5d01f72b8921360d13d7da8c6581ecadaac6f4b7cf27462df9c65fd60"
+      }
+    },
+    {
+      "case_id": "LEVEL_BOUNDARY_GETPALAMLV_NEGATIVE_20261115",
+      "script": "6ab4795cf366d49bb5ac7d3f7d43654b620cb21abc308f9ef0fdbbe5ae910a96.erb",
+      "config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+      "native_log": "8395b33a1d90e6306d35696ae3c0a8ab782d52f32f9cd19996dee75b022bd79c.log",
+      "stop_line": null,
+      "before_pyz": "424415afaba5b05968a25d8c321cf92f445e19a70ff7b1b75064edb714de8302",
+      "after_pyz": "ce93d185375abec952f9e3fd98e73fe87d0b1652cc40fd214b5c361fd5f8a280",
+      "before": {
+        "exit": 0,
+        "markers": [
+          "CASE=GETPALAMLV_NEGATIVE",
+          "TABLE_SIZE=1000 TABLE_HEAD=0,100,500,3000 TABLE_LAST=0",
+          "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+          "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+          "HELPER_MAX COUNT=2 ORDER=12 MAX=-1 INT=777 STR=[SENTINEL]",
+          "AFTER COUNT=2 ORDER=12 INT=0 STR=[SENTINEL]",
+          "DONE_GETPALAMLV_NEGATIVE"
+        ],
+        "diagnostics": [],
+        "stdout_sha256": "17a86cf57df79477c6310c9e406a31d66993ca704269eef6ebb93aa284632563",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      },
+      "after": {
+        "exit": 0,
+        "markers": [
+          "CASE=GETPALAMLV_NEGATIVE",
+          "TABLE_SIZE=1000 TABLE_HEAD=0,100,500,3000 TABLE_LAST=0",
+          "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+          "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+          "HELPER_MAX COUNT=2 ORDER=12 MAX=-1 INT=777 STR=[SENTINEL]",
+          "AFTER COUNT=2 ORDER=12 INT=-1 STR=[SENTINEL]",
+          "DONE_GETPALAMLV_NEGATIVE"
+        ],
+        "diagnostics": [],
+        "stdout_sha256": "df574fed08f01e72fec691ca673211b07fd543e306235ad17c1ffd763784932c",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      }
+    },
+    {
+      "case_id": "LEVEL_BOUNDARY_GETPALAMLV_SIZEPLUS1_20261115",
+      "script": "187d04ea670ac971698eae3d961d61655d9db25833b2b365f348c454f2ca6fe1.erb",
+      "config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+      "native_log": "e899399359962c4c79b060311aaff36010e10af7a6d5f6f1fa36635532837d2d.log",
+      "stop_line": 10,
+      "before_pyz": "424415afaba5b05968a25d8c321cf92f445e19a70ff7b1b75064edb714de8302",
+      "after_pyz": "ce93d185375abec952f9e3fd98e73fe87d0b1652cc40fd214b5c361fd5f8a280",
+      "before": {
+        "exit": 0,
+        "markers": [
+          "CASE=GETPALAMLV_SIZEPLUS1",
+          "TABLE_SIZE=1000 TABLE_HEAD=0,100,500,3000 TABLE_LAST=0",
+          "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+          "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+          "HELPER_MAX COUNT=2 ORDER=12 MAX=1001 INT=777 STR=[SENTINEL]",
+          "AFTER COUNT=2 ORDER=12 INT=999 STR=[SENTINEL]",
+          "DONE_GETPALAMLV_SIZEPLUS1"
+        ],
+        "diagnostics": [],
+        "stdout_sha256": "80dd59aa3a9cd8256a965e36ac505ab7f06f5837e78cdec104dc4868bb60d9c6",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      },
+      "after": {
+        "exit": 1,
+        "markers": [
+          "CASE=GETPALAMLV_SIZEPLUS1",
+          "TABLE_SIZE=1000 TABLE_HEAD=0,100,500,3000 TABLE_LAST=0",
+          "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+          "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+          "HELPER_MAX COUNT=2 ORDER=12 MAX=1001 INT=777 STR=[SENTINEL]"
+        ],
+        "diagnostics": [
+          "ERB/SEARCHBOUND01.ERB:10: E_INDEX: 配列変数PALAMLVの第１引数(1000)は配列の範囲外です",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:10"
+        ],
+        "stdout_sha256": "3e0fd42e8298d9ef3d093c78d264d345ac69b9a7fd005cf94e1fbf9372dae8d4",
+        "stderr_sha256": "8419428cbac63709de846ed76c1faa8d4739d15227b35b54ee8e75d146b1bdfa"
+      }
+    },
+    {
+      "case_id": "LEVEL_BOUNDARY_GETEXPLV_NEGATIVE_20261115",
+      "script": "4ff3b33c98b1efa7fba02dbf3107329040566583396a8f2b1920ca6941fe9fdb.erb",
+      "config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+      "native_log": "3fec66505ee9be2055bc964ab5234d95374a3534c8aa752a5d0d9eb05bf0dbf7.log",
+      "stop_line": null,
+      "before_pyz": "424415afaba5b05968a25d8c321cf92f445e19a70ff7b1b75064edb714de8302",
+      "after_pyz": "ce93d185375abec952f9e3fd98e73fe87d0b1652cc40fd214b5c361fd5f8a280",
+      "before": {
+        "exit": 0,
+        "markers": [
+          "CASE=GETEXPLV_NEGATIVE",
+          "TABLE_SIZE=1000 TABLE_HEAD=0,1,4,20 TABLE_LAST=0",
+          "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+          "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+          "HELPER_MAX COUNT=2 ORDER=12 MAX=-1 INT=777 STR=[SENTINEL]",
+          "AFTER COUNT=2 ORDER=12 INT=0 STR=[SENTINEL]",
+          "DONE_GETEXPLV_NEGATIVE"
+        ],
+        "diagnostics": [],
+        "stdout_sha256": "3c8f1c5a2ee0e5318f7f8eba09b805d3a1cf1f1998eb8c33638096ea30238f89",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      },
+      "after": {
+        "exit": 0,
+        "markers": [
+          "CASE=GETEXPLV_NEGATIVE",
+          "TABLE_SIZE=1000 TABLE_HEAD=0,1,4,20 TABLE_LAST=0",
+          "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+          "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+          "HELPER_MAX COUNT=2 ORDER=12 MAX=-1 INT=777 STR=[SENTINEL]",
+          "AFTER COUNT=2 ORDER=12 INT=-1 STR=[SENTINEL]",
+          "DONE_GETEXPLV_NEGATIVE"
+        ],
+        "diagnostics": [],
+        "stdout_sha256": "5598243c14f0cb1ca3ea6598e860c0fdfcf7b7eb111d53ba3fd221f63a0ace57",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      }
+    },
+    {
+      "case_id": "LEVEL_BOUNDARY_GETEXPLV_SIZEPLUS1_20261115",
+      "script": "993e1e81e59a86b5da54077ff11593d8b7844843bd22997fa56f0b9854191980.erb",
+      "config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+      "native_log": "bf161f8675a8ed81773ec1d4f375f32df4fbd68d04955a475694c0a80d54a088.log",
+      "stop_line": 10,
+      "before_pyz": "424415afaba5b05968a25d8c321cf92f445e19a70ff7b1b75064edb714de8302",
+      "after_pyz": "ce93d185375abec952f9e3fd98e73fe87d0b1652cc40fd214b5c361fd5f8a280",
+      "before": {
+        "exit": 0,
+        "markers": [
+          "CASE=GETEXPLV_SIZEPLUS1",
+          "TABLE_SIZE=1000 TABLE_HEAD=0,1,4,20 TABLE_LAST=0",
+          "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+          "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+          "HELPER_MAX COUNT=2 ORDER=12 MAX=1001 INT=777 STR=[SENTINEL]",
+          "AFTER COUNT=2 ORDER=12 INT=999 STR=[SENTINEL]",
+          "DONE_GETEXPLV_SIZEPLUS1"
+        ],
+        "diagnostics": [],
+        "stdout_sha256": "1f05ab5f2ac04d1164e1ecebdc679b2fb968e118cb89f8144f2145f1a9c89c28",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+      },
+      "after": {
+        "exit": 1,
+        "markers": [
+          "CASE=GETEXPLV_SIZEPLUS1",
+          "TABLE_SIZE=1000 TABLE_HEAD=0,1,4,20 TABLE_LAST=0",
+          "BEFORE COUNT=0 ORDER=0 INT=777 STR=[SENTINEL]",
+          "HELPER_VALUE COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+          "HELPER_MAX COUNT=2 ORDER=12 MAX=1001 INT=777 STR=[SENTINEL]"
+        ],
+        "diagnostics": [
+          "ERB/SEARCHBOUND01.ERB:10: E_INDEX: 配列変数EXPLVの第１引数(1000)は配列の範囲外です",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:10"
+        ],
+        "stdout_sha256": "2b62c213f153aa087500e1530c5d7608aed9eea759876fc9e39572d23df0c392",
+        "stderr_sha256": "90ade1c5d01f72b8921360d13d7da8c6581ecadaac6f4b7cf27462df9c65fd60"
+      }
+    }
+  ]
+}

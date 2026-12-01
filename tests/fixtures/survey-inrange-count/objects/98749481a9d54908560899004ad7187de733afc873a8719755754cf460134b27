@@ -1,0 +1,62 @@
+{
+  "case": "IRCCASE02",
+  "source_contract": "src1824.zip VariableEvaluator.cs lines 489-517: min <= value < max for either axis.",
+  "src_archive_sha256": "ade8812a96390991c1d5662fa13f6cf508c87c8027d76856ccde96e700481794",
+  "native": {
+    "exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "fixture_sha256": {
+      "ERB/IRCCASE02.ERB": "069a9b76d62574935e999eed7acc77eaa47be61e3698a5bb1cad6e7b09c46ab5"
+    },
+    "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "comparison_sha256": "a2b5e32a689da5b96e6d28c88a8e9359246ac1a95d5fd2857bea33900178ccfd",
+    "screen_crop": "command-coverage-20261111/evidence/INRANGECARRAY-independent-20261112/runs/native-IRCCASE02-result-crop.bmp",
+    "screen_crop_sha256": "7b0465936709f49e57737213be0ed22a4a24d6fceeb1df140a112643be0530fb",
+    "observed": [
+      "CHARANUM=3",
+      "VALUES=5,2,8",
+      "EXPLICIT=1",
+      "DEFAULT=1",
+      "DONE"
+    ]
+  },
+  "before": {
+    "public": {
+      "stdout": [
+        "Now Loading...",
+        "CHARANUM=3",
+        "VALUES=5,2,8",
+        "EXPLICIT=2",
+        "DEFAULT=2",
+        "DONE"
+      ],
+      "exit": 0,
+      "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+    },
+    "candidate": {
+      "stdout": [
+        "Now Loading...",
+        "CHARANUM=3",
+        "VALUES=5,2,8",
+        "EXPLICIT=2",
+        "DEFAULT=2",
+        "DONE"
+      ],
+      "exit": 0,
+      "pyz_sha256": "8b9e19ac552d7bcc62a396da8cc953a442c730056976b11eb508bc88ffa397f2"
+    }
+  },
+  "after": {
+    "implementation_commit": "d23df4e",
+    "tracked_pyz_commit": "67ec8a3",
+    "pyz_sha256": "d591c6ee1c093d167f08a4d54a4d9218e445167e573984d1f3362353535708ec",
+    "stdout": [
+      "Now Loading...",
+      "CHARANUM=3",
+      "VALUES=5,2,8",
+      "EXPLICIT=1",
+      "DEFAULT=1",
+      "DONE"
+    ],
+    "exit": 0
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "survey": "Emuera-Compatibility-Survey",
+  "survey_case_audit_sha256": "79def614d7e504f7736c52f778b0d804e7116ca96d51768b2609e01776f084c2",
+  "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "scope": "Original fixture and original Native output. Asserts the count diagnostic and reachability at ERB line 9.",
+  "cases": {
+    "expr": {
+      "case_id": "GRAPHICS233_gsetpen-expr-arity3",
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/2d342779882ffa066d653832a87a8cfed88496f7b14c0a4c18b88034d939c6be.bin",
+        "sha256": "2d342779882ffa066d653832a87a8cfed88496f7b14c0a4c18b88034d939c6be",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:gsetpen-expr-arity3"
+      },
+      "native_log": {
+        "path": "evidence/graphics-native-saved-20261117/assets/PEN3/raw/native-01.bin",
+        "sha256": "f229f90017805e71cfbedc93c247d8a33d408cf013a1072309806b1e8c9833d7",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "native_config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:gsetpen-expr-arity3"
+      }
+    },
+    "method": {
+      "case_id": "GRAPHICS233_gsetpen-method-arity3",
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/7e02f01fe65750fa7c61eb5c13353f4bc9c0456323b41c415313fd04d7e87ecd.bin",
+        "sha256": "7e02f01fe65750fa7c61eb5c13353f4bc9c0456323b41c415313fd04d7e87ecd",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:gsetpen-method-arity3"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/309da33d5b032e2816b752703f875c304a0d73c963c78771ac081e79a101b27c.bin",
+        "sha256": "309da33d5b032e2816b752703f875c304a0d73c963c78771ac081e79a101b27c",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "native_config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:gsetpen-method-arity3"
+      }
+    }
+  },
+  "native_source_contract": {
+    "archive_sha256": "fd0dd5b83ab3f929e69de0b9af739fa9bf785b6f510b30d11aaf44db35af182a",
+    "member": "Emuera1824+v24/src1824+v24/src1824/Emuera/GameData/Function/Creator.Method.cs",
+    "member_sha256": "e4efac8f8a81734e9cc75f893008dd8d5120e44e3391c44c075a582c0661cf08",
+    "line_start": 3180,
+    "line_end": 3200,
+    "excerpt_sha256": "933c39861a1baca2f5a82345b37118a29f8f9cf7bc50ca01b628e2f995169b13"
+  },
+  "exact_cli_comparison": {
+    "GRAPHICS233_gsetpen-expr-arity3": {
+      "fixture_sha256": "2d342779882ffa066d653832a87a8cfed88496f7b14c0a4c18b88034d939c6be",
+      "native_saved_log_sha256": "f229f90017805e71cfbedc93c247d8a33d408cf013a1072309806b1e8c9833d7",
+      "native_diagnostic": "GSETPEN関数:引数の数が間違っています",
+      "observations": {
+        "public_3_0_0": {
+          "returncode": 1,
+          "sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "stdout_sha256": "713e4e5e151e08067237069fbe23fb59804202936db539a9f2187b7c4aa47dab",
+          "stderr_sha256": "a6b5f172ba4893a93c6072651958a4f0878f1e6022ab217d164c2f7dabae9c55",
+          "diagnostic_matches_native_line_and_text": false,
+          "reached_before_marker": true,
+          "reached_end_marker": false
+        },
+        "previous_candidate": {
+          "returncode": 1,
+          "sha256": "4dfeda2688c719a0df3bcb7ba984d415f48ab89f3d255a894a58dd83dd09cae2",
+          "stdout_sha256": "713e4e5e151e08067237069fbe23fb59804202936db539a9f2187b7c4aa47dab",
+          "stderr_sha256": "a6b5f172ba4893a93c6072651958a4f0878f1e6022ab217d164c2f7dabae9c55",
+          "diagnostic_matches_native_line_and_text": false,
+          "reached_before_marker": true,
+          "reached_end_marker": false
+        },
+        "new_candidate": {
+          "returncode": 1,
+          "sha256": "cbc20c5e29629d423b7487460915eda9bb9a230506b3c0ebda6db12fbd6d9804",
+          "stdout_sha256": "713e4e5e151e08067237069fbe23fb59804202936db539a9f2187b7c4aa47dab",
+          "stderr_sha256": "786689ab1fe842a1568db1ad891283f5b1037277b5ef79f84234a3117401eb2d",
+          "diagnostic_matches_native_line_and_text": true,
+          "reached_before_marker": true,
+          "reached_end_marker": false
+        }
+      }
+    },
+    "GRAPHICS233_gsetpen-method-arity3": {
+      "fixture_sha256": "7e02f01fe65750fa7c61eb5c13353f4bc9c0456323b41c415313fd04d7e87ecd",
+      "native_saved_log_sha256": "309da33d5b032e2816b752703f875c304a0d73c963c78771ac081e79a101b27c",
+      "native_diagnostic": "GSETPEN関数:引数の数が間違っています",
+      "observations": {
+        "public_3_0_0": {
+          "returncode": 1,
+          "sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+          "stdout_sha256": "67de8837b9ce6663a6ca17cdc8198d389a16d1cd0d7b50190c76b58b24b8fe19",
+          "stderr_sha256": "614ab45182b1e471ac8276d3ecc6661a2db875f701d4cee000a444a1061e4188",
+          "diagnostic_matches_native_line_and_text": false,
+          "reached_before_marker": false,
+          "reached_end_marker": false
+        },
+        "previous_candidate": {
+          "returncode": 1,
+          "sha256": "4dfeda2688c719a0df3bcb7ba984d415f48ab89f3d255a894a58dd83dd09cae2",
+          "stdout_sha256": "67de8837b9ce6663a6ca17cdc8198d389a16d1cd0d7b50190c76b58b24b8fe19",
+          "stderr_sha256": "614ab45182b1e471ac8276d3ecc6661a2db875f701d4cee000a444a1061e4188",
+          "diagnostic_matches_native_line_and_text": false,
+          "reached_before_marker": false,
+          "reached_end_marker": false
+        },
+        "new_candidate": {
+          "returncode": 1,
+          "sha256": "cbc20c5e29629d423b7487460915eda9bb9a230506b3c0ebda6db12fbd6d9804",
+          "stdout_sha256": "19efc0883d7c03b836b4e98e1c6d26392494889383fc4382eaf04f50a15f4f96",
+          "stderr_sha256": "786689ab1fe842a1568db1ad891283f5b1037277b5ef79f84234a3117401eb2d",
+          "diagnostic_matches_native_line_and_text": true,
+          "reached_before_marker": true,
+          "reached_end_marker": false
+        }
+      }
+    }
+  },
+  "exact_cli_comparison_sha256": "ad18f3fd426ba0356447df506524220e1056dbe3746aeb3610a3465df62e78a9"
+}

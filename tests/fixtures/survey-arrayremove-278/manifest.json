@@ -1,0 +1,100 @@
+{
+  "source": "evidence/arrayremove-boundaries-278-20261113/execution-preparation/runs",
+  "native_runs": [
+    "native-01",
+    "native-02"
+  ],
+  "implementation_commit": "fbdc8dfa7fb4b4b177b56db15f2c61b96866abbf",
+  "before_pyz_sha256": "a5409c43dfb72f24710c80c48b303736276e14493f05c9b90cb76db19c9f6324",
+  "after_pyz_sha256": "7e17deacf65b7fdb7881acee3bacf668dbbd2c1be7d83f96266dddff51b91d71",
+  "cases": [
+    {
+      "case_id": "ARRAYREMOVE278_END_ONE",
+      "historical_verdict": "different_scoped",
+      "files": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "emuera.log": "36f23c5c384a614596bd68fd583adba3cc4b872b2ae711d2d38eb84bcae12e8c",
+        "ZZ278.ERB": "a95ae4409efae47fef19d86b3330441ca19876bd604b368fae1f00401a667279",
+        "ZZ278.ERH": "0b3d9c737ebabae3e4e892cadb0732176cd0202b71a0a604dea0821b68e96fb6"
+      },
+      "before": {
+        "exit": 1,
+        "stdout_sha256": "30619a84b5da2eedc93da21694e66df5da6fe07e6ed6611f78bce17a6747cc0f",
+        "stderr_sha256": "a5ea64aaebdb91893209c6430082775966a76992ec22d8f20d5581ff7942f2c6",
+        "diagnostic": "ERB/ZZ278.ERB:14: E_INDEX: Remove range"
+      },
+      "after": {
+        "exit": 1,
+        "stdout_sha256": "30619a84b5da2eedc93da21694e66df5da6fe07e6ed6611f78bce17a6747cc0f",
+        "stderr_sha256": "d0209d78cce99263b179e6ecd72391e15aa5fac8aee094703c60db5e7ae8fe22",
+        "diagnostic": "ERB/ZZ278.ERB:14: E_INDEX: 命令ARRAYREMOVEの第２引数(5)が配列ZZ278Aの範囲を超えています"
+      }
+    },
+    {
+      "case_id": "ARRAYREMOVE278_END_ZERO",
+      "historical_verdict": "matched_scoped",
+      "files": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "emuera.log": "5c941271313153f8fbb50e4a3580cec190a897a9e3ccf83e23a5855a46cf4d18",
+        "ZZ278.ERB": "7fb38335957d3f15b59a89769e51faf3665a1e2da29c87adcdada1440f60a0de",
+        "ZZ278.ERH": "0b3d9c737ebabae3e4e892cadb0732176cd0202b71a0a604dea0821b68e96fb6"
+      },
+      "before": {
+        "exit": 0,
+        "stdout_sha256": "6f68139e8cb90209c4fd2cfd26b82269a0a29184375a1abb47f3818d793016b0",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "diagnostic": null
+      },
+      "after": {
+        "exit": 0,
+        "stdout_sha256": "6f68139e8cb90209c4fd2cfd26b82269a0a29184375a1abb47f3818d793016b0",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "diagnostic": null
+      }
+    },
+    {
+      "case_id": "ARRAYREMOVE278_NEG_COUNT",
+      "historical_verdict": "different_scoped",
+      "files": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "emuera.log": "853e42ad958c18b913c6185a22f50b076217cfdd2c60def4c0a56adbea7114c0",
+        "ZZ278.ERB": "62f4de39a8d9950fecdcc759dc2b9c7d2ab4b2c0660ba6d3ad51b13dbedb5291",
+        "ZZ278.ERH": "0b3d9c737ebabae3e4e892cadb0732176cd0202b71a0a604dea0821b68e96fb6"
+      },
+      "before": {
+        "exit": 1,
+        "stdout_sha256": "583e0c4a111927cef100d46bae129531fa6f1bdc0ef7b01bea0e10b04aa4c5ef",
+        "stderr_sha256": "a5ea64aaebdb91893209c6430082775966a76992ec22d8f20d5581ff7942f2c6",
+        "diagnostic": "ERB/ZZ278.ERB:14: E_INDEX: Remove range"
+      },
+      "after": {
+        "exit": 1,
+        "stdout_sha256": "583e0c4a111927cef100d46bae129531fa6f1bdc0ef7b01bea0e10b04aa4c5ef",
+        "stderr_sha256": "39f1259f510ca375eacaab279d38a440222976b4ecfc7b27df1cb9655e4d4c48",
+        "diagnostic": "ERB/ZZ278.ERB:14: E_INDEX: ARRAYREMOVEの第３引数が負の値(1)です"
+      }
+    },
+    {
+      "case_id": "ARRAYREMOVE278_NEG_START",
+      "historical_verdict": "different_scoped",
+      "files": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "emuera.log": "82d78a3b6bf83b0442d4ea2fd8ec325659d7123e3898df0e6bcbb634aaaf4628",
+        "ZZ278.ERB": "9c58e09a099af50ee69a5d9fe833f40aeb5f49be86576afa12df620f2347ec4e",
+        "ZZ278.ERH": "0b3d9c737ebabae3e4e892cadb0732176cd0202b71a0a604dea0821b68e96fb6"
+      },
+      "before": {
+        "exit": 1,
+        "stdout_sha256": "2d1e8d420eb78e57da634b638392b92fb66270d1be8189ae0d2b442d4adea1dd",
+        "stderr_sha256": "a5ea64aaebdb91893209c6430082775966a76992ec22d8f20d5581ff7942f2c6",
+        "diagnostic": "ERB/ZZ278.ERB:14: E_INDEX: Remove range"
+      },
+      "after": {
+        "exit": 1,
+        "stdout_sha256": "2d1e8d420eb78e57da634b638392b92fb66270d1be8189ae0d2b442d4adea1dd",
+        "stderr_sha256": "3dcf117a1d6cb48d4c0fe658889c141f41f82892bc3468dcbdf393b42971ae5f",
+        "diagnostic": "ERB/ZZ278.ERB:14: E_INDEX: ARRAYREMOVEの第２引数が負の値(-1)です"
+      }
+    }
+  ]
+}

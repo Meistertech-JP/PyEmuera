@@ -85,6 +85,15 @@ def call_terms(context, op, arg):
         for term in parts[1:]:
             if term:
                 context.expression(term)
+        if op == 'GOTO' and len(parts) == 1:
+            label = parts[0].strip().upper()
+            if label not in context.function.labels:
+                # Native SetJumpTo marks an unresolved literal GOTO at load time.
+                raise EraError(
+                    f'Unknown label ${label}',
+                    code='E_FUNCTION',
+                    diagnostic_message=f'指定されたラベル名"${label}"は現在の関数内に存在しません',
+                )
         return 'call_terms_checked_binding_subnames_pending'
     syntax = parse_call(expanded, form, context.infer)
     if form:
@@ -138,8 +147,19 @@ def call_terms(context, op, arg):
 def character_terms(context, op, arg):
     """INT_ANY checks every AST/type before DoInstruction evaluates terms."""
     parts = split_args(arg) if arg.strip() else []
+    if op == 'ADDCOPYCHARA' and parts and not parts[-1]:
+        parts.pop()
     if not parts:
-        raise EraError('引数が設定されていません', code='E_ARGUMENT')
+        message = '引数が設定されていません'
+        raise EraError(message, code='E_ARGUMENT', diagnostic_message=op + '命令:' + message)
+    if op == 'ADDCOPYCHARA':
+        for position, part in enumerate(parts, 1):
+            if not part:
+                raise EraError(f'{op}命令:第{position}引数を認識できません', code='E_ARGUMENT')
+            actual = context.expression(part)
+            if actual not in (None, INT):
+                raise EraError(f'{op}命令:第{position}引数の型が正しくありません', code='E_TYPE')
+        return 'r33_character_integer_terms_checked'
     for part in parts:
         if not part:
             raise EraError('省略できない引数が省略されています', code='E_ARGUMENT')

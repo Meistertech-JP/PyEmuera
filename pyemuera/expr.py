@@ -11,6 +11,28 @@ from .ast_nodes import IncrementNode
 from .text import quoted_end, conditional_end
 
 MASK = (1 << 64) - 1
+INT, STR = 'Int64', 'string'
+_TYPE_NAMES = {INT: '数値型', STR: '文字列型'}
+_STRING_COMPARISONS = frozenset(('==', '!=', '<', '>', '<=', '>='))
+
+
+def binary_result_type(operator, left, right):
+    """Select v24's binary method using resolved operand types."""
+    if left is None or right is None:
+        return None
+    if left == right == INT:
+        return INT
+    if left == right == STR:
+        if operator == '+':
+            return STR
+        if operator in _STRING_COMPARISONS:
+            return INT
+    elif operator == '*':
+        return STR
+    raise EraError(
+        f"{_TYPE_NAMES[left]}と{_TYPE_NAMES[right]}の演算に二項演算子'{operator}'は適用できません",
+        code='E_TYPE',
+    )
 
 
 def i64(value: int) -> int:
@@ -33,7 +55,7 @@ def truncdiv(a: int, b: int) -> int:
     if b == 0:
         raise EraError("Division by zero", code="E_ARITH")
     if a == -(1 << 63) and b == -1:
-        raise EraError("Int64 division overflow", code="E_ARITH")
+        raise EraError("System.OverflowException:算術演算の結果オーバーフローが発生しました。", code="E_ARITH")
     return (-1 if (a < 0) != (b < 0) else 1) * (abs(a) // abs(b))
 
 
@@ -223,12 +245,20 @@ class Parser:
         elif t.kind == 'FORM':
             node = ('form', t.value)
         elif t.kind in ('+', '-', '!', '~'):
-            node = ('unary', t.kind, self.expression(80, allow_index))
+            operand = self.expression(80, allow_index)
+            if operand[0] == 'lit' and isinstance(operand[1], str):
+                raise EraError(f"文字列型に単項演算子'{t.kind}'は適用できません", code='E_TYPE')
+            node = ('unary', t.kind, operand)
         elif t.kind in ('++', '--'):
-            target = self.expression(90, allow_index)
+            target = self.expression(90, allow_index, False)
+            if self.tok.kind in ('++', '--'):
+                raise EraError(
+                    'インクリメント・デクリメントを前置・後置両方同時に使うことはできません',
+                    code='E_REFERENCE',
+                )
             if target[0] != 'var':
                 raise EraError(
-                    'Increment requires an integer variable', code='E_REFERENCE'
+                    '変数以外をインクリメントすることはできません', code='E_REFERENCE'
                 )
             node = ('inc', target, 1 if t.kind == '++' else -1, False)
         elif t.kind == '(':
@@ -238,16 +268,12 @@ class Parser:
             if self.tok.kind == '(':
                 self.take('(')
                 args = []
-                if self.tok.kind != ')':
-                    while True:
-                        args.append(
-                            ('missing',)
-                            if self.tok.kind in (',', ')')
-                            else self.expression()
-                        )
-                        if self.tok.kind != ',':
-                            break
-                        self.take(',')
+                # ReduceArguments tests for ')' before reading the next term.
+                while self.tok.kind != ')':
+                    args.append(('missing',) if self.tok.kind == ',' else self.expression())
+                    if self.tok.kind != ',':
+                        break
+                    self.take(',')
                 self.take(')')
                 node = ('call', t.value, tuple(args))
             else:
@@ -271,20 +297,32 @@ class Parser:
         if allow_postfix and self.tok.kind in ('++', '--') and minimum <= 90:
             if node[0] != 'var':
                 raise EraError(
-                    'Increment requires an integer variable', code='E_REFERENCE'
+                    '変数以外をインクリメントすることはできません', code='E_REFERENCE'
                 )
             op = self.take().kind
             node = ('inc', node, 1 if op == '++' else -1, True)
+            if self.tok.kind in ('++', '--'):
+                raise EraError('後置の単項演算子が複数存在しています', code='E_SYNTAX')
         while self.tok.kind in BP and BP[self.tok.kind] >= minimum:
             op = self.take().kind
             priority = BP[op]
             if op == '?':
                 yes = self.expression()
+                if self.tok.kind == 'EOF':
+                    raise EraError("'?'と'#'の数が正しく対応していません", code='E_SYNTAX')
                 self.take('#')
                 no = self.expression(priority)
+                if (node[0] == 'lit' and isinstance(node[1], str)) or (
+                    yes[0] == no[0] == 'lit' and type(yes[1]) is not type(no[1])
+                ):
+                    raise EraError('三項演算子の使用法が不正です', code='E_TYPE')
                 node = ('ternary', node, yes, no)
             else:
-                node = ('binary', op, node, self.expression(priority + 1))
+                right = self.expression(priority + 1)
+                if node[0] == right[0] == 'lit':
+                    binary_result_type(op, STR if isinstance(node[1], str) else INT,
+                                       STR if isinstance(right[1], str) else INT)
+                node = ('binary', op, node, right)
         return node
 
 
@@ -292,6 +330,8 @@ class Parser:
 def parse(text: str):
     p = Parser(text.strip())
     ast = p.expression()
+    if p.tok.kind == '#':
+        raise EraError("対応する'?'のない'#'です", code='E_SYNTAX')
     p.take('EOF')
     return ast
 
@@ -322,6 +362,18 @@ def parse_case_condition(text: str):
     return ('value', left)
 
 
+def ordinal_units(value: str) -> bytes:
+    """Big-endian UTF-16 preserves StringComparison.Ordinal unit order."""
+    return value.encode("utf-16-be", errors="surrogatepass")
+
+
+def case_range_le(left, right):
+    # CaseExpression.GetBool uses inclusive ordinal bounds for CASE ... TO.
+    if isinstance(left, str) and isinstance(right, str):
+        return ordinal_units(left) <= ordinal_units(right)
+    return apply_binary('<=', left, right)
+
+
 def apply_binary(op: str, a, b):
     # Custom operators, operand subclasses and replaced integer helpers
     # retain the complete original dispatch and its live helper lookups.
@@ -336,6 +388,11 @@ def apply_binary(op: str, a, b):
     if op in ('==', '!=', '<', '>', '<=', '>='):
         if type(a) is not type(b):
             raise EraError("Cannot compare a string and an integer", code="E_TYPE")
+        if isinstance(a, str):
+            a, b = ordinal_units(a), ordinal_units(b)
+            if op in ('>=', '<='):
+                # v24 GreaterEqualStrStr and LessEqualStrStr both test c < 0.
+                return int(a < b)
         if op == '==':
             return int(a == b)
         if op == '!=':
@@ -348,13 +405,21 @@ def apply_binary(op: str, a, b):
             return int(a <= b)
         return int(a >= b)
     if op == '+' and isinstance(a, str) and isinstance(b, str):
-        if len(a) + len(b) > 10_000_000:
-            raise EraError("String size limit", code="E_LIMIT")
+        # v24 PlusStrStr concatenates directly without an ERB size check.
         return a + b
-    if op == '*' and isinstance(a, str) and isinstance(b, int):
-        if b < 0 or len(a) * b > 10_000_000:
-            raise EraError("Invalid string repetition", code="E_LIMIT")
-        return a * b
+    if op == '*' and (
+        (isinstance(a, str) and isinstance(b, int))
+        or (isinstance(a, int) and isinstance(b, str))
+    ):
+        text, count = (a, b) if isinstance(a, str) else (b, a)
+        # OperatorMethod.MultStrInt checks the count even for an empty string.
+        if count < 0:
+            raise EraError(f"文字列に負の値({count})を乗算しようとしました", code="E_LIMIT")
+        if count >= 10_000:
+            raise EraError(f"文字列に10000以上の値({count})を乗算しようとしました", code="E_LIMIT")
+        if len(text) * count > 10_000_000:
+            raise EraError("String size limit", code="E_LIMIT")
+        return text * count
     a, b = integer(a), integer(b)
     if op == '+':
         return i64(a + b)
@@ -389,6 +454,42 @@ def apply_binary(op: str, a, b):
     raise EraError(f"Unknown operator {op}")
 
 
+def check_increment_target(variable, delta, postfix, *, statement=False):
+    """v24 OperatorMethod and SP_SET check the descriptor before reading an index."""
+    if variable.readonly:
+        message = (
+            '代入文の左辺に変更できない変数を指定することはできません'
+            if statement else '変更できない変数をインクリメントすることはできません'
+        )
+        raise EraError(message, code='E_READONLY')
+    if variable.string:
+        if statement:
+            raise EraError('代入式に使用できない演算子が使われました', code='E_TYPE')
+        placement = '後置単項' if postfix else '単項'
+        operator = '++' if delta == 1 else '--'
+        raise EraError(f"文字列型に{placement}演算子'{operator}'は適用できません", code='E_TYPE')
+
+
+@lru_cache(maxsize=4096)
+def indexed_variable_terms(node):
+    """Collect the syntax of possible partial multidimensional references."""
+    kind = node[0]
+    if kind == 'var':
+        name, children = node[1:]
+        here = ((name, len(children)),) if 0 < len(children) < 3 else ()
+    else:
+        here = ()
+        if kind in ('unary', 'inc'):
+            children = (node[2] if kind == 'unary' else node[1],)
+        elif kind in ('binary', 'ternary'):
+            children = node[2:] if kind == 'binary' else node[1:]
+        elif kind == 'call':
+            children = node[2]
+        else:
+            return ()
+    return here + tuple(term for child in children for term in indexed_variable_terms(child))
+
+
 def evaluate(node, vm):
     kind = node[0]
     if kind == 'lit':
@@ -406,6 +507,7 @@ def evaluate(node, vm):
             )
         increment: IncrementNode = node
         _, target, delta, postfix = increment
+        check_increment_target(vm.lookup(target[1]), delta, postfix)
         ref = vm.ref_node(target)
         old = integer(ref.get())
         new = i64(old + delta)

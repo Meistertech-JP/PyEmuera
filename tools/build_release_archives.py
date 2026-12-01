@@ -15,7 +15,7 @@ import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '3.0.0'
+VERSION = '3.1.0'
 STAMP = (2026, 10, 28, 0, 0, 0)
 
 
@@ -110,7 +110,13 @@ def runtime_files(source):
         elif name.startswith('examples/smoke/') and name != 'examples/smoke/README_ja.txt':
             out['sample/' + name[len('examples/smoke/'):]] = raw
         elif name.startswith('examples/zorkerb/'):
-            out['ZORKERB/' + name[len('examples/zorkerb/'):]] = raw
+            relative = name[len('examples/zorkerb/'):]
+            # Keep the game's relative documentation links together.
+            if (relative.startswith(('ZORKERB-I/', 'ZORKERB-II/'))
+                    and not relative.endswith('.md')) or relative in ('ZORKERB-I.bat', 'ZORKERB-II.bat'):
+                out[relative] = raw
+            else:
+                out['zorkerb/' + relative] = raw
     return out
 
 
@@ -122,6 +128,11 @@ def main():
     if ROOT == out or ROOT in out.parents or out.exists():
         raise ValueError('Output must be a new directory outside the source tree')
     inputs = path_inventory()
+    groups = json.loads(inputs['dev/SURVEY_REGRESSION_IMPORT.json'])['groups']
+    for group in groups.values():
+        path = group['manifest']
+        if path not in inputs or sha(inputs[path]) != group['manifest_sha256']:
+            raise ValueError('Missing or changed survey regression manifest: ' + path)
     pyz_data = inputs.get('PyEmuera.pyz')
     if pyz_data is None:
         raise FileNotFoundError('Build PyEmuera.pyz before packaging')
@@ -142,9 +153,11 @@ def main():
                 if z.read(entry) != raw:
                     raise ValueError('ZIP member mismatch: ' + entry)
         reports[name] = {'sha256': sha(p.read_bytes()), 'bytes': p.stat().st_size, 'members': len(entries)}
-    (out / f'PyEmuera-{VERSION}.pyz').write_bytes(pyz_data)
-    reports[f'PyEmuera-{VERSION}.pyz'] = {'sha256': sha(pyz_data), 'bytes': len(pyz_data), 'members': None}
-    (out / 'SHA256-public.txt').write_text(''.join(f'{item["sha256"]}  {name}\n' for name, item in sorted(reports.items())), encoding='ascii')
+    (out / 'PyEmuera.pyz').write_bytes(pyz_data)
+    reports['PyEmuera.pyz'] = {'sha256': sha(pyz_data), 'bytes': len(pyz_data), 'members': None}
+    (out / 'SHA256SUMS.txt').write_bytes(
+        ''.join(f'{item["sha256"]}  {name}\n' for name, item in sorted(reports.items())).encode('ascii')
+    )
     (out / 'BUILD_REPORT.json').write_text(json.dumps({'version': VERSION, 'python': sys.version, 'archives': reports}, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(reports, indent=2))
 

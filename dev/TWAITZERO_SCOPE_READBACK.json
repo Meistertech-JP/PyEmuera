@@ -1,0 +1,92 @@
+{
+  "cases": {
+    "TWAITZERO01": {
+      "survey_commit": "9b1b135934077e784c4f879835e6e226d7271e8d",
+      "survey_path": "evidence/twaitzero-observation-20261117/manifest.json",
+      "survey_manifest_sha256": "010701eecf0df8e396441b43368bb01ee6fa47752653d335fd5be35a4c436acc",
+      "engine_pyz_sha256": "e15fbea7c1afb0502d8d49278667c23aa593c4387002702b8b9b57ed7843c729",
+      "files": [
+        {
+          "root": "bundle",
+          "path": "README.ja.md",
+          "size": 2899,
+          "sha256": "cfa2dcdc8f5b4535db9cf7d8c965e4d2cbf5659b059251e9b2695461c030db19"
+        },
+        {
+          "root": "bundle",
+          "path": "README.md",
+          "size": 2498,
+          "sha256": "da758b3c5598661d532ebc9ff85c7103ceee7a61c4f4d2b89c697fa1da631bbd"
+        },
+        {
+          "root": "bundle",
+          "path": "fixture/ERB/TWAITZERO01.ERB",
+          "size": 125,
+          "sha256": "145cbe73a5bfab8ca529bf8e803df8263a8e42ae15263c202fdd09b8939615fb"
+        },
+        {
+          "root": "bundle",
+          "path": "fixture/emuera.config",
+          "size": 2164,
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "root": "bundle",
+          "path": "fixture/inputs.txt",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "root": "bundle",
+          "path": "licenses/Emuera1824-v24-license-original.txt",
+          "size": 1266,
+          "sha256": "ce1134568e4a9fd56d4831c37dceb82050009e90349394f3f05a03a668500a06"
+        },
+        {
+          "root": "bundle",
+          "path": "licenses/PyEmuera-3.0.0-LICENSE.txt",
+          "size": 1078,
+          "sha256": "b33bbcc5a0d1ace88bfb1d3f9443337ce4b1030a68396430c53b1563203d63f0"
+        },
+        {
+          "root": "bundle",
+          "path": "licenses/PyEmuera-3.0.0-THIRD-PARTY-NOTICES.md",
+          "size": 5848,
+          "sha256": "cdb1dfe80b9ffe1defc575c280ac8bd2b82d44f6c81ad50a10671f0dbf284edb"
+        },
+        {
+          "root": "bundle",
+          "path": "raw/native-after-input-crop.png",
+          "size": 603,
+          "sha256": "ff93b2bd671e60aa46e1f726412578c334df43d743f08afc58d2d17bb354e6d6"
+        },
+        {
+          "root": "bundle",
+          "path": "raw/pyemuera-stderr.bin",
+          "size": 147,
+          "sha256": "df032bf575d91fed268a7e56b205a84e54ba0ec6b2602d24a8053ecdc01eac05"
+        },
+        {
+          "root": "bundle",
+          "path": "raw/pyemuera-stdout.bin",
+          "size": 35,
+          "sha256": "6d279949d790cfa12126f765a77ea705998b53ee015c341f19f87edfe372870c"
+        }
+      ],
+      "command_flags": [
+        ".",
+        "--debug",
+        "--wait",
+        "--inputs",
+        "inputs.txt"
+      ],
+      "native_observation": "At the three-second post-Enter observation, BEFORE_TWAIT_ZERO was visible and AFTER_TWAIT_ZERO was absent.",
+      "native_exit": "unobserved",
+      "cli_exit": 1,
+      "cli_stdout_sha256": "6d279949d790cfa12126f765a77ea705998b53ee015c341f19f87edfe372870c",
+      "cli_stderr_sha256": "df032bf575d91fed268a7e56b205a84e54ba0ec6b2602d24a8053ecdc01eac05",
+      "cli_diagnostic": "ERB/TWAITZERO01.ERB:3: E_UNSUPPORTED: TWAIT with nonpositive time and input disabled would wait forever",
+      "scope": "One bounded observation of TWAIT 0,1. Input consumption and exact native wait phase are unconfirmed. The ordinary CLI returns E_UNSUPPORTED at this nonpositive-timer void wait."
+    }
+  }
+}

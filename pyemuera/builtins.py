@@ -4,6 +4,7 @@ from __future__ import annotations
 import datetime
 import html
 import math
+import os
 import re
 import unicodedata
 from .data import Ref
@@ -15,6 +16,9 @@ from .registry import FUNCTION_SPECS
 from . import compat1824
 
 NAMES = frozenset(FUNCTION_SPECS)
+GUI_ONLY = frozenset(
+    name for name, spec in FUNCTION_SPECS.items() if spec['handler'] == 'unsupported_gui'
+)
 ARITY = {
     name: (spec['min_args'], spec['max_args']) for name, spec in FUNCTION_SPECS.items()
 }
@@ -108,6 +112,12 @@ def call(vm, name, nodes):
         from .html1824 import function
 
         return function(vm, name, nodes)
+    if FUNCTION_SPECS[name]['handler'] == 'unsupported_gui':
+        from .platform1824 import graphics_boundary
+
+        from .expression_arguments import restructure_runtime
+
+        return graphics_boundary(vm, name, restructure_runtime(vm, nodes, name))
     if FUNCTION_SPECS[name]['handler'] == 'platform':
         from .platform1824 import function
 
@@ -120,8 +130,78 @@ def call(vm, name, nodes):
         from .resources1824 import function
 
         return function(vm, name, nodes)
+    if name in ('FINDCHARA', 'FINDLASTCHARA'):
+        return compat1824.find_character(vm, name, nodes)
+    return call_value_method(vm, name, nodes)
+
+
+def call_value_method(vm, name, nodes):
+    """Evaluate operands and dispatch a value method whose signature was checked."""
+    if name == 'VARSIZE':
+        return _varsize(vm, nodes)
+    if name in {'MATCH', 'CMATCH'}:
+        return _call_match_method(vm, name, nodes)
     values = _evaluate_arguments(vm, name, nodes)
     return _call_with_values(vm, name, values)
+
+
+def _varsize(vm, nodes):
+    # VarsizeMethod.GetIntValue resolves the name before reading the axis.
+    # Its unknown-name diagnostic also evaluates the name expression again.
+    name = _string(evaluate(nodes[0], vm))
+    try:
+        var = vm.lookup(name.upper())
+    except EraError as exc:
+        if exc.code != 'E_VARIABLE':
+            raise
+        reported = _string(evaluate(nodes[0], vm))
+        raise EraError(
+            exc.message, code=exc.code,
+            diagnostic_message=f'VARSIZEの1番目の引数("{reported}")が変数名ではありません',
+        ) from exc
+    reference = isinstance(var, Ref)
+    if reference:
+        var = var.variable
+    axis = 0
+    if len(nodes) == 2 and nodes[1][0] != 'missing':
+        axis = integer(evaluate(nodes[1], vm))
+    from .variable_sizes import varsize_length
+
+    return varsize_length(name.upper(), var, axis, reference=reference)
+
+
+def _call_match_method(vm, name, nodes):
+    """Keep MatchMethod's bound, reference, validation, target evaluation order."""
+    from .reference_functions import validate_match_range, function
+
+    start = (
+        integer(evaluate(nodes[2], vm))
+        if len(nodes) > 2 and nodes[2][0] != 'missing'
+        else 0
+    )
+    if len(nodes) > 3 and nodes[3][0] != 'missing':
+        end = integer(evaluate(nodes[3], vm))
+    elif name == 'CMATCH':
+        # MatchMethod captures CHARANUM after evaluating start and before
+        # resolving the character-variable reference.
+        end = vm.data.character_count
+    else:
+        # GetLength is descriptor metadata; resolving the reference here would
+        # evaluate its indices too early.
+        variable = vm.lookup(nodes[0][1])
+        end = variable.dims[-1] if variable.dims else 1
+
+    reference = vm.ref_node(
+        nodes[0], allow_character_descriptor=(name == 'CMATCH')
+    )
+    validate_match_range(vm, name, reference, start, end)
+    target = evaluate(nodes[1], vm)
+    return function(
+        vm,
+        name,
+        [reference, target, start, end],
+        match_range_validated=True,
+    )
 
 
 def _evaluate_arguments(vm, name, nodes):
@@ -133,14 +213,20 @@ def _evaluate_arguments(vm, name, nodes):
     their source resolves the fixed descriptor afterwards. This phase stays
     outside the value-handler exception translation boundary.
     """
+    if name == 'GETCHARA' and len(nodes) > 1:
+        number = evaluate(nodes[0], vm)
+        # GetcharaMethod reads the SP flag only when compatibility mode is on.
+        if vm.data.use_sp and nodes[1][0] != 'missing':
+            return [number, evaluate(nodes[1], vm)]
+        return [number]
     if name in REF_FIRST:
         if not nodes:
             raise EraError(f'{name} needs a reference', code='E_ARGUMENT')
-        from .reference_functions import CHARACTER_FUNCTIONS
+        from .reference_functions import CHARACTER_FUNCTIONS, RANGE_FUNCTIONS
         from .expression_arguments import ARRAY_METHODS
 
-        if name in ARRAY_METHODS:
-            # These methods read bounds/delimiter before GetFixedVariableTerm.
+        if name in ARRAY_METHODS or name in RANGE_FUNCTIONS:
+            # These methods read their scalar arguments before GetFixedVariableTerm.
             # Descriptor syntax/type was checked without evaluating its index.
             values = [evaluate(node, vm) for node in nodes[1:]]
             reference = vm.ref_node(
@@ -164,9 +250,16 @@ def _call_with_values(vm, name, a):
     Remaining legacy branches stay in place until their contracts are moved.
     """
     if name == 'CHKFONT':
-        _string(a[0])
+        font = _string(a[0])
+        if os.name == 'nt':
+            from .windows_fonts import installed_family_names
+
+            try:
+                return int(font in installed_family_names())
+            except OSError as exc:
+                raise EraError('CHKFONT could not read Windows font families', code='E_PLATFORM') from exc
         vm.console.warning(
-            'font-query', 'CLI cannot select game fonts; CHKFONT returns 0.'
+            'font-query', 'Windows font-family queries are unavailable on this platform; CHKFONT returns 0.'
         )
         return 0
     if name == 'SAVENOS':
@@ -204,7 +297,9 @@ def _call_with_values(vm, name, a):
             )
             if hi <= lo:
                 raise EraError(
-                    'RAND upper bound must exceed lower bound', code='E_ARGUMENT'
+                    'RAND upper bound must exceed lower bound', code='E_ARGUMENT',
+                    diagnostic_message=(f'RANDの最大値に0以下の値({hi})が指定されました' if lo == 0
+                                        else f'RANDの最大値に最小値以下の値({hi})が指定されました'),
                 )
             return vm.rng.randrange(lo, hi)
         if name == 'ISNUMERIC':
@@ -252,9 +347,9 @@ def _call_with_values(vm, name, a):
             start = integer(a[2]) if len(a) > 2 else 0
             if name == 'STRFINDU':
                 return s.find(part, max(0, start))
-            prefix = legacy_substring(s, 0, start)
-            idx = s.find(part, len(prefix))
-            return -1 if idx < 0 else display_width(s[:idx])
+            from .substring_utf16 import find_legacy
+
+            return find_legacy(s, part, start)
         if name == 'CHARATU':
             return _string(a[0])[integer(a[1]) : integer(a[1]) + 1]
         if name == 'STRCOUNT':
@@ -277,7 +372,21 @@ def _call_with_values(vm, name, a):
             idx = integer(a[1]) if len(a) > 1 else 0
             return ord(s[idx]) if 0 <= idx < len(s) else 0
         if name == 'STRFORM':
-            return vm.format(_string(a[0]))
+            template = _string(a[0])
+            try:
+                return vm.format(template)
+            except EraError as exc:
+                from .diagnostic_format import reference_message
+
+                inner = exc.diagnostic_message
+                if inner is None:
+                    inner = reference_message(exc.message, exc.code)
+                wrapped = EraError(
+                    exc.message, exc.location, exc.code,
+                    diagnostic_message=f'STRFORM関数:文字列"{template}"の展開エラー:{inner}',
+                )
+                wrapped.era_stack = list(exc.era_stack)
+                raise wrapped from exc
         if name in ('GROUPMATCH', 'NOSAMES', 'ALLSAMES'):
             if not a or a[0] is None or any(type(x) != type(a[0]) for x in a):
                 raise EraError(
@@ -292,14 +401,6 @@ def _call_with_values(vm, name, a):
                     else int(len(set(a)) <= 1)
                 )
             )
-        if name == 'VARSIZE':
-            var = vm.lookup(_string(a[0]).upper())
-            if isinstance(var, Ref):
-                var = var.variable
-            axis = integer(a[1]) if len(a) > 1 and a[1] is not None else 0
-            if axis < 0 or axis >= len(var.dims or (1,)):
-                raise EraError('VARSIZE axis outside rank', code='E_INDEX')
-            return var.dims[axis] if var.dims else 1
         if name == 'GETNUM':
             try:
                 return vm.data.index_of(_string(a[0]), _string(a[1]))
@@ -350,6 +451,15 @@ def describe_value_binding(name):
     spec = FUNCTION_SPECS.get(name)
     if spec is None:
         return None
+    if spec['handler'] == 'unsupported_gui':
+        return {
+            'implementation_owner': 'pyemuera.platform1824.graphics_boundary',
+            'value_implementation_owner': None,
+            'declared_handler': 'unsupported_gui',
+            'public_AST_route': 'validate arguments and run pre-lookup operations before the GUI boundary',
+            'value_adapter_delegate': None,
+            'same_as_public_route': False,
+        }
     from .runtime_queries import NAMES as QUERY_NAMES
 
     if name in {'ISSKIP', 'MESSKIP', 'MOUSESKIP', 'GETNUM'}:
@@ -409,6 +519,9 @@ def describe_value_binding(name):
     )
     if name in {'ISSKIP', 'MESSKIP', 'MOUSESKIP', 'GETNUM'}:
         public_owner = 'pyemuera.builtins.call'
+    elif name in ('FINDCHARA', 'FINDLASTCHARA'):
+        public_owner = 'pyemuera.compat1824.find_character'
+        public = 'pyemuera.builtins.call -> ' + public_owner
     return {
         'implementation_owner': public_owner,
         'value_implementation_owner': value_owner,

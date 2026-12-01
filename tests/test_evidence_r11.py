@@ -1,4 +1,5 @@
 import unittest,json,math
+from hashlib import sha256
 from pathlib import Path
 from unittest.mock import patch
 from test_evidence_r7 import FixtureR7
@@ -45,7 +46,19 @@ class PowerPathsR11(FixtureR7):
     def test_sqrt_unchanged(self):
         vm=self.vm0();self.assertEqual(vm.eval('SQRT(9)'),3)
         with self.assertRaises(EraError) as e:vm.eval('SQRT(-1)')
-        self.assertEqual(e.exception.message,'Math domain/overflow')
+        message = 'SQRT関数の引数に負の値が指定されました'
+        self.assertEqual((e.exception.code, e.exception.message), ('E_ARITH', message))
+        fixture = Path(__file__).parent / 'fixtures/survey-sqrt-negative/MAIN.ERB'
+        saved_case, = json.loads(fixture.with_name('manifest.json').read_bytes())['cases']
+        erb = fixture.read_bytes()
+        self.assertEqual(sha256(erb).hexdigest(), saved_case['fixture_sha256'])
+        vm = self.vm(erb.decode('utf-8-sig'))
+        with self.assertRaises(EraError) as reached:
+            vm.run()
+        fault = reached.exception
+        self.assertEqual((fault.code, fault.message, fault.location.line), ('E_ARITH', message, 6))
+        self.assertEqual(self.out.getvalue().splitlines(),
+                         ['Now Loading...', 'BEFORE_SQRT', 'SQRT_HELPER_EVAL'])
     def test_nan_diagnostic_branch_only(self):
         # Injected branch coverage; integer inputs do not prove reachable NaN.
         with patch('pyemuera.numeric_instructions.math.pow',return_value=math.nan):
@@ -94,7 +107,7 @@ class ArgumentDiagnosticsR11(FixtureR7):
 class Run10MismatchComparatorR11(unittest.TestCase):
     def check(self,cid):
         root=Path(__file__).resolve().parents[1];d=root/'verification/evidence/run10_received'/cid
-        raw=(d/'reference-output.txt').read_bytes();ref=raw.decode('utf-16') if raw[:2] in (b'\xff\xfe',b'\xfe\xff') else raw.decode('utf-8-sig');py=json.loads((d/'py-session.json').read_text())['error'];axes=error_axes(ref,py);axes.update(error_stack_axes(ref,py));self.assertEqual(axes['error_text_status'],'mismatch_open');self.assertEqual(outcome_comparison('script_error','script_error',capture_status='capture_incomplete',**axes)['status'],'mismatch_open')
+        raw=(d/'reference-output.txt').read_bytes();ref=raw.decode('utf-16') if raw[:2] in (b'\xff\xfe',b'\xfe\xff') else raw.decode('utf-8-sig');py=json.loads((d/'py-session.json').read_bytes())['error'];axes=error_axes(ref,py);axes.update(error_stack_axes(ref,py));self.assertEqual(axes['error_text_status'],'mismatch_open');self.assertEqual(outcome_comparison('script_error','script_error',capture_status='capture_incomplete',**axes)['status'],'mismatch_open')
     def test_power_2pow63_detected(self):self.check('power-format-method-2pow63')
     def test_power_10pow19_detected(self):self.check('power-format-method-10pow19')
     def test_arity_detected(self):self.check('registry-arity-error')

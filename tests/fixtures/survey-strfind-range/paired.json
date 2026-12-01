@@ -1,0 +1,146 @@
+[
+  {
+    "case": "FNEG",
+    "engine": "public",
+    "fixture_sha256": "33631b2ba79e4694913ff98fcfd55f47d5ecc3eef4edd83269639c2d4f98b995",
+    "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "native_sha256": "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b",
+    "exit": 0,
+    "matches_native": false,
+    "native": [
+      "Now Loading...",
+      "VALUE=0",
+      "AFTER"
+    ],
+    "actual": [
+      "Now Loading...",
+      "VALUE=-1",
+      "AFTER"
+    ]
+  },
+  {
+    "case": "FNEG",
+    "engine": "candidate",
+    "fixture_sha256": "33631b2ba79e4694913ff98fcfd55f47d5ecc3eef4edd83269639c2d4f98b995",
+    "pyz_sha256": "8b9e19ac552d7bcc62a396da8cc953a442c730056976b11eb508bc88ffa397f2",
+    "native_sha256": "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b",
+    "exit": 0,
+    "matches_native": true,
+    "native": [
+      "Now Loading...",
+      "VALUE=0",
+      "AFTER"
+    ],
+    "actual": [
+      "Now Loading...",
+      "VALUE=0",
+      "AFTER"
+    ]
+  },
+  {
+    "case": "FOVER",
+    "engine": "public",
+    "fixture_sha256": "6fc21ff0f6561c36dad9cc19b15f35fd91c79d0b3750fddbbcd648dfde3d9f37",
+    "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "native_sha256": "e79f12eb21089722764fb67c0d9c18928254b099624d75cd4ab9146fb2c547db",
+    "exit": 0,
+    "matches_native": true,
+    "native": [
+      "Now Loading...",
+      "VALUE=-1",
+      "AFTER"
+    ],
+    "actual": [
+      "Now Loading...",
+      "VALUE=-1",
+      "AFTER"
+    ]
+  },
+  {
+    "case": "FOVER",
+    "engine": "candidate",
+    "fixture_sha256": "6fc21ff0f6561c36dad9cc19b15f35fd91c79d0b3750fddbbcd648dfde3d9f37",
+    "pyz_sha256": "8b9e19ac552d7bcc62a396da8cc953a442c730056976b11eb508bc88ffa397f2",
+    "native_sha256": "e79f12eb21089722764fb67c0d9c18928254b099624d75cd4ab9146fb2c547db",
+    "exit": 0,
+    "matches_native": true,
+    "native": [
+      "Now Loading...",
+      "VALUE=-1",
+      "AFTER"
+    ],
+    "actual": [
+      "Now Loading...",
+      "VALUE=-1",
+      "AFTER"
+    ]
+  },
+  {
+    "case": "UNEG",
+    "engine": "public",
+    "fixture_sha256": "9e94e5dd92142a901c8845d51229643f687845d7598403f7832552f4c6150e55",
+    "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "native_sha256": "e79f12eb21089722764fb67c0d9c18928254b099624d75cd4ab9146fb2c547db",
+    "exit": 1,
+    "matches_native": false,
+    "native": [
+      "Now Loading...",
+      "VALUE=-1",
+      "AFTER"
+    ],
+    "actual": null
+  },
+  {
+    "case": "UNEG",
+    "engine": "candidate",
+    "fixture_sha256": "9e94e5dd92142a901c8845d51229643f687845d7598403f7832552f4c6150e55",
+    "pyz_sha256": "8b9e19ac552d7bcc62a396da8cc953a442c730056976b11eb508bc88ffa397f2",
+    "native_sha256": "e79f12eb21089722764fb67c0d9c18928254b099624d75cd4ab9146fb2c547db",
+    "exit": 0,
+    "matches_native": true,
+    "native": [
+      "Now Loading...",
+      "VALUE=-1",
+      "AFTER"
+    ],
+    "actual": [
+      "Now Loading...",
+      "VALUE=-1",
+      "AFTER"
+    ]
+  },
+  {
+    "case": "UOVER",
+    "engine": "public",
+    "fixture_sha256": "5c107bbc38cf387c3221ee2313d8736eda8ae0c1f63bd688d7e55c6f2a550cc2",
+    "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "native_sha256": "e79f12eb21089722764fb67c0d9c18928254b099624d75cd4ab9146fb2c547db",
+    "exit": 1,
+    "matches_native": false,
+    "native": [
+      "Now Loading...",
+      "VALUE=-1",
+      "AFTER"
+    ],
+    "actual": null
+  },
+  {
+    "case": "UOVER",
+    "engine": "candidate",
+    "fixture_sha256": "5c107bbc38cf387c3221ee2313d8736eda8ae0c1f63bd688d7e55c6f2a550cc2",
+    "pyz_sha256": "8b9e19ac552d7bcc62a396da8cc953a442c730056976b11eb508bc88ffa397f2",
+    "native_sha256": "e79f12eb21089722764fb67c0d9c18928254b099624d75cd4ab9146fb2c547db",
+    "exit": 0,
+    "matches_native": true,
+    "native": [
+      "Now Loading...",
+      "VALUE=-1",
+      "AFTER"
+    ],
+    "actual": [
+      "Now Loading...",
+      "VALUE=-1",
+      "AFTER"
+    ]
+  }
+]

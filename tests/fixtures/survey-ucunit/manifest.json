@@ -1,0 +1,646 @@
+{
+  "schema": "survey-ucunit-replay.v1",
+  "base_commit": "d028364f9a34e4a4f05a17efead7b5da83fa6b94",
+  "target_case_count": 16,
+  "target_case_ids": [
+    "UCUNIT_20261116_CHARATU_INDEX_FAULT_EMPTY_CMD_INDEX_FAULT",
+    "UCUNIT_20261116_CHARATU_INDEX_FAULT_EMPTY_EXPR_INDEX_FAULT",
+    "UCUNIT_20261116_CHARATU_INDEX_FAULT_PAIR_CMD_INDEX_FAULT",
+    "UCUNIT_20261116_CHARATU_INDEX_FAULT_PAIR_EXPR_INDEX_FAULT",
+    "UCUNIT_20261116_CHARATU_UNITS_CMD_PAIR0",
+    "UCUNIT_20261116_CHARATU_UNITS_CMD_PAIR1",
+    "UCUNIT_20261116_CHARATU_UNITS_EXPR_PAIR0",
+    "UCUNIT_20261116_CHARATU_UNITS_EXPR_PAIR1",
+    "UCUNIT_20261116_UNICODEBYTE_EMPTY_CMD_EMPTY",
+    "UCUNIT_20261116_UNICODEBYTE_EMPTY_EXPR_EMPTY",
+    "UCUNIT_20261116_UNICODE_D800_CMD_D800",
+    "UCUNIT_20261116_UNICODE_D800_EXPR_D800",
+    "UCUNIT_REUSE_20261116_UNICODE_CMD_13",
+    "UCUNIT_REUSE_20261116_UNICODE_CMD_65536",
+    "UCUNIT_REUSE_20261116_UNICODE_EXPR_13",
+    "UCUNIT_REUSE_20261116_UNICODE_EXPR_65536"
+  ],
+  "fixtures": [
+    {
+      "key": "CHARATU_INDEX_FAULT_EMPTY_CMD",
+      "native_path": "evidence/unicode-codeunit-followup-20261116/runs/CHARATU_INDEX_FAULT_EMPTY_CMD/native-01/emuera.log",
+      "native_log_sha256": "f3708164fccbf9a75219747790109876e41ec8f0cc929f5d66d51daba57bdfd9",
+      "inputs": {
+        "ERB/MAIN.ERB": "98a1310b6558be1aea8b1875a47ccad508e2bcb18b06e96a258af087f20132d6",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "case_ids": [
+        "UCUNIT_20261116_CHARATU_INDEX_FAULT_EMPTY_CMD_INDEX_FAULT"
+      ],
+      "native02_sha256": "f3708164fccbf9a75219747790109876e41ec8f0cc929f5d66d51daba57bdfd9"
+    },
+    {
+      "key": "CHARATU_INDEX_FAULT_EMPTY_EXPR",
+      "native_path": "evidence/unicode-codeunit-followup-20261116/runs/CHARATU_INDEX_FAULT_EMPTY_EXPR/native-01/emuera.log",
+      "native_log_sha256": "77dc65df4515393f944f099360c69fff204a050ad033b0fc3dc8e11d40a0f906",
+      "inputs": {
+        "ERB/MAIN.ERB": "64c0b6ca6df9b84a6818f5c3d303f4b6e0f817b612aa95b9afd13140e9cd5369",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "case_ids": [
+        "UCUNIT_20261116_CHARATU_INDEX_FAULT_EMPTY_EXPR_INDEX_FAULT"
+      ],
+      "native02_sha256": "77dc65df4515393f944f099360c69fff204a050ad033b0fc3dc8e11d40a0f906"
+    },
+    {
+      "key": "CHARATU_INDEX_FAULT_PAIR_CMD",
+      "native_path": "evidence/unicode-codeunit-followup-20261116/runs/CHARATU_INDEX_FAULT_PAIR_CMD/native-01/emuera.log",
+      "native_log_sha256": "6104b0a762002f2c5689820e98cac7ebae50dc53b1d1b214544ba3996cc717f6",
+      "inputs": {
+        "ERB/MAIN.ERB": "e2fe0be76ba8e7785982712227cb211596d7f94c90e374c771b667440133ba4e",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "case_ids": [
+        "UCUNIT_20261116_CHARATU_INDEX_FAULT_PAIR_CMD_INDEX_FAULT"
+      ],
+      "native02_sha256": "6104b0a762002f2c5689820e98cac7ebae50dc53b1d1b214544ba3996cc717f6"
+    },
+    {
+      "key": "CHARATU_INDEX_FAULT_PAIR_EXPR",
+      "native_path": "evidence/unicode-codeunit-followup-20261116/runs/CHARATU_INDEX_FAULT_PAIR_EXPR/native-01/emuera.log",
+      "native_log_sha256": "eb155c7708fef6224827eb5f609ab46899e5f4b847d465bbb1137567a1bf5a0e",
+      "inputs": {
+        "ERB/MAIN.ERB": "d46fd590fb72284c1712668c57a6596dc057d81da067db98b3fd147d091c8c42",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "case_ids": [
+        "UCUNIT_20261116_CHARATU_INDEX_FAULT_PAIR_EXPR_INDEX_FAULT"
+      ],
+      "native02_sha256": "eb155c7708fef6224827eb5f609ab46899e5f4b847d465bbb1137567a1bf5a0e"
+    },
+    {
+      "key": "CHARATU_UNITS_CMD",
+      "native_path": "evidence/unicode-codeunit-followup-20261116/runs/CHARATU_UNITS_CMD/native-01/emuera.log",
+      "native_log_sha256": "ff177560b7c4e64b9016f4709071995f466489615bb2574df0aafb5e8dc2ae8e",
+      "inputs": {
+        "ERB/MAIN.ERB": "c60e718037b45a6e689640ff2364cad5639cbc8f84a00f4e06a89658daa140e9",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "case_ids": [
+        "UCUNIT_20261116_CHARATU_UNITS_CMD_PAIR0",
+        "UCUNIT_20261116_CHARATU_UNITS_CMD_PAIR1"
+      ],
+      "native02_sha256": "ff177560b7c4e64b9016f4709071995f466489615bb2574df0aafb5e8dc2ae8e"
+    },
+    {
+      "key": "CHARATU_UNITS_EXPR",
+      "native_path": "evidence/unicode-codeunit-followup-20261116/runs/CHARATU_UNITS_EXPR/native-01/emuera.log",
+      "native_log_sha256": "e6c1f49ce98129d696fb2da5ea6361caf215ba11317451bd5368e68d82f59aef",
+      "inputs": {
+        "ERB/MAIN.ERB": "80e18a9ab7f6a0e7d3c6be96d89671c73908d6b9168d18e5ae18f5f43df40e80",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "case_ids": [
+        "UCUNIT_20261116_CHARATU_UNITS_EXPR_PAIR0",
+        "UCUNIT_20261116_CHARATU_UNITS_EXPR_PAIR1"
+      ],
+      "native02_sha256": "e6c1f49ce98129d696fb2da5ea6361caf215ba11317451bd5368e68d82f59aef"
+    },
+    {
+      "key": "UNICODEBYTE_EMPTY_CMD",
+      "native_path": "evidence/unicode-codeunit-followup-20261116/runs/UNICODEBYTE_EMPTY_CMD/native-01/emuera.log",
+      "native_log_sha256": "8a67e754b2d4997165f65b456f9622ff8de2ed9abfc2d07101c571db49f2a23e",
+      "inputs": {
+        "ERB/MAIN.ERB": "c6ca59d61c5abcbbf32ea1525e10160bb33d54d2eda163dbab8b3aa13026124d",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "case_ids": [
+        "UCUNIT_20261116_UNICODEBYTE_EMPTY_CMD_EMPTY"
+      ],
+      "native02_sha256": "8a67e754b2d4997165f65b456f9622ff8de2ed9abfc2d07101c571db49f2a23e"
+    },
+    {
+      "key": "UNICODEBYTE_EMPTY_EXPR",
+      "native_path": "evidence/unicode-codeunit-followup-20261116/runs/UNICODEBYTE_EMPTY_EXPR/native-01/emuera.log",
+      "native_log_sha256": "cd85a9c464aa4b155c2e88418220b193b76fcdb5295b083678d5f9bf6c66a637",
+      "inputs": {
+        "ERB/MAIN.ERB": "38cf83dcfd88c17651d2b9ead368d18cafab3bebe179d7aac4cedea520b4d05e",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "case_ids": [
+        "UCUNIT_20261116_UNICODEBYTE_EMPTY_EXPR_EMPTY"
+      ],
+      "native02_sha256": "cd85a9c464aa4b155c2e88418220b193b76fcdb5295b083678d5f9bf6c66a637"
+    },
+    {
+      "key": "UNICODE_D800_CMD",
+      "native_path": "evidence/unicode-codeunit-followup-20261116/runs/UNICODE_D800_CMD/native-01/emuera.log",
+      "native_log_sha256": "0fa4bc79191433869675df05313f28d014a12094521597279d5c8257a6698a6a",
+      "inputs": {
+        "ERB/MAIN.ERB": "cc485c6091fb728db4495344c5fe7c97fefb25fb5bd1b802615a4b8db836dbfe",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "case_ids": [
+        "UCUNIT_20261116_UNICODE_D800_CMD_D800"
+      ],
+      "native02_sha256": "0fa4bc79191433869675df05313f28d014a12094521597279d5c8257a6698a6a"
+    },
+    {
+      "key": "UNICODE_D800_EXPR",
+      "native_path": "evidence/unicode-codeunit-followup-20261116/runs/UNICODE_D800_EXPR/native-01/emuera.log",
+      "native_log_sha256": "e125796f88f8b86eeacb9af051d95b5a145afb7d642b68a2443a5bf50e16d2de",
+      "inputs": {
+        "ERB/MAIN.ERB": "f192fbbf27271fc9e37ad8ed5a16ec72ea88f38f48747bbd7719b69bb3da97ba",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "case_ids": [
+        "UCUNIT_20261116_UNICODE_D800_EXPR_D800"
+      ],
+      "native02_sha256": "e125796f88f8b86eeacb9af051d95b5a145afb7d642b68a2443a5bf50e16d2de"
+    },
+    {
+      "key": "UNICODE_METHOD_BOUNDARY_000D_20261114",
+      "native_path": "evidence/unicode-boundaries-10-13-surrogate-range-20261114/UNICODE_METHOD_BOUNDARY_000D_20261114/native-01/emuera.log",
+      "native_log_sha256": "6e4c09f21abc00bba45f20bd080b205f2418191fe565d3f4ff3606e73c2d314b",
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "ee512415f03ab76428e525495f86e11bf57e6080ac3d7c9fb2dabf8f0e5e8f3a",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "case_ids": [
+        "UCUNIT_REUSE_20261116_UNICODE_CMD_13"
+      ],
+      "native02_sha256": "6e4c09f21abc00bba45f20bd080b205f2418191fe565d3f4ff3606e73c2d314b"
+    },
+    {
+      "key": "UNICODE_METHOD_BOUNDARY_10000_20261114",
+      "native_path": "evidence/unicode-boundaries-10-13-surrogate-range-20261114/UNICODE_METHOD_BOUNDARY_10000_20261114/native-01/emuera.log",
+      "native_log_sha256": "2a14f8a7666dc1b9c6c139a8ef13f06250db76d8ca90082cf35e147724217c87",
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "9f48e2ab3809904b8f95123ccaf317b505cf52f1bc7ff029b57585746ce8edf6",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "case_ids": [
+        "UCUNIT_REUSE_20261116_UNICODE_CMD_65536"
+      ],
+      "native02_sha256": "2a14f8a7666dc1b9c6c139a8ef13f06250db76d8ca90082cf35e147724217c87"
+    },
+    {
+      "key": "UNICODE_EXPRESSION_BOUNDARY_000D_20261114",
+      "native_path": "evidence/unicode-boundaries-10-13-surrogate-range-20261114/UNICODE_EXPRESSION_BOUNDARY_000D_20261114/native-01/emuera.log",
+      "native_log_sha256": "f00b453d066846cff7a58064be2e8d8381fe3fab30aa8aa1786379b5627be093",
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "1d5a5f6d621c304ade9be30d257f8a650fc8c623e33580e3aed05a01cdedae16",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "case_ids": [
+        "UCUNIT_REUSE_20261116_UNICODE_EXPR_13"
+      ],
+      "native02_sha256": "f00b453d066846cff7a58064be2e8d8381fe3fab30aa8aa1786379b5627be093"
+    },
+    {
+      "key": "UNICODE_EXPRESSION_BOUNDARY_10000_20261114",
+      "native_path": "evidence/unicode-boundaries-10-13-surrogate-range-20261114/UNICODE_EXPRESSION_BOUNDARY_10000_20261114/native-01/emuera.log",
+      "native_log_sha256": "2a020d4214f85683abc87c7a1e0e94ede8bca4ff8230bb7be0964787367c84d5",
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "be109dfdfe5d4ea4b04e9802a338e9ff8a0dc406deec4b1e62d6513c3832125b",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "case_ids": [
+        "UCUNIT_REUSE_20261116_UNICODE_EXPR_65536"
+      ],
+      "native02_sha256": "2a020d4214f85683abc87c7a1e0e94ede8bca4ff8230bb7be0964787367c84d5"
+    }
+  ],
+  "supporting_cr_readbacks": [
+    {
+      "key": "UNICODE_CR_VALUE_METHOD_20261114",
+      "native_path": "evidence/unicode-cr-value-readback-20261114/UNICODE_CR_VALUE_METHOD_20261114/native-01/emuera.log",
+      "native_log_sha256": "68c20f50b6f765316c5a63a50e775a10310642ab8d850a7c6571b63bec6508ff",
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "209c1a258a8f983807b0ba54f14ba86d443b79cc30eafec553b330b344d83444",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "source_path": "evidence/unicode-cr-value-readback-20261114/UNICODE_CR_VALUE_METHOD_20261114/native-01/ERB/SEARCHBOUND01.ERB",
+      "native02_sha256": "68c20f50b6f765316c5a63a50e775a10310642ab8d850a7c6571b63bec6508ff"
+    },
+    {
+      "key": "UNICODE_CR_VALUE_EXPRESSION_20261114",
+      "native_path": "evidence/unicode-cr-value-readback-20261114/UNICODE_CR_VALUE_EXPRESSION_20261114/native-01/emuera.log",
+      "native_log_sha256": "158608f91b9cb69f4a39cda2b9ea4f0812cfc9d586824fb9f3da71842915bf29",
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "384a95bdcde2a46c2e0f545cb5f1a9997dd44ad587b3c57ef2a6e9b7148d64d3",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "source_path": "evidence/unicode-cr-value-readback-20261114/UNICODE_CR_VALUE_EXPRESSION_20261114/native-01/ERB/SEARCHBOUND01.ERB",
+      "native02_sha256": "158608f91b9cb69f4a39cda2b9ea4f0812cfc9d586824fb9f3da71842915bf29"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "UCUNIT_20261116_CHARATU_INDEX_FAULT_EMPTY_CMD_INDEX_FAULT",
+      "target": "CHARATU",
+      "target_kind": "method_as_command",
+      "form": "CMD",
+      "fixture": "CHARATU_INDEX_FAULT_EMPTY_CMD",
+      "native_path": "evidence/unicode-codeunit-followup-20261116/runs/CHARATU_INDEX_FAULT_EMPTY_CMD/native-01/emuera.log",
+      "native_log_sha256": "f3708164fccbf9a75219747790109876e41ec8f0cc929f5d66d51daba57bdfd9",
+      "historical_verdict": "different_scoped",
+      "native_outcome": "documented_difference",
+      "helper_trace": [
+        "ARG CHARATU_INDEX_FAULT_EMPTY_CMD_INDEX_FAULT SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_INDEX_FAULT_EMPTY_CMD_INDEX_FAULT SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "after": null,
+      "unit_classifiers": null,
+      "native_diagnostic": "Now Loading...\r\nBEGIN CHARATU_INDEX_FAULT_EMPTY_CMD\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nBEFORE CHARATU_INDEX_FAULT_EMPTY_CMD_INDEX_FAULT\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nARG CHARATU_INDEX_FAULT_EMPTY_CMD_INDEX_FAULT SLOT=1 COUNT=1 ORDER=1\r\nARG CHARATU_INDEX_FAULT_EMPTY_CMD_INDEX_FAULT SLOT=2 COUNT=2 ORDER=12\r\nMAIN.ERBの39行目でエラーが発生しました:Emuera1824+v24\r\nC=1/0\r\nエラー内容：0による除算が行なわれました\r\n現在の関数：@ZZUC0X2（MAIN.ERBの34行目）\r\n関数呼び出しスタック：\r\n↑MAIN.ERBの19行目（関数@SYSTEM_TITLE内）\r\n",
+      "native_return_observed": null,
+      "native02_sha256": "f3708164fccbf9a75219747790109876e41ec8f0cc929f5d66d51daba57bdfd9",
+      "native_marker_id": "CHARATU_INDEX_FAULT_EMPTY_CMD_INDEX_FAULT"
+    },
+    {
+      "case_id": "UCUNIT_20261116_CHARATU_INDEX_FAULT_EMPTY_EXPR_INDEX_FAULT",
+      "target": "CHARATU",
+      "target_kind": "expression_function",
+      "form": "EXPR",
+      "fixture": "CHARATU_INDEX_FAULT_EMPTY_EXPR",
+      "native_path": "evidence/unicode-codeunit-followup-20261116/runs/CHARATU_INDEX_FAULT_EMPTY_EXPR/native-01/emuera.log",
+      "native_log_sha256": "77dc65df4515393f944f099360c69fff204a050ad033b0fc3dc8e11d40a0f906",
+      "historical_verdict": "different_scoped",
+      "native_outcome": "documented_difference",
+      "helper_trace": [
+        "ARG CHARATU_INDEX_FAULT_EMPTY_EXPR_INDEX_FAULT SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_INDEX_FAULT_EMPTY_EXPR_INDEX_FAULT SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "after": null,
+      "unit_classifiers": null,
+      "native_diagnostic": "Now Loading...\r\nBEGIN CHARATU_INDEX_FAULT_EMPTY_EXPR\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nBEFORE CHARATU_INDEX_FAULT_EMPTY_EXPR_INDEX_FAULT\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nARG CHARATU_INDEX_FAULT_EMPTY_EXPR_INDEX_FAULT SLOT=1 COUNT=1 ORDER=1\r\nARG CHARATU_INDEX_FAULT_EMPTY_EXPR_INDEX_FAULT SLOT=2 COUNT=2 ORDER=12\r\nMAIN.ERBの38行目でエラーが発生しました:Emuera1824+v24\r\nC=1/0\r\nエラー内容：0による除算が行なわれました\r\n現在の関数：@ZZUC0X2（MAIN.ERBの33行目）\r\n関数呼び出しスタック：\r\n↑MAIN.ERBの19行目（関数@SYSTEM_TITLE内）\r\n",
+      "native_return_observed": null,
+      "native02_sha256": "77dc65df4515393f944f099360c69fff204a050ad033b0fc3dc8e11d40a0f906",
+      "native_marker_id": "CHARATU_INDEX_FAULT_EMPTY_EXPR_INDEX_FAULT"
+    },
+    {
+      "case_id": "UCUNIT_20261116_CHARATU_INDEX_FAULT_PAIR_CMD_INDEX_FAULT",
+      "target": "CHARATU",
+      "target_kind": "method_as_command",
+      "form": "CMD",
+      "fixture": "CHARATU_INDEX_FAULT_PAIR_CMD",
+      "native_path": "evidence/unicode-codeunit-followup-20261116/runs/CHARATU_INDEX_FAULT_PAIR_CMD/native-01/emuera.log",
+      "native_log_sha256": "6104b0a762002f2c5689820e98cac7ebae50dc53b1d1b214544ba3996cc717f6",
+      "historical_verdict": "different_scoped",
+      "native_outcome": "documented_difference",
+      "helper_trace": [
+        "ARG CHARATU_INDEX_FAULT_PAIR_CMD_INDEX_FAULT SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_INDEX_FAULT_PAIR_CMD_INDEX_FAULT SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "after": null,
+      "unit_classifiers": null,
+      "native_diagnostic": "Now Loading...\r\nBEGIN CHARATU_INDEX_FAULT_PAIR_CMD\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nBEFORE CHARATU_INDEX_FAULT_PAIR_CMD_INDEX_FAULT\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nARG CHARATU_INDEX_FAULT_PAIR_CMD_INDEX_FAULT SLOT=1 COUNT=1 ORDER=1\r\nARG CHARATU_INDEX_FAULT_PAIR_CMD_INDEX_FAULT SLOT=2 COUNT=2 ORDER=12\r\nMAIN.ERBの39行目でエラーが発生しました:Emuera1824+v24\r\nC=1/0\r\nエラー内容：0による除算が行なわれました\r\n現在の関数：@ZZUC0X2（MAIN.ERBの34行目）\r\n関数呼び出しスタック：\r\n↑MAIN.ERBの19行目（関数@SYSTEM_TITLE内）\r\n",
+      "native_return_observed": null,
+      "native02_sha256": "6104b0a762002f2c5689820e98cac7ebae50dc53b1d1b214544ba3996cc717f6",
+      "native_marker_id": "CHARATU_INDEX_FAULT_PAIR_CMD_INDEX_FAULT"
+    },
+    {
+      "case_id": "UCUNIT_20261116_CHARATU_INDEX_FAULT_PAIR_EXPR_INDEX_FAULT",
+      "target": "CHARATU",
+      "target_kind": "expression_function",
+      "form": "EXPR",
+      "fixture": "CHARATU_INDEX_FAULT_PAIR_EXPR",
+      "native_path": "evidence/unicode-codeunit-followup-20261116/runs/CHARATU_INDEX_FAULT_PAIR_EXPR/native-01/emuera.log",
+      "native_log_sha256": "eb155c7708fef6224827eb5f609ab46899e5f4b847d465bbb1137567a1bf5a0e",
+      "historical_verdict": "different_scoped",
+      "native_outcome": "documented_difference",
+      "helper_trace": [
+        "ARG CHARATU_INDEX_FAULT_PAIR_EXPR_INDEX_FAULT SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_INDEX_FAULT_PAIR_EXPR_INDEX_FAULT SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "after": null,
+      "unit_classifiers": null,
+      "native_diagnostic": "Now Loading...\r\nBEGIN CHARATU_INDEX_FAULT_PAIR_EXPR\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nBEFORE CHARATU_INDEX_FAULT_PAIR_EXPR_INDEX_FAULT\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nARG CHARATU_INDEX_FAULT_PAIR_EXPR_INDEX_FAULT SLOT=1 COUNT=1 ORDER=1\r\nARG CHARATU_INDEX_FAULT_PAIR_EXPR_INDEX_FAULT SLOT=2 COUNT=2 ORDER=12\r\nMAIN.ERBの38行目でエラーが発生しました:Emuera1824+v24\r\nC=1/0\r\nエラー内容：0による除算が行なわれました\r\n現在の関数：@ZZUC0X2（MAIN.ERBの33行目）\r\n関数呼び出しスタック：\r\n↑MAIN.ERBの19行目（関数@SYSTEM_TITLE内）\r\n",
+      "native_return_observed": null,
+      "native02_sha256": "eb155c7708fef6224827eb5f609ab46899e5f4b847d465bbb1137567a1bf5a0e",
+      "native_marker_id": "CHARATU_INDEX_FAULT_PAIR_EXPR_INDEX_FAULT"
+    },
+    {
+      "case_id": "UCUNIT_20261116_CHARATU_UNITS_CMD_PAIR0",
+      "target": "CHARATU",
+      "target_kind": "method_as_command",
+      "form": "CMD",
+      "fixture": "CHARATU_UNITS_CMD",
+      "native_path": "evidence/unicode-codeunit-followup-20261116/runs/CHARATU_UNITS_CMD/native-01/emuera.log",
+      "native_log_sha256": "ff177560b7c4e64b9016f4709071995f466489615bb2574df0aafb5e8dc2ae8e",
+      "historical_verdict": "different_scoped",
+      "native_outcome": "documented_difference",
+      "helper_trace": [
+        "ARG CHARATU_UNITS_CMD_PAIR0 SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_UNITS_CMD_PAIR0 SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "after": {
+        "D": -888,
+        "R": 777,
+        "SKEEP": 0,
+        "SLEN": 1,
+        "N": 1,
+        "COUNT": 2,
+        "ORDER": 12
+      },
+      "unit_classifiers": {
+        "A": 0,
+        "D800": 0,
+        "HIGH": 1,
+        "LOW": 0,
+        "REPL": 0
+      },
+      "native_diagnostic": null,
+      "native_return_observed": null,
+      "native02_sha256": "ff177560b7c4e64b9016f4709071995f466489615bb2574df0aafb5e8dc2ae8e",
+      "native_marker_id": "CHARATU_UNITS_CMD_PAIR0"
+    },
+    {
+      "case_id": "UCUNIT_20261116_CHARATU_UNITS_CMD_PAIR1",
+      "target": "CHARATU",
+      "target_kind": "method_as_command",
+      "form": "CMD",
+      "fixture": "CHARATU_UNITS_CMD",
+      "native_path": "evidence/unicode-codeunit-followup-20261116/runs/CHARATU_UNITS_CMD/native-01/emuera.log",
+      "native_log_sha256": "ff177560b7c4e64b9016f4709071995f466489615bb2574df0aafb5e8dc2ae8e",
+      "historical_verdict": "different_scoped",
+      "native_outcome": "documented_difference",
+      "helper_trace": [
+        "ARG CHARATU_UNITS_CMD_PAIR1 SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_UNITS_CMD_PAIR1 SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "after": {
+        "D": -888,
+        "R": 777,
+        "SKEEP": 0,
+        "SLEN": 1,
+        "N": 1,
+        "COUNT": 2,
+        "ORDER": 12
+      },
+      "unit_classifiers": {
+        "A": 0,
+        "D800": 0,
+        "HIGH": 0,
+        "LOW": 1,
+        "REPL": 0
+      },
+      "native_diagnostic": null,
+      "native_return_observed": null,
+      "native02_sha256": "ff177560b7c4e64b9016f4709071995f466489615bb2574df0aafb5e8dc2ae8e",
+      "native_marker_id": "CHARATU_UNITS_CMD_PAIR1"
+    },
+    {
+      "case_id": "UCUNIT_20261116_CHARATU_UNITS_EXPR_PAIR0",
+      "target": "CHARATU",
+      "target_kind": "expression_function",
+      "form": "EXPR",
+      "fixture": "CHARATU_UNITS_EXPR",
+      "native_path": "evidence/unicode-codeunit-followup-20261116/runs/CHARATU_UNITS_EXPR/native-01/emuera.log",
+      "native_log_sha256": "e6c1f49ce98129d696fb2da5ea6361caf215ba11317451bd5368e68d82f59aef",
+      "historical_verdict": "different_scoped",
+      "native_outcome": "documented_difference",
+      "helper_trace": [
+        "ARG CHARATU_UNITS_EXPR_PAIR0 SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_UNITS_EXPR_PAIR0 SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "after": {
+        "D": -888,
+        "R": 777,
+        "SKEEP": 1,
+        "SLEN": 8,
+        "N": 1,
+        "COUNT": 2,
+        "ORDER": 12
+      },
+      "unit_classifiers": {
+        "A": 0,
+        "D800": 0,
+        "HIGH": 1,
+        "LOW": 0,
+        "REPL": 0
+      },
+      "native_diagnostic": null,
+      "native_return_observed": null,
+      "native02_sha256": "e6c1f49ce98129d696fb2da5ea6361caf215ba11317451bd5368e68d82f59aef",
+      "native_marker_id": "CHARATU_UNITS_EXPR_PAIR0"
+    },
+    {
+      "case_id": "UCUNIT_20261116_CHARATU_UNITS_EXPR_PAIR1",
+      "target": "CHARATU",
+      "target_kind": "expression_function",
+      "form": "EXPR",
+      "fixture": "CHARATU_UNITS_EXPR",
+      "native_path": "evidence/unicode-codeunit-followup-20261116/runs/CHARATU_UNITS_EXPR/native-01/emuera.log",
+      "native_log_sha256": "e6c1f49ce98129d696fb2da5ea6361caf215ba11317451bd5368e68d82f59aef",
+      "historical_verdict": "different_scoped",
+      "native_outcome": "documented_difference",
+      "helper_trace": [
+        "ARG CHARATU_UNITS_EXPR_PAIR1 SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_UNITS_EXPR_PAIR1 SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "after": {
+        "D": -888,
+        "R": 777,
+        "SKEEP": 1,
+        "SLEN": 8,
+        "N": 1,
+        "COUNT": 2,
+        "ORDER": 12
+      },
+      "unit_classifiers": {
+        "A": 0,
+        "D800": 0,
+        "HIGH": 0,
+        "LOW": 1,
+        "REPL": 0
+      },
+      "native_diagnostic": null,
+      "native_return_observed": null,
+      "native02_sha256": "e6c1f49ce98129d696fb2da5ea6361caf215ba11317451bd5368e68d82f59aef",
+      "native_marker_id": "CHARATU_UNITS_EXPR_PAIR1"
+    },
+    {
+      "case_id": "UCUNIT_20261116_UNICODEBYTE_EMPTY_CMD_EMPTY",
+      "target": "UNICODEBYTE",
+      "target_kind": "method_as_command",
+      "form": "CMD",
+      "fixture": "UNICODEBYTE_EMPTY_CMD",
+      "native_path": "evidence/unicode-codeunit-followup-20261116/runs/UNICODEBYTE_EMPTY_CMD/native-01/emuera.log",
+      "native_log_sha256": "8a67e754b2d4997165f65b456f9622ff8de2ed9abfc2d07101c571db49f2a23e",
+      "historical_verdict": "different_scoped",
+      "native_outcome": "documented_difference",
+      "helper_trace": [
+        "ARG UNICODEBYTE_EMPTY_CMD_EMPTY SLOT=1 COUNT=1 ORDER=1"
+      ],
+      "after": null,
+      "unit_classifiers": null,
+      "native_diagnostic": "Now Loading...\r\nBEGIN UNICODEBYTE_EMPTY_CMD\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nBEFORE UNICODEBYTE_EMPTY_CMD_EMPTY\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nARG UNICODEBYTE_EMPTY_CMD_EMPTY SLOT=1 COUNT=1 ORDER=1\r\nMAIN.ERBの19行目で予期しないエラーが発生しました:Emuera1824+v24\r\nSystem.ArgumentOutOfRangeException:インデックスが範囲を超えています。負でない値で、コレクションのサイズよりも小さくなければなりません。\r\nパラメーター名:startIndex\r\n   場所 System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)\r\r\n   場所 System.BitConverter.ToInt32(Byte[] value, Int32 startIndex)\r\r\n   場所 MinorShift.Emuera.GameData.Function.FunctionMethodCreator.UnicodeByteMethod.GetIntValue(ExpressionMediator exm, IOperandTerm[] arguments)\r\r\n   場所 MinorShift.Emuera.GameProc.Function.FunctionIdentifier.METHOD_Instruction.DoInstruction(ExpressionMediator exm, InstructionLine func, ProcessState state)\r\r\n   場所 MinorShift.Emuera.GameProc.Process.runScriptProc()\r\r\n   場所 MinorShift.Emuera.GameProc.Process.DoScript()\r\n",
+      "native_return_observed": null,
+      "native02_sha256": "8a67e754b2d4997165f65b456f9622ff8de2ed9abfc2d07101c571db49f2a23e",
+      "native_marker_id": "UNICODEBYTE_EMPTY_CMD_EMPTY"
+    },
+    {
+      "case_id": "UCUNIT_20261116_UNICODEBYTE_EMPTY_EXPR_EMPTY",
+      "target": "UNICODEBYTE",
+      "target_kind": "expression_function",
+      "form": "EXPR",
+      "fixture": "UNICODEBYTE_EMPTY_EXPR",
+      "native_path": "evidence/unicode-codeunit-followup-20261116/runs/UNICODEBYTE_EMPTY_EXPR/native-01/emuera.log",
+      "native_log_sha256": "cd85a9c464aa4b155c2e88418220b193b76fcdb5295b083678d5f9bf6c66a637",
+      "historical_verdict": "different_scoped",
+      "native_outcome": "documented_difference",
+      "helper_trace": [
+        "ARG UNICODEBYTE_EMPTY_EXPR_EMPTY SLOT=1 COUNT=1 ORDER=1"
+      ],
+      "after": null,
+      "unit_classifiers": null,
+      "native_diagnostic": "Now Loading...\r\nBEGIN UNICODEBYTE_EMPTY_EXPR\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nBEFORE UNICODEBYTE_EMPTY_EXPR_EMPTY\r\n※※※ログファイルをemuera.logに出力しました※※※\r\nARG UNICODEBYTE_EMPTY_EXPR_EMPTY SLOT=1 COUNT=1 ORDER=1\r\nMAIN.ERBの19行目で予期しないエラーが発生しました:Emuera1824+v24\r\nSystem.ArgumentOutOfRangeException:インデックスが範囲を超えています。負でない値で、コレクションのサイズよりも小さくなければなりません。\r\nパラメーター名:startIndex\r\n   場所 System.ThrowHelper.ThrowArgumentOutOfRangeException(ExceptionArgument argument, ExceptionResource resource)\r\r\n   場所 System.BitConverter.ToInt32(Byte[] value, Int32 startIndex)\r\r\n   場所 MinorShift.Emuera.GameData.Function.FunctionMethodCreator.UnicodeByteMethod.GetIntValue(ExpressionMediator exm, IOperandTerm[] arguments)\r\r\n   場所 MinorShift.Emuera.GameProc.Function.FunctionIdentifier.SET_Instruction.DoInstruction(ExpressionMediator exm, InstructionLine func, ProcessState state)\r\r\n   場所 MinorShift.Emuera.GameProc.Process.runScriptProc()\r\r\n   場所 MinorShift.Emuera.GameProc.Process.DoScript()\r\n",
+      "native_return_observed": null,
+      "native02_sha256": "cd85a9c464aa4b155c2e88418220b193b76fcdb5295b083678d5f9bf6c66a637",
+      "native_marker_id": "UNICODEBYTE_EMPTY_EXPR_EMPTY"
+    },
+    {
+      "case_id": "UCUNIT_20261116_UNICODE_D800_CMD_D800",
+      "target": "UNICODE",
+      "target_kind": "method_as_command",
+      "form": "CMD",
+      "fixture": "UNICODE_D800_CMD",
+      "native_path": "evidence/unicode-codeunit-followup-20261116/runs/UNICODE_D800_CMD/native-01/emuera.log",
+      "native_log_sha256": "0fa4bc79191433869675df05313f28d014a12094521597279d5c8257a6698a6a",
+      "historical_verdict": "different_scoped",
+      "native_outcome": "documented_difference",
+      "helper_trace": [
+        "ARG UNICODE_D800_CMD_D800 SLOT=1 COUNT=1 ORDER=1"
+      ],
+      "after": {
+        "D": -888,
+        "R": 777,
+        "SKEEP": 0,
+        "SLEN": 1,
+        "N": 1,
+        "COUNT": 1,
+        "ORDER": 1
+      },
+      "unit_classifiers": {
+        "A": 0,
+        "D800": 1,
+        "HIGH": 0,
+        "LOW": 0,
+        "REPL": 0
+      },
+      "native_diagnostic": null,
+      "native_return_observed": null,
+      "native02_sha256": "0fa4bc79191433869675df05313f28d014a12094521597279d5c8257a6698a6a",
+      "native_marker_id": "UNICODE_D800_CMD_D800"
+    },
+    {
+      "case_id": "UCUNIT_20261116_UNICODE_D800_EXPR_D800",
+      "target": "UNICODE",
+      "target_kind": "expression_function",
+      "form": "EXPR",
+      "fixture": "UNICODE_D800_EXPR",
+      "native_path": "evidence/unicode-codeunit-followup-20261116/runs/UNICODE_D800_EXPR/native-01/emuera.log",
+      "native_log_sha256": "e125796f88f8b86eeacb9af051d95b5a145afb7d642b68a2443a5bf50e16d2de",
+      "historical_verdict": "different_scoped",
+      "native_outcome": "documented_difference",
+      "helper_trace": [
+        "ARG UNICODE_D800_EXPR_D800 SLOT=1 COUNT=1 ORDER=1"
+      ],
+      "after": {
+        "D": -888,
+        "R": 777,
+        "SKEEP": 1,
+        "SLEN": 8,
+        "N": 1,
+        "COUNT": 1,
+        "ORDER": 1
+      },
+      "unit_classifiers": {
+        "A": 0,
+        "D800": 1,
+        "HIGH": 0,
+        "LOW": 0,
+        "REPL": 0
+      },
+      "native_diagnostic": null,
+      "native_return_observed": null,
+      "native02_sha256": "e125796f88f8b86eeacb9af051d95b5a145afb7d642b68a2443a5bf50e16d2de",
+      "native_marker_id": "UNICODE_D800_EXPR_D800"
+    },
+    {
+      "case_id": "UCUNIT_REUSE_20261116_UNICODE_CMD_13",
+      "target": "UNICODE",
+      "target_kind": "method_as_command",
+      "form": "CMD",
+      "fixture": "UNICODE_METHOD_BOUNDARY_000D_20261114",
+      "native_path": "evidence/unicode-boundaries-10-13-surrogate-range-20261114/UNICODE_METHOD_BOUNDARY_000D_20261114/native-01/emuera.log",
+      "native_log_sha256": "6e4c09f21abc00bba45f20bd080b205f2418191fe565d3f4ff3606e73c2d314b",
+      "historical_verdict": "different_scoped",
+      "native_outcome": null,
+      "helper_trace": null,
+      "after": null,
+      "unit_classifiers": null,
+      "native_diagnostic": null,
+      "native_return_observed": true,
+      "native02_sha256": "6e4c09f21abc00bba45f20bd080b205f2418191fe565d3f4ff3606e73c2d314b",
+      "native_marker_id": null
+    },
+    {
+      "case_id": "UCUNIT_REUSE_20261116_UNICODE_CMD_65536",
+      "target": "UNICODE",
+      "target_kind": "method_as_command",
+      "form": "CMD",
+      "fixture": "UNICODE_METHOD_BOUNDARY_10000_20261114",
+      "native_path": "evidence/unicode-boundaries-10-13-surrogate-range-20261114/UNICODE_METHOD_BOUNDARY_10000_20261114/native-01/emuera.log",
+      "native_log_sha256": "2a14f8a7666dc1b9c6c139a8ef13f06250db76d8ca90082cf35e147724217c87",
+      "historical_verdict": "different_scoped",
+      "native_outcome": null,
+      "helper_trace": null,
+      "after": null,
+      "unit_classifiers": null,
+      "native_diagnostic": "Now Loading...\r\nCASE UNICODE_METHOD_BOUNDARY_10000_20261114\r\nBEFORE\r\nHELPER A=1 B=1\r\nSEARCHBOUND01.ERBの8行目でエラーが発生しました:Emuera1824+v24\r\nUNICODE ZZVAL()\r\nエラー内容：UNICODE関数に範囲外の値(65536)が渡されました\r\n現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+      "native_return_observed": false,
+      "native02_sha256": "2a14f8a7666dc1b9c6c139a8ef13f06250db76d8ca90082cf35e147724217c87",
+      "native_marker_id": null
+    },
+    {
+      "case_id": "UCUNIT_REUSE_20261116_UNICODE_EXPR_13",
+      "target": "UNICODE",
+      "target_kind": "expression_function",
+      "form": "EXPR",
+      "fixture": "UNICODE_EXPRESSION_BOUNDARY_000D_20261114",
+      "native_path": "evidence/unicode-boundaries-10-13-surrogate-range-20261114/UNICODE_EXPRESSION_BOUNDARY_000D_20261114/native-01/emuera.log",
+      "native_log_sha256": "f00b453d066846cff7a58064be2e8d8381fe3fab30aa8aa1786379b5627be093",
+      "historical_verdict": "different_scoped",
+      "native_outcome": null,
+      "helper_trace": null,
+      "after": null,
+      "unit_classifiers": null,
+      "native_diagnostic": null,
+      "native_return_observed": true,
+      "native02_sha256": "f00b453d066846cff7a58064be2e8d8381fe3fab30aa8aa1786379b5627be093",
+      "native_marker_id": null
+    },
+    {
+      "case_id": "UCUNIT_REUSE_20261116_UNICODE_EXPR_65536",
+      "target": "UNICODE",
+      "target_kind": "expression_function",
+      "form": "EXPR",
+      "fixture": "UNICODE_EXPRESSION_BOUNDARY_10000_20261114",
+      "native_path": "evidence/unicode-boundaries-10-13-surrogate-range-20261114/UNICODE_EXPRESSION_BOUNDARY_10000_20261114/native-01/emuera.log",
+      "native_log_sha256": "2a020d4214f85683abc87c7a1e0e94ede8bca4ff8230bb7be0964787367c84d5",
+      "historical_verdict": "different_scoped",
+      "native_outcome": null,
+      "helper_trace": null,
+      "after": null,
+      "unit_classifiers": null,
+      "native_diagnostic": "Now Loading...\r\nCASE UNICODE_EXPRESSION_BOUNDARY_10000_20261114\r\nBEFORE\r\nHELPER A=1 B=1\r\nSEARCHBOUND01.ERBの8行目でエラーが発生しました:Emuera1824+v24\r\nLOCALS '= UNICODE(ZZVAL())\r\nエラー内容：UNICODE関数に範囲外の値(65536)が渡されました\r\n現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）\r\n関数呼び出しスタック：\r\n",
+      "native_return_observed": false,
+      "native02_sha256": "2a020d4214f85683abc87c7a1e0e94ede8bca4ff8230bb7be0964787367c84d5",
+      "native_marker_id": null
+    }
+  ],
+  "object_count": 33,
+  "known_scoped_differences": [
+    "Empty UNICODEBYTE throws System.ArgumentOutOfRangeException in native BitConverter.ToInt32 on a zero-length UTF-32 buffer. PyEmuera retains a fatal E_ARGUMENT at the same line after one helper call. Native CLR exception class and stack are not reproduced.",
+    "The CLI stdout projection still escapes isolated UTF-16 surrogates and suppresses carriage return for terminal safety. Native-compatible OUTPUTLOG emuera.log now preserves U+000D and replaces isolated surrogates with U+FFFD, matching the native log bytes."
+  ],
+  "implementation_commit": "0957f1f66057ba235c3890e84acf2525cdbbe3c8",
+  "candidate_pyz_sha256": "d3b4ff4d29441c7ba73a64eda4a7b303cfae6e6296cdf0f6f188278448939212"
+}

@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .errors import EraError
-from .program import Program
+from .program import EVENT_LABELS_V24, Program
 from .data import GameData
 from .text import display_width, load_config
 from .startup import _flag
@@ -88,13 +88,6 @@ def enumerate_targets(targets, config):
 _NAME_CSV_ORDER = """ABL EXP TALENT PALAM TRAIN MARK ITEM BASE SOURCE EX STR EQUIP
 TEQUIP FLAG TFLAG CFLAG TCVAR CSTR STAIN CDFLAG1 CDFLAG2 STRNAME TSTR SAVESTR GLOBAL
 GLOBALS""".split()
-
-# IdentifierDictionary.IsEventLabelName is an exact list, not an EVENT prefix.
-_EVENT_LABELS = frozenset(
-    'EVENTFIRST EVENTTRAIN EVENTSHOP EVENTBUY EVENTCOM '
-    'EVENTTURNEND EVENTCOMEND EVENTEND EVENTLOAD'.split()
-)
-
 
 def _data_progress(root, program, data):
     csv = next(p for p in root.iterdir() if p.is_dir() and p.name.upper() == 'CSV')
@@ -179,7 +172,7 @@ def _loading_lines(program, paths):
             row += name + ' ' * max(0, width + 1 - display_width(name))
             # ErbLoader resets funcCount for normal-function overloads before
             # incrementing it. This also changes the PRINTC flush boundary.
-            if function.name in seen and function.name not in _EVENT_LABELS:
+            if function.name in seen and function.name not in EVENT_LABELS_V24:
                 count = -1
             seen.add(function.name)
             count += 1
@@ -193,13 +186,11 @@ def _loading_lines(program, paths):
         yield ' '
 
 
-from .constant_ast import LOAD_CONSTANT_METHODS as _CONSTANT_METHODS
+from .constant_ast import validate_declaration_constant
 
 
 def _analysis_vm_class():
     from .runtime import VM
-    from .errors import Unsupported
-    from .function_resolution import expression_user_method
 
     class AnalysisVM(VM):
         def _private_declaration(self, line):
@@ -217,66 +208,8 @@ def _analysis_vm_class():
 
         def eval_node(self, node):
             if self.initializing_declarations:
-                self._constant_declaration(node)
+                validate_declaration_constant(self, node, super().eval_node)
             return super().eval_node(node)
-
-        def _constant_declaration(self, node):
-            kind = node[0]
-            if kind == 'lit':
-                return
-            if kind == 'var':
-                name, indices = node[1:]
-                for index in indices:
-                    self._constant_declaration(index)
-                if name in {'__INT_MAX__', '__INT_MIN__'}:
-                    return
-                variable = self.active_init.get(name) or self.data.variables.get(name)
-                if variable is not None and variable.readonly:
-                    return
-                raise EraError(
-                    '配列の初期値には定数のみ指定できます', code='E_DECLARATION'
-                )
-            if kind == 'call':
-                name, args = node[1:]
-                if name == 'RAND' or expression_user_method(
-                    self.program.functions, name
-                ):
-                    raise EraError(
-                        '配列の初期値には定数のみ指定できます', code='E_DECLARATION'
-                    )
-                if name not in _CONSTANT_METHODS:
-                    raise EraError(
-                        '配列の初期値には定数のみ指定できます', code='E_DECLARATION'
-                    )
-                for i, child in enumerate(args):
-                    if child[0] == 'missing':
-                        continue
-                    if name == 'GETNUM' and i == 0 and child[0] == 'var':
-                        # Getnum.UniqueRestructure only reduces its keyword;
-                        # the first descriptor contributes its immutable CSV code.
-                        continue
-                    self._constant_declaration(child)
-                if name == 'STRFORM' and args:
-                    from .expr import parse
-                    from .formatting import form_expression_sources
-
-                    text = super().eval_node(args[0])
-                    for expression, _ in form_expression_sources(text):
-                        self._constant_declaration(parse(expression))
-                return
-            if kind in {'unary', 'binary', 'ternary'}:
-                children = node[2:] if kind != 'ternary' else node[1:]
-                for child in children:
-                    self._constant_declaration(child)
-                return
-            if kind == 'form':
-                from .expr import parse
-                from .formatting import form_expression_sources
-
-                for expression, _ in form_expression_sources(node[1]):
-                    self._constant_declaration(parse(expression))
-                return
-            raise EraError('配列の初期値には定数のみ指定できます', code='E_DECLARATION')
 
     return AnalysisVM
 

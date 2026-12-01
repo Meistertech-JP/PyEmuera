@@ -30,7 +30,7 @@ class UnicodeBoundariesR13(unittest.TestCase):
     def test_log_does_not_mutate(self):
         c=Console(output=io.StringIO());c.write('\ud83d',True);self.assertIn('�',logical_bytes(c).decode());self.assertEqual(units(c.lines[0]),[0xd83d])
     def test_blank_screen_log_separate(self):
-        c=Console(output=io.StringIO());c.write('',True);self.assertEqual(list(c.lines),['']);self.assertEqual(logical_bytes(c),b' \n\n')
+        c=Console(output=io.StringIO());c.write('',True);self.assertEqual(list(c.lines),[' ']);self.assertEqual(c.output.getvalue(),' \n');self.assertEqual(logical_bytes(c),b' \n\n')
     def test_trailing_space_preserved(self):
         c=Console(output=io.StringIO());c.write('x ',True);self.assertEqual(logical_bytes(c),b'x \n\n')
     def test_extra_blank_preserved(self):

@@ -1,5 +1,12 @@
 """SFMT wire compatibility, stream boundaries, and old-Python migration."""
 import copy,json,random,unittest
+import hashlib
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import pyemuera
 from test_core import Harness,CHARA
 from pyemuera.random1824 import SFMT19937,EngineRandom,ALGORITHM
 from pyemuera.errors import EraError
@@ -58,6 +65,53 @@ for index in [0,1,2,621,622,623,624,625,1247,1248,4999]:
     setattr(SFMTUnit,'test_block_boundary_'+str(index),case)
 
 class RandomVM(Harness):
+    def test_signed_initrand_cursor_survives_save_and_advances_on_fault(self):
+        fixture = Path(__file__).parent / 'fixtures/survey-initrand260/manifest.json'
+        case = json.loads(fixture.read_bytes())['cases'][0]
+        original = case['original_game_replay']
+        files = fixture.parent.parent / original['fixture_root']
+        erb = files / original['fixture']
+        config = files / 'emuera.config'
+        expected = (files / original['native_log']).read_bytes()
+        self.assertEqual(hashlib.sha256(expected).hexdigest(), original['native_log_sha256'])
+        self.assertEqual(hashlib.sha256(erb.read_bytes()).hexdigest(), original['original_erb_sha256'])
+        self.assertEqual(hashlib.sha256(config.read_bytes()).hexdigest(), original['original_config_sha256'])
+        archive = getattr(pyemuera.__loader__, 'archive', None)
+        engine = Path(archive).resolve() if archive else Path(pyemuera.__file__).resolve().parents[1] / 'PyEmuera.pyz'
+        with TemporaryDirectory() as directory:
+            game = Path(directory)
+            (game / 'ERB').mkdir()
+            (game / 'CSV').mkdir()
+            shutil.copyfile(erb, game / 'ERB' / erb.name)
+            shutil.copyfile(config, game / 'emuera.config')
+            run = subprocess.run([sys.executable, '-I', '-X', 'utf8', str(engine), '.', '--no-wait'],
+                                 cwd=game, capture_output=True, input=b'0\n', timeout=30)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertEqual((game / '.pyemuera/logs/emuera.log').read_bytes(), expected)
+        for row in case['component_observations']:
+            with self.subTest(cursor=row['input']):
+                vm = self.script(
+                    'RANDOMIZE 1234\nDUMPRAND\n'
+                    f'RANDDATA:624={row["input"]}\nINITRAND\nDUMPRAND\nRETURN'
+                )
+                self.assertEqual(vm.get('RANDDATA:624'), row['after_set'])
+                vm.saves.write(0)
+                fresh = self.make()
+                slot = fresh.saves.path(0)
+                slot.parent.mkdir(parents=True, exist_ok=True)
+                slot.write_bytes(vm.saves.path(0).read_bytes())
+                fresh.saves.load(0)
+                self.assertEqual(fresh.rng.get_native(), vm.rng.get_native())
+                for engine in (vm, fresh):
+                    if row['draw_exception']:
+                        with self.assertRaises(EraError) as fault:
+                            engine.eval('RAND:10000')
+                        self.assertEqual(fault.exception.code, 'E_RANDOM_STATE')
+                        self.assertIn(row['draw_exception'], fault.exception.message)
+                    else:
+                        self.assertEqual(engine.eval('RAND:10000'), row['next_uint64'] % 10000)
+                    self.assertEqual(engine.rng.get_native()[-1], row['after_draw'])
+
     def test_dump_init_reproduces_next_draw(self):
         vm=self.script('RANDOMIZE 1234\nDUMPRAND\nA=RAND:10000\nINITRAND\nB=RAND:10000');self.assertEqual(vm.get('A'),vm.get('B'))
     def test_dump_records_index(self):

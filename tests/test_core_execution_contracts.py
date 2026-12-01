@@ -43,9 +43,12 @@ class CallAndLoopContracts(Harness):
         self.assertEqual(vm.get('A'), 0)
 
     def test_for_bounds_evaluate_in_order_after_reference(self):
-        vm = self.script('FOR B:(A++), A++, A++ + 2, A++\nBREAK\nNEXT')
-        self.assertEqual(vm.get('A'), 4)
-        self.assertEqual(vm.get('B:0'), 4)
+        # v24 evaluates start, assigns B:1, samples end and step,
+        # reads B:4 for the entry guard and increments B:5 on BREAK.
+        vm = self.script('B:1=91\nB:4=1\nB:5=10\n'
+                         'FOR B:(A++), A++, A++ + 2, A++\nBREAK\nNEXT')
+        self.assertEqual(vm.get('A'), 6)
+        self.assertEqual([vm.get(f'B:{i}') for i in range(6)], [0, 0, 0, 0, 1, 13])
         invalid = self.make('@MAIN\nFOR B:A++, A++, A++ + 2, A++\nBREAK\nNEXT\nRETURN\n')
         with self.assertRaises(EraError):invalid.call('MAIN')
         self.assertEqual(invalid.get('A'), 0)

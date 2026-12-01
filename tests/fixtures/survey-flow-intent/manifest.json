@@ -1,0 +1,27 @@
+{
+  "cases": [
+    {
+      "case_id": "PILOTREPEAT16",
+      "fixture_sha256": "84aed6267a4912b1fa3f6e65d57690a541d47d7aa5d8737c9f59ee82ded81ebf",
+      "native_log_sha256": "23cf0af31a85aff8fe60f9dc2f5bef1c750fe1bd2e51310415b6cfe5cc6c0435",
+      "native_source": "runs/isolated-native-513fcdb157894f9abb6daf0533de8ce6/emuera.log",
+      "error_line": null,
+      "diagnostic": null,
+      "before_error": null
+    },
+    {
+      "case_id": "PILOTSIF14",
+      "fixture_sha256": "783bd7c79c42ab5b0d514ef187305fad656b9387dcbfb3b20974ca0d678d6d09",
+      "native_log_sha256": "75510a75dd622a78fd3e55378a5706debae5c98087b333a3197e55d73d29d472",
+      "native_source": "runs/isolated-native-e18ddbaa3ef541f18eb7a7d4977c50de/emuera.log",
+      "error_line": 5,
+      "diagnostic": "SIF文の次の行をIF文にすることはできません",
+      "before_error": [
+        "Now Loading...",
+        "警告Lv2:PILOTSIF14.ERB:5行目:SIF文の次の行をIF文にすることはできません",
+        "SIF A",
+        "BEFORE"
+      ]
+    }
+  ]
+}

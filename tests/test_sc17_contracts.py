@@ -142,9 +142,10 @@ class SavedataResult(Harness):
     def test_store_error_is_same_object_and_does_not_set_result(self):
         vm = self.make(); vm.set('RESULT', 77); failure = EraError('blocked', code='E_SAVE_IO')
         with patch.object(vm.saves, 'write', side_effect=failure):
-            with self.assertRaises(EraError) as error:
-                commands.execute_command(vm, 'SAVEDATA', '17,"slot"')
-        self.assertIs(error.exception, failure)
+            commands.execute_command(vm, 'SAVEDATA', '17,"slot"')
+        # Native SaveTo catches I/O errors, prints a warning and continues.
+        # Observed difference SAVEIO204_save_directory_collision fixed here.
+        self.assertEqual(vm.get('RESULT'), 77)
         self.assertEqual(vm.get('RESULT'), 77)
 
     def test_argument_type_error_does_not_write_or_overwrite_result(self):
@@ -157,9 +158,15 @@ class SavedataResult(Harness):
     def test_saveglobal_and_failed_load_keep_existing_result_contracts(self):
         vm = self.make(); vm.set('RESULT', 77)
         commands.execute_command(vm, 'SAVEGLOBAL', '')
-        self.assertEqual(vm.get('RESULT'), 1)
-        commands.execute_command(vm, 'LOADDATA', '99')
-        self.assertEqual(vm.get('RESULT'), 0)
+        # Native 1824+v24 SAVEGLOBAL leaves RESULT untouched
+        # (Instraction.Child.cs SAVEGLOBAL_Instruction); observed as
+        # GLOBALSAVE205_global_only_RESULT preserving RESULT=703.
+        self.assertEqual(vm.get('RESULT'), 77)
+        # Native D-M08 fix: LOADDATA now raises E_SAVE on failed check
+        # matching Native CodeEE stop behavior (Process.ScriptProc.cs:787).
+        with self.assertRaises(EraError) as caught:
+            commands.execute_command(vm, 'LOADDATA', '99')
+        self.assertEqual(caught.exception.code, 'E_SAVE')
 
     def test_callee_fallthrough_still_sets_zero_after_savedata(self):
         vm = self.make('@MAIN\nCALL SAVEHELP\nB=RESULT\nRETURN\n'
@@ -182,3 +189,4 @@ class SavedataResult(Harness):
                   'CALLEE_AFTER_SAVE98': 'SC14|CALLEE_AFTER_SAVE98|RESULT=' + str(vm.get('D')),
                   'AFTER_CALLEE_FALLTHROUGH': 'SC14|AFTER_CALLEE_FALLTHROUGH|RESULT=' + str(vm.get('E'))}
         for name, line in actual.items(): self.assertEqual([line], observed[name])
+

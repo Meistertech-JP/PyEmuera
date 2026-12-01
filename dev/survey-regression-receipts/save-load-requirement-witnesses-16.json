@@ -1,0 +1,385 @@
+{
+  "survey_sha256": "0cb00c78882f3a8b6496ce81fdb9deff775babb05ed7e6630297373704a5962c",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "manifest_sha256": "3d619c93e6a2f37b186dca18134a41aee34ee61904f8562f185039fa67907566",
+  "all_replay_case_count": 36,
+  "all_replay_run_count": 40,
+  "linked_case_counts": {
+    "LOADGLOBAL": 2,
+    "SAVEVAR": 12,
+    "CHKDATA": 2
+  },
+  "cases": {
+    "LOADGLOBAL_CORRUPT_TRUNCATION_20261115": {
+      "requirement_scope": "REQ0739",
+      "target": "LOADGLOBAL",
+      "native_log": {
+        "path": "evidence/priority-savevar-corrupt-readback-20261124/assets/LOADGLOBAL_CORRUPT_TRUNCATION_20261115/corrupt-save/native/emuera.log",
+        "sha256": "a7f28042801bb4a6cae0776ac4de444d042c0aaa3d5ed4476852563216c6e1a3"
+      },
+      "runs": [
+        {
+          "receipt_path": "LOADGLOBAL_CORRUPT_TRUNCATION_20261115-20261126T205436Z-a6867594\\result.json",
+          "receipt_sha256": "5ea790ab751d43c60652af3f2304a501652ffbe9301fce69ae6abc56310e45f4",
+          "returncode": 0,
+          "checks": {
+            "normal_exit": true,
+            "complete_log_bytes": true
+          }
+        },
+        {
+          "receipt_path": "LOADGLOBAL_CORRUPT_TRUNCATION_20261115-20261126T205436Z-be8bd877\\result.json",
+          "receipt_sha256": "34971eb5310286f042b136cec10e97c412e0859cc7d6033f2b13942fa7f1c5d9",
+          "returncode": 0,
+          "checks": {
+            "normal_exit": true,
+            "complete_log_bytes": true
+          }
+        }
+      ]
+    },
+    "LOADGLOBAL_CORRUPT_SECOND_VALUE_20261115": {
+      "requirement_scope": "REQ0739",
+      "target": "LOADGLOBAL",
+      "native_log": {
+        "path": "evidence/priority-savevar-corrupt-readback-20261124/assets/LOADGLOBAL_CORRUPT_SECOND_VALUE_20261115/corrupt-save/native/emuera.log",
+        "sha256": "f6b6af64980601c5c9b7f09bc3e462de26a057b40760e19486b72da4b282b61a"
+      },
+      "runs": [
+        {
+          "receipt_path": "LOADGLOBAL_CORRUPT_SECOND_VALUE_20261115-20261126T205437Z-144c9194\\result.json",
+          "receipt_sha256": "66341a00e635b6e0794a3d2fd5dc1fd432b49b40325d6f9874e965bed574422f",
+          "returncode": 0,
+          "checks": {
+            "normal_exit": true,
+            "complete_log_bytes": true
+          }
+        },
+        {
+          "receipt_path": "LOADGLOBAL_CORRUPT_SECOND_VALUE_20261115-20261126T205437Z-9fe7484c\\result.json",
+          "receipt_sha256": "be83a00d3befd618d43458b0fe0b7aa7a9f0ed1f48527bc62401fc765942284a",
+          "returncode": 0,
+          "checks": {
+            "normal_exit": true,
+            "complete_log_bytes": true
+          }
+        }
+      ]
+    },
+    "SAVEVAR_PARSER_20261115_arity_two": {
+      "requirement_scope": "REQ0987",
+      "target": "SAVEVAR",
+      "native_log": {
+        "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_arity_two/native.log",
+        "sha256": "bcbf0bd98b8694c02ab3a752a2c035092bc8f4e9cf38a64718fda1cc34cf5b9e"
+      },
+      "runs": [
+        {
+          "receipt_path": "SAVEVAR_PARSER_20261115_arity_two-20261126T205438Z-8a985db9\\result.json",
+          "receipt_sha256": "5836ec6bbe819af2bd69adcb0aee8e6e76dac61e6598bb49a8d803062356ee5c",
+          "returncode": 1,
+          "checks": {
+            "stop_location_and_diagnostic": true,
+            "pyemuera_error_exit": true,
+            "before_marker": true,
+            "continuation_absent": true
+          }
+        }
+      ]
+    },
+    "SAVEVAR_PARSER_20261115_filename_numeric": {
+      "requirement_scope": "REQ0987",
+      "target": "SAVEVAR",
+      "native_log": {
+        "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_filename_numeric/native.log",
+        "sha256": "834f182f533cb665200ac2d7b245a5f8bdc2cd569cafd936d4b662b216fce7c4"
+      },
+      "runs": [
+        {
+          "receipt_path": "SAVEVAR_PARSER_20261115_filename_numeric-20261126T205439Z-6ff1ca6c\\result.json",
+          "receipt_sha256": "8b54bedaaf47242987b46eceb1a68fb6812e153d9ab73357d9daaf7f93a269f4",
+          "returncode": 1,
+          "checks": {
+            "stop_location_and_diagnostic": true,
+            "pyemuera_error_exit": true,
+            "before_marker": true,
+            "continuation_absent": true
+          }
+        }
+      ]
+    },
+    "SAVEVAR_PARSER_20261115_caption_numeric": {
+      "requirement_scope": "REQ0987",
+      "target": "SAVEVAR",
+      "native_log": {
+        "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_caption_numeric/native.log",
+        "sha256": "6ce01f47ec24d348de4511804ab74dabab932cdcdc1767c794001503a7fdcac2"
+      },
+      "runs": [
+        {
+          "receipt_path": "SAVEVAR_PARSER_20261115_caption_numeric-20261126T205439Z-f0426e50\\result.json",
+          "receipt_sha256": "abe1e9849de5fbbc81e4cc109da14ee4ddea31c538a6c02c4b474dd3b2bcd3d4",
+          "returncode": 1,
+          "checks": {
+            "stop_location_and_diagnostic": true,
+            "pyemuera_error_exit": true,
+            "before_marker": true,
+            "continuation_absent": true
+          }
+        }
+      ]
+    },
+    "SAVEVAR_PARSER_20261115_omitted_variable": {
+      "requirement_scope": "REQ0987",
+      "target": "SAVEVAR",
+      "native_log": {
+        "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_omitted_variable/native.log",
+        "sha256": "cce584198cba85f3916906ad681e7164381e6bb413d6c8832cf084b9a68c2044"
+      },
+      "runs": [
+        {
+          "receipt_path": "SAVEVAR_PARSER_20261115_omitted_variable-20261126T205440Z-c86137d7\\result.json",
+          "receipt_sha256": "8ea1ce832de7d9a06cbc8f05bf897fb551f37bb2f53174e3b5c5bfffb8cdf055",
+          "returncode": 1,
+          "checks": {
+            "stop_location_and_diagnostic": true,
+            "pyemuera_error_exit": true,
+            "before_marker": true,
+            "continuation_absent": true
+          }
+        }
+      ]
+    },
+    "SAVEVAR_PARSER_20261115_expression_variable": {
+      "requirement_scope": "REQ0987",
+      "target": "SAVEVAR",
+      "native_log": {
+        "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_expression_variable/native.log",
+        "sha256": "67abd5cd32a513ec8612d7bcc36faeca0335296b3a68b8a4afe47b902a598946"
+      },
+      "runs": [
+        {
+          "receipt_path": "SAVEVAR_PARSER_20261115_expression_variable-20261126T205440Z-0a015fac\\result.json",
+          "receipt_sha256": "0dc9d1c271ca729c3b7428d37c959d4d619b70d7a670e34f8fa963e3cb84ad11",
+          "returncode": 1,
+          "checks": {
+            "stop_location_and_diagnostic": true,
+            "pyemuera_error_exit": true,
+            "before_marker": true,
+            "continuation_absent": true
+          }
+        }
+      ]
+    },
+    "SAVEVAR_PARSER_20261115_character_variable": {
+      "requirement_scope": "REQ0987",
+      "target": "SAVEVAR",
+      "native_log": {
+        "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_character_variable/native.log",
+        "sha256": "a0f9bd17f62248e92d316236be195a7275e99729224ea5958592cf3096ca8d12"
+      },
+      "runs": [
+        {
+          "receipt_path": "SAVEVAR_PARSER_20261115_character_variable-20261126T205440Z-2a2c7c51\\result.json",
+          "receipt_sha256": "ba9e5ea55b873a7696e16dfd0f02bd3e083711c0978a3a2a0865366dfb0d000f",
+          "returncode": 1,
+          "checks": {
+            "stop_location_and_diagnostic": true,
+            "pyemuera_error_exit": true,
+            "before_marker": true,
+            "continuation_absent": true
+          }
+        }
+      ]
+    },
+    "SAVEVAR_PARSER_20261115_duplicate_variable": {
+      "requirement_scope": "REQ0987",
+      "target": "SAVEVAR",
+      "native_log": {
+        "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_duplicate_variable/native.log",
+        "sha256": "d4453a8cca43ea5cb0d5ac22be8ca5157e99eacd267d812404f57970ff1e15cb"
+      },
+      "runs": [
+        {
+          "receipt_path": "SAVEVAR_PARSER_20261115_duplicate_variable-20261126T205441Z-9cb8b736\\result.json",
+          "receipt_sha256": "3e8e54c8f0e00b8b146de917d74287f8fab571147a61fb443d557010381dca1f",
+          "returncode": 1,
+          "checks": {
+            "stop_location_and_diagnostic": true,
+            "pyemuera_error_exit": true,
+            "before_marker": true,
+            "continuation_absent": true
+          }
+        }
+      ]
+    },
+    "SAVEVAR_PARSER_20261115_calc_token_charanum": {
+      "requirement_scope": "REQ0987",
+      "target": "SAVEVAR",
+      "native_log": {
+        "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_calc_token_charanum/native.log",
+        "sha256": "23c7649bd196137ae8bd2348b7c60a70493176a07dc0712b8054fc9fabcada84"
+      },
+      "runs": [
+        {
+          "receipt_path": "SAVEVAR_PARSER_20261115_calc_token_charanum-20261126T205441Z-adee55f2\\result.json",
+          "receipt_sha256": "f0373b34c2a87fb305cf38bb8c1e771a2891a23c822bafb336a1c360503f2508",
+          "returncode": 1,
+          "checks": {
+            "stop_location_and_diagnostic": true,
+            "pyemuera_error_exit": true,
+            "before_marker": true,
+            "continuation_absent": true
+          }
+        }
+      ]
+    },
+    "SAVEVAR_PARSER_20261115_local_token": {
+      "requirement_scope": "REQ0987",
+      "target": "SAVEVAR",
+      "native_log": {
+        "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_local_token/native.log",
+        "sha256": "19a0a715c41084e7a4796bd8aecea9cbe8c25d54dfbbf60199e5de5e3097eec5"
+      },
+      "runs": [
+        {
+          "receipt_path": "SAVEVAR_PARSER_20261115_local_token-20261126T205442Z-0c8b984d\\result.json",
+          "receipt_sha256": "8687e5f4b1a209772705a974fcf64e7162b113c67b233dd33347dcf673255441",
+          "returncode": 1,
+          "checks": {
+            "stop_location_and_diagnostic": true,
+            "pyemuera_error_exit": true,
+            "before_marker": true,
+            "continuation_absent": true
+          }
+        }
+      ]
+    },
+    "SAVEVAR_PARSER_20261115_calc_token_window_title": {
+      "requirement_scope": "REQ0987",
+      "target": "SAVEVAR",
+      "native_log": {
+        "path": "evidence/parser-input-diagnostics-20261124/SAVEVAR_PARSER_20261115_calc_token_window_title/native.log",
+        "sha256": "a37a55123f8d67768b732dbf925f89285d6d9f26d21e1bf72ef797761e01067b"
+      },
+      "runs": [
+        {
+          "receipt_path": "SAVEVAR_PARSER_20261115_calc_token_window_title-20261126T205442Z-bf7c2c73\\result.json",
+          "receipt_sha256": "0ccbbb438cea7f2f596452c5c3b7fafb5dbfa1d9c436287fad57dd8a1ef49da2",
+          "returncode": 1,
+          "checks": {
+            "stop_location_and_diagnostic": true,
+            "pyemuera_error_exit": true,
+            "before_marker": true,
+            "continuation_absent": true
+          }
+        }
+      ]
+    },
+    "SAVEVAR_PREP_PRIVATE_LOCAL_20261116": {
+      "requirement_scope": "REQ0989",
+      "target": "SAVEVAR",
+      "native_log": {
+        "path": "evidence/savevar-prep-original-historical/SAVEVAR_PREP_PRIVATE_LOCAL_20261116/native.log",
+        "sha256": "94e7d90530ef9228b189195188b8b39d8d452c809053d4cedace2b8fbafc1dc7"
+      },
+      "runs": [
+        {
+          "receipt_path": "SAVEVAR_PREP_PRIVATE_LOCAL_20261116-20261126T205445Z-fe06c319\\result.json",
+          "receipt_sha256": "e809de5178b230b9408e4f5c54e89bf05fb8511136e348973dc07f76d5f27749",
+          "returncode": 1,
+          "checks": {
+            "stop_location_and_diagnostic": true,
+            "pyemuera_error_exit": true,
+            "before_marker": true,
+            "continuation_absent": true
+          }
+        }
+      ]
+    },
+    "SAVEVAR_PREP_CONST_HEADER_20261116": {
+      "requirement_scope": "REQ0989",
+      "target": "SAVEVAR",
+      "native_log": {
+        "path": "evidence/savevar-prep-original-historical/SAVEVAR_PREP_CONST_HEADER_20261116/native.log",
+        "sha256": "820d4c7b17dcbe72cbaed9b342c39f6f469e4ce99de4b7acc1a07586632c263a"
+      },
+      "runs": [
+        {
+          "receipt_path": "SAVEVAR_PREP_CONST_HEADER_20261116-20261126T205446Z-5104beef\\result.json",
+          "receipt_sha256": "8e7935910b8b69af371a2bb6641d4bbe219da7749227601d0391f92bf4e140ea",
+          "returncode": 1,
+          "checks": {
+            "stop_location_and_diagnostic": true,
+            "pyemuera_error_exit": true,
+            "before_marker": true,
+            "continuation_absent": true
+          }
+        }
+      ]
+    },
+    "DATA_QUERY_BOUNDARY_20261116_CHKDATA_EXPR_CORRUPT": {
+      "requirement_scope": "REQ1439",
+      "target": "CHKDATA",
+      "native_log": {
+        "path": "evidence/data-query-boundary-original-historical/DATA_QUERY_BOUNDARY_20261116_CHKDATA_EXPR_CORRUPT/native.log",
+        "sha256": "8abbe9f548ec875cd6b66564772764f705265946d7ce2ffe0a4103e99ff60275"
+      },
+      "runs": [
+        {
+          "receipt_path": "DATA_QUERY_BOUNDARY_20261116_CHKDATA_EXPR_CORRUPT-20261126T205446Z-8f8655f6\\result.json",
+          "receipt_sha256": "59431c413cfa85c58094612fb6b49a8a352b4e23265537e84b4c720da52ed67c",
+          "returncode": 0,
+          "checks": {
+            "normal_exit": true,
+            "ordered_section": true
+          }
+        },
+        {
+          "receipt_path": "DATA_QUERY_BOUNDARY_20261116_CHKDATA_EXPR_CORRUPT-20261126T205447Z-82c0ef5c\\result.json",
+          "receipt_sha256": "71b6b13dfd252086b96b2e32bc769dc1c580f018060e455e2e1b4246a92c3a10",
+          "returncode": 0,
+          "checks": {
+            "normal_exit": true,
+            "ordered_section": true
+          }
+        }
+      ]
+    },
+    "DATA_QUERY_BOUNDARY_20261116_CHKDATA_METHOD_CORRUPT": {
+      "requirement_scope": "REQ2249",
+      "target": "CHKDATA",
+      "native_log": {
+        "path": "evidence/data-query-boundary-original-historical/DATA_QUERY_BOUNDARY_20261116_CHKDATA_METHOD_CORRUPT/native.log",
+        "sha256": "8abbe9f548ec875cd6b66564772764f705265946d7ce2ffe0a4103e99ff60275"
+      },
+      "runs": [
+        {
+          "receipt_path": "DATA_QUERY_BOUNDARY_20261116_CHKDATA_METHOD_CORRUPT-20261126T205447Z-beb81bfa\\result.json",
+          "receipt_sha256": "288e116d8e98645ce41e842a33a1932c0a70911c975ef093bc60e5b7394afa28",
+          "returncode": 0,
+          "checks": {
+            "normal_exit": true,
+            "ordered_section": true
+          }
+        },
+        {
+          "receipt_path": "DATA_QUERY_BOUNDARY_20261116_CHKDATA_METHOD_CORRUPT-20261126T205448Z-60286bab\\result.json",
+          "receipt_sha256": "ae7be6a33733fe2cdf765a5bd234e23ec542d21f05fd77ec7097fea724fe80c2",
+          "returncode": 0,
+          "checks": {
+            "normal_exit": true,
+            "ordered_section": true
+          }
+        }
+      ]
+    }
+  },
+  "still_needs_raw_log_link": {
+    "SAVEVAR_ANALYSIS_DUPLICATE_DISTINCT_INDICES_20261116": {
+      "reason": "Analysis transcript matched shipped normalized expectation; raw Native log not present at the pinned digest in the survey ZIP.",
+      "native_log_sha256": "3568dbef985f84c24503815ca5ec481a81445193ffcd97a0d8346d56a2e1c010",
+      "receipt_sha256": "14480f822b458fd7fd509053d92720f68d552a7bd0786b03bbfba8c51ae82f7d"
+    }
+  }
+}

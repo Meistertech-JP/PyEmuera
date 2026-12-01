@@ -1,0 +1,114 @@
+[
+  {
+    "case": "KANALOG01",
+    "engine": "public",
+    "exit": 0,
+    "fixture_sha256": "3056ab9e9d763647a3e7ffd9928fef208b5061c8a90ad6ae33c5be11b4ffd631",
+    "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "native_log_sha256": "0bcb67219e8180d29f347f3f2602c4e26b6d1a3cfc944bf61b69634b7716eee9",
+    "actual": [
+      "Now Loading...",
+      "BEGIN",
+      "MODE0",
+      "[あアｱ A]",
+      "MODE1",
+      "[アアｱ A]",
+      "MODE2",
+      "[あああ A]",
+      "MODE3",
+      "［あああ　Ａ］"
+    ],
+    "native": [
+      "Now Loading...",
+      "BEGIN",
+      "MODE0",
+      "[あアｱ A]",
+      "MODE1",
+      "[アアｱ A]",
+      "MODE2",
+      "[ああｱ A]",
+      "MODE3",
+      "［あああ　Ａ］"
+    ],
+    "matches_native": false,
+    "matches_historical_py": true
+  },
+  {
+    "case": "KANALOG01",
+    "engine": "candidate",
+    "exit": 0,
+    "fixture_sha256": "3056ab9e9d763647a3e7ffd9928fef208b5061c8a90ad6ae33c5be11b4ffd631",
+    "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "pyz_sha256": "8b9e19ac552d7bcc62a396da8cc953a442c730056976b11eb508bc88ffa397f2",
+    "native_log_sha256": "0bcb67219e8180d29f347f3f2602c4e26b6d1a3cfc944bf61b69634b7716eee9",
+    "actual": [
+      "Now Loading...",
+      "BEGIN",
+      "MODE0",
+      "[あアｱ A]",
+      "MODE1",
+      "[アアｱ A]",
+      "MODE2",
+      "[ああｱ A]",
+      "MODE3",
+      "［あああ　Ａ］"
+    ],
+    "native": [
+      "Now Loading...",
+      "BEGIN",
+      "MODE0",
+      "[あアｱ A]",
+      "MODE1",
+      "[アアｱ A]",
+      "MODE2",
+      "[ああｱ A]",
+      "MODE3",
+      "［あああ　Ａ］"
+    ],
+    "matches_native": true,
+    "matches_historical_py": false
+  },
+  {
+    "case": "KANALOG02",
+    "engine": "public",
+    "exit": 0,
+    "fixture_sha256": "ab5052153327ca3577dab899bd13780fe01bc7dfa1f14c4fe9b623809c4c35d5",
+    "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "native_log_sha256": "81f6a29681f2a1794afe833deb5ea8260e197b6c932ba51541b093d1b886aee3",
+    "actual": [
+      "Now Loading...",
+      "BEFORE",
+      "あ"
+    ],
+    "native": [
+      "Now Loading...",
+      "BEFORE",
+      "ｱ"
+    ],
+    "matches_native": false,
+    "matches_historical_py": true
+  },
+  {
+    "case": "KANALOG02",
+    "engine": "candidate",
+    "exit": 0,
+    "fixture_sha256": "ab5052153327ca3577dab899bd13780fe01bc7dfa1f14c4fe9b623809c4c35d5",
+    "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "pyz_sha256": "8b9e19ac552d7bcc62a396da8cc953a442c730056976b11eb508bc88ffa397f2",
+    "native_log_sha256": "81f6a29681f2a1794afe833deb5ea8260e197b6c932ba51541b093d1b886aee3",
+    "actual": [
+      "Now Loading...",
+      "BEFORE",
+      "ｱ"
+    ],
+    "native": [
+      "Now Loading...",
+      "BEFORE",
+      "ｱ"
+    ],
+    "matches_native": true,
+    "matches_historical_py": false
+  }
+]

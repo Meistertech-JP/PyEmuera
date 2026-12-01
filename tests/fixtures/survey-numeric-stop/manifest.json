@@ -1,0 +1,16 @@
+{
+  "survey_revision": "6723f09d7f751a0d705ec9dde52819dc695f4ae1",
+  "source": "evidence/numeric-stop-readback-20261124/cases.json",
+  "cases": [
+    {
+      "case_id": "NUM_ASSIGN_STOPPED_STATE_BADINDEX_20261116",
+      "input_sha256": {
+        "ERB/REVIEW.ERB": "4f4f212738369913decd8ed88fab352fc27c871c0683e0e670e97e0241d7ee53",
+        "ERB/REVIEW.ERH": "8b1dc71341ba12424eb7490e10886c8472502919f48f6429315e7935ab89bae7",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_readback": "DEBUG_CONSOLE_VALUE.txt",
+      "native_readback_sha256": "425b0a57e8f64d68d84c322764ddf49afed663ba2a6cac45786138c9cb635c9c"
+    }
+  ]
+}

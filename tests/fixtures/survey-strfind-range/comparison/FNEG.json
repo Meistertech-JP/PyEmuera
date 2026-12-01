@@ -1,0 +1,23 @@
+{
+  "case_id": "SEARCHRANGE_FNEG",
+  "target": {
+    "kind": "expression_function",
+    "name": "STRFIND"
+  },
+  "scenario_verdict": "different_scoped",
+  "native_result": "Now Loading...\r\nVALUE=0\r\nAFTER\r\n",
+  "py_log_result": "Now Loading...\r\nVALUE=-1\r\nAFTER\r\n",
+  "py_exit_code": 0,
+  "py_stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+  "py_stdout": "Now Loading...\r\nVALUE=-1\r\nAFTER\r\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \r\n",
+  "native_log_sha256s": [
+    "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b",
+    "41a48e4df4f9fd2801e78a8201edd559d21a2a318f2d6d37edfb99e89634be8b"
+  ],
+  "native_runs": 2,
+  "fixture_sha256": "33631b2ba79e4694913ff98fcfd55f47d5ecc3eef4edd83269639c2d4f98b995",
+  "keyboard_events_sent": false,
+  "native_natural_exit_observed": false,
+  "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+  "product_code_changed": false
+}

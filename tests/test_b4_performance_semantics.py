@@ -1,4 +1,5 @@
 """Guard live binding/error boundaries and immutable UTF-16 width caching."""
+import hashlib
 import unittest
 from test_core import Harness
 from pyemuera import substring_utf16 as sub
@@ -9,9 +10,11 @@ from pyemuera.expr import parse
 
 class WidthCache(unittest.TestCase):
     def test_every_utf16_unit_matches_cp932_codec(self):
-        for unit in range(65536):
-            self.assertEqual(sub._cached_unit_width(unit),
-                             len(chr(unit).encode('cp932', errors='replace')))
+        # Encoding.GetEncoding(932).GetByteCount on each single UTF-16 unit
+        # under Windows .NET Framework, in ascending code-unit order.
+        widths = bytes(sub._cached_unit_width(unit) for unit in range(65536))
+        self.assertEqual(hashlib.sha256(widths).hexdigest(),
+                         '9735bdcdc965f2b3c2d8138df3b6af513639997501eab88f4c59aa1aeca72e13')
         self.assertLessEqual(sub._cached_unit_width.cache_info().currsize, 65536)
 
     def test_cache_does_not_merge_caller_type_errors(self):

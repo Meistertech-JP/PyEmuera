@@ -1,0 +1,368 @@
+{
+  "families": {
+    "N4_GATE": {
+      "inputs": {
+        "ERB/MAIN.ERB": "b5bc902461d91d9d9197ef652bfaebabaafa4a3fbc2f60b70fa413ea144dd4f4"
+      },
+      "native_raw_sha256": "0eb217ac5fbdc793d5bb0dbb542f3979d970aec73920f853fd827bb1f2a5ff28",
+      "native_sources": [
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_GATE/native-01/emuera.log",
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_GATE/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "FIND_NUMERIC_SIZE4_20261116_N4_GATE_R0",
+          "marker": "N4_GATE_R0",
+          "wrapped_lines": [],
+          "outcome": "return",
+          "line": 21,
+          "diagnostic": null
+        },
+        {
+          "case_id": "FIND_NUMERIC_SIZE4_20261116_N4_GATE_R1",
+          "marker": "N4_GATE_R1",
+          "wrapped_lines": [],
+          "outcome": "return",
+          "line": 41,
+          "diagnostic": null
+        },
+        {
+          "case_id": "FIND_NUMERIC_SIZE4_20261116_N4_GATE_R2",
+          "marker": "N4_GATE_R2",
+          "wrapped_lines": [],
+          "outcome": "return",
+          "line": 61,
+          "diagnostic": null
+        },
+        {
+          "case_id": "FIND_NUMERIC_SIZE4_20261116_N4_GATE_R3",
+          "marker": "N4_GATE_R3",
+          "wrapped_lines": [],
+          "outcome": "return",
+          "line": 81,
+          "diagnostic": null
+        }
+      ]
+    },
+    "N4_EMPTY_R0": {
+      "inputs": {
+        "ERB/MAIN.ERB": "bf4244bb2bce45f605c2c4b6856773358ee1dbf8b240e24079b1508a62a730c4"
+      },
+      "native_raw_sha256": "8d573e4536eebd3020cd87ecf3d81f97d4d23045f12bc7511fc6fa5c0e3cdae9",
+      "native_sources": [
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_EMPTY_R0/native-01/emuera.log",
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_EMPTY_R0/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "FIND_NUMERIC_SIZE4_20261116_N4_EMPTY_R0_R0",
+          "marker": "N4_EMPTY_R0_R0",
+          "wrapped_lines": [],
+          "outcome": "return",
+          "line": 21,
+          "diagnostic": null
+        }
+      ]
+    },
+    "N4_EMPTY_R1": {
+      "inputs": {
+        "ERB/MAIN.ERB": "2dcbb755136731bf9a35f05483ef8a54f6b641e6593a4196804f088a162021f7"
+      },
+      "native_raw_sha256": "2e8ee24ec99fe7c6f22658626e0d6b035eb9e8e7b6684418618f1ea9b5929961",
+      "native_sources": [
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_EMPTY_R1/native-01/emuera.log",
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_EMPTY_R1/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "FIND_NUMERIC_SIZE4_20261116_N4_EMPTY_R1_R1",
+          "marker": "N4_EMPTY_R1_R1",
+          "wrapped_lines": [],
+          "outcome": "return",
+          "line": 21,
+          "diagnostic": null
+        }
+      ]
+    },
+    "N4_EMPTY_R2": {
+      "inputs": {
+        "ERB/MAIN.ERB": "2c64bea1391f824e9992f2f964edafc2cdad33e5015fc43e792f8d59f02eff23"
+      },
+      "native_raw_sha256": "7eebde7e34ae902cd6582428636acac308192613f6e64bd37354d84a3c531793",
+      "native_sources": [
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_EMPTY_R2/native-01/emuera.log",
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_EMPTY_R2/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "FIND_NUMERIC_SIZE4_20261116_N4_EMPTY_R2_R2",
+          "marker": "N4_EMPTY_R2_R2",
+          "wrapped_lines": [],
+          "outcome": "return",
+          "line": 21,
+          "diagnostic": null
+        }
+      ]
+    },
+    "N4_EMPTY_R3": {
+      "inputs": {
+        "ERB/MAIN.ERB": "76eadd7fc54bd0ae1964d97a463343cd7fe67e0870995901d25e8e9fde49b82e"
+      },
+      "native_raw_sha256": "6771d7ccd6eef4ab4f8a889deb1dda2af1d8dd34996992e8134108963d32643e",
+      "native_sources": [
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_EMPTY_R3/native-01/emuera.log",
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_EMPTY_R3/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "FIND_NUMERIC_SIZE4_20261116_N4_EMPTY_R3_R3",
+          "marker": "N4_EMPTY_R3_R3",
+          "wrapped_lines": [],
+          "outcome": "return",
+          "line": 21,
+          "diagnostic": null
+        }
+      ]
+    },
+    "N4_REVERSE_R0": {
+      "inputs": {
+        "ERB/MAIN.ERB": "8446a33d124129fc046f3af5ac0255f07b5655a5f2e22915f8f848954fe8e300"
+      },
+      "native_raw_sha256": "0f94c9059787318548d76d4ba7244120de971980b2c4ec48fa7037ac314f160c",
+      "native_sources": [
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_REVERSE_R0/native-01/emuera.log",
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_REVERSE_R0/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "FIND_NUMERIC_SIZE4_20261116_N4_REVERSE_R0_R0",
+          "marker": "N4_REVERSE_R0_R0",
+          "wrapped_lines": [],
+          "outcome": "return",
+          "line": 21,
+          "diagnostic": null
+        }
+      ]
+    },
+    "N4_REVERSE_R1": {
+      "inputs": {
+        "ERB/MAIN.ERB": "6ed5c196217c6725dacdc091c5788c4c5b8e6a413b84cb60fec92f3cdbdd2588"
+      },
+      "native_raw_sha256": "eed0639b2e6a75ce949f0c6d119e8b440e620c4b697a595dec63b21637ea9ec4",
+      "native_sources": [
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_REVERSE_R1/native-01/emuera.log",
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_REVERSE_R1/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "FIND_NUMERIC_SIZE4_20261116_N4_REVERSE_R1_R1",
+          "marker": "N4_REVERSE_R1_R1",
+          "wrapped_lines": [],
+          "outcome": "return",
+          "line": 21,
+          "diagnostic": null
+        }
+      ]
+    },
+    "N4_REVERSE_R2": {
+      "inputs": {
+        "ERB/MAIN.ERB": "a61bf6a0a510bbee1a94b5f1a0d29717d779ff22ec4bb9b001e1268f7fbe0792"
+      },
+      "native_raw_sha256": "3fb0f119bb869bb9d9734af80c62a58d46d344311aaa648719f91ae076f61573",
+      "native_sources": [
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_REVERSE_R2/native-01/emuera.log",
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_REVERSE_R2/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "FIND_NUMERIC_SIZE4_20261116_N4_REVERSE_R2_R2",
+          "marker": "N4_REVERSE_R2_R2",
+          "wrapped_lines": [],
+          "outcome": "return",
+          "line": 21,
+          "diagnostic": null
+        }
+      ]
+    },
+    "N4_REVERSE_R3": {
+      "inputs": {
+        "ERB/MAIN.ERB": "a1d9ab694454a05f3ced54faa99191b78086e14173fc7162ccafbe799f8e2cea"
+      },
+      "native_raw_sha256": "d56ff3c996469b1a7a1b16524baa977a16888a3590a38b8b093c8e5b6e931acf",
+      "native_sources": [
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_REVERSE_R3/native-01/emuera.log",
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_REVERSE_R3/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "FIND_NUMERIC_SIZE4_20261116_N4_REVERSE_R3_R3",
+          "marker": "N4_REVERSE_R3_R3",
+          "wrapped_lines": [],
+          "outcome": "return",
+          "line": 21,
+          "diagnostic": null
+        }
+      ]
+    },
+    "N4_STARTNEG_R0": {
+      "inputs": {
+        "ERB/MAIN.ERB": "73a756119310cbed431587c67c45fac828f409b05152994000bf7cbb8e525266"
+      },
+      "native_raw_sha256": "d0722078adea285d0c3d4fea7df4658a5913c02f03baf352af63589bcc09fe81",
+      "native_sources": [
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_STARTNEG_R0/native-01/emuera.log",
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_STARTNEG_R0/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "FIND_NUMERIC_SIZE4_20261116_N4_STARTNEG_R0_R0",
+          "marker": "N4_STARTNEG_R0_R0",
+          "wrapped_lines": [],
+          "outcome": "range_error",
+          "line": 21,
+          "diagnostic": "エラー内容：FINDELEMENT命令の第3引数(-1)は配列ZZFNARRの範囲外です"
+        }
+      ]
+    },
+    "N4_STARTNEG_R1": {
+      "inputs": {
+        "ERB/MAIN.ERB": "2986a275a5474d7d077fc3419f39b3735b20f87c0c2390387fec6f7e8f9e9544"
+      },
+      "native_raw_sha256": "85e3335de5bed96584114ce6e2585871a543b075dd76c843fba669782c70396e",
+      "native_sources": [
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_STARTNEG_R1/native-01/emuera.log",
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_STARTNEG_R1/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "FIND_NUMERIC_SIZE4_20261116_N4_STARTNEG_R1_R1",
+          "marker": "N4_STARTNEG_R1_R1",
+          "wrapped_lines": [],
+          "outcome": "range_error",
+          "line": 21,
+          "diagnostic": "エラー内容：FINDELEMENT命令の第3引数(-1)は配列ZZFNARRの範囲外です"
+        }
+      ]
+    },
+    "N4_STARTNEG_R2": {
+      "inputs": {
+        "ERB/MAIN.ERB": "5514c9d9de88df74d935fde4cbf112ea4896cbf12de1c1b4799e5c5e9310df77"
+      },
+      "native_raw_sha256": "d9ce236d9d4b8c9a87381b43cfd3dabe96c3a7a7991bb9db965c449d4449acf2",
+      "native_sources": [
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_STARTNEG_R2/native-01/emuera.log",
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_STARTNEG_R2/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "FIND_NUMERIC_SIZE4_20261116_N4_STARTNEG_R2_R2",
+          "marker": "N4_STARTNEG_R2_R2",
+          "wrapped_lines": [],
+          "outcome": "range_error",
+          "line": 21,
+          "diagnostic": "エラー内容：FINDLASTELEMENT命令の第3引数(-1)は配列ZZFNARRの範囲外です"
+        }
+      ]
+    },
+    "N4_STARTNEG_R3": {
+      "inputs": {
+        "ERB/MAIN.ERB": "7ba8a03fb626e7f3bab736f99c97100a01103f209dbd6b004935a371d3c1e74b"
+      },
+      "native_raw_sha256": "599b0bc2c06ce438184c13e2ec5d033ac6325c67d03cd85dac49c2cc2fc4fef5",
+      "native_sources": [
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_STARTNEG_R3/native-01/emuera.log",
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_STARTNEG_R3/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "FIND_NUMERIC_SIZE4_20261116_N4_STARTNEG_R3_R3",
+          "marker": "N4_STARTNEG_R3_R3",
+          "wrapped_lines": [],
+          "outcome": "range_error",
+          "line": 21,
+          "diagnostic": "エラー内容：FINDLASTELEMENT命令の第3引数(-1)は配列ZZFNARRの範囲外です"
+        }
+      ]
+    },
+    "N4_END5_R0": {
+      "inputs": {
+        "ERB/MAIN.ERB": "28009dca314c9ce5a73012c1d724e0d205da6e9c01b9a477f52dafa61ef01596"
+      },
+      "native_raw_sha256": "247e85ab277d31997ed06e90a53b0a09130bdbb5e2727586fcf347246ab9de91",
+      "native_sources": [
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_END5_R0/native-01/emuera.log",
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_END5_R0/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "FIND_NUMERIC_SIZE4_20261116_N4_END5_R0_R0",
+          "marker": "N4_END5_R0_R0",
+          "wrapped_lines": [],
+          "outcome": "range_error",
+          "line": 21,
+          "diagnostic": "エラー内容：FINDELEMENT命令の第4引数(5)は配列ZZFNARRの範囲外です"
+        }
+      ]
+    },
+    "N4_END5_R1": {
+      "inputs": {
+        "ERB/MAIN.ERB": "b16be67e56ff809490b38ac4617add385a98c19cba367fd71b920970011ad861"
+      },
+      "native_raw_sha256": "bde9053f33df2e1b8c0b1c0434e9f8b3c432fd9114e243c49a257cd02ff256c2",
+      "native_sources": [
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_END5_R1/native-01/emuera.log",
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_END5_R1/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "FIND_NUMERIC_SIZE4_20261116_N4_END5_R1_R1",
+          "marker": "N4_END5_R1_R1",
+          "wrapped_lines": [],
+          "outcome": "range_error",
+          "line": 21,
+          "diagnostic": "エラー内容：FINDELEMENT命令の第4引数(5)は配列ZZFNARRの範囲外です"
+        }
+      ]
+    },
+    "N4_END5_R2": {
+      "inputs": {
+        "ERB/MAIN.ERB": "59c4f5ca555edb4c972adaaf8e6332845506c9a3000f94ab803103cbb9e3f52b"
+      },
+      "native_raw_sha256": "8c83c2ba3844debd65df01fb6114a39162237036744bf4bdb18f7ee8c7889824",
+      "native_sources": [
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_END5_R2/native-01/emuera.log",
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_END5_R2/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "FIND_NUMERIC_SIZE4_20261116_N4_END5_R2_R2",
+          "marker": "N4_END5_R2_R2",
+          "wrapped_lines": [],
+          "outcome": "range_error",
+          "line": 21,
+          "diagnostic": "エラー内容：FINDLASTELEMENT命令の第4引数(5)は配列ZZFNARRの範囲外です"
+        }
+      ]
+    },
+    "N4_END5_R3": {
+      "inputs": {
+        "ERB/MAIN.ERB": "d9cf5650a391773c4ec2383f291baac3bfe2d048032e274b5748125450e89783"
+      },
+      "native_raw_sha256": "67d31c35e5f774376368a0862dd1bef6777f76b834a5d03ada58c710948b1fd2",
+      "native_sources": [
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_END5_R3/native-01/emuera.log",
+        "evidence/find-element-numeric-size4-followup-20261116/runs/N4_END5_R3/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "FIND_NUMERIC_SIZE4_20261116_N4_END5_R3_R3",
+          "marker": "N4_END5_R3_R3",
+          "wrapped_lines": [],
+          "outcome": "range_error",
+          "line": 21,
+          "diagnostic": "エラー内容：FINDLASTELEMENT命令の第4引数(5)は配列ZZFNARRの範囲外です"
+        }
+      ]
+    }
+  }
+}

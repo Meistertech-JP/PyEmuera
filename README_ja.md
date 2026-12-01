@@ -1,90 +1,73 @@
-# PyEmuera
+# PyEmuera（ぱみゅーら）
 
-PyEmuera は、Emuera 用のバリアント（ERB・CSV で作られたゲーム）を
-文字だけの画面で動かす、Python 製の独立した高互換実装です。
-バリアントのファイルを書き換えずにそのまま読み込めます。
-現時点では、画像・音声・マウス操作・フォント描画は扱いません。
+PyEmuera 3.1.0 · [English](README_en.md)
 
-Emuera専用バリアントが動くeramakerだと思ってください。
+PyEmuera は、Emuera 用のバリアント（ERB・ERH・CSV）を Python で実行する独立した互換実装です。端末でゲームを遊ぶほか、バリアント開発、入力の再生による動作検証、外部ツールとの連携に使えます。Emuera 専用バリアントが動く高機能な eramaker のような感じです。互換性の参照対象は Emuera1824+v24 です。
 
-フォント描画は本家GUI固有の機能を指し、端末そのもののフォント設定は利用できます。ERHにも対応し、本家 Emuera と同じ評価順序・状態変化・保存・文字出力になることを目標にしています。
+## 起動
 
-この版は **PyEmuera 3.0.0（`3.0.0`）** です。すべての Emuera 機能・すべてのバリアントでの互換性は保証しません。確認できている範囲と、まだ確認していない条件は [COMPATIBILITY_ja.md](COMPATIBILITY_ja.md) にまとめています。
+[Releases](https://github.com/Meistertech-JP/PyEmuera/releases) から `PyEmuera-3.1.0-runtime.zip` を取得して展開します。Python 3.10 以上が必要です。Windows では、`ERB` と `CSV` を含むバリアントフォルダーを `Start_PyEmuera.bat` にドラッグ＆ドロップして起動できます。端末では次のコマンドを使います。
 
-PyEmuera は Emuera の公式版ではなく、Emuera やバリアントの作者による承認を受けたものではありません。
-
-## どうしてPythonで？
-
-本家EmueraはWindowsを中心に発展してきたため、Windows以外の環境で動かすにはいくつかのハードルがありました。細かな挙動を調べたり修正したりするにもC#コードの変更と再ビルドが必要で、文字列処理など一部の動作は.NETランタイムやOSの実装に依存するため、アプリケーションのソースコードだけでは追いきれないこともあります。
-
-PyEmueraは、既存のEmuera用バリアントを活かしながら、**動作を読み、変更し、試しやすい実行環境**を目指して作られました。Pythonならソースを変更して再コンパイルなしに試すことができ、文字の入出力は標準入力・標準出力を通じて外部のプログラムからも扱えます。
-
-AIを活用したバリアントの制作・動作検証、プレイの自動化、外部ツールとの連携、そして新しい遊び方の開拓にも使えます。**PyEmueraは、Emueraを遊ぶためだけでなく、Emueraで新しいことをするための実行環境です。**
-
-## 3.0.0 の主な変更
-
-- 変数・参照・添字に対する重複した検査を減らしました。実行時間の変化はバリアントや経路によって異なります。
-- raw文字列代入では、リテラル部分の境界にあるASCII空白を本家に合わせて処理し、全角空白（U+3000）と展開値の空白を保持します。
-- 新規状態の `NEXTCOM`・`PREVCOM` は0です。`BEGIN TRAIN` で-1になる動作とは区別しています。
-- `SAVEDATA` は保存成功時に `RESULT` を上書きしません（引数評価による変更は維持します）。
-- システムメニューでは入力した文字列をそのまま一度だけ表示し、不正な入力では再入力を求めます。
-
-## 性能の確認範囲
-
-複数のバリアントの固定入力経路で、**Beta 3比26.7～35.0%の実行時間短縮と、入力応答の改善**を確認しました。
-
-Windows 10・Python 3.12.10で、固定入力経路と同じ初期ファイル・乱数seed・時計条件を使い、実行順を交互にして測定しました。ウォームアップを除外した後の実行時間の中央値を比較しています。
-
-本家仕様へ合わせる互換修正を含む版全体の比較で、効果はバリアントや経路によって異なります。
-
-規模の大きいバリアントでは、起動や初回の初期化に時間がかかることがあります。リアルタイム性の高いバリアントでは、本家と同じ更新テンポに届かない場合があります。
-
-## 参照している本家 Emuera
-
-参照対象は **Emuera1824+v24** です。EE・EM などの拡張版専用の機能は対象外です。命令・式関数・構文・変数の登録は、同梱の JSON 定義（`pyemuera/specs/`）で管理しています。対応していない処理を、黙って成功扱いにすることはしません。
-
-本家 GUI の画像・音声・マウス操作・フォントの描画は対象外です。PyEmuera は文字の論理出力と端末への表示を扱います。
-
-## 動作環境
-
-- Python 3.10 以上（Python 本体は同梱しません）
-- Windows または Linux の端末。実行には Python 標準ライブラリだけを使い、追加のパッケージ、.NET、実行中のダウンロードは必要ありません。環境の確認例には過去版の記録を含み、現行3.0.0の全環境での合格を示すものではありません。
-- 文字列の比較（並べ替え）は、Windows では OS の照合機能（NLS API）を使います。それ以外の環境では、Microsoft が公開している Windows 10 の照合データを元にした、同梱の `ja-JP` 互換実装を使います。
-
-## 起動方法
-
-```console
-python PyEmuera.pyz "バリアントフォルダー"
+```sh
+python PyEmuera.pyz "variant-folder"
 ```
 
-Windowsでは、`ERB` と `CSV` が入った通常のバリアントフォルダーを `Start_PyEmuera.bat` にドラッグ＆ドロップして起動できます。
+環境に応じて `python3` を使ってください。単体の `PyEmuera.pyz` でも手持ちのバリアントを起動できます。ソースとテストは `PyEmuera-3.1.0-source.zip` に収録しています。
 
-同梱サンプルを使う場合の例：
+![端末でのゲームプレイ](docs/images/gameplay-demo.webp)
 
-```console
-python PyEmuera.pyz ZORKERB
+## 3.1.0 の変更
+
+- Emuera の実測に基づき、式、配列、制御構文、入力、SAVE/LOAD などの動作を改善しました。
+- 実行用 ZIP に ZORKERB I・II を収録しました。
+- JSONL API で実行状態、選択肢、変数の取得と入力操作ができます。
+- 初期化、式評価、反復処理、入力応答に関わる処理を見直しました。効果はバリアントと実行経路によって異なります。
+- 固定経路の計測では、前版と比べて処理時間を最大25.9%短縮しました。
+
+3.1.0 は CLI エンジンです。一部の命令でビットマップやスプライトを内部操作でき、端末には文字を表示します。画像を転送する JSONL API と GUI フロントエンドは今後の開発対象です。[対応機能](docs/features_ja.md)
+
+![ERBによるリアルタイムのワイヤーフレーム描画](docs/images/wireframe-demo.webp)
+
+## 同梱ゲーム
+
+[ZORKERB r30](https://github.com/Meistertech-JP/ZORKERB/releases/tag/r30) は Infocom の Zork I・II を ERB に移植したテキストアドベンチャーです。遊ぶ作品のバッチ（`ZORKERB-I.bat` または `ZORKERB-II.bat`）をダブルクリックするか、展開先で次のように起動します。タイトル画面で `0` を入力すると新規ゲームを開始します。ゲーム内のコマンドは英語です。
+
+```sh
+python PyEmuera.pyz ZORKERB-I
+python PyEmuera.pyz ZORKERB-II
 python PyEmuera.pyz sample --inputs sample/replay.txt --no-wait
 ```
 
-版やオプションは `python PyEmuera.pyz --version`、`python PyEmuera.pyz --help` で確認できます。
+`sample` は「ぱみゅーら散歩帳」です。ZORKERB の移植と原作のライセンス・出典は [ZORKERB の権利表示](examples/zorkerb/THIRD_PARTY_NOTICES.md) と [原作情報](examples/zorkerb/docs/SOURCES.md) を参照してください。実行用 ZIP では `zorkerb/` に共通文書とライセンスがあります。
 
-実行用 ZIP には「ぱみゅーら散歩帳」（`sample/`）と [ZORKERB r29](https://github.com/Meistertech-JP/ZORKERB/releases/tag/r29)（`ZORKERB/`）を同梱しています。ZORKERB は1970年代の大型計算機で生まれたテキストアドベンチャー Zork を起源とする、Zork I の非公式 ERB 移植です。独立した [ZORKERB プロジェクト](https://github.com/Meistertech-JP/ZORKERB)は I・II・III の移植を目指しており、r29 が対応するのは I です。入力は英語で、Z-machine や Frotz は必要ありません。Windows では `ZORKERB` フォルダーを `Start_PyEmuera.bat` にドラッグ＆ドロップできます。権利とライセンスは同梱の `ZORKERB/LICENSE`、`ZORKERB/THIRD_PARTY_NOTICES.md` および `ZORKERB/licenses/` を参照してください。
+ソース用 ZIP では、同じエンジンに `examples/zorkerb/ZORKERB-I` または `examples/zorkerb/ZORKERB-II` をバリアントとして指定します。`examples/zorkerb/` 内の原版文書は r30 の単独配布用です。ソース用 ZIP の照合には展開先直下の `SHA256SUMS.txt` を、原版の照合には r30 の配布物と付属の一覧を使います。
 
-Linux などでは必要に応じて `python3` を使用してください。
+## PyPy
 
-「バリアントフォルダー」は、`ERB` と `CSV` が入っているフォルダーです。
+対応する Python バージョンの PyPy でも実行できます。計算や反復の多い ERB では JIT による高速化が期待でき、効果はプログラムと環境に依存します。
 
-ERB・ERH・CSV・設定ファイルは、BOM があればそれに従い、BOM がなければ CP932（Shift_JIS）として読みます。`--encoding utf-8` などの指定は、この既定の判定を上書きする明示的な設定です。
-
-VM の命令数は既定で無制限です（`--max-steps 0` も無制限）。正の数を指定すると、その数で停止します。
-
-不具合調査用の記録は、まだ存在しないファイル名を指定して出力します。
-
-```console
-python PyEmuera.pyz "バリアントフォルダー" --session-report session-01.json --error-report error-01.json
+```sh
+pypy3 PyEmuera.pyz "variant-folder"
 ```
 
-`--inputs` は入力の再生、`--record-inputs` は実際に受け付けた入力の記録です。入力の記録は指定したときだけ作られ、入力した文字がそのまま含まれます。
+[BadAppleERB v1.0.0](https://github.com/Meistertech-JP/BadAppleERB/releases/tag/v1.0.0) は『Bad Apple!!』の影絵を ERB で計算し、79 桁 × 24 行の端末文字画面に描画します。6,573 フレーム、30 fps の時間軸で 3 分 39.1 秒です。Windows・Linux 向けの公開配布物には PyEmuera 3.0.0 と PyPy 8.0.1（Python 3.12.15）が同梱されています。
+
+PyEmuera 3.1.0 で時間同期モードを全編再生したときの平均は、**PyPy 8.0.1 で 29.4 fps**、**CPython 3.12.10 で 5.9 fps** でした（Windows 10、80×25 の ConPTY 端末）。
+
+## スマートフォン
+
+スマートフォンの Python ターミナルでも、PC と同じ `PyEmuera.pyz` を使えます。Python 3.10 以上を用意し、`python PyEmuera.pyz "variant-folder"`（環境に応じて `python3`）で起動します。バリアントを読み込めて、保存先に書き込める場所から実行してください。
+
+## ドキュメント
+
+- [起動オプション一覧](docs/cli_ja.md) · [セーブの使い方](#セーブ)
+- [対応機能](docs/features_ja.md) · [互換性と検証範囲](COMPATIBILITY_ja.md)
+- [JSONL API](docs/jsonl-api_ja.md) · [変更履歴](CHANGELOG_ja.md)
+- [ライセンス](LICENSE) · [第三者の権利表示](THIRD_PARTY_NOTICES.md)
+
+## 起動オプション
+
+[起動オプション一覧](docs/cli_ja.md)に、表示・文字コード、保存形式、入力再生、解析、レポートなど、すべての引数と既定値をまとめています。端末で一覧を表示するには `python PyEmuera.pyz --help` を実行してください。
 
 ## 事前確認と解析
 
@@ -117,34 +100,13 @@ PyEmuera は、バリアントの ERB・ERH・CSV・設定ファイルと、本�
 
 ## セーブ
 
-既存の本家セーブ（`save00.sav` など）は自動で読み込みます。PyEmuera で保存した内容は `.pyemuera` に書かれ、本家のセーブには書き戻しません。同じ番号のセーブを保存すると `.pyemuera` 側が更新されるため、バックアップするときは `.pyemuera` も含めてください。
+PyEmuera では、本家 Emuera のテキスト形式・バイナリ形式でもセーブできます。次のいずれかで起動し、バリアント内の保存操作を行ってください。
 
 ```console
-python PyEmuera.pyz "バリアントフォルダー" --save-format json
 python PyEmuera.pyz "バリアントフォルダー" --save-format emuera-text
 python PyEmuera.pyz "バリアントフォルダー" --save-format emuera-binary
 ```
 
-本家形式での書き出しは、すべての変数・すべてのバリアントで本家が読み込めることを確認したものではありません。乱数の状態は、既定の `--native-rng source` ではバリアントの `DUMPRAND`・`INITRAND` によってだけ同期します。`--native-rng restore` は自動で復元する拡張機能です。
+本家形式で作成したセーブは、バリアントフォルダー内の `.pyemuera/native-saves` に入ります。既定の形式は PyEmuera の JSON（`--save-format json`）です。既存の本家セーブ（`save00.sav` など）は読み込み元として使えます。同じ番号に保存すると、PyEmuera 側のファイルが更新されます。バックアップには `.pyemuera` も含めてください。
 
-## 既知の制限
-
-- Windows では OS の文字列照合機能を使います。それ以外の環境では互換実装を使います。固定した Windows 10、ja-JP、NLS 0x60305 の Jamo 比較 36,864 方向では、互換実装と保存された .NET Framework の測定結果が 36,864/36,864 で一致しました。この測定範囲外や他の Windows・NLS 環境での完全互換は保証しません。
-- Windows環境で、IMEを使った日本語入力、およびWindows Terminal（ConPTY）上での入力・中断が正常に動作することを確認しています。すべてのIME製品・バージョン・設定の組み合わせを網羅したものではありません。
-- 詳細は [COMPATIBILITY_ja.md](COMPATIBILITY_ja.md) を参照してください。
-
-## バリアントを遊ぶだけの場合
-
-実行用 `PyEmuera-3.0.0-runtime.zip` とソース用 `PyEmuera-3.0.0-source.zip` は別です。通常の起動には実行用 ZIP の `PyEmuera.pyz` と起動用バッチを使用します。ソース用 ZIP は開発・テスト・ビルドに使います。
-
-## 関連文書
-
-- [ARCHITECTURE_ja.md](ARCHITECTURE_ja.md)：実行の流れと、モジュールごとの役割
-- [COMPATIBILITY_ja.md](COMPATIBILITY_ja.md)：互換性の確認範囲（動作を確認したバリアントを含む）と既知の制限
-- [SOURCES.md](SOURCES.md)：参照資料と実装の根拠
-- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)：第三者の権利表示
-- [THIRD_PARTY_MS_NLS_NOTICE_ja.md](THIRD_PARTY_MS_NLS_NOTICE_ja.md)：Microsoft 照合データの出典と利用条件
-
-## ライセンス
-
-PyEmuera 本体は [MIT License](LICENSE) です。第三者のデータと、第三者のソースを参考にした部分は、それぞれ元の条件に従います（[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)、`licenses/`）。
+本家で読み戻せるデータの範囲と乱数の引き継ぎは、[互換性と検証範囲](COMPATIBILITY_ja.md)と[起動オプション一覧](docs/cli_ja.md)を参照してください。

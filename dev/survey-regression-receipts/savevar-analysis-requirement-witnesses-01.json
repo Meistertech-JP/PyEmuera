@@ -1,0 +1,53 @@
+{
+  "scope": "Stored Native analysis, no game execution",
+  "support_sha256": "af6fc7638e4f359b8fe6640492edf1b07ca89093a01a469683ab92b4b07370d8",
+  "cases": {
+    "SAVEVAR_ANALYSIS_DUPLICATE_DISTINCT_INDICES_20261116": {
+      "case_id": "SAVEVAR_ANALYSIS_DUPLICATE_DISTINCT_INDICES_20261116",
+      "requirement_scope": "REQ0987",
+      "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+      "archive_size": 364167680,
+      "member_root": "command-coverage-20261111/evidence/savevar-parser-remaining-followup-20261116/runs/DUPLICATE_DISTINCT_INDICES/native-analysis-01",
+      "members": {
+        "emuera.config": {
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        "ERB/MAIN.ERB": {
+          "sha256": "ecb54badfb83f98d21b8591b137495dfd7e7a16bab4a2fae0462d415c803f9cd",
+          "size": 128
+        },
+        "ERB/STATE.ERH": {
+          "sha256": "d7f93d5aab2e55485f6f0e39c778c1e3c8a13ecb73943130b316704d1d077846",
+          "size": 19
+        },
+        "Analysis.log": {
+          "sha256": "3568dbef985f84c24503815ca5ec481a81445193ffcd97a0d8346d56a2e1c010",
+          "size": 1394
+        },
+        "RECEIPT_AFTER.json": {
+          "sha256": "bc86a265625de3f1cfe393e7957a4eacc5900244cabd21f343212cb9100fb984",
+          "size": 6220
+        }
+      },
+      "normalized_native_lines": [
+        "Now Loading...",
+        "{ERB}読み込み中・・・",
+        "　",
+        "@SYSTEM_TITLE             ",
+        "警告Lv1:{ERB}:2行目:SAVEVAR命令:変数ZZSVDUPを二度以上保存しようとしています",
+        "警告Lv2:{ERB}:2行目:命令の引数解析中に特定できないエラーが発生",
+        "ファイル解析終了：Analysis.logに出力します"
+      ],
+      "candidate_receipt": {
+        "sha256": "14480f822b458fd7fd509053d92720f68d552a7bd0786b03bbfba8c51ae82f7d",
+        "checks": {
+          "normal_exit": true,
+          "complete_transcript": true,
+          "analysis_only": true
+        }
+      },
+      "scope": "Native analysis parser diagnostics only; candidate replay executed zero VM steps."
+    }
+  }
+}

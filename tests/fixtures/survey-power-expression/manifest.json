@@ -1,0 +1,55 @@
+{
+  "source": "evidence/power-expression-parent-review-20261116/INDEPENDENT_RAW_READBACK.json",
+  "readback_sha256": "f21aeb828b793e50800ae1aa794ae871e4238afbcdb46b405a16e0709a125d0e",
+  "baseline_pyz": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+  "candidate_pyz": "9dad6e529bec36ebb24d15aef37f4c2744ab2853efc3f8a941c84ccccc121084",
+  "cases": [
+    {
+      "case_id": "POWER_EXPR_FOLLOWUP_20261116_RANGE",
+      "script": "6133aa10da3a7f221b5fafdeb2c7821c3b8c94f5d41de5dc54111069206517f1.ERB",
+      "config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+      "native_log": "dc9747919e6ed1a590e8967cf9b60f5dd11ff3abb4dcd2217acc68649ba69393.log",
+      "stop": 15,
+      "diagnostic": "累乗結果(9.22337203685478E+18)が64ビット符号付き整数の範囲外です",
+      "scope": "different_scoped"
+    },
+    {
+      "case_id": "POWER_EXPR_FOLLOWUP_20261116_INFINITY",
+      "script": "19d3768f7033885127cad6059eaeb57367bc8827e300fbd7d6982816c68fe03d.ERB",
+      "config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+      "native_log": "a6ba17fe7a43bfbd21bf24af2a9580355cc8ea24bea1244f99d85475501d6332.log",
+      "stop": 15,
+      "diagnostic": "累乗結果が無限大です",
+      "scope": "different_scoped"
+    }
+  ],
+  "controls": [
+    {
+      "case_id": "POWER_EXPR_FOLLOWUP_20261116_ZERO",
+      "script": "c72f4cbfd94c411c54456c710f2c515c0eaf2fd4538b5adb144bbb43d22aae49.ERB",
+      "config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+      "native_log": "2a8edeac4ab4899cf93b24aec7df45e0444d705040d89099cbed186e37b7e66f.log",
+      "stop": null,
+      "diagnostic": null,
+      "scope": "matched_scoped"
+    },
+    {
+      "case_id": "POWER_EXPR_FOLLOWUP_20261116_NEGEXP",
+      "script": "dfda087b2f4439ba3d333edd0cb69ec6f7b2590d7142e5555c517f7c7ab32056.ERB",
+      "config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+      "native_log": "31e5b81562a9486912b29db0cf891c8407ff5d97d29d6c5a92e6bb19d01e1e9d.log",
+      "stop": null,
+      "diagnostic": null,
+      "scope": "matched_scoped"
+    },
+    {
+      "case_id": "POWER_EXPR_FOLLOWUP_20261116_NEGBASE",
+      "script": "5eadf6d659cfb043b6355de1bcf35b5bf794dbff7b05652a06a9ff3be330da4b.ERB",
+      "config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+      "native_log": "9b961117731096c203d24664989c8bc23cf82c504e9a6d5d0d0be7b075b0deeb.log",
+      "stop": null,
+      "diagnostic": null,
+      "scope": "matched_scoped"
+    }
+  ]
+}

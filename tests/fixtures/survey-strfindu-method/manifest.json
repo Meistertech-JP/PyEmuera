@@ -1,0 +1,122 @@
+{
+  "cases": [
+    {
+      "case_id": "STRING_METHOD_NEXT_20261116_STRFINDU_EMPTY_4",
+      "fixture": "STRFINDU_EMPTY_4",
+      "fixture_sha256": "1b34566953097b00d066eedf6c1763c087b7e220e897432c7f7714b03c3aee2f",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log_sha256": "0cef1e3611d9ed212b6ed13ac53d966afe882cf0ef811b12f2e90a6a912e8674",
+      "native_wrap_offsets": [
+        237,
+        326,
+        416,
+        731,
+        820,
+        910,
+        1230,
+        1323,
+        1417,
+        1744,
+        1837,
+        1931
+      ]
+    },
+    {
+      "case_id": "STRING_METHOD_NEXT_20261116_STRFINDU_A_NEG1",
+      "fixture": "STRFINDU_A_NEG1",
+      "fixture_sha256": "68978573fba551e4501a8662357c4eef4517a4e4f16d8f6b4decfecd94e8e713",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log_sha256": "fef52b9c0032acdacb847a25029d88cf606afb5a529b0cec8d136f80b4b36ad1",
+      "native_wrap_offsets": [
+        245,
+        337,
+        430
+      ]
+    },
+    {
+      "case_id": "STRING_METHOD_NEXT_20261116_STRFINDU_A_5",
+      "fixture": "STRFINDU_A_5",
+      "fixture_sha256": "d9bebb600a81d81e37d7d4b4f23e8504833d5d9b2c308ea38c2f832a0b1152b4",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log_sha256": "bed200f137b539928f1c140c9a0dd922c0b8e2a5737f3eab6d4ab273ed07ccdf",
+      "native_wrap_offsets": [
+        239,
+        328,
+        418
+      ]
+    },
+    {
+      "case_id": "STRING_METHOD_NEXT_20261116_STRFINDU_EMPTY_NEG1",
+      "fixture": "STRFINDU_EMPTY_NEG1",
+      "fixture_sha256": "97684f84086f3a3b5ec72bf000170b8ba809f4fca83974aed74193f1af304121",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log_sha256": "318088fc1e343fc0c8dda089364fec07624011d48f08b9616f5b17513c884376",
+      "native_wrap_offsets": [
+        132,
+        255,
+        351,
+        448
+      ]
+    },
+    {
+      "case_id": "STRING_METHOD_NEXT_20261116_STRFINDU_EMPTY_5",
+      "fixture": "STRFINDU_EMPTY_5",
+      "fixture_sha256": "d0a42eed3e3edc74ecb55615b78dd9f3704c3e86aa1c3654fcc0ee51439cdbee",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log_sha256": "77949edab71836c0dac2794596afe58352742d9f3846340f34e8f95fb6aa78df",
+      "native_wrap_offsets": [
+        247,
+        340,
+        434
+      ]
+    },
+    {
+      "fixture": "STRFIND_normal",
+      "conditions": [
+        {
+          "case_id": "STRING_METHOD_NEXT_20261116_STRFIND_A_NEG1",
+          "after_marker": "AFTER STRFIND_A_NEG1 R0=0 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=3 ORDER=123"
+        },
+        {
+          "case_id": "STRING_METHOD_NEXT_20261116_STRFIND_EMPTY_NEG1",
+          "after_marker": "AFTER STRFIND_EMPTY_NEG1 R0=0 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=3 ORDER=123"
+        },
+        {
+          "case_id": "STRING_METHOD_NEXT_20261116_STRFIND_EMPTY_5",
+          "after_marker": "AFTER STRFIND_EMPTY_5 R0=-1 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=3 ORDER=123"
+        },
+        {
+          "case_id": "STRING_METHOD_NEXT_20261116_STRFIND_EMPTY_6",
+          "after_marker": "AFTER STRFIND_EMPTY_6 R0=-1 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=3 ORDER=123"
+        }
+      ],
+      "fixture_sha256": "7530997c69f34ae0f09f7fd5c45a0797b9b94577d19c391886a059acfa4b322d",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_log_sha256": "09686bc6c0a6bb308296b67799801ade9afa3dc6f20eb0f191fe55932b252e2e",
+      "native_wrap_offsets": [
+        238,
+        329,
+        421,
+        825,
+        914,
+        1312,
+        1401,
+        1800,
+        1889,
+        2089,
+        2211,
+        2306,
+        2402,
+        2732,
+        2824,
+        2917,
+        3241,
+        3333,
+        3426,
+        3751,
+        3843,
+        3936
+      ]
+    }
+  ]
+}

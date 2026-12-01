@@ -1,8 +1,8 @@
 """The text/buffer portion of Emuera's HtmlManager, not browser HTML.
 
 Escape and tag-splitting reproduce the supplied source's restricted grammar.
-Buffer roundtrip is a logical-line projection: GDI wrapping, images and absolute
-pixel-positioned buttons are deliberately outside this adapter.
+Buffer readback follows logical lines and retains display-element tags.
+GDI wrapping, bitmap rendering and pixel-positioned buttons use separate projections.
 """
 
 from __future__ import annotations
@@ -98,6 +98,24 @@ class MarkupStyle:
     font: str = 'monospace'
     focus: int = 0xFFFF00
     button: tuple | None = None
+    element: str | None = None
+
+
+def shape_tag(vm, name, parameters):
+    """Serialize the shape's AltText as in ConsoleShapePart.CreateShape."""
+    attrs = " type='" + name + "' param='" + ', '.join(map(str, parameters)) + "'"
+    ui = getattr(vm, 'ui', None)
+    if ui is not None and (color := ui['color']) != vm.default_color:
+        attrs += f" color='#{color:06X}'"
+    return '<shape' + attrs + '>'
+
+
+def write_display_element(console, text, tag):
+    write_element = getattr(console, 'write_display_element', None)
+    if write_element is None:
+        console.write(text, log_text=tag)
+    else:
+        write_element(text, tag)
 
 
 def serialize(runs, alignment=None, default_color=0xC0C0C0, default_font='monospace'):
@@ -117,6 +135,9 @@ def serialize(runs, alignment=None, default_color=0xC0C0C0, default_font='monosp
                 attrs += " pos='" + str(pos) + "'"
             begin.append('<' + tag + attrs + '>')
             end.insert(0, '</' + tag + '>')
+        if style.element is not None:
+            out.append(''.join(begin) + style.element + ''.join(end))
+            continue
         attrs = ''
         if style.font != default_font:
             attrs += " face='" + escape(style.font) + "'"
@@ -352,16 +373,23 @@ def execute(vm, spec, arg):
         parts = split_args(arg)
         if not parts:
             raise EraError('HTML_PRINT命令:引数が足りません', code='E_ARGUMENT')
-        runs, alignment, nobr = parse_html(
-            vm.eval(parts[0]), vm.default_color, vm.ui['font']
-        )
-        if con.current:
+        html = vm.eval(parts[0])
+        # Native PrintHtml returns before flushing pending output for empty input.
+        if html == '':
+            return True
+        runs, alignment, nobr = parse_html(html, vm.default_color, vm.ui['font'])
+        if con.markup_current:
             con.write('', True)
         old = dict(vm.ui)
         old_button = con.button_context
         old_style = con.style_override
         old_focus = con.html_focus
+        old_group = con._display_group
         try:
+            # Emuera marks only the first display row from HTML_PRINT as a
+            # logical line. Explicit breaks still reach the terminal and log.
+            if any('\n' in text for text, _ in runs):
+                con._display_group = object()
             vm.ui['alignment'] = alignment
             for text, st in runs:
                 con.style_override = (st.color, old['bgcolor'], st.bits)
@@ -369,13 +397,14 @@ def execute(vm, spec, arg):
                 con.html_focus = st.focus
                 con.button_context = st.button
                 con.write(text)
-            if con.current or not runs:
+            if con.markup_current or not runs:
                 con.write('', True)
         finally:
             vm.ui.update(old)
             con.style_override = old_style
             con.button_context = old_button
             con.html_focus = old_focus
+            con._display_group = old_group
         return True
     return False
 
@@ -390,17 +419,18 @@ def function(vm, name, nodes):
         index = integer(values[0]) if values and values[0] is not None else 0
         if index < 0:
             raise EraError(
-                'HTML_GETPRINTEDSTR index must be nonnegative', code='E_ARGUMENT'
+                '引数を0未満にできません', code='E_ARGUMENT'
             )
-        if index >= len(vm.console.markup_lines):
+        rows = vm.console.markup_display_lines(index)
+        if not rows:
             return ''
-        runs, alignment = vm.console.markup_lines[-1 - index]
-        return serialize(
-            runs,
-            alignment,
-            vm.default_color,
-            vm.data.config.get('フォント名', 'ＭＳ ゴシック'),
-        )
+        options = {
+            'default_color': vm.default_color,
+            'default_font': vm.data.config.get('フォント名', 'ＭＳ ゴシック'),
+        }
+        alignment = rows[0][1].lower()
+        body = '<br>'.join(serialize(runs, **options) for runs, _ in rows)
+        return f"<p align='{alignment}'><nobr>{body}</nobr></p>"
     if name == 'HTML_POPPRINTINGSTR':
         result = serialize(
             vm.console.markup_current,

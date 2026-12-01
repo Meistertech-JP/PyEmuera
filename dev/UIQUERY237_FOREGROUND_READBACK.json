@@ -1,0 +1,99 @@
+{
+  "native_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "pyz_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+  "source_receipt_sha256": "cd27b75b28ff4bfecaa732e5e2dda4f0abf3eab7a1ad27278aeb5d5a39952e83",
+  "fixture_manifest_sha256": "b31eb31b42be3c3f73c861d2bbe85741ab641bad3ccacccaa93861151b5ec139",
+  "input_desktop_restored": true,
+  "isolation_seconds": 1.964658,
+  "input_sent": false,
+  "scope": "Visible Windows classic console on a dedicated input desktop. No key presses; a pressed/released transition is outside these three fixtures.",
+  "cases": {
+    "UIQUERY237_getkey_method_normal": {
+      "fixture_inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/SEARCHBOUND01.ERB": "cc677a54d272aeaedd91a30ea61a5d5ca4c62c226d4f2d4fb053d4a1235bcedc"
+      },
+      "reference_native_log": {
+        "path": "tests/fixtures/survey-platform-query/foreground/UIQUERY237_getkey_method_normal.log",
+        "sha256": "10aba64acc1502ae5526a9b5244fc921dd78ba7453526839d75d57b98660bd32",
+        "bytes": 402
+      },
+      "observations": [
+        "BEGIN237 getkey_method_normal",
+        "OBS237 S=1 V=0 A=1 R=0",
+        "OBS237 S=2 V=0 A=2 R=0",
+        "DONE237"
+      ],
+      "candidate_outputlog_identical": true,
+      "native": {
+        "archived_receipt_sha256": "9e9e9e2e6bf38aa38beed292b232c930e23d89fe08ce64f773266aedb8fcf3d8",
+        "natural_exit_observed": false
+      },
+      "candidate": {
+        "worker_receipt_sha256": "3c14c022cc39be4fe15a656e0b3278e3f89e1c155d3f3e60f15fe14545060b46",
+        "start_utc": "2026-11-29T05:35:56.514512+00:00",
+        "exit_code": 0,
+        "foreground_samples": 23,
+        "owned_job_terminal": true
+      }
+    },
+    "UIQUERY237_getkeytriggered_method_normal": {
+      "fixture_inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/SEARCHBOUND01.ERB": "c670acc2410ebeadc8ce410c3535abec591ccee6974e4387b85f03a6a6ac9f67"
+      },
+      "reference_native_log": {
+        "path": "tests/fixtures/survey-platform-query/foreground/UIQUERY237_getkeytriggered_method_normal.log",
+        "sha256": "6c490ee0bde5a7c85d138a5e138d9db3ff9b35665014388a8841ca251d0f8cf8",
+        "bytes": 420
+      },
+      "observations": [
+        "BEGIN237 getkeytriggered_method_normal",
+        "OBS237 S=1 V=0 A=1 R=0",
+        "OBS237 S=2 V=0 A=2 R=0",
+        "DONE237"
+      ],
+      "candidate_outputlog_identical": true,
+      "native": {
+        "archived_receipt_sha256": "9e9e9e2e6bf38aa38beed292b232c930e23d89fe08ce64f773266aedb8fcf3d8",
+        "natural_exit_observed": false
+      },
+      "candidate": {
+        "worker_receipt_sha256": "305537dc8cf6b31846a73b89e18610bc5eb5a0e0ef32945060e16ea93612390f",
+        "start_utc": "2026-11-29T05:35:57.138326+00:00",
+        "exit_code": 0,
+        "foreground_samples": 22,
+        "owned_job_terminal": true
+      }
+    },
+    "UIQUERY237_isactive_method_normal": {
+      "fixture_inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/SEARCHBOUND01.ERB": "3bfee4842ec6f4cb60668e41fa9a306135f90535a12912c966b4ebeda4395b31"
+      },
+      "reference_native_log": {
+        "path": "tests/fixtures/survey-platform-query/foreground/UIQUERY237_isactive_method_normal.log",
+        "sha256": "a8aa494a0a491a0088b576d393584a72c82523d62121efc84b4464d64c8877fb",
+        "bytes": 406
+      },
+      "observations": [
+        "BEGIN237 isactive_method_normal",
+        "OBS237 S=1 V=1 A=0 R=1",
+        "OBS237 S=2 V=1 A=0 R=1",
+        "DONE237"
+      ],
+      "candidate_outputlog_identical": true,
+      "native": {
+        "archived_receipt_sha256": "9e9e9e2e6bf38aa38beed292b232c930e23d89fe08ce64f773266aedb8fcf3d8",
+        "natural_exit_observed": false
+      },
+      "candidate": {
+        "worker_receipt_sha256": "7ca61c852058b425d8e99e886ca7a57934aa97db3a7141c15079b3b8dd0f02f0",
+        "start_utc": "2026-11-29T05:35:57.735339+00:00",
+        "exit_code": 0,
+        "foreground_samples": 22,
+        "owned_job_terminal": true
+      }
+    }
+  }
+}

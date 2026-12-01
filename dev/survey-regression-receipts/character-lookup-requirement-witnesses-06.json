@@ -1,0 +1,513 @@
+{
+  "survey_sha256": "9a9497c5cff98477e17d068d10e06a97f29f0dd2306650d8bd64b3041c943124",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "cases": {
+    "ADDCHARA_NOARGS_20261113": {
+      "requirement_axes": [
+        "REQ0229"
+      ],
+      "source_lines": [
+        [
+          4,
+          "ADDCHARA"
+        ]
+      ],
+      "selected_native_and_candidate": [
+        "Now Loading...",
+        "CASE ADDCHARA_NOARGS",
+        "BEFORE N=0"
+      ],
+      "stop": [
+        4,
+        "ADDCHARA命令:引数が設定されていません"
+      ],
+      "post_fault_state": {
+        "CHARANUM": 0,
+        "pinned_debugger_copy_sha256": "4e91060be2999bafc2e9c9cb7161312d15a471d7f3fcf8a2872be61b78feb909",
+        "comparison": "re-executed formal VM-vs-debugger assertion"
+      },
+      "historical_cli": [
+        "Now Loading...",
+        "CASE ADDCHARA_NOARGS",
+        "BEFORE N=0"
+      ],
+      "historical_cli_stderr": [
+        "ERB/SEARCHBOUND01.ERB:4: E_ARGUMENT: 引数が設定されていません",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:4"
+      ],
+      "archived_inputs": {
+        "ERB/SEARCHBOUND01.ERB": [
+          "evidence/chara-add-boundaries-historical/ADDCHARA_NOARGS_20261113/ERB/SEARCHBOUND01.ERB",
+          "54fa8ba6eef05a535f80ecca65cc3b7e8532e940761ab2c8c7330e3f2aeb263c"
+        ],
+        "csv/CHARA0.CSV": [
+          "evidence/chara-add-boundaries-historical/ADDCHARA_NOARGS_20261113/csv/CHARA0.CSV",
+          "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7"
+        ],
+        "csv/CHARA10.CSV": [
+          "evidence/chara-add-boundaries-historical/ADDCHARA_NOARGS_20261113/csv/CHARA10.CSV",
+          "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5"
+        ],
+        "csv/CHARA20.CSV": [
+          "evidence/chara-add-boundaries-historical/ADDCHARA_NOARGS_20261113/csv/CHARA20.CSV",
+          "03f288443413702a3f013c6b281ad15994557e04f326e10763cbd5ce3600e489"
+        ],
+        "emuera.config": [
+          "evidence/chara-add-boundaries-historical/ADDCHARA_NOARGS_20261113/emuera.config",
+          "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        ]
+      },
+      "archived_outputs": {
+        "native.log": [
+          "evidence/chara-add-boundaries-historical/ADDCHARA_NOARGS_20261113/native-01/emuera.log",
+          "11a8a246f527527fe7b6d5d9bed1dc3aebfeea7c14cacf7e5f4720bb5c3d5f4e"
+        ],
+        "native-02.log": [
+          "evidence/chara-add-boundaries-historical/ADDCHARA_NOARGS_20261113/native-02/emuera.log",
+          "11a8a246f527527fe7b6d5d9bed1dc3aebfeea7c14cacf7e5f4720bb5c3d5f4e"
+        ],
+        "stdout.bin": [
+          "evidence/chara-add-boundaries-historical/ADDCHARA_NOARGS_20261113/public-01/stdout.bin",
+          "30b6ea29e18d442dc1ac2dffba29e05778157b606a3a7f73fa4ff01251206fb8"
+        ],
+        "stderr.bin": [
+          "evidence/chara-add-boundaries-historical/ADDCHARA_NOARGS_20261113/public-01/stderr.bin",
+          "b8060f5b2e91fae5b8676a71e5fef0b0fedbb267b9755e96950839bed0640907"
+        ]
+      },
+      "product_input_sha256": {
+        "ERB/SEARCHBOUND01.ERB": "54fa8ba6eef05a535f80ecca65cc3b7e8532e940761ab2c8c7330e3f2aeb263c",
+        "csv/CHARA0.CSV": "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7",
+        "csv/CHARA10.CSV": "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5",
+        "csv/CHARA20.CSV": "03f288443413702a3f013c6b281ad15994557e04f326e10763cbd5ce3600e489",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "candidate_stdout_sha256": "30b6ea29e18d442dc1ac2dffba29e05778157b606a3a7f73fa4ff01251206fb8",
+      "candidate_stderr_sha256": "5eaea745c0eef81e04cb542343d0bf27443bd2dec322c45b44ccbab3393495cc"
+    },
+    "ADDCHARA_UNKNOWN_CSV_20261113": {
+      "requirement_axes": [
+        "REQ0229"
+      ],
+      "source_lines": [
+        [
+          4,
+          "ADDCHARA 9999"
+        ]
+      ],
+      "selected_native_and_candidate": [
+        "Now Loading...",
+        "CASE ADDCHARA_UNKNOWN_CSV",
+        "BEFORE N=0"
+      ],
+      "stop": [
+        4,
+        "定義していないキャラクタを作成しようとしました"
+      ],
+      "post_fault_state": {
+        "CHARANUM": 0,
+        "pinned_debugger_copy_sha256": "47e2f00c1e6c4fe112a2bdc62eda5d866abbc7fe4e0b29b55b02bcb069d0a6f2",
+        "comparison": "re-executed formal VM-vs-debugger assertion"
+      },
+      "historical_cli": [
+        "Now Loading...",
+        "CASE ADDCHARA_UNKNOWN_CSV",
+        "BEFORE N=0"
+      ],
+      "historical_cli_stderr": [
+        "ERB/SEARCHBOUND01.ERB:4: E_CSV: 定義していないキャラクタを作成しようとしました",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:4"
+      ],
+      "archived_inputs": {
+        "ERB/SEARCHBOUND01.ERB": [
+          "evidence/chara-add-boundaries-historical/ADDCHARA_UNKNOWN_CSV_20261113/ERB/SEARCHBOUND01.ERB",
+          "ec1de48427d00c8c168db281ec07394455c73251139b278b7555300f313bcea7"
+        ],
+        "csv/CHARA0.CSV": [
+          "evidence/chara-add-boundaries-historical/ADDCHARA_UNKNOWN_CSV_20261113/csv/CHARA0.CSV",
+          "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7"
+        ],
+        "csv/CHARA10.CSV": [
+          "evidence/chara-add-boundaries-historical/ADDCHARA_UNKNOWN_CSV_20261113/csv/CHARA10.CSV",
+          "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5"
+        ],
+        "csv/CHARA20.CSV": [
+          "evidence/chara-add-boundaries-historical/ADDCHARA_UNKNOWN_CSV_20261113/csv/CHARA20.CSV",
+          "03f288443413702a3f013c6b281ad15994557e04f326e10763cbd5ce3600e489"
+        ],
+        "emuera.config": [
+          "evidence/chara-add-boundaries-historical/ADDCHARA_UNKNOWN_CSV_20261113/emuera.config",
+          "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        ]
+      },
+      "archived_outputs": {
+        "native.log": [
+          "evidence/chara-add-boundaries-historical/ADDCHARA_UNKNOWN_CSV_20261113/native-01/emuera.log",
+          "ef746464d60e0eb362e614f342dfb44bcc5d59c1d0baa1347b742bc33d507a93"
+        ],
+        "native-02.log": [
+          "evidence/chara-add-boundaries-historical/ADDCHARA_UNKNOWN_CSV_20261113/native-02/emuera.log",
+          "ef746464d60e0eb362e614f342dfb44bcc5d59c1d0baa1347b742bc33d507a93"
+        ],
+        "stdout.bin": [
+          "evidence/chara-add-boundaries-historical/ADDCHARA_UNKNOWN_CSV_20261113/public-01/stdout.bin",
+          "f028665f283ab4a8414307666560c092283032855008a160976577f9acb43f0c"
+        ],
+        "stderr.bin": [
+          "evidence/chara-add-boundaries-historical/ADDCHARA_UNKNOWN_CSV_20261113/public-01/stderr.bin",
+          "ee18d216c5a935f192111cf4813ce12bd450f17cb4e93413bb05314d6f63e36e"
+        ]
+      },
+      "product_input_sha256": {
+        "ERB/SEARCHBOUND01.ERB": "ec1de48427d00c8c168db281ec07394455c73251139b278b7555300f313bcea7",
+        "csv/CHARA0.CSV": "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7",
+        "csv/CHARA10.CSV": "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5",
+        "csv/CHARA20.CSV": "03f288443413702a3f013c6b281ad15994557e04f326e10763cbd5ce3600e489",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "candidate_stdout_sha256": "f028665f283ab4a8414307666560c092283032855008a160976577f9acb43f0c",
+      "candidate_stderr_sha256": "01f076d93e26372bc3e79988640f2fc27bc25c6b04cade6c8726d294fba10cec"
+    },
+    "ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113": {
+      "requirement_axes": [
+        "REQ0239"
+      ],
+      "source_lines": [
+        [
+          10,
+          "ADDDEFCHARA"
+        ]
+      ],
+      "selected_native_and_candidate": [
+        "Now Loading...",
+        "CASE ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE",
+        "HELPER BEFORE"
+      ],
+      "stop": [
+        10,
+        "@SYSTEM_TITLE以外でこの命令を使うことはできません"
+      ],
+      "post_fault_state": null,
+      "historical_cli": [
+        "Now Loading...",
+        "CASE ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE",
+        "HELPER BEFORE"
+      ],
+      "historical_cli_stderr": [
+        "ERB/SEARCHBOUND01.ERB:10: E_FUNCTION: @SYSTEM_TITLE以外でこの命令を使うことはできません",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3",
+        "  at @ADD_OUTSIDE ERB/SEARCHBOUND01.ERB:10"
+      ],
+      "archived_inputs": {
+        "ERB/SEARCHBOUND01.ERB": [
+          "evidence/character-add-diagnostics-20261124/ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113/ERB/SEARCHBOUND01.ERB",
+          "26f6d974fea09e122f2c885f471fb81c1389daa94c041d7abcbb6f7d79094ab8"
+        ],
+        "csv/CHARA0.CSV": [
+          "evidence/character-add-diagnostics-20261124/ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113/csv/CHARA0.CSV",
+          "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7"
+        ],
+        "csv/CHARA10.CSV": [
+          "evidence/character-add-diagnostics-20261124/ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113/csv/CHARA10.CSV",
+          "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5"
+        ],
+        "csv/GAMEBASE.CSV": [
+          "evidence/character-add-diagnostics-20261124/ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113/csv/GAMEBASE.CSV",
+          "465d684138a679b8f30dccfa2795694a02e42357a3cf648bb3e5a71083ecd241"
+        ],
+        "emuera.config": [
+          "evidence/character-add-diagnostics-20261124/ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113/emuera.config",
+          "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        ]
+      },
+      "archived_outputs": {
+        "native-01": [
+          "evidence/character-add-diagnostics-20261124/ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113/native-01-native_log.txt",
+          "a20f6f28cdcf5efe80ce5b96f6f434db3b65b0b42dfacaa92e8604fe3ba468ea"
+        ],
+        "native-02": [
+          "evidence/character-add-diagnostics-20261124/ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113/native-02-native_log.txt",
+          "a20f6f28cdcf5efe80ce5b96f6f434db3b65b0b42dfacaa92e8604fe3ba468ea"
+        ],
+        "stdout": [
+          "evidence/character-add-diagnostics-20261124/ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113/public-stdout.txt",
+          "de8dc6d6660509cee93c80d0c5d679b9fdeed8e4552a0c40e04684972802a44c"
+        ],
+        "stderr": [
+          "evidence/character-add-diagnostics-20261124/ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113/public-stderr.txt",
+          "6f5567aba47df9a1b5a1620992ecee6111ab672caca1780bfed6009c807618f1"
+        ]
+      },
+      "product_input_sha256": {
+        "ERB/SEARCHBOUND01.ERB": "26f6d974fea09e122f2c885f471fb81c1389daa94c041d7abcbb6f7d79094ab8",
+        "csv/CHARA0.CSV": "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7",
+        "csv/CHARA10.CSV": "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5",
+        "csv/GAMEBASE.CSV": "465d684138a679b8f30dccfa2795694a02e42357a3cf648bb3e5a71083ecd241",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "candidate_stdout_sha256": "de8dc6d6660509cee93c80d0c5d679b9fdeed8e4552a0c40e04684972802a44c",
+      "candidate_stderr_sha256": "65423819016565883c6b623f1ce119b5e74d3e708461383f6c9ee0babafe8b21"
+    },
+    "CHARA_CURRENT_NORMAL_OFF_20261115": {
+      "requirement_axes": [
+        "REQ2149",
+        "REQ1334"
+      ],
+      "source_lines": [
+        [
+          14,
+          "FLAG:7=GETCHARA(CL_ID(),CL_FLAG())"
+        ],
+        [
+          25,
+          "GETCHARA CL_ID(),CL_FLAG()"
+        ],
+        [
+          36,
+          "FLAG:7=GETCHARA(CL_ID(),CL_FLAG())"
+        ],
+        [
+          47,
+          "GETCHARA CL_ID(),CL_FLAG()"
+        ]
+      ],
+      "selected_native_and_candidate": [
+        "CL_SETUP ID=0 OPT=0 R=0 S=[] V=0 N=3",
+        "CL_GETCHARA_expr_10_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "CL_ID_ENTER ID=1 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "CL_GETCHARA_expr_10_AFTER ID=1 OPT=0 R=777 S=[SENTINEL] V=0 N=3",
+        "CL_GETCHARA_cmd_10_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "CL_ID_ENTER ID=1 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "CL_GETCHARA_cmd_10_AFTER ID=1 OPT=0 R=0 S=[SENTINEL] V=-888 N=3",
+        "CL_GETCHARA_expr_99_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "CL_ID_ENTER ID=1 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "CL_GETCHARA_expr_99_AFTER ID=1 OPT=0 R=777 S=[SENTINEL] V=-1 N=3",
+        "CL_GETCHARA_cmd_99_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "CL_ID_ENTER ID=1 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "CL_GETCHARA_cmd_99_AFTER ID=1 OPT=0 R=-1 S=[SENTINEL] V=-888 N=3",
+        "CL_DONE"
+      ],
+      "stop": null,
+      "post_fault_state": null,
+      "historical_cli": [
+        "Now Loading...",
+        "CL_SETUP ID=0 OPT=0 R=0 S=[] V=0 N=3",
+        "CL_GETCHARA_expr_10_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "※※※ログファイルをemuera.logに出力しました※※※",
+        "CL_ID_ENTER ID=1 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "CL_FLAG_ENTER ID=1 OPT=1 R=777 S=[SENTINEL] V=-888 N=3",
+        "CL_GETCHARA_expr_10_AFTER ID=1 OPT=1 R=777 S=[SENTINEL] V=0 N=3",
+        "※※※ログファイルをemuera.logに出力しました※※※",
+        "CL_GETCHARA_cmd_10_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "※※※ログファイルをemuera.logに出力しました※※※",
+        "CL_ID_ENTER ID=1 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "CL_FLAG_ENTER ID=1 OPT=1 R=777 S=[SENTINEL] V=-888 N=3",
+        "CL_GETCHARA_cmd_10_AFTER ID=1 OPT=1 R=0 S=[SENTINEL] V=-888 N=3",
+        "※※※ログファイルをemuera.logに出力しました※※※",
+        "CL_GETCHARA_expr_99_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "※※※ログファイルをemuera.logに出力しました※※※",
+        "CL_ID_ENTER ID=1 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "CL_FLAG_ENTER ID=1 OPT=1 R=777 S=[SENTINEL] V=-888 N=3",
+        "CL_GETCHARA_expr_99_AFTER ID=1 OPT=1 R=777 S=[SENTINEL] V=-1 N=3",
+        "※※※ログファイルをemuera.logに出力しました※※※",
+        "CL_GETCHARA_cmd_99_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "※※※ログファイルをemuera.logに出力しました※※※",
+        "CL_ID_ENTER ID=1 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "CL_FLAG_ENTER ID=1 OPT=1 R=777 S=[SENTINEL] V=-888 N=3",
+        "CL_GETCHARA_cmd_99_AFTER ID=1 OPT=1 R=-1 S=[SENTINEL] V=-888 N=3",
+        "※※※ログファイルをemuera.logに出力しました※※※",
+        "CL_DONE"
+      ],
+      "historical_cli_stderr": null,
+      "archived_inputs": {
+        "emuera.config": [
+          "evidence/arrayordereffect-matchexpr-original-historical/shared/inputs/emuera.config",
+          "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        ],
+        "csv/CHARA10.CSV": [
+          "evidence/config-lookup-method-original-historical/CHARLOOKUPINVOKE/native-01/csv/CHARA10.CSV",
+          "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b"
+        ],
+        "csv/CHARA20.CSV": [
+          "evidence/config-lookup-method-original-historical/CHARLOOKUPINVOKE/native-01/csv/CHARA20.CSV",
+          "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc"
+        ]
+      },
+      "archived_outputs": {
+        "native_log": [
+          "evidence/chara-lookup-normal-session-readback/CHARA_CURRENT_NORMAL_OFF_20261115/native-history.bin",
+          "512b9d14120dcde813715266b65212ae31212932fbd2590398f47c6ad78d54e6"
+        ],
+        "pyemuera_log": [
+          "evidence/chara-lookup-normal-session-readback/CHARA_CURRENT_NORMAL_OFF_20261115/public-history.bin",
+          "4ac874c8909e39246d1d7e12785b61f852e0052dc99643db5ddc42bbd9776b5b"
+        ]
+      },
+      "product_input_sha256": {
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "ERB/SEARCHBOUND01.ERB": "4b61247f548db68aeb10cda56530aec4316a379ca733cde2dbc1861f222605c5",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "candidate_stdout_sha256": "0da82703c68fbe10605a07628c4a1163974fc746a80ec33b5223c39ec3c69184",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "CHARA_CURRENT_GETCHARA_EXPR_OFF_FAULT_20261115": {
+      "requirement_axes": [
+        "REQ1334"
+      ],
+      "source_lines": [
+        [
+          14,
+          "FLAG:7=GETCHARA(CL_ID(),CL_FLAG())"
+        ]
+      ],
+      "selected_native_and_candidate": [
+        "CL_SETUP ID=0 OPT=0 R=0 S=[] V=0 N=3",
+        "CL_GETCHARA_expr_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "CL_ID_ENTER ID=1 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "CL_GETCHARA_expr_AFTER ID=1 OPT=0 R=777 S=[SENTINEL] V=0 N=3",
+        "CL_DONE"
+      ],
+      "stop": null,
+      "post_fault_state": null,
+      "historical_cli": [
+        "Now Loading...",
+        "CL_SETUP ID=0 OPT=0 R=0 S=[] V=0 N=3",
+        "CL_GETCHARA_expr_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+        "CL_ID_ENTER ID=1 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "CL_FLAG_ENTER ID=1 OPT=1 R=777 S=[SENTINEL] V=-888 N=3"
+      ],
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/SEARCHBOUND01.ERB:29: E_ARITH: 0による除算が行なわれました",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:14",
+        "  at @CL_FLAG ERB/SEARCHBOUND01.ERB:29"
+      ],
+      "archived_inputs": {
+        "ERB/SEARCHBOUND01.ERB": [
+          "evidence/chara-lookup-fault-original-historical/inputs/f34ceecb2d5e60de8261dfa4162b41264adcecd5baea31b7f33b6ef001dec815/SEARCHBOUND01.ERB",
+          "f34ceecb2d5e60de8261dfa4162b41264adcecd5baea31b7f33b6ef001dec815"
+        ],
+        "csv/CHARA10.CSV": [
+          "evidence/chara-lookup-fault-original-historical/inputs/d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b/CHARA10.CSV",
+          "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b"
+        ],
+        "csv/CHARA20.CSV": [
+          "evidence/chara-lookup-fault-original-historical/inputs/10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc/CHARA20.CSV",
+          "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc"
+        ],
+        "emuera.config": [
+          "evidence/chara-lookup-fault-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        ]
+      },
+      "archived_outputs": {
+        "native-01/emuera.log": [
+          "evidence/chara-lookup-fault-original-historical/CHARA_CURRENT_GETCHARA_EXPR_OFF_FAULT_20261115/native-01/emuera.log",
+          "562b0b3b6d0657a7b5c2be3ad30080dc24d2d0169bd32b0a978a87539d7b2f17"
+        ],
+        "native-02/emuera.log": [
+          "evidence/chara-lookup-fault-original-historical/CHARA_CURRENT_GETCHARA_EXPR_OFF_FAULT_20261115/native-02/emuera.log",
+          "562b0b3b6d0657a7b5c2be3ad30080dc24d2d0169bd32b0a978a87539d7b2f17"
+        ],
+        "public-01/stdout.bin": [
+          "evidence/chara-lookup-fault-original-historical/CHARA_CURRENT_GETCHARA_EXPR_OFF_FAULT_20261115/public-01/stdout.bin",
+          "802899c921889f657cccf9d235ea6011b53b8cdb2c4fd7c1a695042b3580843b"
+        ],
+        "public-01/stderr.bin": [
+          "evidence/chara-lookup-fault-original-historical/CHARA_CURRENT_GETCHARA_EXPR_OFF_FAULT_20261115/public-01/stderr.bin",
+          "8f4d0f9849483c5ad910f2289b06d49c607499669198c2161050578247baf40d"
+        ]
+      },
+      "product_input_sha256": {
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "ERB/SEARCHBOUND01.ERB": "f34ceecb2d5e60de8261dfa4162b41264adcecd5baea31b7f33b6ef001dec815",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "candidate_stdout_sha256": "1b80292e7f5f8756f2061b57b67871498401327c2d0a658d8b60059c975bbc4f",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "CHARA_CURRENT_GETCHARA_CMD_OFF_FAULT_20261115": {
+      "requirement_axes": [
+        "REQ2149"
+      ],
+      "source_lines": [
+        [
+          14,
+          "GETCHARA CL_ID(),CL_FLAG()"
+        ]
+      ],
+      "selected_native_and_candidate": [
+        "CL_SETUP ID=0 OPT=0 R=0 S=[] V=0 N=3",
+        "CL_GETCHARA_cmd_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "CL_ID_ENTER ID=1 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "CL_GETCHARA_cmd_AFTER ID=1 OPT=0 R=0 S=[SENTINEL] V=-888 N=3",
+        "CL_DONE"
+      ],
+      "stop": null,
+      "post_fault_state": null,
+      "historical_cli": [
+        "Now Loading...",
+        "CL_SETUP ID=0 OPT=0 R=0 S=[] V=0 N=3",
+        "CL_GETCHARA_cmd_BEFORE ID=0 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+        "CL_ID_ENTER ID=1 OPT=0 R=777 S=[SENTINEL] V=-888 N=3",
+        "CL_FLAG_ENTER ID=1 OPT=1 R=777 S=[SENTINEL] V=-888 N=3"
+      ],
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/SEARCHBOUND01.ERB:29: E_ARITH: 0による除算が行なわれました",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:14",
+        "  at @CL_FLAG ERB/SEARCHBOUND01.ERB:29"
+      ],
+      "archived_inputs": {
+        "ERB/SEARCHBOUND01.ERB": [
+          "evidence/chara-lookup-fault-original-historical/inputs/97ca25832776801099d92f5d3f087cb33aa762c2f850910cf5f32e93d5c2b1fb/SEARCHBOUND01.ERB",
+          "97ca25832776801099d92f5d3f087cb33aa762c2f850910cf5f32e93d5c2b1fb"
+        ],
+        "csv/CHARA10.CSV": [
+          "evidence/chara-lookup-fault-original-historical/inputs/d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b/CHARA10.CSV",
+          "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b"
+        ],
+        "csv/CHARA20.CSV": [
+          "evidence/chara-lookup-fault-original-historical/inputs/10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc/CHARA20.CSV",
+          "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc"
+        ],
+        "emuera.config": [
+          "evidence/chara-lookup-fault-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        ]
+      },
+      "archived_outputs": {
+        "native-01/emuera.log": [
+          "evidence/chara-lookup-fault-original-historical/CHARA_CURRENT_GETCHARA_CMD_OFF_FAULT_20261115/native-01/emuera.log",
+          "a0c8a94717742dd19d90cc41fb7daaff47bb60b70137d1b99d49beaf5f786637"
+        ],
+        "native-02/emuera.log": [
+          "evidence/chara-lookup-fault-original-historical/CHARA_CURRENT_GETCHARA_CMD_OFF_FAULT_20261115/native-02/emuera.log",
+          "a0c8a94717742dd19d90cc41fb7daaff47bb60b70137d1b99d49beaf5f786637"
+        ],
+        "public-01/stdout.bin": [
+          "evidence/chara-lookup-fault-original-historical/CHARA_CURRENT_GETCHARA_CMD_OFF_FAULT_20261115/public-01/stdout.bin",
+          "14347f3460e5d46c00e846395047e70268bd8ff937a2a2f89dee723a61add34f"
+        ],
+        "public-01/stderr.bin": [
+          "evidence/chara-lookup-fault-original-historical/CHARA_CURRENT_GETCHARA_CMD_OFF_FAULT_20261115/public-01/stderr.bin",
+          "8f4d0f9849483c5ad910f2289b06d49c607499669198c2161050578247baf40d"
+        ]
+      },
+      "product_input_sha256": {
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "ERB/SEARCHBOUND01.ERB": "97ca25832776801099d92f5d3f087cb33aa762c2f850910cf5f32e93d5c2b1fb",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "candidate_stdout_sha256": "4c1e12095a47b4c70cb003e1bffd69ba47bc8d7f53b9e5e2234ee493460e6e80",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    }
+  },
+  "debugger_recheck": "test_character_count_after_error_matches_native_debugger (test_survey_addchara_errors.SurveyAddcharaErrors.test_character_count_after_error_matches_native_debugger) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 1 test in 0.186s\r\n\r\nOK\r\n"
+}

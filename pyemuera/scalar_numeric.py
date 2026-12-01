@@ -4,9 +4,8 @@ Expressions receive values only after builtins has validated arguments and
 evaluated every AST left-to-right. No reference, RAND, or expression is cached.
 The caller owns conversion of host exceptions to the existing diagnostic.
 
-Bit commands resolve/read the destination before evaluating bit arguments in
-order, and commit exactly once after all bits succeed. An invalid later bit
-must retain earlier expression side effects but never a partial destination.
+Each bit operand is checked before reading its destination. Native evaluates
+the destination index again for the write, committing each bit separately.
 """
 
 from .errors import EraError
@@ -21,14 +20,21 @@ def function(name, a):
     if name == 'ABS':
         v = integer(a[0])
         if v == -(1 << 63):
-            raise EraError('ABS Int64 overflow', code='E_ARITH')
+            raise EraError('ABS Int64 overflow', code='E_ARITH',
+                           diagnostic_message=f'符号付き64bit整数の最小値({v})に対して絶対値を取ることはできません')
         return abs(v)
     if name == 'SIGN':
         return (integer(a[0]) > 0) - (a[0] < 0)
     if name in ('MAX', 'MIN'):
         return (max if name == 'MAX' else min)(map(integer, a))
     if name == 'LIMIT':
-        return max(integer(a[1]), min(integer(a[2]), integer(a[0])))
+        value, lower, upper = integer(a[0]), integer(a[1]), integer(a[2])
+        # v24 tests the lower bound first, even when the bounds are reversed.
+        if value < lower:
+            return lower
+        if value > upper:
+            return upper
+        return value
     if name == 'INRANGE':
         return int(integer(a[1]) <= integer(a[0]) <= integer(a[2]))
     if name == 'GETBIT':
@@ -52,16 +58,16 @@ def execute(vm, spec, arg):
         raise EraError('Unknown scalar numeric command ' + op, code='E_SPEC')
     p = split_args(arg)
     expect(p, 2, 65, op)
-    ref = vm.ref(p[0])
-    value = integer(ref.get())
     for expr in p[1:]:
         bit = integer(vm.eval(expr))
         if not 0 <= bit < 64:
-            raise EraError('Bit index outside 0..63', code='E_INDEX')
+            raise EraError('Bit index outside 0..63', code='E_INDEX',
+                           diagnostic_message='第2引数がビットのレンジ(0から63)を超えています')
+        value = integer(vm.ref(p[0]).get())
         value = (
             value | (1 << bit)
             if op == 'SETBIT'
             else value & ~(1 << bit) if op == 'CLEARBIT' else value ^ (1 << bit)
         )
-    ref.set(i64(value))
+        vm.ref(p[0]).set(i64(value))
     return True

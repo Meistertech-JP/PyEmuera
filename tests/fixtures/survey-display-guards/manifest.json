@@ -1,0 +1,86 @@
+{
+  "cases": [
+    {
+      "case_id": "BARHTML_GUARDS_20261116_B_MAX0_E",
+      "inputs": {
+        "ERB/MAIN.ERB": "9316052e98d770c7ea9db4b0319a6cd8a16b7909f949695568728c5521911475",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "515baef04901da38d88fbcd72899dff0a829a34ae36e685500902effb33a5ca4",
+      "kind": "bar",
+      "phase": "historical"
+    },
+    {
+      "case_id": "BARHTML_GUARDS_20261116_B_LENNEG_E",
+      "inputs": {
+        "ERB/MAIN.ERB": "11387389456c5355b8f19642b0c4edfe31bc76df515efb6d2f9e6353b89d1c85",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "76d5756c5f6f052bf32bcae6d8a2fc3d15e625e84ca1d1707c46bee623e39369",
+      "kind": "bar",
+      "phase": "historical"
+    },
+    {
+      "case_id": "BARHTML_GUARDS_20261116_B_MAX0_M",
+      "inputs": {
+        "ERB/MAIN.ERB": "4342746e4e58fa2b7fa3c9765cc88ef61e1f9a3c8efefcaeab3512c60446e678",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "97ca92a335ef0337ddba178687036f2f17f7dc3072066983f836e092e6e333cf",
+      "kind": "bar",
+      "phase": "historical"
+    },
+    {
+      "case_id": "BARHTML_GUARDS_20261116_B_LENNEG_M",
+      "inputs": {
+        "ERB/MAIN.ERB": "5aee882245dc7132d7739d38588359d58baf9d8848afcdff6e3788bf866c9cf1",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "594f29fa236ef42c1b3ae628b007ab81416b3dc4661a0b12efa73f63a1ab8ea3",
+      "kind": "bar",
+      "phase": "historical"
+    },
+    {
+      "case_id": "SKIPDISP_COMMAND_NESTING_NORMAL_NESTED_20261116",
+      "inputs": {
+        "ERB/MAIN.ERB": "abe45b47de665efde16a32149d3c8af5e1608962667f15c34c54edea3d3b39d5",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "1d53d355517664a4383fe3c2e6fc3a2ae494d71b3653074371f092126b864716",
+      "kind": "skip",
+      "phase": "historical"
+    },
+    {
+      "case_id": "SKIPDISP_COMMAND_NESTING_BYPASS_PAIRED_END_20261116",
+      "inputs": {
+        "ERB/MAIN.ERB": "9f15300aa41e87f668884ad27c2710b2d338fa2fa13030b6f85416411210ef1c",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "9f91b72ca0e98945fe03dc61d93a33b2a5886b272ebd7bf8cbb7f0963ce2654a",
+      "kind": "skip",
+      "phase": "historical"
+    },
+    {
+      "case_id": "DEV31_NOSKIP_RETURN",
+      "inputs": {
+        "ERB/MAIN.ERB": "d574687d4f7e29bbc3973c04df9553cc6482bfa3c6890b7c6e4c0a80e600fe83",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "3d02ca185bbeb0d4217255b89f5511934e6e4b3dfbee4ad445099fb760b5f027",
+      "kind": "early_return",
+      "phase": "new_native_control",
+      "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964"
+    },
+    {
+      "case_id": "DEV31_NOSKIP_TAIL",
+      "inputs": {
+        "ERB/MAIN.ERB": "16e468003b4c36b73a7d683865af69dbfa133f2a894e745310ac47f0d3724748",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "3d02ca185bbeb0d4217255b89f5511934e6e4b3dfbee4ad445099fb760b5f027",
+      "kind": "early_return",
+      "phase": "new_native_control",
+      "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964"
+    }
+  ]
+}

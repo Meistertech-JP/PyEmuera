@@ -1,0 +1,42 @@
+{
+  "source": {
+    "survey_sha256": "fb36f19fb06e210a943e2c2e019a8019ee0e4651bb2a89d0b04637c4fafceb3e",
+    "trace": "evidence/individual-catch-guard-followups/index.json",
+    "trace_sha256": "4da98147b17783e8a5901855a52d22276c76915c79434838739bad0a662a76e9"
+  },
+  "cases": {
+    "C2_GUARD_TRYCCALLFORM_MISSING_ENDCATCH": {
+      "command": "TRYCCALLFORM",
+      "historical_parent": "TRYFORM_SHARED_MISSING_ENDCATCH_20261116",
+      "inputs": {
+        "ERB/CASE.ERB": "48639616613a439083dededf15abb3a3ad48e1faf898a2705f35a382aa0cb89d",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "e1e408664f9cf804f0da103b40a4421ad685758ff3796cf6db1be2a2194a1815",
+      "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+      "survey_pointer": "/cases/C2_GUARD_TRYCCALLFORM_MISSING_ENDCATCH"
+    },
+    "C2_GUARD_TRYCJUMP_MISSING_ENDCATCH": {
+      "command": "TRYCJUMP",
+      "historical_parent": "TRYJUMP_SHARED_ENDCATCH_GUARD_20261116",
+      "inputs": {
+        "ERB/CASE.ERB": "c0db4b90de23735d4a04cd09fcbd59e228fd2d54d090acffa2371801a35c1c60",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "e1e408664f9cf804f0da103b40a4421ad685758ff3796cf6db1be2a2194a1815",
+      "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+      "survey_pointer": "/cases/C2_GUARD_TRYCJUMP_MISSING_ENDCATCH"
+    },
+    "C2_GUARD_TRYCJUMPFORM_MISSING_ENDCATCH": {
+      "command": "TRYCJUMPFORM",
+      "historical_parent": "TRYJUMP_SHARED_ENDCATCH_GUARD_20261116",
+      "inputs": {
+        "ERB/CASE.ERB": "64e5d9c92098b6a902b80e645aee71aac3446230cdfe57d4c02701d6633f09a1",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "e1e408664f9cf804f0da103b40a4421ad685758ff3796cf6db1be2a2194a1815",
+      "native_engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+      "survey_pointer": "/cases/C2_GUARD_TRYCJUMPFORM_MISSING_ENDCATCH"
+    }
+  }
+}

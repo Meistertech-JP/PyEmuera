@@ -1,0 +1,488 @@
+{
+  "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+  "archive_member_root": "command-coverage-20261111/evidence/print-kd-variants-20261113-212",
+  "case_register_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+  "files": {
+    "SEARCHBOUND01.ERB": {
+      "sha256": "79b8b8a562ce0ccdc25ab1abcfdbd3ba6bcb268b6e3399ebb7928e9797063cdb",
+      "source": "native-01/ERB/SEARCHBOUND01.ERB"
+    },
+    "emuera.config": {
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "source": "native-01/emuera.config"
+    },
+    "native-01.emuera.log": {
+      "sha256": "e01284195c3df616213ed8fad31d2e9c79b5a5fd2f51a03cb6ddeffa698950a6",
+      "source": "native-01/emuera.log"
+    },
+    "native-02.emuera.log": {
+      "sha256": "e01284195c3df616213ed8fad31d2e9c79b5a5fd2f51a03cb6ddeffa698950a6",
+      "source": "native-02/emuera.log"
+    },
+    "historical-3.0-outputlog.txt": {
+      "sha256": "a6bb1abaa75540ef4b28c1a127e0d29a6ebebf22dc8bb67a1cc820c770a30e42",
+      "source": "py/.pyemuera/logs/output-20261113-125839-703422.txt"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "PRINTKD212_C212_0",
+      "marker": "C212_0",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_1",
+      "marker": "C212_1",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_2",
+      "marker": "C212_2",
+      "category": "forcekana2_unexpected_halfwidth_normalization"
+    },
+    {
+      "case_id": "PRINTKD212_C212_3",
+      "marker": "C212_3",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_4",
+      "marker": "C212_4",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_5",
+      "marker": "C212_5",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_6",
+      "marker": "C212_6",
+      "category": "forcekana2_unexpected_halfwidth_normalization"
+    },
+    {
+      "case_id": "PRINTKD212_C212_7",
+      "marker": "C212_7",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_8",
+      "marker": "C212_8",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_9",
+      "marker": "C212_9",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_10",
+      "marker": "C212_10",
+      "category": "forcekana2_unexpected_halfwidth_normalization"
+    },
+    {
+      "case_id": "PRINTKD212_C212_11",
+      "marker": "C212_11",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_12",
+      "marker": "C212_12",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_13",
+      "marker": "C212_13",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_14",
+      "marker": "C212_14",
+      "category": "forcekana2_unexpected_halfwidth_normalization"
+    },
+    {
+      "case_id": "PRINTKD212_C212_15",
+      "marker": "C212_15",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_16",
+      "marker": "C212_16",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_17",
+      "marker": "C212_17",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_18",
+      "marker": "C212_18",
+      "category": "forcekana2_unexpected_halfwidth_normalization"
+    },
+    {
+      "case_id": "PRINTKD212_C212_19",
+      "marker": "C212_19",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_20",
+      "marker": "C212_20",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_21",
+      "marker": "C212_21",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_22",
+      "marker": "C212_22",
+      "category": "forcekana2_unexpected_halfwidth_normalization"
+    },
+    {
+      "case_id": "PRINTKD212_C212_23",
+      "marker": "C212_23",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_24",
+      "marker": "C212_24",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_25",
+      "marker": "C212_25",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_26",
+      "marker": "C212_26",
+      "category": "forcekana2_unexpected_halfwidth_normalization"
+    },
+    {
+      "case_id": "PRINTKD212_C212_27",
+      "marker": "C212_27",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_28",
+      "marker": "C212_28",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_29",
+      "marker": "C212_29",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_30",
+      "marker": "C212_30",
+      "category": "forcekana2_unexpected_halfwidth_normalization"
+    },
+    {
+      "case_id": "PRINTKD212_C212_31",
+      "marker": "C212_31",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_32",
+      "marker": "C212_32",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_33",
+      "marker": "C212_33",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_34",
+      "marker": "C212_34",
+      "category": "forcekana2_unexpected_halfwidth_normalization"
+    },
+    {
+      "case_id": "PRINTKD212_C212_35",
+      "marker": "C212_35",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_36",
+      "marker": "C212_36",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_37",
+      "marker": "C212_37",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_38",
+      "marker": "C212_38",
+      "category": "forcekana2_unexpected_halfwidth_normalization"
+    },
+    {
+      "case_id": "PRINTKD212_C212_39",
+      "marker": "C212_39",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_40",
+      "marker": "C212_40",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_41",
+      "marker": "C212_41",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_42",
+      "marker": "C212_42",
+      "category": "forcekana2_unexpected_halfwidth_normalization"
+    },
+    {
+      "case_id": "PRINTKD212_C212_43",
+      "marker": "C212_43",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_44",
+      "marker": "C212_44",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_45",
+      "marker": "C212_45",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_46",
+      "marker": "C212_46",
+      "category": "forcekana2_unexpected_halfwidth_normalization"
+    },
+    {
+      "case_id": "PRINTKD212_C212_47",
+      "marker": "C212_47",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_48",
+      "marker": "C212_48",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_49",
+      "marker": "C212_49",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_50",
+      "marker": "C212_50",
+      "category": "forcekana2_unexpected_halfwidth_normalization"
+    },
+    {
+      "case_id": "PRINTKD212_C212_51",
+      "marker": "C212_51",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_52",
+      "marker": "C212_52",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_53",
+      "marker": "C212_53",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_54",
+      "marker": "C212_54",
+      "category": "forcekana2_unexpected_halfwidth_normalization"
+    },
+    {
+      "case_id": "PRINTKD212_C212_55",
+      "marker": "C212_55",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_56",
+      "marker": "C212_56",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_57",
+      "marker": "C212_57",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_58",
+      "marker": "C212_58",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_59",
+      "marker": "C212_59",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_60",
+      "marker": "C212_60",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_61",
+      "marker": "C212_61",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_62",
+      "marker": "C212_62",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_63",
+      "marker": "C212_63",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_64",
+      "marker": "C212_64",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_65",
+      "marker": "C212_65",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_66",
+      "marker": "C212_66",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_67",
+      "marker": "C212_67",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_68",
+      "marker": "C212_68",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_69",
+      "marker": "C212_69",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_70",
+      "marker": "C212_70",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_71",
+      "marker": "C212_71",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_72",
+      "marker": "C212_72",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_73",
+      "marker": "C212_73",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_74",
+      "marker": "C212_74",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_75",
+      "marker": "C212_75",
+      "category": "empty_single_serialized_line_lifecycle"
+    },
+    {
+      "case_id": "PRINTKD212_C212_76",
+      "marker": "C212_76",
+      "category": "empty_single_serialized_line_lifecycle"
+    },
+    {
+      "case_id": "PRINTKD212_C212_77",
+      "marker": "C212_77",
+      "category": "empty_single_serialized_line_lifecycle"
+    },
+    {
+      "case_id": "PRINTKD212_C212_78",
+      "marker": "C212_78",
+      "category": "empty_single_serialized_line_lifecycle"
+    },
+    {
+      "case_id": "PRINTKD212_C212_79",
+      "marker": "C212_79",
+      "category": "empty_single_serialized_line_lifecycle"
+    },
+    {
+      "case_id": "PRINTKD212_C212_80",
+      "marker": "C212_80",
+      "category": "empty_single_serialized_line_lifecycle"
+    },
+    {
+      "case_id": "PRINTKD212_C212_81",
+      "marker": "C212_81",
+      "category": "empty_single_serialized_line_lifecycle"
+    },
+    {
+      "case_id": "PRINTKD212_C212_82",
+      "marker": "C212_82",
+      "category": "empty_single_serialized_line_lifecycle"
+    },
+    {
+      "case_id": "PRINTKD212_C212_83",
+      "marker": "C212_83",
+      "category": "empty_single_serialized_line_lifecycle"
+    },
+    {
+      "case_id": "PRINTKD212_C212_84",
+      "marker": "C212_84",
+      "category": "empty_single_serialized_line_lifecycle"
+    },
+    {
+      "case_id": "PRINTKD212_C212_85",
+      "marker": "C212_85",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_86",
+      "marker": "C212_86",
+      "category": "exact_selected_text_state_match"
+    },
+    {
+      "case_id": "PRINTKD212_C212_87",
+      "marker": "C212_87",
+      "category": "exact_selected_text_state_match"
+    }
+  ],
+  "interaction_summary": {
+    "case_id": "PRINTKD212_FORCEKANA_INTERACTION",
+    "condition_ids": [
+      "PRINTKD212_C212_2",
+      "PRINTKD212_C212_6",
+      "PRINTKD212_C212_10",
+      "PRINTKD212_C212_14",
+      "PRINTKD212_C212_18",
+      "PRINTKD212_C212_22",
+      "PRINTKD212_C212_26",
+      "PRINTKD212_C212_30",
+      "PRINTKD212_C212_34",
+      "PRINTKD212_C212_38",
+      "PRINTKD212_C212_42",
+      "PRINTKD212_C212_46",
+      "PRINTKD212_C212_50",
+      "PRINTKD212_C212_54"
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "source": "persistent-modifier-comparison-20261115",
+  "comparison_scope": "Diagnostic text, physical location and stopping before the body. Native GUI and CLI render these diagnostics differently.",
+  "cases": [
+    {
+      "case_id": "PERSIST_LOCAL_CHARADATA_DIM_20261115",
+      "inputs": {
+        "emuera.config": "366cb6a014c912fda0745ca67bd5c312039bfe8af494a07694abbe88e39fcdbe",
+        "csv/_fixed.config": "a1b1f411089f012d154f0c677925b7a650ac9fcfc2ee572c45dcb3e0560cf7f3",
+        "ERB/PROBE.ERB": "82c7d56120450c940d70901bdb1439d5b537d8ac1edde05d554978a941bda869"
+      },
+      "native_log": "8d86b650b8aedef4230bea6d3babf1ff260cc5fb35e33e5d395cc23a718e38b7",
+      "public_stderr": "3f55ff777dd48354750a8c2c3db65c4e6cc95d3405b67ebf3d853267adb3fbf5",
+      "public_stdout": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+    },
+    {
+      "case_id": "PERSIST_LOCAL_CHARADATA_DIMS_20261115",
+      "inputs": {
+        "emuera.config": "366cb6a014c912fda0745ca67bd5c312039bfe8af494a07694abbe88e39fcdbe",
+        "csv/_fixed.config": "a1b1f411089f012d154f0c677925b7a650ac9fcfc2ee572c45dcb3e0560cf7f3",
+        "ERB/PROBE.ERB": "5fc3f65a5e3f63b9d0f23d47f5f758683a826340c8ee079bf3dd85e037a17dce"
+      },
+      "native_log": "ee61ae6ba649182d796c5ad3b94e04eea2ed99acf394e4ab4f06da518cadfb82",
+      "public_stderr": "3f55ff777dd48354750a8c2c3db65c4e6cc95d3405b67ebf3d853267adb3fbf5",
+      "public_stdout": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+    },
+    {
+      "case_id": "PERSIST_CHARADATA_DUPLICATE_20261115",
+      "inputs": {
+        "emuera.config": "366cb6a014c912fda0745ca67bd5c312039bfe8af494a07694abbe88e39fcdbe",
+        "csv/_fixed.config": "a1b1f411089f012d154f0c677925b7a650ac9fcfc2ee572c45dcb3e0560cf7f3",
+        "ERB/PROBE.ERB": "cd82e5b0f72ee769c1147b8d313f44842a4c77e8695a6da7c3c0f6d598ff6b78",
+        "ERB/PROBE.ERH": "fef0b9d5e912fe75af251f9ae3688b6efcc4b92d51ebc133636764bf9548ce75"
+      },
+      "native_log": "8507a53d6ef7d6f5971116be4eecb48523aa58bd564faae2b423584d4b4b6a92",
+      "public_stderr": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "public_stdout": "31b8b0a9d57a2fb9dbad86ae3ac3ab21dd9444ebd2576e467c316d89f98a16a6"
+    },
+    {
+      "case_id": "PERSIST_CHARADATA_RANK3_20261115",
+      "inputs": {
+        "emuera.config": "366cb6a014c912fda0745ca67bd5c312039bfe8af494a07694abbe88e39fcdbe",
+        "csv/_fixed.config": "a1b1f411089f012d154f0c677925b7a650ac9fcfc2ee572c45dcb3e0560cf7f3",
+        "ERB/PROBE.ERB": "cd82e5b0f72ee769c1147b8d313f44842a4c77e8695a6da7c3c0f6d598ff6b78",
+        "ERB/PROBE.ERH": "bb82733bc3aeecc2a38889eadfe9c6edb581e198f84cc054b08fecc9ef44416f"
+      },
+      "native_log": "01f6da7507d7e825d4c8b62181dfcfdb7e969998cb3e88f13db051c033549322",
+      "public_stderr": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "public_stdout": "31b8b0a9d57a2fb9dbad86ae3ac3ab21dd9444ebd2576e467c316d89f98a16a6"
+    },
+    {
+      "case_id": "PERSIST_CHARADATA_INITIALIZER_20261115",
+      "inputs": {
+        "emuera.config": "366cb6a014c912fda0745ca67bd5c312039bfe8af494a07694abbe88e39fcdbe",
+        "csv/_fixed.config": "a1b1f411089f012d154f0c677925b7a650ac9fcfc2ee572c45dcb3e0560cf7f3",
+        "ERB/PROBE.ERB": "cd82e5b0f72ee769c1147b8d313f44842a4c77e8695a6da7c3c0f6d598ff6b78",
+        "ERB/PROBE.ERH": "62ec0894e572fbfc8ddfcb8476f61f64fe39b761bad7689b77a5a8998007c6f4"
+      },
+      "native_log": "21f305f626b6fbecc91f697c6bcadcf1034bd3ed016b78c1d7b13201b65342b5",
+      "public_stderr": "edfedc117e67869d0bfb777b0b1b7b36807408419ced7777e5595125d63f44dc",
+      "public_stdout": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+    }
+  ]
+}

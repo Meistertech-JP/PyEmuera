@@ -1,0 +1,4 @@
+PRE_RAW={BUMP()}|PRE_LINE={BUMP()}
+PRE_FORM=1|POST_RAW={BUMP()}|POST_LINE={BUMP()}
+POST_FORM=2|END
+[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.

@@ -1,0 +1,580 @@
+{
+  "survey_sha256": "9a9497c5cff98477e17d068d10e06a97f29f0dd2306650d8bd64b3041c943124",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "cases": {
+    "OPISOLATED263_repeat-str-int-neg1": {
+      "requirement_scope": "REQ2927",
+      "source_lines": [
+        [
+          14,
+          "LOCALS '= ZZSL()*ZZR()"
+        ]
+      ],
+      "native_and_candidate": [
+        "REVIEW BEFORE repeat-str-int-neg1",
+        "EVENT STRLEFT A=1 B=1",
+        "EVENT RIGHT A=2 B=12"
+      ],
+      "native_diagnostic": "文字列に負の値(-1)を乗算しようとしました",
+      "historical_cli": [
+        "REVIEW BEFORE repeat-str-int-neg1",
+        "EVENT STRLEFT A=1 B=1",
+        "EVENT RIGHT A=2 B=12"
+      ],
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/REVIEW.ERB:14: E_LIMIT: Invalid string repetition",
+        "  at @SYSTEM_TITLE ERB/REVIEW.ERB:14"
+      ],
+      "refs": {
+        "inputs": {
+          "emuera.config": [
+            "evidence/scalar-define-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+            "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          ],
+          "ERB/REVIEW.ERB": [
+            "evidence/scalar-define-original-historical/inputs/d83164dc75450d58f6c7974d6abaa95c281a25d23a026b926e101a673653cbf9/REVIEW.ERB",
+            "d83164dc75450d58f6c7974d6abaa95c281a25d23a026b926e101a673653cbf9"
+          ],
+          "ERB/REVIEW.ERH": [
+            "evidence/scalar-define-original-historical/inputs/a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93/REVIEW.ERH",
+            "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+          ]
+        },
+        "outputs": {
+          "native.log": [
+            "evidence/scalar-define-original-historical/OPISOLATED263_repeat-str-int-neg1/native.log",
+            "7a1d6dd65950f79256cfbb6fd7f2c45be39cf2a77d03f593ecdda3415cae6623"
+          ],
+          "stdout.bin": [
+            "evidence/scalar-define-original-historical/OPISOLATED263_repeat-str-int-neg1/stdout.bin",
+            "b50f8199cb5d8de69b28979daadd0afd292bb66e3ed0eb42b9ba729c8fa7087f"
+          ],
+          "stderr.bin": [
+            "evidence/scalar-define-original-historical/OPISOLATED263_repeat-str-int-neg1/stderr.bin",
+            "9f17b7ceb50f7cd4f80d708b3f065de08fdd6e095d84fae8c01ca488a912c632"
+          ],
+          "pyemuera-emuera.log": [
+            "evidence/scalar-define-original-historical/OPISOLATED263_repeat-str-int-neg1/pyemuera-emuera.log",
+            "a334864870ea6d962f8286a4608d02fc685ef254e0935748172b8864cf508a2f"
+          ]
+        }
+      },
+      "current_exit": 1,
+      "candidate_stdout_sha256": "8b0bad9d3a5594da6cf0f9cceb460c9afc8960d6844d5362588811b4aba98ee2",
+      "candidate_stderr_sha256": "cc9e32330e5544cc35fd8b687def4532396f90c93a545df95750ff7f5a9452bc"
+    },
+    "OPCOUNT1_REPEAT_INT_STR_ONE": {
+      "requirement_scope": "REQ2927",
+      "source_lines": [
+        [
+          14,
+          "LOCALS '= ZZR()*ZZSL()"
+        ]
+      ],
+      "native_and_candidate": [
+        "REVIEW BEFORE repeat-int-str-one",
+        "EVENT RIGHT A=1 B=2",
+        "EVENT STRLEFT A=2 B=21",
+        "REVIEW AFTER C=2 A=2 B=21 D0=6 D1=99 SLEN=2",
+        "REVIEW DONE repeat-int-str-one"
+      ],
+      "native_diagnostic": null,
+      "historical_cli": [
+        "REVIEW BEFORE repeat-int-str-one",
+        "EVENT RIGHT A=1 B=2",
+        "EVENT STRLEFT A=2 B=21"
+      ],
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/REVIEW.ERB:14: E_TYPE: 式の結果が数値ではありません",
+        "  at @SYSTEM_TITLE ERB/REVIEW.ERB:14"
+      ],
+      "refs": {
+        "inputs": {
+          "ERB/REVIEW.ERB": [
+            "evidence/operand-and-guard-historical/OPCOUNT1_REPEAT_INT_STR_ONE/runs/repeat-int-str-one/native-01/ERB/REVIEW.ERB",
+            "4903e473622b8ad6998386df6da2d2ab7d995c21f52664d93bfadb14f2bed316"
+          ],
+          "ERB/REVIEW.ERH": [
+            "evidence/operand-and-guard-historical/OPCOUNT1_REPEAT_INT_STR_ONE/runs/repeat-int-str-one/native-01/ERB/REVIEW.ERH",
+            "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+          ],
+          "emuera.config": [
+            "evidence/operand-and-guard-historical/OPCOUNT1_REPEAT_INT_STR_ONE/runs/repeat-int-str-one/native-01/emuera.config",
+            "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          ]
+        },
+        "outputs": {
+          "emuera.log": [
+            "evidence/operand-and-guard-historical/OPCOUNT1_REPEAT_INT_STR_ONE/runs/repeat-int-str-one/public-01/.pyemuera/logs/emuera.log",
+            "1ad878e04f70d0fa75cab82fb443983e14b918991b748997b213efa48ff824f9"
+          ],
+          "stdout.bin": [
+            "evidence/operand-and-guard-historical/OPCOUNT1_REPEAT_INT_STR_ONE/runs/repeat-int-str-one/public-01/stdout.bin",
+            "22c942e8c3a5a85cbfd57d8490903cce8a473fe120794c4fef2ce9c78a150e0b"
+          ],
+          "stderr.bin": [
+            "evidence/operand-and-guard-historical/OPCOUNT1_REPEAT_INT_STR_ONE/runs/repeat-int-str-one/public-01/stderr.bin",
+            "7d0b9b14d5e3c94fa468c978c5dbee26b552331aebbeb5b6c17911d862a24ea7"
+          ],
+          "native.log": [
+            "evidence/operand-and-guard-historical/OPCOUNT1_REPEAT_INT_STR_ONE/runs/repeat-int-str-one/native-01/emuera.log",
+            "b0f11f8f2544643b76f702e9ccd5d22b6a12222383bcb46d414ebfeeb27a604a"
+          ]
+        }
+      },
+      "current_exit": 0,
+      "candidate_stdout_sha256": "05f102cd9469054bf79ef156778715c2ddfdd83e342ec6e980753861eaf3534e",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "INCDEC08_INC_NONLV_DIAGNOSTIC": {
+      "requirement_scope": "REQ2963",
+      "source_lines": [
+        [
+          12,
+          "C=++(A+1)"
+        ]
+      ],
+      "native_and_candidate": [
+        "REVIEW BEFORE inc-nonlvalue"
+      ],
+      "native_diagnostic": [
+        12,
+        "変数以外をインクリメントすることはできません"
+      ],
+      "historical_cli": [
+        "REVIEW BEFORE inc-nonlvalue"
+      ],
+      "historical_cli_stderr": [
+        "ERB/REVIEW.ERB:12: E_REFERENCE: Increment requires an integer variable",
+        "  at @SYSTEM_TITLE ERB/REVIEW.ERB:12"
+      ],
+      "refs": {
+        "inputs": {
+          "ERB/REVIEW.ERB": [
+            "evidence/operator-264-20261117/assets/inc-nonlvalue/native-01/ERB_REVIEW.ERB",
+            "3cd8d456189527ea6d51e73e7a00aa609a442d3d0ff1fdcaccac9854c090218a"
+          ],
+          "ERB/REVIEW.ERH": [
+            "evidence/operator-264-20261117/assets/inc-nonlvalue/native-01/ERB_REVIEW.ERH",
+            "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+          ],
+          "emuera.config": [
+            "evidence/operator-264-20261117/assets/inc-nonlvalue/native-01/emuera.config",
+            "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          ]
+        },
+        "outputs": {
+          "native.log": [
+            "evidence/operator-264-20261117/assets/inc-nonlvalue/native-01/emuera.log",
+            "7f19a9c5251b169a77e811bbb9b86c41b183047e18d1c67651ac70a686ac0242"
+          ],
+          "stdout.bin": [
+            "evidence/incdec-diagnostics-20261124/INCDEC08_INC_NONLV_DIAGNOSTIC/stdout.txt",
+            "af240fdc364662f09aa7aa3f64b132436d9e459d0090ea43b72e9f68452e27d5"
+          ],
+          "stderr.bin": [
+            "evidence/incdec-diagnostics-20261124/INCDEC08_INC_NONLV_DIAGNOSTIC/stderr.txt",
+            "4e2c14f63bf8f330c133f11f2f285c4eb4437f9af211a096589b21e8150d8306"
+          ]
+        }
+      },
+      "candidate_stdout_sha256": "af240fdc364662f09aa7aa3f64b132436d9e459d0090ea43b72e9f68452e27d5",
+      "candidate_stderr_sha256": "7a8849ad48ef132e1f5194cf6fa5aa0d005aa12da027eae6496856b6aaee7da0"
+    },
+    "INCDEC08_DEC_NONLV_DIAGNOSTIC": {
+      "requirement_scope": "REQ2967",
+      "source_lines": [
+        [
+          12,
+          "C=--(A+1)"
+        ]
+      ],
+      "native_and_candidate": [
+        "REVIEW BEFORE dec-nonlvalue"
+      ],
+      "native_diagnostic": [
+        12,
+        "変数以外をインクリメントすることはできません"
+      ],
+      "historical_cli": [
+        "REVIEW BEFORE dec-nonlvalue"
+      ],
+      "historical_cli_stderr": [
+        "ERB/REVIEW.ERB:12: E_REFERENCE: Increment requires an integer variable",
+        "  at @SYSTEM_TITLE ERB/REVIEW.ERB:12"
+      ],
+      "refs": {
+        "inputs": {
+          "ERB/REVIEW.ERB": [
+            "evidence/operator-264-20261117/assets/dec-nonlvalue/native-01/ERB_REVIEW.ERB",
+            "607b35d5c9f6af1ad5381df771d0a457e711fb77533ab74a58f7812f45867ddb"
+          ],
+          "ERB/REVIEW.ERH": [
+            "evidence/operator-264-20261117/assets/dec-nonlvalue/native-01/ERB_REVIEW.ERH",
+            "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+          ],
+          "emuera.config": [
+            "evidence/operator-264-20261117/assets/dec-nonlvalue/native-01/emuera.config",
+            "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          ]
+        },
+        "outputs": {
+          "native.log": [
+            "evidence/operator-264-20261117/assets/dec-nonlvalue/native-01/emuera.log",
+            "7db2ad72cd79c8175736376671d052334632fd74e99e9c19b58b43c8029a3a2c"
+          ],
+          "stdout.bin": [
+            "evidence/incdec-diagnostics-20261124/INCDEC08_DEC_NONLV_DIAGNOSTIC/stdout.txt",
+            "ac7bf992857ea862d609e845083f46ca698d75c99dd8a29db3e41f90737784b5"
+          ],
+          "stderr.bin": [
+            "evidence/incdec-diagnostics-20261124/INCDEC08_DEC_NONLV_DIAGNOSTIC/stderr.txt",
+            "4e2c14f63bf8f330c133f11f2f285c4eb4437f9af211a096589b21e8150d8306"
+          ]
+        }
+      },
+      "candidate_stdout_sha256": "ac7bf992857ea862d609e845083f46ca698d75c99dd8a29db3e41f90737784b5",
+      "candidate_stderr_sha256": "7a8849ad48ef132e1f5194cf6fa5aa0d005aa12da027eae6496856b6aaee7da0"
+    },
+    "OPISOLATED264_inc-stmt-tail": {
+      "requirement_scope": "REQ3087",
+      "source_lines": [
+        [
+          12,
+          "++A,1"
+        ]
+      ],
+      "native_and_candidate": [
+        "REVIEW BEFORE inc-stmt-tail"
+      ],
+      "native_diagnostic": [
+        12,
+        "代入文の左辺に余分な','があります"
+      ],
+      "historical_cli": [],
+      "historical_cli_stderr": [
+        "ERB/REVIEW.ERB:12: E_SYNTAX: Expected EOF, got , at column 4: ++A,1"
+      ],
+      "refs": {
+        "inputs": {
+          "ERB/REVIEW.ERB": [
+            "evidence/operator-264-20261117/assets/inc-stmt-tail/native-01/ERB_REVIEW.ERB",
+            "3e3ded837ad1fe2c4fbe05383db3c20c580acfb16db5d761eaedf1f549d75783"
+          ],
+          "ERB/REVIEW.ERH": [
+            "evidence/operator-264-20261117/assets/inc-stmt-tail/native-01/ERB_REVIEW.ERH",
+            "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+          ],
+          "emuera.config": [
+            "evidence/operator-264-20261117/assets/inc-stmt-tail/native-01/emuera.config",
+            "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          ]
+        },
+        "outputs": {
+          "native.log": [
+            "evidence/operator-264-20261117/assets/inc-stmt-tail/native-01/emuera.log",
+            "afa30af76b359b9d75f6696a0051f3d88538b6a116dec5042f46aa1e152b3209"
+          ],
+          "stdout.bin": [
+            "evidence/argument-syntax-originals-20261125/OPISOLATED264_inc-stmt-tail/pyemuera-3.0.0.stdout.bin",
+            "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+          ],
+          "stderr.bin": [
+            "evidence/argument-syntax-originals-20261125/OPISOLATED264_inc-stmt-tail/pyemuera-3.0.0.stderr.bin",
+            "d7c4b4067491452bf4573fe64e7ad5e418d095ffb0b7f86695941d9b83de2532"
+          ]
+        }
+      },
+      "candidate_stdout_sha256": "4c9e9b58b00c6b999be77ba1266b0b4b6f08afe327bee95b5207aae406cb2248",
+      "candidate_stderr_sha256": "9b3fe45b23a84c93dcc0099e4c2b182a44f59da756079918e853ac1244bc4fca"
+    },
+    "OPISOLATED264_dec-stmt-tail": {
+      "requirement_scope": "REQ3091",
+      "source_lines": [
+        [
+          12,
+          "--A,1"
+        ]
+      ],
+      "native_and_candidate": [
+        "REVIEW BEFORE dec-stmt-tail"
+      ],
+      "native_diagnostic": [
+        12,
+        "代入文の左辺に余分な','があります"
+      ],
+      "historical_cli": [],
+      "historical_cli_stderr": [
+        "ERB/REVIEW.ERB:12: E_SYNTAX: Expected EOF, got , at column 4: --A,1"
+      ],
+      "refs": {
+        "inputs": {
+          "ERB/REVIEW.ERB": [
+            "evidence/operator-264-20261117/assets/dec-stmt-tail/native-01/ERB_REVIEW.ERB",
+            "241d74499dc104a94587ffb6cd731cb63289fbd73679a7f2c70d3d5c3612262a"
+          ],
+          "ERB/REVIEW.ERH": [
+            "evidence/operator-264-20261117/assets/dec-stmt-tail/native-01/ERB_REVIEW.ERH",
+            "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+          ],
+          "emuera.config": [
+            "evidence/operator-264-20261117/assets/dec-stmt-tail/native-01/emuera.config",
+            "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          ]
+        },
+        "outputs": {
+          "native.log": [
+            "evidence/operator-264-20261117/assets/dec-stmt-tail/native-01/emuera.log",
+            "7abfb84b096747915f13439f4dce9521b45d181ee97adf5ce14b4202682a5726"
+          ],
+          "stdout.bin": [
+            "evidence/argument-syntax-originals-20261125/OPISOLATED264_dec-stmt-tail/pyemuera-3.0.0.stdout.bin",
+            "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+          ],
+          "stderr.bin": [
+            "evidence/argument-syntax-originals-20261125/OPISOLATED264_dec-stmt-tail/pyemuera-3.0.0.stderr.bin",
+            "eca5687be6b6079303dc126ca71d59f5f4db4df2bd30f0113c79dcab6a929dd4"
+          ]
+        }
+      },
+      "candidate_stdout_sha256": "654f4f4e0fda786a63505e08814bd55029d69eeb8973061c108406fdacb9c473",
+      "candidate_stderr_sha256": "9b3fe45b23a84c93dcc0099e4c2b182a44f59da756079918e853ac1244bc4fca"
+    },
+    "OPISOLATED264_plain-num-trailing": {
+      "requirement_scope": "REQ3035",
+      "source_lines": [
+        [
+          12,
+          "ZZV:0 = 7,"
+        ]
+      ],
+      "native_and_candidate": [
+        "REVIEW BEFORE plain-num-trailing",
+        "REVIEW AFTER C=701",
+        "REVIEW STATE A=0 B=0",
+        "REVIEW STATE D0=6 D1=99",
+        "REVIEW STATE S=[ab]",
+        "REVIEW VECTOR V0=7 V1=0",
+        "REVIEW DONE plain-num-trailing"
+      ],
+      "native_diagnostic": null,
+      "historical_cli": [
+        "REVIEW BEFORE plain-num-trailing"
+      ],
+      "historical_cli_stderr": [
+        "ERB/REVIEW.ERB:12: E_SYNTAX: 式が異常です",
+        "  at @SYSTEM_TITLE ERB/REVIEW.ERB:12"
+      ],
+      "refs": {
+        "inputs": {
+          "ERB/REVIEW.ERB": [
+            "evidence/operator-264-20261117/assets/plain-num-trailing/native-01/ERB_REVIEW.ERB",
+            "fb29e152e6102da46c4370e8e0d1e9246b5e3fcb06da79340bc36fac79f2d5a5"
+          ],
+          "ERB/REVIEW.ERH": [
+            "evidence/operator-264-20261117/assets/plain-num-trailing/native-01/ERB_REVIEW.ERH",
+            "8b1dc71341ba12424eb7490e10886c8472502919f48f6429315e7935ab89bae7"
+          ],
+          "emuera.config": [
+            "evidence/operator-264-20261117/assets/plain-num-trailing/native-01/emuera.config",
+            "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          ]
+        },
+        "outputs": {
+          "native.log": [
+            "evidence/operator-264-20261117/assets/plain-num-trailing/native-01/emuera.log",
+            "cfe7a3135125822088a0f86275813bc2da12a05758821c99752d9999a7683010"
+          ],
+          "stdout.bin": [
+            "evidence/argument-syntax-originals-20261125/OPISOLATED264_plain-num-trailing/pyemuera-3.0.0.stdout.bin",
+            "eac4424677aaf1cfa54d0cbb98579185291dd36f4a0b86d3fb1570dcbd60dd51"
+          ],
+          "stderr.bin": [
+            "evidence/argument-syntax-originals-20261125/OPISOLATED264_plain-num-trailing/pyemuera-3.0.0.stderr.bin",
+            "454926afc1b3b6ff40241e9dd02b22910456ba3d95ca70b97d7efe7214bdcdca"
+          ]
+        }
+      },
+      "candidate_stdout_sha256": "ea40f84f009a77bd00427647825725fc86e61ea1390f12cd176092239fd75534",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "ASSIGN_ALIAS281_WARNING": {
+      "requirement_scope": "REQ3083",
+      "source_lines": [
+        [
+          12,
+          "ZZREVD:0==7"
+        ],
+        [
+          13,
+          "LOCALS==alias"
+        ]
+      ],
+      "native_and_candidate": [
+        "警告Lv0:REVIEW.ERB:12行目:代入演算子に\"==\"が使われています",
+        "ZZREVD:0==7",
+        "警告Lv0:REVIEW.ERB:13行目:代入演算子に\"==\"が使われています",
+        "LOCALS==alias",
+        "REVIEW BEFORE assignment-alias-warning",
+        "REVIEW AFTER C=7 A=0 B=0 D0=7 D1=99 S=[alias]",
+        "REVIEW DONE assignment-alias-warning"
+      ],
+      "native_diagnostic": null,
+      "historical_cli": [
+        "REVIEW BEFORE assignment-alias-warning",
+        "REVIEW AFTER C=7 A=0 B=0 D0=7 D1=99 S=[alias]",
+        "REVIEW DONE assignment-alias-warning"
+      ],
+      "historical_cli_stderr": [
+        "[PyEmuera warning] ERB/REVIEW.ERB:12: 代入演算子に\"==\"が使われています（eramaker互換として代入）",
+        "[PyEmuera warning] ERB/REVIEW.ERB:13: 代入演算子に\"==\"が使われています（eramaker互換として代入）",
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+      ],
+      "refs": {
+        "inputs": {
+          "ERB/REVIEW.ERB": [
+            "evidence/control-flow-input-originals-20261125/ASSIGN_ALIAS281_WARNING/REVIEW.ERB",
+            "9ed024fa281f311fd2c4ed1d8adad0904f68a7e537c173d1715fc15002a703b3"
+          ],
+          "ERB/REVIEW.ERH": [
+            "evidence/control-flow-input-originals-20261125/ASSIGN_ALIAS281_WARNING/REVIEW.ERH",
+            "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93"
+          ],
+          "emuera.config": [
+            "evidence/control-flow-input-originals-20261125/ASSIGN_ALIAS281_WARNING/emuera.config",
+            "d93084a440c5963365dba7891d679dde77ec20b03edbe532c491b6cd2b7de9f9"
+          ]
+        },
+        "outputs": {
+          "native.log": [
+            "evidence/control-flow-input-originals-20261125/ASSIGN_ALIAS281_WARNING/native-01.log",
+            "ac0ce4e666ee90a2043088af167232565c8540a9665edd61ccde90743b564c3b"
+          ],
+          "stdout.bin": [
+            "evidence/control-flow-input-originals-20261125/ASSIGN_ALIAS281_WARNING/historical-py-stdout.bin",
+            "ff58fd60ee16435bb837d7464e2ba4a69390544f81880a38eb5af6997e570b95"
+          ],
+          "stderr.bin": [
+            "evidence/control-flow-input-originals-20261125/ASSIGN_ALIAS281_WARNING/historical-py-stderr.bin",
+            "c20c6d810e02e7a8f674ff5898e159b48aaf7eae922f2e0a7886a324e5884fae"
+          ]
+        }
+      },
+      "candidate_stdout_sha256": "ca7cc2e1ead4578acc25230fb96cd3830237d2be5107fadc6fcc9225a9183eb7",
+      "candidate_stderr_sha256": "6aee9b0127ee16eb373c3fd222702f3da4e996e6036c8aca8f824c485271fb1e"
+    },
+    "ASSIGN_STRING_CURRENT_plain-str-trailing-ZZV-cells_20261116": {
+      "requirement_scope": "REQ3039",
+      "source_lines": [
+        [
+          15,
+          "ZZV:0 '= \"ab\","
+        ]
+      ],
+      "native_and_candidate": [
+        "REVIEW CELLS BEFORE V0=[SEED0] V1=[KEEP1] D0=6 D1=99 S=[ab] OTHERSTR=[ab] C=701 A=0 B=0",
+        "REVIEW BEFORE plain-str-trailing",
+        "REVIEW AFTER C=701 A=0 B=0 D0=6 D1=99 S=[ab]",
+        "REVIEW CELLS AFTER V0=[ab] V1=[KEEP1] D0=6 D1=99 S=[ab] OTHERSTR=[ab] C=701 A=0 B=0",
+        "REVIEW DONE plain-str-trailing"
+      ],
+      "native_diagnostic": null,
+      "historical_cli": [
+        "REVIEW CELLS BEFORE V0=[SEED0] V1=[KEEP1] D0=6 D1=99 S=[ab] OTHERSTR=[ab] C=701 A=0 B=0",
+        "REVIEW BEFORE plain-str-trailing"
+      ],
+      "historical_cli_stderr": [
+        "ERB/REVIEW.ERB:15: E_SYNTAX: 式が異常です",
+        "  at @SYSTEM_TITLE ERB/REVIEW.ERB:15"
+      ],
+      "refs": {
+        "inputs": {
+          "ERB/REVIEW.ERB": [
+            "evidence/assignment-goto-savenos-originals-20261113/ASSIGN_STRING_CURRENT_plain-str-trailing-ZZV-cells_20261116/REVIEW.ERB",
+            "3a68d984906b4d1e09c9afc75a818fdd95425996a15e6cce98b949ed080e356f"
+          ],
+          "ERB/REVIEW.ERH": [
+            "evidence/assignment-goto-savenos-originals-20261113/ASSIGN_STRING_CURRENT_plain-str-trailing-ZZV-cells_20261116/REVIEW.ERH",
+            "b07e529b8f7990276fa0a6438c4b0e4af744a3434995d5dedd4d7741a2e85413"
+          ],
+          "emuera.config": [
+            "evidence/assignment-goto-savenos-originals-20261113/ASSIGN_STRING_CURRENT_plain-str-trailing-ZZV-cells_20261116/emuera.config",
+            "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          ]
+        },
+        "outputs": {
+          "native.log": [
+            "evidence/assignment-goto-savenos-originals-20261113/ASSIGN_STRING_CURRENT_plain-str-trailing-ZZV-cells_20261116/native.log",
+            "bcaaf134f382df68e6ef662ac016313f1ada6a3fbe216559d0f3e3489b8e8c5c"
+          ],
+          "stdout.bin": [
+            "evidence/assignment-goto-savenos-originals-20261113/ASSIGN_STRING_CURRENT_plain-str-trailing-ZZV-cells_20261116/public.stdout.bin",
+            "c6ed135b0a82797d4237656203efbdf916e3efc34ab8de527d9257d8522c0c5e"
+          ],
+          "stderr.bin": [
+            "evidence/assignment-goto-savenos-originals-20261113/ASSIGN_STRING_CURRENT_plain-str-trailing-ZZV-cells_20261116/public.stderr.bin",
+            "1d4c2e2ad2eb08d74f56307a792c0ef77723cdb3218dba844c86320f6b0891e0"
+          ]
+        }
+      },
+      "candidate_stdout_sha256": "97b678471259543b2fa734ac8c6a449a67100323418310718b4c46f86bb9ec05",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "OPISOLATED265_plain-str-trailing": {
+      "requirement_scope": "REQ3039",
+      "source_lines": [
+        [
+          12,
+          "ZZV:0 '= \"ab\","
+        ]
+      ],
+      "native_and_candidate": [
+        "REVIEW BEFORE plain-str-trailing",
+        "REVIEW AFTER C=701 A=0 B=0 D0=6 D1=99 S=[ab]",
+        "REVIEW DONE plain-str-trailing"
+      ],
+      "native_diagnostic": null,
+      "historical_cli": [
+        "REVIEW BEFORE plain-str-trailing"
+      ],
+      "historical_cli_stderr": [
+        "ERB/REVIEW.ERB:12: E_SYNTAX: 式が異常です",
+        "  at @SYSTEM_TITLE ERB/REVIEW.ERB:12"
+      ],
+      "refs": {
+        "inputs": {
+          "ERB/REVIEW.ERB": [
+            "evidence/assignment-goto-savenos-originals-20261113/OPISOLATED265_plain-str-trailing/REVIEW.ERB",
+            "27f5ffc65c97e784d75b0e2929bae8cb8266879b9d1886b1ead38b8f050770c5"
+          ],
+          "ERB/REVIEW.ERH": [
+            "evidence/assignment-goto-savenos-originals-20261113/OPISOLATED265_plain-str-trailing/REVIEW.ERH",
+            "b07e529b8f7990276fa0a6438c4b0e4af744a3434995d5dedd4d7741a2e85413"
+          ],
+          "emuera.config": [
+            "evidence/assignment-goto-savenos-originals-20261113/OPISOLATED265_plain-str-trailing/emuera.config",
+            "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          ]
+        },
+        "outputs": {
+          "native.log": [
+            "evidence/assignment-goto-savenos-originals-20261113/OPISOLATED265_plain-str-trailing/native.log",
+            "15eefac1a57d062957d4c6cc3c3f5935ef87f76b63734e956f8943da4d406f9e"
+          ],
+          "stdout.bin": [
+            "evidence/assignment-goto-savenos-originals-20261113/OPISOLATED265_plain-str-trailing/public.stdout.bin",
+            "13583fae1cece6f7aeec7690699387b41923203f397254df6cd09eba14797bbd"
+          ],
+          "stderr.bin": [
+            "evidence/assignment-goto-savenos-originals-20261113/OPISOLATED265_plain-str-trailing/public.stderr.bin",
+            "454926afc1b3b6ff40241e9dd02b22910456ba3d95ca70b97d7efe7214bdcdca"
+          ]
+        }
+      },
+      "candidate_stdout_sha256": "e9b12afc142a2c3dc9f0aa500cc85a793ead0d94637143e8881460b5a5e8cbb2",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    }
+  }
+}

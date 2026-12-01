@@ -1,0 +1,943 @@
+{
+  "scope": "Original finite search and range stops, through the recorded output or error.",
+  "survey_sha256": "9a9497c5cff98477e17d068d10e06a97f29f0dd2306650d8bd64b3041c943124",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "fixture_manifest_sha256": "325ac20856fe7d284456d58d6f6d30a7cf1455f7d2e2875ba9a12c9e6d648ef7",
+  "cases": {
+    "FIND_BOUNDARY_FINDCHARA_END_OUT_OF_RANGE_20261115": {
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ1414",
+          "target_statements": [
+            [
+              14,
+              "A=FINDCHARA(CFLAG:0,ZZVALUE(),0,CHARANUM+1)"
+            ]
+          ]
+        }
+      ],
+      "native_refs": [
+        {
+          "path": "evidence/find-boundaries-historical/FIND_BOUNDARY_FINDCHARA_END_OUT_OF_RANGE_20261115/native-01/emuera.log",
+          "sha256": "eb85fd9e68549bca5f66239bbb9ba8d60666977e38a609b30c325981353e279a"
+        },
+        {
+          "path": "evidence/find-boundaries-historical/FIND_BOUNDARY_FINDCHARA_END_OUT_OF_RANGE_20261115/native-02/emuera.log",
+          "sha256": "eb85fd9e68549bca5f66239bbb9ba8d60666977e38a609b30c325981353e279a"
+        }
+      ],
+      "public_3_0_0_refs": [
+        {
+          "path": "evidence/find-boundaries-historical/FIND_BOUNDARY_FINDCHARA_END_OUT_OF_RANGE_20261115/public-01/stdout.bin",
+          "sha256": "f2960920bcd6708f48a607ba7b0d821dc3f6abde09b7bded45caf632289bcc8b"
+        },
+        {
+          "path": "evidence/find-boundaries-historical/FIND_BOUNDARY_FINDCHARA_END_OUT_OF_RANGE_20261115/public-01/stderr.bin",
+          "sha256": "a03ad2754d5c9298047c89b866c2e2b475ac1a5bbd13acfb7a99ff770de9c48e"
+        }
+      ],
+      "native_candidate_markers": [
+        "STATE CHARS=3 NOS=10,20,10 FLAGS=4,7,4 NAMES=[NAME10],[NAME20],[NAME10]",
+        "BEFORE_FINDCHARA_END_OVERFLOW RESULT=777 RESULTS=[SENTINEL] A=888 B=0"
+      ],
+      "stop_line": 14,
+      "candidate_diagnostic": "ERB/SEARCHBOUND01.ERB:14: E_INDEX: 関数の第4引数(4)はキャラクタ位置の範囲外です",
+      "old_markers_match": false,
+      "old_diagnostic_matches": false,
+      "candidate_stdout_sha256": "83fb5763e14c0bffee875185dadf0b373430a85e76200386241170027819966f",
+      "candidate_stderr_sha256": "98d42ce16bd4ce4fd8daa4bd26494acbe0de597e81bfbe798f5dc7a39d429864"
+    },
+    "FIND_BOUNDARY_FINDCHARA_REVERSE_ISOLATED_20261115": {
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ1414",
+          "target_statements": [
+            [
+              13,
+              "A=FINDCHARA(CFLAG:0,4,2,1)"
+            ]
+          ]
+        }
+      ],
+      "native_refs": [
+        {
+          "path": "evidence/find-boundaries-historical/FIND_BOUNDARY_FINDCHARA_REVERSE_ISOLATED_20261115/native-01/emuera.log",
+          "sha256": "a3f121c36b1c86c410b9f0f164ec7718902662dd549a3f2205a44bb934378c64"
+        },
+        {
+          "path": "evidence/find-boundaries-historical/FIND_BOUNDARY_FINDCHARA_REVERSE_ISOLATED_20261115/native-02/emuera.log",
+          "sha256": "a3f121c36b1c86c410b9f0f164ec7718902662dd549a3f2205a44bb934378c64"
+        }
+      ],
+      "public_3_0_0_refs": [
+        {
+          "path": "evidence/find-boundaries-historical/FIND_BOUNDARY_FINDCHARA_REVERSE_ISOLATED_20261115/public-01/stdout.bin",
+          "sha256": "7ed159fd1fe6d4fc91c6622043dbaa485ea678a798588ffe07fdb3a823156982"
+        },
+        {
+          "path": "evidence/find-boundaries-historical/FIND_BOUNDARY_FINDCHARA_REVERSE_ISOLATED_20261115/public-01/stderr.bin",
+          "sha256": "500bf9ceb3d0f4e0f1126c640c4ce97ff086f873eadff7a7c5803d9d069ae98d"
+        }
+      ],
+      "native_candidate_markers": [
+        "STATE CHARS=3 NOS=10,20,10 FLAGS=4,7,4 NAMES=[NAME10],[NAME20],[NAME10]",
+        "BEFORE_FINDCHARA_NUMERIC_REVERSE RESULT=777 RESULTS=[SENTINEL]",
+        "OBS_FINDCHARA_NUMERIC_REVERSE RET=-1 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDCHARA_NUMERIC_REVERSE"
+      ],
+      "stop_line": null,
+      "candidate_diagnostic": null,
+      "old_markers_match": false,
+      "old_diagnostic_matches": null,
+      "candidate_stdout_sha256": "8e5c29fd39a79f0ed91e72b3d41e54b96f5c84b4d9e49a2e99c3bad42d31fc01",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "FIND_BOUNDARY_FINDLASTCHARA_END_OUT_OF_RANGE_20261115": {
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ1419",
+          "target_statements": [
+            [
+              14,
+              "A=FINDLASTCHARA(CFLAG:0,ZZVALUE(),0,CHARANUM+1)"
+            ]
+          ]
+        }
+      ],
+      "native_refs": [
+        {
+          "path": "evidence/find-boundaries-historical/FIND_BOUNDARY_FINDLASTCHARA_END_OUT_OF_RANGE_20261115/native-01/emuera.log",
+          "sha256": "62fc9c62311995069c6c0e1ed10856b3fd47bf43156381b6857e5e94bf8436d6"
+        },
+        {
+          "path": "evidence/find-boundaries-historical/FIND_BOUNDARY_FINDLASTCHARA_END_OUT_OF_RANGE_20261115/native-02/emuera.log",
+          "sha256": "62fc9c62311995069c6c0e1ed10856b3fd47bf43156381b6857e5e94bf8436d6"
+        }
+      ],
+      "public_3_0_0_refs": [
+        {
+          "path": "evidence/find-boundaries-historical/FIND_BOUNDARY_FINDLASTCHARA_END_OUT_OF_RANGE_20261115/public-01/stdout.bin",
+          "sha256": "e516be0d828bd3297dcbd5cce231099ebfbbd5df00ce997ca75b1cf2d88e1c1b"
+        },
+        {
+          "path": "evidence/find-boundaries-historical/FIND_BOUNDARY_FINDLASTCHARA_END_OUT_OF_RANGE_20261115/public-01/stderr.bin",
+          "sha256": "3ad58b64b2580d0b8b00248e4a6dffc8627b2e1cdb998652cd02e899ab480893"
+        }
+      ],
+      "native_candidate_markers": [
+        "STATE CHARS=3 NOS=10,20,10 FLAGS=4,7,4 NAMES=[NAME10],[NAME20],[NAME10]",
+        "BEFORE_FINDLASTCHARA_END_OVERFLOW RESULT=777 RESULTS=[SENTINEL] A=888 B=0"
+      ],
+      "stop_line": 14,
+      "candidate_diagnostic": "ERB/SEARCHBOUND01.ERB:14: E_INDEX: 関数の第4引数(4)はキャラクタ位置の範囲外です",
+      "old_markers_match": false,
+      "old_diagnostic_matches": false,
+      "candidate_stdout_sha256": "c7a2983df0c392e16682a124c52210fd382e2d3ed660f778393547d36461558e",
+      "candidate_stderr_sha256": "98d42ce16bd4ce4fd8daa4bd26494acbe0de597e81bfbe798f5dc7a39d429864"
+    },
+    "FIND_BOUNDARY_FINDLASTCHARA_REVERSE_ISOLATED_20261115": {
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ1419",
+          "target_statements": [
+            [
+              13,
+              "A=FINDLASTCHARA(CFLAG:0,4,2,1)"
+            ]
+          ]
+        }
+      ],
+      "native_refs": [
+        {
+          "path": "evidence/find-boundaries-historical/FIND_BOUNDARY_FINDLASTCHARA_REVERSE_ISOLATED_20261115/native-01/emuera.log",
+          "sha256": "c99c56efb88fd0d705d2caabe623e0730bd6a6293c6b310aedc9d95cdcfb3cc8"
+        },
+        {
+          "path": "evidence/find-boundaries-historical/FIND_BOUNDARY_FINDLASTCHARA_REVERSE_ISOLATED_20261115/native-02/emuera.log",
+          "sha256": "c99c56efb88fd0d705d2caabe623e0730bd6a6293c6b310aedc9d95cdcfb3cc8"
+        }
+      ],
+      "public_3_0_0_refs": [
+        {
+          "path": "evidence/find-boundaries-historical/FIND_BOUNDARY_FINDLASTCHARA_REVERSE_ISOLATED_20261115/public-01/stdout.bin",
+          "sha256": "8013151567af6fffeb17157a9f768b273bb0cb89d150eeaa8b9eb1dcb0bf6213"
+        },
+        {
+          "path": "evidence/find-boundaries-historical/FIND_BOUNDARY_FINDLASTCHARA_REVERSE_ISOLATED_20261115/public-01/stderr.bin",
+          "sha256": "cb89d77d1d0424e9d32867756f1d03e632656a2c09a14ef902eda1eff1bc42ec"
+        }
+      ],
+      "native_candidate_markers": [
+        "STATE CHARS=3 NOS=10,20,10 FLAGS=4,7,4 NAMES=[NAME10],[NAME20],[NAME10]",
+        "BEFORE_FINDLASTCHARA_NUMERIC_REVERSE RESULT=777 RESULTS=[SENTINEL]",
+        "OBS_FINDLASTCHARA_NUMERIC_REVERSE RET=-1 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDLASTCHARA_NUMERIC_REVERSE"
+      ],
+      "stop_line": null,
+      "candidate_diagnostic": null,
+      "old_markers_match": false,
+      "old_diagnostic_matches": null,
+      "candidate_stdout_sha256": "893b92b5ad65a51a950ab2faaee04ed53008dc0d305b1fd130ba919f2181b00b",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "FIND_BOUNDARY_NORMAL_20261115": {
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ1414",
+          "target_statements": [
+            [
+              13,
+              "A=FINDCHARA(CFLAG:0,4,0,3)"
+            ],
+            [
+              20,
+              "A=FINDCHARA(CFLAG:0,99,0,3)"
+            ],
+            [
+              27,
+              "A=FINDCHARA(CFLAG:0,4,1,1)"
+            ],
+            [
+              34,
+              "A=FINDCHARA(CFLAG:0,4,2,1)"
+            ],
+            [
+              41,
+              "A=FINDCHARA(NAME,\"NAME10\",0,3)"
+            ],
+            [
+              48,
+              "A=FINDCHARA(NAME,\"NAME20\",0,3)"
+            ],
+            [
+              55,
+              "A=FINDCHARA(NAME,\"ABSENT_NAME\",0,3)"
+            ]
+          ]
+        }
+      ],
+      "native_refs": [
+        {
+          "path": "evidence/find-boundaries-historical/FIND_BOUNDARY_NORMAL_20261115/native-01/emuera.log",
+          "sha256": "4fb92207b261f8cb7fdd0ecc69616487d00568c06946c1e30568669cf4bc51c9"
+        },
+        {
+          "path": "evidence/find-boundaries-historical/FIND_BOUNDARY_NORMAL_20261115/native-02/emuera.log",
+          "sha256": "4fb92207b261f8cb7fdd0ecc69616487d00568c06946c1e30568669cf4bc51c9"
+        }
+      ],
+      "public_3_0_0_refs": [
+        {
+          "path": "evidence/find-boundaries-historical/FIND_BOUNDARY_NORMAL_20261115/public-01/stdout.bin",
+          "sha256": "2452c9bfc023e16f4a72ca728e3708cb5caf112c56d6e0f0d19850bff3938283"
+        },
+        {
+          "path": "evidence/find-boundaries-historical/FIND_BOUNDARY_NORMAL_20261115/public-01/stderr.bin",
+          "sha256": "1c4e79fd6128a97487e86be83fa6518d67bc42b65f801b9211c3190807db677b"
+        }
+      ],
+      "native_candidate_markers": [
+        "STATE CHARS=3 NOS=10,20,10 FLAGS=4,7,4 NAMES=[NAME10],[NAME20],[NAME10]",
+        "BEFORE_FINDCHARA_NUMERIC_HIT",
+        "OBS_FINDCHARA_NUMERIC_HIT RET=0 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDCHARA_NUMERIC_HIT",
+        "BEFORE_FINDCHARA_NUMERIC_ABSENT",
+        "OBS_FINDCHARA_NUMERIC_ABSENT RET=-1 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDCHARA_NUMERIC_ABSENT",
+        "BEFORE_FINDCHARA_NUMERIC_EMPTY",
+        "OBS_FINDCHARA_NUMERIC_EMPTY RET=-1 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDCHARA_NUMERIC_EMPTY",
+        "BEFORE_FINDCHARA_NUMERIC_REVERSE",
+        "OBS_FINDCHARA_NUMERIC_REVERSE RET=-1 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDCHARA_NUMERIC_REVERSE",
+        "BEFORE_FINDCHARA_NAME_HIT",
+        "OBS_FINDCHARA_NAME_HIT RET=0 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDCHARA_NAME_HIT",
+        "BEFORE_FINDCHARA_NAME_MIDDLE",
+        "OBS_FINDCHARA_NAME_MIDDLE RET=1 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDCHARA_NAME_MIDDLE",
+        "BEFORE_FINDCHARA_NAME_ABSENT",
+        "OBS_FINDCHARA_NAME_ABSENT RET=-1 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDCHARA_NAME_ABSENT",
+        "BEFORE_FINDLASTCHARA_NUMERIC_HIT",
+        "OBS_FINDLASTCHARA_NUMERIC_HIT RET=2 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDLASTCHARA_NUMERIC_HIT",
+        "BEFORE_FINDLASTCHARA_NUMERIC_ABSENT",
+        "OBS_FINDLASTCHARA_NUMERIC_ABSENT RET=-1 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDLASTCHARA_NUMERIC_ABSENT",
+        "BEFORE_FINDLASTCHARA_NUMERIC_EMPTY",
+        "OBS_FINDLASTCHARA_NUMERIC_EMPTY RET=-1 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDLASTCHARA_NUMERIC_EMPTY",
+        "BEFORE_FINDLASTCHARA_NUMERIC_REVERSE",
+        "OBS_FINDLASTCHARA_NUMERIC_REVERSE RET=-1 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDLASTCHARA_NUMERIC_REVERSE",
+        "BEFORE_FINDLASTCHARA_NAME_HIT",
+        "OBS_FINDLASTCHARA_NAME_HIT RET=2 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDLASTCHARA_NAME_HIT",
+        "BEFORE_FINDLASTCHARA_NAME_MIDDLE",
+        "OBS_FINDLASTCHARA_NAME_MIDDLE RET=1 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDLASTCHARA_NAME_MIDDLE",
+        "BEFORE_FINDLASTCHARA_NAME_ABSENT",
+        "OBS_FINDLASTCHARA_NAME_ABSENT RET=-1 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDLASTCHARA_NAME_ABSENT",
+        "DONE_FINDCHARA_BOUNDARIES"
+      ],
+      "stop_line": null,
+      "candidate_diagnostic": null,
+      "old_markers_match": false,
+      "old_diagnostic_matches": null,
+      "candidate_stdout_sha256": "584a011ede9daae7bd9d07a9abc1e61b9ba8812d5547ce579db5998d5694082f",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "FINDCHARA_METHOD_BOUNDARY_20261116_FC_END4": {
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2229",
+          "target_statements": [
+            [
+              30,
+              "FINDCHARA CFLAG:0:ZZFC_END4X1(),ZZFC_END4X2(),ZZFC_END4X3(),ZZFC_END4X4()"
+            ]
+          ]
+        }
+      ],
+      "native_refs": [
+        {
+          "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FC_END4/native.log",
+          "sha256": "c14dd7a66f41a1cc665140d7015dcacc351006a82594d3fe5e9709b732601391",
+          "encoding": "utf-16"
+        }
+      ],
+      "public_3_0_0_refs": [
+        {
+          "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FC_END4/stdout.bin",
+          "sha256": "5de55f3e78b1e1134f69beefc788ba2fb80033477ba8f161f2afc706abad4f82",
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FC_END4/stderr.bin",
+          "sha256": "be236eeea195367633213c418dd6203f24eb8ef53a8a786ccccedb654e6e4a27",
+          "encoding": "cp932"
+        }
+      ],
+      "native_candidate_markers": [
+        "SETUP N=3 NO=10,20,10 CF=4,7,4",
+        "SETUP_NAMES [Ten],[Twenty],[Ten]",
+        "BEGIN FC_END4",
+        "BEFORE FC_END4 R0=777 R1=778 R2=779",
+        "STR_BEFORE FC_END4 S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_BEFORE FC_END4 A0=761116 F9=861116 M=951116",
+        "TRACE_BEFORE FC_END4 COUNT=0 ORDER=0",
+        "HELP FC_END4 STEP=1 COUNT=1 ORDER=1",
+        "HELP FC_END4 STEP=3 COUNT=2 ORDER=13",
+        "HELP FC_END4 STEP=4 COUNT=3 ORDER=134"
+      ],
+      "stop_line": 30,
+      "candidate_diagnostic": "ERB/MAIN.ERB:30: E_INDEX: 関数の第4引数(4)はキャラクタ位置の範囲外です",
+      "old_markers_match": false,
+      "old_diagnostic_matches": false,
+      "candidate_stdout_sha256": "cf2f92faa7ad2d5194877d6fde9f2c634dc2dbc36282b38f691435c41010cc12",
+      "candidate_stderr_sha256": "97f546d09cd45f66ae848dcf5d8aef5f2f397dee8b420661a70fc9748b9af3eb"
+    },
+    "FINDCHARA_METHOD_BOUNDARY_20261116_FC_NEGATIVE": {
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2229",
+          "target_statements": [
+            [
+              30,
+              "FINDCHARA CFLAG:0:ZZFC_NEGATIVEX1(),ZZFC_NEGATIVEX2(),ZZFC_NEGATIVEX3(),ZZFC_NEGATIVEX4()"
+            ]
+          ]
+        }
+      ],
+      "native_refs": [
+        {
+          "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FC_NEGATIVE/native.log",
+          "sha256": "6d518cde1224b7b6c57aefd1b5ec839ffb9db9792ace82fff993116a8c628149",
+          "encoding": "utf-16"
+        }
+      ],
+      "public_3_0_0_refs": [
+        {
+          "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FC_NEGATIVE/stdout.bin",
+          "sha256": "3f987b79cfdf92cc18dae203b8e9d8dadfcefb40a31bb8e8233c6f88753dc07f",
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FC_NEGATIVE/stderr.bin",
+          "sha256": "953ba9b541eb2d1615ef65bf744d8fffd1f0551801bd15f44e1ef91dceab5709",
+          "encoding": "cp932"
+        }
+      ],
+      "native_candidate_markers": [
+        "SETUP N=3 NO=10,20,10 CF=4,7,4",
+        "SETUP_NAMES [Ten],[Twenty],[Ten]",
+        "BEGIN FC_NEGATIVE",
+        "BEFORE FC_NEGATIVE R0=777 R1=778 R2=779",
+        "STR_BEFORE FC_NEGATIVE S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_BEFORE FC_NEGATIVE A0=761116 F9=861116 M=951116",
+        "TRACE_BEFORE FC_NEGATIVE COUNT=0 ORDER=0",
+        "HELP FC_NEGATIVE STEP=1 COUNT=1 ORDER=1",
+        "HELP FC_NEGATIVE STEP=3 COUNT=2 ORDER=13",
+        "HELP FC_NEGATIVE STEP=4 COUNT=3 ORDER=134"
+      ],
+      "stop_line": 30,
+      "candidate_diagnostic": "ERB/MAIN.ERB:30: E_INDEX: 関数の第3引数(-1)はキャラクタ位置の範囲外です",
+      "old_markers_match": false,
+      "old_diagnostic_matches": false,
+      "candidate_stdout_sha256": "77a185ff157b3ff6b8aa3c519e0fd27329ce0c764b432ab74839bca0b47f1bc3",
+      "candidate_stderr_sha256": "f1c1d00b4508073cbbc250f450c8599e8a61983d2566e6baaccba55517114165"
+    },
+    "FINDCHARA_METHOD_BOUNDARY_20261116_FC_REVERSE": {
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2229",
+          "target_statements": [
+            [
+              30,
+              "FINDCHARA CFLAG:0:ZZFC_REVERSEX1(),ZZFC_REVERSEX2(),ZZFC_REVERSEX3(),ZZFC_REVERSEX4()"
+            ]
+          ]
+        }
+      ],
+      "native_refs": [
+        {
+          "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FC_REVERSE/native.log",
+          "sha256": "2020092fb643c4c18d0d7022ca3f7bb8c0c6db4ab54637bd6d0011bdf597c69b",
+          "encoding": "utf-16"
+        }
+      ],
+      "public_3_0_0_refs": [
+        {
+          "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FC_REVERSE/stdout.bin",
+          "sha256": "4eb1e2bec0a1df416f01523232a24d9a38ea727e13ac44765dc91a8a5cf36d78",
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FC_REVERSE/stderr.bin",
+          "sha256": "6c4efa8e725d5851815f6042be4307e25f09db546e2755b9c195eecd8fc6707b",
+          "encoding": "cp932"
+        }
+      ],
+      "native_candidate_markers": [
+        "SETUP N=3 NO=10,20,10 CF=4,7,4",
+        "SETUP_NAMES [Ten],[Twenty],[Ten]",
+        "BEGIN FC_REVERSE",
+        "BEFORE FC_REVERSE R0=777 R1=778 R2=779",
+        "STR_BEFORE FC_REVERSE S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_BEFORE FC_REVERSE A0=761116 F9=861116 M=951116",
+        "TRACE_BEFORE FC_REVERSE COUNT=0 ORDER=0",
+        "HELP FC_REVERSE STEP=1 COUNT=1 ORDER=1",
+        "HELP FC_REVERSE STEP=3 COUNT=2 ORDER=13",
+        "HELP FC_REVERSE STEP=4 COUNT=3 ORDER=134",
+        "HELP FC_REVERSE STEP=2 COUNT=4 ORDER=1342",
+        "AFTER FC_REVERSE",
+        "OBS FC_REVERSE R0=-1 R1=778 R2=779",
+        "STR_OBS FC_REVERSE S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_OBS FC_REVERSE A0=761116 F9=861116 M=951116",
+        "TRACE_OBS FC_REVERSE COUNT=4 ORDER=1342",
+        "ROSTER FC_REVERSE N=3 NO=10,20,10",
+        "CFLAG FC_REVERSE 4,7,4",
+        "NAMES FC_REVERSE [Ten],[Twenty],[Ten]",
+        "DONE FC_REVERSE"
+      ],
+      "stop_line": null,
+      "candidate_diagnostic": null,
+      "old_markers_match": false,
+      "old_diagnostic_matches": null,
+      "candidate_stdout_sha256": "0f1f85fe8b3866bd1b366fd5f961a3aa1dcab4a5bff19c3483f9dcb0a0516c31",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "FINDCHARA_METHOD_BOUNDARY_20261116_FL_END4": {
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2234",
+          "target_statements": [
+            [
+              30,
+              "FINDLASTCHARA CFLAG:0:ZZFL_END4X1(),ZZFL_END4X2(),ZZFL_END4X3(),ZZFL_END4X4()"
+            ]
+          ]
+        }
+      ],
+      "native_refs": [
+        {
+          "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FL_END4/native.log",
+          "sha256": "6679ad62e20b5f47657b81729b4917e761c99631b0ccef989ef33fa7a94285cc",
+          "encoding": "utf-16"
+        }
+      ],
+      "public_3_0_0_refs": [
+        {
+          "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FL_END4/stdout.bin",
+          "sha256": "0dc1af1bebbb6e178d7a5f80fb6f2f54bd4263eea537b70b880aa1620dbe212c",
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FL_END4/stderr.bin",
+          "sha256": "f3011abd01afb9bf22c690d86d4ea7d500e385c14a5d47877144a10df5745322",
+          "encoding": "cp932"
+        }
+      ],
+      "native_candidate_markers": [
+        "SETUP N=3 NO=10,20,10 CF=4,7,4",
+        "SETUP_NAMES [Ten],[Twenty],[Ten]",
+        "BEGIN FL_END4",
+        "BEFORE FL_END4 R0=777 R1=778 R2=779",
+        "STR_BEFORE FL_END4 S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_BEFORE FL_END4 A0=761116 F9=861116 M=951116",
+        "TRACE_BEFORE FL_END4 COUNT=0 ORDER=0",
+        "HELP FL_END4 STEP=1 COUNT=1 ORDER=1",
+        "HELP FL_END4 STEP=3 COUNT=2 ORDER=13",
+        "HELP FL_END4 STEP=4 COUNT=3 ORDER=134"
+      ],
+      "stop_line": 30,
+      "candidate_diagnostic": "ERB/MAIN.ERB:30: E_INDEX: 関数の第4引数(4)はキャラクタ位置の範囲外です",
+      "old_markers_match": false,
+      "old_diagnostic_matches": false,
+      "candidate_stdout_sha256": "0b7a62987b5f1734530ff3497aac17d26b6e2329bb21fe6a538970a2c93ecbb9",
+      "candidate_stderr_sha256": "97f546d09cd45f66ae848dcf5d8aef5f2f397dee8b420661a70fc9748b9af3eb"
+    },
+    "FINDCHARA_METHOD_BOUNDARY_20261116_FL_NEGATIVE": {
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2234",
+          "target_statements": [
+            [
+              30,
+              "FINDLASTCHARA CFLAG:0:ZZFL_NEGATIVEX1(),ZZFL_NEGATIVEX2(),ZZFL_NEGATIVEX3(),ZZFL_NEGATIVEX4()"
+            ]
+          ]
+        }
+      ],
+      "native_refs": [
+        {
+          "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FL_NEGATIVE/native.log",
+          "sha256": "773403252bd5ba94e6cc98732a652a8ff5d3a3c5b5457fbcd9059078d93504b7",
+          "encoding": "utf-16"
+        }
+      ],
+      "public_3_0_0_refs": [
+        {
+          "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FL_NEGATIVE/stdout.bin",
+          "sha256": "24d57d8cf22b7be409c82a9f523bb53da9938db0b362611502d26b8e44dc450a",
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FL_NEGATIVE/stderr.bin",
+          "sha256": "14a8b5d7de8f70a6339768e02ac08c69c6faf7b527c8a8a9f40aa7190e59afd6",
+          "encoding": "cp932"
+        }
+      ],
+      "native_candidate_markers": [
+        "SETUP N=3 NO=10,20,10 CF=4,7,4",
+        "SETUP_NAMES [Ten],[Twenty],[Ten]",
+        "BEGIN FL_NEGATIVE",
+        "BEFORE FL_NEGATIVE R0=777 R1=778 R2=779",
+        "STR_BEFORE FL_NEGATIVE S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_BEFORE FL_NEGATIVE A0=761116 F9=861116 M=951116",
+        "TRACE_BEFORE FL_NEGATIVE COUNT=0 ORDER=0",
+        "HELP FL_NEGATIVE STEP=1 COUNT=1 ORDER=1",
+        "HELP FL_NEGATIVE STEP=3 COUNT=2 ORDER=13",
+        "HELP FL_NEGATIVE STEP=4 COUNT=3 ORDER=134"
+      ],
+      "stop_line": 30,
+      "candidate_diagnostic": "ERB/MAIN.ERB:30: E_INDEX: 関数の第3引数(-1)はキャラクタ位置の範囲外です",
+      "old_markers_match": false,
+      "old_diagnostic_matches": false,
+      "candidate_stdout_sha256": "e8eff3245dc9e378fde1db96f918dc0b7a67153ebda41dee7bf9f1da5f7d2984",
+      "candidate_stderr_sha256": "f1c1d00b4508073cbbc250f450c8599e8a61983d2566e6baaccba55517114165"
+    },
+    "FINDCHARA_METHOD_BOUNDARY_20261116_FL_REVERSE": {
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2234",
+          "target_statements": [
+            [
+              30,
+              "FINDLASTCHARA CFLAG:0:ZZFL_REVERSEX1(),ZZFL_REVERSEX2(),ZZFL_REVERSEX3(),ZZFL_REVERSEX4()"
+            ]
+          ]
+        }
+      ],
+      "native_refs": [
+        {
+          "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FL_REVERSE/native.log",
+          "sha256": "32e0bd1c032b8e3aa29ca90aecfc4d9cbe47faa3289ec2b9d2c1fa5cf600724c",
+          "encoding": "utf-16"
+        }
+      ],
+      "public_3_0_0_refs": [
+        {
+          "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FL_REVERSE/stdout.bin",
+          "sha256": "51722b3d1dc1d934d393fb176e7d09e22004f66559579f438e399058889b5c71",
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_FL_REVERSE/stderr.bin",
+          "sha256": "fc4e31335bf3b313d04f449561af05e46be06ef74bacdbe53f86121f2a2b3c8e",
+          "encoding": "cp932"
+        }
+      ],
+      "native_candidate_markers": [
+        "SETUP N=3 NO=10,20,10 CF=4,7,4",
+        "SETUP_NAMES [Ten],[Twenty],[Ten]",
+        "BEGIN FL_REVERSE",
+        "BEFORE FL_REVERSE R0=777 R1=778 R2=779",
+        "STR_BEFORE FL_REVERSE S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_BEFORE FL_REVERSE A0=761116 F9=861116 M=951116",
+        "TRACE_BEFORE FL_REVERSE COUNT=0 ORDER=0",
+        "HELP FL_REVERSE STEP=1 COUNT=1 ORDER=1",
+        "HELP FL_REVERSE STEP=3 COUNT=2 ORDER=13",
+        "HELP FL_REVERSE STEP=4 COUNT=3 ORDER=134",
+        "HELP FL_REVERSE STEP=2 COUNT=4 ORDER=1342",
+        "AFTER FL_REVERSE",
+        "OBS FL_REVERSE R0=-1 R1=778 R2=779",
+        "STR_OBS FL_REVERSE S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_OBS FL_REVERSE A0=761116 F9=861116 M=951116",
+        "TRACE_OBS FL_REVERSE COUNT=4 ORDER=1342",
+        "ROSTER FL_REVERSE N=3 NO=10,20,10",
+        "CFLAG FL_REVERSE 4,7,4",
+        "NAMES FL_REVERSE [Ten],[Twenty],[Ten]",
+        "DONE FL_REVERSE"
+      ],
+      "stop_line": null,
+      "candidate_diagnostic": null,
+      "old_markers_match": false,
+      "old_diagnostic_matches": null,
+      "candidate_stdout_sha256": "f7ed25263b4f67a0f4a16af6d6ff11fcc24f058046cb2e7860c3d109cd7e5176",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "FINDCHARA_METHOD_BOUNDARY_20261116_NORMAL": {
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ2229",
+          "target_statements": [
+            [
+              30,
+              "FINDCHARA CFLAG:0:ZZFC_WIDEX1(),ZZFC_WIDEX2(),ZZFC_WIDEX3(),ZZFC_WIDEX4()"
+            ],
+            [
+              54,
+              "FINDCHARA CFLAG:0:ZZFC_ABSENTX1(),ZZFC_ABSENTX2(),ZZFC_ABSENTX3(),ZZFC_ABSENTX4()"
+            ],
+            [
+              78,
+              "FINDCHARA CFLAG:0:ZZFC_NARROWX1(),ZZFC_NARROWX2(),ZZFC_NARROWX3(),ZZFC_NARROWX4()"
+            ],
+            [
+              102,
+              "FINDCHARA CFLAG:0:ZZFC_EMPTYX1(),ZZFC_EMPTYX2(),ZZFC_EMPTYX3(),ZZFC_EMPTYX4()"
+            ],
+            [
+              126,
+              "FINDCHARA NAME:0,ZZFC_NAME_HITX2(),ZZFC_NAME_HITX3(),ZZFC_NAME_HITX4()"
+            ],
+            [
+              150,
+              "FINDCHARA NAME:0,ZZFC_NAME_ABSENTX2(),ZZFC_NAME_ABSENTX3(),ZZFC_NAME_ABSENTX4()"
+            ]
+          ]
+        },
+        {
+          "requirement_id": "REQ2234",
+          "target_statements": [
+            [
+              174,
+              "FINDLASTCHARA CFLAG:0:ZZFL_EMPTYX1(),ZZFL_EMPTYX2(),ZZFL_EMPTYX3(),ZZFL_EMPTYX4()"
+            ],
+            [
+              198,
+              "FINDLASTCHARA NAME:0,ZZFL_NAME_HITX2(),ZZFL_NAME_HITX3(),ZZFL_NAME_HITX4()"
+            ],
+            [
+              222,
+              "FINDLASTCHARA NAME:0,ZZFL_NAME_ABSENTX2(),ZZFL_NAME_ABSENTX3(),ZZFL_NAME_ABSENTX4()"
+            ]
+          ]
+        }
+      ],
+      "native_refs": [
+        {
+          "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_NORMAL/native.log",
+          "sha256": "076436c88b8a1d39080240d7d90b6bb9d2c4d56f99e1c633f6e3c8f40690c80d",
+          "encoding": "utf-16"
+        }
+      ],
+      "public_3_0_0_refs": [
+        {
+          "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_NORMAL/stdout.bin",
+          "sha256": "d5ee2559eaf3296c5e103d528eed0fa9e7e8d2aea6f57c2f5f0d1cb51e64f683",
+          "encoding": "cp932"
+        },
+        {
+          "path": "evidence/aggregate-find-original-historical/FINDCHARA_METHOD_BOUNDARY_20261116_NORMAL/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "cp932"
+        }
+      ],
+      "native_candidate_markers": [
+        "SETUP N=3 NO=10,20,10 CF=4,7,4",
+        "SETUP_NAMES [Ten],[Twenty],[Ten]",
+        "BEGIN NORMAL",
+        "BEFORE FC_WIDE R0=777 R1=778 R2=779",
+        "STR_BEFORE FC_WIDE S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_BEFORE FC_WIDE A0=761116 F9=861116 M=951116",
+        "TRACE_BEFORE FC_WIDE COUNT=0 ORDER=0",
+        "HELP FC_WIDE STEP=1 COUNT=1 ORDER=1",
+        "HELP FC_WIDE STEP=3 COUNT=2 ORDER=13",
+        "HELP FC_WIDE STEP=4 COUNT=3 ORDER=134",
+        "HELP FC_WIDE STEP=2 COUNT=4 ORDER=1342",
+        "AFTER FC_WIDE",
+        "OBS FC_WIDE R0=0 R1=778 R2=779",
+        "STR_OBS FC_WIDE S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_OBS FC_WIDE A0=761116 F9=861116 M=951116",
+        "TRACE_OBS FC_WIDE COUNT=4 ORDER=1342",
+        "ROSTER FC_WIDE N=3 NO=10,20,10",
+        "CFLAG FC_WIDE 4,7,4",
+        "NAMES FC_WIDE [Ten],[Twenty],[Ten]",
+        "BEFORE FC_ABSENT R0=777 R1=778 R2=779",
+        "STR_BEFORE FC_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_BEFORE FC_ABSENT A0=761116 F9=861116 M=951116",
+        "TRACE_BEFORE FC_ABSENT COUNT=0 ORDER=0",
+        "HELP FC_ABSENT STEP=1 COUNT=1 ORDER=1",
+        "HELP FC_ABSENT STEP=3 COUNT=2 ORDER=13",
+        "HELP FC_ABSENT STEP=4 COUNT=3 ORDER=134",
+        "HELP FC_ABSENT STEP=2 COUNT=4 ORDER=1342",
+        "AFTER FC_ABSENT",
+        "OBS FC_ABSENT R0=-1 R1=778 R2=779",
+        "STR_OBS FC_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_OBS FC_ABSENT A0=761116 F9=861116 M=951116",
+        "TRACE_OBS FC_ABSENT COUNT=4 ORDER=1342",
+        "ROSTER FC_ABSENT N=3 NO=10,20,10",
+        "CFLAG FC_ABSENT 4,7,4",
+        "NAMES FC_ABSENT [Ten],[Twenty],[Ten]",
+        "BEFORE FC_NARROW R0=777 R1=778 R2=779",
+        "STR_BEFORE FC_NARROW S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_BEFORE FC_NARROW A0=761116 F9=861116 M=951116",
+        "TRACE_BEFORE FC_NARROW COUNT=0 ORDER=0",
+        "HELP FC_NARROW STEP=1 COUNT=1 ORDER=1",
+        "HELP FC_NARROW STEP=3 COUNT=2 ORDER=13",
+        "HELP FC_NARROW STEP=4 COUNT=3 ORDER=134",
+        "HELP FC_NARROW STEP=2 COUNT=4 ORDER=1342",
+        "AFTER FC_NARROW",
+        "OBS FC_NARROW R0=2 R1=778 R2=779",
+        "STR_OBS FC_NARROW S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_OBS FC_NARROW A0=761116 F9=861116 M=951116",
+        "TRACE_OBS FC_NARROW COUNT=4 ORDER=1342",
+        "ROSTER FC_NARROW N=3 NO=10,20,10",
+        "CFLAG FC_NARROW 4,7,4",
+        "NAMES FC_NARROW [Ten],[Twenty],[Ten]",
+        "BEFORE FC_EMPTY R0=777 R1=778 R2=779",
+        "STR_BEFORE FC_EMPTY S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_BEFORE FC_EMPTY A0=761116 F9=861116 M=951116",
+        "TRACE_BEFORE FC_EMPTY COUNT=0 ORDER=0",
+        "HELP FC_EMPTY STEP=1 COUNT=1 ORDER=1",
+        "HELP FC_EMPTY STEP=3 COUNT=2 ORDER=13",
+        "HELP FC_EMPTY STEP=4 COUNT=3 ORDER=134",
+        "HELP FC_EMPTY STEP=2 COUNT=4 ORDER=1342",
+        "AFTER FC_EMPTY",
+        "OBS FC_EMPTY R0=-1 R1=778 R2=779",
+        "STR_OBS FC_EMPTY S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_OBS FC_EMPTY A0=761116 F9=861116 M=951116",
+        "TRACE_OBS FC_EMPTY COUNT=4 ORDER=1342",
+        "ROSTER FC_EMPTY N=3 NO=10,20,10",
+        "CFLAG FC_EMPTY 4,7,4",
+        "NAMES FC_EMPTY [Ten],[Twenty],[Ten]",
+        "BEFORE FC_NAME_HIT R0=777 R1=778 R2=779",
+        "STR_BEFORE FC_NAME_HIT S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_BEFORE FC_NAME_HIT A0=761116 F9=861116 M=951116",
+        "TRACE_BEFORE FC_NAME_HIT COUNT=0 ORDER=0",
+        "HELP FC_NAME_HIT STEP=3 COUNT=1 ORDER=3",
+        "HELP FC_NAME_HIT STEP=4 COUNT=2 ORDER=34",
+        "HELP FC_NAME_HIT STEP=2 COUNT=3 ORDER=342",
+        "AFTER FC_NAME_HIT",
+        "OBS FC_NAME_HIT R0=0 R1=778 R2=779",
+        "STR_OBS FC_NAME_HIT S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_OBS FC_NAME_HIT A0=761116 F9=861116 M=951116",
+        "TRACE_OBS FC_NAME_HIT COUNT=3 ORDER=342",
+        "ROSTER FC_NAME_HIT N=3 NO=10,20,10",
+        "CFLAG FC_NAME_HIT 4,7,4",
+        "NAMES FC_NAME_HIT [Ten],[Twenty],[Ten]",
+        "BEFORE FC_NAME_ABSENT R0=777 R1=778 R2=779",
+        "STR_BEFORE FC_NAME_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_BEFORE FC_NAME_ABSENT A0=761116 F9=861116 M=951116",
+        "TRACE_BEFORE FC_NAME_ABSENT COUNT=0 ORDER=0",
+        "HELP FC_NAME_ABSENT STEP=3 COUNT=1 ORDER=3",
+        "HELP FC_NAME_ABSENT STEP=4 COUNT=2 ORDER=34",
+        "HELP FC_NAME_ABSENT STEP=2 COUNT=3 ORDER=342",
+        "AFTER FC_NAME_ABSENT",
+        "OBS FC_NAME_ABSENT R0=-1 R1=778 R2=779",
+        "STR_OBS FC_NAME_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_OBS FC_NAME_ABSENT A0=761116 F9=861116 M=951116",
+        "TRACE_OBS FC_NAME_ABSENT COUNT=3 ORDER=342",
+        "ROSTER FC_NAME_ABSENT N=3 NO=10,20,10",
+        "CFLAG FC_NAME_ABSENT 4,7,4",
+        "NAMES FC_NAME_ABSENT [Ten],[Twenty],[Ten]",
+        "BEFORE FL_EMPTY R0=777 R1=778 R2=779",
+        "STR_BEFORE FL_EMPTY S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_BEFORE FL_EMPTY A0=761116 F9=861116 M=951116",
+        "TRACE_BEFORE FL_EMPTY COUNT=0 ORDER=0",
+        "HELP FL_EMPTY STEP=1 COUNT=1 ORDER=1",
+        "HELP FL_EMPTY STEP=3 COUNT=2 ORDER=13",
+        "HELP FL_EMPTY STEP=4 COUNT=3 ORDER=134",
+        "HELP FL_EMPTY STEP=2 COUNT=4 ORDER=1342",
+        "AFTER FL_EMPTY",
+        "OBS FL_EMPTY R0=-1 R1=778 R2=779",
+        "STR_OBS FL_EMPTY S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_OBS FL_EMPTY A0=761116 F9=861116 M=951116",
+        "TRACE_OBS FL_EMPTY COUNT=4 ORDER=1342",
+        "ROSTER FL_EMPTY N=3 NO=10,20,10",
+        "CFLAG FL_EMPTY 4,7,4",
+        "NAMES FL_EMPTY [Ten],[Twenty],[Ten]",
+        "BEFORE FL_NAME_HIT R0=777 R1=778 R2=779",
+        "STR_BEFORE FL_NAME_HIT S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_BEFORE FL_NAME_HIT A0=761116 F9=861116 M=951116",
+        "TRACE_BEFORE FL_NAME_HIT COUNT=0 ORDER=0",
+        "HELP FL_NAME_HIT STEP=3 COUNT=1 ORDER=3",
+        "HELP FL_NAME_HIT STEP=4 COUNT=2 ORDER=34",
+        "HELP FL_NAME_HIT STEP=2 COUNT=3 ORDER=342",
+        "AFTER FL_NAME_HIT",
+        "OBS FL_NAME_HIT R0=2 R1=778 R2=779",
+        "STR_OBS FL_NAME_HIT S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_OBS FL_NAME_HIT A0=761116 F9=861116 M=951116",
+        "TRACE_OBS FL_NAME_HIT COUNT=3 ORDER=342",
+        "ROSTER FL_NAME_HIT N=3 NO=10,20,10",
+        "CFLAG FL_NAME_HIT 4,7,4",
+        "NAMES FL_NAME_HIT [Ten],[Twenty],[Ten]",
+        "BEFORE FL_NAME_ABSENT R0=777 R1=778 R2=779",
+        "STR_BEFORE FL_NAME_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_BEFORE FL_NAME_ABSENT A0=761116 F9=861116 M=951116",
+        "TRACE_BEFORE FL_NAME_ABSENT COUNT=0 ORDER=0",
+        "HELP FL_NAME_ABSENT STEP=3 COUNT=1 ORDER=3",
+        "HELP FL_NAME_ABSENT STEP=4 COUNT=2 ORDER=34",
+        "HELP FL_NAME_ABSENT STEP=2 COUNT=3 ORDER=342",
+        "AFTER FL_NAME_ABSENT",
+        "OBS FL_NAME_ABSENT R0=-1 R1=778 R2=779",
+        "STR_OBS FL_NAME_ABSENT S0=[SENTINEL0] S1=[SENTINEL1]",
+        "GUARD_OBS FL_NAME_ABSENT A0=761116 F9=861116 M=951116",
+        "TRACE_OBS FL_NAME_ABSENT COUNT=3 ORDER=342",
+        "ROSTER FL_NAME_ABSENT N=3 NO=10,20,10",
+        "CFLAG FL_NAME_ABSENT 4,7,4",
+        "NAMES FL_NAME_ABSENT [Ten],[Twenty],[Ten]",
+        "DONE NORMAL"
+      ],
+      "stop_line": null,
+      "candidate_diagnostic": null,
+      "old_markers_match": false,
+      "old_diagnostic_matches": null,
+      "candidate_stdout_sha256": "712b86aafe82c40b826f8f861de976ccd54948ef454f88d9e6e81b072224413f",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    }
+  },
+  "matching_controls": {
+    "FIND_BOUNDARY_NORMAL_REMAINING_20261115": {
+      "requirement_axes": [
+        {
+          "requirement_id": "REQ1414",
+          "target_statements": [
+            [
+              13,
+              "A=FINDCHARA(NAME,\"NAME10\",0,3)"
+            ],
+            [
+              20,
+              "A=FINDCHARA(NAME,\"NAME20\",0,3)"
+            ],
+            [
+              27,
+              "A=FINDCHARA(NAME,\"ABSENT_NAME\",0,3)"
+            ]
+          ]
+        },
+        {
+          "requirement_id": "REQ1419",
+          "target_statements": [
+            [
+              34,
+              "A=FINDLASTCHARA(CFLAG:0,4,0,3)"
+            ],
+            [
+              41,
+              "A=FINDLASTCHARA(CFLAG:0,99,0,3)"
+            ],
+            [
+              48,
+              "A=FINDLASTCHARA(CFLAG:0,4,1,1)"
+            ],
+            [
+              55,
+              "A=FINDLASTCHARA(NAME,\"NAME10\",0,3)"
+            ],
+            [
+              62,
+              "A=FINDLASTCHARA(NAME,\"NAME20\",0,3)"
+            ],
+            [
+              69,
+              "A=FINDLASTCHARA(NAME,\"ABSENT_NAME\",0,3)"
+            ]
+          ]
+        }
+      ],
+      "native_refs": [
+        {
+          "path": "evidence/operand-and-guard-historical/FIND_BOUNDARY_NORMAL_REMAINING_20261115/normal-remaining/native-01/emuera.log",
+          "sha256": "2ecffbded814e168e250772a61197c915ce98994de581fcd3f813f5da302a09e"
+        },
+        {
+          "path": "evidence/operand-and-guard-historical/FIND_BOUNDARY_NORMAL_REMAINING_20261115/normal-remaining/native-02/emuera.log",
+          "sha256": "2ecffbded814e168e250772a61197c915ce98994de581fcd3f813f5da302a09e"
+        }
+      ],
+      "public_3_0_0_refs": [
+        {
+          "path": "evidence/operand-and-guard-historical/FIND_BOUNDARY_NORMAL_REMAINING_20261115/normal-remaining/public-01/verified.stdout.bin",
+          "sha256": "cd8c84a568d02489583e38601162bf164c4270e5faf20324f2bd00f3546bff84"
+        },
+        {
+          "path": "evidence/operand-and-guard-historical/FIND_BOUNDARY_NORMAL_REMAINING_20261115/normal-remaining/public-01/verified.stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+        }
+      ],
+      "native_candidate_markers": [
+        "STATE CHARS=3 NOS=10,20,10 FLAGS=4,7,4 NAMES=[NAME10],[NAME20],[NAME10]",
+        "BEFORE_FINDCHARA_NAME_HIT",
+        "OBS_FINDCHARA_NAME_HIT RET=0 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDCHARA_NAME_HIT",
+        "BEFORE_FINDCHARA_NAME_MIDDLE",
+        "OBS_FINDCHARA_NAME_MIDDLE RET=1 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDCHARA_NAME_MIDDLE",
+        "BEFORE_FINDCHARA_NAME_ABSENT",
+        "OBS_FINDCHARA_NAME_ABSENT RET=-1 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDCHARA_NAME_ABSENT",
+        "BEFORE_FINDLASTCHARA_NUMERIC_HIT",
+        "OBS_FINDLASTCHARA_NUMERIC_HIT RET=2 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDLASTCHARA_NUMERIC_HIT",
+        "BEFORE_FINDLASTCHARA_NUMERIC_ABSENT",
+        "OBS_FINDLASTCHARA_NUMERIC_ABSENT RET=-1 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDLASTCHARA_NUMERIC_ABSENT",
+        "BEFORE_FINDLASTCHARA_NUMERIC_EMPTY",
+        "OBS_FINDLASTCHARA_NUMERIC_EMPTY RET=-1 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDLASTCHARA_NUMERIC_EMPTY",
+        "BEFORE_FINDLASTCHARA_NAME_HIT",
+        "OBS_FINDLASTCHARA_NAME_HIT RET=2 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDLASTCHARA_NAME_HIT",
+        "BEFORE_FINDLASTCHARA_NAME_MIDDLE",
+        "OBS_FINDLASTCHARA_NAME_MIDDLE RET=1 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDLASTCHARA_NAME_MIDDLE",
+        "BEFORE_FINDLASTCHARA_NAME_ABSENT",
+        "OBS_FINDLASTCHARA_NAME_ABSENT RET=-1 RESULT=777 RESULTS=[SENTINEL]",
+        "AFTER_FINDLASTCHARA_NAME_ABSENT",
+        "DONE_FINDCHARA_BOUNDARIES"
+      ],
+      "stop_line": null,
+      "candidate_diagnostic": null,
+      "old_markers_match": true,
+      "old_diagnostic_matches": null,
+      "candidate_stdout_sha256": "67f6929baa56537028b262ce1ca74587ebefe650d6e3c56aa67986de43848111",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    }
+  }
+}

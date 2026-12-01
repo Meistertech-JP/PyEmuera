@@ -1,0 +1,40 @@
+{
+  "case_id": "SAVEIO204_delete_readonly",
+  "shared_config": "survey-save-load/inputs/SAVEIO204_load_missing/fixture/emuera.config",
+  "probe_hex": "726561646f6e6c792d64656c6574652d70726f62653230340d0a",
+  "sha256": {
+    "erb": "e1e9e1e5c0eb2a14a6516b7b33a7f4b5fd423314d657a372545c4767bdaeb9fd",
+    "config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "slot": "16ae0519e262fbf4d903cae3a01e10295e2fc249a5ad2fb66f171ab4ebe4e8d3"
+  },
+  "message": "指定されたファイル\".pyemuera/saves/3.json\"は読み込み専用のため削除できません",
+  "native": [
+    {
+      "capture_sha256": "3aed5195d5d6b267875ad9ce348bd6d5501974c41d47e0ab7816eccf611dcaa9",
+      "probe_sha256": "957e688d1568e42ee775317f2593b3be58b72d119b2370839ac650e9b38910c4",
+      "natural_exit_observed": false
+    },
+    {
+      "capture_sha256": "b63cfea4805932484e4944ca5ab067e120eb3b7b5fe4d50b9ddd6794cf20ec04",
+      "probe_sha256": "1dc42d5cd6cf87bc768c244f33177e6830177c906e7073789885bd9b68f95eb3",
+      "natural_exit_observed": false
+    }
+  ],
+  "comparison_sha256": "10326456489921840a7653033a6a39d7f80b37958e9de8ec60e0679a3ad05d5b",
+  "scope": "Original input bytes reconstructed and matched against both native fixture digests. Compare slot bytes, BEFORE without AFTER, stopping line, and diagnostic body after mapping the native save path to the private overlay. The native GUI exit code was not observed.",
+  "cases": [
+    {
+      "case_id": "SAVEIO204_delete_readonly",
+      "line": 5,
+      "before_marker": "BEFORE",
+      "unreached_marker": "AFTER",
+      "slot_bytes_preserved": true,
+      "public_3_0_code": "E_INTERNAL",
+      "pre_fix_code": "E_INTERNAL",
+      "candidate_code": "E_SAVE_IO",
+      "native_message_template": "指定されたファイル\"{slot}\"は読み込み専用のため削除できません",
+      "native_path": "save03.sav",
+      "candidate_path": ".pyemuera/saves/3.json"
+    }
+  ]
+}

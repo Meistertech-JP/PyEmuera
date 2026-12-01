@@ -1,0 +1,144 @@
+{
+  "scenario_register_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+  "survey_case_audit_sha256": "a40a61af36d638acfbbbf2c33b8f8079f272ee16521c2e0944f3e3dc02d4c176",
+  "cases": {
+    "UIQUERY239_timeout100": {
+      "files": {
+        "emuera.config": {
+          "path": "evidence/input-font-shape-originals-20261113-15/UIQUERY239_timeout100/fixture/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "original_configuration",
+          "source": "verified_archived_case"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/input-font-shape-originals-20261113-15/UIQUERY239_timeout100/fixture/ERB/SEARCHBOUND01.ERB",
+          "sha256": "32814f0202cd4ce83cb50d8ed351057335521b98480ec7ff9f9c247df757d5ea",
+          "role": "original_fixture",
+          "source": "verified_archived_case"
+        },
+        "native.log": {
+          "path": "evidence/input-font-shape-originals-20261113-15/UIQUERY239_timeout100/native.log",
+          "sha256": "231783b653a60c5c560f8d68d8b592fc305953a398d9ffc03fe39245ebcaf355",
+          "role": "native_history_from_two_identical_runs",
+          "source": "verified_archived_case"
+        }
+      },
+      "line": 12,
+      "before": "BEGIN239 timeout100",
+      "native_observed": [
+        "A=1",
+        "R0=4",
+        "R1=0",
+        "R2=0",
+        "R3=0",
+        "R4=0",
+        "R5=706",
+        "RS=sentinel239"
+      ],
+      "in_skip": false
+    },
+    "UIQUERY239_timeout100-skip": {
+      "files": {
+        "emuera.config": {
+          "path": "evidence/input-font-shape-originals-20261113-15/UIQUERY239_timeout100-skip/fixture/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "original_configuration",
+          "source": "verified_archived_case"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/input-font-shape-originals-20261113-15/UIQUERY239_timeout100-skip/fixture/ERB/SEARCHBOUND01.ERB",
+          "sha256": "8bc06dd24bbdd97e0bae7ec45ebacc3f59102dfa3b5ad4d777a9d65aad221331",
+          "role": "original_fixture",
+          "source": "verified_archived_case"
+        },
+        "native.log": {
+          "path": "evidence/input-font-shape-originals-20261113-15/UIQUERY239_timeout100-skip/native.log",
+          "sha256": "83559dda676dbf8e84840eb26b116946b5d0eaaacf0d6ea1061706291c5e2ed7",
+          "role": "native_history_from_two_identical_runs",
+          "source": "verified_archived_case"
+        }
+      },
+      "line": 13,
+      "before": "BEGIN239 timeout100-skip",
+      "native_observed": [
+        "A=1",
+        "R0=0",
+        "R1=0",
+        "R2=0",
+        "R3=0",
+        "R4=0",
+        "R5=706",
+        "RS=sentinel239"
+      ],
+      "in_skip": true
+    },
+    "UIQUERY239_timeout100-skip-presnapshot": {
+      "files": {
+        "emuera.config": {
+          "path": "evidence/input-font-shape-originals-20261113-15/UIQUERY239_timeout100-skip-presnapshot/fixture/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "original_configuration",
+          "source": "verified_archived_case"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/input-font-shape-originals-20261113-15/UIQUERY239_timeout100-skip-presnapshot/fixture/ERB/SEARCHBOUND01.ERB",
+          "sha256": "d528085bae6210f7949963c5292ea3f3e362ea7cc087911407f5559ea163cb88",
+          "role": "original_fixture",
+          "source": "verified_archived_case"
+        },
+        "native.log": {
+          "path": "evidence/input-font-shape-originals-20261113-15/UIQUERY239_timeout100-skip-presnapshot/native.log",
+          "sha256": "9594fbf005f017ebde2ba46658bf0652186fe0294a6149ea4de7da0df03d010a",
+          "role": "native_history_from_two_identical_runs",
+          "source": "verified_archived_case"
+        }
+      },
+      "line": 13,
+      "before": "BEGIN239 timeout100-skip-presnapshot",
+      "native_observed": [
+        "A=1",
+        "R0=0",
+        "R1=0",
+        "R2=0",
+        "R3=0",
+        "R4=0",
+        "R5=706",
+        "RS=sentinel239",
+        "BEFORE_SKIP_R0=4"
+      ],
+      "in_skip": true
+    },
+    "TWAITZERO01": {
+      "files": {
+        "fixture/ERB/TWAITZERO01.ERB": {
+          "path": "evidence/twaitzero-observation-20261117/fixture/ERB/TWAITZERO01.ERB",
+          "sha256": "145cbe73a5bfab8ca529bf8e803df8263a8e42ae15263c202fdd09b8939615fb"
+        },
+        "fixture/emuera.config": {
+          "path": "evidence/twaitzero-observation-20261117/fixture/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        "fixture/inputs.txt": {
+          "path": "evidence/twaitzero-observation-20261117/fixture/inputs.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "raw/native-after-input-crop.png": {
+          "path": "evidence/twaitzero-observation-20261117/raw/native-after-input-crop.png",
+          "sha256": "ff93b2bd671e60aa46e1f726412578c334df43d743f08afc58d2d17bb354e6d6"
+        },
+        "raw/pyemuera-stdout.bin": {
+          "path": "evidence/twaitzero-observation-20261117/raw/pyemuera-stdout.bin",
+          "sha256": "6d279949d790cfa12126f765a77ea705998b53ee015c341f19f87edfe372870c"
+        },
+        "raw/pyemuera-stderr.bin": {
+          "path": "evidence/twaitzero-observation-20261117/raw/pyemuera-stderr.bin",
+          "sha256": "df032bf575d91fed268a7e56b205a84e54ba0ec6b2602d24a8053ecdc01eac05"
+        }
+      },
+      "line": 3,
+      "before": "BEFORE_TWAIT_ZERO",
+      "historical_native_observation": "At the three-second post-Enter observation, BEFORE_TWAIT_ZERO was visible and AFTER_TWAIT_ZERO was absent.",
+      "original_cli_diagnostic": "ERB/TWAITZERO01.ERB:3: E_UNSUPPORTED: TWAIT with nonpositive time and input disabled would wait forever"
+    }
+  }
+}

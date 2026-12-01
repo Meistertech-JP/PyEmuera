@@ -1,0 +1,870 @@
+{
+  "survey_sha256": "9a9497c5cff98477e17d068d10e06a97f29f0dd2306650d8bd64b3041c943124",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "cases": {
+    "MATHSTATIC257_GETBIT_expression_reached_fault_value_literal_m1": {
+      "requirement_scope": "REQ1699",
+      "scope": "argument helper fault before GETBIT index validation",
+      "target_invocation": [
+        19,
+        "ZZ257V = GETBIT(ZZ257FAULTVALUE(),-1)"
+      ],
+      "stop_line": 37,
+      "native_and_candidate_markers": [
+        "BEGIN257 257E_GETBIT_F",
+        "BEFORE257 257E_GETBIT_F V=9257 R0=7257 R1=8257 S=[ZZ257_SENT] COUNT=0",
+        "TRACE257 257E_GETBIT_F TARGET_REACHED",
+        "TRACE257 257E_GETBIT_F HELPER_ENTER R0=7257 R1=8257 S=[ZZ257_SENT] COUNT=1"
+      ],
+      "native_diagnostic": "0による除算が行なわれました",
+      "candidate_error": "ERB/ZZ257.ERB:37: E_ARITH: 0による除算が行なわれました",
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/ZZ257.ERB:37: E_ARITH: 0による除算が行なわれました",
+        "  at @SYSTEM_TITLE ERB/ZZ257.ERB:19",
+        "  at @ZZ257FAULTVALUE ERB/ZZ257.ERB:37"
+      ],
+      "historical_cli_selected_markers_equal": true,
+      "historical_setup": {
+        "summary": "Expression form. Both evaluated the first operand, incremented the counter to 1 and stopped on division by zero at line 37. Diagnostic formatting differs.",
+        "config_role": "checked against historical input inventory"
+      },
+      "candidate_stdout_sha256": "14abc34de3919c4c0bfbac6b5c6c7454f8dccbdb50ecb76717581bb9b71dd2e5",
+      "candidate_stderr_sha256": "f4c98b55c52200187d9a9e694acce2baa653d7c4d73416794d5ffd0cf2c21425",
+      "refs": [
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/MATHSTATIC257_GETBIT_expression_reached_fault_value_literal_m1/ZZ257.ERB",
+          "sha256": "3a0b08c9dccd5b9f3cf36c47f2cd6196a46688c672ca4e9a74ee06d0149694be"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/MATHSTATIC257_GETBIT_expression_reached_fault_value_literal_m1/native-01.log",
+          "sha256": "8bff7b759a4a71040f6b13b677c1d5e68bcaf605e59f1664b1b57383e3f84bb4"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/MATHSTATIC257_GETBIT_expression_reached_fault_value_literal_m1/native-02.log",
+          "sha256": "8bff7b759a4a71040f6b13b677c1d5e68bcaf605e59f1664b1b57383e3f84bb4"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/MATHSTATIC257_GETBIT_expression_reached_fault_value_literal_m1/public-stdout.txt",
+          "sha256": "54163032fc6fed859f9e49f0e3d0bf2223fc49e4452240263cf146590c5f489a"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/MATHSTATIC257_GETBIT_expression_reached_fault_value_literal_m1/public-stderr.txt",
+          "sha256": "2d4dd8269ec3d9bdb131ed1afa0299fa15323cd03470ea134bcbfe6d01de7ee1"
+        },
+        {
+          "path": "evidence/priority-math-tryjump-inputs-175/MATHSTATIC257_GETBIT_expression_reached_fault_value_literal_m1/ERB/ZZ257.ERB",
+          "sha256": "3a0b08c9dccd5b9f3cf36c47f2cd6196a46688c672ca4e9a74ee06d0149694be"
+        },
+        {
+          "path": "evidence/priority-math-tryjump-inputs-175/shared/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      ]
+    },
+    "MATHSTATIC257_GETBIT_method_reached_fault_value_literal_m1": {
+      "requirement_scope": "REQ2474",
+      "scope": "argument helper fault before GETBIT index validation",
+      "target_invocation": [
+        19,
+        "GETBIT ZZ257FAULTVALUE(),-1"
+      ],
+      "stop_line": 38,
+      "native_and_candidate_markers": [
+        "BEGIN257 257M_GETBIT_F",
+        "BEFORE257 257M_GETBIT_F V=9257 R0=7257 R1=8257 S=[ZZ257_SENT] COUNT=0",
+        "TRACE257 257M_GETBIT_F TARGET_REACHED",
+        "TRACE257 257M_GETBIT_F HELPER_ENTER R0=7257 R1=8257 S=[ZZ257_SENT] COUNT=1"
+      ],
+      "native_diagnostic": "0による除算が行なわれました",
+      "candidate_error": "ERB/ZZ257.ERB:38: E_ARITH: 0による除算が行なわれました",
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/ZZ257.ERB:19: E_INDEX: GETBIT関数の第２引数(-1)が範囲(０～６３)を超えています",
+        "  at @SYSTEM_TITLE ERB/ZZ257.ERB:19"
+      ],
+      "historical_cli_selected_markers_equal": false,
+      "historical_setup": {
+        "summary": "Statement form. Native incremented the counter in the first operand and stopped at line 38 on division by zero. Public 3.0.0 rejected the index at line 19 before entering the helper.",
+        "config_role": "checked against historical input inventory"
+      },
+      "candidate_stdout_sha256": "3e7556914b56db8800a22f8852ab5a710af0d8cb921761e84dd63def2961c22b",
+      "candidate_stderr_sha256": "86279ef64def643652e7ae7cf0acbc38eae972b8c004598668831d3d8bc55441",
+      "refs": [
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/MATHSTATIC257_GETBIT_method_reached_fault_value_literal_m1/ZZ257.ERB",
+          "sha256": "9374249c25f862022e3e28cbbf76c63f2ef730f723a4ddb944b714ad3655129c"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/MATHSTATIC257_GETBIT_method_reached_fault_value_literal_m1/native-01.log",
+          "sha256": "42b9c551f4891873bcf238a01874b28ae149fa59263b46196bd88bf4e437b19b"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/MATHSTATIC257_GETBIT_method_reached_fault_value_literal_m1/native-02.log",
+          "sha256": "42b9c551f4891873bcf238a01874b28ae149fa59263b46196bd88bf4e437b19b"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/MATHSTATIC257_GETBIT_method_reached_fault_value_literal_m1/public-stdout.txt",
+          "sha256": "937dc2b86beb134289e024c91cb0c81b77b1eb5cf8142b385b2481f12dc6edec"
+        },
+        {
+          "path": "evidence/parser-input-diagnostics-20261124/MATHSTATIC257_GETBIT_method_reached_fault_value_literal_m1/public-stderr.txt",
+          "sha256": "6d805982c526d96effab262fb7cc75e322ddd0d0c33655596b051eb6db94bf9a"
+        },
+        {
+          "path": "evidence/priority-math-tryjump-inputs-175/MATHSTATIC257_GETBIT_method_reached_fault_value_literal_m1/ERB/ZZ257.ERB",
+          "sha256": "9374249c25f862022e3e28cbbf76c63f2ef730f723a4ddb944b714ad3655129c"
+        },
+        {
+          "path": "evidence/priority-math-tryjump-inputs-175/shared/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      ]
+    },
+    "NUMOVER06_TOINT_I64_OVERFLOW": {
+      "requirement_scope": "REQ1794",
+      "scope": "reached invalid bound, missing argument or operand type",
+      "target_invocation": [
+        16,
+        "ZZNO06VALUE=TOINT(LOCALS:0)"
+      ],
+      "stop_line": 16,
+      "native_and_candidate_markers": [
+        "SETUP06 NUMOVER06_TOINT_I64_OVERFLOW",
+        "BEFORE06 INPUT=[9223372036854775808] VALUE=906 R0=701 R1=702 S=[ERR06_SENT]"
+      ],
+      "native_diagnostic": "\"9223372036854775808\"は64ビット符号付き整数の範囲を超えています",
+      "candidate_error": "ERB/SEARCHBOUND01.ERB:16: E_ARITH: \"9223372036854775808\"は64ビット符号付き整数の範囲を超えています",
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/SEARCHBOUND01.ERB:16: E_ARITH: Int64 text overflow",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:16"
+      ],
+      "historical_cli_selected_markers_equal": true,
+      "historical_setup": {
+        "summary": "Fault path. The two native logs are byte-identical. Public 3.0.0 stdout and stderr are included. Its exit code was 1.",
+        "config_role": "checked against historical input inventory"
+      },
+      "candidate_stdout_sha256": "6b3ed3b81cb9df9cfdbb0a79cf0b916becafff6c238ee92405a8ea3f31bdf156",
+      "candidate_stderr_sha256": "018e5768cde29dab582ed716d512b427020b791a9dbb549970514501bbb71851",
+      "refs": [
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/NUMOVER06_TOINT_I64_OVERFLOW/SEARCHBOUND01.ERB",
+          "sha256": "6f9f4b99973a9e515655c2eae3f09abcea661b278f990c4b41f7cc646fe4431a"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/NUMOVER06_TOINT_I64_OVERFLOW/native-01.log",
+          "sha256": "3f625e5354b3177b35b1717d604b08157e3b32255fd45124eeb6d10fa1875deb"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/NUMOVER06_TOINT_I64_OVERFLOW/native-02.log",
+          "sha256": "3f625e5354b3177b35b1717d604b08157e3b32255fd45124eeb6d10fa1875deb"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/NUMOVER06_TOINT_I64_OVERFLOW/stdout.bin",
+          "sha256": "5942ea7bf5d0a82775211f7e9b3b979510adf073116e946cc78a24fb0a8dea82"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/NUMOVER06_TOINT_I64_OVERFLOW/stderr.bin",
+          "sha256": "08df4a7226725377987cd9fb81d7992d6b58d75c4f33cd33f048d3b6a806f856"
+        },
+        {
+          "path": "evidence/native-config-fixture-links-182/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "path": "evidence/native-config-fixture-links-182/inputs/6f9f4b99973a9e515655c2eae3f09abcea661b278f990c4b41f7cc646fe4431a/SEARCHBOUND01.ERB",
+          "sha256": "6f9f4b99973a9e515655c2eae3f09abcea661b278f990c4b41f7cc646fe4431a"
+        }
+      ]
+    },
+    "NUMOVER06_ISNUMERIC_I64_OVERFLOW": {
+      "requirement_scope": "REQ1844",
+      "scope": "reached invalid bound, missing argument or operand type",
+      "target_invocation": [
+        16,
+        "ZZNO06VALUE=ISNUMERIC(LOCALS:0)"
+      ],
+      "stop_line": 16,
+      "native_and_candidate_markers": [
+        "SETUP06 NUMOVER06_ISNUMERIC_I64_OVERFLOW",
+        "BEFORE06 INPUT=[9223372036854775808] VALUE=906 R0=701 R1=702 S=[ERR06_SENT]"
+      ],
+      "native_diagnostic": "\"9223372036854775808\"は64ビット符号付き整数の範囲を超えています",
+      "candidate_error": "ERB/SEARCHBOUND01.ERB:16: E_ARITH: \"9223372036854775808\"は64ビット符号付き整数の範囲を超えています",
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/SEARCHBOUND01.ERB:16: E_ARITH: Int64 text overflow",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:16"
+      ],
+      "historical_cli_selected_markers_equal": true,
+      "historical_setup": {
+        "summary": "Fault path. The two native logs are byte-identical. Public 3.0.0 stdout and stderr are included. Its exit code was 1.",
+        "config_role": "checked against historical input inventory"
+      },
+      "candidate_stdout_sha256": "5eb1bec7d45b9a50d24be5596d889d9a56cb40be69a48b46a8ac9f38ada34871",
+      "candidate_stderr_sha256": "018e5768cde29dab582ed716d512b427020b791a9dbb549970514501bbb71851",
+      "refs": [
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/NUMOVER06_ISNUMERIC_I64_OVERFLOW/SEARCHBOUND01.ERB",
+          "sha256": "014a44964e1b2315a38ba78c2d64f0487cbf0f7c1afee8da7bd690fb85072e00"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/NUMOVER06_ISNUMERIC_I64_OVERFLOW/native-01.log",
+          "sha256": "eff67de7daeed88e4287981548bccb881af4622447edb88f3f62c114c46374df"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/NUMOVER06_ISNUMERIC_I64_OVERFLOW/native-02.log",
+          "sha256": "eff67de7daeed88e4287981548bccb881af4622447edb88f3f62c114c46374df"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/NUMOVER06_ISNUMERIC_I64_OVERFLOW/stdout.bin",
+          "sha256": "5cc0d472ad3d5163a73154a759d0361f84862a59764ef34215b052df7db96e99"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/NUMOVER06_ISNUMERIC_I64_OVERFLOW/stderr.bin",
+          "sha256": "08df4a7226725377987cd9fb81d7992d6b58d75c4f33cd33f048d3b6a806f856"
+        },
+        {
+          "path": "evidence/native-config-fixture-links-182/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "path": "evidence/native-config-fixture-links-182/inputs/014a44964e1b2315a38ba78c2d64f0487cbf0f7c1afee8da7bd690fb85072e00/SEARCHBOUND01.ERB",
+          "sha256": "014a44964e1b2315a38ba78c2d64f0487cbf0f7c1afee8da7bd690fb85072e00"
+        }
+      ]
+    },
+    "MATHMETHOD_MIN_empty_reached_20261116": {
+      "requirement_scope": "REQ2369",
+      "scope": "reached invalid bound, missing argument or operand type",
+      "target_invocation": [
+        10,
+        "MIN"
+      ],
+      "stop_line": 10,
+      "native_and_candidate_markers": [
+        "BEGIN MIN_empty_reached",
+        "BEFORE R0=761116 R1=861116 S=[MATH_METHOD_UNUSED]"
+      ],
+      "native_diagnostic": "MIN関数には少なくとも1つの引数が必要です",
+      "candidate_error": "ERB/ZZMM.ERB:10: E_ARGUMENT: MIN関数には少なくとも1つの引数が必要です",
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/ZZMM.ERB:10: E_ARGUMENT: MIN関数には少なくとも1つの引数が必要です",
+        "  at @SYSTEM_TITLE ERB/ZZMM.ERB:10"
+      ],
+      "historical_cli_selected_markers_equal": true,
+      "historical_setup": {
+        "difference_scope": "error diagnostic envelope/code",
+        "phase": "reached_lazy_argument_builder_reject",
+        "stopline": 10,
+        "helper_groups": [
+          {
+            "group": 0,
+            "count": 0,
+            "orders": []
+          }
+        ],
+        "diagnostic_body_equal": true,
+        "diagnostic_envelope_equal": false,
+        "postfatal_state": "UNOBSERVED"
+      },
+      "candidate_stdout_sha256": "56ea76b79608d2a0f920cdd29e6df06b29ea071e7971dc108cb4a54d47f87e1f",
+      "candidate_stderr_sha256": "f56b565eff539001031d2d812bbec72a6d1401361f67d4fa58e79b378b783da2",
+      "refs": [
+        {
+          "path": "evidence/math-method-historical/MATHMETHOD_MIN_empty_reached_20261116/ERB/ZZMM.ERB",
+          "sha256": "a09625de7525aa33d1567dc85c3596e74bccdc5d4cadbcb26bb9fb5bacaccb52"
+        },
+        {
+          "path": "evidence/math-method-historical/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "path": "evidence/math-method-historical/MATHMETHOD_MIN_empty_reached_20261116/native-01.log",
+          "sha256": "b6547f164072be25eb09bdee91c2898f6b587a4b2fbf776bbe8b0973b3bb7be6"
+        },
+        {
+          "path": "evidence/math-method-historical/MATHMETHOD_MIN_empty_reached_20261116/native-02.log",
+          "sha256": "b6547f164072be25eb09bdee91c2898f6b587a4b2fbf776bbe8b0973b3bb7be6"
+        },
+        {
+          "path": "evidence/math-method-historical/MATHMETHOD_MIN_empty_reached_20261116/stdout.bin",
+          "sha256": "bff077d6d7f96837e661f206165e7693d0d26d4e293c36e0c88dc2c1ac08ca0f"
+        },
+        {
+          "path": "evidence/math-method-historical/MATHMETHOD_MIN_empty_reached_20261116/stderr.bin",
+          "sha256": "470b73f868bb841abbcc5b1f29f09aa5f908b823c1747eb41a1c5bfa8a303287"
+        }
+      ]
+    },
+    "MATHMETHOD_MAX_empty_reached_20261116": {
+      "requirement_scope": "REQ2374",
+      "scope": "reached invalid bound, missing argument or operand type",
+      "target_invocation": [
+        10,
+        "MAX"
+      ],
+      "stop_line": 10,
+      "native_and_candidate_markers": [
+        "BEGIN MAX_empty_reached",
+        "BEFORE R0=761116 R1=861116 S=[MATH_METHOD_UNUSED]"
+      ],
+      "native_diagnostic": "MAX関数には少なくとも1つの引数が必要です",
+      "candidate_error": "ERB/ZZMM.ERB:10: E_ARGUMENT: MAX関数には少なくとも1つの引数が必要です",
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/ZZMM.ERB:10: E_ARGUMENT: MAX関数には少なくとも1つの引数が必要です",
+        "  at @SYSTEM_TITLE ERB/ZZMM.ERB:10"
+      ],
+      "historical_cli_selected_markers_equal": true,
+      "historical_setup": {
+        "difference_scope": "error diagnostic envelope/code",
+        "phase": "reached_lazy_argument_builder_reject",
+        "stopline": 10,
+        "helper_groups": [
+          {
+            "group": 0,
+            "count": 0,
+            "orders": []
+          }
+        ],
+        "diagnostic_body_equal": true,
+        "diagnostic_envelope_equal": false,
+        "postfatal_state": "UNOBSERVED"
+      },
+      "candidate_stdout_sha256": "8934b98f0a9f8aac958860592c9702bc193e0cfebddbf0bfb3fb28610ba06c78",
+      "candidate_stderr_sha256": "cf8bda7078042f2bbb444f9b10a498e87c91a523e08948fb53bc92e18a441794",
+      "refs": [
+        {
+          "path": "evidence/math-method-historical/MATHMETHOD_MAX_empty_reached_20261116/ERB/ZZMM.ERB",
+          "sha256": "3b16c3b31d4bd492ed827d85908027a7072905e1506cb52fcb2378da928ab3bf"
+        },
+        {
+          "path": "evidence/math-method-historical/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "path": "evidence/math-method-historical/MATHMETHOD_MAX_empty_reached_20261116/native-01.log",
+          "sha256": "440df984c537fc371120ca317411794a162fc402590289d037b301aaa7fbc769"
+        },
+        {
+          "path": "evidence/math-method-historical/MATHMETHOD_MAX_empty_reached_20261116/native-02.log",
+          "sha256": "440df984c537fc371120ca317411794a162fc402590289d037b301aaa7fbc769"
+        },
+        {
+          "path": "evidence/math-method-historical/MATHMETHOD_MAX_empty_reached_20261116/stdout.bin",
+          "sha256": "fca1f2c4379a5455bc8ee958f84e2d60315ecc6aac403c10a3a4ccf91d3fd1fb"
+        },
+        {
+          "path": "evidence/math-method-historical/MATHMETHOD_MAX_empty_reached_20261116/stderr.bin",
+          "sha256": "2738a9ff0810d33fc0c35d8f030bcf66876243330e6b4458c2864c7edc85681d"
+        }
+      ]
+    },
+    "MATHMETHOD_SQRT_negative1_reached_20261116": {
+      "requirement_scope": "REQ2384",
+      "scope": "reached invalid bound, missing argument or operand type",
+      "target_invocation": [
+        10,
+        "SQRT ZZMM0X0()"
+      ],
+      "stop_line": 10,
+      "native_and_candidate_markers": [
+        "BEGIN SQRT_negative1_reached",
+        "BEFORE R0=761116 R1=861116 S=[MATH_METHOD_UNUSED]",
+        "TRACE GROUP=0 ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[MATH_METHOD_UNUSED]"
+      ],
+      "native_diagnostic": "SQRT関数の引数に負の値が指定されました",
+      "candidate_error": "ERB/ZZMM.ERB:10: E_ARITH: SQRT関数の引数に負の値が指定されました",
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/ZZMM.ERB:10: E_ARITH: Math domain/overflow",
+        "  at @SYSTEM_TITLE ERB/ZZMM.ERB:10"
+      ],
+      "historical_cli_selected_markers_equal": true,
+      "historical_setup": {
+        "difference_scope": "error diagnostic envelope/code and message",
+        "phase": "reached_method_domain_guard_after_helper_return",
+        "stopline": 10,
+        "helper_groups": [
+          {
+            "group": 0,
+            "count": 1,
+            "orders": [
+              "1"
+            ]
+          }
+        ],
+        "diagnostic_body_equal": false,
+        "diagnostic_envelope_equal": false,
+        "postfatal_state": "UNOBSERVED"
+      },
+      "candidate_stdout_sha256": "855758878fb42197c02853df7ea38d31d256f68f540aacae2c1af9193a67f2fd",
+      "candidate_stderr_sha256": "ac28c439dfafc48e8f4dfa1b7ad21196a2a0518a228e1747dcdcd83861228a09",
+      "refs": [
+        {
+          "path": "evidence/math-method-historical/MATHMETHOD_SQRT_negative1_reached_20261116/ERB/ZZMM.ERB",
+          "sha256": "7c59def54f572c519d247ecb2c85b9bda46498bb2074298f9e955009cea38cfe"
+        },
+        {
+          "path": "evidence/math-method-historical/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "path": "evidence/math-method-historical/MATHMETHOD_SQRT_negative1_reached_20261116/native-01.log",
+          "sha256": "63e667d095bcf1010d10abe01ad5b8694afde5f94ce89597a3da2b23ff7ccfc2"
+        },
+        {
+          "path": "evidence/math-method-historical/MATHMETHOD_SQRT_negative1_reached_20261116/native-02.log",
+          "sha256": "63e667d095bcf1010d10abe01ad5b8694afde5f94ce89597a3da2b23ff7ccfc2"
+        },
+        {
+          "path": "evidence/math-method-historical/MATHMETHOD_SQRT_negative1_reached_20261116/stdout.bin",
+          "sha256": "516c2db425071eec41161597048ad555c481b3a08fb2efc5272ceb57f14f52f8"
+        },
+        {
+          "path": "evidence/math-method-historical/MATHMETHOD_SQRT_negative1_reached_20261116/stderr.bin",
+          "sha256": "29396af2f19dd38c7ae7ce7fb233a218d4c5c59d1fcf60ee304ca7c6950162e5"
+        }
+      ]
+    },
+    "LOGEXPRDOMAINNEG01": {
+      "requirement_scope": "REQ1619",
+      "scope": "reached invalid bound, missing argument or operand type",
+      "target_invocation": [
+        8,
+        "C=LOG(ZZ_ARG())"
+      ],
+      "stop_line": 8,
+      "native_and_candidate_markers": [
+        "BEFORE R0=701 R1=702 S0=\"S0\" S1=\"S1\"",
+        "HELPER_ENTRY COUNT=1 R0=701 R1=702 S0=\"S0\" S1=\"S1\""
+      ],
+      "native_diagnostic": "対数関数の引数に0以下の値が指定されました",
+      "candidate_error": "ERB/MAIN.ERB:8: E_ARITH: 対数関数の引数に0以下の値が指定されました",
+      "historical_cli_stderr": [
+        "ERB/MAIN.ERB:8: E_ARITH: Math domain error",
+        "  at @SYSTEM_TITLE ERB/MAIN.ERB:8"
+      ],
+      "historical_cli_selected_markers_equal": true,
+      "historical_setup": {
+        "pyemuera_arguments": [
+          "--debug",
+          "."
+        ],
+        "native_config": "emuera.config",
+        "pyemuera_config": "No emuera.config in the byte-matching replay."
+      },
+      "candidate_stdout_sha256": "d114f3f5553d4e66f05f38404c5be56f7c883c482954113e3c1b76be56b64549",
+      "candidate_stderr_sha256": "9ce378df5d46cb726be0fc7ffe37452e2e7711398054f497aa30879351f2f177",
+      "refs": [
+        {
+          "path": "evidence/log-domain-original-historical/inputs/73801e7a8e05bbbb774695cbbcab38c2ab3e557921909793d2787c5d6ae854f3/MAIN.ERB",
+          "sha256": "73801e7a8e05bbbb774695cbbcab38c2ab3e557921909793d2787c5d6ae854f3"
+        },
+        {
+          "path": "evidence/log-domain-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "path": "evidence/log-domain-original-historical/LOGEXPRDOMAINNEG01/native.log",
+          "sha256": "a04b12cbe19e9ebba12aa2233e7705f91f9ba94584ab86e6c1e0e3a5dfb36e70"
+        },
+        {
+          "path": "evidence/log-domain-original-historical/LOGEXPRDOMAINNEG01/stdout.bin",
+          "sha256": "d114f3f5553d4e66f05f38404c5be56f7c883c482954113e3c1b76be56b64549"
+        },
+        {
+          "path": "evidence/log-domain-original-historical/LOGEXPRDOMAINNEG01/stderr.bin",
+          "sha256": "e783623aa147bb75cb6f645db6c030dc2bac4104d639173bf93e5fbe98c4fd93"
+        }
+      ]
+    },
+    "LOGEXPRDOMAINZERO01": {
+      "requirement_scope": "REQ1619",
+      "scope": "reached invalid bound, missing argument or operand type",
+      "target_invocation": [
+        8,
+        "C=LOG(ZZ_ARG())"
+      ],
+      "stop_line": 8,
+      "native_and_candidate_markers": [
+        "BEFORE R0=701 R1=702 S0=\"S0\" S1=\"S1\"",
+        "HELPER_ENTRY COUNT=1 R0=701 R1=702 S0=\"S0\" S1=\"S1\""
+      ],
+      "native_diagnostic": "対数関数の引数に0以下の値が指定されました",
+      "candidate_error": "ERB/MAIN.ERB:8: E_ARITH: 対数関数の引数に0以下の値が指定されました",
+      "historical_cli_stderr": [
+        "ERB/MAIN.ERB:8: E_ARITH: Math domain error",
+        "  at @SYSTEM_TITLE ERB/MAIN.ERB:8"
+      ],
+      "historical_cli_selected_markers_equal": true,
+      "historical_setup": {
+        "pyemuera_arguments": [
+          "--debug",
+          "."
+        ],
+        "native_config": "emuera.config",
+        "pyemuera_config": "No emuera.config in the byte-matching replay."
+      },
+      "candidate_stdout_sha256": "d114f3f5553d4e66f05f38404c5be56f7c883c482954113e3c1b76be56b64549",
+      "candidate_stderr_sha256": "9ce378df5d46cb726be0fc7ffe37452e2e7711398054f497aa30879351f2f177",
+      "refs": [
+        {
+          "path": "evidence/log-domain-original-historical/inputs/bfb9cb7cbc37f6aae600cf81c9f45d1e5c8996ac428f6f708bcbe56f9ec373e5/MAIN.ERB",
+          "sha256": "bfb9cb7cbc37f6aae600cf81c9f45d1e5c8996ac428f6f708bcbe56f9ec373e5"
+        },
+        {
+          "path": "evidence/log-domain-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "path": "evidence/log-domain-original-historical/LOGEXPRDOMAINZERO01/native.log",
+          "sha256": "a04b12cbe19e9ebba12aa2233e7705f91f9ba94584ab86e6c1e0e3a5dfb36e70"
+        },
+        {
+          "path": "evidence/log-domain-original-historical/LOGEXPRDOMAINZERO01/stdout.bin",
+          "sha256": "d114f3f5553d4e66f05f38404c5be56f7c883c482954113e3c1b76be56b64549"
+        },
+        {
+          "path": "evidence/log-domain-original-historical/LOGEXPRDOMAINZERO01/stderr.bin",
+          "sha256": "e783623aa147bb75cb6f645db6c030dc2bac4104d639173bf93e5fbe98c4fd93"
+        }
+      ]
+    },
+    "LOG10DOMAINNEG01": {
+      "requirement_scope": "REQ1624",
+      "scope": "reached invalid bound, missing argument or operand type",
+      "target_invocation": [
+        8,
+        "C=LOG10(ZZ_ARG())"
+      ],
+      "stop_line": 8,
+      "native_and_candidate_markers": [
+        "BEFORE R0=701 R1=702 S0=\"S0\" S1=\"S1\"",
+        "HELPER_ENTRY COUNT=1 R0=701 R1=702 S0=\"S0\" S1=\"S1\""
+      ],
+      "native_diagnostic": "対数関数の引数に0以下の値が指定されました",
+      "candidate_error": "ERB/MAIN.ERB:8: E_ARITH: 対数関数の引数に0以下の値が指定されました",
+      "historical_cli_stderr": [
+        "ERB/MAIN.ERB:8: E_ARITH: Math domain error",
+        "  at @SYSTEM_TITLE ERB/MAIN.ERB:8"
+      ],
+      "historical_cli_selected_markers_equal": true,
+      "historical_setup": {
+        "pyemuera_arguments": [
+          "--debug",
+          "."
+        ],
+        "native_config": "emuera.config",
+        "pyemuera_config": "No emuera.config in the byte-matching replay."
+      },
+      "candidate_stdout_sha256": "d114f3f5553d4e66f05f38404c5be56f7c883c482954113e3c1b76be56b64549",
+      "candidate_stderr_sha256": "9ce378df5d46cb726be0fc7ffe37452e2e7711398054f497aa30879351f2f177",
+      "refs": [
+        {
+          "path": "evidence/log-domain-original-historical/inputs/fb9d8b7f1b896a1ddf582e5b230794ed76c780c9aaa6ece2370e900829207cff/MAIN.ERB",
+          "sha256": "fb9d8b7f1b896a1ddf582e5b230794ed76c780c9aaa6ece2370e900829207cff"
+        },
+        {
+          "path": "evidence/log-domain-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "path": "evidence/log-domain-original-historical/LOG10DOMAINNEG01/native.log",
+          "sha256": "9ad18f3d4c9e1241cda96809b4f2f9bd9dfcbe0ea81c5a4855670a7c86c0b2bd"
+        },
+        {
+          "path": "evidence/log-domain-original-historical/LOG10DOMAINNEG01/stdout.bin",
+          "sha256": "d114f3f5553d4e66f05f38404c5be56f7c883c482954113e3c1b76be56b64549"
+        },
+        {
+          "path": "evidence/log-domain-original-historical/LOG10DOMAINNEG01/stderr.bin",
+          "sha256": "e783623aa147bb75cb6f645db6c030dc2bac4104d639173bf93e5fbe98c4fd93"
+        }
+      ]
+    },
+    "LOG10DOMAINZERO01": {
+      "requirement_scope": "REQ1624",
+      "scope": "reached invalid bound, missing argument or operand type",
+      "target_invocation": [
+        8,
+        "C=LOG10(ZZ_ARG())"
+      ],
+      "stop_line": 8,
+      "native_and_candidate_markers": [
+        "BEFORE R0=701 R1=702 S0=\"S0\" S1=\"S1\"",
+        "HELPER_ENTRY COUNT=1 R0=701 R1=702 S0=\"S0\" S1=\"S1\""
+      ],
+      "native_diagnostic": "対数関数の引数に0以下の値が指定されました",
+      "candidate_error": "ERB/MAIN.ERB:8: E_ARITH: 対数関数の引数に0以下の値が指定されました",
+      "historical_cli_stderr": [
+        "ERB/MAIN.ERB:8: E_ARITH: Math domain error",
+        "  at @SYSTEM_TITLE ERB/MAIN.ERB:8"
+      ],
+      "historical_cli_selected_markers_equal": true,
+      "historical_setup": {
+        "pyemuera_arguments": [
+          "--debug",
+          "."
+        ],
+        "native_config": "emuera.config",
+        "pyemuera_config": "No emuera.config in the byte-matching replay."
+      },
+      "candidate_stdout_sha256": "d114f3f5553d4e66f05f38404c5be56f7c883c482954113e3c1b76be56b64549",
+      "candidate_stderr_sha256": "9ce378df5d46cb726be0fc7ffe37452e2e7711398054f497aa30879351f2f177",
+      "refs": [
+        {
+          "path": "evidence/log-domain-original-historical/inputs/a033b5ce6153325b6e1d2c8fbaadba29869318bd70228138625350563f6ec15b/MAIN.ERB",
+          "sha256": "a033b5ce6153325b6e1d2c8fbaadba29869318bd70228138625350563f6ec15b"
+        },
+        {
+          "path": "evidence/log-domain-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "path": "evidence/log-domain-original-historical/LOG10DOMAINZERO01/native.log",
+          "sha256": "9ad18f3d4c9e1241cda96809b4f2f9bd9dfcbe0ea81c5a4855670a7c86c0b2bd"
+        },
+        {
+          "path": "evidence/log-domain-original-historical/LOG10DOMAINZERO01/stdout.bin",
+          "sha256": "d114f3f5553d4e66f05f38404c5be56f7c883c482954113e3c1b76be56b64549"
+        },
+        {
+          "path": "evidence/log-domain-original-historical/LOG10DOMAINZERO01/stderr.bin",
+          "sha256": "e783623aa147bb75cb6f645db6c030dc2bac4104d639173bf93e5fbe98c4fd93"
+        }
+      ]
+    },
+    "OPTYPE07_DIV_MIXED_REACHED_NO": {
+      "requirement_scope": "REQ2931",
+      "scope": "reached invalid bound, missing argument or operand type",
+      "target_invocation": [
+        13,
+        "C=\"x\"/1"
+      ],
+      "stop_line": 13,
+      "native_and_candidate_markers": [
+        "OPTYPE07_DIV_MIXED_REACHED_NO_BEFORE",
+        "OPTYPE07_DIV_MIXED_REACHED_NO_PRE C=701 R0=701 R1=702 S=[OP07_SENT]"
+      ],
+      "native_diagnostic": "文字列型と数値型の演算に二項演算子'/'は適用できません",
+      "candidate_error": "ERB/SEARCHBOUND01.ERB:13: E_TYPE: 文字列型と数値型の演算に二項演算子'/'は適用できません",
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/SEARCHBOUND01.ERB:13: E_TYPE: 式の結果が数値ではありません",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:13"
+      ],
+      "historical_cli_selected_markers_equal": true,
+      "historical_setup": {
+        "summary": "Fault path. The two native logs are byte-identical. Public 3.0.0 stdout and stderr are included. Its exit code was 1.",
+        "config_role": "checked against historical input inventory"
+      },
+      "candidate_stdout_sha256": "d0382bb4ea0f3a8ac2be54f983837c202ac010575b47be5b07ceff07cb76caa3",
+      "candidate_stderr_sha256": "2f8043e58e1350b93e6d461b773f119a7451e28a129ac66386fe4701461fcf6a",
+      "refs": [
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/OPTYPE07_DIV_MIXED_REACHED_NO/SEARCHBOUND01.ERB",
+          "sha256": "64579acdc6cdea25fd47f4f5dde1fb6e877ceaa38fb48d2d20032aabea1c2d4e"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/OPTYPE07_DIV_MIXED_REACHED_NO/native-01.log",
+          "sha256": "2929fb313852f1f4e911c6ab13f9f2edb6765ea6d3aaf35b7a0362b88ba95a29"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/OPTYPE07_DIV_MIXED_REACHED_NO/native-02.log",
+          "sha256": "2929fb313852f1f4e911c6ab13f9f2edb6765ea6d3aaf35b7a0362b88ba95a29"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/OPTYPE07_DIV_MIXED_REACHED_NO/stdout.bin",
+          "sha256": "7d0e03b65a4e6fef15ce7fa0ea97338a7a9d8e102c6161f3912480a5c51e4136"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/OPTYPE07_DIV_MIXED_REACHED_NO/stderr.bin",
+          "sha256": "1bc0f5ed66401476e7378ac85d68b23d09e4935d6704072799917fe6a9b6c101"
+        },
+        {
+          "path": "evidence/native-config-fixture-links-182/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "path": "evidence/native-config-fixture-links-182/inputs/64579acdc6cdea25fd47f4f5dde1fb6e877ceaa38fb48d2d20032aabea1c2d4e/SEARCHBOUND01.ERB",
+          "sha256": "64579acdc6cdea25fd47f4f5dde1fb6e877ceaa38fb48d2d20032aabea1c2d4e"
+        }
+      ]
+    },
+    "OPTYPE07_DIV_STRSTR_REACHED_NO": {
+      "requirement_scope": "REQ2931",
+      "scope": "reached invalid bound, missing argument or operand type",
+      "target_invocation": [
+        13,
+        "C=\"x\"/\"y\""
+      ],
+      "stop_line": 13,
+      "native_and_candidate_markers": [
+        "OPTYPE07_DIV_STRSTR_REACHED_NO_BEFORE",
+        "OPTYPE07_DIV_STRSTR_REACHED_NO_PRE C=701 R0=701 R1=702 S=[OP07_SENT]"
+      ],
+      "native_diagnostic": "文字列型と文字列型の演算に二項演算子'/'は適用できません",
+      "candidate_error": "ERB/SEARCHBOUND01.ERB:13: E_TYPE: 文字列型と文字列型の演算に二項演算子'/'は適用できません",
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/SEARCHBOUND01.ERB:13: E_TYPE: 式の結果が数値ではありません",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:13"
+      ],
+      "historical_cli_selected_markers_equal": true,
+      "historical_setup": {
+        "summary": "Fault path. The two native logs are byte-identical. Public 3.0.0 stdout and stderr are included. Its exit code was 1.",
+        "config_role": "checked against historical input inventory"
+      },
+      "candidate_stdout_sha256": "358202c011420b3fc0d5fb1c40e3f76b19c3b9226b9325e113ce217ba05a1cdf",
+      "candidate_stderr_sha256": "87793f51bef0b40c61c3f2297c463532a972a0a4e7c2b569f903a7d89cfe6aa4",
+      "refs": [
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/OPTYPE07_DIV_STRSTR_REACHED_NO/SEARCHBOUND01.ERB",
+          "sha256": "0e2140cc9788b9ea06b25e05eb591b26385696d3137d45ffcd17c14cad2ad84c"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/OPTYPE07_DIV_STRSTR_REACHED_NO/native-01.log",
+          "sha256": "7b7b98e55e017bf3e7dbf7d3aded4833e1a5ed233b2f6681ed977864ab45e24f"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/OPTYPE07_DIV_STRSTR_REACHED_NO/native-02.log",
+          "sha256": "7b7b98e55e017bf3e7dbf7d3aded4833e1a5ed233b2f6681ed977864ab45e24f"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/OPTYPE07_DIV_STRSTR_REACHED_NO/stdout.bin",
+          "sha256": "bd9fb51ce1e3abe11e64028919d456cdc99c8b0a424ac2fbe5c00cb9cc54be03"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/OPTYPE07_DIV_STRSTR_REACHED_NO/stderr.bin",
+          "sha256": "1bc0f5ed66401476e7378ac85d68b23d09e4935d6704072799917fe6a9b6c101"
+        },
+        {
+          "path": "evidence/native-config-fixture-links-182/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "path": "evidence/native-config-fixture-links-182/inputs/0e2140cc9788b9ea06b25e05eb591b26385696d3137d45ffcd17c14cad2ad84c/SEARCHBOUND01.ERB",
+          "sha256": "0e2140cc9788b9ea06b25e05eb591b26385696d3137d45ffcd17c14cad2ad84c"
+        }
+      ]
+    },
+    "OPTYPE07_MOD_MIXED_REACHED_NO": {
+      "requirement_scope": "REQ2935",
+      "scope": "reached invalid bound, missing argument or operand type",
+      "target_invocation": [
+        13,
+        "C=\"x\"%1"
+      ],
+      "stop_line": 13,
+      "native_and_candidate_markers": [
+        "OPTYPE07_MOD_MIXED_REACHED_NO_BEFORE",
+        "OPTYPE07_MOD_MIXED_REACHED_NO_PRE C=701 R0=701 R1=702 S=[OP07_SENT]"
+      ],
+      "native_diagnostic": "文字列型と数値型の演算に二項演算子'%'は適用できません",
+      "candidate_error": "ERB/SEARCHBOUND01.ERB:13: E_TYPE: 文字列型と数値型の演算に二項演算子'%'は適用できません",
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/SEARCHBOUND01.ERB:13: E_TYPE: 式の結果が数値ではありません",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:13"
+      ],
+      "historical_cli_selected_markers_equal": true,
+      "historical_setup": {
+        "summary": "Fault path. The two native logs are byte-identical. Public 3.0.0 stdout and stderr are included. Its exit code was 1.",
+        "config_role": "checked against historical input inventory"
+      },
+      "candidate_stdout_sha256": "2e2288d15c10f03b066d54f623f7e5adfc15d8f2baf3e5c0fef58e9cf136b0b4",
+      "candidate_stderr_sha256": "050a905ca97df09d9b0bc625c5effdd6052fc0920fef30767a696b9c36172ece",
+      "refs": [
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/OPTYPE07_MOD_MIXED_REACHED_NO/SEARCHBOUND01.ERB",
+          "sha256": "e6e5b231951263fc06cf00c2595f94bbe9556527a8b3bd927bfb30c2061ddf66"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/OPTYPE07_MOD_MIXED_REACHED_NO/native-01.log",
+          "sha256": "71a2c27549fa379432908a2ead8e94779673e6e8bedfdc29b8620724b52dd458"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/OPTYPE07_MOD_MIXED_REACHED_NO/native-02.log",
+          "sha256": "71a2c27549fa379432908a2ead8e94779673e6e8bedfdc29b8620724b52dd458"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/OPTYPE07_MOD_MIXED_REACHED_NO/stdout.bin",
+          "sha256": "6f64235f8736577c47d4f5ab739a4c0bd766c817a9651b049f7e03d1a587e683"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/OPTYPE07_MOD_MIXED_REACHED_NO/stderr.bin",
+          "sha256": "1bc0f5ed66401476e7378ac85d68b23d09e4935d6704072799917fe6a9b6c101"
+        },
+        {
+          "path": "evidence/native-config-fixture-links-182/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "path": "evidence/native-config-fixture-links-182/inputs/e6e5b231951263fc06cf00c2595f94bbe9556527a8b3bd927bfb30c2061ddf66/SEARCHBOUND01.ERB",
+          "sha256": "e6e5b231951263fc06cf00c2595f94bbe9556527a8b3bd927bfb30c2061ddf66"
+        }
+      ]
+    },
+    "OPTYPE07_MOD_STRSTR_REACHED_NO": {
+      "requirement_scope": "REQ2935",
+      "scope": "reached invalid bound, missing argument or operand type",
+      "target_invocation": [
+        13,
+        "C=\"x\"%\"y\""
+      ],
+      "stop_line": 13,
+      "native_and_candidate_markers": [
+        "OPTYPE07_MOD_STRSTR_REACHED_NO_BEFORE",
+        "OPTYPE07_MOD_STRSTR_REACHED_NO_PRE C=701 R0=701 R1=702 S=[OP07_SENT]"
+      ],
+      "native_diagnostic": "文字列型と文字列型の演算に二項演算子'%'は適用できません",
+      "candidate_error": "ERB/SEARCHBOUND01.ERB:13: E_TYPE: 文字列型と文字列型の演算に二項演算子'%'は適用できません",
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/SEARCHBOUND01.ERB:13: E_TYPE: 式の結果が数値ではありません",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:13"
+      ],
+      "historical_cli_selected_markers_equal": true,
+      "historical_setup": {
+        "summary": "Fault path. The two native logs are byte-identical. Public 3.0.0 stdout and stderr are included. Its exit code was 1.",
+        "config_role": "checked against historical input inventory"
+      },
+      "candidate_stdout_sha256": "4c7acf405372e08d1857148f44d2b21187e0efa9d6a9eb4b1f8be2f836c5d4d6",
+      "candidate_stderr_sha256": "292cec1db1d39f21c0d7820801b03e3030e519085e8e3f447412ed92fdeb7085",
+      "refs": [
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/OPTYPE07_MOD_STRSTR_REACHED_NO/SEARCHBOUND01.ERB",
+          "sha256": "d4130bd79a38731ca07b3a4617f477de54211b10bd9d4b54ca58adf6bbdd1bed"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/OPTYPE07_MOD_STRSTR_REACHED_NO/native-01.log",
+          "sha256": "1bcd55793ad51c0e9d06c6bd8e47029bfac65b6738f9b1cee9c78d7950f0486c"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/OPTYPE07_MOD_STRSTR_REACHED_NO/native-02.log",
+          "sha256": "1bcd55793ad51c0e9d06c6bd8e47029bfac65b6738f9b1cee9c78d7950f0486c"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/OPTYPE07_MOD_STRSTR_REACHED_NO/stdout.bin",
+          "sha256": "ab3dedad01f7b73d6458df24fcd5b408debce913f458f838a751460cb0b9fff6"
+        },
+        {
+          "path": "evidence/operator-overflow-diagnostics-20261124/OPTYPE07_MOD_STRSTR_REACHED_NO/stderr.bin",
+          "sha256": "1bc0f5ed66401476e7378ac85d68b23d09e4935d6704072799917fe6a9b6c101"
+        },
+        {
+          "path": "evidence/native-config-fixture-links-182/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "path": "evidence/native-config-fixture-links-182/inputs/d4130bd79a38731ca07b3a4617f477de54211b10bd9d4b54ca58adf6bbdd1bed/SEARCHBOUND01.ERB",
+          "sha256": "d4130bd79a38731ca07b3a4617f477de54211b10bd9d4b54ca58adf6bbdd1bed"
+        }
+      ]
+    }
+  }
+}

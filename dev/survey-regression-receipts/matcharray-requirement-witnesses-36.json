@@ -1,0 +1,1989 @@
+{
+  "scope": "Exact saved array search forms and branches only; no claim about regex selector or post-fatal state.",
+  "survey_sha256": "0cb00c78882f3a8b6496ce81fdb9deff775babb05ed7e6630297373704a5962c",
+  "survey_index_sha256": "9af63fe85a0fc90102869e209975c753d962e88e83564e903b9c8c0c8e69cfce",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "product_fixture_manifest_sha256": "691924ff2f1681b308dca1228ff33c8994dcf29595fd9212323d070a3d8e1a2a",
+  "counts": {
+    "GATE": 4,
+    "EMPTY": 4,
+    "REVERSE": 4,
+    "STARTNEG": 4,
+    "END5": 4,
+    "STRINGS": 16
+  },
+  "cases": {
+    "MATCHARRAY_PARENT_20261116_GATEV2_0_MATCH_E": {
+      "requirement_scope": "REQ1654",
+      "condition": {
+        "id": "GATEV2_0_MATCH_E",
+        "fixture": "GATEV2",
+        "name": "MATCH",
+        "kind": "expression_function",
+        "type": "N",
+        "value": 1,
+        "start": 0,
+        "end": 4,
+        "target_line": 39,
+        "axis": "GATE",
+        "expected_success_value": 2
+      },
+      "target_line": 39,
+      "statement": "ZZOUT=MATCH(ZZMN:ZZMA1(),ZZMA2(),ZZMA3(),ZZMA4())",
+      "native_log_sha256": "3e007f0536726b9fb1f259669663f84c810936a64c6a60108788256290103163",
+      "public_3_0_0_stdout": {
+        "file": "GATEV2/public-01/stdout.bin",
+        "sha256": "a8aff79356a26218598bbdb688fb163a34d8daeea313b4cf83eb42918bd53bb4",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE GATEV2_0_MATCH_E",
+        "ARG GATEV2_0_MATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG GATEV2_0_MATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG GATEV2_0_MATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG GATEV2_0_MATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER GATEV2_0_MATCH_E OUT=2 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA GATEV2_0_MATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR GATEV2_0_MATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW GATEV2_0_MATCH_E"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG GATEV2_0_MATCH_E SLOT=1 COUNT=1 ORDER=1",
+        "ARG GATEV2_0_MATCH_E SLOT=2 COUNT=2 ORDER=12",
+        "ARG GATEV2_0_MATCH_E SLOT=3 COUNT=3 ORDER=123",
+        "ARG GATEV2_0_MATCH_E SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE GATEV2_0_MATCH_E",
+        "ARG GATEV2_0_MATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG GATEV2_0_MATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG GATEV2_0_MATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG GATEV2_0_MATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER GATEV2_0_MATCH_E OUT=2 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA GATEV2_0_MATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR GATEV2_0_MATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW GATEV2_0_MATCH_E"
+      ],
+      "candidate_stdout_sha256": "8e177c2d32b7028912989cae269028d7aa0a06066513c847996a2684f4e172a2",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 2
+    },
+    "MATCHARRAY_PARENT_20261116_GATEV2_1_MATCH_C": {
+      "requirement_scope": "REQ2429",
+      "condition": {
+        "id": "GATEV2_1_MATCH_C",
+        "fixture": "GATEV2",
+        "name": "MATCH",
+        "kind": "method_as_command",
+        "type": "N",
+        "value": 1,
+        "start": 0,
+        "end": 4,
+        "target_line": 54,
+        "axis": "GATE",
+        "expected_success_value": 2
+      },
+      "target_line": 54,
+      "statement": "MATCH ZZMN:ZZMA5(),ZZMA6(),ZZMA7(),ZZMA8()",
+      "native_log_sha256": "3e007f0536726b9fb1f259669663f84c810936a64c6a60108788256290103163",
+      "public_3_0_0_stdout": {
+        "file": "GATEV2/public-01/stdout.bin",
+        "sha256": "a8aff79356a26218598bbdb688fb163a34d8daeea313b4cf83eb42918bd53bb4",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE GATEV2_1_MATCH_C",
+        "ARG GATEV2_1_MATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG GATEV2_1_MATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG GATEV2_1_MATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG GATEV2_1_MATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER GATEV2_1_MATCH_C OUT=888 R=2 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA GATEV2_1_MATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR GATEV2_1_MATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW GATEV2_1_MATCH_C"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG GATEV2_1_MATCH_C SLOT=1 COUNT=1 ORDER=1",
+        "ARG GATEV2_1_MATCH_C SLOT=2 COUNT=2 ORDER=12",
+        "ARG GATEV2_1_MATCH_C SLOT=3 COUNT=3 ORDER=123",
+        "ARG GATEV2_1_MATCH_C SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE GATEV2_1_MATCH_C",
+        "ARG GATEV2_1_MATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG GATEV2_1_MATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG GATEV2_1_MATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG GATEV2_1_MATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER GATEV2_1_MATCH_C OUT=888 R=2 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA GATEV2_1_MATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR GATEV2_1_MATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW GATEV2_1_MATCH_C"
+      ],
+      "candidate_stdout_sha256": "8e177c2d32b7028912989cae269028d7aa0a06066513c847996a2684f4e172a2",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 2
+    },
+    "MATCHARRAY_PARENT_20261116_GATEV2_2_CMATCH_E": {
+      "requirement_scope": "REQ1659",
+      "condition": {
+        "id": "GATEV2_2_CMATCH_E",
+        "fixture": "GATEV2",
+        "name": "CMATCH",
+        "kind": "expression_function",
+        "type": "N",
+        "value": 1,
+        "start": 0,
+        "end": 4,
+        "target_line": 69,
+        "axis": "GATE",
+        "expected_success_value": 2
+      },
+      "target_line": 69,
+      "statement": "ZZOUT=CMATCH(CFLAG:0:ZZMA9(),ZZMA10(),ZZMA11(),ZZMA12())",
+      "native_log_sha256": "3e007f0536726b9fb1f259669663f84c810936a64c6a60108788256290103163",
+      "public_3_0_0_stdout": {
+        "file": "GATEV2/public-01/stdout.bin",
+        "sha256": "a8aff79356a26218598bbdb688fb163a34d8daeea313b4cf83eb42918bd53bb4",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE GATEV2_2_CMATCH_E",
+        "ARG GATEV2_2_CMATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG GATEV2_2_CMATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG GATEV2_2_CMATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG GATEV2_2_CMATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER GATEV2_2_CMATCH_E OUT=2 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA GATEV2_2_CMATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR GATEV2_2_CMATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW GATEV2_2_CMATCH_E"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG GATEV2_2_CMATCH_E SLOT=1 COUNT=1 ORDER=1",
+        "ARG GATEV2_2_CMATCH_E SLOT=2 COUNT=2 ORDER=12",
+        "ARG GATEV2_2_CMATCH_E SLOT=3 COUNT=3 ORDER=123",
+        "ARG GATEV2_2_CMATCH_E SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE GATEV2_2_CMATCH_E",
+        "ARG GATEV2_2_CMATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG GATEV2_2_CMATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG GATEV2_2_CMATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG GATEV2_2_CMATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER GATEV2_2_CMATCH_E OUT=2 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA GATEV2_2_CMATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR GATEV2_2_CMATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW GATEV2_2_CMATCH_E"
+      ],
+      "candidate_stdout_sha256": "8e177c2d32b7028912989cae269028d7aa0a06066513c847996a2684f4e172a2",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 2
+    },
+    "MATCHARRAY_PARENT_20261116_GATEV2_3_CMATCH_C": {
+      "requirement_scope": "REQ2434",
+      "condition": {
+        "id": "GATEV2_3_CMATCH_C",
+        "fixture": "GATEV2",
+        "name": "CMATCH",
+        "kind": "method_as_command",
+        "type": "N",
+        "value": 1,
+        "start": 0,
+        "end": 4,
+        "target_line": 84,
+        "axis": "GATE",
+        "expected_success_value": 2
+      },
+      "target_line": 84,
+      "statement": "CMATCH CFLAG:0:ZZMA13(),ZZMA14(),ZZMA15(),ZZMA16()",
+      "native_log_sha256": "3e007f0536726b9fb1f259669663f84c810936a64c6a60108788256290103163",
+      "public_3_0_0_stdout": {
+        "file": "GATEV2/public-01/stdout.bin",
+        "sha256": "a8aff79356a26218598bbdb688fb163a34d8daeea313b4cf83eb42918bd53bb4",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE GATEV2_3_CMATCH_C",
+        "ARG GATEV2_3_CMATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG GATEV2_3_CMATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG GATEV2_3_CMATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG GATEV2_3_CMATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER GATEV2_3_CMATCH_C OUT=888 R=2 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA GATEV2_3_CMATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR GATEV2_3_CMATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW GATEV2_3_CMATCH_C"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG GATEV2_3_CMATCH_C SLOT=1 COUNT=1 ORDER=1",
+        "ARG GATEV2_3_CMATCH_C SLOT=2 COUNT=2 ORDER=12",
+        "ARG GATEV2_3_CMATCH_C SLOT=3 COUNT=3 ORDER=123",
+        "ARG GATEV2_3_CMATCH_C SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE GATEV2_3_CMATCH_C",
+        "ARG GATEV2_3_CMATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG GATEV2_3_CMATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG GATEV2_3_CMATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG GATEV2_3_CMATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER GATEV2_3_CMATCH_C OUT=888 R=2 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA GATEV2_3_CMATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR GATEV2_3_CMATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW GATEV2_3_CMATCH_C"
+      ],
+      "candidate_stdout_sha256": "8e177c2d32b7028912989cae269028d7aa0a06066513c847996a2684f4e172a2",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 2
+    },
+    "MATCHARRAY_PARENT_20261116_EMPTY_MATCH_EV2_0_MATCH_E": {
+      "requirement_scope": "REQ1654",
+      "condition": {
+        "id": "EMPTY_MATCH_EV2_0_MATCH_E",
+        "fixture": "EMPTY_MATCH_EV2",
+        "name": "MATCH",
+        "kind": "expression_function",
+        "type": "N",
+        "value": 1,
+        "start": 2,
+        "end": 2,
+        "target_line": 39,
+        "axis": "EMPTY",
+        "expected_success_value": 0
+      },
+      "target_line": 39,
+      "statement": "ZZOUT=MATCH(ZZMN:ZZMA1(),ZZMA2(),ZZMA3(),ZZMA4())",
+      "native_log_sha256": "ec30f40e222b9907629876be8a615a4ee4816f89edcc5d83867d8c2e43e1f38a",
+      "public_3_0_0_stdout": {
+        "file": "EMPTY_MATCH_EV2/public-01/stdout.bin",
+        "sha256": "3baf55a1857899080e95e1b18e42cfa46715ed9d6d651ec670f78bc60f843a7f",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE EMPTY_MATCH_EV2_0_MATCH_E",
+        "ARG EMPTY_MATCH_EV2_0_MATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG EMPTY_MATCH_EV2_0_MATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG EMPTY_MATCH_EV2_0_MATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG EMPTY_MATCH_EV2_0_MATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER EMPTY_MATCH_EV2_0_MATCH_E OUT=0 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA EMPTY_MATCH_EV2_0_MATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR EMPTY_MATCH_EV2_0_MATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW EMPTY_MATCH_EV2_0_MATCH_E"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG EMPTY_MATCH_EV2_0_MATCH_E SLOT=1 COUNT=1 ORDER=1",
+        "ARG EMPTY_MATCH_EV2_0_MATCH_E SLOT=2 COUNT=2 ORDER=12",
+        "ARG EMPTY_MATCH_EV2_0_MATCH_E SLOT=3 COUNT=3 ORDER=123",
+        "ARG EMPTY_MATCH_EV2_0_MATCH_E SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE EMPTY_MATCH_EV2_0_MATCH_E",
+        "ARG EMPTY_MATCH_EV2_0_MATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG EMPTY_MATCH_EV2_0_MATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG EMPTY_MATCH_EV2_0_MATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG EMPTY_MATCH_EV2_0_MATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER EMPTY_MATCH_EV2_0_MATCH_E OUT=0 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA EMPTY_MATCH_EV2_0_MATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR EMPTY_MATCH_EV2_0_MATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW EMPTY_MATCH_EV2_0_MATCH_E"
+      ],
+      "candidate_stdout_sha256": "018702e423373b79c869e5c3a4202a28a96c425be675a56f52a9bd95eb163459",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 0
+    },
+    "MATCHARRAY_PARENT_20261116_EMPTY_MATCH_CV2_0_MATCH_C": {
+      "requirement_scope": "REQ2429",
+      "condition": {
+        "id": "EMPTY_MATCH_CV2_0_MATCH_C",
+        "fixture": "EMPTY_MATCH_CV2",
+        "name": "MATCH",
+        "kind": "method_as_command",
+        "type": "N",
+        "value": 1,
+        "start": 2,
+        "end": 2,
+        "target_line": 39,
+        "axis": "EMPTY",
+        "expected_success_value": 0
+      },
+      "target_line": 39,
+      "statement": "MATCH ZZMN:ZZMA1(),ZZMA2(),ZZMA3(),ZZMA4()",
+      "native_log_sha256": "ed6e071a33803a21d2b78c5e60dae2a6ae2b569f19b53bbeb78f0901d086d043",
+      "public_3_0_0_stdout": {
+        "file": "EMPTY_MATCH_CV2/public-01/stdout.bin",
+        "sha256": "a368d378639a2fff7b545708ddff257f9f40b440ab9b5530f7f55db9e05d6170",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE EMPTY_MATCH_CV2_0_MATCH_C",
+        "ARG EMPTY_MATCH_CV2_0_MATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG EMPTY_MATCH_CV2_0_MATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG EMPTY_MATCH_CV2_0_MATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG EMPTY_MATCH_CV2_0_MATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER EMPTY_MATCH_CV2_0_MATCH_C OUT=888 R=0 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA EMPTY_MATCH_CV2_0_MATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR EMPTY_MATCH_CV2_0_MATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW EMPTY_MATCH_CV2_0_MATCH_C"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG EMPTY_MATCH_CV2_0_MATCH_C SLOT=1 COUNT=1 ORDER=1",
+        "ARG EMPTY_MATCH_CV2_0_MATCH_C SLOT=2 COUNT=2 ORDER=12",
+        "ARG EMPTY_MATCH_CV2_0_MATCH_C SLOT=3 COUNT=3 ORDER=123",
+        "ARG EMPTY_MATCH_CV2_0_MATCH_C SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE EMPTY_MATCH_CV2_0_MATCH_C",
+        "ARG EMPTY_MATCH_CV2_0_MATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG EMPTY_MATCH_CV2_0_MATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG EMPTY_MATCH_CV2_0_MATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG EMPTY_MATCH_CV2_0_MATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER EMPTY_MATCH_CV2_0_MATCH_C OUT=888 R=0 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA EMPTY_MATCH_CV2_0_MATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR EMPTY_MATCH_CV2_0_MATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW EMPTY_MATCH_CV2_0_MATCH_C"
+      ],
+      "candidate_stdout_sha256": "d75023f5af53297d4e66fe581a3312658e157dbf11fdfbc2e1619a825819d73d",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 0
+    },
+    "MATCHARRAY_PARENT_20261116_EMPTY_CMATCH_EV2_0_CMATCH_E": {
+      "requirement_scope": "REQ1659",
+      "condition": {
+        "id": "EMPTY_CMATCH_EV2_0_CMATCH_E",
+        "fixture": "EMPTY_CMATCH_EV2",
+        "name": "CMATCH",
+        "kind": "expression_function",
+        "type": "N",
+        "value": 1,
+        "start": 2,
+        "end": 2,
+        "target_line": 39,
+        "axis": "EMPTY",
+        "expected_success_value": 0
+      },
+      "target_line": 39,
+      "statement": "ZZOUT=CMATCH(CFLAG:0:ZZMA1(),ZZMA2(),ZZMA3(),ZZMA4())",
+      "native_log_sha256": "d76ee38560d0de76e44abbf483fda02743ba1d36b1af22ee89ae387abe56a9eb",
+      "public_3_0_0_stdout": {
+        "file": "EMPTY_CMATCH_EV2/public-01/stdout.bin",
+        "sha256": "a820d036e950d6827830023488e995a4a245360470e805b733eda05c681e8644",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE EMPTY_CMATCH_EV2_0_CMATCH_E",
+        "ARG EMPTY_CMATCH_EV2_0_CMATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG EMPTY_CMATCH_EV2_0_CMATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG EMPTY_CMATCH_EV2_0_CMATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG EMPTY_CMATCH_EV2_0_CMATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER EMPTY_CMATCH_EV2_0_CMATCH_E OUT=0 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA EMPTY_CMATCH_EV2_0_CMATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR EMPTY_CMATCH_EV2_0_CMATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW EMPTY_CMATCH_EV2_0_CMATCH_E"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG EMPTY_CMATCH_EV2_0_CMATCH_E SLOT=1 COUNT=1 ORDER=1",
+        "ARG EMPTY_CMATCH_EV2_0_CMATCH_E SLOT=2 COUNT=2 ORDER=12",
+        "ARG EMPTY_CMATCH_EV2_0_CMATCH_E SLOT=3 COUNT=3 ORDER=123",
+        "ARG EMPTY_CMATCH_EV2_0_CMATCH_E SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE EMPTY_CMATCH_EV2_0_CMATCH_E",
+        "ARG EMPTY_CMATCH_EV2_0_CMATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG EMPTY_CMATCH_EV2_0_CMATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG EMPTY_CMATCH_EV2_0_CMATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG EMPTY_CMATCH_EV2_0_CMATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER EMPTY_CMATCH_EV2_0_CMATCH_E OUT=0 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA EMPTY_CMATCH_EV2_0_CMATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR EMPTY_CMATCH_EV2_0_CMATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW EMPTY_CMATCH_EV2_0_CMATCH_E"
+      ],
+      "candidate_stdout_sha256": "e01586110e27b713eea914c52f8a6de2ee4d8ef283b14076610ae29af8c63ba5",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 0
+    },
+    "MATCHARRAY_PARENT_20261116_EMPTY_CMATCH_CV2_0_CMATCH_C": {
+      "requirement_scope": "REQ2434",
+      "condition": {
+        "id": "EMPTY_CMATCH_CV2_0_CMATCH_C",
+        "fixture": "EMPTY_CMATCH_CV2",
+        "name": "CMATCH",
+        "kind": "method_as_command",
+        "type": "N",
+        "value": 1,
+        "start": 2,
+        "end": 2,
+        "target_line": 39,
+        "axis": "EMPTY",
+        "expected_success_value": 0
+      },
+      "target_line": 39,
+      "statement": "CMATCH CFLAG:0:ZZMA1(),ZZMA2(),ZZMA3(),ZZMA4()",
+      "native_log_sha256": "3ae930a7e728b394bcb5fc7c9da8d633d8904002fb30175f4b0b7a3b9883b154",
+      "public_3_0_0_stdout": {
+        "file": "EMPTY_CMATCH_CV2/public-01/stdout.bin",
+        "sha256": "1fd0c1f6f24d4ef066aa29420f4c3422e512329209cf51d9dbade7edf9b67425",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE EMPTY_CMATCH_CV2_0_CMATCH_C",
+        "ARG EMPTY_CMATCH_CV2_0_CMATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG EMPTY_CMATCH_CV2_0_CMATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG EMPTY_CMATCH_CV2_0_CMATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG EMPTY_CMATCH_CV2_0_CMATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER EMPTY_CMATCH_CV2_0_CMATCH_C OUT=888 R=0 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA EMPTY_CMATCH_CV2_0_CMATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR EMPTY_CMATCH_CV2_0_CMATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW EMPTY_CMATCH_CV2_0_CMATCH_C"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG EMPTY_CMATCH_CV2_0_CMATCH_C SLOT=1 COUNT=1 ORDER=1",
+        "ARG EMPTY_CMATCH_CV2_0_CMATCH_C SLOT=2 COUNT=2 ORDER=12",
+        "ARG EMPTY_CMATCH_CV2_0_CMATCH_C SLOT=3 COUNT=3 ORDER=123",
+        "ARG EMPTY_CMATCH_CV2_0_CMATCH_C SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE EMPTY_CMATCH_CV2_0_CMATCH_C",
+        "ARG EMPTY_CMATCH_CV2_0_CMATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG EMPTY_CMATCH_CV2_0_CMATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG EMPTY_CMATCH_CV2_0_CMATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG EMPTY_CMATCH_CV2_0_CMATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER EMPTY_CMATCH_CV2_0_CMATCH_C OUT=888 R=0 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA EMPTY_CMATCH_CV2_0_CMATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR EMPTY_CMATCH_CV2_0_CMATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW EMPTY_CMATCH_CV2_0_CMATCH_C"
+      ],
+      "candidate_stdout_sha256": "b378a1d60dfc423bd6943561dd91a08a5a1f624f1e7c8763dbce1804cb510f1e",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 0
+    },
+    "MATCHARRAY_PARENT_20261116_REVERSE_MATCH_EV2_0_MATCH_E": {
+      "requirement_scope": "REQ1654",
+      "condition": {
+        "id": "REVERSE_MATCH_EV2_0_MATCH_E",
+        "fixture": "REVERSE_MATCH_EV2",
+        "name": "MATCH",
+        "kind": "expression_function",
+        "type": "N",
+        "value": 1,
+        "start": 3,
+        "end": 1,
+        "target_line": 39,
+        "axis": "REVERSE",
+        "expected_success_value": 0
+      },
+      "target_line": 39,
+      "statement": "ZZOUT=MATCH(ZZMN:ZZMA1(),ZZMA2(),ZZMA3(),ZZMA4())",
+      "native_log_sha256": "156a722f8adecdc382cf2f48bbd2318c16422ddfac11f036923fb94f7830773d",
+      "public_3_0_0_stdout": {
+        "file": "REVERSE_MATCH_EV2/public-01/stdout.bin",
+        "sha256": "d09554221e582817d8b061c894aa58a848c87e6501adbc17aa52f4faa6ce1501",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE REVERSE_MATCH_EV2_0_MATCH_E",
+        "ARG REVERSE_MATCH_EV2_0_MATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG REVERSE_MATCH_EV2_0_MATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG REVERSE_MATCH_EV2_0_MATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG REVERSE_MATCH_EV2_0_MATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER REVERSE_MATCH_EV2_0_MATCH_E OUT=0 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA REVERSE_MATCH_EV2_0_MATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR REVERSE_MATCH_EV2_0_MATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW REVERSE_MATCH_EV2_0_MATCH_E"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG REVERSE_MATCH_EV2_0_MATCH_E SLOT=1 COUNT=1 ORDER=1",
+        "ARG REVERSE_MATCH_EV2_0_MATCH_E SLOT=2 COUNT=2 ORDER=12",
+        "ARG REVERSE_MATCH_EV2_0_MATCH_E SLOT=3 COUNT=3 ORDER=123",
+        "ARG REVERSE_MATCH_EV2_0_MATCH_E SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE REVERSE_MATCH_EV2_0_MATCH_E",
+        "ARG REVERSE_MATCH_EV2_0_MATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG REVERSE_MATCH_EV2_0_MATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG REVERSE_MATCH_EV2_0_MATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG REVERSE_MATCH_EV2_0_MATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER REVERSE_MATCH_EV2_0_MATCH_E OUT=0 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA REVERSE_MATCH_EV2_0_MATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR REVERSE_MATCH_EV2_0_MATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW REVERSE_MATCH_EV2_0_MATCH_E"
+      ],
+      "candidate_stdout_sha256": "3caad1fbde7250b782f68b796f09505da5f9095ef5ebfb07bb81cafb96bc13d9",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 0
+    },
+    "MATCHARRAY_PARENT_20261116_REVERSE_MATCH_CV2_0_MATCH_C": {
+      "requirement_scope": "REQ2429",
+      "condition": {
+        "id": "REVERSE_MATCH_CV2_0_MATCH_C",
+        "fixture": "REVERSE_MATCH_CV2",
+        "name": "MATCH",
+        "kind": "method_as_command",
+        "type": "N",
+        "value": 1,
+        "start": 3,
+        "end": 1,
+        "target_line": 39,
+        "axis": "REVERSE",
+        "expected_success_value": 0
+      },
+      "target_line": 39,
+      "statement": "MATCH ZZMN:ZZMA1(),ZZMA2(),ZZMA3(),ZZMA4()",
+      "native_log_sha256": "bfab70ba4694b596f26f596350af167984f560e8031030bfc58d577426ce5bed",
+      "public_3_0_0_stdout": {
+        "file": "REVERSE_MATCH_CV2/public-01/stdout.bin",
+        "sha256": "4d6d93e391244b77716ece0e265aafb59c1716e40ff719a994454f7dd5b3a614",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE REVERSE_MATCH_CV2_0_MATCH_C",
+        "ARG REVERSE_MATCH_CV2_0_MATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG REVERSE_MATCH_CV2_0_MATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG REVERSE_MATCH_CV2_0_MATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG REVERSE_MATCH_CV2_0_MATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER REVERSE_MATCH_CV2_0_MATCH_C OUT=888 R=0 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA REVERSE_MATCH_CV2_0_MATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR REVERSE_MATCH_CV2_0_MATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW REVERSE_MATCH_CV2_0_MATCH_C"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG REVERSE_MATCH_CV2_0_MATCH_C SLOT=1 COUNT=1 ORDER=1",
+        "ARG REVERSE_MATCH_CV2_0_MATCH_C SLOT=2 COUNT=2 ORDER=12",
+        "ARG REVERSE_MATCH_CV2_0_MATCH_C SLOT=3 COUNT=3 ORDER=123",
+        "ARG REVERSE_MATCH_CV2_0_MATCH_C SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE REVERSE_MATCH_CV2_0_MATCH_C",
+        "ARG REVERSE_MATCH_CV2_0_MATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG REVERSE_MATCH_CV2_0_MATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG REVERSE_MATCH_CV2_0_MATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG REVERSE_MATCH_CV2_0_MATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER REVERSE_MATCH_CV2_0_MATCH_C OUT=888 R=0 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA REVERSE_MATCH_CV2_0_MATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR REVERSE_MATCH_CV2_0_MATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW REVERSE_MATCH_CV2_0_MATCH_C"
+      ],
+      "candidate_stdout_sha256": "47ec2e46920ad1e8594dec56de87c48896f40b13ba7a0f61a511b16cc080f018",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 0
+    },
+    "MATCHARRAY_PARENT_20261116_REVERSE_CMATCH_EV2_0_CMATCH_E": {
+      "requirement_scope": "REQ1659",
+      "condition": {
+        "id": "REVERSE_CMATCH_EV2_0_CMATCH_E",
+        "fixture": "REVERSE_CMATCH_EV2",
+        "name": "CMATCH",
+        "kind": "expression_function",
+        "type": "N",
+        "value": 1,
+        "start": 3,
+        "end": 1,
+        "target_line": 39,
+        "axis": "REVERSE",
+        "expected_success_value": 0
+      },
+      "target_line": 39,
+      "statement": "ZZOUT=CMATCH(CFLAG:0:ZZMA1(),ZZMA2(),ZZMA3(),ZZMA4())",
+      "native_log_sha256": "2b51745e07a86f760c84a3cc2f65b48ad3cb1c42d13238d48fb950d262f65cfb",
+      "public_3_0_0_stdout": {
+        "file": "REVERSE_CMATCH_EV2/public-01/stdout.bin",
+        "sha256": "f22d25349250e6ff3d77dd8982613b9f3b07dddbeceaf23d3c1df8b004bbe40c",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE REVERSE_CMATCH_EV2_0_CMATCH_E",
+        "ARG REVERSE_CMATCH_EV2_0_CMATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG REVERSE_CMATCH_EV2_0_CMATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG REVERSE_CMATCH_EV2_0_CMATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG REVERSE_CMATCH_EV2_0_CMATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER REVERSE_CMATCH_EV2_0_CMATCH_E OUT=0 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA REVERSE_CMATCH_EV2_0_CMATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR REVERSE_CMATCH_EV2_0_CMATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW REVERSE_CMATCH_EV2_0_CMATCH_E"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG REVERSE_CMATCH_EV2_0_CMATCH_E SLOT=1 COUNT=1 ORDER=1",
+        "ARG REVERSE_CMATCH_EV2_0_CMATCH_E SLOT=2 COUNT=2 ORDER=12",
+        "ARG REVERSE_CMATCH_EV2_0_CMATCH_E SLOT=3 COUNT=3 ORDER=123",
+        "ARG REVERSE_CMATCH_EV2_0_CMATCH_E SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE REVERSE_CMATCH_EV2_0_CMATCH_E",
+        "ARG REVERSE_CMATCH_EV2_0_CMATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG REVERSE_CMATCH_EV2_0_CMATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG REVERSE_CMATCH_EV2_0_CMATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG REVERSE_CMATCH_EV2_0_CMATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER REVERSE_CMATCH_EV2_0_CMATCH_E OUT=0 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA REVERSE_CMATCH_EV2_0_CMATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR REVERSE_CMATCH_EV2_0_CMATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW REVERSE_CMATCH_EV2_0_CMATCH_E"
+      ],
+      "candidate_stdout_sha256": "b3a814b2ce89bdfa9d942c66823b02d2751ed98a6d215e35e8f793cb5442540b",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 0
+    },
+    "MATCHARRAY_PARENT_20261116_REVERSE_CMATCH_CV2_0_CMATCH_C": {
+      "requirement_scope": "REQ2434",
+      "condition": {
+        "id": "REVERSE_CMATCH_CV2_0_CMATCH_C",
+        "fixture": "REVERSE_CMATCH_CV2",
+        "name": "CMATCH",
+        "kind": "method_as_command",
+        "type": "N",
+        "value": 1,
+        "start": 3,
+        "end": 1,
+        "target_line": 39,
+        "axis": "REVERSE",
+        "expected_success_value": 0
+      },
+      "target_line": 39,
+      "statement": "CMATCH CFLAG:0:ZZMA1(),ZZMA2(),ZZMA3(),ZZMA4()",
+      "native_log_sha256": "324eb123a4be826d1636c3bcf02f106598d9fedebd87bac262b850363f387fc8",
+      "public_3_0_0_stdout": {
+        "file": "REVERSE_CMATCH_CV2/public-01/stdout.bin",
+        "sha256": "1714125b807391ac474d774ed72a2a5e8f17355edd5eb2479169d2f5e73cc32b",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE REVERSE_CMATCH_CV2_0_CMATCH_C",
+        "ARG REVERSE_CMATCH_CV2_0_CMATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG REVERSE_CMATCH_CV2_0_CMATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG REVERSE_CMATCH_CV2_0_CMATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG REVERSE_CMATCH_CV2_0_CMATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER REVERSE_CMATCH_CV2_0_CMATCH_C OUT=888 R=0 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA REVERSE_CMATCH_CV2_0_CMATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR REVERSE_CMATCH_CV2_0_CMATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW REVERSE_CMATCH_CV2_0_CMATCH_C"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG REVERSE_CMATCH_CV2_0_CMATCH_C SLOT=1 COUNT=1 ORDER=1",
+        "ARG REVERSE_CMATCH_CV2_0_CMATCH_C SLOT=2 COUNT=2 ORDER=12",
+        "ARG REVERSE_CMATCH_CV2_0_CMATCH_C SLOT=3 COUNT=3 ORDER=123",
+        "ARG REVERSE_CMATCH_CV2_0_CMATCH_C SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE REVERSE_CMATCH_CV2_0_CMATCH_C",
+        "ARG REVERSE_CMATCH_CV2_0_CMATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG REVERSE_CMATCH_CV2_0_CMATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG REVERSE_CMATCH_CV2_0_CMATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG REVERSE_CMATCH_CV2_0_CMATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER REVERSE_CMATCH_CV2_0_CMATCH_C OUT=888 R=0 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA REVERSE_CMATCH_CV2_0_CMATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR REVERSE_CMATCH_CV2_0_CMATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW REVERSE_CMATCH_CV2_0_CMATCH_C"
+      ],
+      "candidate_stdout_sha256": "f489cfa34cc2b9a3e05d33e17282c499d6eeaa3d33036833f3b8444fdf004d79",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 0
+    },
+    "MATCHARRAY_PARENT_20261116_STARTNEG_MATCH_EV2_0_MATCH_E": {
+      "requirement_scope": "REQ1654",
+      "condition": {
+        "id": "STARTNEG_MATCH_EV2_0_MATCH_E",
+        "fixture": "STARTNEG_MATCH_EV2",
+        "name": "MATCH",
+        "kind": "expression_function",
+        "type": "N",
+        "value": 1,
+        "start": -1,
+        "end": 4,
+        "target_line": 39,
+        "axis": "STARTNEG",
+        "expected_success_value": null
+      },
+      "target_line": 39,
+      "statement": "ZZOUT=MATCH(ZZMN:ZZMA1(),ZZMA2(),ZZMA3(),ZZMA4())",
+      "native_log_sha256": "876ef89bd4ce2d3f5d0e7de68cf5d384eaa4b309abec85c49345cf9fe9a124b0",
+      "public_3_0_0_stdout": {
+        "file": "STARTNEG_MATCH_EV2/public-01/stdout.bin",
+        "sha256": "756f6c07d352ea4f6401bf1304e1331848f91299052a846d081992b8a877efbf",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE STARTNEG_MATCH_EV2_0_MATCH_E",
+        "ARG STARTNEG_MATCH_EV2_0_MATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG STARTNEG_MATCH_EV2_0_MATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG STARTNEG_MATCH_EV2_0_MATCH_E SLOT=1 COUNT=3 ORDER=341"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG STARTNEG_MATCH_EV2_0_MATCH_E SLOT=1 COUNT=1 ORDER=1",
+        "ARG STARTNEG_MATCH_EV2_0_MATCH_E SLOT=2 COUNT=2 ORDER=12",
+        "ARG STARTNEG_MATCH_EV2_0_MATCH_E SLOT=3 COUNT=3 ORDER=123",
+        "ARG STARTNEG_MATCH_EV2_0_MATCH_E SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE STARTNEG_MATCH_EV2_0_MATCH_E",
+        "ARG STARTNEG_MATCH_EV2_0_MATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG STARTNEG_MATCH_EV2_0_MATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG STARTNEG_MATCH_EV2_0_MATCH_E SLOT=1 COUNT=3 ORDER=341"
+      ],
+      "candidate_stdout_sha256": "e3e0b74d104eb6306e37b9c1f346a4cb914fd8e5c4be694b461039c71cd9d06f",
+      "candidate_stderr_sha256": "b1895141ac35dee982e4915def34d3f8a94441ea01c33b26e2c714f8108a5fe3",
+      "candidate_returncode": 1,
+      "native_diagnostic": "エラー内容：MATCH命令の第3引数(-1)は配列ZZMNの範囲外です",
+      "native_return_value": null
+    },
+    "MATCHARRAY_PARENT_20261116_STARTNEG_MATCH_CV2_0_MATCH_C": {
+      "requirement_scope": "REQ2429",
+      "condition": {
+        "id": "STARTNEG_MATCH_CV2_0_MATCH_C",
+        "fixture": "STARTNEG_MATCH_CV2",
+        "name": "MATCH",
+        "kind": "method_as_command",
+        "type": "N",
+        "value": 1,
+        "start": -1,
+        "end": 4,
+        "target_line": 39,
+        "axis": "STARTNEG",
+        "expected_success_value": null
+      },
+      "target_line": 39,
+      "statement": "MATCH ZZMN:ZZMA1(),ZZMA2(),ZZMA3(),ZZMA4()",
+      "native_log_sha256": "b1d07c3388cde09d2cf2635486f2ddca54f7f1ad414fa67e62dca65d456ef91a",
+      "public_3_0_0_stdout": {
+        "file": "STARTNEG_MATCH_CV2/public-01/stdout.bin",
+        "sha256": "55fb04d80fc8fab4e2e96611841f14fdbc2748943bad69b12a03c8e7d898c767",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE STARTNEG_MATCH_CV2_0_MATCH_C",
+        "ARG STARTNEG_MATCH_CV2_0_MATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG STARTNEG_MATCH_CV2_0_MATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG STARTNEG_MATCH_CV2_0_MATCH_C SLOT=1 COUNT=3 ORDER=341"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG STARTNEG_MATCH_CV2_0_MATCH_C SLOT=1 COUNT=1 ORDER=1",
+        "ARG STARTNEG_MATCH_CV2_0_MATCH_C SLOT=2 COUNT=2 ORDER=12",
+        "ARG STARTNEG_MATCH_CV2_0_MATCH_C SLOT=3 COUNT=3 ORDER=123",
+        "ARG STARTNEG_MATCH_CV2_0_MATCH_C SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE STARTNEG_MATCH_CV2_0_MATCH_C",
+        "ARG STARTNEG_MATCH_CV2_0_MATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG STARTNEG_MATCH_CV2_0_MATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG STARTNEG_MATCH_CV2_0_MATCH_C SLOT=1 COUNT=3 ORDER=341"
+      ],
+      "candidate_stdout_sha256": "e6b021abf8a3966449a24e38e3cfa27e8fb21c67d277f70b850a6b35154fc047",
+      "candidate_stderr_sha256": "b1895141ac35dee982e4915def34d3f8a94441ea01c33b26e2c714f8108a5fe3",
+      "candidate_returncode": 1,
+      "native_diagnostic": "エラー内容：MATCH命令の第3引数(-1)は配列ZZMNの範囲外です",
+      "native_return_value": null
+    },
+    "MATCHARRAY_PARENT_20261116_STARTNEG_CMATCH_EV2_0_CMATCH_E": {
+      "requirement_scope": "REQ1659",
+      "condition": {
+        "id": "STARTNEG_CMATCH_EV2_0_CMATCH_E",
+        "fixture": "STARTNEG_CMATCH_EV2",
+        "name": "CMATCH",
+        "kind": "expression_function",
+        "type": "N",
+        "value": 1,
+        "start": -1,
+        "end": 4,
+        "target_line": 39,
+        "axis": "STARTNEG",
+        "expected_success_value": null
+      },
+      "target_line": 39,
+      "statement": "ZZOUT=CMATCH(CFLAG:0:ZZMA1(),ZZMA2(),ZZMA3(),ZZMA4())",
+      "native_log_sha256": "fd144ac47a09c78efa3301485855331f0a8774dbfa27c66355150e76c64ce4f3",
+      "public_3_0_0_stdout": {
+        "file": "STARTNEG_CMATCH_EV2/public-01/stdout.bin",
+        "sha256": "dd0c2377975e0a70877ea8d9361fc4f5d861b5953f7d2930588ea7c5b02535ad",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE STARTNEG_CMATCH_EV2_0_CMATCH_E",
+        "ARG STARTNEG_CMATCH_EV2_0_CMATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG STARTNEG_CMATCH_EV2_0_CMATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG STARTNEG_CMATCH_EV2_0_CMATCH_E SLOT=1 COUNT=3 ORDER=341"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG STARTNEG_CMATCH_EV2_0_CMATCH_E SLOT=1 COUNT=1 ORDER=1",
+        "ARG STARTNEG_CMATCH_EV2_0_CMATCH_E SLOT=2 COUNT=2 ORDER=12",
+        "ARG STARTNEG_CMATCH_EV2_0_CMATCH_E SLOT=3 COUNT=3 ORDER=123",
+        "ARG STARTNEG_CMATCH_EV2_0_CMATCH_E SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE STARTNEG_CMATCH_EV2_0_CMATCH_E",
+        "ARG STARTNEG_CMATCH_EV2_0_CMATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG STARTNEG_CMATCH_EV2_0_CMATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG STARTNEG_CMATCH_EV2_0_CMATCH_E SLOT=1 COUNT=3 ORDER=341"
+      ],
+      "candidate_stdout_sha256": "5084a5d3a2179526450c1be6f64a8035baf67b220dc4b9441e2218102ffd5d00",
+      "candidate_stderr_sha256": "393886db96873a7070203a31f06c88aa5ae1f73a9d1c19628ac93be9f506c5f3",
+      "candidate_returncode": 1,
+      "native_diagnostic": "エラー内容：CMATCH関数の範囲指定がキャラクタ配列の範囲を超えています(-1～4)",
+      "native_return_value": null
+    },
+    "MATCHARRAY_PARENT_20261116_STARTNEG_CMATCH_CV2_0_CMATCH_C": {
+      "requirement_scope": "REQ2434",
+      "condition": {
+        "id": "STARTNEG_CMATCH_CV2_0_CMATCH_C",
+        "fixture": "STARTNEG_CMATCH_CV2",
+        "name": "CMATCH",
+        "kind": "method_as_command",
+        "type": "N",
+        "value": 1,
+        "start": -1,
+        "end": 4,
+        "target_line": 39,
+        "axis": "STARTNEG",
+        "expected_success_value": null
+      },
+      "target_line": 39,
+      "statement": "CMATCH CFLAG:0:ZZMA1(),ZZMA2(),ZZMA3(),ZZMA4()",
+      "native_log_sha256": "80888be8c793d72bbd12f2e0b0965a233f285942996c603e889be8c4b55d1e6b",
+      "public_3_0_0_stdout": {
+        "file": "STARTNEG_CMATCH_CV2/public-01/stdout.bin",
+        "sha256": "1015ef2e11acdaf9fcf3f646005359115b931925f2a52bd0bc0bea128da603f4",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE STARTNEG_CMATCH_CV2_0_CMATCH_C",
+        "ARG STARTNEG_CMATCH_CV2_0_CMATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG STARTNEG_CMATCH_CV2_0_CMATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG STARTNEG_CMATCH_CV2_0_CMATCH_C SLOT=1 COUNT=3 ORDER=341"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG STARTNEG_CMATCH_CV2_0_CMATCH_C SLOT=1 COUNT=1 ORDER=1",
+        "ARG STARTNEG_CMATCH_CV2_0_CMATCH_C SLOT=2 COUNT=2 ORDER=12",
+        "ARG STARTNEG_CMATCH_CV2_0_CMATCH_C SLOT=3 COUNT=3 ORDER=123",
+        "ARG STARTNEG_CMATCH_CV2_0_CMATCH_C SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE STARTNEG_CMATCH_CV2_0_CMATCH_C",
+        "ARG STARTNEG_CMATCH_CV2_0_CMATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG STARTNEG_CMATCH_CV2_0_CMATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG STARTNEG_CMATCH_CV2_0_CMATCH_C SLOT=1 COUNT=3 ORDER=341"
+      ],
+      "candidate_stdout_sha256": "37d977f10a7ac7843eefd5f2c5659b9be4bdcdc8519e32295cf0b22472d67c51",
+      "candidate_stderr_sha256": "393886db96873a7070203a31f06c88aa5ae1f73a9d1c19628ac93be9f506c5f3",
+      "candidate_returncode": 1,
+      "native_diagnostic": "エラー内容：CMATCH関数の範囲指定がキャラクタ配列の範囲を超えています(-1～4)",
+      "native_return_value": null
+    },
+    "MATCHARRAY_PARENT_20261116_END5_MATCH_EV2_0_MATCH_E": {
+      "requirement_scope": "REQ1654",
+      "condition": {
+        "id": "END5_MATCH_EV2_0_MATCH_E",
+        "fixture": "END5_MATCH_EV2",
+        "name": "MATCH",
+        "kind": "expression_function",
+        "type": "N",
+        "value": 1,
+        "start": 0,
+        "end": 5,
+        "target_line": 39,
+        "axis": "END5",
+        "expected_success_value": null
+      },
+      "target_line": 39,
+      "statement": "ZZOUT=MATCH(ZZMN:ZZMA1(),ZZMA2(),ZZMA3(),ZZMA4())",
+      "native_log_sha256": "1947a6a920e15ca9244ed0669acaee4e45dd6e8bd0739df68688f49c806e6df0",
+      "public_3_0_0_stdout": {
+        "file": "END5_MATCH_EV2/public-01/stdout.bin",
+        "sha256": "88485a9055825c8c46fb61050d4dbd27b47881e21f9e280fe1cd08b7592ff358",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE END5_MATCH_EV2_0_MATCH_E",
+        "ARG END5_MATCH_EV2_0_MATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG END5_MATCH_EV2_0_MATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG END5_MATCH_EV2_0_MATCH_E SLOT=1 COUNT=3 ORDER=341"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG END5_MATCH_EV2_0_MATCH_E SLOT=1 COUNT=1 ORDER=1",
+        "ARG END5_MATCH_EV2_0_MATCH_E SLOT=2 COUNT=2 ORDER=12",
+        "ARG END5_MATCH_EV2_0_MATCH_E SLOT=3 COUNT=3 ORDER=123",
+        "ARG END5_MATCH_EV2_0_MATCH_E SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE END5_MATCH_EV2_0_MATCH_E",
+        "ARG END5_MATCH_EV2_0_MATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG END5_MATCH_EV2_0_MATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG END5_MATCH_EV2_0_MATCH_E SLOT=1 COUNT=3 ORDER=341"
+      ],
+      "candidate_stdout_sha256": "09f27b993760aa15e9cfd161cc47e676dc8f84a82db3e097ce4712e0665919b1",
+      "candidate_stderr_sha256": "72dd1a00e23802c15df0eb3f0a1dca4df8d3dab214b1f621a42cf69e88d552fa",
+      "candidate_returncode": 1,
+      "native_diagnostic": "エラー内容：MATCH命令の第4引数(5)は配列ZZMNの範囲外です",
+      "native_return_value": null
+    },
+    "MATCHARRAY_PARENT_20261116_END5_MATCH_CV2_0_MATCH_C": {
+      "requirement_scope": "REQ2429",
+      "condition": {
+        "id": "END5_MATCH_CV2_0_MATCH_C",
+        "fixture": "END5_MATCH_CV2",
+        "name": "MATCH",
+        "kind": "method_as_command",
+        "type": "N",
+        "value": 1,
+        "start": 0,
+        "end": 5,
+        "target_line": 39,
+        "axis": "END5",
+        "expected_success_value": null
+      },
+      "target_line": 39,
+      "statement": "MATCH ZZMN:ZZMA1(),ZZMA2(),ZZMA3(),ZZMA4()",
+      "native_log_sha256": "72f39118cac11e4b8b699fad7e7334b998f814d4488d63fe6aa4f77f47f2a930",
+      "public_3_0_0_stdout": {
+        "file": "END5_MATCH_CV2/public-01/stdout.bin",
+        "sha256": "25874dac2f68d4fe829cc8744009fb068366ef4862b6aaa377243817e45914b9",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE END5_MATCH_CV2_0_MATCH_C",
+        "ARG END5_MATCH_CV2_0_MATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG END5_MATCH_CV2_0_MATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG END5_MATCH_CV2_0_MATCH_C SLOT=1 COUNT=3 ORDER=341"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG END5_MATCH_CV2_0_MATCH_C SLOT=1 COUNT=1 ORDER=1",
+        "ARG END5_MATCH_CV2_0_MATCH_C SLOT=2 COUNT=2 ORDER=12",
+        "ARG END5_MATCH_CV2_0_MATCH_C SLOT=3 COUNT=3 ORDER=123",
+        "ARG END5_MATCH_CV2_0_MATCH_C SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE END5_MATCH_CV2_0_MATCH_C",
+        "ARG END5_MATCH_CV2_0_MATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG END5_MATCH_CV2_0_MATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG END5_MATCH_CV2_0_MATCH_C SLOT=1 COUNT=3 ORDER=341"
+      ],
+      "candidate_stdout_sha256": "01043123923f8cfcf7afecaeb20677293f3abb986e0b2122f5dffb21cf022636",
+      "candidate_stderr_sha256": "72dd1a00e23802c15df0eb3f0a1dca4df8d3dab214b1f621a42cf69e88d552fa",
+      "candidate_returncode": 1,
+      "native_diagnostic": "エラー内容：MATCH命令の第4引数(5)は配列ZZMNの範囲外です",
+      "native_return_value": null
+    },
+    "MATCHARRAY_PARENT_20261116_END5_CMATCH_EV2_0_CMATCH_E": {
+      "requirement_scope": "REQ1659",
+      "condition": {
+        "id": "END5_CMATCH_EV2_0_CMATCH_E",
+        "fixture": "END5_CMATCH_EV2",
+        "name": "CMATCH",
+        "kind": "expression_function",
+        "type": "N",
+        "value": 1,
+        "start": 0,
+        "end": 5,
+        "target_line": 39,
+        "axis": "END5",
+        "expected_success_value": null
+      },
+      "target_line": 39,
+      "statement": "ZZOUT=CMATCH(CFLAG:0:ZZMA1(),ZZMA2(),ZZMA3(),ZZMA4())",
+      "native_log_sha256": "de23ad12ae9210ffd61891fd2258a340eb4a019ed59be32c3f3f408723cda2e7",
+      "public_3_0_0_stdout": {
+        "file": "END5_CMATCH_EV2/public-01/stdout.bin",
+        "sha256": "428ab631de66e2374fa5383a886cfa999d2d41ddaa946a280994879e5550fc12",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE END5_CMATCH_EV2_0_CMATCH_E",
+        "ARG END5_CMATCH_EV2_0_CMATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG END5_CMATCH_EV2_0_CMATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG END5_CMATCH_EV2_0_CMATCH_E SLOT=1 COUNT=3 ORDER=341"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG END5_CMATCH_EV2_0_CMATCH_E SLOT=1 COUNT=1 ORDER=1",
+        "ARG END5_CMATCH_EV2_0_CMATCH_E SLOT=2 COUNT=2 ORDER=12",
+        "ARG END5_CMATCH_EV2_0_CMATCH_E SLOT=3 COUNT=3 ORDER=123",
+        "ARG END5_CMATCH_EV2_0_CMATCH_E SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE END5_CMATCH_EV2_0_CMATCH_E",
+        "ARG END5_CMATCH_EV2_0_CMATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG END5_CMATCH_EV2_0_CMATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG END5_CMATCH_EV2_0_CMATCH_E SLOT=1 COUNT=3 ORDER=341"
+      ],
+      "candidate_stdout_sha256": "fec46b2be4ac85ba6aaa58487f792dc724e0cfd83f8daf163aa92123d1faae43",
+      "candidate_stderr_sha256": "283dedefa8435aa1e2a7199b9e449aa6c7fd35d51bf70c5ffc4fb852c4cc3402",
+      "candidate_returncode": 1,
+      "native_diagnostic": "エラー内容：CMATCH関数の範囲指定がキャラクタ配列の範囲を超えています(0～5)",
+      "native_return_value": null
+    },
+    "MATCHARRAY_PARENT_20261116_END5_CMATCH_CV2_0_CMATCH_C": {
+      "requirement_scope": "REQ2434",
+      "condition": {
+        "id": "END5_CMATCH_CV2_0_CMATCH_C",
+        "fixture": "END5_CMATCH_CV2",
+        "name": "CMATCH",
+        "kind": "method_as_command",
+        "type": "N",
+        "value": 1,
+        "start": 0,
+        "end": 5,
+        "target_line": 39,
+        "axis": "END5",
+        "expected_success_value": null
+      },
+      "target_line": 39,
+      "statement": "CMATCH CFLAG:0:ZZMA1(),ZZMA2(),ZZMA3(),ZZMA4()",
+      "native_log_sha256": "8f869ad7dd2c55695956e6a42a0ef99a5e8de787344f85a340a0c5a95420998e",
+      "public_3_0_0_stdout": {
+        "file": "END5_CMATCH_CV2/public-01/stdout.bin",
+        "sha256": "6b26457fa0a9ce80cc54c11b0b7f3fa433ff2e4d86897eb5457e4414660c992e",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE END5_CMATCH_CV2_0_CMATCH_C",
+        "ARG END5_CMATCH_CV2_0_CMATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG END5_CMATCH_CV2_0_CMATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG END5_CMATCH_CV2_0_CMATCH_C SLOT=1 COUNT=3 ORDER=341"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG END5_CMATCH_CV2_0_CMATCH_C SLOT=1 COUNT=1 ORDER=1",
+        "ARG END5_CMATCH_CV2_0_CMATCH_C SLOT=2 COUNT=2 ORDER=12",
+        "ARG END5_CMATCH_CV2_0_CMATCH_C SLOT=3 COUNT=3 ORDER=123",
+        "ARG END5_CMATCH_CV2_0_CMATCH_C SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE END5_CMATCH_CV2_0_CMATCH_C",
+        "ARG END5_CMATCH_CV2_0_CMATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG END5_CMATCH_CV2_0_CMATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG END5_CMATCH_CV2_0_CMATCH_C SLOT=1 COUNT=3 ORDER=341"
+      ],
+      "candidate_stdout_sha256": "48f869949950ca7314e758b4d12fe91890c7662551c6567258d6a105b389ddcf",
+      "candidate_stderr_sha256": "283dedefa8435aa1e2a7199b9e449aa6c7fd35d51bf70c5ffc4fb852c4cc3402",
+      "candidate_returncode": 1,
+      "native_diagnostic": "エラー内容：CMATCH関数の範囲指定がキャラクタ配列の範囲を超えています(0～5)",
+      "native_return_value": null
+    },
+    "MATCHARRAY_PARENT_20261116_STRINGSV2_0_MATCH_E": {
+      "requirement_scope": "REQ1654",
+      "condition": {
+        "id": "STRINGSV2_0_MATCH_E",
+        "fixture": "STRINGSV2",
+        "name": "MATCH",
+        "kind": "expression_function",
+        "type": "S",
+        "value": "ab",
+        "start": 0,
+        "end": 4,
+        "target_line": 39,
+        "axis": "STRINGS",
+        "expected_success_value": 2
+      },
+      "target_line": 39,
+      "statement": "ZZOUT=MATCH(ZZMS:ZZMA1(),ZZMA2(),ZZMA3(),ZZMA4())",
+      "native_log_sha256": "7b041eeb60dfeff2c56c48d2afec6023007a8529dd8980348267abf73ac78046",
+      "public_3_0_0_stdout": {
+        "file": "STRINGSV2/public-01/stdout.bin",
+        "sha256": "7771e6e4c4e110108fb62985a13737cac77530aa2104f2726b59a6e0abc27bc0",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE STRINGSV2_0_MATCH_E",
+        "ARG STRINGSV2_0_MATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_0_MATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_0_MATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_0_MATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_0_MATCH_E OUT=2 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_0_MATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_0_MATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_0_MATCH_E"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG STRINGSV2_0_MATCH_E SLOT=1 COUNT=1 ORDER=1",
+        "ARG STRINGSV2_0_MATCH_E SLOT=2 COUNT=2 ORDER=12",
+        "ARG STRINGSV2_0_MATCH_E SLOT=3 COUNT=3 ORDER=123",
+        "ARG STRINGSV2_0_MATCH_E SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE STRINGSV2_0_MATCH_E",
+        "ARG STRINGSV2_0_MATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_0_MATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_0_MATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_0_MATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_0_MATCH_E OUT=2 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_0_MATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_0_MATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_0_MATCH_E"
+      ],
+      "candidate_stdout_sha256": "b06b758b17c2afefcf9ad3be4dffc731763fa01369e575b23256fda79d24fddf",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 2
+    },
+    "MATCHARRAY_PARENT_20261116_STRINGSV2_1_MATCH_E": {
+      "requirement_scope": "REQ1654",
+      "condition": {
+        "id": "STRINGSV2_1_MATCH_E",
+        "fixture": "STRINGSV2",
+        "name": "MATCH",
+        "kind": "expression_function",
+        "type": "S",
+        "value": "a",
+        "start": 0,
+        "end": 4,
+        "target_line": 54,
+        "axis": "STRINGS",
+        "expected_success_value": 1
+      },
+      "target_line": 54,
+      "statement": "ZZOUT=MATCH(ZZMS:ZZMA5(),ZZMA6(),ZZMA7(),ZZMA8())",
+      "native_log_sha256": "7b041eeb60dfeff2c56c48d2afec6023007a8529dd8980348267abf73ac78046",
+      "public_3_0_0_stdout": {
+        "file": "STRINGSV2/public-01/stdout.bin",
+        "sha256": "7771e6e4c4e110108fb62985a13737cac77530aa2104f2726b59a6e0abc27bc0",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE STRINGSV2_1_MATCH_E",
+        "ARG STRINGSV2_1_MATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_1_MATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_1_MATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_1_MATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_1_MATCH_E OUT=1 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_1_MATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_1_MATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_1_MATCH_E"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG STRINGSV2_1_MATCH_E SLOT=1 COUNT=1 ORDER=1",
+        "ARG STRINGSV2_1_MATCH_E SLOT=2 COUNT=2 ORDER=12",
+        "ARG STRINGSV2_1_MATCH_E SLOT=3 COUNT=3 ORDER=123",
+        "ARG STRINGSV2_1_MATCH_E SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE STRINGSV2_1_MATCH_E",
+        "ARG STRINGSV2_1_MATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_1_MATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_1_MATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_1_MATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_1_MATCH_E OUT=1 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_1_MATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_1_MATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_1_MATCH_E"
+      ],
+      "candidate_stdout_sha256": "b06b758b17c2afefcf9ad3be4dffc731763fa01369e575b23256fda79d24fddf",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 1
+    },
+    "MATCHARRAY_PARENT_20261116_STRINGSV2_2_MATCH_E": {
+      "requirement_scope": "REQ1654",
+      "condition": {
+        "id": "STRINGSV2_2_MATCH_E",
+        "fixture": "STRINGSV2",
+        "name": "MATCH",
+        "kind": "expression_function",
+        "type": "S",
+        "value": "",
+        "start": 0,
+        "end": 4,
+        "target_line": 69,
+        "axis": "STRINGS",
+        "expected_success_value": 1
+      },
+      "target_line": 69,
+      "statement": "ZZOUT=MATCH(ZZMS:ZZMA9(),ZZMA10(),ZZMA11(),ZZMA12())",
+      "native_log_sha256": "7b041eeb60dfeff2c56c48d2afec6023007a8529dd8980348267abf73ac78046",
+      "public_3_0_0_stdout": {
+        "file": "STRINGSV2/public-01/stdout.bin",
+        "sha256": "7771e6e4c4e110108fb62985a13737cac77530aa2104f2726b59a6e0abc27bc0",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE STRINGSV2_2_MATCH_E",
+        "ARG STRINGSV2_2_MATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_2_MATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_2_MATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_2_MATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_2_MATCH_E OUT=1 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_2_MATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_2_MATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_2_MATCH_E"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG STRINGSV2_2_MATCH_E SLOT=1 COUNT=1 ORDER=1",
+        "ARG STRINGSV2_2_MATCH_E SLOT=2 COUNT=2 ORDER=12",
+        "ARG STRINGSV2_2_MATCH_E SLOT=3 COUNT=3 ORDER=123",
+        "ARG STRINGSV2_2_MATCH_E SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE STRINGSV2_2_MATCH_E",
+        "ARG STRINGSV2_2_MATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_2_MATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_2_MATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_2_MATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_2_MATCH_E OUT=1 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_2_MATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_2_MATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_2_MATCH_E"
+      ],
+      "candidate_stdout_sha256": "b06b758b17c2afefcf9ad3be4dffc731763fa01369e575b23256fda79d24fddf",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 1
+    },
+    "MATCHARRAY_PARENT_20261116_STRINGSV2_3_MATCH_E": {
+      "requirement_scope": "REQ1654",
+      "condition": {
+        "id": "STRINGSV2_3_MATCH_E",
+        "fixture": "STRINGSV2",
+        "name": "MATCH",
+        "kind": "expression_function",
+        "type": "S",
+        "value": "[",
+        "start": 0,
+        "end": 4,
+        "target_line": 84,
+        "axis": "STRINGS",
+        "expected_success_value": 0
+      },
+      "target_line": 84,
+      "statement": "ZZOUT=MATCH(ZZMS:ZZMA13(),ZZMA14(),ZZMA15(),ZZMA16())",
+      "native_log_sha256": "7b041eeb60dfeff2c56c48d2afec6023007a8529dd8980348267abf73ac78046",
+      "public_3_0_0_stdout": {
+        "file": "STRINGSV2/public-01/stdout.bin",
+        "sha256": "7771e6e4c4e110108fb62985a13737cac77530aa2104f2726b59a6e0abc27bc0",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE STRINGSV2_3_MATCH_E",
+        "ARG STRINGSV2_3_MATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_3_MATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_3_MATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_3_MATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_3_MATCH_E OUT=0 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_3_MATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_3_MATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_3_MATCH_E"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG STRINGSV2_3_MATCH_E SLOT=1 COUNT=1 ORDER=1",
+        "ARG STRINGSV2_3_MATCH_E SLOT=2 COUNT=2 ORDER=12",
+        "ARG STRINGSV2_3_MATCH_E SLOT=3 COUNT=3 ORDER=123",
+        "ARG STRINGSV2_3_MATCH_E SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE STRINGSV2_3_MATCH_E",
+        "ARG STRINGSV2_3_MATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_3_MATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_3_MATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_3_MATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_3_MATCH_E OUT=0 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_3_MATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_3_MATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_3_MATCH_E"
+      ],
+      "candidate_stdout_sha256": "b06b758b17c2afefcf9ad3be4dffc731763fa01369e575b23256fda79d24fddf",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 0
+    },
+    "MATCHARRAY_PARENT_20261116_STRINGSV2_4_MATCH_C": {
+      "requirement_scope": "REQ2429",
+      "condition": {
+        "id": "STRINGSV2_4_MATCH_C",
+        "fixture": "STRINGSV2",
+        "name": "MATCH",
+        "kind": "method_as_command",
+        "type": "S",
+        "value": "ab",
+        "start": 0,
+        "end": 4,
+        "target_line": 99,
+        "axis": "STRINGS",
+        "expected_success_value": 2
+      },
+      "target_line": 99,
+      "statement": "MATCH ZZMS:ZZMA17(),ZZMA18(),ZZMA19(),ZZMA20()",
+      "native_log_sha256": "7b041eeb60dfeff2c56c48d2afec6023007a8529dd8980348267abf73ac78046",
+      "public_3_0_0_stdout": {
+        "file": "STRINGSV2/public-01/stdout.bin",
+        "sha256": "7771e6e4c4e110108fb62985a13737cac77530aa2104f2726b59a6e0abc27bc0",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE STRINGSV2_4_MATCH_C",
+        "ARG STRINGSV2_4_MATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_4_MATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_4_MATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_4_MATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_4_MATCH_C OUT=888 R=2 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_4_MATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_4_MATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_4_MATCH_C"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG STRINGSV2_4_MATCH_C SLOT=1 COUNT=1 ORDER=1",
+        "ARG STRINGSV2_4_MATCH_C SLOT=2 COUNT=2 ORDER=12",
+        "ARG STRINGSV2_4_MATCH_C SLOT=3 COUNT=3 ORDER=123",
+        "ARG STRINGSV2_4_MATCH_C SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE STRINGSV2_4_MATCH_C",
+        "ARG STRINGSV2_4_MATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_4_MATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_4_MATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_4_MATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_4_MATCH_C OUT=888 R=2 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_4_MATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_4_MATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_4_MATCH_C"
+      ],
+      "candidate_stdout_sha256": "b06b758b17c2afefcf9ad3be4dffc731763fa01369e575b23256fda79d24fddf",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 2
+    },
+    "MATCHARRAY_PARENT_20261116_STRINGSV2_5_MATCH_C": {
+      "requirement_scope": "REQ2429",
+      "condition": {
+        "id": "STRINGSV2_5_MATCH_C",
+        "fixture": "STRINGSV2",
+        "name": "MATCH",
+        "kind": "method_as_command",
+        "type": "S",
+        "value": "a",
+        "start": 0,
+        "end": 4,
+        "target_line": 114,
+        "axis": "STRINGS",
+        "expected_success_value": 1
+      },
+      "target_line": 114,
+      "statement": "MATCH ZZMS:ZZMA21(),ZZMA22(),ZZMA23(),ZZMA24()",
+      "native_log_sha256": "7b041eeb60dfeff2c56c48d2afec6023007a8529dd8980348267abf73ac78046",
+      "public_3_0_0_stdout": {
+        "file": "STRINGSV2/public-01/stdout.bin",
+        "sha256": "7771e6e4c4e110108fb62985a13737cac77530aa2104f2726b59a6e0abc27bc0",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE STRINGSV2_5_MATCH_C",
+        "ARG STRINGSV2_5_MATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_5_MATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_5_MATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_5_MATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_5_MATCH_C OUT=888 R=1 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_5_MATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_5_MATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_5_MATCH_C"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG STRINGSV2_5_MATCH_C SLOT=1 COUNT=1 ORDER=1",
+        "ARG STRINGSV2_5_MATCH_C SLOT=2 COUNT=2 ORDER=12",
+        "ARG STRINGSV2_5_MATCH_C SLOT=3 COUNT=3 ORDER=123",
+        "ARG STRINGSV2_5_MATCH_C SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE STRINGSV2_5_MATCH_C",
+        "ARG STRINGSV2_5_MATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_5_MATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_5_MATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_5_MATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_5_MATCH_C OUT=888 R=1 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_5_MATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_5_MATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_5_MATCH_C"
+      ],
+      "candidate_stdout_sha256": "b06b758b17c2afefcf9ad3be4dffc731763fa01369e575b23256fda79d24fddf",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 1
+    },
+    "MATCHARRAY_PARENT_20261116_STRINGSV2_6_MATCH_C": {
+      "requirement_scope": "REQ2429",
+      "condition": {
+        "id": "STRINGSV2_6_MATCH_C",
+        "fixture": "STRINGSV2",
+        "name": "MATCH",
+        "kind": "method_as_command",
+        "type": "S",
+        "value": "",
+        "start": 0,
+        "end": 4,
+        "target_line": 129,
+        "axis": "STRINGS",
+        "expected_success_value": 1
+      },
+      "target_line": 129,
+      "statement": "MATCH ZZMS:ZZMA25(),ZZMA26(),ZZMA27(),ZZMA28()",
+      "native_log_sha256": "7b041eeb60dfeff2c56c48d2afec6023007a8529dd8980348267abf73ac78046",
+      "public_3_0_0_stdout": {
+        "file": "STRINGSV2/public-01/stdout.bin",
+        "sha256": "7771e6e4c4e110108fb62985a13737cac77530aa2104f2726b59a6e0abc27bc0",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE STRINGSV2_6_MATCH_C",
+        "ARG STRINGSV2_6_MATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_6_MATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_6_MATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_6_MATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_6_MATCH_C OUT=888 R=1 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_6_MATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_6_MATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_6_MATCH_C"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG STRINGSV2_6_MATCH_C SLOT=1 COUNT=1 ORDER=1",
+        "ARG STRINGSV2_6_MATCH_C SLOT=2 COUNT=2 ORDER=12",
+        "ARG STRINGSV2_6_MATCH_C SLOT=3 COUNT=3 ORDER=123",
+        "ARG STRINGSV2_6_MATCH_C SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE STRINGSV2_6_MATCH_C",
+        "ARG STRINGSV2_6_MATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_6_MATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_6_MATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_6_MATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_6_MATCH_C OUT=888 R=1 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_6_MATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_6_MATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_6_MATCH_C"
+      ],
+      "candidate_stdout_sha256": "b06b758b17c2afefcf9ad3be4dffc731763fa01369e575b23256fda79d24fddf",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 1
+    },
+    "MATCHARRAY_PARENT_20261116_STRINGSV2_7_MATCH_C": {
+      "requirement_scope": "REQ2429",
+      "condition": {
+        "id": "STRINGSV2_7_MATCH_C",
+        "fixture": "STRINGSV2",
+        "name": "MATCH",
+        "kind": "method_as_command",
+        "type": "S",
+        "value": "[",
+        "start": 0,
+        "end": 4,
+        "target_line": 144,
+        "axis": "STRINGS",
+        "expected_success_value": 0
+      },
+      "target_line": 144,
+      "statement": "MATCH ZZMS:ZZMA29(),ZZMA30(),ZZMA31(),ZZMA32()",
+      "native_log_sha256": "7b041eeb60dfeff2c56c48d2afec6023007a8529dd8980348267abf73ac78046",
+      "public_3_0_0_stdout": {
+        "file": "STRINGSV2/public-01/stdout.bin",
+        "sha256": "7771e6e4c4e110108fb62985a13737cac77530aa2104f2726b59a6e0abc27bc0",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE STRINGSV2_7_MATCH_C",
+        "ARG STRINGSV2_7_MATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_7_MATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_7_MATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_7_MATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_7_MATCH_C OUT=888 R=0 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_7_MATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_7_MATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_7_MATCH_C"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG STRINGSV2_7_MATCH_C SLOT=1 COUNT=1 ORDER=1",
+        "ARG STRINGSV2_7_MATCH_C SLOT=2 COUNT=2 ORDER=12",
+        "ARG STRINGSV2_7_MATCH_C SLOT=3 COUNT=3 ORDER=123",
+        "ARG STRINGSV2_7_MATCH_C SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE STRINGSV2_7_MATCH_C",
+        "ARG STRINGSV2_7_MATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_7_MATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_7_MATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_7_MATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_7_MATCH_C OUT=888 R=0 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_7_MATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_7_MATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_7_MATCH_C"
+      ],
+      "candidate_stdout_sha256": "b06b758b17c2afefcf9ad3be4dffc731763fa01369e575b23256fda79d24fddf",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 0
+    },
+    "MATCHARRAY_PARENT_20261116_STRINGSV2_8_CMATCH_E": {
+      "requirement_scope": "REQ1659",
+      "condition": {
+        "id": "STRINGSV2_8_CMATCH_E",
+        "fixture": "STRINGSV2",
+        "name": "CMATCH",
+        "kind": "expression_function",
+        "type": "S",
+        "value": "ab",
+        "start": 0,
+        "end": 4,
+        "target_line": 159,
+        "axis": "STRINGS",
+        "expected_success_value": 2
+      },
+      "target_line": 159,
+      "statement": "ZZOUT=CMATCH(CSTR:0:ZZMA33(),ZZMA34(),ZZMA35(),ZZMA36())",
+      "native_log_sha256": "7b041eeb60dfeff2c56c48d2afec6023007a8529dd8980348267abf73ac78046",
+      "public_3_0_0_stdout": {
+        "file": "STRINGSV2/public-01/stdout.bin",
+        "sha256": "7771e6e4c4e110108fb62985a13737cac77530aa2104f2726b59a6e0abc27bc0",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE STRINGSV2_8_CMATCH_E",
+        "ARG STRINGSV2_8_CMATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_8_CMATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_8_CMATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_8_CMATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_8_CMATCH_E OUT=2 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_8_CMATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_8_CMATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_8_CMATCH_E"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG STRINGSV2_8_CMATCH_E SLOT=1 COUNT=1 ORDER=1",
+        "ARG STRINGSV2_8_CMATCH_E SLOT=2 COUNT=2 ORDER=12",
+        "ARG STRINGSV2_8_CMATCH_E SLOT=3 COUNT=3 ORDER=123",
+        "ARG STRINGSV2_8_CMATCH_E SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE STRINGSV2_8_CMATCH_E",
+        "ARG STRINGSV2_8_CMATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_8_CMATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_8_CMATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_8_CMATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_8_CMATCH_E OUT=2 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_8_CMATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_8_CMATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_8_CMATCH_E"
+      ],
+      "candidate_stdout_sha256": "b06b758b17c2afefcf9ad3be4dffc731763fa01369e575b23256fda79d24fddf",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 2
+    },
+    "MATCHARRAY_PARENT_20261116_STRINGSV2_9_CMATCH_E": {
+      "requirement_scope": "REQ1659",
+      "condition": {
+        "id": "STRINGSV2_9_CMATCH_E",
+        "fixture": "STRINGSV2",
+        "name": "CMATCH",
+        "kind": "expression_function",
+        "type": "S",
+        "value": "a",
+        "start": 0,
+        "end": 4,
+        "target_line": 174,
+        "axis": "STRINGS",
+        "expected_success_value": 1
+      },
+      "target_line": 174,
+      "statement": "ZZOUT=CMATCH(CSTR:0:ZZMA37(),ZZMA38(),ZZMA39(),ZZMA40())",
+      "native_log_sha256": "7b041eeb60dfeff2c56c48d2afec6023007a8529dd8980348267abf73ac78046",
+      "public_3_0_0_stdout": {
+        "file": "STRINGSV2/public-01/stdout.bin",
+        "sha256": "7771e6e4c4e110108fb62985a13737cac77530aa2104f2726b59a6e0abc27bc0",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE STRINGSV2_9_CMATCH_E",
+        "ARG STRINGSV2_9_CMATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_9_CMATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_9_CMATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_9_CMATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_9_CMATCH_E OUT=1 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_9_CMATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_9_CMATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_9_CMATCH_E"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG STRINGSV2_9_CMATCH_E SLOT=1 COUNT=1 ORDER=1",
+        "ARG STRINGSV2_9_CMATCH_E SLOT=2 COUNT=2 ORDER=12",
+        "ARG STRINGSV2_9_CMATCH_E SLOT=3 COUNT=3 ORDER=123",
+        "ARG STRINGSV2_9_CMATCH_E SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE STRINGSV2_9_CMATCH_E",
+        "ARG STRINGSV2_9_CMATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_9_CMATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_9_CMATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_9_CMATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_9_CMATCH_E OUT=1 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_9_CMATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_9_CMATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_9_CMATCH_E"
+      ],
+      "candidate_stdout_sha256": "b06b758b17c2afefcf9ad3be4dffc731763fa01369e575b23256fda79d24fddf",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 1
+    },
+    "MATCHARRAY_PARENT_20261116_STRINGSV2_10_CMATCH_E": {
+      "requirement_scope": "REQ1659",
+      "condition": {
+        "id": "STRINGSV2_10_CMATCH_E",
+        "fixture": "STRINGSV2",
+        "name": "CMATCH",
+        "kind": "expression_function",
+        "type": "S",
+        "value": "",
+        "start": 0,
+        "end": 4,
+        "target_line": 189,
+        "axis": "STRINGS",
+        "expected_success_value": 1
+      },
+      "target_line": 189,
+      "statement": "ZZOUT=CMATCH(CSTR:0:ZZMA41(),ZZMA42(),ZZMA43(),ZZMA44())",
+      "native_log_sha256": "7b041eeb60dfeff2c56c48d2afec6023007a8529dd8980348267abf73ac78046",
+      "public_3_0_0_stdout": {
+        "file": "STRINGSV2/public-01/stdout.bin",
+        "sha256": "7771e6e4c4e110108fb62985a13737cac77530aa2104f2726b59a6e0abc27bc0",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE STRINGSV2_10_CMATCH_E",
+        "ARG STRINGSV2_10_CMATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_10_CMATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_10_CMATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_10_CMATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_10_CMATCH_E OUT=1 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_10_CMATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_10_CMATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_10_CMATCH_E"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG STRINGSV2_10_CMATCH_E SLOT=1 COUNT=1 ORDER=1",
+        "ARG STRINGSV2_10_CMATCH_E SLOT=2 COUNT=2 ORDER=12",
+        "ARG STRINGSV2_10_CMATCH_E SLOT=3 COUNT=3 ORDER=123",
+        "ARG STRINGSV2_10_CMATCH_E SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE STRINGSV2_10_CMATCH_E",
+        "ARG STRINGSV2_10_CMATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_10_CMATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_10_CMATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_10_CMATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_10_CMATCH_E OUT=1 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_10_CMATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_10_CMATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_10_CMATCH_E"
+      ],
+      "candidate_stdout_sha256": "b06b758b17c2afefcf9ad3be4dffc731763fa01369e575b23256fda79d24fddf",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 1
+    },
+    "MATCHARRAY_PARENT_20261116_STRINGSV2_11_CMATCH_E": {
+      "requirement_scope": "REQ1659",
+      "condition": {
+        "id": "STRINGSV2_11_CMATCH_E",
+        "fixture": "STRINGSV2",
+        "name": "CMATCH",
+        "kind": "expression_function",
+        "type": "S",
+        "value": "[",
+        "start": 0,
+        "end": 4,
+        "target_line": 204,
+        "axis": "STRINGS",
+        "expected_success_value": 0
+      },
+      "target_line": 204,
+      "statement": "ZZOUT=CMATCH(CSTR:0:ZZMA45(),ZZMA46(),ZZMA47(),ZZMA48())",
+      "native_log_sha256": "7b041eeb60dfeff2c56c48d2afec6023007a8529dd8980348267abf73ac78046",
+      "public_3_0_0_stdout": {
+        "file": "STRINGSV2/public-01/stdout.bin",
+        "sha256": "7771e6e4c4e110108fb62985a13737cac77530aa2104f2726b59a6e0abc27bc0",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE STRINGSV2_11_CMATCH_E",
+        "ARG STRINGSV2_11_CMATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_11_CMATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_11_CMATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_11_CMATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_11_CMATCH_E OUT=0 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_11_CMATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_11_CMATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_11_CMATCH_E"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG STRINGSV2_11_CMATCH_E SLOT=1 COUNT=1 ORDER=1",
+        "ARG STRINGSV2_11_CMATCH_E SLOT=2 COUNT=2 ORDER=12",
+        "ARG STRINGSV2_11_CMATCH_E SLOT=3 COUNT=3 ORDER=123",
+        "ARG STRINGSV2_11_CMATCH_E SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE STRINGSV2_11_CMATCH_E",
+        "ARG STRINGSV2_11_CMATCH_E SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_11_CMATCH_E SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_11_CMATCH_E SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_11_CMATCH_E SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_11_CMATCH_E OUT=0 R=777 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_11_CMATCH_E N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_11_CMATCH_E S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_11_CMATCH_E"
+      ],
+      "candidate_stdout_sha256": "b06b758b17c2afefcf9ad3be4dffc731763fa01369e575b23256fda79d24fddf",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 0
+    },
+    "MATCHARRAY_PARENT_20261116_STRINGSV2_12_CMATCH_C": {
+      "requirement_scope": "REQ2434",
+      "condition": {
+        "id": "STRINGSV2_12_CMATCH_C",
+        "fixture": "STRINGSV2",
+        "name": "CMATCH",
+        "kind": "method_as_command",
+        "type": "S",
+        "value": "ab",
+        "start": 0,
+        "end": 4,
+        "target_line": 219,
+        "axis": "STRINGS",
+        "expected_success_value": 2
+      },
+      "target_line": 219,
+      "statement": "CMATCH CSTR:0:ZZMA49(),ZZMA50(),ZZMA51(),ZZMA52()",
+      "native_log_sha256": "7b041eeb60dfeff2c56c48d2afec6023007a8529dd8980348267abf73ac78046",
+      "public_3_0_0_stdout": {
+        "file": "STRINGSV2/public-01/stdout.bin",
+        "sha256": "7771e6e4c4e110108fb62985a13737cac77530aa2104f2726b59a6e0abc27bc0",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE STRINGSV2_12_CMATCH_C",
+        "ARG STRINGSV2_12_CMATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_12_CMATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_12_CMATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_12_CMATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_12_CMATCH_C OUT=888 R=2 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_12_CMATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_12_CMATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_12_CMATCH_C"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG STRINGSV2_12_CMATCH_C SLOT=1 COUNT=1 ORDER=1",
+        "ARG STRINGSV2_12_CMATCH_C SLOT=2 COUNT=2 ORDER=12",
+        "ARG STRINGSV2_12_CMATCH_C SLOT=3 COUNT=3 ORDER=123",
+        "ARG STRINGSV2_12_CMATCH_C SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE STRINGSV2_12_CMATCH_C",
+        "ARG STRINGSV2_12_CMATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_12_CMATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_12_CMATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_12_CMATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_12_CMATCH_C OUT=888 R=2 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_12_CMATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_12_CMATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_12_CMATCH_C"
+      ],
+      "candidate_stdout_sha256": "b06b758b17c2afefcf9ad3be4dffc731763fa01369e575b23256fda79d24fddf",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 2
+    },
+    "MATCHARRAY_PARENT_20261116_STRINGSV2_13_CMATCH_C": {
+      "requirement_scope": "REQ2434",
+      "condition": {
+        "id": "STRINGSV2_13_CMATCH_C",
+        "fixture": "STRINGSV2",
+        "name": "CMATCH",
+        "kind": "method_as_command",
+        "type": "S",
+        "value": "a",
+        "start": 0,
+        "end": 4,
+        "target_line": 234,
+        "axis": "STRINGS",
+        "expected_success_value": 1
+      },
+      "target_line": 234,
+      "statement": "CMATCH CSTR:0:ZZMA53(),ZZMA54(),ZZMA55(),ZZMA56()",
+      "native_log_sha256": "7b041eeb60dfeff2c56c48d2afec6023007a8529dd8980348267abf73ac78046",
+      "public_3_0_0_stdout": {
+        "file": "STRINGSV2/public-01/stdout.bin",
+        "sha256": "7771e6e4c4e110108fb62985a13737cac77530aa2104f2726b59a6e0abc27bc0",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE STRINGSV2_13_CMATCH_C",
+        "ARG STRINGSV2_13_CMATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_13_CMATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_13_CMATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_13_CMATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_13_CMATCH_C OUT=888 R=1 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_13_CMATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_13_CMATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_13_CMATCH_C"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG STRINGSV2_13_CMATCH_C SLOT=1 COUNT=1 ORDER=1",
+        "ARG STRINGSV2_13_CMATCH_C SLOT=2 COUNT=2 ORDER=12",
+        "ARG STRINGSV2_13_CMATCH_C SLOT=3 COUNT=3 ORDER=123",
+        "ARG STRINGSV2_13_CMATCH_C SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE STRINGSV2_13_CMATCH_C",
+        "ARG STRINGSV2_13_CMATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_13_CMATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_13_CMATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_13_CMATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_13_CMATCH_C OUT=888 R=1 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_13_CMATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_13_CMATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_13_CMATCH_C"
+      ],
+      "candidate_stdout_sha256": "b06b758b17c2afefcf9ad3be4dffc731763fa01369e575b23256fda79d24fddf",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 1
+    },
+    "MATCHARRAY_PARENT_20261116_STRINGSV2_14_CMATCH_C": {
+      "requirement_scope": "REQ2434",
+      "condition": {
+        "id": "STRINGSV2_14_CMATCH_C",
+        "fixture": "STRINGSV2",
+        "name": "CMATCH",
+        "kind": "method_as_command",
+        "type": "S",
+        "value": "",
+        "start": 0,
+        "end": 4,
+        "target_line": 249,
+        "axis": "STRINGS",
+        "expected_success_value": 1
+      },
+      "target_line": 249,
+      "statement": "CMATCH CSTR:0:ZZMA57(),ZZMA58(),ZZMA59(),ZZMA60()",
+      "native_log_sha256": "7b041eeb60dfeff2c56c48d2afec6023007a8529dd8980348267abf73ac78046",
+      "public_3_0_0_stdout": {
+        "file": "STRINGSV2/public-01/stdout.bin",
+        "sha256": "7771e6e4c4e110108fb62985a13737cac77530aa2104f2726b59a6e0abc27bc0",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE STRINGSV2_14_CMATCH_C",
+        "ARG STRINGSV2_14_CMATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_14_CMATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_14_CMATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_14_CMATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_14_CMATCH_C OUT=888 R=1 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_14_CMATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_14_CMATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_14_CMATCH_C"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG STRINGSV2_14_CMATCH_C SLOT=1 COUNT=1 ORDER=1",
+        "ARG STRINGSV2_14_CMATCH_C SLOT=2 COUNT=2 ORDER=12",
+        "ARG STRINGSV2_14_CMATCH_C SLOT=3 COUNT=3 ORDER=123",
+        "ARG STRINGSV2_14_CMATCH_C SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE STRINGSV2_14_CMATCH_C",
+        "ARG STRINGSV2_14_CMATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_14_CMATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_14_CMATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_14_CMATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_14_CMATCH_C OUT=888 R=1 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_14_CMATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_14_CMATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_14_CMATCH_C"
+      ],
+      "candidate_stdout_sha256": "b06b758b17c2afefcf9ad3be4dffc731763fa01369e575b23256fda79d24fddf",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 1
+    },
+    "MATCHARRAY_PARENT_20261116_STRINGSV2_15_CMATCH_C": {
+      "requirement_scope": "REQ2434",
+      "condition": {
+        "id": "STRINGSV2_15_CMATCH_C",
+        "fixture": "STRINGSV2",
+        "name": "CMATCH",
+        "kind": "method_as_command",
+        "type": "S",
+        "value": "[",
+        "start": 0,
+        "end": 4,
+        "target_line": 264,
+        "axis": "STRINGS",
+        "expected_success_value": 0
+      },
+      "target_line": 264,
+      "statement": "CMATCH CSTR:0:ZZMA61(),ZZMA62(),ZZMA63(),ZZMA64()",
+      "native_log_sha256": "7b041eeb60dfeff2c56c48d2afec6023007a8529dd8980348267abf73ac78046",
+      "public_3_0_0_stdout": {
+        "file": "STRINGSV2/public-01/stdout.bin",
+        "sha256": "7771e6e4c4e110108fb62985a13737cac77530aa2104f2726b59a6e0abc27bc0",
+        "role": "historical CLI stdout"
+      },
+      "native_markers": [
+        "BEFORE STRINGSV2_15_CMATCH_C",
+        "ARG STRINGSV2_15_CMATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_15_CMATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_15_CMATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_15_CMATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_15_CMATCH_C OUT=888 R=0 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_15_CMATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_15_CMATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_15_CMATCH_C"
+      ],
+      "public_3_0_0_argument_markers": [
+        "ARG STRINGSV2_15_CMATCH_C SLOT=1 COUNT=1 ORDER=1",
+        "ARG STRINGSV2_15_CMATCH_C SLOT=2 COUNT=2 ORDER=12",
+        "ARG STRINGSV2_15_CMATCH_C SLOT=3 COUNT=3 ORDER=123",
+        "ARG STRINGSV2_15_CMATCH_C SLOT=4 COUNT=4 ORDER=1234"
+      ],
+      "candidate_markers": [
+        "BEFORE STRINGSV2_15_CMATCH_C",
+        "ARG STRINGSV2_15_CMATCH_C SLOT=3 COUNT=1 ORDER=3",
+        "ARG STRINGSV2_15_CMATCH_C SLOT=4 COUNT=2 ORDER=34",
+        "ARG STRINGSV2_15_CMATCH_C SLOT=1 COUNT=3 ORDER=341",
+        "ARG STRINGSV2_15_CMATCH_C SLOT=2 COUNT=4 ORDER=3412",
+        "AFTER STRINGSV2_15_CMATCH_C OUT=888 R=0 S=[SENTINEL] SENT=999 COUNT=4 ORDER=3412 CHARS=4",
+        "DATA STRINGSV2_15_CMATCH_C N=1,2,1,0 CN=1,2,1,0",
+        "DATASTR STRINGSV2_15_CMATCH_C S=[ab]|[a]|[ab]|[] CS=[ab]|[a]|[ab]|[]",
+        "FOLLOW STRINGSV2_15_CMATCH_C"
+      ],
+      "candidate_stdout_sha256": "b06b758b17c2afefcf9ad3be4dffc731763fa01369e575b23256fda79d24fddf",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "candidate_returncode": 0,
+      "native_diagnostic": null,
+      "native_return_value": 0
+    }
+  }
+}

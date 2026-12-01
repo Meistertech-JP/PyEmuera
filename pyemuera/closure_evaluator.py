@@ -82,6 +82,7 @@ class ClosurePlans:
                     raise source.EraError(
                         'Increment is not a constant initializer', code='E_DECLARATION')
                 _, target, delta, postfix = node
+                source.check_increment_target(vm.lookup(target[1]), delta, postfix)
                 ref = vm.ref_node(target)
                 old = source.integer(ref.get())
                 new = source.i64(old + delta)
@@ -180,6 +181,7 @@ def _evaluate_fallback(node, vm):
             raise _live_helper('EraError')('Increment is not a constant initializer', code='E_DECLARATION')
         increment: IncrementNode = node
         _, target, delta, postfix = increment
+        source.check_increment_target(vm.lookup(target[1]), delta, postfix)
         ref = vm.ref_node(target)
         old = _live_helper('integer')(ref.get())
         new = _live_helper('i64')(old + delta)

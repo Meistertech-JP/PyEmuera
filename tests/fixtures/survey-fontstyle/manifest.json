@@ -1,0 +1,34 @@
+{
+  "config": "survey-find-element/emuera.config",
+  "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+  "cases": [
+    {
+      "case_id": "FONTSTYLE_NEG1",
+      "fixture_sha256": "d5fcec9eb757d464bcb6ae1f4e1208348b63a698a8af1a81887827b5256a4c41",
+      "native_log_sha256": "e2ada41bac19fe77d69a906170a40f1e668bdf8bc8c0636000b48cbcbbdcae0c",
+      "native_source": "evidence/fontstyle-mask-boundaries-20261114/FONTSTYLE_NEG1/native-01/emuera.log",
+      "style_line": "SETGETSTYLE INT=15 STR=[SENTINEL]"
+    },
+    {
+      "case_id": "FONTSTYLE_16",
+      "fixture_sha256": "74fd1825c9aa05c0b6227f27561d58ebf9657743300ba68121ca574c86079c08",
+      "native_log_sha256": "af55636a268be4262737dbe1aa48aaeda04efb9313d33d35ba8821e5076ba8dc",
+      "native_source": "evidence/fontstyle-mask-boundaries-20261114/FONTSTYLE_16/native-01/emuera.log",
+      "style_line": "SETGETSTYLE INT=0 STR=[SENTINEL]"
+    },
+    {
+      "case_id": "FONTSTYLE_OMITTED_CURRENT_20261115",
+      "fixture_sha256": "cc2bf9207f4e3f96057d7f308cb61f96fdcddb9220e1883864abfc142c654e04",
+      "native_log_sha256": "da2c7745c3d7763be5b9a4958b2a6d69c3ce8e267032e6b1929cbc040e0807c6",
+      "native_source": "evidence/fontstyle-required-observations-20261115/omitted/native-01/emuera.log",
+      "style_line": "FS_AFTER STYLE=0 C=0 R=777 S=[SENTINEL]"
+    },
+    {
+      "case_id": "FONTSTYLE_DYNAMIC_HELPER_CURRENT_20261115",
+      "fixture_sha256": "b686436f538aae7629976a66989f079a9b907f5502ca6c94dad12a622bafa672",
+      "native_log_sha256": "3b6b25cbee9176067a58740c95e67337c070c41fac5a363356bfc98d03fb2af2",
+      "native_source": "evidence/fontstyle-required-observations-20261115/dynamic-helper/native-01/emuera.log",
+      "style_line": "FS_AFTER STYLE=13 C=1 R=777 S=[SENTINEL]"
+    }
+  ]
+}

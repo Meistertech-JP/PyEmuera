@@ -1,0 +1,410 @@
+{
+  "survey_sha256": "9a9497c5cff98477e17d068d10e06a97f29f0dd2306650d8bd64b3041c943124",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "cases": {
+    "ARGBOUND245_empty": {
+      "requirement_scope": "REQ0414",
+      "source_line": [
+        9,
+        "ADDCOPYCHARA"
+      ],
+      "native_and_current_rows": [
+        "BEGIN245 empty",
+        "BEFORE245 N=1 R=701"
+      ],
+      "native_diagnostic": "ADDCOPYCHARA命令:引数が設定されていません",
+      "old_diagnostic": {
+        "body": "ADDCOPYCHARA: expected 1..1 arguments, got 0",
+        "code": "E_ARGUMENT",
+        "line": 9
+      },
+      "archive_record": {
+        "path": "evidence/legacy11-20261117/cases/ARGBOUND245_empty/record.json",
+        "sha256": "2b348f84b9fa64a4f1771720f2c3ed4f98a9e5a39eef25c760dc8c05e4a64476"
+      },
+      "candidate_stdout_sha256": "75420c3baa7cfeeee8042dfbf2f33d0143f7b5faed9225331e33c88d94e1f1dc",
+      "candidate_stderr_sha256": "81005c0c8b3d0abda7f9380392e7cbb121ed7aafcd839434ed4acecb9260e497",
+      "scope": "selected runtime arity/type and visible checkpoints; no hidden post-error state"
+    },
+    "ARGBOUND245_triple": {
+      "requirement_scope": "REQ0414",
+      "source_line": [
+        9,
+        "ADDCOPYCHARA 0,0,0"
+      ],
+      "native_and_current_rows": [
+        "BEGIN245 triple",
+        "BEFORE245 N=1 R=701",
+        "AFTER245 N=4 R=701",
+        "FIRST245 F=173 NAME=[SRC245]",
+        "LAST245 F=173 NAME=[SRC245]",
+        "DONE245"
+      ],
+      "native_diagnostic": null,
+      "old_diagnostic": {
+        "body": "ADDCOPYCHARA: expected 1..1 arguments, got 3",
+        "code": "E_ARGUMENT",
+        "line": 9
+      },
+      "archive_record": {
+        "path": "evidence/legacy11-20261117/cases/ARGBOUND245_triple/record.json",
+        "sha256": "fff9509fcdceadd3e9513aca72676ae6ff736e7166aded72cbc9d44299d06498"
+      },
+      "candidate_stdout_sha256": "466345d937598bea9673783c79def159c138a3bd0be77f692f77954ed5519ae7",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "scope": "selected runtime arity/type and visible checkpoints; no hidden post-error state"
+    },
+    "ARGBOUND245_hole_middle": {
+      "requirement_scope": "REQ0414",
+      "source_line": [
+        9,
+        "ADDCOPYCHARA 0,,0"
+      ],
+      "native_and_current_rows": [
+        "BEGIN245 hole_middle",
+        "BEFORE245 N=1 R=701"
+      ],
+      "native_diagnostic": "ADDCOPYCHARA命令:第2引数を認識できません",
+      "old_diagnostic": {
+        "body": "Integer required, got NoneType",
+        "code": "E_TYPE",
+        "line": 9
+      },
+      "archive_record": {
+        "path": "evidence/legacy11-20261117/cases/ARGBOUND245_hole_middle/record.json",
+        "sha256": "d5db76e94de84635485d8d6fc00189c3ec6f9456a74d5df808ac9ea807812b79"
+      },
+      "candidate_stdout_sha256": "450878f56f116715b0e3f09fdf6a941a8d8b9f8946deada65eb0d6fd29855941",
+      "candidate_stderr_sha256": "15918092e07e9db6e9badd8f1184cba121784d2710edf1d0633c9ed1b46043ec",
+      "scope": "selected runtime arity/type and visible checkpoints; no hidden post-error state"
+    },
+    "ARGBOUND245_string_numeric": {
+      "requirement_scope": "REQ0414",
+      "source_line": [
+        9,
+        "ADDCOPYCHARA \"0\""
+      ],
+      "native_and_current_rows": [
+        "BEGIN245 string_numeric",
+        "BEFORE245 N=1 R=701"
+      ],
+      "native_diagnostic": "ADDCOPYCHARA命令:第1引数の型が正しくありません",
+      "old_diagnostic": {
+        "body": "式の結果が数値ではありません",
+        "code": "E_TYPE",
+        "line": 9
+      },
+      "archive_record": {
+        "path": "evidence/legacy11-20261117/cases/ARGBOUND245_string_numeric/record.json",
+        "sha256": "47b1884225f5e2c71af590a237fb8b6d4ccb59f4f781a3fe1724231488ce367c"
+      },
+      "candidate_stdout_sha256": "447f501741127c69b0f6ac0f92343bd41bf4d8537d5fb36ff575a9c799662a76",
+      "candidate_stderr_sha256": "3e29ea77e17a81ae192aeb5a967e9acd2ac341b3b300a91be56699fc96d93228",
+      "scope": "selected runtime arity/type and visible checkpoints; no hidden post-error state"
+    },
+    "ARGBOUND245_trailing_hole": {
+      "requirement_scope": "REQ0414",
+      "source_line": [
+        9,
+        "ADDCOPYCHARA 0,"
+      ],
+      "native_and_current_rows": [
+        "BEGIN245 trailing_hole",
+        "BEFORE245 N=1 R=701",
+        "AFTER245 N=2 R=701",
+        "FIRST245 F=173 NAME=[SRC245]",
+        "LAST245 F=173 NAME=[SRC245]",
+        "DONE245"
+      ],
+      "native_diagnostic": null,
+      "old_diagnostic": {
+        "body": "Integer required, got NoneType",
+        "code": "E_TYPE",
+        "line": 9
+      },
+      "archive_record": {
+        "path": "evidence/legacy11-20261117/cases/ARGBOUND245_trailing_hole/record.json",
+        "sha256": "ea43f50601db48f74f3dc8e99280f0665aebaa11008aaf8ac26029daf52a520c"
+      },
+      "candidate_stdout_sha256": "717789814e2f3e283f51b2e8cb5f538c3ef9ed5f34f7dc9110b73177a5ad5faa",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "scope": "selected runtime arity/type and visible checkpoints; no hidden post-error state"
+    },
+    "VARSIZE_EXPR_DIM_20261116_D2_PAST": {
+      "requirement_scope": "REQ1429",
+      "source_line": [
+        15,
+        "D:0=VARSIZE(ZZVSNAME(),ZZVSDIM())"
+      ],
+      "native_and_current_rows": [
+        "PRE D2_PAST CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0",
+        "TARGET_BEFORE D2_PAST",
+        "ARG NAME D2_PAST N=1 M=0 O=1",
+        "ARG DIM D2_PAST N=1 M=1 O=12"
+      ],
+      "native_diagnostic": "配列型変数ZZVS2の存在しない次元の長さを取得しようとしました",
+      "old_rows": [
+        "PRE D2_PAST CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0",
+        "TARGET_BEFORE D2_PAST",
+        "ARG NAME D2_PAST N=1 M=0 O=1",
+        "ARG DIM D2_PAST N=1 M=1 O=12"
+      ],
+      "old_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/MAIN.ERB:15: E_INDEX: VARSIZE axis outside rank",
+        "  at @SYSTEM_TITLE ERB/MAIN.ERB:15"
+      ],
+      "archive_record": {
+        "native.log": {
+          "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_D2_PAST/native.log",
+          "sha256": "1dcac5c9bf7551661120199d1d452042cef5edb7f9647617701099e7a967130c",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_D2_PAST/stdout.bin",
+          "sha256": "b7b7fac479e2c56e43f4f490208eb76136843f8d0736ee9419ba8a0b25287282",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_D2_PAST/stderr.bin",
+          "sha256": "cc62ab7e97c8225954b408ee216f65e96989d5c3127e21f3f67d28db4a7c0cc0",
+          "encoding": "cp932"
+        }
+      },
+      "candidate_stdout_sha256": "262bf97dc7c95b243209fbec31b60c9b159955471c6c333c9858585d18b3eb97",
+      "candidate_stderr_sha256": "a930b592391aaa4538c2e3581c8a10c9710a276efcf7a9c52728228859851ac5",
+      "scope": "selected expression helper order and stop; fatal final state unobserved"
+    },
+    "VARSIZE_EXPR_DIM_20261116_D3_PAST": {
+      "requirement_scope": "REQ1429",
+      "source_line": [
+        15,
+        "D:0=VARSIZE(ZZVSNAME(),ZZVSDIM())"
+      ],
+      "native_and_current_rows": [
+        "PRE D3_PAST CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0",
+        "TARGET_BEFORE D3_PAST",
+        "ARG NAME D3_PAST N=1 M=0 O=1",
+        "ARG DIM D3_PAST N=1 M=1 O=12"
+      ],
+      "native_diagnostic": "配列型変数ZZVS3の存在しない次元の長さを取得しようとしました",
+      "old_rows": [
+        "PRE D3_PAST CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0",
+        "TARGET_BEFORE D3_PAST",
+        "ARG NAME D3_PAST N=1 M=0 O=1",
+        "ARG DIM D3_PAST N=1 M=1 O=12"
+      ],
+      "old_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/MAIN.ERB:15: E_INDEX: VARSIZE axis outside rank",
+        "  at @SYSTEM_TITLE ERB/MAIN.ERB:15"
+      ],
+      "archive_record": {
+        "native.log": {
+          "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_D3_PAST/native.log",
+          "sha256": "158a6de84487e16e8d7578d44b74fd2f5c9609026a5cf701fa934681f4109881",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_D3_PAST/stdout.bin",
+          "sha256": "724e07d87c0753c38080bff07cafaf7f2b9974d9367b047472c1109c19e6a3d4",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_D3_PAST/stderr.bin",
+          "sha256": "cc62ab7e97c8225954b408ee216f65e96989d5c3127e21f3f67d28db4a7c0cc0",
+          "encoding": "cp932"
+        }
+      },
+      "candidate_stdout_sha256": "29bb64860778a57f74db92e31a485496bff1f2339774b81817a0b1470a1d4afe",
+      "candidate_stderr_sha256": "2d6bcc9b647a03b54662184313357b6af7516393a50d284da95643dce82c722d",
+      "scope": "selected expression helper order and stop; fatal final state unobserved"
+    },
+    "VARSIZE_EXPR_DIM_20261116_D2_NEG": {
+      "requirement_scope": "REQ1429",
+      "source_line": [
+        15,
+        "D:0=VARSIZE(ZZVSNAME(),ZZVSDIM())"
+      ],
+      "native_and_current_rows": [
+        "PRE D2_NEG CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0",
+        "TARGET_BEFORE D2_NEG",
+        "ARG NAME D2_NEG N=1 M=0 O=1",
+        "ARG DIM D2_NEG N=1 M=1 O=12"
+      ],
+      "native_diagnostic": "System.IndexOutOfRangeException:インデックスが配列の境界外です。",
+      "old_rows": [
+        "PRE D2_NEG CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0",
+        "TARGET_BEFORE D2_NEG",
+        "ARG NAME D2_NEG N=1 M=0 O=1",
+        "ARG DIM D2_NEG N=1 M=1 O=12"
+      ],
+      "old_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/MAIN.ERB:15: E_INDEX: VARSIZE axis outside rank",
+        "  at @SYSTEM_TITLE ERB/MAIN.ERB:15"
+      ],
+      "archive_record": {
+        "native.log": {
+          "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_D2_NEG/native.log",
+          "sha256": "3fe1e9eb4660398af85ada39d6fe1afdd8929761794a8d92ccc19dc1837fed8a",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_D2_NEG/stdout.bin",
+          "sha256": "6ac9060dff0abab4b5c3d32acf439e5183d35c510cab909615909321bf15b036",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_D2_NEG/stderr.bin",
+          "sha256": "cc62ab7e97c8225954b408ee216f65e96989d5c3127e21f3f67d28db4a7c0cc0",
+          "encoding": "cp932"
+        }
+      },
+      "candidate_stdout_sha256": "a560880d0099e79f572e87a1b946e86d5bfce428cd284afd7d87a14c60db8380",
+      "candidate_stderr_sha256": "fe5a99e47d35d93abe15d5d28fd6a28b3375343154ace1738c5b5f0218515fba",
+      "scope": "selected expression helper order and stop; fatal final state unobserved"
+    },
+    "VARSIZE_EXPR_DIM_20261116_D3_NEG": {
+      "requirement_scope": "REQ1429",
+      "source_line": [
+        15,
+        "D:0=VARSIZE(ZZVSNAME(),ZZVSDIM())"
+      ],
+      "native_and_current_rows": [
+        "PRE D3_NEG CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0",
+        "TARGET_BEFORE D3_NEG",
+        "ARG NAME D3_NEG N=1 M=0 O=1",
+        "ARG DIM D3_NEG N=1 M=1 O=12"
+      ],
+      "native_diagnostic": "System.IndexOutOfRangeException:インデックスが配列の境界外です。",
+      "old_rows": [
+        "PRE D3_NEG CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0",
+        "TARGET_BEFORE D3_NEG",
+        "ARG NAME D3_NEG N=1 M=0 O=1",
+        "ARG DIM D3_NEG N=1 M=1 O=12"
+      ],
+      "old_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/MAIN.ERB:15: E_INDEX: VARSIZE axis outside rank",
+        "  at @SYSTEM_TITLE ERB/MAIN.ERB:15"
+      ],
+      "archive_record": {
+        "native.log": {
+          "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_D3_NEG/native.log",
+          "sha256": "c9c2a88226cc6e24305ca42398809d2e344eea397e494ccc985e05ebd4d00969",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_D3_NEG/stdout.bin",
+          "sha256": "f7b3a70426f2c96bea981f64abf7d304603ed6468522df18d575d43e4d0a7813",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_D3_NEG/stderr.bin",
+          "sha256": "cc62ab7e97c8225954b408ee216f65e96989d5c3127e21f3f67d28db4a7c0cc0",
+          "encoding": "cp932"
+        }
+      },
+      "candidate_stdout_sha256": "5683893b6040e7adff3e859dfa95491b2ddd270f46eafe3e2fe1af8a7630a2a5",
+      "candidate_stderr_sha256": "fe5a99e47d35d93abe15d5d28fd6a28b3375343154ace1738c5b5f0218515fba",
+      "scope": "selected expression helper order and stop; fatal final state unobserved"
+    },
+    "VARSIZE_EXPR_DIM_20261116_UNKNOWN_NAME": {
+      "requirement_scope": "REQ1428",
+      "source_line": [
+        15,
+        "D:0=VARSIZE(ZZVSNAME(),ZZVSDIM())"
+      ],
+      "native_and_current_rows": [
+        "PRE UNKNOWN_NAME CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0",
+        "TARGET_BEFORE UNKNOWN_NAME",
+        "ARG NAME UNKNOWN_NAME N=1 M=0 O=1",
+        "ARG NAME UNKNOWN_NAME N=2 M=0 O=11"
+      ],
+      "native_diagnostic": "VARSIZEの1番目の引数(\"ZZVS_MISSING_2\")が変数名ではありません",
+      "old_rows": [
+        "PRE UNKNOWN_NAME CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0",
+        "TARGET_BEFORE UNKNOWN_NAME",
+        "ARG NAME UNKNOWN_NAME N=1 M=0 O=1",
+        "ARG DIM UNKNOWN_NAME N=1 M=1 O=12"
+      ],
+      "old_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/MAIN.ERB:15: E_VARIABLE: Unknown variable ZZVS_MISSING_1",
+        "  at @SYSTEM_TITLE ERB/MAIN.ERB:15"
+      ],
+      "archive_record": {
+        "native.log": {
+          "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_UNKNOWN_NAME/native.log",
+          "sha256": "4a61ce9693e98e705f8fa7f0b9aa9c92636f2a72c952ec0fb5783523452d9785",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_UNKNOWN_NAME/stdout.bin",
+          "sha256": "b6f6ea0fc3b7adf521a5302e2ea0610a04ee64bde0a2cdf887bcdd55cc4cc580",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_UNKNOWN_NAME/stderr.bin",
+          "sha256": "fb60583bfd9c267db5461e2354a52aef6e77bab04ff6c04e47581fee935b1e99",
+          "encoding": "cp932"
+        }
+      },
+      "candidate_stdout_sha256": "61a24927b5a6604b98d98bf89b5abf8558180576d95681cc3aa1327c3c8af527",
+      "candidate_stderr_sha256": "1c8623505495e625108b0b14b01f00b3cd390504f12864a9b3f06b3cc043446b",
+      "scope": "selected expression helper order and stop; fatal final state unobserved"
+    }
+  },
+  "controls": {
+    "VARSIZE_EXPR_DIM_20261116_D3_DIM1": {
+      "requirement_scope": "REQ1429",
+      "source_line": [
+        15,
+        "D:0=VARSIZE(ZZVSNAME(),ZZVSDIM())"
+      ],
+      "native_and_current_rows": [
+        "PRE D3_DIM1 CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0",
+        "TARGET_BEFORE D3_DIM1",
+        "ARG NAME D3_DIM1 N=1 M=0 O=1",
+        "ARG DIM D3_DIM1 N=1 M=1 O=12",
+        "TARGET_AFTER D3_DIM1",
+        "STATE D3_DIM1 V=3 GUARD=881116 R=761116 R1=861116 S=[VS_RESULT_STRING] N=1 M=1 O=12 CELL2=232 CELL3=234",
+        "FOLLOW D3_DIM1"
+      ],
+      "native_diagnostic": null,
+      "old_rows": [
+        "PRE D3_DIM1 CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0",
+        "TARGET_BEFORE D3_DIM1",
+        "ARG NAME D3_DIM1 N=1 M=0 O=1",
+        "ARG DIM D3_DIM1 N=1 M=1 O=12",
+        "TARGET_AFTER D3_DIM1",
+        "STATE D3_DIM1 V=3 GUARD=881116 R=761116 R1=861116 S=[VS_RESULT_STRING] N=1 M=1 O=12 CELL2=232 CELL3=234",
+        "FOLLOW D3_DIM1"
+      ],
+      "old_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+      ],
+      "archive_record": {
+        "native.log": {
+          "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_D3_DIM1/native.log",
+          "sha256": "eaae8daea8393965a2b64673482280feafad8967960dc03a3b025051d3458dcc",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_D3_DIM1/stdout.bin",
+          "sha256": "6a7c8474fb6ff5dbf5ab723c658a70c421df3e9cb6311196c44dd39f2b2ad8a6",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/varsize-dimensions-historical/VARSIZE_EXPR_DIM_20261116_D3_DIM1/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "cp932"
+        }
+      },
+      "candidate_stdout_sha256": "ee26d6e08292e4f493d7cfc12bb2e80c5e4255918bc0b89bedc8686653d9334f",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "scope": "selected dimension and independent RESULT/RESULTS values"
+    }
+  }
+}

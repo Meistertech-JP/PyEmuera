@@ -1,0 +1,19 @@
+﻿@SYSTEM_TITLE
+A=0
+B=0
+C=701
+E=0
+F=0
+ZZREVD:0=6
+ZZREVD:1=99
+LOCALS '= "ab"
+ZZREVS '= "ab"
+PRINTL C272 mixed-or-uncalled BEFORE
+OUTPUTLOG
+PRINTFORML C272 mixed-or-uncalled AFTER C={C}
+PRINTFORML C272 mixed-or-uncalled COUNTS A={A} B={B}
+PRINTL C272 mixed-or-uncalled DONE
+OUTPUTLOG
+QUIT
+@ZZREVIEW_UNCALLED
+C=1||"x"

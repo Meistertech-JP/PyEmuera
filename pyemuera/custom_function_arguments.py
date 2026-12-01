@@ -20,16 +20,21 @@ BASE_FIXED = {
     'GETEXPLV': ('Int64', 'Int64'),
     'GETPALAMLV': ('Int64', 'Int64'),
 }
+COLOR_MATRIX_POSITION = {'GDRAWG': 10, 'GDRAWSPRITE': 6}
+BUTTON_SPRITE_TYPES = ('Int64', 'string', 'string', 'Int64', 'Int64', 'Int64', 'string')
 SUPPORTED = (
     CSV_NUMERIC
+    | frozenset(COLOR_MATRIX_POSITION)
     | CSV_SCALAR
     | MATCH
     | RANGE
     | frozenset(BASE_FIXED)
     | {
         'ARRAYMSORT',
+        'CBGSETBUTTONSPRITE',
         'GETNUM',
         'SAVETEXT',
+        'SPRITECREATE',
         'STRFIND',
         'STRFINDU',
         'MESSKIP',
@@ -66,9 +71,31 @@ def check_count(name, nodes):
     if name not in SUPPORTED:
         return
     n = len(nodes)
+    if name == 'CBGSETBUTTONSPRITE':
+        if n < 6:
+            fail(name, ':少なくとも6個の引数が必要です')
+        if n > 7:
+            fail(name, ':引数の数が多すぎます')
+        return
+    if name in COLOR_MATRIX_POSITION:
+        minimum = 10 if name == 'GDRAWG' else 2
+        maximum = COLOR_MATRIX_POSITION[name] + 1
+        if n < minimum:
+            fail(name, f':少なくとも{minimum}個の引数が必要です')
+        if n > maximum:
+            fail(name, ':引数の数が多すぎます')
+        if name == 'GDRAWSPRITE' and n not in (2, 4, 6, 7):
+            fail(name, ':引数の数が間違っています')
+        return
     if name in BASE_FIXED:
         if n != 2:
             fail(name, ':引数の数が間違っています')
+        return
+    if name == 'SPRITECREATE':
+        if n < 2:
+            fail(name, ':少なくとも2個の引数が必要です')
+        if n > 6:
+            fail(name, ':引数の数が多すぎます')
         return
     if name == 'GETNUM':
         if n != 2:
@@ -130,6 +157,44 @@ def _descriptor(context, node):
 
 def validate(name, actuals, nodes, context=None):
     if name not in SUPPORTED:
+        return
+    if name == 'CBGSETBUTTONSPRITE':
+        for i, expected in enumerate(BUTTON_SPRITE_TYPES[:len(nodes)]):
+            _required(name, nodes, i, True)
+            _type(name, actuals, i, expected, f':第{i + 1}引数の型が間違っています')
+        return
+    if name in COLOR_MATRIX_POSITION:
+        matrix = COLOR_MATRIX_POSITION[name]
+        for i in range(min(matrix, len(nodes))):
+            _required(name, nodes, i, True)
+            expected = 'string' if name == 'GDRAWSPRITE' and i == 1 else 'Int64'
+            _type(name, actuals, i, expected, f':第{i + 1}引数の型が間違っています')
+        if len(nodes) > matrix:
+            node = nodes[matrix]
+            if name == 'GDRAWSPRITE':
+                _required(name, nodes, matrix, True)
+            descriptor = _descriptor(context, node)
+            if (
+                node[0] != 'var'
+                or actuals[matrix] == 'string'
+                or (context is not None and len(getattr(descriptor, 'dims', ())) not in (2, 3))
+            ):
+                fail(
+                    name,
+                    ':ColorMatrixに5x5以上の二次元数値型配列変数でない引数が指定されました',
+                    'E_REFERENCE',
+                )
+        return
+    if name == 'SPRITECREATE':
+        _required(name, nodes, 0, True)
+        _required(name, nodes, 1, True)
+        _type(name, actuals, 0, 'string', ':第1引数の型が間違っています')
+        _type(name, actuals, 1, 'Int64', ':第2引数の型が間違っています')
+        if len(nodes) not in (2, 6):
+            fail(name, ':引数の数が間違っています')
+        for i in range(2, len(nodes)):
+            _required(name, nodes, i, True)
+            _type(name, actuals, i, 'Int64', f':第{i + 1}引数の型が間違っています')
         return
     if name in BASE_FIXED:
         for i, expected in enumerate(BASE_FIXED[name]):

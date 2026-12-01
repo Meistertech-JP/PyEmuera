@@ -1,0 +1,419 @@
+{
+  "survey_case_audit_sha256": "dff0dcefafe5460293115efb60832c1135a5fd0fdfce7d10a6f3fea15970b34e",
+  "scenario_register_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+  "cases": {
+    "GRAPHICS233_gfillrectangle-expr-missing": {
+      "condition": "gfillrectangle-expr-missing",
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/9cfa717051385a8e56e816835ae507f4b1f0f8154d5f1eb0243d2bb12ec7cdcf.bin",
+        "sha256": "9cfa717051385a8e56e816835ae507f4b1f0f8154d5f1eb0243d2bb12ec7cdcf",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:gfillrectangle-expr-missing"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/27626472d4639f46c183263ea26c96235f09a01b23de30be5fe2111913807f26.bin",
+        "sha256": "27626472d4639f46c183263ea26c96235f09a01b23de30be5fe2111913807f26",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:gfillrectangle-expr-missing"
+      },
+      "native_observation": "OBS_MISSING=0|701|\"sentinel233\"|1",
+      "statement_at_line_9": "LOCAL = GFILLRECTANGLE(MARK(1,233),MARK(2,-1),MARK(3,0),MARK(4,0),MARK(5,-1))"
+    },
+    "GRAPHICS233_gfillrectangle-method-missing": {
+      "condition": "gfillrectangle-method-missing",
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/cfc8da7f2ec23ae92ec34ec11598f2f697a53e6b7a533cbff6f80b5d8f81d36b.bin",
+        "sha256": "cfc8da7f2ec23ae92ec34ec11598f2f697a53e6b7a533cbff6f80b5d8f81d36b",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:gfillrectangle-method-missing"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/4aca510364f970bc7a1963159296ddd86629849761cdf3fcbb44f4ed6a9191f8.bin",
+        "sha256": "4aca510364f970bc7a1963159296ddd86629849761cdf3fcbb44f4ed6a9191f8",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:gfillrectangle-method-missing"
+      },
+      "native_observation": "OBS_MISSING=0|0|\"sentinel233\"|1",
+      "statement_at_line_9": "GFILLRECTANGLE MARK(1,233),MARK(2,-1),MARK(3,0),MARK(4,0),MARK(5,-1)"
+    },
+    "GRAPHICS233_gsetbrush-expr-missing": {
+      "condition": "gsetbrush-expr-missing",
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/f1a5f56ddf53ffcc8480322ca9716904803a6d932b9723b065b5a33024b36778.bin",
+        "sha256": "f1a5f56ddf53ffcc8480322ca9716904803a6d932b9723b065b5a33024b36778",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:gsetbrush-expr-missing"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/2bcfb5ca6df597bd10909bb7e96f0904d9908bf37809300f6a9c70edfa6bcc10.bin",
+        "sha256": "2bcfb5ca6df597bd10909bb7e96f0904d9908bf37809300f6a9c70edfa6bcc10",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:gsetbrush-expr-missing"
+      },
+      "native_observation": "OBS_MISSING=0|701|\"sentinel233\"|1",
+      "statement_at_line_9": "LOCAL = GSETBRUSH(MARK(1,233),MARK(2,-1))"
+    },
+    "GRAPHICS233_gsetbrush-method-missing": {
+      "condition": "gsetbrush-method-missing",
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/3db05c1f547e2a0e3834e0ed1dc6d1ed8e55dfa6106744f2e422494074d1dcfe.bin",
+        "sha256": "3db05c1f547e2a0e3834e0ed1dc6d1ed8e55dfa6106744f2e422494074d1dcfe",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:gsetbrush-method-missing"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/fa7e96cc14579ce58eac1cf6202638681e26ae988d90a8468efaf69d07f176d0.bin",
+        "sha256": "fa7e96cc14579ce58eac1cf6202638681e26ae988d90a8468efaf69d07f176d0",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:gsetbrush-method-missing"
+      },
+      "native_observation": "OBS_MISSING=0|0|\"sentinel233\"|1",
+      "statement_at_line_9": "GSETBRUSH MARK(1,233),MARK(2,-1)"
+    },
+    "GRAPHICS233_gsetfont-expr-missing": {
+      "condition": "gsetfont-expr-missing",
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/c1d996a277053109c24dfb19003e0650055083444a9ffd75fecb5bb83e7cf7db.bin",
+        "sha256": "c1d996a277053109c24dfb19003e0650055083444a9ffd75fecb5bb83e7cf7db",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:gsetfont-expr-missing"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/1507699e36ce98c7ca4a6ded8028117adec464253e0d737ad86e808b1ac53bfc.bin",
+        "sha256": "1507699e36ce98c7ca4a6ded8028117adec464253e0d737ad86e808b1ac53bfc",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:gsetfont-expr-missing"
+      },
+      "native_observation": "OBS_MISSING=0|701|\"sentinel233\"|1",
+      "statement_at_line_9": "LOCAL = GSETFONT(MARK(1,233),\"Arial\",MARK(2,-1))"
+    },
+    "GRAPHICS233_gsetfont-method-missing": {
+      "condition": "gsetfont-method-missing",
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/fe4b18731ea7faf369ceea423a9d936a0da31d0de12901d1e4737669f57e74f6.bin",
+        "sha256": "fe4b18731ea7faf369ceea423a9d936a0da31d0de12901d1e4737669f57e74f6",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:gsetfont-method-missing"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/f8ab7ea80cbcee173ef7c414561ece8c06ab0bfd4b6e49427ae8e6819718c81e.bin",
+        "sha256": "f8ab7ea80cbcee173ef7c414561ece8c06ab0bfd4b6e49427ae8e6819718c81e",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:gsetfont-method-missing"
+      },
+      "native_observation": "OBS_MISSING=0|0|\"sentinel233\"|1",
+      "statement_at_line_9": "GSETFONT MARK(1,233),\"Arial\",MARK(2,-1)"
+    },
+    "GRAPHICS233_gsetpen-expr-missing": {
+      "condition": "gsetpen-expr-missing",
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/f696d97d222c87323acee0a0c8364fc023224aed8b1e97116d0cd9b689517864.bin",
+        "sha256": "f696d97d222c87323acee0a0c8364fc023224aed8b1e97116d0cd9b689517864",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:gsetpen-expr-missing"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/8b9516cd0e85e0b42e260a1b5c31219719ff4b6c7c9e3a0cc4cb2865527f95bf.bin",
+        "sha256": "8b9516cd0e85e0b42e260a1b5c31219719ff4b6c7c9e3a0cc4cb2865527f95bf",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:gsetpen-expr-missing"
+      },
+      "native_observation": "OBS_MISSING=0|701|\"sentinel233\"|1",
+      "statement_at_line_9": "LOCAL = GSETPEN(MARK(1,233),MARK(2,-1))"
+    },
+    "GRAPHICS233_gsetpen-method-missing": {
+      "condition": "gsetpen-method-missing",
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/0078c6ada657ca102327104f728361a728c62a8a8f421cfe8f6f8614898dddc1.bin",
+        "sha256": "0078c6ada657ca102327104f728361a728c62a8a8f421cfe8f6f8614898dddc1",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:gsetpen-method-missing"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/431e32cc84c3993540a84ffcabc764c7d8e2e1e658abc4db8a68b6aedc956b5b.bin",
+        "sha256": "431e32cc84c3993540a84ffcabc764c7d8e2e1e658abc4db8a68b6aedc956b5b",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:gsetpen-method-missing"
+      },
+      "native_observation": "OBS_MISSING=0|0|\"sentinel233\"|1",
+      "statement_at_line_9": "GSETPEN MARK(1,233),MARK(2,-1)"
+    }
+  },
+  "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "scope": "ReadGraphics first-argument observation; the Native host reports a missing destination and the CLI refuses at the graphics lookup boundary.",
+  "source_contract": {
+    "archive_sha256": "fd0dd5b83ab3f929e69de0b9af739fa9bf785b6f510b30d11aaf44db35af182a",
+    "member": "Emuera1824+v24/src1824+v24/src1824/Emuera/GameData/Function/Creator.Method.cs",
+    "member_sha256": "e4efac8f8a81734e9cc75f893008dd8d5120e44e3391c44c075a582c0661cf08",
+    "snippets": {
+      "ReadGraphics": {
+        "start_line": 2930,
+        "end_line": 2938,
+        "sha256": "9d63bbf2160a8b41110044b460b465aed8bff8fd77e6f987ac32db893d50f050"
+      },
+      "GraphicsSetBrushMethod": {
+        "start_line": 3128,
+        "end_line": 3146,
+        "sha256": "cd0d2a5c515605f756fa5a46e4d39edf327c5d48826f70b3aeeeb68d77acfa84"
+      },
+      "GraphicsSetFontMethod": {
+        "start_line": 3148,
+        "end_line": 3177,
+        "sha256": "e047588170bb121e5588d1bfb5e8c96a435ecb1430dd30d4ce35b1a8f2d667ef"
+      },
+      "GraphicsSetPenMethod": {
+        "start_line": 3180,
+        "end_line": 3200,
+        "sha256": "933c39861a1baca2f5a82345b37118a29f8f9cf7bc50ca01b628e2f995169b13"
+      },
+      "GraphicsFillRectangleMethod": {
+        "start_line": 3520,
+        "end_line": 3540,
+        "sha256": "b2d4d6916fa522a7e2da977596254c0ec1f74bd70f115076c3522ce146cc3b2d"
+      }
+    }
+  },
+  "pinned_cli_comparison_sha256": "2dcb2ce921e27ff57ba53030d4c6866f1a8b0fd01af0d02b47f47b0decee97db",
+  "pinned_cli_comparison": {
+    "engines": {
+      "public_3_0_0": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+      "timer_candidate": "84f88006eab9c42684a1fdc6b124efac35f7cdfffbae60c560b5a7e1c0b47edc",
+      "current_candidate": "3b2443494bac3be7be44276fdc3aea4fbf3e632cc366453637223b28ab37b865"
+    },
+    "spec_fingerprint": "3496f87e128dd58bd5c8a260e1de945d05766e69d9e18127bc5fde12112fdafe",
+    "cases": {
+      "GRAPHICS233_gfillrectangle-expr-missing": {
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "90213bc4d5278bd7877615f0036f4f1f16922fcbca6f86b2a770583c228a9d05",
+          "stderr_sha256": "c685a9c68a4a4af7ab3d8390d40740e4f7bcbb473a0774ea4b710628d27e6369",
+          "reached_before": true,
+          "reached_host_continuation": false
+        },
+        "timer_candidate": {
+          "returncode": 1,
+          "stdout_sha256": "90213bc4d5278bd7877615f0036f4f1f16922fcbca6f86b2a770583c228a9d05",
+          "stderr_sha256": "c685a9c68a4a4af7ab3d8390d40740e4f7bcbb473a0774ea4b710628d27e6369",
+          "reached_before": true,
+          "reached_host_continuation": false
+        },
+        "current_candidate": {
+          "returncode": 1,
+          "stdout_sha256": "90213bc4d5278bd7877615f0036f4f1f16922fcbca6f86b2a770583c228a9d05",
+          "stderr_sha256": "f3847e74db404abf5c890c2d63db90a78ca7ba10e3190333d109ff697bc31733",
+          "reached_before": true,
+          "reached_host_continuation": false
+        }
+      },
+      "GRAPHICS233_gfillrectangle-method-missing": {
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "0aceb108919ae30f11db703fb03e2dfaf6340884829bc3c50c91b5f0e761e567",
+          "stderr_sha256": "614ab45182b1e471ac8276d3ecc6661a2db875f701d4cee000a444a1061e4188",
+          "reached_before": false,
+          "reached_host_continuation": false
+        },
+        "timer_candidate": {
+          "returncode": 1,
+          "stdout_sha256": "0aceb108919ae30f11db703fb03e2dfaf6340884829bc3c50c91b5f0e761e567",
+          "stderr_sha256": "614ab45182b1e471ac8276d3ecc6661a2db875f701d4cee000a444a1061e4188",
+          "reached_before": false,
+          "reached_host_continuation": false
+        },
+        "current_candidate": {
+          "returncode": 1,
+          "stdout_sha256": "b6f522cdb3183fedbbd18b132b78813ea52540796b2d9496a8ca2efa13170174",
+          "stderr_sha256": "f3847e74db404abf5c890c2d63db90a78ca7ba10e3190333d109ff697bc31733",
+          "reached_before": true,
+          "reached_host_continuation": false
+        }
+      },
+      "GRAPHICS233_gsetbrush-expr-missing": {
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "708011e17ee07a3d4b663fb5fa16c177ca496328ea0f537fea940db965bd6b4d",
+          "stderr_sha256": "3755140f10660e1209e58ba3ff7a82df4faa1aa6c8a3a457c843b1b821e476dd",
+          "reached_before": true,
+          "reached_host_continuation": false
+        },
+        "timer_candidate": {
+          "returncode": 1,
+          "stdout_sha256": "708011e17ee07a3d4b663fb5fa16c177ca496328ea0f537fea940db965bd6b4d",
+          "stderr_sha256": "3755140f10660e1209e58ba3ff7a82df4faa1aa6c8a3a457c843b1b821e476dd",
+          "reached_before": true,
+          "reached_host_continuation": false
+        },
+        "current_candidate": {
+          "returncode": 1,
+          "stdout_sha256": "708011e17ee07a3d4b663fb5fa16c177ca496328ea0f537fea940db965bd6b4d",
+          "stderr_sha256": "db07ae92fe8f7d3003e738dae8429dfe576d5f8c137f9d2abc2c0b0399b2576a",
+          "reached_before": true,
+          "reached_host_continuation": false
+        }
+      },
+      "GRAPHICS233_gsetbrush-method-missing": {
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "6c69f5bfe60a12ed2a319c4d0d11c7b6b3fd973b14b2713157df16bc613c9fee",
+          "stderr_sha256": "614ab45182b1e471ac8276d3ecc6661a2db875f701d4cee000a444a1061e4188",
+          "reached_before": false,
+          "reached_host_continuation": false
+        },
+        "timer_candidate": {
+          "returncode": 1,
+          "stdout_sha256": "6c69f5bfe60a12ed2a319c4d0d11c7b6b3fd973b14b2713157df16bc613c9fee",
+          "stderr_sha256": "614ab45182b1e471ac8276d3ecc6661a2db875f701d4cee000a444a1061e4188",
+          "reached_before": false,
+          "reached_host_continuation": false
+        },
+        "current_candidate": {
+          "returncode": 1,
+          "stdout_sha256": "49eaa1366c2e5333207142b092d770619fe5d9011243e42fe8298e8fe3d71087",
+          "stderr_sha256": "db07ae92fe8f7d3003e738dae8429dfe576d5f8c137f9d2abc2c0b0399b2576a",
+          "reached_before": true,
+          "reached_host_continuation": false
+        }
+      },
+      "GRAPHICS233_gsetfont-expr-missing": {
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "c442f06ef92723b833194eb077737ae6afcda736f0ac09a6468d6221ce5352fb",
+          "stderr_sha256": "996219a62bf3e736968655deea1699802d35c066e400d6c4f295c5c33ab27359",
+          "reached_before": true,
+          "reached_host_continuation": false
+        },
+        "timer_candidate": {
+          "returncode": 1,
+          "stdout_sha256": "c442f06ef92723b833194eb077737ae6afcda736f0ac09a6468d6221ce5352fb",
+          "stderr_sha256": "996219a62bf3e736968655deea1699802d35c066e400d6c4f295c5c33ab27359",
+          "reached_before": true,
+          "reached_host_continuation": false
+        },
+        "current_candidate": {
+          "returncode": 1,
+          "stdout_sha256": "c442f06ef92723b833194eb077737ae6afcda736f0ac09a6468d6221ce5352fb",
+          "stderr_sha256": "c98f22e1a0208413d609e727c9d39acb4acb3890585165b2d5ca50a2e75001c6",
+          "reached_before": true,
+          "reached_host_continuation": false
+        }
+      },
+      "GRAPHICS233_gsetfont-method-missing": {
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "c8373ab2cbac585a5bfad078900b5146af91e9c3e043a02b5619ad1dc290609f",
+          "stderr_sha256": "614ab45182b1e471ac8276d3ecc6661a2db875f701d4cee000a444a1061e4188",
+          "reached_before": false,
+          "reached_host_continuation": false
+        },
+        "timer_candidate": {
+          "returncode": 1,
+          "stdout_sha256": "c8373ab2cbac585a5bfad078900b5146af91e9c3e043a02b5619ad1dc290609f",
+          "stderr_sha256": "614ab45182b1e471ac8276d3ecc6661a2db875f701d4cee000a444a1061e4188",
+          "reached_before": false,
+          "reached_host_continuation": false
+        },
+        "current_candidate": {
+          "returncode": 1,
+          "stdout_sha256": "0262e6add380f569983e093c2d0df3bec6106e716270f97dfb4134567d38f5e4",
+          "stderr_sha256": "c98f22e1a0208413d609e727c9d39acb4acb3890585165b2d5ca50a2e75001c6",
+          "reached_before": true,
+          "reached_host_continuation": false
+        }
+      },
+      "GRAPHICS233_gsetpen-expr-missing": {
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "f6481acf8e40338a35f49d8936f298b5bb60064a6884735da9b29935cac4f8df",
+          "stderr_sha256": "a6b5f172ba4893a93c6072651958a4f0878f1e6022ab217d164c2f7dabae9c55",
+          "reached_before": true,
+          "reached_host_continuation": false
+        },
+        "timer_candidate": {
+          "returncode": 1,
+          "stdout_sha256": "f6481acf8e40338a35f49d8936f298b5bb60064a6884735da9b29935cac4f8df",
+          "stderr_sha256": "d37ee78b8d5e3ef8baf535045d8ede5af44eece555c925e11890bbaee8266e29",
+          "reached_before": true,
+          "reached_host_continuation": false
+        },
+        "current_candidate": {
+          "returncode": 1,
+          "stdout_sha256": "f6481acf8e40338a35f49d8936f298b5bb60064a6884735da9b29935cac4f8df",
+          "stderr_sha256": "d37ee78b8d5e3ef8baf535045d8ede5af44eece555c925e11890bbaee8266e29",
+          "reached_before": true,
+          "reached_host_continuation": false
+        }
+      },
+      "GRAPHICS233_gsetpen-method-missing": {
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "56bfd277ec5856cdd69a19e8d900415f8e36c70b4417c38224774fceb586dac5",
+          "stderr_sha256": "614ab45182b1e471ac8276d3ecc6661a2db875f701d4cee000a444a1061e4188",
+          "reached_before": false,
+          "reached_host_continuation": false
+        },
+        "timer_candidate": {
+          "returncode": 1,
+          "stdout_sha256": "b413019a1f9fffcb06599e9881a9c11bdd28a859605408c6ddfae2f6ee0e2a78",
+          "stderr_sha256": "d37ee78b8d5e3ef8baf535045d8ede5af44eece555c925e11890bbaee8266e29",
+          "reached_before": true,
+          "reached_host_continuation": false
+        },
+        "current_candidate": {
+          "returncode": 1,
+          "stdout_sha256": "b413019a1f9fffcb06599e9881a9c11bdd28a859605408c6ddfae2f6ee0e2a78",
+          "stderr_sha256": "d37ee78b8d5e3ef8baf535045d8ede5af44eece555c925e11890bbaee8266e29",
+          "reached_before": true,
+          "reached_host_continuation": false
+        }
+      }
+    }
+  }
+}

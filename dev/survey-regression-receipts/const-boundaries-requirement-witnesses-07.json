@@ -1,0 +1,338 @@
+{
+  "scope": "Finite declaration guards; diagnostic body and location, not Native warning framing or exit parity.",
+  "survey_sha256": "9a9497c5cff98477e17d068d10e06a97f29f0dd2306650d8bd64b3041c943124",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "fixture_manifest_sha256": "895b29a939b369993071a7b9c4e73768e2f6e4c71f18bbadc70b1b3fa83bcbed",
+  "historical_cli_exit_counts": {
+    "1": 6,
+    "0": 1
+  },
+  "cases": {
+    "MODIFIER_CONST_DYNAMIC_SHARED_20261115": {
+      "requirement_scopes": [
+        "REQ3335",
+        "REQ3343"
+      ],
+      "diagnostic_location": {
+        "file": "MODIFIER.ERB",
+        "line": 8
+      },
+      "declaration": "#DIM DYNAMIC CONST AUD_VALUE = 7",
+      "native_diagnostic": {
+        "presentation": "warning level 2",
+        "message": "CONSTとDYNAMICキーワードは同時に指定できません"
+      },
+      "candidate_diagnostic": "ERB/MODIFIER.ERB:8: E_DECLARATION: CONSTとDYNAMICキーワードは同時に指定できません",
+      "candidate_pre_diagnostic_stdout": [
+        "Now Loading..."
+      ],
+      "historical_3_0_0_exit": 1,
+      "historical_3_0_0_streams": {
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERB:8: E_DECLARATION: Invalid CONST flags"
+        ]
+      },
+      "history": {
+        "native.log": {
+          "path": "evidence/const-original-historical/MODIFIER_CONST_DYNAMIC_SHARED_20261115/native.log",
+          "sha256": "c362605ca2594a43b0c584e30e9a3d9e090bacaf84ef07f4a1a153cc06425ca0",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/const-original-historical/MODIFIER_CONST_DYNAMIC_SHARED_20261115/stdout.bin",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/const-original-historical/MODIFIER_CONST_DYNAMIC_SHARED_20261115/stderr.bin",
+          "sha256": "4952adb03cc34bb825609befb721169b7db5a47e169c8ba49bb5af8d24a41be7",
+          "encoding": "cp932"
+        }
+      },
+      "candidate_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "candidate_stderr_sha256": "46e769d68aedbb7ae8142a717d8d6aef46b410e9f69efc716fb046a5a9fe4713"
+    },
+    "MODIFIER_CONST_GLOBAL_20261115": {
+      "requirement_scopes": [
+        "REQ3335"
+      ],
+      "diagnostic_location": {
+        "file": "MODIFIER.ERH",
+        "line": 1
+      },
+      "declaration": "#DIM GLOBAL CONST AUD_VALUE = 7",
+      "native_diagnostic": {
+        "presentation": "warning level 2",
+        "message": "CONSTとGLOBALキーワードは同時に指定できません"
+      },
+      "candidate_diagnostic": "ERB/MODIFIER.ERH:1: E_DECLARATION: CONSTとGLOBALキーワードは同時に指定できません",
+      "candidate_pre_diagnostic_stdout": [
+        "Now Loading..."
+      ],
+      "historical_3_0_0_exit": 1,
+      "historical_3_0_0_streams": {
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERH:1: E_DECLARATION: Invalid CONST flags"
+        ]
+      },
+      "history": {
+        "native.log": {
+          "path": "evidence/const-original-historical/MODIFIER_CONST_GLOBAL_20261115/native.log",
+          "sha256": "b6afeb4e164931cb28337473563dee42546eada933d1f00a4da48840ee6c7cea",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/const-original-historical/MODIFIER_CONST_GLOBAL_20261115/stdout.bin",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/const-original-historical/MODIFIER_CONST_GLOBAL_20261115/stderr.bin",
+          "sha256": "9e8dd27464fafe9c94447edc60fa124e7993d58e666e761577374101102ea0dc",
+          "encoding": "cp932"
+        }
+      },
+      "candidate_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "candidate_stderr_sha256": "3fdae1d06f2e5aab0c558de611a1e563c1ba2c787f8cd749fdb3dda68f75a008"
+    },
+    "MODIFIER_CONST_INITIALIZER_TYPE_20261115": {
+      "requirement_scopes": [
+        "REQ3335"
+      ],
+      "diagnostic_location": {
+        "file": "MODIFIER.ERB",
+        "line": 8
+      },
+      "declaration": "#DIM CONST AUD_VALUE = \"wrong\"",
+      "native_diagnostic": {
+        "presentation": "warning level 2",
+        "message": "変数の型と初期値の型が一致していません"
+      },
+      "candidate_diagnostic": "ERB/MODIFIER.ERB:8: E_TYPE: 変数の型と初期値の型が一致していません",
+      "candidate_pre_diagnostic_stdout": [
+        "Now Loading..."
+      ],
+      "historical_3_0_0_exit": 1,
+      "historical_3_0_0_streams": {
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERB:8: E_TYPE: Initializer type mismatch"
+        ]
+      },
+      "history": {
+        "native.log": {
+          "path": "evidence/const-original-historical/MODIFIER_CONST_INITIALIZER_TYPE_20261115/native.log",
+          "sha256": "ba8b774286cc94cf56a1143b81d10b9905e531ac090818f545c558e8b2ef2157",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/const-original-historical/MODIFIER_CONST_INITIALIZER_TYPE_20261115/stdout.bin",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/const-original-historical/MODIFIER_CONST_INITIALIZER_TYPE_20261115/stderr.bin",
+          "sha256": "b209b375504d04125e56abe23ce8dc2a0611e00b56e9a1757eed88d980103e6b",
+          "encoding": "cp932"
+        }
+      },
+      "candidate_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "candidate_stderr_sha256": "c4218603abf5c09731bdc0960e80cedce45378781ce5e1cbdc34cf2bae7f9f8b"
+    },
+    "MODIFIER_CONST_MULTIDIMENSIONAL_20261115": {
+      "requirement_scopes": [
+        "REQ3335"
+      ],
+      "diagnostic_location": {
+        "file": "MODIFIER.ERB",
+        "line": 8
+      },
+      "declaration": "#DIM CONST AUD_VALUE, 1, 1 = 7",
+      "native_diagnostic": {
+        "presentation": "warning level 2",
+        "message": "多次元変数には初期値を設定できません"
+      },
+      "candidate_diagnostic": "ERB/MODIFIER.ERB:8: E_DECLARATION: 多次元変数には初期値を設定できません",
+      "candidate_pre_diagnostic_stdout": [
+        "Now Loading..."
+      ],
+      "historical_3_0_0_exit": 1,
+      "historical_3_0_0_streams": {
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERB:8: E_DECLARATION: Initializer does not fit a 1D array"
+        ]
+      },
+      "history": {
+        "native.log": {
+          "path": "evidence/const-original-historical/MODIFIER_CONST_MULTIDIMENSIONAL_20261115/native.log",
+          "sha256": "0ab543934ec4d28462b11432b6820915d0dfd793ac75ddbd9f74dfce60ce9423",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/const-original-historical/MODIFIER_CONST_MULTIDIMENSIONAL_20261115/stdout.bin",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/const-original-historical/MODIFIER_CONST_MULTIDIMENSIONAL_20261115/stderr.bin",
+          "sha256": "484d381e5978bd8e16e65456da8412d176d796ef02f79e0164ecc7be9d28c882",
+          "encoding": "cp932"
+        }
+      },
+      "candidate_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "candidate_stderr_sha256": "b9eefc5a6041a500589c7da28eac96ac3c547b298ceae173874633758efff4a4"
+    },
+    "MODIFIER_CONST_NONCONSTANT_INITIALIZER_20261115": {
+      "requirement_scopes": [
+        "REQ3335"
+      ],
+      "diagnostic_location": {
+        "file": "MODIFIER.ERB",
+        "line": 8
+      },
+      "declaration": "#DIM CONST AUD_VALUE = A:0",
+      "native_diagnostic": {
+        "presentation": "warning level 2",
+        "message": "配列の初期値には定数のみ指定できます"
+      },
+      "candidate_diagnostic": "ERB/MODIFIER.ERB:8: E_DECLARATION: 配列の初期値には定数のみ指定できます",
+      "candidate_pre_diagnostic_stdout": [
+        "Now Loading..."
+      ],
+      "historical_3_0_0_exit": 0,
+      "historical_3_0_0_streams": {
+        "stdout": [
+          "Now Loading...",
+          "AUDIT_BEFORE",
+          "AUDIT_AFTER",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+        ],
+        "stderr": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ]
+      },
+      "history": {
+        "native.log": {
+          "path": "evidence/const-original-historical/MODIFIER_CONST_NONCONSTANT_INITIALIZER_20261115/native.log",
+          "sha256": "69d9e6cbe798acccbc1fac63826de63fd887024d6ceeb1743b917dafef3954a9",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/const-original-historical/MODIFIER_CONST_NONCONSTANT_INITIALIZER_20261115/stdout.bin",
+          "sha256": "cc2d1510740c90ba7fb37b52338dfd028430e4640f56c2a4d1570bb3b48deffc",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/const-original-historical/MODIFIER_CONST_NONCONSTANT_INITIALIZER_20261115/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "cp932"
+        }
+      },
+      "candidate_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "candidate_stderr_sha256": "c72518cf2e2d17980d3994f641682dc0386ab14c6bf34e9113a4f439eb117836"
+    },
+    "MODIFIER_DYNAMIC_CHARADATA_CONTEXT_20261115": {
+      "requirement_scopes": [
+        "REQ3343"
+      ],
+      "diagnostic_location": {
+        "file": "MODIFIER.ERH",
+        "line": 1
+      },
+      "declaration": "#DIM CHARADATA DYNAMIC AUD_VALUE",
+      "native_diagnostic": {
+        "presentation": "warning level 2",
+        "message": "広域変数の宣言にDYNAMICキーワードは指定できません"
+      },
+      "candidate_diagnostic": "ERB/MODIFIER.ERH:1: E_DECLARATION: 広域変数の宣言にDYNAMICキーワードは指定できません",
+      "candidate_pre_diagnostic_stdout": [
+        "Now Loading..."
+      ],
+      "historical_3_0_0_exit": 1,
+      "historical_3_0_0_streams": {
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERH:1: E_UNSUPPORTED: Global DYNAMIC / REF declarations"
+        ]
+      },
+      "history": {
+        "native.log": {
+          "path": "evidence/const-original-historical/MODIFIER_DYNAMIC_CHARADATA_CONTEXT_20261115/native.log",
+          "sha256": "ec400d86b5b7a8b273945a8f7edeb11a5a7dc4a9f81fe4a391c1fb0b47c781e0",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/const-original-historical/MODIFIER_DYNAMIC_CHARADATA_CONTEXT_20261115/stdout.bin",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/const-original-historical/MODIFIER_DYNAMIC_CHARADATA_CONTEXT_20261115/stderr.bin",
+          "sha256": "0b118d278789d05c58e7146077a7a6ebd20d77e72fec527c6ba9706724f4bdd6",
+          "encoding": "cp932"
+        }
+      },
+      "candidate_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "candidate_stderr_sha256": "b07a348c32657413c1aba8016ffe7689d0439a8c68b7e66ce3e23e064e9545d1"
+    },
+    "MODIFIER_DYNAMIC_HEADER_20261115": {
+      "requirement_scopes": [
+        "REQ3343"
+      ],
+      "diagnostic_location": {
+        "file": "MODIFIER.ERH",
+        "line": 1
+      },
+      "declaration": "#DIM DYNAMIC AUD_VALUE",
+      "native_diagnostic": {
+        "presentation": "warning level 2",
+        "message": "広域変数の宣言にDYNAMICキーワードは指定できません"
+      },
+      "candidate_diagnostic": "ERB/MODIFIER.ERH:1: E_DECLARATION: 広域変数の宣言にDYNAMICキーワードは指定できません",
+      "candidate_pre_diagnostic_stdout": [
+        "Now Loading..."
+      ],
+      "historical_3_0_0_exit": 1,
+      "historical_3_0_0_streams": {
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERH:1: E_UNSUPPORTED: Global DYNAMIC / REF declarations"
+        ]
+      },
+      "history": {
+        "native.log": {
+          "path": "evidence/const-original-historical/MODIFIER_DYNAMIC_HEADER_20261115/native.log",
+          "sha256": "ec400d86b5b7a8b273945a8f7edeb11a5a7dc4a9f81fe4a391c1fb0b47c781e0",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/const-original-historical/MODIFIER_DYNAMIC_HEADER_20261115/stdout.bin",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/const-original-historical/MODIFIER_DYNAMIC_HEADER_20261115/stderr.bin",
+          "sha256": "0b118d278789d05c58e7146077a7a6ebd20d77e72fec527c6ba9706724f4bdd6",
+          "encoding": "cp932"
+        }
+      },
+      "candidate_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "candidate_stderr_sha256": "b07a348c32657413c1aba8016ffe7689d0439a8c68b7e66ce3e23e064e9545d1"
+    }
+  }
+}

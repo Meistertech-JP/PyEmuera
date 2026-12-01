@@ -1,0 +1,13 @@
+@SYSTEM_TITLE
+STR:0 '= "abc"
+STR:1 '= ""
+STR:2 '= "‚ "
+STR:3 '= "‚¢"
+A=STR:0 >= STR:1
+B=STR:2 >= STR:3
+C=STR:0 > STR:1
+D=STR:2 < STR:3
+PRINTFORML A={A},B={B},C={C},D={D}
+PRINTL DONE
+INPUT
+QUIT

@@ -1,0 +1,134 @@
+{
+  "pyz_sha256": "5ab5fcca17232d57b74b7eb5ab227af9a0210aec483c084cf4119f7e9c53bc05",
+  "survey_archive_sha256": "c6e72c34392ed21062d847d17dd1c40d50ff5b426cb67796fe5d4d43a6d3cc9f",
+  "source_receipt_sha256": "397da110b4c83c3519117ac05262ada5c8c7150125e17b880258e2c1d8d6620b",
+  "scope": "Each PyEmuera run reports the size of its own classic console. Native Emuera reports its own GUI MainPicBox size. Equal pixel counts across those surfaces were not required.",
+  "desktop_restored": true,
+  "isolation_seconds": 2.599164,
+  "sent_keys": false,
+  "cases": {
+    "clientdim-default": {
+      "client_rect": [
+        0,
+        0,
+        960,
+        480
+      ],
+      "foreground_samples": 0,
+      "window_samples": 21,
+      "outputlog_sha256": "a2695a164b267e42f8a7197c7227ad420e478e05cfe30a92d0fb6e333175346d",
+      "fixture_inputs": {
+        "emuera.config": {
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "sha256": "77ee8a7f05b33e3cc0a80a3781e874776b0638b0add0275b660e968163f9b5e2",
+          "size": 375
+        }
+      },
+      "selected_lines": [
+        "BEFORE_DIMENSIONS RESULT=200002 RESULTS=[\"PRESERVE_SENTINEL\"]",
+        "WIDTH=960",
+        "WIDTH_SENTINELS RESULT=200002 RESULTS=[\"PRESERVE_SENTINEL\"]",
+        "HEIGHT=480",
+        "HEIGHT_SENTINELS RESULT=200002 RESULTS=[\"PRESERVE_SENTINEL\"]",
+        "DONE_DIMENSIONS_SENTINELS"
+      ],
+      "engine_exit_code": 0
+    },
+    "clientdim-classic": {
+      "client_rect": [
+        0,
+        0,
+        960,
+        480
+      ],
+      "foreground_samples": 21,
+      "window_samples": 21,
+      "outputlog_sha256": "a2695a164b267e42f8a7197c7227ad420e478e05cfe30a92d0fb6e333175346d",
+      "fixture_inputs": {
+        "emuera.config": {
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "sha256": "77ee8a7f05b33e3cc0a80a3781e874776b0638b0add0275b660e968163f9b5e2",
+          "size": 375
+        }
+      },
+      "selected_lines": [
+        "BEFORE_DIMENSIONS RESULT=200002 RESULTS=[\"PRESERVE_SENTINEL\"]",
+        "WIDTH=960",
+        "WIDTH_SENTINELS RESULT=200002 RESULTS=[\"PRESERVE_SENTINEL\"]",
+        "HEIGHT=480",
+        "HEIGHT_SENTINELS RESULT=200002 RESULTS=[\"PRESERVE_SENTINEL\"]",
+        "DONE_DIMENSIONS_SENTINELS"
+      ],
+      "engine_exit_code": 0
+    },
+    "host-default": {
+      "client_rect": [
+        0,
+        0,
+        960,
+        480
+      ],
+      "foreground_samples": 0,
+      "window_samples": 26,
+      "outputlog_sha256": "edce6857d6aee6562abc73329a18721059698f508cf2fe9efbf622f83aba63f9",
+      "fixture_inputs": {
+        "emuera.config": {
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "sha256": "293b6b7901a88363e6774399a719e3eebda8d5bbc2070974a0da1d153b923f19",
+          "size": 1010
+        }
+      },
+      "selected_lines": [
+        "ACTIVE243 V=0 A=0 R=701",
+        "KEY243 GETKEY KEY=65 V=0 A=0 R=701",
+        "KEY243 GETKEY KEY=-1 V=0 A=0 R=701",
+        "KEY243 GETKEY KEY=256 V=0 A=0 R=701",
+        "KEY243 GETKEYTRIGGERED KEY=65 V=0 A=0 R=701",
+        "KEY243 GETKEYTRIGGERED KEY=-1 V=0 A=0 R=701",
+        "KEY243 GETKEYTRIGGERED KEY=256 V=0 A=0 R=701",
+        "ACTIVE_END243 V=0 A=0 R=701",
+        "WIDTH243 V=960",
+        "HEIGHT243 V=480",
+        "DONE243"
+      ],
+      "engine_exit_code": 0
+    },
+    "host-classic": {
+      "client_rect": [
+        0,
+        0,
+        960,
+        480
+      ],
+      "foreground_samples": 21,
+      "window_samples": 21,
+      "outputlog_sha256": "f8cf9b99846c637fb8e4d5c22fa4ae8449653b87d69c299ee6391716ba4e5c58",
+      "fixture_inputs": {
+        "emuera.config": {
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "sha256": "1a4afaf0b81a73fa140c34a966af912f160bc9b428d36a0900872aca69294268",
+          "size": 187
+        }
+      },
+      "selected_lines": [
+        "WIDTH247D V=960",
+        "HEIGHT247D V=480",
+        "ACTIVE247D V=1",
+        "DONE247D"
+      ],
+      "engine_exit_code": 0
+    }
+  }
+}

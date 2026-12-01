@@ -1,0 +1,366 @@
+{
+  "cases": {
+    "GRAPHICS234_setanimetimer-expression-direct": {
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/d840a9e2408280e3e2fac3f3badd7c0a20fc64968705186f9ca22f1248ccc5c9.bin",
+        "sha256": "d840a9e2408280e3e2fac3f3badd7c0a20fc64968705186f9ca22f1248ccc5c9",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:setanimetimer-expression-direct"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:setanimetimer-expression-direct"
+      },
+      "native_log": {
+        "path": "evidence/graphics-native-saved-20261117/assets/TIMER/raw/native-01.bin",
+        "sha256": "036cefd38ae3b639862c460dda837636e7e3f0e8914d2df80c590e04a1f9d860",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "statements": [
+        {
+          "line": 9,
+          "source": "B=SETANIMETIMER(QN(0,1))"
+        },
+        {
+          "line": 20,
+          "source": "B=SETANIMETIMER(QN(-2147483648,1))"
+        },
+        {
+          "line": 31,
+          "source": "B=SETANIMETIMER(QN(-1,1))"
+        },
+        {
+          "line": 42,
+          "source": "B=SETANIMETIMER(QN(1,1))"
+        },
+        {
+          "line": 53,
+          "source": "B=SETANIMETIMER(QN(9,1))"
+        },
+        {
+          "line": 64,
+          "source": "B=SETANIMETIMER(QN(10,1))"
+        },
+        {
+          "line": 75,
+          "source": "B=SETANIMETIMER(QN(32767,1))"
+        },
+        {
+          "line": 86,
+          "source": "B=SETANIMETIMER(QN(0,1))"
+        }
+      ],
+      "expected_markers": [
+        "B234 1 disable",
+        "V=1",
+        "R=701",
+        "E=1",
+        "B234 2 -2147483648",
+        "V=1",
+        "R=701",
+        "E=1",
+        "B234 3 -1",
+        "V=1",
+        "R=701",
+        "E=1",
+        "B234 4 1",
+        "V=1",
+        "R=701",
+        "E=1",
+        "B234 5 9",
+        "V=1",
+        "R=701",
+        "E=1",
+        "B234 6 10",
+        "V=1",
+        "R=701",
+        "E=1",
+        "B234 7 32767",
+        "V=1",
+        "R=701",
+        "E=1",
+        "B234 8 0",
+        "V=1",
+        "R=701",
+        "E=1"
+      ],
+      "form": "setanimetimer-expression-direct"
+    },
+    "GRAPHICS234_setanimetimer-method-direct": {
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/39796357b1dd037cb5aba0a3b71e8f4e4c134298606999793e2d34c3fb879be8.bin",
+        "sha256": "39796357b1dd037cb5aba0a3b71e8f4e4c134298606999793e2d34c3fb879be8",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:setanimetimer-method-direct"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:setanimetimer-method-direct"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/94a1b1707fb253b245fa0b9d40dd38baa6dc90ab82a4450403928ebd8df61e61.bin",
+        "sha256": "94a1b1707fb253b245fa0b9d40dd38baa6dc90ab82a4450403928ebd8df61e61",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "statements": [
+        {
+          "line": 9,
+          "source": "SETANIMETIMER QN(0,1)"
+        },
+        {
+          "line": 21,
+          "source": "SETANIMETIMER QN(-2147483648,1)"
+        },
+        {
+          "line": 33,
+          "source": "SETANIMETIMER QN(-1,1)"
+        },
+        {
+          "line": 45,
+          "source": "SETANIMETIMER QN(1,1)"
+        },
+        {
+          "line": 57,
+          "source": "SETANIMETIMER QN(9,1)"
+        },
+        {
+          "line": 69,
+          "source": "SETANIMETIMER QN(10,1)"
+        },
+        {
+          "line": 81,
+          "source": "SETANIMETIMER QN(32767,1)"
+        },
+        {
+          "line": 93,
+          "source": "SETANIMETIMER QN(0,1)"
+        }
+      ],
+      "expected_markers": [
+        "B234 1 disable",
+        "V=1",
+        "R=1",
+        "E=1",
+        "B234 2 -2147483648",
+        "V=1",
+        "R=1",
+        "E=1",
+        "B234 3 -1",
+        "V=1",
+        "R=1",
+        "E=1",
+        "B234 4 1",
+        "V=1",
+        "R=1",
+        "E=1",
+        "B234 5 9",
+        "V=1",
+        "R=1",
+        "E=1",
+        "B234 6 10",
+        "V=1",
+        "R=1",
+        "E=1",
+        "B234 7 32767",
+        "V=1",
+        "R=1",
+        "E=1",
+        "B234 8 0",
+        "V=1",
+        "R=1",
+        "E=1"
+      ],
+      "form": "setanimetimer-method-direct"
+    }
+  },
+  "register_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+  "case_audit_sha256": "dff0dcefafe5460293115efb60832c1135a5fd0fdfce7d10a6f3fea15970b34e",
+  "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "scope": "Two archived routes, each with eight valid timer intervals. Slice the same generated call and helper into independent invocations. The CLI must evaluate the operand and stop before host redraw scheduling.",
+  "artifact_replay": {
+    "candidate_pyz_sha256": "0a139084c40498690ec17914e7092d1e312d6ad2383e2f39f7d1128345add219",
+    "cases": {
+      "GRAPHICS234_setanimetimer-expression-direct": {
+        "original-full": [
+          {
+            "line": 9,
+            "prior_marker": "B234 1 disable",
+            "stdout_sha256": "9a7ea9083819ce39a8e43f4ed648f31a4635ba37394f3069bfba85145398cb24",
+            "stderr_sha256": "7c3ecc42aba5ee7debb6e407bf0c95b57c99526f24c8c1ae4e24d8cc1f7e6a00",
+            "input_sha256": "d840a9e2408280e3e2fac3f3badd7c0a20fc64968705186f9ca22f1248ccc5c9",
+            "returncode": 1,
+            "stopped_at_graphics_boundary": true
+          }
+        ],
+        "isolated": [
+          {
+            "line": 9,
+            "prior_marker": "B234 1 disable",
+            "stdout_sha256": "9c21feef46aecc2ef3a16d5a525559c96aef64a6de7b0d9a0515adc8ea42201b",
+            "stderr_sha256": "80c8ac8beeb9bac4cea587d72fb95d376cf14e9f252f1319514313b57b4ed1e3",
+            "input_sha256": "16c4fd8222095717adce9bd17c62d41e9a85dcc6fd698e3ec9373f8c06f7831b",
+            "returncode": 1,
+            "stopped_at_graphics_boundary": true
+          },
+          {
+            "line": 20,
+            "prior_marker": "B234 2 -2147483648",
+            "stdout_sha256": "04542c709b50b6243b6b6d341ee17c0bdcb1cc7942dd0cb52cb7374dad791c04",
+            "stderr_sha256": "5e2ef8caa9f3fc89c859f26c45f25dc0cfdec725653e1cf6c1a879714af617a3",
+            "input_sha256": "1d43a9992f35e3f43692650118bb9595b4c46fa33e54914a99f23ff7de555267",
+            "returncode": 1,
+            "stopped_at_graphics_boundary": true
+          },
+          {
+            "line": 31,
+            "prior_marker": "B234 3 -1",
+            "stdout_sha256": "4c27082a3c2068d02aedced3067116f1726ae05adcc693e2e29b2ff431014e0e",
+            "stderr_sha256": "463fce5d33e8a223475c7439d76616cbfa7c85524a63c22a65e490ad666aeec8",
+            "input_sha256": "1ae516d879e0b215c330c4c35604c1b06343b0ef117d474fa0774642c7ddc89f",
+            "returncode": 1,
+            "stopped_at_graphics_boundary": true
+          },
+          {
+            "line": 42,
+            "prior_marker": "B234 4 1",
+            "stdout_sha256": "50cfc63d756e7d2675d3faf76a8ec53c3f6f8ce1325e45d5963f8c6db20c7591",
+            "stderr_sha256": "208fb1908f46eaaba2b85afffc1576b35eab8167616d8032378b5af261fe134a",
+            "input_sha256": "cf1008ecc45f5c502c3bdd39839c7e56d48eff07f434127e28805a76e66c1082",
+            "returncode": 1,
+            "stopped_at_graphics_boundary": true
+          },
+          {
+            "line": 53,
+            "prior_marker": "B234 5 9",
+            "stdout_sha256": "633b24c3ff4587a0d874b180e5bdef4838b56e37c34624d37b034af24ffcf40d",
+            "stderr_sha256": "e8b8309fcd5301aa5686b29bc7f017af537f0024fdf745d7504e5e664ec4138b",
+            "input_sha256": "fb32c733c595cf9c41c304a5a7b45ee5084fff7a5558ab67a11349d5db0649d8",
+            "returncode": 1,
+            "stopped_at_graphics_boundary": true
+          },
+          {
+            "line": 64,
+            "prior_marker": "B234 6 10",
+            "stdout_sha256": "28b34d8c7d6fa8e8405e4e287ffaaafb190faf9d2f44da0048497da0b3f02c81",
+            "stderr_sha256": "6ee1a6352b709eaca8518fef2cd396dd790533173b8e77afbec390f12c448a1c",
+            "input_sha256": "5e8e70ba3a9fbcbc73bd3897f9d618fdf5dd6348d0fa14b1c88e5fb402cde98f",
+            "returncode": 1,
+            "stopped_at_graphics_boundary": true
+          },
+          {
+            "line": 75,
+            "prior_marker": "B234 7 32767",
+            "stdout_sha256": "30bacd317dc18449b12a2920431b891982a86f8865e648f0b27891247f66c947",
+            "stderr_sha256": "04d9b9019741cc25d7861de31e50ca0ef3faf86564cb9c09770fe9a60cb1e34d",
+            "input_sha256": "12575d86ffbd700ec1399c01f4fcfa7082c2216c8a503d5f210d8910e1a07798",
+            "returncode": 1,
+            "stopped_at_graphics_boundary": true
+          },
+          {
+            "line": 86,
+            "prior_marker": "B234 8 0",
+            "stdout_sha256": "62a12f25f371d23382688907fa42e7eae489ed1b56501b385c80e7a90703637a",
+            "stderr_sha256": "638b3755c4004b2af6cd7ccb2b966211b0785722199774fda16e12c544b73f7e",
+            "input_sha256": "773d0e45fbea715207cec0616cee073b73758949fea50e53dce7467c615def2a",
+            "returncode": 1,
+            "stopped_at_graphics_boundary": true
+          }
+        ]
+      },
+      "GRAPHICS234_setanimetimer-method-direct": {
+        "original-full": [
+          {
+            "line": 9,
+            "prior_marker": "B234 1 disable",
+            "stdout_sha256": "9a7ea9083819ce39a8e43f4ed648f31a4635ba37394f3069bfba85145398cb24",
+            "stderr_sha256": "7c3ecc42aba5ee7debb6e407bf0c95b57c99526f24c8c1ae4e24d8cc1f7e6a00",
+            "input_sha256": "39796357b1dd037cb5aba0a3b71e8f4e4c134298606999793e2d34c3fb879be8",
+            "returncode": 1,
+            "stopped_at_graphics_boundary": true
+          }
+        ],
+        "isolated": [
+          {
+            "line": 9,
+            "prior_marker": "B234 1 disable",
+            "stdout_sha256": "9c21feef46aecc2ef3a16d5a525559c96aef64a6de7b0d9a0515adc8ea42201b",
+            "stderr_sha256": "80c8ac8beeb9bac4cea587d72fb95d376cf14e9f252f1319514313b57b4ed1e3",
+            "input_sha256": "ee8813149eb8e4921b89539351f5ca238d41a87d277f0484160ff4fa70fc958b",
+            "returncode": 1,
+            "stopped_at_graphics_boundary": true
+          },
+          {
+            "line": 21,
+            "prior_marker": "B234 2 -2147483648",
+            "stdout_sha256": "04542c709b50b6243b6b6d341ee17c0bdcb1cc7942dd0cb52cb7374dad791c04",
+            "stderr_sha256": "79ddce01d954708e629fa22488066b7d893fd470cb8856ed5ba98a1534edb649",
+            "input_sha256": "b56441d0a464ebed25c6589cb23d220caeb6123b917bdf4fa8d9c307edefc417",
+            "returncode": 1,
+            "stopped_at_graphics_boundary": true
+          },
+          {
+            "line": 33,
+            "prior_marker": "B234 3 -1",
+            "stdout_sha256": "4c27082a3c2068d02aedced3067116f1726ae05adcc693e2e29b2ff431014e0e",
+            "stderr_sha256": "102ab238ac9d437120a4db4658ea975700ce5814f3e1a0b62946ae4895b96c3c",
+            "input_sha256": "86955769c5e657f1c14d3b4672bb3693431cafc44afa0403f5deb33101e76ea7",
+            "returncode": 1,
+            "stopped_at_graphics_boundary": true
+          },
+          {
+            "line": 45,
+            "prior_marker": "B234 4 1",
+            "stdout_sha256": "50cfc63d756e7d2675d3faf76a8ec53c3f6f8ce1325e45d5963f8c6db20c7591",
+            "stderr_sha256": "5fb86ca47640f64931c510f38e7c0eb0a1e04a368a839ba6b6b2358ebd57d34a",
+            "input_sha256": "297bed60142fdfb74ca693cf1813ae994ce224c9b4b58e7ee0618b81490d1f56",
+            "returncode": 1,
+            "stopped_at_graphics_boundary": true
+          },
+          {
+            "line": 57,
+            "prior_marker": "B234 5 9",
+            "stdout_sha256": "633b24c3ff4587a0d874b180e5bdef4838b56e37c34624d37b034af24ffcf40d",
+            "stderr_sha256": "8b3dbb96d282b269d52e3c0ab0899c9643b01894315d1c3c11726793d7cc6532",
+            "input_sha256": "4f3f17ae547e3f306ef8e47c48be1fe4eb906e28518520c796afdc4e794d1994",
+            "returncode": 1,
+            "stopped_at_graphics_boundary": true
+          },
+          {
+            "line": 69,
+            "prior_marker": "B234 6 10",
+            "stdout_sha256": "28b34d8c7d6fa8e8405e4e287ffaaafb190faf9d2f44da0048497da0b3f02c81",
+            "stderr_sha256": "ee20a41b2f69c21439a476469fa9506c108b66416776d288b0b8febf32040f80",
+            "input_sha256": "4e6b82345bcaf7bf2c9ba228be2509f8287adb03ec29fe1592b60ff29be98ccf",
+            "returncode": 1,
+            "stopped_at_graphics_boundary": true
+          },
+          {
+            "line": 81,
+            "prior_marker": "B234 7 32767",
+            "stdout_sha256": "30bacd317dc18449b12a2920431b891982a86f8865e648f0b27891247f66c947",
+            "stderr_sha256": "245b5a4c05135f0bc7957f9c215938a6e88d846ef7760b846fe71cea77340d72",
+            "input_sha256": "7c8cc29554ce8cdc47c44b018c100d815e24d9d59986e6453423f0df70a5df54",
+            "returncode": 1,
+            "stopped_at_graphics_boundary": true
+          },
+          {
+            "line": 93,
+            "prior_marker": "B234 8 0",
+            "stdout_sha256": "62a12f25f371d23382688907fa42e7eae489ed1b56501b385c80e7a90703637a",
+            "stderr_sha256": "b161ca796ffc45f7541c92edf54762a8125931c71f2115955dde674937e2b401",
+            "input_sha256": "33b1ccbb132465141f2727a51c654282d561bbadf7af4063c619e803cd680027",
+            "returncode": 1,
+            "stopped_at_graphics_boundary": true
+          }
+        ]
+      }
+    },
+    "sha256": "cf9b83e911b54567fa5af118488b9ad95d58afe151e5d3485de799e5174914ab"
+  }
+}

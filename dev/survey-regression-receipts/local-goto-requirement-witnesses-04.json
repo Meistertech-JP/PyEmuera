@@ -1,0 +1,354 @@
+{
+  "survey_sha256": "61edf167686950760c7da8695df05d0495950170a55b0f8d0daecc6b902ba86e",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "cases": {
+    "STRUCTURAL_FINITE_20261116_TRYCGOTO_LOCAL_FAULT": {
+      "requirement_scope": "REQ3259",
+      "source_lines": [
+        [
+          11,
+          "TRYCGOTO DEST"
+        ]
+      ],
+      "native_and_candidate": [
+        "Now Loading...",
+        "BEFORE TRYCGOTO_LOCAL_FAULT",
+        "BODY_ENTER T=1 E=0 F=0",
+        "HELP ZERO E=1 F=2"
+      ],
+      "candidate_stop": [
+        16,
+        "0による除算が行なわれました"
+      ],
+      "historical_cli": [
+        "Now Loading...",
+        "BEFORE TRYCGOTO_LOCAL_FAULT",
+        "BODY_ENTER T=1 E=0 F=0",
+        "HELP ZERO E=1 F=2"
+      ],
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/MAIN.ERB:16: E_ARITH: 0による除算が行なわれました",
+        "  at @SYSTEM_TITLE ERB/MAIN.ERB:16"
+      ],
+      "archived_inputs": {
+        "ERB/MAIN.ERB": {
+          "path": "evidence/encoding-search-original-historical/inputs/3f78a8f4d9e51dcf14533e2a322dd825c60cbbe9bd3d29f037de8369bf5d13f5/MAIN.ERB",
+          "sha256": "3f78a8f4d9e51dcf14533e2a322dd825c60cbbe9bd3d29f037de8369bf5d13f5"
+        },
+        "emuera.config": {
+          "path": "evidence/encoding-search-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      },
+      "archived_outputs": {
+        "native.log": {
+          "path": "evidence/encoding-search-original-historical/STRUCTURAL_FINITE_20261116_TRYCGOTO_LOCAL_FAULT/native.log",
+          "sha256": "366559b6fb8e8502fd54e40ee6e96b71e0edb4df26f677255fb0205e902e5e53",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/encoding-search-original-historical/STRUCTURAL_FINITE_20261116_TRYCGOTO_LOCAL_FAULT/stdout.bin",
+          "sha256": "4d3d79d643e58dbeec29a06e6d0b820e0d4bb116443cb7fc046eed26652101e2",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/encoding-search-original-historical/STRUCTURAL_FINITE_20261116_TRYCGOTO_LOCAL_FAULT/stderr.bin",
+          "sha256": "dc629dec4257b807d3ca4dc311ba5a008e9a4de74ee9a0356f4a04a05297e40a",
+          "encoding": "cp932"
+        },
+        "pyemuera-emuera.log": {
+          "path": "evidence/encoding-search-original-historical/STRUCTURAL_FINITE_20261116_TRYCGOTO_LOCAL_FAULT/pyemuera-emuera.log",
+          "sha256": "f90a2cd34c9838e69c27b9c77fcb88ccb03b59e578b19ce6f492675a9f13a555",
+          "encoding": "utf-16"
+        }
+      },
+      "candidate_stdout_sha256": "3932d09086ca23fe8a0ac12f3d37d268eea69792d98e259751245a65d61db840",
+      "candidate_stderr_sha256": "df9b0fad316eb23ec0c4087e87c66353661f86a1465d40d6b288f3139c353397"
+    },
+    "STRUCTURAL_FINITE_20261116_TRYCGOTO_LOCAL_STRUCTURES": {
+      "requirement_scope": "REQ3259",
+      "source_lines": [
+        [
+          23,
+          "TRYCGOTO DEST"
+        ],
+        [
+          48,
+          "TRYCGOTO ZZ_NO_LOCAL"
+        ],
+        [
+          68,
+          "TRYCGOTO OUTER_DEST"
+        ],
+        [
+          73,
+          "TRYCGOTO ZZ_NO_INNER"
+        ]
+      ],
+      "native_and_candidate": [
+        "Now Loading...",
+        "BEGIN TRYCGOTO_LOCAL_STRUCTURES",
+        "BEFORE HIT",
+        "HIT_BODY",
+        "HIT_STATE T=1 C=0 E=0 F=0 R0=777 R1=778",
+        "HIT_GUARD S0=[KEEP] F9=861116",
+        "CALLER_HIT R0=91",
+        "BEFORE MISSING",
+        "MISSING_SUCCESS_REGION",
+        "MISSING_STATE T=0 C=0 E=0 F=0 R0=777 R1=778",
+        "MISSING_GUARD S0=[KEEP] F9=861116",
+        "CALLER_MISSING R0=72",
+        "BEFORE NESTED",
+        "OUTER_BODY",
+        "INNER_SUCCESS_REGION",
+        "AFTER_INNER",
+        "AFTER_OUTER",
+        "NESTED_STATE T=1 C=0 E=0 F=0 R0=777 R1=778",
+        "NESTED_GUARD S0=[KEEP] F9=861116",
+        "CALLER_NESTED R0=73",
+        "DONE TRYCGOTO_LOCAL_STRUCTURES"
+      ],
+      "candidate_stop": null,
+      "historical_cli": [
+        "Now Loading...",
+        "BEGIN TRYCGOTO_LOCAL_STRUCTURES",
+        "BEFORE HIT",
+        "HIT_BODY",
+        "HIT_STATE T=1 C=0 E=0 F=0 R0=777 R1=778",
+        "HIT_GUARD S0=[KEEP] F9=861116",
+        "CALLER_HIT R0=91",
+        "BEFORE MISSING",
+        "MISSING_CATCH",
+        "MISSING_STATE T=0 C=1 E=0 F=0 R0=777 R1=778",
+        "MISSING_GUARD S0=[KEEP] F9=861116",
+        "CALLER_MISSING R0=72",
+        "BEFORE NESTED",
+        "OUTER_BODY",
+        "INNER_CATCH",
+        "AFTER_INNER",
+        "AFTER_OUTER",
+        "NESTED_STATE T=1 C=1 E=0 F=0 R0=777 R1=778",
+        "NESTED_GUARD S0=[KEEP] F9=861116",
+        "CALLER_NESTED R0=73",
+        "DONE TRYCGOTO_LOCAL_STRUCTURES"
+      ],
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+      ],
+      "archived_inputs": {
+        "ERB/MAIN.ERB": {
+          "path": "evidence/encoding-search-original-historical/inputs/61f0b5a56d2e4edb13fb99d203681e122038cc00dadd2564237b92767057e177/MAIN.ERB",
+          "sha256": "61f0b5a56d2e4edb13fb99d203681e122038cc00dadd2564237b92767057e177"
+        },
+        "emuera.config": {
+          "path": "evidence/encoding-search-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      },
+      "archived_outputs": {
+        "native.log": {
+          "path": "evidence/encoding-search-original-historical/STRUCTURAL_FINITE_20261116_TRYCGOTO_LOCAL_STRUCTURES/native.log",
+          "sha256": "aecd4bebef8418d61d604b6a5417fdbeb5df7a7853424874c67bed279df08c56",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/encoding-search-original-historical/STRUCTURAL_FINITE_20261116_TRYCGOTO_LOCAL_STRUCTURES/stdout.bin",
+          "sha256": "570dc9e9404007ab998c71f59b1f04ef507689649afcd196dc33eaa970731ae2",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/encoding-search-original-historical/STRUCTURAL_FINITE_20261116_TRYCGOTO_LOCAL_STRUCTURES/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "cp932"
+        },
+        "pyemuera-emuera.log": {
+          "path": "evidence/encoding-search-original-historical/STRUCTURAL_FINITE_20261116_TRYCGOTO_LOCAL_STRUCTURES/pyemuera-emuera.log",
+          "sha256": "281cebb149a340607f7e02c5bf69829b170b6e2589a62f5f166b5287568cc3c8",
+          "encoding": "utf-16"
+        }
+      },
+      "candidate_stdout_sha256": "3e0016649226f37d707d1edcf5ea8f87cc4a4cf408f226985a9e38eda3327985",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "STRUCTURAL_FINITE_20261116_TRYCGOTOFORM_LOCAL_FAULT": {
+      "requirement_scope": "REQ3263",
+      "source_lines": [
+        [
+          11,
+          "TRYCGOTOFORM %ZZFAULTNAME()%"
+        ]
+      ],
+      "native_and_candidate": [
+        "Now Loading...",
+        "BEFORE TRYCGOTOFORM_LOCAL_FAULT",
+        "HELP NAME E=1 F=1",
+        "BODY_ENTER T=1 E=1 F=1",
+        "HELP ZERO E=2 F=12"
+      ],
+      "candidate_stop": [
+        16,
+        "0による除算が行なわれました"
+      ],
+      "historical_cli": [
+        "Now Loading...",
+        "BEFORE TRYCGOTOFORM_LOCAL_FAULT",
+        "HELP NAME E=1 F=1",
+        "BODY_ENTER T=1 E=1 F=1",
+        "HELP ZERO E=2 F=12"
+      ],
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/MAIN.ERB:16: E_ARITH: 0による除算が行なわれました",
+        "  at @SYSTEM_TITLE ERB/MAIN.ERB:16"
+      ],
+      "archived_inputs": {
+        "ERB/MAIN.ERB": {
+          "path": "evidence/encoding-search-original-historical/inputs/5173942ac5a8ada346ad62a692a6cca88eba7bd66d03807072c1494b752d3bef/MAIN.ERB",
+          "sha256": "5173942ac5a8ada346ad62a692a6cca88eba7bd66d03807072c1494b752d3bef"
+        },
+        "emuera.config": {
+          "path": "evidence/encoding-search-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      },
+      "archived_outputs": {
+        "native.log": {
+          "path": "evidence/encoding-search-original-historical/STRUCTURAL_FINITE_20261116_TRYCGOTOFORM_LOCAL_FAULT/native.log",
+          "sha256": "cb140c3f07f0bb91671972d7137fdfc0a6efae19bef0465fc9bad172127a7f62",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/encoding-search-original-historical/STRUCTURAL_FINITE_20261116_TRYCGOTOFORM_LOCAL_FAULT/stdout.bin",
+          "sha256": "b925a3893b4d1bb47033c34b7fcfb991488c41d2a417d989528f63437aa6f415",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/encoding-search-original-historical/STRUCTURAL_FINITE_20261116_TRYCGOTOFORM_LOCAL_FAULT/stderr.bin",
+          "sha256": "dc629dec4257b807d3ca4dc311ba5a008e9a4de74ee9a0356f4a04a05297e40a",
+          "encoding": "cp932"
+        },
+        "pyemuera-emuera.log": {
+          "path": "evidence/encoding-search-original-historical/STRUCTURAL_FINITE_20261116_TRYCGOTOFORM_LOCAL_FAULT/pyemuera-emuera.log",
+          "sha256": "c88a3cfac84f7ab764bb4e059fe4db69d809d4f65c822bbb1ab89fc8ccb5c3bd",
+          "encoding": "utf-16"
+        }
+      },
+      "candidate_stdout_sha256": "a8ade6599e6da7f26d1fdfee04d17ba377f09ddeea1c8495345e9115b3c27ff6",
+      "candidate_stderr_sha256": "df9b0fad316eb23ec0c4087e87c66353661f86a1465d40d6b288f3139c353397"
+    },
+    "STRUCTURAL_FINITE_20261116_TRYCGOTOFORM_LOCAL_STRUCTURES": {
+      "requirement_scope": "REQ3263",
+      "source_lines": [
+        [
+          23,
+          "TRYCGOTOFORM %ZZHITNAME()%"
+        ],
+        [
+          48,
+          "TRYCGOTOFORM %ZZMISSNAME()%"
+        ],
+        [
+          68,
+          "TRYCGOTOFORM %ZZOUTERNAME()%"
+        ],
+        [
+          73,
+          "TRYCGOTOFORM %ZZINNERNAME()%"
+        ]
+      ],
+      "native_and_candidate": [
+        "Now Loading...",
+        "BEGIN TRYCGOTOFORM_LOCAL_STRUCTURES",
+        "BEFORE HIT",
+        "HELP ZZHITNAME E=1 F=1",
+        "HIT_BODY",
+        "HIT_STATE T=1 C=0 E=1 F=1 R0=777 R1=778",
+        "HIT_GUARD S0=[KEEP] F9=861116",
+        "CALLER_HIT R0=91",
+        "BEFORE MISSING",
+        "HELP ZZMISSNAME E=1 F=2",
+        "MISSING_CATCH",
+        "MISSING_STATE T=0 C=1 E=1 F=2 R0=777 R1=778",
+        "MISSING_GUARD S0=[KEEP] F9=861116",
+        "CALLER_MISSING R0=72",
+        "BEFORE NESTED",
+        "HELP ZZOUTERNAME E=1 F=3",
+        "OUTER_BODY",
+        "HELP ZZINNERNAME E=2 F=34",
+        "INNER_CATCH",
+        "AFTER_INNER",
+        "AFTER_OUTER",
+        "NESTED_STATE T=1 C=1 E=2 F=34 R0=777 R1=778",
+        "NESTED_GUARD S0=[KEEP] F9=861116",
+        "CALLER_NESTED R0=73",
+        "DONE TRYCGOTOFORM_LOCAL_STRUCTURES"
+      ],
+      "candidate_stop": null,
+      "historical_cli": [
+        "Now Loading...",
+        "BEGIN TRYCGOTOFORM_LOCAL_STRUCTURES",
+        "BEFORE HIT",
+        "HELP ZZHITNAME E=1 F=1",
+        "HIT_BODY",
+        "HIT_STATE T=1 C=0 E=1 F=1 R0=777 R1=778",
+        "HIT_GUARD S0=[KEEP] F9=861116",
+        "CALLER_HIT R0=91",
+        "BEFORE MISSING",
+        "HELP ZZMISSNAME E=1 F=2",
+        "MISSING_CATCH",
+        "MISSING_STATE T=0 C=1 E=1 F=2 R0=777 R1=778",
+        "MISSING_GUARD S0=[KEEP] F9=861116",
+        "CALLER_MISSING R0=72",
+        "BEFORE NESTED",
+        "HELP ZZOUTERNAME E=1 F=3",
+        "OUTER_BODY",
+        "HELP ZZINNERNAME E=2 F=34",
+        "INNER_CATCH",
+        "AFTER_INNER",
+        "AFTER_OUTER",
+        "NESTED_STATE T=1 C=1 E=2 F=34 R0=777 R1=778",
+        "NESTED_GUARD S0=[KEEP] F9=861116",
+        "CALLER_NESTED R0=73",
+        "DONE TRYCGOTOFORM_LOCAL_STRUCTURES"
+      ],
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+      ],
+      "archived_inputs": {
+        "ERB/MAIN.ERB": {
+          "path": "evidence/encoding-search-original-historical/inputs/5598ff625623270b2e368a5b738d02b107c10bc93fb0c27e61846ba6bc63c50c/MAIN.ERB",
+          "sha256": "5598ff625623270b2e368a5b738d02b107c10bc93fb0c27e61846ba6bc63c50c"
+        },
+        "emuera.config": {
+          "path": "evidence/encoding-search-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      },
+      "archived_outputs": {
+        "native.log": {
+          "path": "evidence/encoding-search-original-historical/STRUCTURAL_FINITE_20261116_TRYCGOTOFORM_LOCAL_STRUCTURES/native.log",
+          "sha256": "fb9ebbc95463e04ae65ab43fc1c553dceba3cf6884e5c89ae0cf49d10ca87e68",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/encoding-search-original-historical/STRUCTURAL_FINITE_20261116_TRYCGOTOFORM_LOCAL_STRUCTURES/stdout.bin",
+          "sha256": "921a615b287fcc862b8900c0bc4dfaf02674e54e91a8b3cebfa9c68769ceb755",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/encoding-search-original-historical/STRUCTURAL_FINITE_20261116_TRYCGOTOFORM_LOCAL_STRUCTURES/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "cp932"
+        },
+        "pyemuera-emuera.log": {
+          "path": "evidence/encoding-search-original-historical/STRUCTURAL_FINITE_20261116_TRYCGOTOFORM_LOCAL_STRUCTURES/pyemuera-emuera.log",
+          "sha256": "fb9ebbc95463e04ae65ab43fc1c553dceba3cf6884e5c89ae0cf49d10ca87e68",
+          "encoding": "utf-16"
+        }
+      },
+      "candidate_stdout_sha256": "edb7f3d9a1031cd2c9ebe4ff13a83c89ec70583b8b51eddeb5408e8a5d5dc5ed",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    }
+  }
+}

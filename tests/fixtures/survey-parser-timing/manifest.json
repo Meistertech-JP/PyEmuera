@@ -1,0 +1,569 @@
+{
+  "schema_version": 1,
+  "purpose": "Preserve the five original parser-timing cases, pre-fix logs and retained Native configuration/log evidence.",
+  "baseline": {
+    "revision": "67ec8a3625cf07af9599c067bbbb462cb2aa219f",
+    "pyz": {
+      "name": "PyEmuera-3.1.0-67ec8a3-before-fix.pyz",
+      "sha256": "d591c6ee1c093d167f08a4d54a4d9218e445167e573984d1f3362353535708ec",
+      "size": 693912
+    }
+  },
+  "native_source": {
+    "archive": "src1824.zip",
+    "sha256": "ade8812a96390991c1d5662fa13f6cf508c87c8027d76856ccde96e700481794",
+    "conditional_loader": "Emuera/GameProc/ErbLoader.cs",
+    "conditional_instruction": "Emuera/GameProc/Function/Instraction.Child.cs",
+    "behavior": "nestCheck adds ELSEIF/ELSE lines to the opening IF IfCaseList; IF_Instruction sets CurrentLine to each clause while evaluating it.",
+    "unclosed_conditional": "nestCheck keeps ELSE/ELSEIF on the opening IF until ENDIF. At label end it drains nestStack and warns against the unmatched opener, with IF mapped to ENDIF. The warning marks the opening IF as IsError.",
+    "references": [
+      {
+        "file": "Emuera/GameProc/ErbLoader.cs",
+        "lines": "988-992",
+        "finding": "IF is pushed on nestStack and initializes its IfCaseList."
+      },
+      {
+        "file": "Emuera/GameProc/ErbLoader.cs",
+        "lines": "1062-1075",
+        "finding": "ELSEIF and ELSE are appended to the current opening IF; ELSE does not pop it."
+      },
+      {
+        "file": "Emuera/GameProc/ErbLoader.cs",
+        "lines": "1077-1089",
+        "finding": "ENDIF assigns JumpTo to the IF and its cases, then pops the IF."
+      },
+      {
+        "file": "Emuera/GameProc/ErbLoader.cs",
+        "lines": "1416-1425",
+        "finding": "At function end, remaining stack entries warn against their opener; IF maps to ENDIF."
+      },
+      {
+        "file": "Emuera/GameData/ParserMediator.cs",
+        "lines": "118-127",
+        "finding": "An isError warning marks the source line IsError before warning-level filtering."
+      },
+      {
+        "file": "Emuera/GameProc/Function/FunctionIdentifier.cs",
+        "lines": "400",
+        "finding": "IF maps to ENDIF."
+      },
+      {
+        "file": "Emuera/GameProc/Function/Instraction.Child.cs",
+        "lines": "1867-1877",
+        "finding": "IF evaluates its case list and sets CurrentLine to each IF/ELSEIF clause before evaluating that clause."
+      }
+    ]
+  },
+  "input_assets": {
+    "input-zero.txt": {
+      "path": "cases/input-zero.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    }
+  },
+  "native_config_note": "The captured Native runs use this config SHA-256. P38B, P38CALL01, P38UNUSED01, SIFEDGE02 and PARFORCE01 have the recorded run IDs and artifacts below.",
+  "cases": [
+    {
+      "case_id": "P38B",
+      "erb": "cases/P38B/ERB/P38B.ERB",
+      "erb_sha256": "8dca42ea4c22d9b457c7a90233e5d02a5934f3ee2978c58bd072403c858fe5d0",
+      "evidence_run_ids": [
+        "if-p38b-identity-20261115",
+        "IF_P38B_PINNED_20261115",
+        "before-fix-results/baseline-3.1.0-pyz/P38B",
+        "before-fix-results/baseline-3.1.0-source/P38B"
+      ],
+      "baseline_logs": {
+        "3.1.0-pyz": {
+          "result": {
+            "path": "assets/c9cd36cb240697086d9212dad4c28be20f963f8a475007b1fb664f36d780756e.bin",
+            "sha256": "c9cd36cb240697086d9212dad4c28be20f963f8a475007b1fb664f36d780756e",
+            "size": 261
+          },
+          "stdout": {
+            "path": "assets/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr": {
+            "path": "assets/80bfd5c16fcd67934a8c4a8a4d69ddf5e41865a107869c11dd7302a3929e0b23.bin",
+            "sha256": "80bfd5c16fcd67934a8c4a8a4d69ddf5e41865a107869c11dd7302a3929e0b23",
+            "size": 39
+          },
+          "returncode": 1,
+          "fixture_sha256": "8DCA42EA4C22D9B457C7A90233E5D02A5934F3EE2978C58BD072403C858FE5D0"
+        },
+        "3.1.0-source": {
+          "result": {
+            "path": "assets/8f101030023ac55394c24c3ad777927a69f46b5add84692034ae14bd8adc7528.bin",
+            "sha256": "8f101030023ac55394c24c3ad777927a69f46b5add84692034ae14bd8adc7528",
+            "size": 264
+          },
+          "stdout": {
+            "path": "assets/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr": {
+            "path": "assets/80bfd5c16fcd67934a8c4a8a4d69ddf5e41865a107869c11dd7302a3929e0b23.bin",
+            "sha256": "80bfd5c16fcd67934a8c4a8a4d69ddf5e41865a107869c11dd7302a3929e0b23",
+            "size": 39
+          },
+          "returncode": 1,
+          "fixture_sha256": "8DCA42EA4C22D9B457C7A90233E5D02A5934F3EE2978C58BD072403C858FE5D0"
+        }
+      },
+      "native": {
+        "status": "observed",
+        "case_id": "IF_P38B_PINNED_20261115",
+        "evidence_id": "if-p38b-identity-20261115",
+        "log": {
+          "path": "assets/37c930a73390fb8c340229fbdfd967ccdfe2cf7d7ae0ef510f4baf0babd23908.bin",
+          "sha256": "37c930a73390fb8c340229fbdfd967ccdfe2cf7d7ae0ef510f4baf0babd23908",
+          "size": 388
+        },
+        "config": {
+          "path": "assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "observed": [
+          "warning at P38B.ERB:3 (IF)",
+          "BEFORE printed",
+          "BODY not printed",
+          "process still active at 5 seconds; cleanup terminated it"
+        ],
+        "run_ids": [
+          "IF_P38B_PINNED_20261115",
+          "if-p38b-identity-20261115/native-01"
+        ],
+        "input_sha256": "8dca42ea4c22d9b457c7a90233e5d02a5934f3ee2978c58bd072403c858fe5d0",
+        "captures": [
+          {
+            "run_id": "if-p38b-identity-20261115/native-01",
+            "case_id": "IF_P38B_PINNED_20261115",
+            "log": {
+              "path": "assets/37c930a73390fb8c340229fbdfd967ccdfe2cf7d7ae0ef510f4baf0babd23908.bin",
+              "sha256": "37c930a73390fb8c340229fbdfd967ccdfe2cf7d7ae0ef510f4baf0babd23908",
+              "size": 388
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "P38CALL01",
+      "erb": "cases/P38CALL01/ERB/P38CALL01.ERB",
+      "erb_sha256": "d21a3f00c899e187d8e15c0eab9c0a9fff325d0a185d1e7d897b655c5bb265d0",
+      "evidence_run_ids": [
+        "p38call01-python",
+        "before-fix-results/baseline-3.1.0-pyz/P38CALL01",
+        "before-fix-results/baseline-3.1.0-source/P38CALL01",
+        "isolated-native-22a99cfc0333454b809b8ba9f70af9ed",
+        "native-fresh-P38CALL01-0e859853-display"
+      ],
+      "baseline_logs": {
+        "3.1.0-pyz": {
+          "result": {
+            "path": "assets/bb0051c634ad598979ed691bb880fe4ff3f53735dc6c5a7c3486580c96cc3e13.bin",
+            "sha256": "bb0051c634ad598979ed691bb880fe4ff3f53735dc6c5a7c3486580c96cc3e13",
+            "size": 271
+          },
+          "stdout": {
+            "path": "assets/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr": {
+            "path": "assets/dac30468e309a24f516aefab022ba9bf8572190a01beb1aba231ffcb59f79675.bin",
+            "sha256": "dac30468e309a24f516aefab022ba9bf8572190a01beb1aba231ffcb59f79675",
+            "size": 44
+          },
+          "returncode": 1,
+          "fixture_sha256": "D21A3F00C899E187D8E15C0EAB9C0A9FFF325D0A185D1E7D897B655C5BB265D0"
+        },
+        "3.1.0-source": {
+          "result": {
+            "path": "assets/99a294c791ce51970fd32f9cc2ea8ad51193916829c647da56157467d33fbf3f.bin",
+            "sha256": "99a294c791ce51970fd32f9cc2ea8ad51193916829c647da56157467d33fbf3f",
+            "size": 274
+          },
+          "stdout": {
+            "path": "assets/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr": {
+            "path": "assets/dac30468e309a24f516aefab022ba9bf8572190a01beb1aba231ffcb59f79675.bin",
+            "sha256": "dac30468e309a24f516aefab022ba9bf8572190a01beb1aba231ffcb59f79675",
+            "size": 44
+          },
+          "returncode": 1,
+          "fixture_sha256": "D21A3F00C899E187D8E15C0EAB9C0A9FFF325D0A185D1E7D897B655C5BB265D0"
+        }
+      },
+      "native": {
+        "status": "observed",
+        "run_ids": [
+          "isolated-native-22a99cfc0333454b809b8ba9f70af9ed"
+        ],
+        "input_sha256": "d21a3f00c899e187d8e15c0eab9c0a9fff325d0a185d1e7d897b655c5bb265d0",
+        "exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "config": {
+          "path": "assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "artifacts": {
+          "log": {
+            "path": "assets/a47a8d40ba4671fe5c38ab424fcb2e8ed4af8be49bdaf8461726fa0927ad94ac.bin",
+            "sha256": "a47a8d40ba4671fe5c38ab424fcb2e8ed4af8be49bdaf8461726fa0927ad94ac",
+            "size": 492
+          },
+          "crop": {
+            "path": "assets/478983eb8d96789faa593510e09a413b39a5046684b6fb169a7932cc85f67de9.bin",
+            "sha256": "478983eb8d96789faa593510e09a413b39a5046684b6fb169a7932cc85f67de9",
+            "size": 362070
+          }
+        },
+        "observations": [
+          "Native UI log warns at P38CALL01.ERB:9 on IF.",
+          "BEFORE is printed before the reached IF error.",
+          "The current function is @UNUSED_EDGE at line 8, called from @SYSTEM_TITLE line 3.",
+          "The crop shows the IF error and call stack; BODY and AFTER_CALL are absent.",
+          "The native process exit code was not observed."
+        ],
+        "crop_ids": [
+          "native-fresh-P38CALL01-0e859853-display"
+        ],
+        "captures": [
+          {
+            "run_id": "isolated-native-22a99cfc0333454b809b8ba9f70af9ed",
+            "crop_id": "native-fresh-P38CALL01-0e859853-display",
+            "log": {
+              "path": "assets/a47a8d40ba4671fe5c38ab424fcb2e8ed4af8be49bdaf8461726fa0927ad94ac.bin",
+              "sha256": "a47a8d40ba4671fe5c38ab424fcb2e8ed4af8be49bdaf8461726fa0927ad94ac",
+              "size": 492
+            },
+            "crop": {
+              "path": "assets/478983eb8d96789faa593510e09a413b39a5046684b6fb169a7932cc85f67de9.bin",
+              "sha256": "478983eb8d96789faa593510e09a413b39a5046684b6fb169a7932cc85f67de9",
+              "size": 362070
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "P38UNUSED01",
+      "native_wait_followup": {
+        "path": "followup/P38UNUSED01-native-before-input.log",
+        "sha256": "42337cb465a4e198c6c407a8afc2e162f8123cb95b914d38b87025de7753f435",
+        "size": 68,
+        "native_executable_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "native_receipt_sha256": "ae4e9b0811ad8adab7250a894bb3d0c5b7e64c4da5d3935b4a3dd3e71fd6517a",
+        "original_erb_sha256": "8eb897c52389359f310da749d2b439f51182953c4fa58b9463446a800cd89c04",
+        "original_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "operator_input": 0,
+        "exit_code_after_gui_acknowledgement": 0
+      },
+      "erb": "cases/P38UNUSED01/ERB/P38UNUSED01.ERB",
+      "erb_sha256": "8eb897c52389359f310da749d2b439f51182953c4fa58b9463446a800cd89c04",
+      "evidence_run_ids": [
+        "p38unused01-python",
+        "before-fix-results/baseline-3.1.0-pyz/P38UNUSED01",
+        "before-fix-results/baseline-3.1.0-source/P38UNUSED01",
+        "isolated-native-62eb9e2bafac4264b4565d123eb8ca74",
+        "isolated-native-710524b334bf415982ccbe0352feef8b",
+        "native-fresh-P38UNUSED01-4a250f9a-display",
+        "native-fresh-P38UNUSED01-6a558777-display"
+      ],
+      "baseline_logs": {
+        "3.1.0-pyz": {
+          "result": {
+            "path": "assets/b5644073fe9d01d13ae808d00a5c7cdb6dda2c9239fa9ee8c4fa82e65396c763.bin",
+            "sha256": "b5644073fe9d01d13ae808d00a5c7cdb6dda2c9239fa9ee8c4fa82e65396c763",
+            "size": 275
+          },
+          "stdout": {
+            "path": "assets/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr": {
+            "path": "assets/935c0e8343064fd5952a126316d6cecdd2faf2da6ab1f31e159a215e9230fa74.bin",
+            "sha256": "935c0e8343064fd5952a126316d6cecdd2faf2da6ab1f31e159a215e9230fa74",
+            "size": 46
+          },
+          "returncode": 1,
+          "fixture_sha256": "8EB897C52389359F310DA749D2B439F51182953C4FA58B9463446A800CD89C04"
+        },
+        "3.1.0-source": {
+          "result": {
+            "path": "assets/0b07e83d2ce896c2cc216fc5f64bf01279a2a5621decfbda79a0c405cf8c2ebb.bin",
+            "sha256": "0b07e83d2ce896c2cc216fc5f64bf01279a2a5621decfbda79a0c405cf8c2ebb",
+            "size": 278
+          },
+          "stdout": {
+            "path": "assets/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr": {
+            "path": "assets/935c0e8343064fd5952a126316d6cecdd2faf2da6ab1f31e159a215e9230fa74.bin",
+            "sha256": "935c0e8343064fd5952a126316d6cecdd2faf2da6ab1f31e159a215e9230fa74",
+            "size": 46
+          },
+          "returncode": 1,
+          "fixture_sha256": "8EB897C52389359F310DA749D2B439F51182953C4FA58B9463446A800CD89C04"
+        }
+      },
+      "native": {
+        "status": "observed",
+        "run_ids": [
+          "isolated-native-62eb9e2bafac4264b4565d123eb8ca74",
+          "isolated-native-710524b334bf415982ccbe0352feef8b"
+        ],
+        "input_sha256": "8eb897c52389359f310da749d2b439f51182953c4fa58b9463446a800cd89c04",
+        "exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "config": {
+          "path": "assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "artifacts": {
+          "crop": {
+            "path": "assets/cc8034f450e399417ad9068a33a04d53c9568ee93ec0c993ec0cf0241a8cf5fb.bin",
+            "sha256": "cc8034f450e399417ad9068a33a04d53c9568ee93ec0c993ec0cf0241a8cf5fb",
+            "size": 18054
+          }
+        },
+        "observations": [
+          "Both probes created Native processes with no input sent and identical crop SHA-256.",
+          "Both crops show Now Loading... and BEFORE. BODY is not visible in either capture.",
+          "The crops do not establish whether an earlier load warning appeared outside the captured viewport or whether the process exited naturally."
+        ],
+        "crop_ids": [
+          "native-fresh-P38UNUSED01-4a250f9a-display",
+          "native-fresh-P38UNUSED01-6a558777-display"
+        ],
+        "captures": [
+          {
+            "run_id": "isolated-native-62eb9e2bafac4264b4565d123eb8ca74",
+            "crop_id": "native-fresh-P38UNUSED01-4a250f9a-display",
+            "crop": {
+              "path": "assets/cc8034f450e399417ad9068a33a04d53c9568ee93ec0c993ec0cf0241a8cf5fb.bin",
+              "sha256": "cc8034f450e399417ad9068a33a04d53c9568ee93ec0c993ec0cf0241a8cf5fb",
+              "size": 18054
+            }
+          },
+          {
+            "run_id": "isolated-native-710524b334bf415982ccbe0352feef8b",
+            "crop_id": "native-fresh-P38UNUSED01-6a558777-display",
+            "crop": {
+              "path": "assets/cc8034f450e399417ad9068a33a04d53c9568ee93ec0c993ec0cf0241a8cf5fb.bin",
+              "sha256": "cc8034f450e399417ad9068a33a04d53c9568ee93ec0c993ec0cf0241a8cf5fb",
+              "size": 18054
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "SIFEDGE02",
+      "erb": "cases/SIFEDGE02/ERB/SIFEDGE02.ERB",
+      "erb_sha256": "97f1e42dda18e723ca80378fe80da52b0fdbd5b1409324260d05b2bab5dd9351",
+      "evidence_run_ids": [
+        "sifedge02-python",
+        "before-fix-results/baseline-3.1.0-pyz/SIFEDGE02",
+        "before-fix-results/baseline-3.1.0-source/SIFEDGE02",
+        "isolated-native-7cd766f850854ca19481a495ce46e7c2",
+        "native-fresh-SIFEDGE02-2eff73fc-display"
+      ],
+      "baseline_logs": {
+        "3.1.0-pyz": {
+          "result": {
+            "path": "assets/2b20a898eeacbb5091ebef456d29895ab93222a82bce700ba664dcc539040772.bin",
+            "sha256": "2b20a898eeacbb5091ebef456d29895ab93222a82bce700ba664dcc539040772",
+            "size": 281
+          },
+          "stdout": {
+            "path": "assets/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr": {
+            "path": "assets/2734c66dec8cc1373087f6ef6eb530b5637ad5133cb03676e96364a434363a3f.bin",
+            "sha256": "2734c66dec8cc1373087f6ef6eb530b5637ad5133cb03676e96364a434363a3f",
+            "size": 54
+          },
+          "returncode": 1,
+          "fixture_sha256": "97F1E42DDA18E723CA80378FE80DA52B0FDBD5B1409324260D05B2BAB5DD9351"
+        },
+        "3.1.0-source": {
+          "result": {
+            "path": "assets/48910feef4d9291eeb7c4d1c6a8c303a4c9d0557b2408aa457e665e8188d9ad7.bin",
+            "sha256": "48910feef4d9291eeb7c4d1c6a8c303a4c9d0557b2408aa457e665e8188d9ad7",
+            "size": 284
+          },
+          "stdout": {
+            "path": "assets/349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265.bin",
+            "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+            "size": 16
+          },
+          "stderr": {
+            "path": "assets/2734c66dec8cc1373087f6ef6eb530b5637ad5133cb03676e96364a434363a3f.bin",
+            "sha256": "2734c66dec8cc1373087f6ef6eb530b5637ad5133cb03676e96364a434363a3f",
+            "size": 54
+          },
+          "returncode": 1,
+          "fixture_sha256": "97F1E42DDA18E723CA80378FE80DA52B0FDBD5B1409324260D05B2BAB5DD9351"
+        }
+      },
+      "native": {
+        "status": "observed",
+        "run_ids": [
+          "isolated-native-7cd766f850854ca19481a495ce46e7c2"
+        ],
+        "input_sha256": "97f1e42dda18e723ca80378fe80da52b0fdbd5b1409324260d05b2bab5dd9351",
+        "exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "config": {
+          "path": "assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "artifacts": {
+          "log": {
+            "path": "assets/42596eb83a79713e78ae8e3e41294781219d10ef6d1e83ed993ee46455ce133b.bin",
+            "sha256": "42596eb83a79713e78ae8e3e41294781219d10ef6d1e83ed993ee46455ce133b",
+            "size": 398
+          },
+          "crop": {
+            "path": "assets/c744d496ac6da739c6ea411590071424e71830342b74ee8987dd8c069701a97e.bin",
+            "sha256": "c744d496ac6da739c6ea411590071424e71830342b74ee8987dd8c069701a97e",
+            "size": 308950
+          }
+        },
+        "observations": [
+          "Native UI log warns at SIFEDGE02.ERB:3 that SIF has no following statement.",
+          "BEFORE is printed before the reached SIF error at line 3.",
+          "The crop shows the same warning and error with no AFTER.",
+          "The native process exit code was not observed."
+        ],
+        "crop_ids": [
+          "native-fresh-SIFEDGE02-2eff73fc-display"
+        ],
+        "captures": [
+          {
+            "run_id": "isolated-native-7cd766f850854ca19481a495ce46e7c2",
+            "crop_id": "native-fresh-SIFEDGE02-2eff73fc-display",
+            "log": {
+              "path": "assets/42596eb83a79713e78ae8e3e41294781219d10ef6d1e83ed993ee46455ce133b.bin",
+              "sha256": "42596eb83a79713e78ae8e3e41294781219d10ef6d1e83ed993ee46455ce133b",
+              "size": 398
+            },
+            "crop": {
+              "path": "assets/c744d496ac6da739c6ea411590071424e71830342b74ee8987dd8c069701a97e.bin",
+              "sha256": "c744d496ac6da739c6ea411590071424e71830342b74ee8987dd8c069701a97e",
+              "size": 308950
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "PARFORCE01",
+      "erb": "cases/PARFORCE01/ERB/PARFORCE01.ERB",
+      "erb_sha256": "423a522b626fed7de4bb6b86b465f6fe49cb36a000b70d24f00164ac5f903342",
+      "evidence_run_ids": [
+        "PARFORCE01-independent-20261112-01",
+        "python-PARFORCE01-20261112-unique01",
+        "before-fix-results/baseline-3.1.0-pyz/PARFORCE01",
+        "before-fix-results/baseline-3.1.0-source/PARFORCE01"
+      ],
+      "baseline_logs": {
+        "3.1.0-pyz": {
+          "result": {
+            "path": "assets/49947d9a19eb0dff7c7fdefd2ad9db9c60089197b914fa8cd58c801dbcd5bda9.bin",
+            "sha256": "49947d9a19eb0dff7c7fdefd2ad9db9c60089197b914fa8cd58c801dbcd5bda9",
+            "size": 448
+          },
+          "stdout": {
+            "path": "assets/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+            "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+            "size": 24
+          },
+          "stderr": {
+            "path": "assets/60dd4c107e805b761d6ede301064a3bc9fa0d1b4f3b38c5cd46439ebb7a85859.bin",
+            "sha256": "60dd4c107e805b761d6ede301064a3bc9fa0d1b4f3b38c5cd46439ebb7a85859",
+            "size": 206
+          },
+          "returncode": 1,
+          "fixture_sha256": "423A522B626FED7DE4BB6B86B465F6FE49CB36A000B70D24F00164AC5F903342"
+        },
+        "3.1.0-source": {
+          "result": {
+            "path": "assets/b433e5e9e50b1e1fe6384d40bd8111ee723d26d34b51f0b3ebb99edb96fffcbe.bin",
+            "sha256": "b433e5e9e50b1e1fe6384d40bd8111ee723d26d34b51f0b3ebb99edb96fffcbe",
+            "size": 451
+          },
+          "stdout": {
+            "path": "assets/3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a.bin",
+            "sha256": "3b338d59074d61e6637618f66f06da51cefd3af867fe64c1d911b045b3ee602a",
+            "size": 24
+          },
+          "stderr": {
+            "path": "assets/60dd4c107e805b761d6ede301064a3bc9fa0d1b4f3b38c5cd46439ebb7a85859.bin",
+            "sha256": "60dd4c107e805b761d6ede301064a3bc9fa0d1b4f3b38c5cd46439ebb7a85859",
+            "size": 206
+          },
+          "returncode": 1,
+          "fixture_sha256": "423A522B626FED7DE4BB6B86B465F6FE49CB36A000B70D24F00164AC5F903342"
+        }
+      },
+      "native": {
+        "status": "observed",
+        "case_id": "PARFORCE01_NEGATIVE_BOUNDARY_20261112",
+        "evidence_id": "PARFORCE01-independent-20261112-01",
+        "log": {
+          "path": "assets/6e8988c96ae4ab992ae3cf659d7fd8cc7b7b50a24a22af1346ce75dd8180dc4c.bin",
+          "sha256": "6e8988c96ae4ab992ae3cf659d7fd8cc7b7b50a24a22af1346ce75dd8180dc4c",
+          "size": 362
+        },
+        "config": {
+          "path": "assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "observed": [
+          "BEFORE printed",
+          "FORCEKANA -1 rejected at line 3",
+          "AFTER not observed",
+          "native exit code unobserved"
+        ],
+        "run_ids": [
+          "PARFORCE01-independent-20261112-01",
+          "python-PARFORCE01-20261112-unique01"
+        ],
+        "input_sha256": "423a522b626fed7de4bb6b86b465f6fe49cb36a000b70d24f00164ac5f903342",
+        "captures": [
+          {
+            "run_id": "PARFORCE01-independent-20261112-01",
+            "log": {
+              "path": "assets/6e8988c96ae4ab992ae3cf659d7fd8cc7b7b50a24a22af1346ce75dd8180dc4c.bin",
+              "sha256": "6e8988c96ae4ab992ae3cf659d7fd8cc7b7b50a24a22af1346ce75dd8180dc4c",
+              "size": 362
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

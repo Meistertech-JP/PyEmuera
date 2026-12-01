@@ -1,0 +1,610 @@
+{
+  "families": {
+    "GATEV2": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/Chara0.csv": "4e226f5ca2921197e115ec713111f97a9635b7bcdce7c3e91f20ebdf242fa4e9",
+        "csv/VariableSize.csv": "7c33b66539dcd2c8fd07132e3529f3f87df2d58e4fbbe6e164ebfbf359df2437",
+        "ERB/MAIN.ERB": "a344bd356792ef23893d3eab33b2e5d56561e66b5d58304d46657260aaa9fd94"
+      },
+      "native_raw_sha256": "3e007f0536726b9fb1f259669663f84c810936a64c6a60108788256290103163",
+      "native_sources": [
+        "evidence/match-array-boundaries-20261116/runs/GATEV2/native-01/emuera.log",
+        "evidence/match-array-boundaries-20261116/runs/GATEV2/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_GATEV2_0_MATCH_E",
+          "marker": "GATEV2_0_MATCH_E",
+          "wrapped_lines": [],
+          "outcome": "return",
+          "line": 39,
+          "diagnostic": null
+        },
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_GATEV2_1_MATCH_C",
+          "marker": "GATEV2_1_MATCH_C",
+          "wrapped_lines": [],
+          "outcome": "return",
+          "line": 54,
+          "diagnostic": null
+        },
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_GATEV2_2_CMATCH_E",
+          "marker": "GATEV2_2_CMATCH_E",
+          "wrapped_lines": [],
+          "outcome": "return",
+          "line": 69,
+          "diagnostic": null
+        },
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_GATEV2_3_CMATCH_C",
+          "marker": "GATEV2_3_CMATCH_C",
+          "wrapped_lines": [],
+          "outcome": "return",
+          "line": 84,
+          "diagnostic": null
+        }
+      ]
+    },
+    "EMPTY_MATCH_EV2": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/Chara0.csv": "4e226f5ca2921197e115ec713111f97a9635b7bcdce7c3e91f20ebdf242fa4e9",
+        "csv/VariableSize.csv": "7c33b66539dcd2c8fd07132e3529f3f87df2d58e4fbbe6e164ebfbf359df2437",
+        "ERB/MAIN.ERB": "fc13329aa32a0e4152e58ad165733e77c527d27cb02634acd3f1aad49cab54c9"
+      },
+      "native_raw_sha256": "ec30f40e222b9907629876be8a615a4ee4816f89edcc5d83867d8c2e43e1f38a",
+      "native_sources": [
+        "evidence/match-array-boundaries-20261116/runs/EMPTY_MATCH_EV2/native-01/emuera.log",
+        "evidence/match-array-boundaries-20261116/runs/EMPTY_MATCH_EV2/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_EMPTY_MATCH_EV2_0_MATCH_E",
+          "marker": "EMPTY_MATCH_EV2_0_MATCH_E",
+          "wrapped_lines": [
+            13
+          ],
+          "outcome": "return",
+          "line": 39,
+          "diagnostic": null
+        }
+      ]
+    },
+    "EMPTY_MATCH_CV2": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/Chara0.csv": "4e226f5ca2921197e115ec713111f97a9635b7bcdce7c3e91f20ebdf242fa4e9",
+        "csv/VariableSize.csv": "7c33b66539dcd2c8fd07132e3529f3f87df2d58e4fbbe6e164ebfbf359df2437",
+        "ERB/MAIN.ERB": "fb9b7cb680c95ede27a68f85f3d74f018916b5ec7d9fa1e3347d24c960f0d312"
+      },
+      "native_raw_sha256": "ed6e071a33803a21d2b78c5e60dae2a6ae2b569f19b53bbeb78f0901d086d043",
+      "native_sources": [
+        "evidence/match-array-boundaries-20261116/runs/EMPTY_MATCH_CV2/native-01/emuera.log",
+        "evidence/match-array-boundaries-20261116/runs/EMPTY_MATCH_CV2/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_EMPTY_MATCH_CV2_0_MATCH_C",
+          "marker": "EMPTY_MATCH_CV2_0_MATCH_C",
+          "wrapped_lines": [
+            13
+          ],
+          "outcome": "return",
+          "line": 39,
+          "diagnostic": null
+        }
+      ]
+    },
+    "EMPTY_CMATCH_EV2": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/Chara0.csv": "4e226f5ca2921197e115ec713111f97a9635b7bcdce7c3e91f20ebdf242fa4e9",
+        "csv/VariableSize.csv": "7c33b66539dcd2c8fd07132e3529f3f87df2d58e4fbbe6e164ebfbf359df2437",
+        "ERB/MAIN.ERB": "fe6d501386bb88c98d32839fd4cc8fbbf2379698fa4c2cd58f579b50fb1ca0b3"
+      },
+      "native_raw_sha256": "d76ee38560d0de76e44abbf483fda02743ba1d36b1af22ee89ae387abe56a9eb",
+      "native_sources": [
+        "evidence/match-array-boundaries-20261116/runs/EMPTY_CMATCH_EV2/native-01/emuera.log",
+        "evidence/match-array-boundaries-20261116/runs/EMPTY_CMATCH_EV2/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_EMPTY_CMATCH_EV2_0_CMATCH_E",
+          "marker": "EMPTY_CMATCH_EV2_0_CMATCH_E",
+          "wrapped_lines": [
+            13
+          ],
+          "outcome": "return",
+          "line": 39,
+          "diagnostic": null
+        }
+      ]
+    },
+    "EMPTY_CMATCH_CV2": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/Chara0.csv": "4e226f5ca2921197e115ec713111f97a9635b7bcdce7c3e91f20ebdf242fa4e9",
+        "csv/VariableSize.csv": "7c33b66539dcd2c8fd07132e3529f3f87df2d58e4fbbe6e164ebfbf359df2437",
+        "ERB/MAIN.ERB": "e86d395d3aee579c11e4264be8c81d8056baffcd41dcf818b545caf89e52637b"
+      },
+      "native_raw_sha256": "3ae930a7e728b394bcb5fc7c9da8d633d8904002fb30175f4b0b7a3b9883b154",
+      "native_sources": [
+        "evidence/match-array-boundaries-20261116/runs/EMPTY_CMATCH_CV2/native-01/emuera.log",
+        "evidence/match-array-boundaries-20261116/runs/EMPTY_CMATCH_CV2/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_EMPTY_CMATCH_CV2_0_CMATCH_C",
+          "marker": "EMPTY_CMATCH_CV2_0_CMATCH_C",
+          "wrapped_lines": [
+            13
+          ],
+          "outcome": "return",
+          "line": 39,
+          "diagnostic": null
+        }
+      ]
+    },
+    "REVERSE_MATCH_EV2": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/Chara0.csv": "4e226f5ca2921197e115ec713111f97a9635b7bcdce7c3e91f20ebdf242fa4e9",
+        "csv/VariableSize.csv": "7c33b66539dcd2c8fd07132e3529f3f87df2d58e4fbbe6e164ebfbf359df2437",
+        "ERB/MAIN.ERB": "255cf4a963d80c33814121134e9d30a47be3117ba0a6399107a76ff4bb1cfddc"
+      },
+      "native_raw_sha256": "156a722f8adecdc382cf2f48bbd2318c16422ddfac11f036923fb94f7830773d",
+      "native_sources": [
+        "evidence/match-array-boundaries-20261116/runs/REVERSE_MATCH_EV2/native-01/emuera.log",
+        "evidence/match-array-boundaries-20261116/runs/REVERSE_MATCH_EV2/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_REVERSE_MATCH_EV2_0_MATCH_E",
+          "marker": "REVERSE_MATCH_EV2_0_MATCH_E",
+          "wrapped_lines": [
+            13
+          ],
+          "outcome": "return",
+          "line": 39,
+          "diagnostic": null
+        }
+      ]
+    },
+    "REVERSE_MATCH_CV2": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/Chara0.csv": "4e226f5ca2921197e115ec713111f97a9635b7bcdce7c3e91f20ebdf242fa4e9",
+        "csv/VariableSize.csv": "7c33b66539dcd2c8fd07132e3529f3f87df2d58e4fbbe6e164ebfbf359df2437",
+        "ERB/MAIN.ERB": "0c78784fb6d03f9a179ee73006efe832ce7a9cbc4837307077553b15333e8ae9"
+      },
+      "native_raw_sha256": "bfab70ba4694b596f26f596350af167984f560e8031030bfc58d577426ce5bed",
+      "native_sources": [
+        "evidence/match-array-boundaries-20261116/runs/REVERSE_MATCH_CV2/native-01/emuera.log",
+        "evidence/match-array-boundaries-20261116/runs/REVERSE_MATCH_CV2/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_REVERSE_MATCH_CV2_0_MATCH_C",
+          "marker": "REVERSE_MATCH_CV2_0_MATCH_C",
+          "wrapped_lines": [
+            13
+          ],
+          "outcome": "return",
+          "line": 39,
+          "diagnostic": null
+        }
+      ]
+    },
+    "REVERSE_CMATCH_EV2": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/Chara0.csv": "4e226f5ca2921197e115ec713111f97a9635b7bcdce7c3e91f20ebdf242fa4e9",
+        "csv/VariableSize.csv": "7c33b66539dcd2c8fd07132e3529f3f87df2d58e4fbbe6e164ebfbf359df2437",
+        "ERB/MAIN.ERB": "5623f7e605a96a11c8304c345781c3d771706cd50f0dbde49c41ca218302b02a"
+      },
+      "native_raw_sha256": "2b51745e07a86f760c84a3cc2f65b48ad3cb1c42d13238d48fb950d262f65cfb",
+      "native_sources": [
+        "evidence/match-array-boundaries-20261116/runs/REVERSE_CMATCH_EV2/native-01/emuera.log",
+        "evidence/match-array-boundaries-20261116/runs/REVERSE_CMATCH_EV2/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_REVERSE_CMATCH_EV2_0_CMATCH_E",
+          "marker": "REVERSE_CMATCH_EV2_0_CMATCH_E",
+          "wrapped_lines": [
+            13
+          ],
+          "outcome": "return",
+          "line": 39,
+          "diagnostic": null
+        }
+      ]
+    },
+    "REVERSE_CMATCH_CV2": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/Chara0.csv": "4e226f5ca2921197e115ec713111f97a9635b7bcdce7c3e91f20ebdf242fa4e9",
+        "csv/VariableSize.csv": "7c33b66539dcd2c8fd07132e3529f3f87df2d58e4fbbe6e164ebfbf359df2437",
+        "ERB/MAIN.ERB": "ae4a2dd93145446471c967b8839ded83c614cf2263bcb6e09dda2d5b86bfae08"
+      },
+      "native_raw_sha256": "324eb123a4be826d1636c3bcf02f106598d9fedebd87bac262b850363f387fc8",
+      "native_sources": [
+        "evidence/match-array-boundaries-20261116/runs/REVERSE_CMATCH_CV2/native-01/emuera.log",
+        "evidence/match-array-boundaries-20261116/runs/REVERSE_CMATCH_CV2/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_REVERSE_CMATCH_CV2_0_CMATCH_C",
+          "marker": "REVERSE_CMATCH_CV2_0_CMATCH_C",
+          "wrapped_lines": [
+            13
+          ],
+          "outcome": "return",
+          "line": 39,
+          "diagnostic": null
+        }
+      ]
+    },
+    "STARTNEG_MATCH_EV2": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/Chara0.csv": "4e226f5ca2921197e115ec713111f97a9635b7bcdce7c3e91f20ebdf242fa4e9",
+        "csv/VariableSize.csv": "7c33b66539dcd2c8fd07132e3529f3f87df2d58e4fbbe6e164ebfbf359df2437",
+        "ERB/MAIN.ERB": "12880d63934d7723fe49cc1260cd2c35976688bf7263584db97312cfb758ff32"
+      },
+      "native_raw_sha256": "876ef89bd4ce2d3f5d0e7de68cf5d384eaa4b309abec85c49345cf9fe9a124b0",
+      "native_sources": [
+        "evidence/match-array-boundaries-20261116/runs/STARTNEG_MATCH_EV2/native-01/emuera.log",
+        "evidence/match-array-boundaries-20261116/runs/STARTNEG_MATCH_EV2/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_STARTNEG_MATCH_EV2_0_MATCH_E",
+          "marker": "STARTNEG_MATCH_EV2_0_MATCH_E",
+          "wrapped_lines": [],
+          "outcome": "range_error",
+          "line": 39,
+          "diagnostic": "エラー内容：MATCH命令の第3引数(-1)は配列ZZMNの範囲外です"
+        }
+      ]
+    },
+    "STARTNEG_MATCH_CV2": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/Chara0.csv": "4e226f5ca2921197e115ec713111f97a9635b7bcdce7c3e91f20ebdf242fa4e9",
+        "csv/VariableSize.csv": "7c33b66539dcd2c8fd07132e3529f3f87df2d58e4fbbe6e164ebfbf359df2437",
+        "ERB/MAIN.ERB": "6c4baa8ab30a4fd824d9270a9c04ad054e0c8f7bc3b0b56bc61134ab4ffe3be7"
+      },
+      "native_raw_sha256": "b1d07c3388cde09d2cf2635486f2ddca54f7f1ad414fa67e62dca65d456ef91a",
+      "native_sources": [
+        "evidence/match-array-boundaries-20261116/runs/STARTNEG_MATCH_CV2/native-01/emuera.log",
+        "evidence/match-array-boundaries-20261116/runs/STARTNEG_MATCH_CV2/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_STARTNEG_MATCH_CV2_0_MATCH_C",
+          "marker": "STARTNEG_MATCH_CV2_0_MATCH_C",
+          "wrapped_lines": [],
+          "outcome": "range_error",
+          "line": 39,
+          "diagnostic": "エラー内容：MATCH命令の第3引数(-1)は配列ZZMNの範囲外です"
+        }
+      ]
+    },
+    "STARTNEG_CMATCH_EV2": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/Chara0.csv": "4e226f5ca2921197e115ec713111f97a9635b7bcdce7c3e91f20ebdf242fa4e9",
+        "csv/VariableSize.csv": "7c33b66539dcd2c8fd07132e3529f3f87df2d58e4fbbe6e164ebfbf359df2437",
+        "ERB/MAIN.ERB": "be1f51bf7507f7c8c8f948e4a85f682c47cc3ebc1980e1a179ef5aeea3845df8"
+      },
+      "native_raw_sha256": "fd144ac47a09c78efa3301485855331f0a8774dbfa27c66355150e76c64ce4f3",
+      "native_sources": [
+        "evidence/match-array-boundaries-20261116/runs/STARTNEG_CMATCH_EV2/native-01/emuera.log",
+        "evidence/match-array-boundaries-20261116/runs/STARTNEG_CMATCH_EV2/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_STARTNEG_CMATCH_EV2_0_CMATCH_E",
+          "marker": "STARTNEG_CMATCH_EV2_0_CMATCH_E",
+          "wrapped_lines": [],
+          "outcome": "range_error",
+          "line": 39,
+          "diagnostic": "エラー内容：CMATCH関数の範囲指定がキャラクタ配列の範囲を超えています(-1～4)"
+        }
+      ]
+    },
+    "STARTNEG_CMATCH_CV2": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/Chara0.csv": "4e226f5ca2921197e115ec713111f97a9635b7bcdce7c3e91f20ebdf242fa4e9",
+        "csv/VariableSize.csv": "7c33b66539dcd2c8fd07132e3529f3f87df2d58e4fbbe6e164ebfbf359df2437",
+        "ERB/MAIN.ERB": "7a2ef0bdc5994e88768336eaba3fedf05cc8b212a6d494888eb3d7d117b50327"
+      },
+      "native_raw_sha256": "80888be8c793d72bbd12f2e0b0965a233f285942996c603e889be8c4b55d1e6b",
+      "native_sources": [
+        "evidence/match-array-boundaries-20261116/runs/STARTNEG_CMATCH_CV2/native-01/emuera.log",
+        "evidence/match-array-boundaries-20261116/runs/STARTNEG_CMATCH_CV2/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_STARTNEG_CMATCH_CV2_0_CMATCH_C",
+          "marker": "STARTNEG_CMATCH_CV2_0_CMATCH_C",
+          "wrapped_lines": [],
+          "outcome": "range_error",
+          "line": 39,
+          "diagnostic": "エラー内容：CMATCH関数の範囲指定がキャラクタ配列の範囲を超えています(-1～4)"
+        }
+      ]
+    },
+    "END5_MATCH_EV2": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/Chara0.csv": "4e226f5ca2921197e115ec713111f97a9635b7bcdce7c3e91f20ebdf242fa4e9",
+        "csv/VariableSize.csv": "7c33b66539dcd2c8fd07132e3529f3f87df2d58e4fbbe6e164ebfbf359df2437",
+        "ERB/MAIN.ERB": "61d84f136b11e3e59f7cd318b9503ebf649fca25a66f05e1712662d689c5e53e"
+      },
+      "native_raw_sha256": "1947a6a920e15ca9244ed0669acaee4e45dd6e8bd0739df68688f49c806e6df0",
+      "native_sources": [
+        "evidence/match-array-boundaries-20261116/runs/END5_MATCH_EV2/native-01/emuera.log",
+        "evidence/match-array-boundaries-20261116/runs/END5_MATCH_EV2/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_END5_MATCH_EV2_0_MATCH_E",
+          "marker": "END5_MATCH_EV2_0_MATCH_E",
+          "wrapped_lines": [],
+          "outcome": "range_error",
+          "line": 39,
+          "diagnostic": "エラー内容：MATCH命令の第4引数(5)は配列ZZMNの範囲外です"
+        }
+      ]
+    },
+    "END5_MATCH_CV2": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/Chara0.csv": "4e226f5ca2921197e115ec713111f97a9635b7bcdce7c3e91f20ebdf242fa4e9",
+        "csv/VariableSize.csv": "7c33b66539dcd2c8fd07132e3529f3f87df2d58e4fbbe6e164ebfbf359df2437",
+        "ERB/MAIN.ERB": "d6e297e245bba15b0a770e11b4604e59f45f7ceae57a38051b4d61a3bc4472d9"
+      },
+      "native_raw_sha256": "72f39118cac11e4b8b699fad7e7334b998f814d4488d63fe6aa4f77f47f2a930",
+      "native_sources": [
+        "evidence/match-array-boundaries-20261116/runs/END5_MATCH_CV2/native-01/emuera.log",
+        "evidence/match-array-boundaries-20261116/runs/END5_MATCH_CV2/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_END5_MATCH_CV2_0_MATCH_C",
+          "marker": "END5_MATCH_CV2_0_MATCH_C",
+          "wrapped_lines": [],
+          "outcome": "range_error",
+          "line": 39,
+          "diagnostic": "エラー内容：MATCH命令の第4引数(5)は配列ZZMNの範囲外です"
+        }
+      ]
+    },
+    "END5_CMATCH_EV2": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/Chara0.csv": "4e226f5ca2921197e115ec713111f97a9635b7bcdce7c3e91f20ebdf242fa4e9",
+        "csv/VariableSize.csv": "7c33b66539dcd2c8fd07132e3529f3f87df2d58e4fbbe6e164ebfbf359df2437",
+        "ERB/MAIN.ERB": "6cc63a5297d8e99b3979b092f91d1352d52c43ec3e069ba746b774ad812201f9"
+      },
+      "native_raw_sha256": "de23ad12ae9210ffd61891fd2258a340eb4a019ed59be32c3f3f408723cda2e7",
+      "native_sources": [
+        "evidence/match-array-boundaries-20261116/runs/END5_CMATCH_EV2/native-01/emuera.log",
+        "evidence/match-array-boundaries-20261116/runs/END5_CMATCH_EV2/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_END5_CMATCH_EV2_0_CMATCH_E",
+          "marker": "END5_CMATCH_EV2_0_CMATCH_E",
+          "wrapped_lines": [],
+          "outcome": "range_error",
+          "line": 39,
+          "diagnostic": "エラー内容：CMATCH関数の範囲指定がキャラクタ配列の範囲を超えています(0～5)"
+        }
+      ]
+    },
+    "END5_CMATCH_CV2": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/Chara0.csv": "4e226f5ca2921197e115ec713111f97a9635b7bcdce7c3e91f20ebdf242fa4e9",
+        "csv/VariableSize.csv": "7c33b66539dcd2c8fd07132e3529f3f87df2d58e4fbbe6e164ebfbf359df2437",
+        "ERB/MAIN.ERB": "ab5c294397f27372f9ea053ec0cf8242d2896be398c5c7d8bde49aa10533d489"
+      },
+      "native_raw_sha256": "8f869ad7dd2c55695956e6a42a0ef99a5e8de787344f85a340a0c5a95420998e",
+      "native_sources": [
+        "evidence/match-array-boundaries-20261116/runs/END5_CMATCH_CV2/native-01/emuera.log",
+        "evidence/match-array-boundaries-20261116/runs/END5_CMATCH_CV2/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_END5_CMATCH_CV2_0_CMATCH_C",
+          "marker": "END5_CMATCH_CV2_0_CMATCH_C",
+          "wrapped_lines": [],
+          "outcome": "range_error",
+          "line": 39,
+          "diagnostic": "エラー内容：CMATCH関数の範囲指定がキャラクタ配列の範囲を超えています(0～5)"
+        }
+      ]
+    },
+    "STRINGSV2": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "csv/Chara0.csv": "4e226f5ca2921197e115ec713111f97a9635b7bcdce7c3e91f20ebdf242fa4e9",
+        "csv/VariableSize.csv": "7c33b66539dcd2c8fd07132e3529f3f87df2d58e4fbbe6e164ebfbf359df2437",
+        "ERB/MAIN.ERB": "ff13176eff79e532283cfff4d2bd2f4cbec3f05966a97fd1ba7af97028d1873c"
+      },
+      "native_raw_sha256": "7b041eeb60dfeff2c56c48d2afec6023007a8529dd8980348267abf73ac78046",
+      "native_sources": [
+        "evidence/match-array-boundaries-20261116/runs/STRINGSV2/native-01/emuera.log",
+        "evidence/match-array-boundaries-20261116/runs/STRINGSV2/native-02/emuera.log"
+      ],
+      "cases": [
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_STRINGSV2_0_MATCH_E",
+          "marker": "STRINGSV2_0_MATCH_E",
+          "wrapped_lines": [
+            13
+          ],
+          "outcome": "return",
+          "line": 39,
+          "diagnostic": null
+        },
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_STRINGSV2_1_MATCH_E",
+          "marker": "STRINGSV2_1_MATCH_E",
+          "wrapped_lines": [
+            26
+          ],
+          "outcome": "return",
+          "line": 54,
+          "diagnostic": null
+        },
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_STRINGSV2_2_MATCH_E",
+          "marker": "STRINGSV2_2_MATCH_E",
+          "wrapped_lines": [
+            39
+          ],
+          "outcome": "return",
+          "line": 69,
+          "diagnostic": null
+        },
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_STRINGSV2_3_MATCH_E",
+          "marker": "STRINGSV2_3_MATCH_E",
+          "wrapped_lines": [
+            52
+          ],
+          "outcome": "return",
+          "line": 84,
+          "diagnostic": null
+        },
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_STRINGSV2_4_MATCH_C",
+          "marker": "STRINGSV2_4_MATCH_C",
+          "wrapped_lines": [
+            65
+          ],
+          "outcome": "return",
+          "line": 99,
+          "diagnostic": null
+        },
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_STRINGSV2_5_MATCH_C",
+          "marker": "STRINGSV2_5_MATCH_C",
+          "wrapped_lines": [
+            78
+          ],
+          "outcome": "return",
+          "line": 114,
+          "diagnostic": null
+        },
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_STRINGSV2_6_MATCH_C",
+          "marker": "STRINGSV2_6_MATCH_C",
+          "wrapped_lines": [
+            91
+          ],
+          "outcome": "return",
+          "line": 129,
+          "diagnostic": null
+        },
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_STRINGSV2_7_MATCH_C",
+          "marker": "STRINGSV2_7_MATCH_C",
+          "wrapped_lines": [
+            104
+          ],
+          "outcome": "return",
+          "line": 144,
+          "diagnostic": null
+        },
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_STRINGSV2_8_CMATCH_E",
+          "marker": "STRINGSV2_8_CMATCH_E",
+          "wrapped_lines": [
+            117
+          ],
+          "outcome": "return",
+          "line": 159,
+          "diagnostic": null
+        },
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_STRINGSV2_9_CMATCH_E",
+          "marker": "STRINGSV2_9_CMATCH_E",
+          "wrapped_lines": [
+            130
+          ],
+          "outcome": "return",
+          "line": 174,
+          "diagnostic": null
+        },
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_STRINGSV2_10_CMATCH_E",
+          "marker": "STRINGSV2_10_CMATCH_E",
+          "wrapped_lines": [
+            143
+          ],
+          "outcome": "return",
+          "line": 189,
+          "diagnostic": null
+        },
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_STRINGSV2_11_CMATCH_E",
+          "marker": "STRINGSV2_11_CMATCH_E",
+          "wrapped_lines": [
+            156
+          ],
+          "outcome": "return",
+          "line": 204,
+          "diagnostic": null
+        },
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_STRINGSV2_12_CMATCH_C",
+          "marker": "STRINGSV2_12_CMATCH_C",
+          "wrapped_lines": [
+            169
+          ],
+          "outcome": "return",
+          "line": 219,
+          "diagnostic": null
+        },
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_STRINGSV2_13_CMATCH_C",
+          "marker": "STRINGSV2_13_CMATCH_C",
+          "wrapped_lines": [
+            182
+          ],
+          "outcome": "return",
+          "line": 234,
+          "diagnostic": null
+        },
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_STRINGSV2_14_CMATCH_C",
+          "marker": "STRINGSV2_14_CMATCH_C",
+          "wrapped_lines": [
+            195
+          ],
+          "outcome": "return",
+          "line": 249,
+          "diagnostic": null
+        },
+        {
+          "case_id": "MATCHARRAY_PARENT_20261116_STRINGSV2_15_CMATCH_C",
+          "marker": "STRINGSV2_15_CMATCH_C",
+          "wrapped_lines": [
+            208
+          ],
+          "outcome": "return",
+          "line": 264,
+          "diagnostic": null
+        }
+      ]
+    }
+  }
+}

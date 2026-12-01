@@ -1,0 +1,999 @@
+{
+  "survey_sha256": "9a9497c5cff98477e17d068d10e06a97f29f0dd2306650d8bd64b3041c943124",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "fixture_manifest_sha256": "909aec474f3da22cb30494c4d1acccb3fd6c4f0dc79e44b7faa2e792efbcfd8d",
+  "counts": {
+    "argument helper fault before target body": 12,
+    "target runtime argument or numeric guard": 12
+  },
+  "cases": {
+    "SUBSTRING_EXPR_HELPER_ERROR_1": {
+      "requirement_scope": "REQ1763",
+      "scope": "argument helper fault before target body",
+      "target_line": [
+        9,
+        "STR:0 '= SUBSTRING(ZZARG1(),ZZARG2(),ZZARG3())"
+      ],
+      "stop_line": 19,
+      "diagnostic": "0による除算が行なわれました",
+      "native_candidate_trace": [
+        "BEFORE SUBSTRING_EXPR_HELPER_ERROR_1",
+        "ARG1 COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": false,
+      "bindings": [
+        {
+          "engine": "native-01",
+          "path": "evidence/remaining-96-20261117/assets/B051/native-01/raw.bin",
+          "sha256": "53c368671d14f35e8ed15951857bc50f1ea9ecc21203dd2f9f485ad1a0cdfaa2"
+        },
+        {
+          "engine": "native-02",
+          "path": "evidence/remaining-96-20261117/assets/B051/native-02/raw.bin",
+          "sha256": "53c368671d14f35e8ed15951857bc50f1ea9ecc21203dd2f9f485ad1a0cdfaa2"
+        },
+        {
+          "engine": "public-01",
+          "path": "evidence/remaining-96-20261117/assets/B051/public-01/raw.bin",
+          "sha256": "a2daf886f084dfd1eae722337c8b9152e5d5778e9898dbc8930c61cd4d154f5c"
+        }
+      ],
+      "candidate_stdout_sha256": "88edf6dd03f1b189e8aab0ce98afce9bd6784995248f8eb09634a748a6f0faac",
+      "candidate_stderr_sha256": "24b1b55b81690c2e13af9a6930778f9ba1c71653c0f3e2900f0e0edf390c24ed"
+    },
+    "SUBSTRING_EXPR_HELPER_ERROR_2": {
+      "requirement_scope": "REQ1763",
+      "scope": "argument helper fault before target body",
+      "target_line": [
+        9,
+        "STR:0 '= SUBSTRING(ZZARG1(),ZZARG2(),ZZARG3())"
+      ],
+      "stop_line": 26,
+      "diagnostic": "0による除算が行なわれました",
+      "native_candidate_trace": [
+        "BEFORE SUBSTRING_EXPR_HELPER_ERROR_2",
+        "ARG1 COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "ARG2 COUNT=2 ORDER=12 INT=777 STR=[SENTINEL]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": false,
+      "bindings": [
+        {
+          "engine": "native-01",
+          "path": "evidence/remaining-96-20261117/assets/B052/native-01/raw.bin",
+          "sha256": "6ccb20909a92097603cd9ff98d4d8622b85cb6c986e930451fab8d6f40f5647b"
+        },
+        {
+          "engine": "native-02",
+          "path": "evidence/remaining-96-20261117/assets/B052/native-02/raw.bin",
+          "sha256": "6ccb20909a92097603cd9ff98d4d8622b85cb6c986e930451fab8d6f40f5647b"
+        },
+        {
+          "engine": "public-01",
+          "path": "evidence/remaining-96-20261117/assets/B052/public-01/raw.bin",
+          "sha256": "446525460de7fd102a96ce3226023951a46dd3a31306d405dccad1c67eaab267"
+        }
+      ],
+      "candidate_stdout_sha256": "070b77d07deb3daed451867a1604dba30546027fddcb7a6ed00ee4fdb8b26e0b",
+      "candidate_stderr_sha256": "57b797e119fde9144866d098dc274ca7bba98af9a99efec4da668a8876379d32"
+    },
+    "SUBSTRING_EXPR_HELPER_ERROR_3": {
+      "requirement_scope": "REQ1763",
+      "scope": "argument helper fault before target body",
+      "target_line": [
+        9,
+        "STR:0 '= SUBSTRING(ZZARG1(),ZZARG2(),ZZARG3())"
+      ],
+      "stop_line": 33,
+      "diagnostic": "0による除算が行なわれました",
+      "native_candidate_trace": [
+        "BEFORE SUBSTRING_EXPR_HELPER_ERROR_3",
+        "ARG1 COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "ARG2 COUNT=2 ORDER=12 INT=777 STR=[SENTINEL]",
+        "ARG3 COUNT=3 ORDER=123 INT=777 STR=[SENTINEL]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": false,
+      "bindings": [
+        {
+          "engine": "native-01",
+          "path": "evidence/remaining-96-20261117/assets/B053/native-01/raw.bin",
+          "sha256": "076cbf44461daee5a88925a6733516370fd98a2053889b578646bc304ba00000"
+        },
+        {
+          "engine": "native-02",
+          "path": "evidence/remaining-96-20261117/assets/B053/native-02/raw.bin",
+          "sha256": "076cbf44461daee5a88925a6733516370fd98a2053889b578646bc304ba00000"
+        },
+        {
+          "engine": "public-01",
+          "path": "evidence/remaining-96-20261117/assets/B053/public-01/raw.bin",
+          "sha256": "8f067e08075ce0973c2f02a6010f048e1a479b9c6ef64797b8c37fb354549f6f"
+        }
+      ],
+      "candidate_stdout_sha256": "65a27a7ec020ac9d5d7741fb47b931746d71c89607342a77afe974547f4b8b29",
+      "candidate_stderr_sha256": "e110a74b4f69511696aa5a4283a541a15994085c0248839e4a524dcb29874460"
+    },
+    "SUBSTRING_METHOD_HELPER_ERROR_1": {
+      "requirement_scope": "REQ2538",
+      "scope": "argument helper fault before target body",
+      "target_line": [
+        9,
+        "SUBSTRING ZZARG1(),ZZARG2(),ZZARG3()"
+      ],
+      "stop_line": 19,
+      "diagnostic": "0による除算が行なわれました",
+      "native_candidate_trace": [
+        "BEFORE SUBSTRING_METHOD_HELPER_ERROR_1",
+        "ARG1 COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": false,
+      "bindings": [
+        {
+          "engine": "native-01",
+          "path": "evidence/remaining-96-20261117/assets/B060/native-01/raw.bin",
+          "sha256": "08836f4c294b17b7e04429d7e54d947f9a003d4904edc6e059076bf1d93c27f9"
+        },
+        {
+          "engine": "native-02",
+          "path": "evidence/remaining-96-20261117/assets/B060/native-02/raw.bin",
+          "sha256": "08836f4c294b17b7e04429d7e54d947f9a003d4904edc6e059076bf1d93c27f9"
+        },
+        {
+          "engine": "public-01",
+          "path": "evidence/remaining-96-20261117/assets/B060/public-01/raw.bin",
+          "sha256": "04995db227ec51e5f84b3873c41905943bfffa64b6dba928082d152f8fb696cb"
+        }
+      ],
+      "candidate_stdout_sha256": "9a583d8bbe4dacdb202064a29a1869433ee25d168be4f5db0f4aae8f40913b7e",
+      "candidate_stderr_sha256": "24b1b55b81690c2e13af9a6930778f9ba1c71653c0f3e2900f0e0edf390c24ed"
+    },
+    "SUBSTRING_METHOD_HELPER_ERROR_2": {
+      "requirement_scope": "REQ2538",
+      "scope": "argument helper fault before target body",
+      "target_line": [
+        9,
+        "SUBSTRING ZZARG1(),ZZARG2(),ZZARG3()"
+      ],
+      "stop_line": 26,
+      "diagnostic": "0による除算が行なわれました",
+      "native_candidate_trace": [
+        "BEFORE SUBSTRING_METHOD_HELPER_ERROR_2",
+        "ARG1 COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "ARG2 COUNT=2 ORDER=12 INT=777 STR=[SENTINEL]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": false,
+      "bindings": [
+        {
+          "engine": "native-01",
+          "path": "evidence/remaining-96-20261117/assets/B061/native-01/raw.bin",
+          "sha256": "93ef9c9aa38848613075269b596fd30b903bafa21c5fc0872ece790aa594b79e"
+        },
+        {
+          "engine": "native-02",
+          "path": "evidence/remaining-96-20261117/assets/B061/native-02/raw.bin",
+          "sha256": "93ef9c9aa38848613075269b596fd30b903bafa21c5fc0872ece790aa594b79e"
+        },
+        {
+          "engine": "public-01",
+          "path": "evidence/remaining-96-20261117/assets/B061/public-01/raw.bin",
+          "sha256": "7b2763f7d519641ace4561cb100104a3fe93530f59545c2be076c7b48f548d84"
+        }
+      ],
+      "candidate_stdout_sha256": "2957921df25b708cc623c08bd50f3289a06c9e62f10571220e55ede3bebae369",
+      "candidate_stderr_sha256": "57b797e119fde9144866d098dc274ca7bba98af9a99efec4da668a8876379d32"
+    },
+    "SUBSTRING_METHOD_HELPER_ERROR_3": {
+      "requirement_scope": "REQ2538",
+      "scope": "argument helper fault before target body",
+      "target_line": [
+        9,
+        "SUBSTRING ZZARG1(),ZZARG2(),ZZARG3()"
+      ],
+      "stop_line": 33,
+      "diagnostic": "0による除算が行なわれました",
+      "native_candidate_trace": [
+        "BEFORE SUBSTRING_METHOD_HELPER_ERROR_3",
+        "ARG1 COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "ARG2 COUNT=2 ORDER=12 INT=777 STR=[SENTINEL]",
+        "ARG3 COUNT=3 ORDER=123 INT=777 STR=[SENTINEL]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": false,
+      "bindings": [
+        {
+          "engine": "native-01",
+          "path": "evidence/remaining-96-20261117/assets/B062/native-01/raw.bin",
+          "sha256": "02b53c2922e713435c42838c6faab3648ac77c5b7e54417b3d72ed7616257adb"
+        },
+        {
+          "engine": "native-02",
+          "path": "evidence/remaining-96-20261117/assets/B062/native-02/raw.bin",
+          "sha256": "02b53c2922e713435c42838c6faab3648ac77c5b7e54417b3d72ed7616257adb"
+        },
+        {
+          "engine": "public-01",
+          "path": "evidence/remaining-96-20261117/assets/B062/public-01/raw.bin",
+          "sha256": "af4d7edaca1907b6d65d053342589d01897eac133fa02b9b06ea4f3adc5df468"
+        }
+      ],
+      "candidate_stdout_sha256": "1cfc5d5eac650ca385a4e8e6b2b1af5c889aaed3d405927809d14848c0bee31f",
+      "candidate_stderr_sha256": "e110a74b4f69511696aa5a4283a541a15994085c0248839e4a524dcb29874460"
+    },
+    "SUBSTRINGU_EXPR_HELPER_ERROR_1": {
+      "requirement_scope": "REQ1768",
+      "scope": "argument helper fault before target body",
+      "target_line": [
+        9,
+        "STR:0 '= SUBSTRINGU(ZZARG1(),ZZARG2(),ZZARG3())"
+      ],
+      "stop_line": 19,
+      "diagnostic": "0による除算が行なわれました",
+      "native_candidate_trace": [
+        "BEFORE SUBSTRINGU_EXPR_HELPER_ERROR_1",
+        "ARG1 COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": false,
+      "bindings": [
+        {
+          "engine": "native-01",
+          "path": "evidence/remaining-96-20261117/assets/B033/native-01/raw.bin",
+          "sha256": "8480a3ad3abcdf3fc68d759abd00808f87190a282f5b86cd69ba2308373c2099"
+        },
+        {
+          "engine": "native-02",
+          "path": "evidence/remaining-96-20261117/assets/B033/native-02/raw.bin",
+          "sha256": "8480a3ad3abcdf3fc68d759abd00808f87190a282f5b86cd69ba2308373c2099"
+        },
+        {
+          "engine": "public-01",
+          "path": "evidence/remaining-96-20261117/assets/B033/public-01/raw.bin",
+          "sha256": "d9a12c22f55ace1494d181b7be21ca1ec7951e89a98ce3845a0ad07f978bbd2d"
+        }
+      ],
+      "candidate_stdout_sha256": "5eaeb88cc3c02b31961c493408d319ea22d42139c6ee321c3d45ed1f70c23eb3",
+      "candidate_stderr_sha256": "24b1b55b81690c2e13af9a6930778f9ba1c71653c0f3e2900f0e0edf390c24ed"
+    },
+    "SUBSTRINGU_EXPR_HELPER_ERROR_2": {
+      "requirement_scope": "REQ1768",
+      "scope": "argument helper fault before target body",
+      "target_line": [
+        9,
+        "STR:0 '= SUBSTRINGU(ZZARG1(),ZZARG2(),ZZARG3())"
+      ],
+      "stop_line": 26,
+      "diagnostic": "0による除算が行なわれました",
+      "native_candidate_trace": [
+        "BEFORE SUBSTRINGU_EXPR_HELPER_ERROR_2",
+        "ARG1 COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "ARG2 COUNT=2 ORDER=12 INT=777 STR=[SENTINEL]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": false,
+      "bindings": [
+        {
+          "engine": "native-01",
+          "path": "evidence/remaining-96-20261117/assets/B034/native-01/raw.bin",
+          "sha256": "762e1121f42a81cb9479ffd26a6f60d5e8deb267871004a21f66ab038184a51a"
+        },
+        {
+          "engine": "native-02",
+          "path": "evidence/remaining-96-20261117/assets/B034/native-02/raw.bin",
+          "sha256": "762e1121f42a81cb9479ffd26a6f60d5e8deb267871004a21f66ab038184a51a"
+        },
+        {
+          "engine": "public-01",
+          "path": "evidence/remaining-96-20261117/assets/B034/public-01/raw.bin",
+          "sha256": "a0414929fdbc1a8f2a02cdcfd9d2446814de2968a19a23a682cfec8c2189e0f5"
+        }
+      ],
+      "candidate_stdout_sha256": "e62fd2efaba7c8ee56f8c9b3a9ca1cbce049b4c215b6645eec9a5d615c5a2daa",
+      "candidate_stderr_sha256": "57b797e119fde9144866d098dc274ca7bba98af9a99efec4da668a8876379d32"
+    },
+    "SUBSTRINGU_EXPR_HELPER_ERROR_3": {
+      "requirement_scope": "REQ1768",
+      "scope": "argument helper fault before target body",
+      "target_line": [
+        9,
+        "STR:0 '= SUBSTRINGU(ZZARG1(),ZZARG2(),ZZARG3())"
+      ],
+      "stop_line": 33,
+      "diagnostic": "0による除算が行なわれました",
+      "native_candidate_trace": [
+        "BEFORE SUBSTRINGU_EXPR_HELPER_ERROR_3",
+        "ARG1 COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "ARG2 COUNT=2 ORDER=12 INT=777 STR=[SENTINEL]",
+        "ARG3 COUNT=3 ORDER=123 INT=777 STR=[SENTINEL]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": false,
+      "bindings": [
+        {
+          "engine": "native-01",
+          "path": "evidence/remaining-96-20261117/assets/B035/native-01/raw.bin",
+          "sha256": "f85558febe85c67c195c763bf58f393b22726049a200e644c6f0f4f709c95dde"
+        },
+        {
+          "engine": "native-02",
+          "path": "evidence/remaining-96-20261117/assets/B035/native-02/raw.bin",
+          "sha256": "f85558febe85c67c195c763bf58f393b22726049a200e644c6f0f4f709c95dde"
+        },
+        {
+          "engine": "public-01",
+          "path": "evidence/remaining-96-20261117/assets/B035/public-01/raw.bin",
+          "sha256": "881927be77b4e79c367000c3354aa260f1d14956fe97e0785f3629ea2b6ce30c"
+        }
+      ],
+      "candidate_stdout_sha256": "09b277363e7b012bb43a8a94e3208d6417be65e0672309cfc2fe8617cf416a06",
+      "candidate_stderr_sha256": "e110a74b4f69511696aa5a4283a541a15994085c0248839e4a524dcb29874460"
+    },
+    "SUBSTRINGU_METHOD_HELPER_ERROR_1": {
+      "requirement_scope": "REQ2543",
+      "scope": "argument helper fault before target body",
+      "target_line": [
+        9,
+        "SUBSTRINGU ZZARG1(),ZZARG2(),ZZARG3()"
+      ],
+      "stop_line": 19,
+      "diagnostic": "0による除算が行なわれました",
+      "native_candidate_trace": [
+        "BEFORE SUBSTRINGU_METHOD_HELPER_ERROR_1",
+        "ARG1 COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": false,
+      "bindings": [
+        {
+          "engine": "native-01",
+          "path": "evidence/remaining-96-20261117/assets/B042/native-01/raw.bin",
+          "sha256": "1ff4873539d67adb2d8729180946ba3fa51edc1a917135c55560209e6e5d4943"
+        },
+        {
+          "engine": "native-02",
+          "path": "evidence/remaining-96-20261117/assets/B042/native-02/raw.bin",
+          "sha256": "1ff4873539d67adb2d8729180946ba3fa51edc1a917135c55560209e6e5d4943"
+        },
+        {
+          "engine": "public-01",
+          "path": "evidence/remaining-96-20261117/assets/B042/public-01/raw.bin",
+          "sha256": "1502bfd716391a7449cd4616bf3c0af568cf7784d3715508d0bc2f6f5244194f"
+        }
+      ],
+      "candidate_stdout_sha256": "ba0285fde6177a4e5646a94d1deaa3b09d1620ae672e851302740f47407a63e3",
+      "candidate_stderr_sha256": "24b1b55b81690c2e13af9a6930778f9ba1c71653c0f3e2900f0e0edf390c24ed"
+    },
+    "SUBSTRINGU_METHOD_HELPER_ERROR_2": {
+      "requirement_scope": "REQ2543",
+      "scope": "argument helper fault before target body",
+      "target_line": [
+        9,
+        "SUBSTRINGU ZZARG1(),ZZARG2(),ZZARG3()"
+      ],
+      "stop_line": 26,
+      "diagnostic": "0による除算が行なわれました",
+      "native_candidate_trace": [
+        "BEFORE SUBSTRINGU_METHOD_HELPER_ERROR_2",
+        "ARG1 COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "ARG2 COUNT=2 ORDER=12 INT=777 STR=[SENTINEL]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": false,
+      "bindings": [
+        {
+          "engine": "native-01",
+          "path": "evidence/remaining-96-20261117/assets/B043/native-01/raw.bin",
+          "sha256": "588d3ee0fead138baf97ee1346883bc2d531140ec0b95f424d56972c094f6868"
+        },
+        {
+          "engine": "native-02",
+          "path": "evidence/remaining-96-20261117/assets/B043/native-02/raw.bin",
+          "sha256": "588d3ee0fead138baf97ee1346883bc2d531140ec0b95f424d56972c094f6868"
+        },
+        {
+          "engine": "public-01",
+          "path": "evidence/remaining-96-20261117/assets/B043/public-01/raw.bin",
+          "sha256": "ebf2463b754d8a8d2307ee7ede87c870777a99fbc42a0a4a5bd7313d3fc06f0f"
+        }
+      ],
+      "candidate_stdout_sha256": "9ab0f8f68e4f0ca4ed9b95123447437fe8965d820f379aa7e59b80f3368789bb",
+      "candidate_stderr_sha256": "57b797e119fde9144866d098dc274ca7bba98af9a99efec4da668a8876379d32"
+    },
+    "SUBSTRINGU_METHOD_HELPER_ERROR_3": {
+      "requirement_scope": "REQ2543",
+      "scope": "argument helper fault before target body",
+      "target_line": [
+        9,
+        "SUBSTRINGU ZZARG1(),ZZARG2(),ZZARG3()"
+      ],
+      "stop_line": 33,
+      "diagnostic": "0による除算が行なわれました",
+      "native_candidate_trace": [
+        "BEFORE SUBSTRINGU_METHOD_HELPER_ERROR_3",
+        "ARG1 COUNT=1 ORDER=1 INT=777 STR=[SENTINEL]",
+        "ARG2 COUNT=2 ORDER=12 INT=777 STR=[SENTINEL]",
+        "ARG3 COUNT=3 ORDER=123 INT=777 STR=[SENTINEL]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": false,
+      "bindings": [
+        {
+          "engine": "native-01",
+          "path": "evidence/remaining-96-20261117/assets/B044/native-01/raw.bin",
+          "sha256": "3a5d146889dc22e5d3405fa98d500eeeb75366ec5856ccc299db99370d00030a"
+        },
+        {
+          "engine": "native-02",
+          "path": "evidence/remaining-96-20261117/assets/B044/native-02/raw.bin",
+          "sha256": "3a5d146889dc22e5d3405fa98d500eeeb75366ec5856ccc299db99370d00030a"
+        },
+        {
+          "engine": "public-01",
+          "path": "evidence/remaining-96-20261117/assets/B044/public-01/raw.bin",
+          "sha256": "2027049de4913d77a54c2ee55b8848b7e17d81e7d06ce5db803de3a80dd02705"
+        }
+      ],
+      "candidate_stdout_sha256": "e93dec31d6fe3a909c73aaf7c81b92ff0777a8cf53f94ae2802467af294cb6f2",
+      "candidate_stderr_sha256": "e110a74b4f69511696aa5a4283a541a15994085c0248839e4a524dcb29874460"
+    },
+    "MATH254_CBRT_expression_m8": {
+      "requirement_scope": "REQ1614",
+      "scope": "target runtime argument or numeric guard",
+      "target_line": [
+        15,
+        "ZZ254V = CBRT(ZZ254CBRTEXPRESSION0())"
+      ],
+      "stop_line": 15,
+      "diagnostic": "CBRT関数の引数に負の値が指定されました",
+      "native_candidate_trace": [
+        "BEGIN254 CBRT_expression_m8",
+        "BEFORE254 R0=7254 R1=8254 S=[ZZ254_SENT]",
+        "TRACE254 ARG=1 COUNT=1 ORDER=1 R0=7254 R1=8254 S=[ZZ254_SENT]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": true,
+      "bindings": [
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_CBRT_expression_m8/native-01/emuera.log",
+          "sha256": "02e2f7fd8744a772bc1ea9aecb53b7491a4a355cd0e88bd1eb1224588e714e32"
+        },
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_CBRT_expression_m8/native-02/emuera.log",
+          "sha256": "02e2f7fd8744a772bc1ea9aecb53b7491a4a355cd0e88bd1eb1224588e714e32"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_CBRT_expression_m8/public-01/emuera.log",
+          "sha256": "c2f77cbaf1efc95158c8f3ca9d03e833b067a53a854f7604987c18fdb67d3017"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_CBRT_expression_m8/public-01/verified.stdout.bin",
+          "sha256": "f4e04b5170853640e4806fcf50dd7dcce5f233a6b3102e5921a66ab3cd962015"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_CBRT_expression_m8/public-01/verified.stderr.bin",
+          "sha256": "5ce82403f4d5d0d01217cb574a91801cc85869fbca4de70b53af081254ab5cc9"
+        }
+      ],
+      "candidate_stdout_sha256": "c3f79c7a971c26d7d74437af1295ab766a326563a922793f7d1fb2ab9b8572ed",
+      "candidate_stderr_sha256": "cf332f4422343e4ba249ffca5bd951e26ae840a005549006f3a6121c74953dde"
+    },
+    "MATH254_CBRT_expression_m1": {
+      "requirement_scope": "REQ1614",
+      "scope": "target runtime argument or numeric guard",
+      "target_line": [
+        15,
+        "ZZ254V = CBRT(ZZ254CBRTEXPRESSION0())"
+      ],
+      "stop_line": 15,
+      "diagnostic": "CBRT関数の引数に負の値が指定されました",
+      "native_candidate_trace": [
+        "BEGIN254 CBRT_expression_m1",
+        "BEFORE254 R0=7254 R1=8254 S=[ZZ254_SENT]",
+        "TRACE254 ARG=1 COUNT=1 ORDER=1 R0=7254 R1=8254 S=[ZZ254_SENT]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": true,
+      "bindings": [
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_CBRT_expression_m1/native-01/emuera.log",
+          "sha256": "66713769e10492a2b84e016303d0c3dc3e8f53521038a0ee6f6249a13b35a9ed"
+        },
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_CBRT_expression_m1/native-02/emuera.log",
+          "sha256": "66713769e10492a2b84e016303d0c3dc3e8f53521038a0ee6f6249a13b35a9ed"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_CBRT_expression_m1/public-01/emuera.log",
+          "sha256": "2dbce1ac7f50334468d4e9edbbc99dc5fe46efd6a5db0d660d546082b9b1f8a9"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_CBRT_expression_m1/public-01/verified.stdout.bin",
+          "sha256": "3d4ab94436b5f550d52976dbe48f706aa8d89706ec53d44cd7572bc80d2f3732"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_CBRT_expression_m1/public-01/verified.stderr.bin",
+          "sha256": "5ce82403f4d5d0d01217cb574a91801cc85869fbca4de70b53af081254ab5cc9"
+        }
+      ],
+      "candidate_stdout_sha256": "96fca0a4dd0c0551f2e284161891453b2a067c432d582992763a8e09cc19baf2",
+      "candidate_stderr_sha256": "cf332f4422343e4ba249ffca5bd951e26ae840a005549006f3a6121c74953dde"
+    },
+    "MATH254_EXPONENT_expression_44": {
+      "requirement_scope": "REQ1629",
+      "scope": "target runtime argument or numeric guard",
+      "target_line": [
+        15,
+        "ZZ254V = EXPONENT(ZZ254EXPONENTEXPRESSION0())"
+      ],
+      "stop_line": 15,
+      "diagnostic": "計算結果(1.28516001143593E+19)が64ビット符号付き整数の範囲外です",
+      "native_candidate_trace": [
+        "BEGIN254 EXPONENT_expression_44",
+        "BEFORE254 R0=7254 R1=8254 S=[ZZ254_SENT]",
+        "TRACE254 ARG=1 COUNT=1 ORDER=1 R0=7254 R1=8254 S=[ZZ254_SENT]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": true,
+      "bindings": [
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_EXPONENT_expression_44/native-01/emuera.log",
+          "sha256": "c1d3a7c2f8308d675696b0c78229b645b300d241674eabe7813589367cddab1d"
+        },
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_EXPONENT_expression_44/native-02/emuera.log",
+          "sha256": "c1d3a7c2f8308d675696b0c78229b645b300d241674eabe7813589367cddab1d"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_EXPONENT_expression_44/public-01/emuera.log",
+          "sha256": "ad6dea6073eb6b2ca2addc758833323b44d69b376e2798caed91d40ca47718c1"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_EXPONENT_expression_44/public-01/verified.stdout.bin",
+          "sha256": "4ba930125ee8f97805c63f158779d67df9d446ca2c75983197bc97428b6b7089"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_EXPONENT_expression_44/public-01/verified.stderr.bin",
+          "sha256": "80b214700e800a506cf51a5a8e1e1af77780c2c83259d9482141a0b024598a55"
+        }
+      ],
+      "candidate_stdout_sha256": "a7901ff5153cdb494aaf45fcf857406a0963562335a16283e4e123563960b858",
+      "candidate_stderr_sha256": "0119a6d1e524f95ab0ba237975849509676014a0eb99852c720263b22f2a4e79"
+    },
+    "MATH254_EXPONENT_expression_1024": {
+      "requirement_scope": "REQ1629",
+      "scope": "target runtime argument or numeric guard",
+      "target_line": [
+        15,
+        "ZZ254V = EXPONENT(ZZ254EXPONENTEXPRESSION0())"
+      ],
+      "stop_line": 15,
+      "diagnostic": "計算値が無限大です",
+      "native_candidate_trace": [
+        "BEGIN254 EXPONENT_expression_1024",
+        "BEFORE254 R0=7254 R1=8254 S=[ZZ254_SENT]",
+        "TRACE254 ARG=1 COUNT=1 ORDER=1 R0=7254 R1=8254 S=[ZZ254_SENT]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": true,
+      "bindings": [
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_EXPONENT_expression_1024/native-01/emuera.log",
+          "sha256": "5559c3d720deac4cbd7219a379dd2a6620eb96441908cf522f1aa6cf7ef5544a"
+        },
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_EXPONENT_expression_1024/native-02/emuera.log",
+          "sha256": "5559c3d720deac4cbd7219a379dd2a6620eb96441908cf522f1aa6cf7ef5544a"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_EXPONENT_expression_1024/public-01/emuera.log",
+          "sha256": "9f61c363217624053d41d2d564038a62a45674acb596e1e6dcd3851f2d15036a"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_EXPONENT_expression_1024/public-01/verified.stdout.bin",
+          "sha256": "795760e43af3307aa2471f19460b8fb02aae944bdddb24bfb0fe1f6de4718824"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_EXPONENT_expression_1024/public-01/verified.stderr.bin",
+          "sha256": "80b214700e800a506cf51a5a8e1e1af77780c2c83259d9482141a0b024598a55"
+        }
+      ],
+      "candidate_stdout_sha256": "43123dabd8009f6b74dbd2bf0a3fbc6eb64660c6625223d91e7d616367b1f1e7",
+      "candidate_stderr_sha256": "4318f001b4059af15dbb89cd4f48f35012b124e06e6c8314a0918bdc91773a8e"
+    },
+    "MATH254_GETBIT_expression_5_m1": {
+      "requirement_scope": "REQ1699",
+      "scope": "target runtime argument or numeric guard",
+      "target_line": [
+        15,
+        "ZZ254V = GETBIT(ZZ254GETBITEXPRESSION0(),ZZ254GETBITEXPRESSION1())"
+      ],
+      "stop_line": 15,
+      "diagnostic": "GETBIT関数の第２引数(-1)が範囲(０～６３)を超えています",
+      "native_candidate_trace": [
+        "BEGIN254 GETBIT_expression_5_m1",
+        "BEFORE254 R0=7254 R1=8254 S=[ZZ254_SENT]",
+        "TRACE254 ARG=1 COUNT=1 ORDER=1 R0=7254 R1=8254 S=[ZZ254_SENT]",
+        "TRACE254 ARG=2 COUNT=2 ORDER=12 R0=7254 R1=8254 S=[ZZ254_SENT]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": true,
+      "bindings": [
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_GETBIT_expression_5_m1/native-01/emuera.log",
+          "sha256": "be93581a0498578c6929eb585b24d5232c7a3c7bc88aff4ee58a6561a7a3fc01"
+        },
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_GETBIT_expression_5_m1/native-02/emuera.log",
+          "sha256": "be93581a0498578c6929eb585b24d5232c7a3c7bc88aff4ee58a6561a7a3fc01"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_GETBIT_expression_5_m1/public-01/emuera.log",
+          "sha256": "0d6c1ed25dcba20002b385f9f8d714b73b36c5d7407204787cf051ab105cd1fc"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_GETBIT_expression_5_m1/public-01/verified.stdout.bin",
+          "sha256": "93bf460ff73535661c16d274d220ae39b24b5e2489ff04dda3c3daf159a07651"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_GETBIT_expression_5_m1/public-01/verified.stderr.bin",
+          "sha256": "ac5df397a897c45190510f5cf3bab1084d65eb2e147053600f05eda4c69d2814"
+        }
+      ],
+      "candidate_stdout_sha256": "bca47dd0feb9de4c1b17266b190146b14a3b0fab28071be87ef24e93a9dca90d",
+      "candidate_stderr_sha256": "60b44e76bab11fdbdb07ee648d699afd0c6c6e06e92ff05db57f93539ca43e86"
+    },
+    "MATH254_GETBIT_expression_5_64": {
+      "requirement_scope": "REQ1699",
+      "scope": "target runtime argument or numeric guard",
+      "target_line": [
+        15,
+        "ZZ254V = GETBIT(ZZ254GETBITEXPRESSION0(),ZZ254GETBITEXPRESSION1())"
+      ],
+      "stop_line": 15,
+      "diagnostic": "GETBIT関数の第２引数(64)が範囲(０～６３)を超えています",
+      "native_candidate_trace": [
+        "BEGIN254 GETBIT_expression_5_64",
+        "BEFORE254 R0=7254 R1=8254 S=[ZZ254_SENT]",
+        "TRACE254 ARG=1 COUNT=1 ORDER=1 R0=7254 R1=8254 S=[ZZ254_SENT]",
+        "TRACE254 ARG=2 COUNT=2 ORDER=12 R0=7254 R1=8254 S=[ZZ254_SENT]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": true,
+      "bindings": [
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_GETBIT_expression_5_64/native-01/emuera.log",
+          "sha256": "02bb17444074d82d9fdd4da82d308e1068752b3247ff41faa566a7ce4a9d6423"
+        },
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_GETBIT_expression_5_64/native-02/emuera.log",
+          "sha256": "02bb17444074d82d9fdd4da82d308e1068752b3247ff41faa566a7ce4a9d6423"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_GETBIT_expression_5_64/public-01/emuera.log",
+          "sha256": "28e2406d639753735070fb2840b130dd7c6fe1868a3cae5c4002c54d99d2444c"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_GETBIT_expression_5_64/public-01/verified.stdout.bin",
+          "sha256": "8d2e17f9b936c2c4145e8cd6c31a898f1208677b9104f840979e75ddd5441dc1"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_GETBIT_expression_5_64/public-01/verified.stderr.bin",
+          "sha256": "be5c29a9b218e065204c98ccde62d9d2fa00cc08ea54dabfb2fde929d39f6b12"
+        }
+      ],
+      "candidate_stdout_sha256": "4129b2de103da7648c984acfc6fc97caf512165c8809e8608291e24becb4ae20",
+      "candidate_stderr_sha256": "88ac99ffe78b84fb33044355077aaa5ed0d1a0499b573b99cf12bdc37034af43"
+    },
+    "MATH254_CBRT_method_m8": {
+      "requirement_scope": "REQ2389",
+      "scope": "target runtime argument or numeric guard",
+      "target_line": [
+        15,
+        "CBRT ZZ254CBRTMETHOD0()"
+      ],
+      "stop_line": 15,
+      "diagnostic": "CBRT関数の引数に負の値が指定されました",
+      "native_candidate_trace": [
+        "BEGIN254 CBRT_method_m8",
+        "BEFORE254 R0=7254 R1=8254 S=[ZZ254_SENT]",
+        "TRACE254 ARG=1 COUNT=1 ORDER=1 R0=7254 R1=8254 S=[ZZ254_SENT]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": true,
+      "bindings": [
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_CBRT_method_m8/native-01/emuera.log",
+          "sha256": "28b7961a07cd47eb0fecc7e28ce4b96a1f8f7253468bbfb2b29763d331183c29"
+        },
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_CBRT_method_m8/native-02/emuera.log",
+          "sha256": "28b7961a07cd47eb0fecc7e28ce4b96a1f8f7253468bbfb2b29763d331183c29"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_CBRT_method_m8/public-01/emuera.log",
+          "sha256": "7c51ab5b45920c497da3097487b68c7ef11204531ae54e6e4c072a0388af9b5d"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_CBRT_method_m8/public-01/verified.stdout.bin",
+          "sha256": "ad83dde4c5f29fa26a84172a2690a0dcfebfea61e3d7cab97cedc6e20865efb1"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_CBRT_method_m8/public-01/verified.stderr.bin",
+          "sha256": "5ce82403f4d5d0d01217cb574a91801cc85869fbca4de70b53af081254ab5cc9"
+        }
+      ],
+      "candidate_stdout_sha256": "febb282228861d52acdaf7149fa82dd2a21330c9164e5d90b165c60dbbf7d304",
+      "candidate_stderr_sha256": "cf332f4422343e4ba249ffca5bd951e26ae840a005549006f3a6121c74953dde"
+    },
+    "MATH254_CBRT_method_m1": {
+      "requirement_scope": "REQ2389",
+      "scope": "target runtime argument or numeric guard",
+      "target_line": [
+        15,
+        "CBRT ZZ254CBRTMETHOD0()"
+      ],
+      "stop_line": 15,
+      "diagnostic": "CBRT関数の引数に負の値が指定されました",
+      "native_candidate_trace": [
+        "BEGIN254 CBRT_method_m1",
+        "BEFORE254 R0=7254 R1=8254 S=[ZZ254_SENT]",
+        "TRACE254 ARG=1 COUNT=1 ORDER=1 R0=7254 R1=8254 S=[ZZ254_SENT]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": true,
+      "bindings": [
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_CBRT_method_m1/native-01/emuera.log",
+          "sha256": "dddd9e5e682efab2efaed336a36163f320174599b17dc448bd2b754e71837c0c"
+        },
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_CBRT_method_m1/native-02/emuera.log",
+          "sha256": "dddd9e5e682efab2efaed336a36163f320174599b17dc448bd2b754e71837c0c"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_CBRT_method_m1/public-01/emuera.log",
+          "sha256": "53b14551647780d1868a4ab53bfc7b69cb76ec0bc07e0cb97d7d41bf8c8c3ac8"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_CBRT_method_m1/public-01/verified.stdout.bin",
+          "sha256": "b30c7a5ea962220fd80118dbb2136a1d34efb764a15e30377ef344bb1b3b409f"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_CBRT_method_m1/public-01/verified.stderr.bin",
+          "sha256": "5ce82403f4d5d0d01217cb574a91801cc85869fbca4de70b53af081254ab5cc9"
+        }
+      ],
+      "candidate_stdout_sha256": "b8ed8bc279d07683645c4e9133bd5bd2f57813a242389a9b0dba9b173d687cd5",
+      "candidate_stderr_sha256": "cf332f4422343e4ba249ffca5bd951e26ae840a005549006f3a6121c74953dde"
+    },
+    "MATH254_EXPONENT_method_44": {
+      "requirement_scope": "REQ2404",
+      "scope": "target runtime argument or numeric guard",
+      "target_line": [
+        15,
+        "EXPONENT ZZ254EXPONENTMETHOD0()"
+      ],
+      "stop_line": 15,
+      "diagnostic": "計算結果(1.28516001143593E+19)が64ビット符号付き整数の範囲外です",
+      "native_candidate_trace": [
+        "BEGIN254 EXPONENT_method_44",
+        "BEFORE254 R0=7254 R1=8254 S=[ZZ254_SENT]",
+        "TRACE254 ARG=1 COUNT=1 ORDER=1 R0=7254 R1=8254 S=[ZZ254_SENT]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": true,
+      "bindings": [
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_EXPONENT_method_44/native-01/emuera.log",
+          "sha256": "83e2fc4c2e931e2ba79fd88087d630f05a7cb102b4ea551cd7189208fa7a0c2b"
+        },
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_EXPONENT_method_44/native-02/emuera.log",
+          "sha256": "83e2fc4c2e931e2ba79fd88087d630f05a7cb102b4ea551cd7189208fa7a0c2b"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_EXPONENT_method_44/public-01/emuera.log",
+          "sha256": "2a765075295b0ad4dae4e2342419574687261b7a80719b329e1d1a4cfaa0fa17"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_EXPONENT_method_44/public-01/verified.stdout.bin",
+          "sha256": "c7f0f069ff0de269af26ad50b5dd76ab6e3d70dfd6040be466e1ae306b319872"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_EXPONENT_method_44/public-01/verified.stderr.bin",
+          "sha256": "80b214700e800a506cf51a5a8e1e1af77780c2c83259d9482141a0b024598a55"
+        }
+      ],
+      "candidate_stdout_sha256": "080ad625247825fe431466cf2471d1c0465e46ce1377932b7387dad33f215768",
+      "candidate_stderr_sha256": "0119a6d1e524f95ab0ba237975849509676014a0eb99852c720263b22f2a4e79"
+    },
+    "MATH254_EXPONENT_method_1024": {
+      "requirement_scope": "REQ2404",
+      "scope": "target runtime argument or numeric guard",
+      "target_line": [
+        15,
+        "EXPONENT ZZ254EXPONENTMETHOD0()"
+      ],
+      "stop_line": 15,
+      "diagnostic": "計算値が無限大です",
+      "native_candidate_trace": [
+        "BEGIN254 EXPONENT_method_1024",
+        "BEFORE254 R0=7254 R1=8254 S=[ZZ254_SENT]",
+        "TRACE254 ARG=1 COUNT=1 ORDER=1 R0=7254 R1=8254 S=[ZZ254_SENT]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": true,
+      "bindings": [
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_EXPONENT_method_1024/native-01/emuera.log",
+          "sha256": "f585a794bad85f1b9aea8ee1865ffd9c770e6a6c7bf3b64df1673b0f9ad946ce"
+        },
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_EXPONENT_method_1024/native-02/emuera.log",
+          "sha256": "f585a794bad85f1b9aea8ee1865ffd9c770e6a6c7bf3b64df1673b0f9ad946ce"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_EXPONENT_method_1024/public-01/emuera.log",
+          "sha256": "e4c9746881e05b616e6db1dfff4773789eb6fa755dffa79f5a3c96200b0db5de"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_EXPONENT_method_1024/public-01/verified.stdout.bin",
+          "sha256": "dbcc069fc85a36ee04ec9fbf2561083770415a7b468d1ed727909de3e43ebbcf"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_EXPONENT_method_1024/public-01/verified.stderr.bin",
+          "sha256": "80b214700e800a506cf51a5a8e1e1af77780c2c83259d9482141a0b024598a55"
+        }
+      ],
+      "candidate_stdout_sha256": "0e0c24052f63be9cc3cbd69b24316eb9d10ef5247ef4cd736ae36c727117dc77",
+      "candidate_stderr_sha256": "4318f001b4059af15dbb89cd4f48f35012b124e06e6c8314a0918bdc91773a8e"
+    },
+    "MATH254_GETBIT_method_5_m1": {
+      "requirement_scope": "REQ2474",
+      "scope": "target runtime argument or numeric guard",
+      "target_line": [
+        15,
+        "GETBIT ZZ254GETBITMETHOD0(),ZZ254GETBITMETHOD1()"
+      ],
+      "stop_line": 15,
+      "diagnostic": "GETBIT関数の第２引数(-1)が範囲(０～６３)を超えています",
+      "native_candidate_trace": [
+        "BEGIN254 GETBIT_method_5_m1",
+        "BEFORE254 R0=7254 R1=8254 S=[ZZ254_SENT]",
+        "TRACE254 ARG=1 COUNT=1 ORDER=1 R0=7254 R1=8254 S=[ZZ254_SENT]",
+        "TRACE254 ARG=2 COUNT=2 ORDER=12 R0=7254 R1=8254 S=[ZZ254_SENT]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": true,
+      "bindings": [
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_GETBIT_method_5_m1/native-01/emuera.log",
+          "sha256": "098e4624ea88fa2300f4b8829d069181357c4621d2b2f7004bed72ac176dd8e9"
+        },
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_GETBIT_method_5_m1/native-02/emuera.log",
+          "sha256": "098e4624ea88fa2300f4b8829d069181357c4621d2b2f7004bed72ac176dd8e9"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_GETBIT_method_5_m1/public-01/emuera.log",
+          "sha256": "8a169f551f289887c8a4357e12b48f936f45ad4a69eff3088be7610437ab4afc"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_GETBIT_method_5_m1/public-01/verified.stdout.bin",
+          "sha256": "4fae9c6bd5f69ed7b31ac67dd205460a30df66b20adb3c0018d1368839261958"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_GETBIT_method_5_m1/public-01/verified.stderr.bin",
+          "sha256": "ac5df397a897c45190510f5cf3bab1084d65eb2e147053600f05eda4c69d2814"
+        }
+      ],
+      "candidate_stdout_sha256": "ecba60af21d2e10c5837837b4dc5ca088e1e89117d4fc07d316d85810be25374",
+      "candidate_stderr_sha256": "60b44e76bab11fdbdb07ee648d699afd0c6c6e06e92ff05db57f93539ca43e86"
+    },
+    "MATH254_GETBIT_method_5_64": {
+      "requirement_scope": "REQ2474",
+      "scope": "target runtime argument or numeric guard",
+      "target_line": [
+        15,
+        "GETBIT ZZ254GETBITMETHOD0(),ZZ254GETBITMETHOD1()"
+      ],
+      "stop_line": 15,
+      "diagnostic": "GETBIT関数の第２引数(64)が範囲(０～６３)を超えています",
+      "native_candidate_trace": [
+        "BEGIN254 GETBIT_method_5_64",
+        "BEFORE254 R0=7254 R1=8254 S=[ZZ254_SENT]",
+        "TRACE254 ARG=1 COUNT=1 ORDER=1 R0=7254 R1=8254 S=[ZZ254_SENT]",
+        "TRACE254 ARG=2 COUNT=2 ORDER=12 R0=7254 R1=8254 S=[ZZ254_SENT]"
+      ],
+      "old_stdout_trace_equal": true,
+      "old_stderr_present": true,
+      "bindings": [
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_GETBIT_method_5_64/native-01/emuera.log",
+          "sha256": "42c3226163f1c694a040ff808d36bc14826cb23ddf261ada9aef59c14548009a"
+        },
+        {
+          "engine": "Emuera",
+          "path": "evidence/math254-original-historical/MATH254_GETBIT_method_5_64/native-02/emuera.log",
+          "sha256": "42c3226163f1c694a040ff808d36bc14826cb23ddf261ada9aef59c14548009a"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_GETBIT_method_5_64/public-01/emuera.log",
+          "sha256": "bafe2c3e42de6182a0f4a5b40a56f6104f1d93388af20b1c68781367919689e7"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_GETBIT_method_5_64/public-01/verified.stdout.bin",
+          "sha256": "0c82672b5680233d8b0ad6915052439c01b350b5c09788ba71ba8c6df48017cf"
+        },
+        {
+          "engine": "PyEmuera",
+          "path": "evidence/math254-original-historical/MATH254_GETBIT_method_5_64/public-01/verified.stderr.bin",
+          "sha256": "be5c29a9b218e065204c98ccde62d9d2fa00cc08ea54dabfb2fde929d39f6b12"
+        }
+      ],
+      "candidate_stdout_sha256": "c569de964ec4ab5bb935604f66c18a07b154dc697b3a301a6daa23f7b55e8bf8",
+      "candidate_stderr_sha256": "88ac99ffe78b84fb33044355077aaa5ed0d1a0499b573b99cf12bdc37034af43"
+    }
+  }
+}

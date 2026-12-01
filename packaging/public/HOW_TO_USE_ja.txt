@@ -1,5 +1,5 @@
 ==============================================================
- PyEmuera 3.0.0（ぱみゅーら） 使い方ガイド
+ PyEmuera 3.1.0（ぱみゅーら） 使い方ガイド
  ― コマンド操作に慣れていない方向け ―
 ==============================================================
 
@@ -60,7 +60,6 @@ Emuera 本体（Emuera.exe）は必要ありません。
 PyEmuera を動かすには Python 3.10 以上が必要です。
 
   過去版を含む動作確認の例はWindows 10とLinuxです。
-  現行3.0.0の全環境での合格を示すものではありません。
   Python 3.10以上を使用してください。Python 3.15以降は未検証です。
   動作確認は、実際に使用した環境・バリアント・実行経路の範囲に限られます。
 
@@ -125,8 +124,8 @@ PyEmuera を動かすには Python 3.10 以上が必要です。
   ZIP ファイルは、そのままダブルクリックすると「中を見る」だけの状態になり、
   PyEmuera は動きません。必ず「すべて展開」で、普通のフォルダーに取り出してください。
 
-  遊ぶための実行用 ZIP は PyEmuera-3.0.0-runtime.zip です。
-  PyEmuera-3.0.0-source.zip はソースコード・開発用です。
+  遊ぶための実行用 ZIP は PyEmuera-3.1.0-runtime.zip です。
+  PyEmuera-3.1.0-source.zip はソースコード・開発用です。
 
   (1) 実行用 ZIP ファイルを右クリックし、「すべて展開」を選びます。
   (2) 展開先は、ドキュメントなど好きな場所で構いません。
@@ -217,16 +216,17 @@ PyEmuera を動かすには Python 3.10 以上が必要です。
   ※ 「Python 3.10 or later was not found.」と表示された場合は、2章に戻ってください。
 
 
-■ 同梱の ZORKERB r29
+■ 同梱の ZORKERB r30
 
-  ZORKERB フォルダーを Start_PyEmuera.bat にドラッグ＆ドロップします。
+  ZORKERB-I.bat・ZORKERB-II.bat をダブルクリックします。
   タイトル画面で 0 を入力して新規開始し、look などの英語を入力します。
-  コマンドでは、展開先で「python PyEmuera.pyz ZORKERB」と入力します。
+  コマンドでは、展開先で「python PyEmuera.pyz ZORKERB-I」
+  または「python PyEmuera.pyz ZORKERB-II」と入力します。
   Linux 等では必要に応じて python3 を使います。Z-machine や Frotz は不要です。
-  ZORKERB は Zork I の非公式 ERB 移植で、r29 は I に対応しています。
-  Zork II・III の移植は独立した ZORKERB プロジェクトの将来の目標です。
-  https://github.com/Meistertech-JP/ZORKERB/releases/tag/r29
-  権利とライセンスは ZORKERB 内の LICENSE、THIRD_PARTY_NOTICES.md、
+  ZORKERB は Zork I・II の非公式 ERB 移植で、r30 は I と II に対応しています。
+  Zork III の移植は独立した ZORKERB プロジェクトの将来の目標です。
+  https://github.com/Meistertech-JP/ZORKERB/releases/tag/r30
+  権利とライセンスは zorkerb 内の LICENSE、THIRD_PARTY_NOTICES.md、
   licenses フォルダーを参照してください。
 
 
@@ -372,7 +372,7 @@ PyEmuera を動かすには Python 3.10 以上が必要です。
 ■ 「解釈できない行です」「E_SYNTAX」と表示されてバリアントが始まらない
 
   PyEmuera が対応していない書き方や命令が含まれています。
-  画像・音声・マウスを使う命令や、EE / EM 版専用の命令は対応していません。
+  画像データの内部操作には一部対応しています。GUI の描画・マウス入力、音声、EE / EM 専用機能は対象外です。
   現時点ではそのバリアントを PyEmuera で遊ぶことはできません。
 
 ■ 起動はしたが、バリアントの途中でエラーが表示されて止まった
@@ -418,7 +418,7 @@ PyEmuera を動かすには Python 3.10 以上が必要です。
 
   ・PyEmuera のバージョン
       （Diagnose の記録の中の "engine_version"、または 11章の --version で表示されるもの。
-        このガイドの版は 3.0.0 です）
+        このガイドの版は 3.1.0 です）
   ・Windows のバージョン（Windows 10 / 11 など）
   ・Python のバージョン（2-2 の「python --version」で表示されたもの）
   ・バリアントの名前とバージョン
@@ -482,7 +482,13 @@ PyEmuera を動かすには Python 3.10 以上が必要です。
     .bat ファイルは Windows 専用です。Check と Diagnose に相当する操作は、
     それぞれ「--check --report 記録.json」「--session-report 記録.json
     --error-report 記録.json」を付けて起動します。
-    macOS での動作は確認していません。
+    スマートフォンでも、Python 3.10 以上の端末から同じ pyz を起動できます。
+    バリアントを読み込めて保存先に書き込める場所で実行してください。
+    対応する Python バージョンの PyPy では pypy3 を使えます。
+
+    外部ツールから状態・選択肢・変数の取得や入力を行う場合は、
+    --jsonl-api を付けて起動します。通信の仕様はソース用 ZIP の
+    docs/jsonl-api_ja.md を参照してください。
 
 
 --------------------------------------------------------------

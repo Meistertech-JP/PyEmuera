@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "case_id": "BUTTONGET216_B216_5",
+      "marker": "B216_5",
+      "command": "PRINTBUTTON"
+    },
+    {
+      "case_id": "BUTTONGET216_B216_12",
+      "marker": "B216_12",
+      "command": "PRINTBUTTONC"
+    },
+    {
+      "case_id": "BUTTONGET216_B216_19",
+      "marker": "B216_19",
+      "command": "PRINTBUTTONLC"
+    }
+  ],
+  "files": {
+    "ERB/SEARCHBOUND01.ERB": "bcf72f9242b56e5b98aec232d2f4f560aa96a3d6f134a232547703c0529a06f7",
+    "csv/CHARA0.CSV": "36eba93a83514316810761bcd23049880b79fbefc1d3b418f8848420ab916e3c",
+    "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "native.log": "5c06043bae56e4bde5315cf6bc816ef6373de489427c2fa009b15b4865167abe",
+    "historical.log": "4c6b92a622b87df06c8d5e3f3ff3ecab5fbebf26b0ad2f5aae8268e6779b89e0"
+  },
+  "archive_group": "buttons-printcperline-20261113-216",
+  "comparison_sha256": "312622eb51fbaae1d3aa96f618f1ac8e38721fab38e2a9a898ece9ffa94fe4e9",
+  "scope": "Raw UTF-16 OUTPUTLOG and button argument effects across 24 blocks. The three indexed cases contain carriage returns in button labels."
+}

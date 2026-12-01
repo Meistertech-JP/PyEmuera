@@ -14,7 +14,10 @@ class SourceAuditA8(unittest.TestCase):
     def test_evidence_has_source_locations_and_hashes(self):
         for row in self.doc['commands']+self.doc['functions']:
             ev=row['contract']['registration'];self.assertGreater(ev['start_line'],0);self.assertGreaterEqual(ev['end_line'],ev['start_line']);self.assertRegex(ev['sha256'],r'^[a-f0-9]{64}$')
-    def test_audit_fingerprint_matches_executable_tables(self):self.assertEqual(self.doc['language_specs_sha256'],fingerprint())
+    def test_audit_fingerprint_matches_executable_tables(self):
+        current = Path(__file__).resolve().parents[1] / 'dev/COMPATIBILITY_3_1_STATUS.json'
+        self.assertEqual(json.loads(current.read_bytes())['language_specs_sha256'], fingerprint())
+        self.assertEqual(self.doc['language_specs_sha256'], 'a49ff5fcbb451e9fe292e569e98cb4f7f3073bcb53319f460b3de911339a7f3e')
     def test_fixed_arity_has_no_mismatch(self):
         self.assertEqual(self.doc['counts']['fixed_arity_mismatches'],[])
         self.assertGreater(sum(row.get('fixed_arity_matches_source') is True for row in self.doc['functions']),50)

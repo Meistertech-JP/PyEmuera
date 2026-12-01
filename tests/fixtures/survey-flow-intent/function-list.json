@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "case_id": "TRYJUMPLIST01",
+      "fixture": "TRYJUMPLISTDBG01.ERB",
+      "fixture_sha256": "83f2e9f5217ae6b96e2b1f7658cde81566c8a139f9d10c8b412d499898a25d6d",
+      "native_trace_sha256": "9f252113b5b54705ff5297d6eed2cb1e26d33723dbd921fee3562dec667671e0",
+      "native_trace": ["TRACE_BEFORE_TRYJUMPLIST", "TRACE_GOOD_ENTRY", "TRACE_AFTER_GOOD_PRINT"],
+      "native_exit": 0,
+      "native_runs": 2,
+      "public_3_0_0_stop": "E_UNCALLED at @GOOD, line 15",
+      "source": "ErbLoader.cs lines 1473-1474 and Process.ScriptProc.cs lines 804-825"
+    },
+    {
+      "case_id": "TRYCALLLIST01",
+      "fixture": "TRYCALLLISTDBG01.ERB",
+      "fixture_sha256": "87364a8b1955d0cb9fb4e47ea1aa89a695c7e879d690085e3a7b6f8693389f53",
+      "native_trace_sha256": "6f56265fece9b4ad01fe7dbfabc61197127532edf06c2bafcc308bfd3c3bccc3",
+      "native_trace": ["TRACE_BEFORE_TRYCALLLIST", "TRACE_GOOD_ENTRY", "TRACE_AFTER_GOOD_PRINT", "TRACE_AFTER_TRYCALLLIST"],
+      "native_exit": 0,
+      "native_runs": 2,
+      "public_3_0_0_stop": "E_UNCALLED at @GOOD, line 14",
+      "source": "ErbLoader.cs lines 1329-1386 and Process.ScriptProc.cs lines 796-827"
+    }
+  ]
+}

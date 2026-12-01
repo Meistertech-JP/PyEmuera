@@ -1,0 +1,381 @@
+{
+  "candidate_pyz_sha256": "a88ba937c3bb82dd42caa5abb3674729b40f56f301497fb168cc9aac5c14a9cf",
+  "candidate_log_sha256": "05d83389a3c74bf497003f0f6866d110b314c7c20805244611eb3ff48f2f08b3",
+  "historical_public_log_sha256": "e15c4931141b2e5e64f6a57ca09e74272368ef930735c98d72de658fa2c838ee",
+  "native_enter_log_sha256": "05d83389a3c74bf497003f0f6866d110b314c7c20805244611eb3ff48f2f08b3",
+  "native_rightclick_readback_sha256": "b4dcc86905921927215d8afe39f720ddca1247fb2ec3eb5614970c0f2c029b44",
+  "native_rightclick_repeated_bytes_equal": true,
+  "fixture_sha256": {
+    "ERB/MESACTIVE01.ERB": "00487c73c33985827ea65b48da894a7a3569e1674ad357881f38f7292d128b3d",
+    "csv/GAMEBASE.csv": "0a390c7c3a59f63c80921211e6a42d4065d5efc53c9a2b9e9084d9de3a46cc6f",
+    "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+  },
+  "candidate_exit": 0,
+  "product_commit": "33b0e59d4e90a5faf614c6b36f6ce28d07b52bb6",
+  "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+  "public_3_0_0_pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+  "native_rightclick_raw": [
+    {
+      "path": "evidence/mes-active-guarded-r04-20261116/runs/native01/RAW_FROZEN.bin",
+      "sha256": "0387f312f11dee9d758244cda7e2acad96cc88c7f7f9cd06c24d77500b3c0a7e"
+    },
+    {
+      "path": "evidence/mes-active-guarded-r04-20261116/runs/native02/RAW_FROZEN.bin",
+      "sha256": "0387f312f11dee9d758244cda7e2acad96cc88c7f7f9cd06c24d77500b3c0a7e"
+    }
+  ],
+  "current_cli_input": {
+    "transport": "owned private ConPTY input pipe",
+    "event": "Enter",
+    "bytes_hex": "0d",
+    "writes": 1
+  },
+  "scope": "Two Native GUI right-click runs returned 1 then 0. A separate Enter run returned 0 twice, matching the historical and current ordinary CLI with the same semantic input. This does not compare physical packets across engines or exercise mouse events in the terminal.",
+  "cases": {
+    "MES_R05_ENTER_PUBLIC_R02_RIGHTCLICK2_expression_function_MOUSESKIP": {
+      "enter_all_three_engines": [
+        {
+          "point": "BEFORE",
+          "phase": "TRUE",
+          "form": "EXPR",
+          "name": "MOUSESKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        },
+        {
+          "point": "AFTER",
+          "phase": "TRUE",
+          "form": "EXPR",
+          "name": "MOUSESKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 0
+        },
+        {
+          "point": "BEFORE",
+          "phase": "FALSE",
+          "form": "EXPR",
+          "name": "MOUSESKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        },
+        {
+          "point": "AFTER",
+          "phase": "FALSE",
+          "form": "EXPR",
+          "name": "MOUSESKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 0
+        }
+      ],
+      "native_rightclick": [
+        {
+          "point": "BEFORE",
+          "phase": "TRUE",
+          "form": "EXPR",
+          "name": "MOUSESKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        },
+        {
+          "point": "AFTER",
+          "phase": "TRUE",
+          "form": "EXPR",
+          "name": "MOUSESKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 1
+        },
+        {
+          "point": "BEFORE",
+          "phase": "FALSE",
+          "form": "EXPR",
+          "name": "MOUSESKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        },
+        {
+          "point": "AFTER",
+          "phase": "FALSE",
+          "form": "EXPR",
+          "name": "MOUSESKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 0
+        }
+      ]
+    },
+    "MES_R05_ENTER_PUBLIC_R02_RIGHTCLICK2_expression_function_MESSKIP": {
+      "enter_all_three_engines": [
+        {
+          "point": "BEFORE",
+          "phase": "TRUE",
+          "form": "EXPR",
+          "name": "MESSKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        },
+        {
+          "point": "AFTER",
+          "phase": "TRUE",
+          "form": "EXPR",
+          "name": "MESSKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 0
+        },
+        {
+          "point": "BEFORE",
+          "phase": "FALSE",
+          "form": "EXPR",
+          "name": "MESSKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        },
+        {
+          "point": "AFTER",
+          "phase": "FALSE",
+          "form": "EXPR",
+          "name": "MESSKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 0
+        }
+      ],
+      "native_rightclick": [
+        {
+          "point": "BEFORE",
+          "phase": "TRUE",
+          "form": "EXPR",
+          "name": "MESSKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        },
+        {
+          "point": "AFTER",
+          "phase": "TRUE",
+          "form": "EXPR",
+          "name": "MESSKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 1
+        },
+        {
+          "point": "BEFORE",
+          "phase": "FALSE",
+          "form": "EXPR",
+          "name": "MESSKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        },
+        {
+          "point": "AFTER",
+          "phase": "FALSE",
+          "form": "EXPR",
+          "name": "MESSKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 0
+        }
+      ]
+    },
+    "MES_R05_ENTER_PUBLIC_R02_RIGHTCLICK2_method_as_command_MOUSESKIP": {
+      "enter_all_three_engines": [
+        {
+          "point": "BEFORE",
+          "phase": "TRUE",
+          "form": "METHOD",
+          "name": "MOUSESKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        },
+        {
+          "point": "AFTER",
+          "phase": "TRUE",
+          "form": "METHOD",
+          "name": "MOUSESKIP",
+          "R0": 0,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        },
+        {
+          "point": "BEFORE",
+          "phase": "FALSE",
+          "form": "METHOD",
+          "name": "MOUSESKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        },
+        {
+          "point": "AFTER",
+          "phase": "FALSE",
+          "form": "METHOD",
+          "name": "MOUSESKIP",
+          "R0": 0,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        }
+      ],
+      "native_rightclick": [
+        {
+          "point": "BEFORE",
+          "phase": "TRUE",
+          "form": "METHOD",
+          "name": "MOUSESKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        },
+        {
+          "point": "AFTER",
+          "phase": "TRUE",
+          "form": "METHOD",
+          "name": "MOUSESKIP",
+          "R0": 1,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        },
+        {
+          "point": "BEFORE",
+          "phase": "FALSE",
+          "form": "METHOD",
+          "name": "MOUSESKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        },
+        {
+          "point": "AFTER",
+          "phase": "FALSE",
+          "form": "METHOD",
+          "name": "MOUSESKIP",
+          "R0": 0,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        }
+      ]
+    },
+    "MES_R05_ENTER_PUBLIC_R02_RIGHTCLICK2_method_as_command_MESSKIP": {
+      "enter_all_three_engines": [
+        {
+          "point": "BEFORE",
+          "phase": "TRUE",
+          "form": "METHOD",
+          "name": "MESSKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        },
+        {
+          "point": "AFTER",
+          "phase": "TRUE",
+          "form": "METHOD",
+          "name": "MESSKIP",
+          "R0": 0,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        },
+        {
+          "point": "BEFORE",
+          "phase": "FALSE",
+          "form": "METHOD",
+          "name": "MESSKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        },
+        {
+          "point": "AFTER",
+          "phase": "FALSE",
+          "form": "METHOD",
+          "name": "MESSKIP",
+          "R0": 0,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        }
+      ],
+      "native_rightclick": [
+        {
+          "point": "BEFORE",
+          "phase": "TRUE",
+          "form": "METHOD",
+          "name": "MESSKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        },
+        {
+          "point": "AFTER",
+          "phase": "TRUE",
+          "form": "METHOD",
+          "name": "MESSKIP",
+          "R0": 1,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        },
+        {
+          "point": "BEFORE",
+          "phase": "FALSE",
+          "form": "METHOD",
+          "name": "MESSKIP",
+          "R0": 761116,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        },
+        {
+          "point": "AFTER",
+          "phase": "FALSE",
+          "form": "METHOD",
+          "name": "MESSKIP",
+          "R0": 0,
+          "R1": 861116,
+          "RS": "KEEP_RS",
+          "D": 951116
+        }
+      ]
+    }
+  },
+  "native_natural_exit": "unknown"
+}

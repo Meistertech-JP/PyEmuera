@@ -1,0 +1,92 @@
+{
+  "source_batch": "event-pri-later-comparison-20261115",
+  "native_runs": [
+    "native-01",
+    "native-02"
+  ],
+  "scope": "Entire saved OUTPUTLOG through DONE, with warning source position and event order. No native natural exit claim.",
+  "cases": [
+    {
+      "case_id": "EVENT_BARE_ORDER_20261115",
+      "input_files": {
+        "ERB/EVENTBOUND.ERB": "5ce092dfa834497b5b1a17e81ead2e1a3c91c049b5e358e20580f7b63633dad8",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "ba947a91fd6340e8fb977767a43f97968a204bf5d7a2cf8e9b52815b74a132c0",
+      "public_log_sha256": "ba947a91fd6340e8fb977767a43f97968a204bf5d7a2cf8e9b52815b74a132c0",
+      "warnings": []
+    },
+    {
+      "case_id": "EVENT_LATER_DUPLICATE_20261115",
+      "input_files": {
+        "ERB/EVENTBOUND.ERB": "8170b62340965298bb030e84a5badd33b453cab1272b3e6c3b98db27065edcd6",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "23b9e0885ec6b617c3d58aaa693ae997a08ad9ba10543c4afb1681954186cf38",
+      "public_log_sha256": "76247321a79c4f9f7ed90f61161f2f00dd090b1ccf79533b6bcce3e031d09d5e",
+      "warnings": [
+        "警告Lv1:EVENTBOUND.ERB:15行目:#LATERが重複して使われています"
+      ]
+    },
+    {
+      "case_id": "EVENT_LATER_METHOD_CONTEXT_20261115",
+      "input_files": {
+        "ERB/EVENTBOUND.ERB": "b433123b8cc9e2c00967b5e45dc520bd93df38c60f8e2daf519f3ccdfca3352e",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "a133f553cded3e993ca499dba7ce893d5638c583540876fcb5eff89f0728d393",
+      "public_log_sha256": "d5950aeb5a874bf458a431ff0fab48e7979322b7a3d3b9c7b555bedecb80c77d",
+      "warnings": [
+        "警告Lv1:EVENTBOUND.ERB:11行目:式中関数では#LATERは機能しません"
+      ]
+    },
+    {
+      "case_id": "EVENT_LATER_NON_EVENT_20261115",
+      "input_files": {
+        "ERB/EVENTBOUND.ERB": "a401cae1adefecaa2e9ef2ac09481fad443bc8ffbe472f4e143d17ba063dfd7e",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "5f6a664b802e6fb0c7426313962b9dbed2af22ed4da3670a067b0cfe09e8e107",
+      "public_log_sha256": "82f3f9c51b197ffe4b88afb28b31c3ddd06adc5dafed98bc998826be75c2fed0",
+      "warnings": [
+        "警告Lv1:EVENTBOUND.ERB:10行目:イベント関数以外では#LATERは機能しません"
+      ]
+    },
+    {
+      "case_id": "EVENT_PRI_DUPLICATE_20261115",
+      "input_files": {
+        "ERB/EVENTBOUND.ERB": "51a2143622916bf7ee48a1ab457582d975e18643bea87c17b6b076aaf968c2e0",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "b4ebb3c1c16ee3a071bbba1ac8a5bc3af0aa824e5a56d76c9bf8ae2c7db3910e",
+      "public_log_sha256": "5d2f2adae22cc7c1649927c9d6685dcc91ef0b17743ea9458dccb8daa4d135a7",
+      "warnings": [
+        "警告Lv1:EVENTBOUND.ERB:15行目:#PRIが重複して使われています"
+      ]
+    },
+    {
+      "case_id": "EVENT_PRI_METHOD_CONTEXT_20261115",
+      "input_files": {
+        "ERB/EVENTBOUND.ERB": "3716828c27084e58dba5821700df72ec83cfde3a244fd535955ac6d30a019a36",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "ecf07be786200db95cbddf13f178a95d3163b632e0010c168d8bffd308d60ed0",
+      "public_log_sha256": "d5950aeb5a874bf458a431ff0fab48e7979322b7a3d3b9c7b555bedecb80c77d",
+      "warnings": [
+        "警告Lv1:EVENTBOUND.ERB:11行目:式中関数では#PRIは機能しません"
+      ]
+    },
+    {
+      "case_id": "EVENT_PRI_NON_EVENT_20261115",
+      "input_files": {
+        "ERB/EVENTBOUND.ERB": "c5876b538391d9847b1e2404b7df049035300b9c884bd91dc3e25492459645cd",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "ca5886cefb39c740a6b74fb580d39e8bf99580abc63fd66ac088c7cc256311b0",
+      "public_log_sha256": "82f3f9c51b197ffe4b88afb28b31c3ddd06adc5dafed98bc998826be75c2fed0",
+      "warnings": [
+        "警告Lv1:EVENTBOUND.ERB:10行目:イベント関数以外では#PRIは機能しません"
+      ]
+    }
+  ]
+}

@@ -46,8 +46,8 @@ Copyright (c) Microsoft Corporation. Licensed under the MIT License; the notice 
 
 Test fixtures and verification data were created for PyEmuera: neutral ERB probes, their output logs from the original Emuera executable, and .NET Framework / Windows measurement results. These test and measurement fixtures contain no game text. Measurement programs written for PyEmuera call public .NET Framework and Windows APIs; they are not Emuera source code.
 
-## 6. ZORKERB r29 / Zork I
+## 6. ZORKERB I and II
 
-The distributions include ZORKERB r29, an unofficial ERB port of Zork I: https://github.com/Meistertech-JP/ZORKERB/releases/tag/r29 . The adaptation is Copyright (c) 2026 Meistertech-JP, MIT License. Zork I text and source-derived material are Copyright (c) 2025 Microsoft, MIT License, from https://github.com/historicalsource/zork1 . The full notices and permissions are preserved with the game in its `LICENSE`, `THIRD_PARTY_NOTICES.md`, and `licenses/ZORK1-MIT.txt` (runtime: `ZORKERB/`; source: `examples/zorkerb/`). These terms are separate from PyEmuera’s license.
+The ERB adaptations are Copyright (c) 2026 Meistertech-JP, MIT License. The original Zork I and Zork II text and source-derived material are Copyright (c) 2025 Microsoft, MIT License. Zork and Infocom may be trademarks of their respective owners. The ports are unofficial. [ZORKERB r30](https://github.com/Meistertech-JP/ZORKERB/releases/tag/r30)
 
-Zork and Infocom may be trademarks of their respective owners; these names identify the work and their use does not imply endorsement. The retained upstream notice describes the original r29 package, including its PyEmuera 3.0.0b2 pyz; this distribution instead uses the single PyEmuera engine at its root.
+The runtime ZIP includes the full notices in `zorkerb/LICENSE`, `zorkerb/THIRD_PARTY_NOTICES.md`, `zorkerb/licenses/ZORK1-MIT.txt` and `zorkerb/licenses/ZORK2-MIT.txt`. The source ZIP keeps them under `examples/zorkerb/`. The upstream notices and upstream checksum list describe the original ZORKERB release, which included PyEmuera 3.0.0. Use the root checksum list to verify this distribution.

@@ -1,0 +1,18 @@
+{
+  "config": "FUNCTION_OPPOSITE_RETURN_STRING/emuera.config",
+  "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+  "cases": [
+    {
+      "case_id": "FUNCTION_OPPOSITE_RETURN_STRING",
+      "fixture_sha256": "7d35da5df1368f7fa4b18b5e015627c456a68f8923faa511c4f619c8d15bc769",
+      "native_log_sha256": "63ab3e2a75f9961fcf5627cc8ecc2fde64544944ba248c4ba918b13b871a6671",
+      "comparison_sha256": "4d8b0cb39a737d28e98de658c3d58c7a53eb59cc2df3225f3374e3ce17fe34ef"
+    },
+    {
+      "case_id": "FUNCTIONS_OPPOSITE_RETURN_NUMBER",
+      "fixture_sha256": "f6acd7837ee59ddfecef5e87494a46fb35c659c46a4880ed8d17e1bf31dbedec",
+      "native_log_sha256": "4a33bd9e554e3b610b0cf746b102c53c24c9bfd362943b59806ee5e725951143",
+      "comparison_sha256": "c216ffd0578df725dfe4b36749b94554d180adb9c2aaab2b10da3a443c94cf11"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.
+ERB/SEARCHBOUND01.ERB:8: E_FUNCTION: Unknown label $ONLYFOREIGN242
+  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:8

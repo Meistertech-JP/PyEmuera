@@ -1,0 +1,576 @@
+{
+  "schema": "varsize-expression-dimension-native-regressions.v1",
+  "frozen_archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+  "historical_followup": "varsize-dimension-dynamic-followup-20261116",
+  "release_pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+  "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "cases": [
+    {
+      "case_id": "VARSIZE_EXPR_DIM_20261116_D3_DIM1",
+      "fixture_id": "D3_DIM1",
+      "historical_classification": "matched_control",
+      "rank": 3,
+      "requested_dimension": 1,
+      "intentional_failure": false,
+      "target_line": 15,
+      "input_sha256": {
+        "ERB/MAIN.ERB": "bd563a16e5cf6ae23917b0fedec5081e4aa61ba55db64d828113dae9ce4eb3c8",
+        "ERB/VARS.ERH": "fa8418d44bb95f0f37eb15295cec176ef963ac30a37bf90bf3e148003d01687d",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native": {
+        "native-01": {
+          "raw_log_path": "native-logs/D3_DIM1/native-01/emuera.log",
+          "raw_sha256": "eaae8daea8393965a2b64673482280feafad8967960dc03a3b025051d3458dcc",
+          "target_before": true,
+          "target_after": true,
+          "follow": true,
+          "state": {
+            "value": 3,
+            "guard": 881116,
+            "RESULT0": 761116,
+            "RESULT1": 861116,
+            "RESULTS0": "VS_RESULT_STRING",
+            "NAMEcount": 1,
+            "DIMcount": 1,
+            "order": 12,
+            "cell2": 232,
+            "cell3": 234
+          },
+          "helper_events": [
+            {
+              "helper": "NAME",
+              "NAMEcount_at_event": 1,
+              "DIMcount_at_event": 0,
+              "order_at_event": 1
+            },
+            {
+              "helper": "DIM",
+              "NAMEcount_at_event": 1,
+              "DIMcount_at_event": 1,
+              "order_at_event": 12
+            }
+          ],
+          "diagnostic": "",
+          "fatal_after_state": "DIRECT_READBACK"
+        },
+        "native-02": {
+          "raw_log_path": "native-logs/D3_DIM1/native-02/emuera.log",
+          "raw_sha256": "eaae8daea8393965a2b64673482280feafad8967960dc03a3b025051d3458dcc",
+          "target_before": true,
+          "target_after": true,
+          "follow": true,
+          "state": {
+            "value": 3,
+            "guard": 881116,
+            "RESULT0": 761116,
+            "RESULT1": 861116,
+            "RESULTS0": "VS_RESULT_STRING",
+            "NAMEcount": 1,
+            "DIMcount": 1,
+            "order": 12,
+            "cell2": 232,
+            "cell3": 234
+          },
+          "helper_events": [
+            {
+              "helper": "NAME",
+              "NAMEcount_at_event": 1,
+              "DIMcount_at_event": 0,
+              "order_at_event": 1
+            },
+            {
+              "helper": "DIM",
+              "NAMEcount_at_event": 1,
+              "DIMcount_at_event": 1,
+              "order_at_event": 12
+            }
+          ],
+          "diagnostic": "",
+          "fatal_after_state": "DIRECT_READBACK"
+        }
+      },
+      "release_3_0": {
+        "stdout_sha256": "6a7c8474fb6ff5dbf5ab723c658a70c421df3e9cb6311196c44dd39f2b2ad8a6",
+        "stdout": "Now Loading...\r\nPRE D3_DIM1 CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0\r\nTARGET_BEFORE D3_DIM1\r\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \r\nARG NAME D3_DIM1 N=1 M=0 O=1\r\nARG DIM D3_DIM1 N=1 M=1 O=12\r\nTARGET_AFTER D3_DIM1\r\nSTATE D3_DIM1 V=3 GUARD=881116 R=761116 R1=861116 S=[VS_RESULT_STRING] N=1 M=1 O=12 CELL2=232 CELL3=234\r\nFOLLOW D3_DIM1\r\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \r\n",
+        "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\n",
+        "target_before": true,
+        "target_after": true,
+        "follow": true,
+        "state": {
+          "value": 3,
+          "guard": 881116,
+          "RESULT0": 761116,
+          "RESULT1": 861116,
+          "RESULTS0": "VS_RESULT_STRING",
+          "NAMEcount": 1,
+          "DIMcount": 1,
+          "order": 12,
+          "cell2": 232,
+          "cell3": 234
+        },
+        "helper_events": [
+          {
+            "helper": "NAME",
+            "NAMEcount_at_event": 1,
+            "DIMcount_at_event": 0,
+            "order_at_event": 1
+          },
+          {
+            "helper": "DIM",
+            "NAMEcount_at_event": 1,
+            "DIMcount_at_event": 1,
+            "order_at_event": 12
+          }
+        ],
+        "diagnostic": "",
+        "fatal_after_state": "DIRECT_READBACK"
+      }
+    },
+    {
+      "case_id": "VARSIZE_EXPR_DIM_20261116_D2_PAST",
+      "fixture_id": "D2_PAST",
+      "historical_classification": "historical_difference",
+      "rank": 2,
+      "requested_dimension": 2,
+      "intentional_failure": true,
+      "target_line": 15,
+      "input_sha256": {
+        "ERB/MAIN.ERB": "9b1bcc806cb5d9d780d5faaf7b15f954e769f1c981a63125c6e4526dbba19c8a",
+        "ERB/VARS.ERH": "fa8418d44bb95f0f37eb15295cec176ef963ac30a37bf90bf3e148003d01687d",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native": {
+        "native-01": {
+          "raw_log_path": "native-logs/D2_PAST/native-01/emuera.log",
+          "raw_sha256": "1dcac5c9bf7551661120199d1d452042cef5edb7f9647617701099e7a967130c",
+          "target_before": true,
+          "target_after": false,
+          "follow": false,
+          "state": "UNKNOWN",
+          "helper_events": [
+            {
+              "helper": "NAME",
+              "NAMEcount_at_event": 1,
+              "DIMcount_at_event": 0,
+              "order_at_event": 1
+            },
+            {
+              "helper": "DIM",
+              "NAMEcount_at_event": 1,
+              "DIMcount_at_event": 1,
+              "order_at_event": 12
+            }
+          ],
+          "diagnostic": "MAIN.ERBの15行目でエラーが発生しました:Emuera1824+v24\nエラー内容：配列型変数ZZVS2の存在しない次元の長さを取得しようとしました",
+          "fatal_after_state": "UNKNOWN"
+        },
+        "native-02": {
+          "raw_log_path": "native-logs/D2_PAST/native-02/emuera.log",
+          "raw_sha256": "1dcac5c9bf7551661120199d1d452042cef5edb7f9647617701099e7a967130c",
+          "target_before": true,
+          "target_after": false,
+          "follow": false,
+          "state": "UNKNOWN",
+          "helper_events": [
+            {
+              "helper": "NAME",
+              "NAMEcount_at_event": 1,
+              "DIMcount_at_event": 0,
+              "order_at_event": 1
+            },
+            {
+              "helper": "DIM",
+              "NAMEcount_at_event": 1,
+              "DIMcount_at_event": 1,
+              "order_at_event": 12
+            }
+          ],
+          "diagnostic": "MAIN.ERBの15行目でエラーが発生しました:Emuera1824+v24\nエラー内容：配列型変数ZZVS2の存在しない次元の長さを取得しようとしました",
+          "fatal_after_state": "UNKNOWN"
+        }
+      },
+      "release_3_0": {
+        "stdout_sha256": "b7b7fac479e2c56e43f4f490208eb76136843f8d0736ee9419ba8a0b25287282",
+        "stdout": "Now Loading...\r\nPRE D2_PAST CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0\r\nTARGET_BEFORE D2_PAST\r\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \r\nARG NAME D2_PAST N=1 M=0 O=1\r\nARG DIM D2_PAST N=1 M=1 O=12\r\n",
+        "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\nERB/MAIN.ERB:15: E_INDEX: VARSIZE axis outside rank\r\n  at @SYSTEM_TITLE ERB/MAIN.ERB:15\r\n",
+        "target_before": true,
+        "target_after": false,
+        "follow": false,
+        "state": "UNKNOWN",
+        "helper_events": [
+          {
+            "helper": "NAME",
+            "NAMEcount_at_event": 1,
+            "DIMcount_at_event": 0,
+            "order_at_event": 1
+          },
+          {
+            "helper": "DIM",
+            "NAMEcount_at_event": 1,
+            "DIMcount_at_event": 1,
+            "order_at_event": 12
+          }
+        ],
+        "diagnostic": "ERB/MAIN.ERB:15: E_INDEX: VARSIZE axis outside rank",
+        "fatal_after_state": "UNKNOWN"
+      }
+    },
+    {
+      "case_id": "VARSIZE_EXPR_DIM_20261116_D3_PAST",
+      "fixture_id": "D3_PAST",
+      "historical_classification": "historical_difference",
+      "rank": 3,
+      "requested_dimension": 3,
+      "intentional_failure": true,
+      "target_line": 15,
+      "input_sha256": {
+        "ERB/MAIN.ERB": "89fb68de8c9875d6ca8a03493308b99cebd75cfd763d19d10142cdfc9583e5f5",
+        "ERB/VARS.ERH": "fa8418d44bb95f0f37eb15295cec176ef963ac30a37bf90bf3e148003d01687d",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native": {
+        "native-01": {
+          "raw_log_path": "native-logs/D3_PAST/native-01/emuera.log",
+          "raw_sha256": "158a6de84487e16e8d7578d44b74fd2f5c9609026a5cf701fa934681f4109881",
+          "target_before": true,
+          "target_after": false,
+          "follow": false,
+          "state": "UNKNOWN",
+          "helper_events": [
+            {
+              "helper": "NAME",
+              "NAMEcount_at_event": 1,
+              "DIMcount_at_event": 0,
+              "order_at_event": 1
+            },
+            {
+              "helper": "DIM",
+              "NAMEcount_at_event": 1,
+              "DIMcount_at_event": 1,
+              "order_at_event": 12
+            }
+          ],
+          "diagnostic": "MAIN.ERBの15行目でエラーが発生しました:Emuera1824+v24\nエラー内容：配列型変数ZZVS3の存在しない次元の長さを取得しようとしました",
+          "fatal_after_state": "UNKNOWN"
+        },
+        "native-02": {
+          "raw_log_path": "native-logs/D3_PAST/native-02/emuera.log",
+          "raw_sha256": "158a6de84487e16e8d7578d44b74fd2f5c9609026a5cf701fa934681f4109881",
+          "target_before": true,
+          "target_after": false,
+          "follow": false,
+          "state": "UNKNOWN",
+          "helper_events": [
+            {
+              "helper": "NAME",
+              "NAMEcount_at_event": 1,
+              "DIMcount_at_event": 0,
+              "order_at_event": 1
+            },
+            {
+              "helper": "DIM",
+              "NAMEcount_at_event": 1,
+              "DIMcount_at_event": 1,
+              "order_at_event": 12
+            }
+          ],
+          "diagnostic": "MAIN.ERBの15行目でエラーが発生しました:Emuera1824+v24\nエラー内容：配列型変数ZZVS3の存在しない次元の長さを取得しようとしました",
+          "fatal_after_state": "UNKNOWN"
+        }
+      },
+      "release_3_0": {
+        "stdout_sha256": "724e07d87c0753c38080bff07cafaf7f2b9974d9367b047472c1109c19e6a3d4",
+        "stdout": "Now Loading...\r\nPRE D3_PAST CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0\r\nTARGET_BEFORE D3_PAST\r\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \r\nARG NAME D3_PAST N=1 M=0 O=1\r\nARG DIM D3_PAST N=1 M=1 O=12\r\n",
+        "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\nERB/MAIN.ERB:15: E_INDEX: VARSIZE axis outside rank\r\n  at @SYSTEM_TITLE ERB/MAIN.ERB:15\r\n",
+        "target_before": true,
+        "target_after": false,
+        "follow": false,
+        "state": "UNKNOWN",
+        "helper_events": [
+          {
+            "helper": "NAME",
+            "NAMEcount_at_event": 1,
+            "DIMcount_at_event": 0,
+            "order_at_event": 1
+          },
+          {
+            "helper": "DIM",
+            "NAMEcount_at_event": 1,
+            "DIMcount_at_event": 1,
+            "order_at_event": 12
+          }
+        ],
+        "diagnostic": "ERB/MAIN.ERB:15: E_INDEX: VARSIZE axis outside rank",
+        "fatal_after_state": "UNKNOWN"
+      }
+    },
+    {
+      "case_id": "VARSIZE_EXPR_DIM_20261116_D2_NEG",
+      "fixture_id": "D2_NEG",
+      "historical_classification": "historical_difference",
+      "rank": 2,
+      "requested_dimension": -1,
+      "intentional_failure": true,
+      "target_line": 15,
+      "input_sha256": {
+        "ERB/MAIN.ERB": "6fc7f668ea215a10d012a070f350ecb136e3660ca2f2a25b3cd42c707294a4fb",
+        "ERB/VARS.ERH": "fa8418d44bb95f0f37eb15295cec176ef963ac30a37bf90bf3e148003d01687d",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native": {
+        "native-01": {
+          "raw_log_path": "native-logs/D2_NEG/native-01/emuera.log",
+          "raw_sha256": "3fe1e9eb4660398af85ada39d6fe1afdd8929761794a8d92ccc19dc1837fed8a",
+          "target_before": true,
+          "target_after": false,
+          "follow": false,
+          "state": "UNKNOWN",
+          "helper_events": [
+            {
+              "helper": "NAME",
+              "NAMEcount_at_event": 1,
+              "DIMcount_at_event": 0,
+              "order_at_event": 1
+            },
+            {
+              "helper": "DIM",
+              "NAMEcount_at_event": 1,
+              "DIMcount_at_event": 1,
+              "order_at_event": 12
+            }
+          ],
+          "diagnostic": "MAIN.ERBの15行目で予期しないエラーが発生しました:Emuera1824+v24",
+          "fatal_after_state": "UNKNOWN"
+        },
+        "native-02": {
+          "raw_log_path": "native-logs/D2_NEG/native-02/emuera.log",
+          "raw_sha256": "3fe1e9eb4660398af85ada39d6fe1afdd8929761794a8d92ccc19dc1837fed8a",
+          "target_before": true,
+          "target_after": false,
+          "follow": false,
+          "state": "UNKNOWN",
+          "helper_events": [
+            {
+              "helper": "NAME",
+              "NAMEcount_at_event": 1,
+              "DIMcount_at_event": 0,
+              "order_at_event": 1
+            },
+            {
+              "helper": "DIM",
+              "NAMEcount_at_event": 1,
+              "DIMcount_at_event": 1,
+              "order_at_event": 12
+            }
+          ],
+          "diagnostic": "MAIN.ERBの15行目で予期しないエラーが発生しました:Emuera1824+v24",
+          "fatal_after_state": "UNKNOWN"
+        }
+      },
+      "release_3_0": {
+        "stdout_sha256": "6ac9060dff0abab4b5c3d32acf439e5183d35c510cab909615909321bf15b036",
+        "stdout": "Now Loading...\r\nPRE D2_NEG CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0\r\nTARGET_BEFORE D2_NEG\r\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \r\nARG NAME D2_NEG N=1 M=0 O=1\r\nARG DIM D2_NEG N=1 M=1 O=12\r\n",
+        "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\nERB/MAIN.ERB:15: E_INDEX: VARSIZE axis outside rank\r\n  at @SYSTEM_TITLE ERB/MAIN.ERB:15\r\n",
+        "target_before": true,
+        "target_after": false,
+        "follow": false,
+        "state": "UNKNOWN",
+        "helper_events": [
+          {
+            "helper": "NAME",
+            "NAMEcount_at_event": 1,
+            "DIMcount_at_event": 0,
+            "order_at_event": 1
+          },
+          {
+            "helper": "DIM",
+            "NAMEcount_at_event": 1,
+            "DIMcount_at_event": 1,
+            "order_at_event": 12
+          }
+        ],
+        "diagnostic": "ERB/MAIN.ERB:15: E_INDEX: VARSIZE axis outside rank",
+        "fatal_after_state": "UNKNOWN"
+      }
+    },
+    {
+      "case_id": "VARSIZE_EXPR_DIM_20261116_D3_NEG",
+      "fixture_id": "D3_NEG",
+      "historical_classification": "historical_difference",
+      "rank": 3,
+      "requested_dimension": -1,
+      "intentional_failure": true,
+      "target_line": 15,
+      "input_sha256": {
+        "ERB/MAIN.ERB": "c83a1f57ce740fabdcff5fb73791a2486fde841efe6b4f9397eb1a121ed8398f",
+        "ERB/VARS.ERH": "fa8418d44bb95f0f37eb15295cec176ef963ac30a37bf90bf3e148003d01687d",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native": {
+        "native-01": {
+          "raw_log_path": "native-logs/D3_NEG/native-01/emuera.log",
+          "raw_sha256": "c9c2a88226cc6e24305ca42398809d2e344eea397e494ccc985e05ebd4d00969",
+          "target_before": true,
+          "target_after": false,
+          "follow": false,
+          "state": "UNKNOWN",
+          "helper_events": [
+            {
+              "helper": "NAME",
+              "NAMEcount_at_event": 1,
+              "DIMcount_at_event": 0,
+              "order_at_event": 1
+            },
+            {
+              "helper": "DIM",
+              "NAMEcount_at_event": 1,
+              "DIMcount_at_event": 1,
+              "order_at_event": 12
+            }
+          ],
+          "diagnostic": "MAIN.ERBの15行目で予期しないエラーが発生しました:Emuera1824+v24",
+          "fatal_after_state": "UNKNOWN"
+        },
+        "native-02": {
+          "raw_log_path": "native-logs/D3_NEG/native-02/emuera.log",
+          "raw_sha256": "c9c2a88226cc6e24305ca42398809d2e344eea397e494ccc985e05ebd4d00969",
+          "target_before": true,
+          "target_after": false,
+          "follow": false,
+          "state": "UNKNOWN",
+          "helper_events": [
+            {
+              "helper": "NAME",
+              "NAMEcount_at_event": 1,
+              "DIMcount_at_event": 0,
+              "order_at_event": 1
+            },
+            {
+              "helper": "DIM",
+              "NAMEcount_at_event": 1,
+              "DIMcount_at_event": 1,
+              "order_at_event": 12
+            }
+          ],
+          "diagnostic": "MAIN.ERBの15行目で予期しないエラーが発生しました:Emuera1824+v24",
+          "fatal_after_state": "UNKNOWN"
+        }
+      },
+      "release_3_0": {
+        "stdout_sha256": "f7b3a70426f2c96bea981f64abf7d304603ed6468522df18d575d43e4d0a7813",
+        "stdout": "Now Loading...\r\nPRE D3_NEG CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0\r\nTARGET_BEFORE D3_NEG\r\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \r\nARG NAME D3_NEG N=1 M=0 O=1\r\nARG DIM D3_NEG N=1 M=1 O=12\r\n",
+        "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\nERB/MAIN.ERB:15: E_INDEX: VARSIZE axis outside rank\r\n  at @SYSTEM_TITLE ERB/MAIN.ERB:15\r\n",
+        "target_before": true,
+        "target_after": false,
+        "follow": false,
+        "state": "UNKNOWN",
+        "helper_events": [
+          {
+            "helper": "NAME",
+            "NAMEcount_at_event": 1,
+            "DIMcount_at_event": 0,
+            "order_at_event": 1
+          },
+          {
+            "helper": "DIM",
+            "NAMEcount_at_event": 1,
+            "DIMcount_at_event": 1,
+            "order_at_event": 12
+          }
+        ],
+        "diagnostic": "ERB/MAIN.ERB:15: E_INDEX: VARSIZE axis outside rank",
+        "fatal_after_state": "UNKNOWN"
+      }
+    },
+    {
+      "case_id": "VARSIZE_EXPR_DIM_20261116_UNKNOWN_NAME",
+      "fixture_id": "UNKNOWN_NAME",
+      "historical_classification": "historical_difference",
+      "rank": 2,
+      "requested_dimension": 1,
+      "intentional_failure": true,
+      "target_line": 15,
+      "input_sha256": {
+        "ERB/MAIN.ERB": "6efa066b81759e3fc913eb3306274701c2d45f6936d25572fcf9c8c3edbc1a6f",
+        "ERB/VARS.ERH": "fa8418d44bb95f0f37eb15295cec176ef963ac30a37bf90bf3e148003d01687d",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native": {
+        "native-01": {
+          "raw_log_path": "native-logs/UNKNOWN_NAME/native-01/emuera.log",
+          "raw_sha256": "4a61ce9693e98e705f8fa7f0b9aa9c92636f2a72c952ec0fb5783523452d9785",
+          "target_before": true,
+          "target_after": false,
+          "follow": false,
+          "state": "UNKNOWN",
+          "helper_events": [
+            {
+              "helper": "NAME",
+              "NAMEcount_at_event": 1,
+              "DIMcount_at_event": 0,
+              "order_at_event": 1
+            },
+            {
+              "helper": "NAME",
+              "NAMEcount_at_event": 2,
+              "DIMcount_at_event": 0,
+              "order_at_event": 11
+            }
+          ],
+          "diagnostic": "MAIN.ERBの15行目でエラーが発生しました:Emuera1824+v24\nエラー内容：VARSIZEの1番目の引数(\"ZZVS_MISSING_2\")が変数名ではありません",
+          "fatal_after_state": "UNKNOWN"
+        },
+        "native-02": {
+          "raw_log_path": "native-logs/UNKNOWN_NAME/native-02/emuera.log",
+          "raw_sha256": "4a61ce9693e98e705f8fa7f0b9aa9c92636f2a72c952ec0fb5783523452d9785",
+          "target_before": true,
+          "target_after": false,
+          "follow": false,
+          "state": "UNKNOWN",
+          "helper_events": [
+            {
+              "helper": "NAME",
+              "NAMEcount_at_event": 1,
+              "DIMcount_at_event": 0,
+              "order_at_event": 1
+            },
+            {
+              "helper": "NAME",
+              "NAMEcount_at_event": 2,
+              "DIMcount_at_event": 0,
+              "order_at_event": 11
+            }
+          ],
+          "diagnostic": "MAIN.ERBの15行目でエラーが発生しました:Emuera1824+v24\nエラー内容：VARSIZEの1番目の引数(\"ZZVS_MISSING_2\")が変数名ではありません",
+          "fatal_after_state": "UNKNOWN"
+        }
+      },
+      "release_3_0": {
+        "stdout_sha256": "b6f6ea0fc3b7adf521a5302e2ea0610a04ee64bde0a2cdf887bcdd55cc4cc580",
+        "stdout": "Now Loading...\r\nPRE UNKNOWN_NAME CELL2=232 CELL3=234 R=761116 R1=861116 S=[VS_RESULT_STRING] N=0 M=0 O=0\r\nTARGET_BEFORE UNKNOWN_NAME\r\n※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ \r\nARG NAME UNKNOWN_NAME N=1 M=0 O=1\r\nARG DIM UNKNOWN_NAME N=1 M=1 O=12\r\n",
+        "stderr": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.\r\nERB/MAIN.ERB:15: E_VARIABLE: Unknown variable ZZVS_MISSING_1\r\n  at @SYSTEM_TITLE ERB/MAIN.ERB:15\r\n",
+        "target_before": true,
+        "target_after": false,
+        "follow": false,
+        "state": "UNKNOWN",
+        "helper_events": [
+          {
+            "helper": "NAME",
+            "NAMEcount_at_event": 1,
+            "DIMcount_at_event": 0,
+            "order_at_event": 1
+          },
+          {
+            "helper": "DIM",
+            "NAMEcount_at_event": 1,
+            "DIMcount_at_event": 1,
+            "order_at_event": 12
+          }
+        ],
+        "diagnostic": "ERB/MAIN.ERB:15: E_VARIABLE: Unknown variable ZZVS_MISSING_1",
+        "fatal_after_state": "UNKNOWN"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "source_batch": "define-edge-cases-20261115",
+  "cases": [
+    {
+      "case_id": "DEFINE_DUPLICATE_NAME_20261115",
+      "input_files": {
+        "ERB/SEARCHBOUND01.ERB": "c90cf8e4865f844210b5e53891177ce636a68a5e449b615bc639740cee02c91d",
+        "ERB/DEFINEEDGE.ERH": "ed7b25f5d2772304cb0065da26b98ee52cf36f103da5e99be5bb82923c9ea8d9",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "f020e69791aa5b3a136406660c52635ca25c4b6dc57b1dab2fed7913dae5ab26",
+      "public_baseline": {
+        "exit": 0,
+        "stdout_sha256": "b1e37112a33e06c25affadd6bcac8b20977f8c83707f0371cb6fc2d0c2996f74",
+        "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+        "game_log_sha256": "91827c5b6e19ada8005f87907a2dfc06bdfe31ccbbe6d1487fb4d90304a4013f"
+      }
+    },
+    {
+      "case_id": "DEFINE_MISSING_IDENTIFIER_20261115",
+      "input_files": {
+        "ERB/SEARCHBOUND01.ERB": "2fc01194b09622f7e7ec614522e8157b9773c6511d5ad00ac2a8b4aa9ff4852e",
+        "ERB/DEFINEEDGE.ERH": "ac4eeb9ecd59bdd65f5dd2a5737464cb4bc7b601fe7da78ea9bd1148e917cadc",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "2dc172fc4f6c24e0c5425bf54e5c812f5d60bf34397b101f3bc65305ff45c414",
+      "public_baseline": {
+        "exit": 1,
+        "stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+        "stderr_sha256": "48d7cc37a8e7481a7dada0c4069c56f160ff675cc91aceb6bf69e7ec3540bdfe",
+        "game_log_sha256": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "csvnum-native-contract-case.v1",
+  "case_id": "CSVNUM_RECORDED_CSVCSTR_EXPR_GUARD_OFF_20261116",
+  "source_condition_id": "CSVCSTR_EXPR_GUARD_OFF",
+  "batch_id": "B028",
+  "historical_verdict": "different_scoped",
+  "input_sha256": {
+    "ERB/MAIN.ERB": "a3bd2ab6369ae860c56bc151dc2315794629355b835852f751fa455001cc4d71",
+    "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+    "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+  },
+  "expected_returncode": 1,
+  "expected_public_stdout_sha256": "7191c820762769adf8141d00da20e417afe588d44c304bfd718e216bcef6e444",
+  "stdout_markers": [
+    "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+    "BEFORE_CSVCSTR_EXPR_GUARD_OFF_0",
+    "HELPER_1 COUNT=1 ORDER=1",
+    "HELPER_2 COUNT=2 ORDER=12",
+    "HELPER_3 COUNT=3 ORDER=123"
+  ],
+  "stdout_must_not_emit": [
+    "AFTER_CSVCSTR_EXPR_GUARD_OFF_0",
+    "DONE_CSVCSTR_EXPR_GUARD_OFF"
+  ],
+  "native_stop_line": 8,
+  "native_diagnostic": "SPキャラ関係の機能は標準では使用できません(互換性オプション「SPキャラを使用する」をONにしてください)",
+  "native_warning_lines": [],
+  "native_warning_source_lines": [],
+  "baseline_94126ec": {
+    "returncode": 1,
+    "native_stop_line_matches": true,
+    "native_diagnostic_present": true,
+    "native_warnings_present": true,
+    "public_stdout_matches_after_newline_normalization": true
+  }
+}

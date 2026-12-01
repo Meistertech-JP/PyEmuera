@@ -1,0 +1,1357 @@
+{
+  "survey_sha256": "b8b96f057a9d4505d3997640dc95d3e0d4de8cc32300443c658d041e55ff5366",
+  "source_members": {
+    "evidence/training-chara-batches-historical/index.json": "8e972087eb6f3a290e6cf1441b9265b347fedcd63b3089e7517ef0e9e783efc8",
+    "evidence/skip-call-classic-original-historical/index.json": "f94587752e8a62b4bd509fb4c96b4a0ba0445c0da7430c456b52c3d02a0c47a7"
+  },
+  "batches": {
+    "training-update-checks-20261113-211": {
+      "native_sha256": "ffdfcb97653dedb55dc4ba2a9529bcc9e7427228b8f9fdb1ed70f27e4e286f7c",
+      "native_sources": [
+        "evidence/training-chara-batches-historical/training-update-checks-20261113-211/native-01/emuera.log",
+        "evidence/training-chara-batches-historical/training-update-checks-20261113-211/native-02/emuera.log"
+      ],
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "sha256": "8c0b9491727468fe9dec57d624d2ca5a37aabaf7e811e6d9a2d5c8af1958819d",
+          "source_member": "evidence/training-chara-batches-historical/training-update-checks-20261113-211/ERB/SEARCHBOUND01.ERB"
+        },
+        "csv/BASE.CSV": {
+          "sha256": "55119fe983477906b681901ca2a940ca0b0346afc97814e7885f9427c6f551ea",
+          "source_member": "evidence/training-chara-batches-historical/training-update-checks-20261113-211/csv/BASE.CSV"
+        },
+        "csv/CHARA0.CSV": {
+          "sha256": "254052f786d406807a004b34913725c1f17f6a2f14fad74c08b7b242939e472e",
+          "source_member": "evidence/training-chara-batches-historical/training-update-checks-20261113-211/csv/CHARA0.CSV"
+        },
+        "csv/CHARA10.CSV": {
+          "sha256": "70428301e06f647194fda56058812843d7b1c6f493b2d51f345eaba83144b55e",
+          "source_member": "evidence/training-chara-batches-historical/training-update-checks-20261113-211/csv/CHARA10.CSV"
+        },
+        "csv/PALAM.CSV": {
+          "sha256": "00cfea8f45c094669bceaa85348b5523d593570c7f1978e03738f95e6651f0cd",
+          "source_member": "evidence/training-chara-batches-historical/training-update-checks-20261113-211/csv/PALAM.CSV"
+        },
+        "emuera.config": {
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "source_member": "evidence/training-chara-batches-historical/training-update-checks-20261113-211/emuera.config"
+        }
+      }
+    },
+    "addspchara-lifecycle-20261113-215": {
+      "native_sha256": "88866610e13897ca854853d94b0b7eb66e35858b6813e48843278cb8afb80a93",
+      "native_sources": [
+        "evidence/training-chara-batches-historical/addspchara-lifecycle-20261113-215/native-01/emuera.log",
+        "evidence/training-chara-batches-historical/addspchara-lifecycle-20261113-215/native-02/emuera.log"
+      ],
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "sha256": "678aeb8a928719843a7feba4cb75c62f571db0c949a73d1d47f390ce618e93a8",
+          "source_member": "evidence/training-chara-batches-historical/addspchara-lifecycle-20261113-215/ERB/SEARCHBOUND01.ERB"
+        },
+        "csv/CHARA0S0.CSV": {
+          "sha256": "32ee9eb46c1f99db012ca7b057b9211b6917ac0baf6cc1cf6a9767b26f8c564f",
+          "source_member": "evidence/training-chara-batches-historical/addspchara-lifecycle-20261113-215/csv/CHARA0S0.CSV"
+        },
+        "csv/CHARA0S1.CSV": {
+          "sha256": "f4b20eff1431ca08c264d58b41526a4a690a3285cd793e97f09c938a76e16e6c",
+          "source_member": "evidence/training-chara-batches-historical/addspchara-lifecycle-20261113-215/csv/CHARA0S1.CSV"
+        },
+        "csv/CHARA10S0.CSV": {
+          "sha256": "6c1b2b9736d45fdc3c86759fa3280d45479c7f430f2e7b35234fa61449bb7b77",
+          "source_member": "evidence/training-chara-batches-historical/addspchara-lifecycle-20261113-215/csv/CHARA10S0.CSV"
+        },
+        "csv/CHARA10S1.CSV": {
+          "sha256": "a01e3f1a55c1485ad807e38ca762f6c213867839cd87a9ccd268cb7d53e2aafa",
+          "source_member": "evidence/training-chara-batches-historical/addspchara-lifecycle-20261113-215/csv/CHARA10S1.CSV"
+        },
+        "csv/CHARA20S0.CSV": {
+          "sha256": "9afe327346f88677969f2c440620015244f2c4702ca3010218fc2bd5f1aa689e",
+          "source_member": "evidence/training-chara-batches-historical/addspchara-lifecycle-20261113-215/csv/CHARA20S0.CSV"
+        },
+        "csv/CHARA20S1.CSV": {
+          "sha256": "0b1594989dd5d62c5300ef0fe3d86493dfcbd6679386de103dd01f7da93724d9",
+          "source_member": "evidence/training-chara-batches-historical/addspchara-lifecycle-20261113-215/csv/CHARA20S1.CSV"
+        },
+        "emuera.config": {
+          "sha256": "6be6ce0c0b05d3b7b0b5de7968977013ded76d0d82f59f77c83ce48061c9ad24",
+          "source_member": "evidence/training-chara-batches-historical/addspchara-lifecycle-20261113-215/emuera.config"
+        }
+      }
+    },
+    "SKIPSTATE193": {
+      "native_sha256": "47773983b41d98e331a3596dcf8818f945f9e0eb73f7587b7aa092a2176ba868",
+      "native_sources": [
+        "evidence/skip-call-classic-original-historical/SKIPSTATE193/outputs/native-01/emuera.log",
+        "evidence/skip-call-classic-original-historical/SKIPSTATE193/outputs/native-02/emuera.log"
+      ],
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "sha256": "5189f8b0cdd4adfbc81963d15a58ec104a493a23023100adba8d8956ac5de356",
+          "source_member": "evidence/skip-call-classic-original-historical/SKIPSTATE193/inputs/ERB/SEARCHBOUND01.ERB"
+        },
+        "emuera.config": {
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "source_member": "evidence/skip-call-classic-original-historical/SKIPSTATE193/inputs/emuera.config"
+        }
+      }
+    },
+    "CALLLISTCATCH186": {
+      "native_sha256": "4fb946dcb7b2224fb0f50c80c6ea9fef8c7b2f79f92b2be3d6e894b56b8d8940",
+      "native_sources": [
+        "evidence/skip-call-classic-original-historical/CALLLISTCATCH186/outputs/native-01/emuera.log",
+        "evidence/skip-call-classic-original-historical/CALLLISTCATCH186/outputs/native-02/emuera.log"
+      ],
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "sha256": "9102ef2404e7b7cf8b33a0bb3c686210eca9d31f2e0da98fbe1e5b1bcd3fb1e3",
+          "source_member": "evidence/skip-call-classic-original-historical/CALLLISTCATCH186/inputs/ERB/SEARCHBOUND01.ERB"
+        },
+        "emuera.config": {
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "source_member": "evidence/skip-call-classic-original-historical/CALLLISTCATCH186/inputs/emuera.config"
+        }
+      }
+    }
+  },
+  "cases": {
+    "TRAINCHECK211_T01": {
+      "batch": "training-update-checks-20261113-211",
+      "expected_lines": [
+        "S|T01|B|TARGET.0|0",
+        "S|T01|B|A.0|0",
+        "S|T01|B|RESULT.0|4321",
+        "S|T01|B|UP.0|5,0",
+        "S|T01|B|DOWN.0|0,0",
+        "S|T01|B|PALAM0.0|100,1000",
+        "S|T01|B|CUP0.0|20,30",
+        "S|T01|B|CDOWN0.0|2,3",
+        "S|T01|B|BASE0.0|300,400",
+        "S|T01|B|STAIN0.0|90,91",
+        "S|T01|B|STAIN0.1|92,93",
+        "S|T01|B|STAIN0.2|94,95",
+        "S|T01|B|STAIN0.3|96",
+        "S|T01|B|PALAM1.0|200,2000",
+        "S|T01|B|CUP1.0|21,31",
+        "S|T01|B|CDOWN1.0|2,3",
+        "S|T01|B|BASE1.0|301,401",
+        "S|T01|B|STAIN1.0|91,92",
+        "S|T01|B|STAIN1.1|93,94",
+        "S|T01|B|STAIN1.2|95,96",
+        "S|T01|B|STAIN1.3|97",
+        "S|T01|A|TARGET.0|0",
+        "S|T01|A|A.0|0",
+        "S|T01|A|RESULT.0|4321",
+        "S|T01|A|UP.0|0,0",
+        "S|T01|A|DOWN.0|0,0",
+        "S|T01|A|PALAM0.0|105,1000",
+        "S|T01|A|CUP0.0|20,30",
+        "S|T01|A|CDOWN0.0|2,3",
+        "S|T01|A|BASE0.0|300,400",
+        "S|T01|A|STAIN0.0|90,91",
+        "S|T01|A|STAIN0.1|92,93",
+        "S|T01|A|STAIN0.2|94,95",
+        "S|T01|A|STAIN0.3|96",
+        "S|T01|A|PALAM1.0|200,2000",
+        "S|T01|A|CUP1.0|21,31",
+        "S|T01|A|CDOWN1.0|2,3",
+        "S|T01|A|BASE1.0|301,401",
+        "S|T01|A|STAIN1.0|91,92",
+        "S|T01|A|STAIN1.1|93,94",
+        "S|T01|A|STAIN1.2|95,96",
+        "S|T01|A|STAIN1.3|97",
+        "P0 100+5=105"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/TRAINCHECK211_T01"
+    },
+    "TRAINCHECK211_T02": {
+      "batch": "training-update-checks-20261113-211",
+      "expected_lines": [
+        "S|T02|B|TARGET.0|0",
+        "S|T02|B|A.0|0",
+        "S|T02|B|RESULT.0|4321",
+        "S|T02|B|UP.0|0,0",
+        "S|T02|B|DOWN.0|150,0",
+        "S|T02|B|PALAM0.0|100,1000",
+        "S|T02|B|CUP0.0|20,30",
+        "S|T02|B|CDOWN0.0|2,3",
+        "S|T02|B|BASE0.0|300,400",
+        "S|T02|B|STAIN0.0|90,91",
+        "S|T02|B|STAIN0.1|92,93",
+        "S|T02|B|STAIN0.2|94,95",
+        "S|T02|B|STAIN0.3|96",
+        "S|T02|B|PALAM1.0|200,2000",
+        "S|T02|B|CUP1.0|21,31",
+        "S|T02|B|CDOWN1.0|2,3",
+        "S|T02|B|BASE1.0|301,401",
+        "S|T02|B|STAIN1.0|91,92",
+        "S|T02|B|STAIN1.1|93,94",
+        "S|T02|B|STAIN1.2|95,96",
+        "S|T02|B|STAIN1.3|97",
+        "S|T02|A|TARGET.0|0",
+        "S|T02|A|A.0|0",
+        "S|T02|A|RESULT.0|4321",
+        "S|T02|A|UP.0|0,0",
+        "S|T02|A|DOWN.0|0,0",
+        "S|T02|A|PALAM0.0|-50,1000",
+        "S|T02|A|CUP0.0|20,30",
+        "S|T02|A|CDOWN0.0|2,3",
+        "S|T02|A|BASE0.0|300,400",
+        "S|T02|A|STAIN0.0|90,91",
+        "S|T02|A|STAIN0.1|92,93",
+        "S|T02|A|STAIN0.2|94,95",
+        "S|T02|A|STAIN0.3|96",
+        "S|T02|A|PALAM1.0|200,2000",
+        "S|T02|A|CUP1.0|21,31",
+        "S|T02|A|CDOWN1.0|2,3",
+        "S|T02|A|BASE1.0|301,401",
+        "S|T02|A|STAIN1.0|91,92",
+        "S|T02|A|STAIN1.1|93,94",
+        "S|T02|A|STAIN1.2|95,96",
+        "S|T02|A|STAIN1.3|97",
+        "P0 100-150=-50"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/TRAINCHECK211_T02"
+    },
+    "TRAINCHECK211_T03": {
+      "batch": "training-update-checks-20261113-211",
+      "expected_lines": [
+        "S|T03|B|TARGET.0|0",
+        "S|T03|B|A.0|0",
+        "S|T03|B|RESULT.0|4321",
+        "S|T03|B|UP.0|7,13",
+        "S|T03|B|DOWN.0|3,5",
+        "S|T03|B|PALAM0.0|100,1000",
+        "S|T03|B|CUP0.0|20,30",
+        "S|T03|B|CDOWN0.0|2,3",
+        "S|T03|B|BASE0.0|300,400",
+        "S|T03|B|STAIN0.0|90,91",
+        "S|T03|B|STAIN0.1|92,93",
+        "S|T03|B|STAIN0.2|94,95",
+        "S|T03|B|STAIN0.3|96",
+        "S|T03|B|PALAM1.0|200,2000",
+        "S|T03|B|CUP1.0|21,31",
+        "S|T03|B|CDOWN1.0|2,3",
+        "S|T03|B|BASE1.0|301,401",
+        "S|T03|B|STAIN1.0|91,92",
+        "S|T03|B|STAIN1.1|93,94",
+        "S|T03|B|STAIN1.2|95,96",
+        "S|T03|B|STAIN1.3|97",
+        "S|T03|A|TARGET.0|0",
+        "S|T03|A|A.0|0",
+        "S|T03|A|RESULT.0|4321",
+        "S|T03|A|UP.0|0,0",
+        "S|T03|A|DOWN.0|0,0",
+        "S|T03|A|PALAM0.0|104,1008",
+        "S|T03|A|CUP0.0|20,30",
+        "S|T03|A|CDOWN0.0|2,3",
+        "S|T03|A|BASE0.0|300,400",
+        "S|T03|A|STAIN0.0|90,91",
+        "S|T03|A|STAIN0.1|92,93",
+        "S|T03|A|STAIN0.2|94,95",
+        "S|T03|A|STAIN0.3|96",
+        "S|T03|A|PALAM1.0|200,2000",
+        "S|T03|A|CUP1.0|21,31",
+        "S|T03|A|CDOWN1.0|2,3",
+        "S|T03|A|BASE1.0|301,401",
+        "S|T03|A|STAIN1.0|91,92",
+        "S|T03|A|STAIN1.1|93,94",
+        "S|T03|A|STAIN1.2|95,96",
+        "S|T03|A|STAIN1.3|97",
+        "P0 100+7-3=104",
+        "P10 1000+13-5=1008"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/TRAINCHECK211_T03"
+    },
+    "TRAINCHECK211_T04": {
+      "batch": "training-update-checks-20261113-211",
+      "expected_lines": [
+        "S|T04|B|TARGET.0|0",
+        "S|T04|B|A.0|0",
+        "S|T04|B|RESULT.0|4321",
+        "S|T04|B|UP.0|-5,0",
+        "S|T04|B|DOWN.0|-2,-9",
+        "S|T04|B|PALAM0.0|100,1000",
+        "S|T04|B|CUP0.0|20,30",
+        "S|T04|B|CDOWN0.0|2,3",
+        "S|T04|B|BASE0.0|300,400",
+        "S|T04|B|STAIN0.0|90,91",
+        "S|T04|B|STAIN0.1|92,93",
+        "S|T04|B|STAIN0.2|94,95",
+        "S|T04|B|STAIN0.3|96",
+        "S|T04|B|PALAM1.0|200,2000",
+        "S|T04|B|CUP1.0|21,31",
+        "S|T04|B|CDOWN1.0|2,3",
+        "S|T04|B|BASE1.0|301,401",
+        "S|T04|B|STAIN1.0|91,92",
+        "S|T04|B|STAIN1.1|93,94",
+        "S|T04|B|STAIN1.2|95,96",
+        "S|T04|B|STAIN1.3|97",
+        "S|T04|A|TARGET.0|0",
+        "S|T04|A|A.0|0",
+        "S|T04|A|RESULT.0|4321",
+        "S|T04|A|UP.0|0,0",
+        "S|T04|A|DOWN.0|0,0",
+        "S|T04|A|PALAM0.0|100,1000",
+        "S|T04|A|CUP0.0|20,30",
+        "S|T04|A|CDOWN0.0|2,3",
+        "S|T04|A|BASE0.0|300,400",
+        "S|T04|A|STAIN0.0|90,91",
+        "S|T04|A|STAIN0.1|92,93",
+        "S|T04|A|STAIN0.2|94,95",
+        "S|T04|A|STAIN0.3|96",
+        "S|T04|A|PALAM1.0|200,2000",
+        "S|T04|A|CUP1.0|21,31",
+        "S|T04|A|CDOWN1.0|2,3",
+        "S|T04|A|BASE1.0|301,401",
+        "S|T04|A|STAIN1.0|91,92",
+        "S|T04|A|STAIN1.1|93,94",
+        "S|T04|A|STAIN1.2|95,96",
+        "S|T04|A|STAIN1.3|97"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/TRAINCHECK211_T04"
+    },
+    "TRAINCHECK211_T05": {
+      "batch": "training-update-checks-20261113-211",
+      "expected_lines": [
+        "S|T05|B|TARGET.0|0",
+        "S|T05|B|A.0|0",
+        "S|T05|B|RESULT.0|4321",
+        "S|T05|B|UP.0|-5,7",
+        "S|T05|B|DOWN.0|2,-3",
+        "S|T05|B|PALAM0.0|100,1000",
+        "S|T05|B|CUP0.0|20,30",
+        "S|T05|B|CDOWN0.0|2,3",
+        "S|T05|B|BASE0.0|300,400",
+        "S|T05|B|STAIN0.0|90,91",
+        "S|T05|B|STAIN0.1|92,93",
+        "S|T05|B|STAIN0.2|94,95",
+        "S|T05|B|STAIN0.3|96",
+        "S|T05|B|PALAM1.0|200,2000",
+        "S|T05|B|CUP1.0|21,31",
+        "S|T05|B|CDOWN1.0|2,3",
+        "S|T05|B|BASE1.0|301,401",
+        "S|T05|B|STAIN1.0|91,92",
+        "S|T05|B|STAIN1.1|93,94",
+        "S|T05|B|STAIN1.2|95,96",
+        "S|T05|B|STAIN1.3|97",
+        "S|T05|A|TARGET.0|0",
+        "S|T05|A|A.0|0",
+        "S|T05|A|RESULT.0|4321",
+        "S|T05|A|UP.0|0,0",
+        "S|T05|A|DOWN.0|0,0",
+        "S|T05|A|PALAM0.0|93,1010",
+        "S|T05|A|CUP0.0|20,30",
+        "S|T05|A|CDOWN0.0|2,3",
+        "S|T05|A|BASE0.0|300,400",
+        "S|T05|A|STAIN0.0|90,91",
+        "S|T05|A|STAIN0.1|92,93",
+        "S|T05|A|STAIN0.2|94,95",
+        "S|T05|A|STAIN0.3|96",
+        "S|T05|A|PALAM1.0|200,2000",
+        "S|T05|A|CUP1.0|21,31",
+        "S|T05|A|CDOWN1.0|2,3",
+        "S|T05|A|BASE1.0|301,401",
+        "S|T05|A|STAIN1.0|91,92",
+        "S|T05|A|STAIN1.1|93,94",
+        "S|T05|A|STAIN1.2|95,96",
+        "S|T05|A|STAIN1.3|97",
+        "P0 100-2=93",
+        "P10 1000+7=1010"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/TRAINCHECK211_T05"
+    },
+    "TRAINCHECK211_T06": {
+      "batch": "training-update-checks-20261113-211",
+      "expected_lines": [
+        "S|T06|B|TARGET.0|0",
+        "S|T06|B|A.0|0",
+        "S|T06|B|RESULT.0|4321",
+        "S|T06|B|UP.0|1,0",
+        "S|T06|B|DOWN.0|0,0",
+        "S|T06|B|PALAM0.0|9223372036854775807,1000",
+        "S|T06|B|CUP0.0|20,30",
+        "S|T06|B|CDOWN0.0|2,3",
+        "S|T06|B|BASE0.0|300,400",
+        "S|T06|B|STAIN0.0|90,91",
+        "S|T06|B|STAIN0.1|92,93",
+        "S|T06|B|STAIN0.2|94,95",
+        "S|T06|B|STAIN0.3|96",
+        "S|T06|B|PALAM1.0|200,2000",
+        "S|T06|B|CUP1.0|21,31",
+        "S|T06|B|CDOWN1.0|2,3",
+        "S|T06|B|BASE1.0|301,401",
+        "S|T06|B|STAIN1.0|91,92",
+        "S|T06|B|STAIN1.1|93,94",
+        "S|T06|B|STAIN1.2|95,96",
+        "S|T06|B|STAIN1.3|97",
+        "S|T06|A|TARGET.0|0",
+        "S|T06|A|A.0|0",
+        "S|T06|A|RESULT.0|4321",
+        "S|T06|A|UP.0|0,0",
+        "S|T06|A|DOWN.0|0,0",
+        "S|T06|A|PALAM0.0|-9223372036854775808,1000",
+        "S|T06|A|CUP0.0|20,30",
+        "S|T06|A|CDOWN0.0|2,3",
+        "S|T06|A|BASE0.0|300,400",
+        "S|T06|A|STAIN0.0|90,91",
+        "S|T06|A|STAIN0.1|92,93",
+        "S|T06|A|STAIN0.2|94,95",
+        "S|T06|A|STAIN0.3|96",
+        "S|T06|A|PALAM1.0|200,2000",
+        "S|T06|A|CUP1.0|21,31",
+        "S|T06|A|CDOWN1.0|2,3",
+        "S|T06|A|BASE1.0|301,401",
+        "S|T06|A|STAIN1.0|91,92",
+        "S|T06|A|STAIN1.1|93,94",
+        "S|T06|A|STAIN1.2|95,96",
+        "S|T06|A|STAIN1.3|97",
+        "P0 9223372036854775807+1=-9223372036854775808"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/TRAINCHECK211_T06"
+    },
+    "TRAINCHECK211_T07": {
+      "batch": "training-update-checks-20261113-211",
+      "expected_lines": [
+        "S|T07|B|TARGET.0|0",
+        "S|T07|B|A.0|0",
+        "S|T07|B|RESULT.0|4321",
+        "S|T07|B|UP.0|1,0",
+        "S|T07|B|DOWN.0|0,0",
+        "S|T07|B|PALAM0.0|250000,1000",
+        "S|T07|B|CUP0.0|20,30",
+        "S|T07|B|CDOWN0.0|2,3",
+        "S|T07|B|BASE0.0|300,400",
+        "S|T07|B|STAIN0.0|90,91",
+        "S|T07|B|STAIN0.1|92,93",
+        "S|T07|B|STAIN0.2|94,95",
+        "S|T07|B|STAIN0.3|96",
+        "S|T07|B|PALAM1.0|200,2000",
+        "S|T07|B|CUP1.0|21,31",
+        "S|T07|B|CDOWN1.0|2,3",
+        "S|T07|B|BASE1.0|301,401",
+        "S|T07|B|STAIN1.0|91,92",
+        "S|T07|B|STAIN1.1|93,94",
+        "S|T07|B|STAIN1.2|95,96",
+        "S|T07|B|STAIN1.3|97",
+        "S|T07|A|TARGET.0|0",
+        "S|T07|A|A.0|0",
+        "S|T07|A|RESULT.0|4321",
+        "S|T07|A|UP.0|0,0",
+        "S|T07|A|DOWN.0|0,0",
+        "S|T07|A|PALAM0.0|250001,1000",
+        "S|T07|A|CUP0.0|20,30",
+        "S|T07|A|CDOWN0.0|2,3",
+        "S|T07|A|BASE0.0|300,400",
+        "S|T07|A|STAIN0.0|90,91",
+        "S|T07|A|STAIN0.1|92,93",
+        "S|T07|A|STAIN0.2|94,95",
+        "S|T07|A|STAIN0.3|96",
+        "S|T07|A|PALAM1.0|200,2000",
+        "S|T07|A|CUP1.0|21,31",
+        "S|T07|A|CDOWN1.0|2,3",
+        "S|T07|A|BASE1.0|301,401",
+        "S|T07|A|STAIN1.0|91,92",
+        "S|T07|A|STAIN1.1|93,94",
+        "S|T07|A|STAIN1.2|95,96",
+        "S|T07|A|STAIN1.3|97",
+        "P0 250000+1=250001"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/TRAINCHECK211_T07"
+    },
+    "TRAINCHECK211_T08": {
+      "batch": "training-update-checks-20261113-211",
+      "expected_lines": [
+        "S|T08|B|TARGET.0|1",
+        "S|T08|B|A.0|0",
+        "S|T08|B|RESULT.0|4321",
+        "S|T08|B|UP.0|2,9",
+        "S|T08|B|DOWN.0|0,1",
+        "S|T08|B|PALAM0.0|100,1000",
+        "S|T08|B|CUP0.0|20,30",
+        "S|T08|B|CDOWN0.0|2,3",
+        "S|T08|B|BASE0.0|300,400",
+        "S|T08|B|STAIN0.0|90,91",
+        "S|T08|B|STAIN0.1|92,93",
+        "S|T08|B|STAIN0.2|94,95",
+        "S|T08|B|STAIN0.3|96",
+        "S|T08|B|PALAM1.0|200,2000",
+        "S|T08|B|CUP1.0|21,31",
+        "S|T08|B|CDOWN1.0|2,3",
+        "S|T08|B|BASE1.0|301,401",
+        "S|T08|B|STAIN1.0|91,92",
+        "S|T08|B|STAIN1.1|93,94",
+        "S|T08|B|STAIN1.2|95,96",
+        "S|T08|B|STAIN1.3|97",
+        "S|T08|A|TARGET.0|1",
+        "S|T08|A|A.0|0",
+        "S|T08|A|RESULT.0|4321",
+        "S|T08|A|UP.0|0,0",
+        "S|T08|A|DOWN.0|0,0",
+        "S|T08|A|PALAM0.0|100,1000",
+        "S|T08|A|CUP0.0|20,30",
+        "S|T08|A|CDOWN0.0|2,3",
+        "S|T08|A|BASE0.0|300,400",
+        "S|T08|A|STAIN0.0|90,91",
+        "S|T08|A|STAIN0.1|92,93",
+        "S|T08|A|STAIN0.2|94,95",
+        "S|T08|A|STAIN0.3|96",
+        "S|T08|A|PALAM1.0|202,2008",
+        "S|T08|A|CUP1.0|21,31",
+        "S|T08|A|CDOWN1.0|2,3",
+        "S|T08|A|BASE1.0|301,401",
+        "S|T08|A|STAIN1.0|91,92",
+        "S|T08|A|STAIN1.1|93,94",
+        "S|T08|A|STAIN1.2|95,96",
+        "S|T08|A|STAIN1.3|97",
+        "P0 200+2=202",
+        "P10 2000+9-1=2008"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/TRAINCHECK211_T08"
+    },
+    "TRAINCHECK211_T09": {
+      "batch": "training-update-checks-20261113-211",
+      "expected_lines": [
+        "S|T09|B|TARGET.0|0",
+        "S|T09|B|A.0|0",
+        "S|T09|B|RESULT.0|4321",
+        "S|T09|B|UP.0|11,12",
+        "S|T09|B|DOWN.0|1,2",
+        "S|T09|B|PALAM0.0|100,1000",
+        "S|T09|B|CUP0.0|20,30",
+        "S|T09|B|CDOWN0.0|2,3",
+        "S|T09|B|BASE0.0|300,400",
+        "S|T09|B|STAIN0.0|90,91",
+        "S|T09|B|STAIN0.1|92,93",
+        "S|T09|B|STAIN0.2|94,95",
+        "S|T09|B|STAIN0.3|96",
+        "S|T09|B|PALAM1.0|200,2000",
+        "S|T09|B|CUP1.0|21,31",
+        "S|T09|B|CDOWN1.0|2,3",
+        "S|T09|B|BASE1.0|301,401",
+        "S|T09|B|STAIN1.0|91,92",
+        "S|T09|B|STAIN1.1|93,94",
+        "S|T09|B|STAIN1.2|95,96",
+        "S|T09|B|STAIN1.3|97",
+        "S|T09|A|TARGET.0|0",
+        "S|T09|A|A.0|0",
+        "S|T09|A|RESULT.0|4321",
+        "S|T09|A|UP.0|11,12",
+        "S|T09|A|DOWN.0|1,2",
+        "S|T09|A|PALAM0.0|100,1000",
+        "S|T09|A|CUP0.0|20,30",
+        "S|T09|A|CDOWN0.0|2,3",
+        "S|T09|A|BASE0.0|300,400",
+        "S|T09|A|STAIN0.0|90,91",
+        "S|T09|A|STAIN0.1|92,93",
+        "S|T09|A|STAIN0.2|94,95",
+        "S|T09|A|STAIN0.3|96",
+        "S|T09|A|PALAM1.0|219,2028",
+        "S|T09|A|CUP1.0|0,0",
+        "S|T09|A|CDOWN1.0|0,0",
+        "S|T09|A|BASE1.0|301,401",
+        "S|T09|A|STAIN1.0|91,92",
+        "S|T09|A|STAIN1.1|93,94",
+        "S|T09|A|STAIN1.2|95,96",
+        "S|T09|A|STAIN1.3|97",
+        "P0 200+21-2=219",
+        "P10 2000+31-3=2028"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/TRAINCHECK211_T09"
+    },
+    "TRAINCHECK211_T10": {
+      "batch": "training-update-checks-20261113-211",
+      "expected_lines": [
+        "S|T10|B|TARGET.0|0",
+        "S|T10|B|A.0|0",
+        "S|T10|B|RESULT.0|4321",
+        "S|T10|B|UP.0|11,12",
+        "S|T10|B|DOWN.0|1,2",
+        "S|T10|B|PALAM0.0|100,1000",
+        "S|T10|B|CUP0.0|0,0",
+        "S|T10|B|CDOWN0.0|150,0",
+        "S|T10|B|BASE0.0|300,400",
+        "S|T10|B|STAIN0.0|90,91",
+        "S|T10|B|STAIN0.1|92,93",
+        "S|T10|B|STAIN0.2|94,95",
+        "S|T10|B|STAIN0.3|96",
+        "S|T10|B|PALAM1.0|200,2000",
+        "S|T10|B|CUP1.0|21,31",
+        "S|T10|B|CDOWN1.0|2,3",
+        "S|T10|B|BASE1.0|301,401",
+        "S|T10|B|STAIN1.0|91,92",
+        "S|T10|B|STAIN1.1|93,94",
+        "S|T10|B|STAIN1.2|95,96",
+        "S|T10|B|STAIN1.3|97",
+        "S|T10|A|TARGET.0|0",
+        "S|T10|A|A.0|0",
+        "S|T10|A|RESULT.0|4321",
+        "S|T10|A|UP.0|11,12",
+        "S|T10|A|DOWN.0|1,2",
+        "S|T10|A|PALAM0.0|-50,1000",
+        "S|T10|A|CUP0.0|0,0",
+        "S|T10|A|CDOWN0.0|0,0",
+        "S|T10|A|BASE0.0|300,400",
+        "S|T10|A|STAIN0.0|90,91",
+        "S|T10|A|STAIN0.1|92,93",
+        "S|T10|A|STAIN0.2|94,95",
+        "S|T10|A|STAIN0.3|96",
+        "S|T10|A|PALAM1.0|200,2000",
+        "S|T10|A|CUP1.0|21,31",
+        "S|T10|A|CDOWN1.0|2,3",
+        "S|T10|A|BASE1.0|301,401",
+        "S|T10|A|STAIN1.0|91,92",
+        "S|T10|A|STAIN1.1|93,94",
+        "S|T10|A|STAIN1.2|95,96",
+        "S|T10|A|STAIN1.3|97",
+        "P0 100-150=-50"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/TRAINCHECK211_T10"
+    },
+    "TRAINCHECK211_T11": {
+      "batch": "training-update-checks-20261113-211",
+      "expected_lines": [
+        "S|T11|B|TARGET.0|0",
+        "S|T11|B|A.0|0",
+        "S|T11|B|RESULT.0|4321",
+        "S|T11|B|UP.0|11,12",
+        "S|T11|B|DOWN.0|1,2",
+        "S|T11|B|PALAM0.0|100,1000",
+        "S|T11|B|CUP0.0|-3,0",
+        "S|T11|B|CDOWN0.0|-5,0",
+        "S|T11|B|BASE0.0|300,400",
+        "S|T11|B|STAIN0.0|90,91",
+        "S|T11|B|STAIN0.1|92,93",
+        "S|T11|B|STAIN0.2|94,95",
+        "S|T11|B|STAIN0.3|96",
+        "S|T11|B|PALAM1.0|200,2000",
+        "S|T11|B|CUP1.0|21,31",
+        "S|T11|B|CDOWN1.0|2,3",
+        "S|T11|B|BASE1.0|301,401",
+        "S|T11|B|STAIN1.0|91,92",
+        "S|T11|B|STAIN1.1|93,94",
+        "S|T11|B|STAIN1.2|95,96",
+        "S|T11|B|STAIN1.3|97",
+        "S|T11|A|TARGET.0|0",
+        "S|T11|A|A.0|0",
+        "S|T11|A|RESULT.0|4321",
+        "S|T11|A|UP.0|11,12",
+        "S|T11|A|DOWN.0|1,2",
+        "S|T11|A|PALAM0.0|100,1000",
+        "S|T11|A|CUP0.0|0,0",
+        "S|T11|A|CDOWN0.0|0,0",
+        "S|T11|A|BASE0.0|300,400",
+        "S|T11|A|STAIN0.0|90,91",
+        "S|T11|A|STAIN0.1|92,93",
+        "S|T11|A|STAIN0.2|94,95",
+        "S|T11|A|STAIN0.3|96",
+        "S|T11|A|PALAM1.0|200,2000",
+        "S|T11|A|CUP1.0|21,31",
+        "S|T11|A|CDOWN1.0|2,3",
+        "S|T11|A|BASE1.0|301,401",
+        "S|T11|A|STAIN1.0|91,92",
+        "S|T11|A|STAIN1.1|93,94",
+        "S|T11|A|STAIN1.2|95,96",
+        "S|T11|A|STAIN1.3|97"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/TRAINCHECK211_T11"
+    },
+    "TRAINCHECK211_T12": {
+      "batch": "training-update-checks-20261113-211",
+      "expected_lines": [
+        "S|T12|B|TARGET.0|0",
+        "S|T12|B|A.0|0",
+        "S|T12|B|RESULT.0|4321",
+        "S|T12|B|UP.0|11,12",
+        "S|T12|B|DOWN.0|1,2",
+        "S|T12|B|PALAM0.0|100,1000",
+        "S|T12|B|CUP0.0|-5,7",
+        "S|T12|B|CDOWN0.0|2,-3",
+        "S|T12|B|BASE0.0|300,400",
+        "S|T12|B|STAIN0.0|90,91",
+        "S|T12|B|STAIN0.1|92,93",
+        "S|T12|B|STAIN0.2|94,95",
+        "S|T12|B|STAIN0.3|96",
+        "S|T12|B|PALAM1.0|200,2000",
+        "S|T12|B|CUP1.0|21,31",
+        "S|T12|B|CDOWN1.0|2,3",
+        "S|T12|B|BASE1.0|301,401",
+        "S|T12|B|STAIN1.0|91,92",
+        "S|T12|B|STAIN1.1|93,94",
+        "S|T12|B|STAIN1.2|95,96",
+        "S|T12|B|STAIN1.3|97",
+        "S|T12|A|TARGET.0|0",
+        "S|T12|A|A.0|0",
+        "S|T12|A|RESULT.0|4321",
+        "S|T12|A|UP.0|11,12",
+        "S|T12|A|DOWN.0|1,2",
+        "S|T12|A|PALAM0.0|93,1010",
+        "S|T12|A|CUP0.0|0,0",
+        "S|T12|A|CDOWN0.0|0,0",
+        "S|T12|A|BASE0.0|300,400",
+        "S|T12|A|STAIN0.0|90,91",
+        "S|T12|A|STAIN0.1|92,93",
+        "S|T12|A|STAIN0.2|94,95",
+        "S|T12|A|STAIN0.3|96",
+        "S|T12|A|PALAM1.0|200,2000",
+        "S|T12|A|CUP1.0|21,31",
+        "S|T12|A|CDOWN1.0|2,3",
+        "S|T12|A|BASE1.0|301,401",
+        "S|T12|A|STAIN1.0|91,92",
+        "S|T12|A|STAIN1.1|93,94",
+        "S|T12|A|STAIN1.2|95,96",
+        "S|T12|A|STAIN1.3|97",
+        "P0 100-2=93",
+        "P10 1000+7=1010"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/TRAINCHECK211_T12"
+    },
+    "TRAINCHECK211_T13": {
+      "batch": "training-update-checks-20261113-211",
+      "expected_lines": [
+        "S|T13|B|TARGET.0|0",
+        "S|T13|B|A.0|0",
+        "S|T13|B|RESULT.0|4321",
+        "S|T13|B|UP.0|11,12",
+        "S|T13|B|DOWN.0|1,2",
+        "S|T13|B|PALAM0.0|-5,1000",
+        "S|T13|B|CUP0.0|0,0",
+        "S|T13|B|CDOWN0.0|9223372036854775807,0",
+        "S|T13|B|BASE0.0|300,400",
+        "S|T13|B|STAIN0.0|90,91",
+        "S|T13|B|STAIN0.1|92,93",
+        "S|T13|B|STAIN0.2|94,95",
+        "S|T13|B|STAIN0.3|96",
+        "S|T13|B|PALAM1.0|200,2000",
+        "S|T13|B|CUP1.0|21,31",
+        "S|T13|B|CDOWN1.0|2,3",
+        "S|T13|B|BASE1.0|301,401",
+        "S|T13|B|STAIN1.0|91,92",
+        "S|T13|B|STAIN1.1|93,94",
+        "S|T13|B|STAIN1.2|95,96",
+        "S|T13|B|STAIN1.3|97",
+        "S|T13|A|TARGET.0|0",
+        "S|T13|A|A.0|0",
+        "S|T13|A|RESULT.0|4321",
+        "S|T13|A|UP.0|11,12",
+        "S|T13|A|DOWN.0|1,2",
+        "S|T13|A|PALAM0.0|9223372036854775804,1000",
+        "S|T13|A|CUP0.0|0,0",
+        "S|T13|A|CDOWN0.0|0,0",
+        "S|T13|A|BASE0.0|300,400",
+        "S|T13|A|STAIN0.0|90,91",
+        "S|T13|A|STAIN0.1|92,93",
+        "S|T13|A|STAIN0.2|94,95",
+        "S|T13|A|STAIN0.3|96",
+        "S|T13|A|PALAM1.0|200,2000",
+        "S|T13|A|CUP1.0|21,31",
+        "S|T13|A|CDOWN1.0|2,3",
+        "S|T13|A|BASE1.0|301,401",
+        "S|T13|A|STAIN1.0|91,92",
+        "S|T13|A|STAIN1.1|93,94",
+        "S|T13|A|STAIN1.2|95,96",
+        "S|T13|A|STAIN1.3|97",
+        "P0 -5-9223372036854775807=9223372036854775804"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/TRAINCHECK211_T13"
+    },
+    "TRAINCHECK211_T14": {
+      "batch": "training-update-checks-20261113-211",
+      "expected_lines": [
+        "S|T14|B|TARGET.0|1",
+        "S|T14|B|A.0|0",
+        "S|T14|B|RESULT.0|4321",
+        "S|T14|B|UP.0|11,12",
+        "S|T14|B|DOWN.0|1,2",
+        "S|T14|B|PALAM0.0|100,1000",
+        "S|T14|B|CUP0.0|20,30",
+        "S|T14|B|CDOWN0.0|2,3",
+        "S|T14|B|BASE0.0|300,400",
+        "S|T14|B|STAIN0.0|90,91",
+        "S|T14|B|STAIN0.1|92,93",
+        "S|T14|B|STAIN0.2|94,95",
+        "S|T14|B|STAIN0.3|96",
+        "S|T14|B|PALAM1.0|200,2000",
+        "S|T14|B|CUP1.0|21,31",
+        "S|T14|B|CDOWN1.0|2,3",
+        "S|T14|B|BASE1.0|301,401",
+        "S|T14|B|STAIN1.0|91,92",
+        "S|T14|B|STAIN1.1|93,94",
+        "S|T14|B|STAIN1.2|95,96",
+        "S|T14|B|STAIN1.3|97",
+        "S|T14|A|TARGET.0|1",
+        "S|T14|A|A.0|0",
+        "S|T14|A|RESULT.0|4321",
+        "S|T14|A|UP.0|11,12",
+        "S|T14|A|DOWN.0|1,2",
+        "S|T14|A|PALAM0.0|118,1027",
+        "S|T14|A|CUP0.0|0,0",
+        "S|T14|A|CDOWN0.0|0,0",
+        "S|T14|A|BASE0.0|300,400",
+        "S|T14|A|STAIN0.0|90,91",
+        "S|T14|A|STAIN0.1|92,93",
+        "S|T14|A|STAIN0.2|94,95",
+        "S|T14|A|STAIN0.3|96",
+        "S|T14|A|PALAM1.0|200,2000",
+        "S|T14|A|CUP1.0|21,31",
+        "S|T14|A|CDOWN1.0|2,3",
+        "S|T14|A|BASE1.0|301,401",
+        "S|T14|A|STAIN1.0|91,92",
+        "S|T14|A|STAIN1.1|93,94",
+        "S|T14|A|STAIN1.2|95,96",
+        "S|T14|A|STAIN1.3|97",
+        "P0 100+20-2=118",
+        "P10 1000+30-3=1027"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/TRAINCHECK211_T14"
+    },
+    "TRAINCHECK211_T15": {
+      "batch": "training-update-checks-20261113-211",
+      "expected_lines": [
+        "S|T15|B|TARGET.0|0",
+        "S|T15|B|A.0|0",
+        "S|T15|B|RESULT.0|4321",
+        "S|T15|B|UP.0|11,12",
+        "S|T15|B|DOWN.0|1,2",
+        "S|T15|B|PALAM0.0|100,1000",
+        "S|T15|B|CUP0.0|20,30",
+        "S|T15|B|CDOWN0.0|2,3",
+        "S|T15|B|BASE0.0|300,400",
+        "S|T15|B|STAIN0.0|90,91",
+        "S|T15|B|STAIN0.1|92,93",
+        "S|T15|B|STAIN0.2|94,95",
+        "S|T15|B|STAIN0.3|96",
+        "S|T15|B|PALAM1.0|200,2000",
+        "S|T15|B|CUP1.0|21,31",
+        "S|T15|B|CDOWN1.0|2,3",
+        "S|T15|B|BASE1.0|301,401",
+        "S|T15|B|STAIN1.0|91,92",
+        "S|T15|B|STAIN1.1|93,94",
+        "S|T15|B|STAIN1.2|95,96",
+        "S|T15|B|STAIN1.3|97",
+        "S|T15|A|TARGET.0|0",
+        "S|T15|A|A.0|0",
+        "S|T15|A|RESULT.0|4321",
+        "S|T15|A|UP.0|11,12",
+        "S|T15|A|DOWN.0|1,2",
+        "S|T15|A|PALAM0.0|100,1000",
+        "S|T15|A|CUP0.0|20,30",
+        "S|T15|A|CDOWN0.0|2,3",
+        "S|T15|A|BASE0.0|300,400",
+        "S|T15|A|STAIN0.0|0,0",
+        "S|T15|A|STAIN0.1|2,1",
+        "S|T15|A|STAIN0.2|8,0",
+        "S|T15|A|STAIN0.3|0",
+        "S|T15|A|PALAM1.0|200,2000",
+        "S|T15|A|CUP1.0|21,31",
+        "S|T15|A|CDOWN1.0|2,3",
+        "S|T15|A|BASE1.0|301,401",
+        "S|T15|A|STAIN1.0|91,92",
+        "S|T15|A|STAIN1.1|93,94",
+        "S|T15|A|STAIN1.2|95,96",
+        "S|T15|A|STAIN1.3|97"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/TRAINCHECK211_T15"
+    },
+    "TRAINCHECK211_T16": {
+      "batch": "training-update-checks-20261113-211",
+      "expected_lines": [
+        "S|T16|B|TARGET.0|0",
+        "S|T16|B|A.0|2",
+        "S|T16|B|RESULT.0|4321",
+        "S|T16|B|UP.0|11,12",
+        "S|T16|B|DOWN.0|1,2",
+        "S|T16|B|PALAM0.0|100,1000",
+        "S|T16|B|CUP0.0|20,30",
+        "S|T16|B|CDOWN0.0|2,3",
+        "S|T16|B|BASE0.0|300,400",
+        "S|T16|B|STAIN0.0|90,91",
+        "S|T16|B|STAIN0.1|92,93",
+        "S|T16|B|STAIN0.2|94,95",
+        "S|T16|B|STAIN0.3|96",
+        "S|T16|B|PALAM1.0|200,2000",
+        "S|T16|B|CUP1.0|21,31",
+        "S|T16|B|CDOWN1.0|2,3",
+        "S|T16|B|BASE1.0|301,401",
+        "S|T16|B|STAIN1.0|91,92",
+        "S|T16|B|STAIN1.1|93,94",
+        "S|T16|B|STAIN1.2|95,96",
+        "S|T16|B|STAIN1.3|97",
+        "S|T16|A|TARGET.0|0",
+        "S|T16|A|A.0|2",
+        "S|T16|A|RESULT.0|4321",
+        "S|T16|A|UP.0|11,12",
+        "S|T16|A|DOWN.0|1,2",
+        "S|T16|A|PALAM0.0|100,1000",
+        "S|T16|A|CUP0.0|20,30",
+        "S|T16|A|CDOWN0.0|2,3",
+        "S|T16|A|BASE0.0|300,400",
+        "S|T16|A|STAIN0.0|90,91",
+        "S|T16|A|STAIN0.1|92,93",
+        "S|T16|A|STAIN0.2|94,95",
+        "S|T16|A|STAIN0.3|96",
+        "S|T16|A|PALAM1.0|200,2000",
+        "S|T16|A|CUP1.0|21,31",
+        "S|T16|A|CDOWN1.0|2,3",
+        "S|T16|A|BASE1.0|301,401",
+        "S|T16|A|STAIN1.0|0,0",
+        "S|T16|A|STAIN1.1|2,1",
+        "S|T16|A|STAIN1.2|8,0",
+        "S|T16|A|STAIN1.3|0"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/TRAINCHECK211_T16"
+    },
+    "TRAINCHECK211_T17": {
+      "batch": "training-update-checks-20261113-211",
+      "expected_lines": [
+        "S|T17|B|TARGET.0|1",
+        "S|T17|B|A.0|0",
+        "S|T17|B|RESULT.0|4321",
+        "S|T17|B|UP.0|11,12",
+        "S|T17|B|DOWN.0|1,2",
+        "S|T17|B|PALAM0.0|100,1000",
+        "S|T17|B|CUP0.0|20,30",
+        "S|T17|B|CDOWN0.0|2,3",
+        "S|T17|B|BASE0.0|300,400",
+        "S|T17|B|STAIN0.0|90,91",
+        "S|T17|B|STAIN0.1|92,93",
+        "S|T17|B|STAIN0.2|94,95",
+        "S|T17|B|STAIN0.3|96",
+        "S|T17|B|PALAM1.0|200,2000",
+        "S|T17|B|CUP1.0|21,31",
+        "S|T17|B|CDOWN1.0|2,3",
+        "S|T17|B|BASE1.0|301,401",
+        "S|T17|B|STAIN1.0|91,92",
+        "S|T17|B|STAIN1.1|93,94",
+        "S|T17|B|STAIN1.2|95,96",
+        "S|T17|B|STAIN1.3|97",
+        "S|T17|A|TARGET.0|1",
+        "S|T17|A|A.0|0",
+        "S|T17|A|RESULT.0|4321",
+        "S|T17|A|UP.0|11,12",
+        "S|T17|A|DOWN.0|1,2",
+        "S|T17|A|PALAM0.0|100,1000",
+        "S|T17|A|CUP0.0|20,30",
+        "S|T17|A|CDOWN0.0|2,3",
+        "S|T17|A|BASE0.0|300,400",
+        "S|T17|A|STAIN0.0|90,91",
+        "S|T17|A|STAIN0.1|92,93",
+        "S|T17|A|STAIN0.2|94,95",
+        "S|T17|A|STAIN0.3|96",
+        "S|T17|A|PALAM1.0|200,2000",
+        "S|T17|A|CUP1.0|21,31",
+        "S|T17|A|CDOWN1.0|2,3",
+        "S|T17|A|BASE1.0|301,401",
+        "S|T17|A|STAIN1.0|0,0",
+        "S|T17|A|STAIN1.1|2,1",
+        "S|T17|A|STAIN1.2|8,0",
+        "S|T17|A|STAIN1.3|0"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/TRAINCHECK211_T17"
+    },
+    "TRAINCHECK211_T18": {
+      "batch": "training-update-checks-20261113-211",
+      "expected_lines": [
+        "S|T18|B|TARGET.0|0",
+        "S|T18|B|A.0|0",
+        "S|T18|B|RESULT.0|4321",
+        "S|T18|B|UP.0|5,0",
+        "S|T18|B|DOWN.0|0,2",
+        "S|T18|B|PALAM0.0|100,1000",
+        "S|T18|B|CUP0.0|20,30",
+        "S|T18|B|CDOWN0.0|2,3",
+        "S|T18|B|BASE0.0|300,400",
+        "S|T18|B|STAIN0.0|90,91",
+        "S|T18|B|STAIN0.1|92,93",
+        "S|T18|B|STAIN0.2|94,95",
+        "S|T18|B|STAIN0.3|96",
+        "S|T18|B|PALAM1.0|200,2000",
+        "S|T18|B|CUP1.0|21,31",
+        "S|T18|B|CDOWN1.0|2,3",
+        "S|T18|B|BASE1.0|301,401",
+        "S|T18|B|STAIN1.0|91,92",
+        "S|T18|B|STAIN1.1|93,94",
+        "S|T18|B|STAIN1.2|95,96",
+        "S|T18|B|STAIN1.3|97",
+        "S|T18|A|TARGET.0|0",
+        "S|T18|A|A.0|0",
+        "S|T18|A|RESULT.0|4321",
+        "S|T18|A|UP.0|0,0",
+        "S|T18|A|DOWN.0|0,0",
+        "S|T18|A|PALAM0.0|123,1025",
+        "S|T18|A|CUP0.0|0,0",
+        "S|T18|A|CDOWN0.0|0,0",
+        "S|T18|A|BASE0.0|300,400",
+        "S|T18|A|STAIN0.0|0,0",
+        "S|T18|A|STAIN0.1|2,1",
+        "S|T18|A|STAIN0.2|8,0",
+        "S|T18|A|STAIN0.3|0",
+        "S|T18|A|PALAM1.0|200,2000",
+        "S|T18|A|CUP1.0|21,31",
+        "S|T18|A|CDOWN1.0|2,3",
+        "S|T18|A|BASE1.0|301,401",
+        "S|T18|A|STAIN1.0|91,92",
+        "S|T18|A|STAIN1.1|93,94",
+        "S|T18|A|STAIN1.2|95,96",
+        "S|T18|A|STAIN1.3|97",
+        "P0 100+5=105",
+        "P10 1000-2=998",
+        "P0 105+20-2=123",
+        "P10 998+30-3=1025"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/TRAINCHECK211_T18"
+    },
+    "ADDSPCHARA215_O01": {
+      "batch": "addspchara-lifecycle-20261113-215",
+      "expected_lines": [
+        "O01 N=3 T=1 M=0 S=2 R=777 RS=[SENTINEL]"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/ADDSPCHARA215_O01"
+    },
+    "ADDSPCHARA215_O02": {
+      "batch": "addspchara-lifecycle-20261113-215",
+      "expected_lines": [
+        "O02 N=4 COUNT=1 ORDER=1 PRE=3 R=777 RS=[SENTINEL]"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/ADDSPCHARA215_O02"
+    },
+    "ADDSPCHARA215_O03": {
+      "batch": "addspchara-lifecycle-20261113-215",
+      "expected_lines": [
+        "O03 I=0 NO=0 NAME=[NORMAL0] SP=0 F1=0 STR=[NORMAL0_STR]"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/ADDSPCHARA215_O03"
+    },
+    "ADDSPCHARA215_O04": {
+      "batch": "addspchara-lifecycle-20261113-215",
+      "expected_lines": [
+        "O04 I=3 NO=0 NAME=[SPECIAL0] SP=1 F1=100 STR=[SPECIAL0_STR]"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/ADDSPCHARA215_O04"
+    },
+    "ADDSPCHARA215_O05": {
+      "batch": "addspchara-lifecycle-20261113-215",
+      "expected_lines": [
+        "O05 I=1 NO=10 NAME=[NORMAL10] SP=0 F1=10 STR=[NORMAL10_STR]"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/ADDSPCHARA215_O05"
+    },
+    "ADDSPCHARA215_O06": {
+      "batch": "addspchara-lifecycle-20261113-215",
+      "expected_lines": [
+        "O06 I=2 NO=20 NAME=[NORMAL20] SP=0 F1=20 STR=[NORMAL20_STR]"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/ADDSPCHARA215_O06"
+    },
+    "ADDSPCHARA215_O07": {
+      "batch": "addspchara-lifecycle-20261113-215",
+      "expected_lines": [
+        "O07 N=7 COUNT=3 ORDER=123 PRE=456 R=777 RS=[SENTINEL]"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/ADDSPCHARA215_O07"
+    },
+    "ADDSPCHARA215_O08": {
+      "batch": "addspchara-lifecycle-20261113-215",
+      "expected_lines": [
+        "O08 I=4 NO=10 NAME=[SPECIAL10] SP=1 F1=110 STR=[SPECIAL10_STR]"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/ADDSPCHARA215_O08"
+    },
+    "ADDSPCHARA215_O09": {
+      "batch": "addspchara-lifecycle-20261113-215",
+      "expected_lines": [
+        "O09 I=5 NO=20 NAME=[SPECIAL20] SP=1 F1=120 STR=[SPECIAL20_STR]"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/ADDSPCHARA215_O09"
+    },
+    "ADDSPCHARA215_O10": {
+      "batch": "addspchara-lifecycle-20261113-215",
+      "expected_lines": [
+        "O10 I=6 NO=10 NAME=[SPECIAL10] SP=1 F1=110 STR=[SPECIAL10_STR]"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/ADDSPCHARA215_O10"
+    },
+    "ADDSPCHARA215_O11": {
+      "batch": "addspchara-lifecycle-20261113-215",
+      "expected_lines": [
+        "O11 G0=0 S0=3 G10=1 S10=4 G20=2 S20=5"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/ADDSPCHARA215_O11"
+    },
+    "ADDSPCHARA215_O12": {
+      "batch": "addspchara-lifecycle-20261113-215",
+      "expected_lines": [
+        "O12 FIRST=4 LAST=6"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/ADDSPCHARA215_O12"
+    },
+    "ADDSPCHARA215_O13": {
+      "batch": "addspchara-lifecycle-20261113-215",
+      "expected_lines": [
+        "O13 F4=999 F6=110 S4=[MUTATED] S6=[SPECIAL10_STR] NAME6=[SPECIAL10]"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/ADDSPCHARA215_O13"
+    },
+    "ADDSPCHARA215_O14": {
+      "batch": "addspchara-lifecycle-20261113-215",
+      "expected_lines": [
+        "O14 N=8 COUNT=1 ORDER=1 PRE=7 I=7 NO=10 NAME=[SPECIAL10] SP=1 F1=110 STR=[SPECIAL10_STR]"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/ADDSPCHARA215_O14"
+    },
+    "ADDSPCHARA215_O15": {
+      "batch": "addspchara-lifecycle-20261113-215",
+      "expected_lines": [
+        "O15 MUT=4 FIRST=6 LAST=7 SP10=4"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/ADDSPCHARA215_O15"
+    },
+    "ADDSPCHARA215_O16": {
+      "batch": "addspchara-lifecycle-20261113-215",
+      "expected_lines": [
+        "O16 T=1 M=0 S=2 TN=10 MN=0 SN=20 R=777 RS=[SENTINEL]"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/ADDSPCHARA215_O16"
+    },
+    "ADDSPCHARA215_O17": {
+      "batch": "addspchara-lifecycle-20261113-215",
+      "expected_lines": [
+        "O17 G10=1 S10=6 G10SP=1 F4=0 F6=1 F7=1"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/ADDSPCHARA215_O17"
+    },
+    "ADDSPCHARA215_O18": {
+      "batch": "addspchara-lifecycle-20261113-215",
+      "expected_lines": [
+        "O18 N=8 F4=999 F6=110 F7=110 S4=[MUTATED] S6=[SPECIAL10_STR] S7=[SPECIAL10_STR]"
+      ],
+      "source_member": "evidence/training-chara-batches-historical/index.json",
+      "source_pointer": "/cases/ADDSPCHARA215_O18"
+    },
+    "SKIPSTATE193_expression_function_ISSKIP": {
+      "batch": "SKIPSTATE193",
+      "expected_lines": [
+        "ST_initial VALUES=0,0,0,0,0,0",
+        "ST_on VALUES=1,0,1,0,0,1",
+        "ST_inside_noskip VALUES=0,0,0,0,1,1",
+        "ST_after_end VALUES=1,0,1,0,1,1",
+        "ST_off VALUES=0,0,0,0,1,2"
+      ],
+      "source_member": "evidence/skip-call-classic-original-historical/index.json",
+      "source_pointer": "/cases/SKIPSTATE193_expression_function_ISSKIP"
+    },
+    "SKIPSTATE193_method_as_command_ISSKIP": {
+      "batch": "SKIPSTATE193",
+      "expected_lines": [
+        "ST_initial VALUES=0,0,0,0,0,0",
+        "ST_on VALUES=1,0,1,0,0,1",
+        "ST_inside_noskip VALUES=0,0,0,0,1,1",
+        "ST_after_end VALUES=1,0,1,0,1,1",
+        "ST_off VALUES=0,0,0,0,1,2"
+      ],
+      "source_member": "evidence/skip-call-classic-original-historical/index.json",
+      "source_pointer": "/cases/SKIPSTATE193_method_as_command_ISSKIP"
+    },
+    "SKIPSTATE193_expression_function_MESSKIP": {
+      "batch": "SKIPSTATE193",
+      "expected_lines": [
+        "ST_initial VALUES=0,0,0,0,0,0",
+        "ST_on VALUES=1,0,1,0,0,1",
+        "ST_inside_noskip VALUES=0,0,0,0,1,1",
+        "ST_after_end VALUES=1,0,1,0,1,1",
+        "ST_off VALUES=0,0,0,0,1,2"
+      ],
+      "source_member": "evidence/skip-call-classic-original-historical/index.json",
+      "source_pointer": "/cases/SKIPSTATE193_expression_function_MESSKIP"
+    },
+    "SKIPSTATE193_method_as_command_MESSKIP": {
+      "batch": "SKIPSTATE193",
+      "expected_lines": [
+        "ST_initial VALUES=0,0,0,0,0,0",
+        "ST_on VALUES=1,0,1,0,0,1",
+        "ST_inside_noskip VALUES=0,0,0,0,1,1",
+        "ST_after_end VALUES=1,0,1,0,1,1",
+        "ST_off VALUES=0,0,0,0,1,2"
+      ],
+      "source_member": "evidence/skip-call-classic-original-historical/index.json",
+      "source_pointer": "/cases/SKIPSTATE193_method_as_command_MESSKIP"
+    },
+    "SKIPSTATE193_command_or_syntax_SKIPDISP": {
+      "batch": "SKIPSTATE193",
+      "expected_lines": [
+        "VISIBLE=TEXT",
+        "ST_initial VALUES=0,0,0,0,0,0",
+        "ST_on VALUES=1,0,1,0,0,1",
+        "ST_inside_noskip VALUES=0,0,0,0,1,1",
+        "ST_after_end VALUES=1,0,1,0,1,1",
+        "ST_off VALUES=0,0,0,0,1,2",
+        "SKIP_RESULTS=1/0"
+      ],
+      "source_member": "evidence/skip-call-classic-original-historical/index.json",
+      "source_pointer": "/cases/SKIPSTATE193_command_or_syntax_SKIPDISP"
+    },
+    "SKIPSTATE193_command_or_syntax_NOSKIP": {
+      "batch": "SKIPSTATE193",
+      "expected_lines": [
+        "VISIBLE=TEXT",
+        "ST_initial VALUES=0,0,0,0,0,0",
+        "ST_on VALUES=1,0,1,0,0,1",
+        "ST_inside_noskip VALUES=0,0,0,0,1,1",
+        "ST_after_end VALUES=1,0,1,0,1,1",
+        "ST_off VALUES=0,0,0,0,1,2",
+        "SKIP_RESULTS=1/0"
+      ],
+      "source_member": "evidence/skip-call-classic-original-historical/index.json",
+      "source_pointer": "/cases/SKIPSTATE193_command_or_syntax_NOSKIP"
+    },
+    "SKIPSTATE193_structural_syntax_NOSKIP": {
+      "batch": "SKIPSTATE193",
+      "expected_lines": [
+        "VISIBLE=TEXT",
+        "ST_initial VALUES=0,0,0,0,0,0",
+        "ST_on VALUES=1,0,1,0,0,1",
+        "ST_inside_noskip VALUES=0,0,0,0,1,1",
+        "ST_after_end VALUES=1,0,1,0,1,1",
+        "ST_off VALUES=0,0,0,0,1,2",
+        "SKIP_RESULTS=1/0"
+      ],
+      "source_member": "evidence/skip-call-classic-original-historical/index.json",
+      "source_pointer": "/cases/SKIPSTATE193_structural_syntax_NOSKIP"
+    },
+    "SKIPSTATE193_command_or_syntax_ENDNOSKIP": {
+      "batch": "SKIPSTATE193",
+      "expected_lines": [
+        "VISIBLE=TEXT",
+        "ST_initial VALUES=0,0,0,0,0,0",
+        "ST_on VALUES=1,0,1,0,0,1",
+        "ST_inside_noskip VALUES=0,0,0,0,1,1",
+        "ST_after_end VALUES=1,0,1,0,1,1",
+        "ST_off VALUES=0,0,0,0,1,2",
+        "SKIP_RESULTS=1/0"
+      ],
+      "source_member": "evidence/skip-call-classic-original-historical/index.json",
+      "source_pointer": "/cases/SKIPSTATE193_command_or_syntax_ENDNOSKIP"
+    },
+    "SKIPSTATE193_structural_syntax_ENDNOSKIP": {
+      "batch": "SKIPSTATE193",
+      "expected_lines": [
+        "VISIBLE=TEXT",
+        "ST_initial VALUES=0,0,0,0,0,0",
+        "ST_on VALUES=1,0,1,0,0,1",
+        "ST_inside_noskip VALUES=0,0,0,0,1,1",
+        "ST_after_end VALUES=1,0,1,0,1,1",
+        "ST_off VALUES=0,0,0,0,1,2",
+        "SKIP_RESULTS=1/0"
+      ],
+      "source_member": "evidence/skip-call-classic-original-historical/index.json",
+      "source_pointer": "/cases/SKIPSTATE193_structural_syntax_ENDNOSKIP"
+    },
+    "CALLLISTCATCH186_command_or_syntax_FUNC": {
+      "batch": "CALLLISTCATCH186",
+      "expected_lines": [
+        "LIST_HIT=1",
+        "LIST_MISS=0"
+      ],
+      "source_member": "evidence/skip-call-classic-original-historical/index.json",
+      "source_pointer": "/cases/CALLLISTCATCH186_command_or_syntax_FUNC"
+    },
+    "CALLLISTCATCH186_structural_syntax_FUNC": {
+      "batch": "CALLLISTCATCH186",
+      "expected_lines": [
+        "LIST_HIT=1",
+        "LIST_MISS=0"
+      ],
+      "source_member": "evidence/skip-call-classic-original-historical/index.json",
+      "source_pointer": "/cases/CALLLISTCATCH186_structural_syntax_FUNC"
+    },
+    "CALLLISTCATCH186_command_or_syntax_ENDFUNC": {
+      "batch": "CALLLISTCATCH186",
+      "expected_lines": [
+        "LIST_HIT=1",
+        "LIST_MISS=0"
+      ],
+      "source_member": "evidence/skip-call-classic-original-historical/index.json",
+      "source_pointer": "/cases/CALLLISTCATCH186_command_or_syntax_ENDFUNC"
+    },
+    "CALLLISTCATCH186_structural_syntax_ENDFUNC": {
+      "batch": "CALLLISTCATCH186",
+      "expected_lines": [
+        "LIST_HIT=1",
+        "LIST_MISS=0"
+      ],
+      "source_member": "evidence/skip-call-classic-original-historical/index.json",
+      "source_pointer": "/cases/CALLLISTCATCH186_structural_syntax_ENDFUNC"
+    },
+    "CALLLISTCATCH186_command_or_syntax_TRYCCALL": {
+      "batch": "CALLLISTCATCH186",
+      "expected_lines": [
+        "CCALL_MISS=200",
+        "CCALL_HIT=101"
+      ],
+      "source_member": "evidence/skip-call-classic-original-historical/index.json",
+      "source_pointer": "/cases/CALLLISTCATCH186_command_or_syntax_TRYCCALL"
+    },
+    "CALLLISTCATCH186_structural_syntax_TRYCCALL": {
+      "batch": "CALLLISTCATCH186",
+      "expected_lines": [
+        "CCALL_MISS=200",
+        "CCALL_HIT=101"
+      ],
+      "source_member": "evidence/skip-call-classic-original-historical/index.json",
+      "source_pointer": "/cases/CALLLISTCATCH186_structural_syntax_TRYCCALL"
+    },
+    "CALLLISTCATCH186_command_or_syntax_TRYCALLLIST": {
+      "batch": "CALLLISTCATCH186",
+      "expected_lines": [
+        "LIST_HIT=1",
+        "LIST_MISS=0"
+      ],
+      "source_member": "evidence/skip-call-classic-original-historical/index.json",
+      "source_pointer": "/cases/CALLLISTCATCH186_command_or_syntax_TRYCALLLIST"
+    },
+    "CALLLISTCATCH186_structural_syntax_TRYCALLLIST": {
+      "batch": "CALLLISTCATCH186",
+      "expected_lines": [
+        "LIST_HIT=1",
+        "LIST_MISS=0"
+      ],
+      "source_member": "evidence/skip-call-classic-original-historical/index.json",
+      "source_pointer": "/cases/CALLLISTCATCH186_structural_syntax_TRYCALLLIST"
+    }
+  }
+}

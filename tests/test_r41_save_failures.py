@@ -83,16 +83,19 @@ class SaveFailureContracts(Harness):
         self.assertFalse(list(vm.root.rglob('.writing-*')))
 
     def test_script_failure_preserves_result_and_location(self):
-        vm = self.make('@MAIN\nRESULT=77\nSAVEDATA 0, "never saved"\nRESULT=1\n')
+        # Native VariableEvaluator.SaveTo catches I/O exceptions and returns
+        # false; the caller prints an error and continues (Instraction.Child.cs,
+        # SAVEIO204 observed difference). The I/O collision is a warning, the
+        # script continues to the next line, RESULT keeps its pre-call value,
+        # and existing data is preserved.
+        vm = self.make('@MAIN\nA=77\nSAVEDATA 0, "never saved"\nA=1\n')
         path = vm.saves.path(0)
         path.parent.parent.mkdir()
         path.parent.write_bytes(b'sentinel')
-        with self.assertRaises(EraError) as caught:
-            vm.run('MAIN')
-        self.assertEqual(caught.exception.code, 'E_SAVE_IO')
-        self.assertEqual(caught.exception.location.line, 3)
-        self.assertEqual(vm.get('RESULT'), 77)
-        self.assertNotIn('internal_diagnostic', caught.exception.as_dict())
+        vm.run('MAIN')
+        self.assertIn('savedata-io', vm.console.warning_keys)
+        self.assertEqual(vm.get('A'), 1)
+        self.assertEqual(path.parent.read_bytes(), b'sentinel')
         self.assertEqual(vm.frames, [])
 
     def test_autosave_reports_understandable_failure_and_skips(self):

@@ -34,11 +34,17 @@ _BOMS = (
 )
 
 
-def decode_source(data: bytes) -> tuple[str, str]:
+def decode_stream_reader(data: bytes, default_codec: str) -> tuple[str, str]:
+    """Decode a Framework StreamReader using its chosen fallback encoding."""
     for preamble, encoding in _BOMS:
         if data.startswith(preamble):
             codec = 'utf-8' if encoding == 'utf-8-sig' else encoding
             decoder = codecs.getincrementaldecoder(codec)(errors='replace')
             return decoder.decode(data[len(preamble) :], final=False), encoding
-    decoder = codecs.getincrementaldecoder('cp932')(errors='pyemuera_dotnet_cp932')
-    return decoder.decode(data, final=False), 'cp932'
+    errors = 'pyemuera_dotnet_cp932' if default_codec == 'cp932' else 'replace'
+    decoder = codecs.getincrementaldecoder(default_codec)(errors=errors)
+    return decoder.decode(data, final=False), default_codec
+
+
+def decode_source(data: bytes) -> tuple[str, str]:
+    return decode_stream_reader(data, 'cp932')

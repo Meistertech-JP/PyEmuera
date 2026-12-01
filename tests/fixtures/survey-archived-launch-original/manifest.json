@@ -1,0 +1,282 @@
+{
+  "source": {
+    "survey_sha256": "f19e40910f2142b3e55b1f33f60dc899bedd1254e85c8022b77d9cfcc6a9aab7",
+    "index": "evidence/archived-launch-inputs-readback/index.json",
+    "index_sha256": "97802837a019e1e840908fec8379c6969823d96cc1bc11ec0de4ff1d01dbf5d8"
+  },
+  "batches": {
+    "multi-group-second-72-20261117/34": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/SEARCHBOUND01.ERB": "9ee4c7c09ab39d601e473c72cedf474f25eee55bf5867ea773163c8d2e7294f9"
+      },
+      "native_log_sha256": "dc7e65bd34441665e4ebdfd60934485f5d1bc8cf0ecabe2138ae76001698d43e",
+      "native_log_members": [
+        "evidence/multi-group-second-72-20261117/assets/dc7e65bd34441665e4ebdfd60934485f5d1bc8cf0ecabe2138ae76001698d43e.bin",
+        "evidence/multi-group-second-72-20261117/assets/dc7e65bd34441665e4ebdfd60934485f5d1bc8cf0ecabe2138ae76001698d43e.bin"
+      ],
+      "launch_source": "evidence/multi-group-second-72-20261117/index.json",
+      "launch_source_sha256": "5e6d5bf4cc105b4253bd71400c364d90fd5a2c5ff4d308bdf211585620f92c9d",
+      "pointer": "/batches/34"
+    },
+    "multi-group-101-20261117/20": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/SEARCHBOUND01.ERB": "5d09181006362ec36a85fb7d3158c877a8dff6c081a9c741a7ab6d3caed1c74b"
+      },
+      "native_log_sha256": "34a3d88ac0fa08af7991acc3686300639cb4e5c1b424bd32aea17831305ee1d7",
+      "native_log_members": [
+        "evidence/multi-group-101-20261117/assets/34a3d88ac0fa08af7991acc3686300639cb4e5c1b424bd32aea17831305ee1d7.bin"
+      ],
+      "launch_source": "evidence/multi-group-101-20261117/index.json",
+      "launch_source_sha256": "27193a76166965d737eb219bb9417de556496d9e1f416d58d27d86e6895cde1e",
+      "pointer": "/batches/20"
+    },
+    "multi-group-101-20261117/57": {
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/SEARCHBOUND01.ERB": "359c9408be272427df6425234374ddc75b63331017f02f31772f481c177e9b70"
+      },
+      "native_log_sha256": "df0b603310080c57c11d01333791184c42c376ecdb3859b8f7e9d9b1cfd39d83",
+      "native_log_members": [
+        "evidence/multi-group-101-20261117/assets/df0b603310080c57c11d01333791184c42c376ecdb3859b8f7e9d9b1cfd39d83.bin",
+        "evidence/multi-group-101-20261117/assets/df0b603310080c57c11d01333791184c42c376ecdb3859b8f7e9d9b1cfd39d83.bin"
+      ],
+      "launch_source": "evidence/multi-group-101-20261117/index.json",
+      "launch_source_sha256": "27193a76166965d737eb219bb9417de556496d9e1f416d58d27d86e6895cde1e",
+      "pointer": "/batches/57"
+    }
+  },
+  "cases": {
+    "METHODNUMORDER_ABS": {
+      "batch": "multi-group-second-72-20261117/34",
+      "markers": [
+        "ABS0",
+        "ABS1"
+      ],
+      "expected_lines": [
+        "ABS0 COUNT=1 ORDER=1 RESULT=7 RESULTS=[SENTINEL]",
+        "ABS1 COUNT=1 ORDER=1 RESULT=0 RESULTS=[SENTINEL]"
+      ],
+      "survey_case_pointer": "/batches/34/cases/0"
+    },
+    "METHODNUMORDER_SIGN": {
+      "batch": "multi-group-second-72-20261117/34",
+      "markers": [
+        "SIGN0",
+        "SIGN1",
+        "SIGN2"
+      ],
+      "expected_lines": [
+        "SIGN0 COUNT=1 ORDER=1 RESULT=-1 RESULTS=[SENTINEL]",
+        "SIGN1 COUNT=1 ORDER=1 RESULT=0 RESULTS=[SENTINEL]",
+        "SIGN2 COUNT=1 ORDER=1 RESULT=1 RESULTS=[SENTINEL]"
+      ],
+      "survey_case_pointer": "/batches/34/cases/5"
+    },
+    "METHODNUMORDER_MAX": {
+      "batch": "multi-group-second-72-20261117/34",
+      "markers": [
+        "MAX0",
+        "MAX1"
+      ],
+      "expected_lines": [
+        "MAX0 COUNT=3 ORDER=123 RESULT=9 RESULTS=[SENTINEL]",
+        "MAX1 COUNT=1 ORDER=1 RESULT=4 RESULTS=[SENTINEL]"
+      ],
+      "survey_case_pointer": "/batches/34/cases/3"
+    },
+    "METHODNUMORDER_MIN": {
+      "batch": "multi-group-second-72-20261117/34",
+      "markers": [
+        "MIN0",
+        "MIN1"
+      ],
+      "expected_lines": [
+        "MIN0 COUNT=3 ORDER=123 RESULT=-2 RESULTS=[SENTINEL]",
+        "MIN1 COUNT=1 ORDER=1 RESULT=4 RESULTS=[SENTINEL]"
+      ],
+      "survey_case_pointer": "/batches/34/cases/4"
+    },
+    "METHODNUMORDER_LIMIT": {
+      "batch": "multi-group-second-72-20261117/34",
+      "markers": [
+        "LIMIT0",
+        "LIMIT1",
+        "LIMIT2"
+      ],
+      "expected_lines": [
+        "LIMIT0 COUNT=3 ORDER=123 RESULT=0 RESULTS=[SENTINEL]",
+        "LIMIT1 COUNT=3 ORDER=123 RESULT=5 RESULTS=[SENTINEL]",
+        "LIMIT2 COUNT=3 ORDER=123 RESULT=0 RESULTS=[SENTINEL]"
+      ],
+      "survey_case_pointer": "/batches/34/cases/2"
+    },
+    "METHODNUMORDER_INRANGE": {
+      "batch": "multi-group-second-72-20261117/34",
+      "markers": [
+        "INRANGE0",
+        "INRANGE1",
+        "INRANGE2"
+      ],
+      "expected_lines": [
+        "INRANGE0 COUNT=3 ORDER=123 RESULT=0 RESULTS=[SENTINEL]",
+        "INRANGE1 COUNT=3 ORDER=123 RESULT=1 RESULTS=[SENTINEL]",
+        "INRANGE2 COUNT=3 ORDER=123 RESULT=1 RESULTS=[SENTINEL]"
+      ],
+      "survey_case_pointer": "/batches/34/cases/1"
+    },
+    "SPRITEABSENT_SPRITECREATEDCMD": {
+      "batch": "multi-group-101-20261117/20",
+      "markers": [
+        "AFTER=0",
+        "DONE"
+      ],
+      "expected_lines": [
+        "AFTER=0",
+        "DONE"
+      ],
+      "survey_case_pointer": "/batches/20/cases/0"
+    },
+    "MATHINVOKE_SQRTEXPR": {
+      "batch": "multi-group-101-20261117/57",
+      "markers": [
+        "MATH0",
+        "MATH2",
+        "MATH4",
+        "MATH6",
+        "MATH8"
+      ],
+      "expected_lines": [
+        "MATH0 INT=0 STR=[SENTINEL] COUNT=1",
+        "MATH2 INT=1 STR=[SENTINEL] COUNT=1",
+        "MATH4 INT=1 STR=[SENTINEL] COUNT=1",
+        "MATH6 INT=2 STR=[SENTINEL] COUNT=1",
+        "MATH8 INT=3037000499 STR=[SENTINEL] COUNT=1"
+      ],
+      "survey_case_pointer": "/batches/57/cases/2"
+    },
+    "MATHINVOKE_SQRTCMD": {
+      "batch": "multi-group-101-20261117/57",
+      "markers": [
+        "MATH1",
+        "MATH3",
+        "MATH5",
+        "MATH7",
+        "MATH9"
+      ],
+      "expected_lines": [
+        "MATH1 INT=0 STR=[SENTINEL] COUNT=1",
+        "MATH3 INT=1 STR=[SENTINEL] COUNT=1",
+        "MATH5 INT=1 STR=[SENTINEL] COUNT=1",
+        "MATH7 INT=2 STR=[SENTINEL] COUNT=1",
+        "MATH9 INT=3037000499 STR=[SENTINEL] COUNT=1"
+      ],
+      "survey_case_pointer": "/batches/57/cases/7"
+    },
+    "MATHINVOKE_CBRTEXPR": {
+      "batch": "multi-group-101-20261117/57",
+      "markers": [
+        "MATH10",
+        "MATH12",
+        "MATH14",
+        "MATH16",
+        "MATH18"
+      ],
+      "expected_lines": [
+        "MATH10 INT=0 STR=[SENTINEL] COUNT=1",
+        "MATH12 INT=1 STR=[SENTINEL] COUNT=1",
+        "MATH14 INT=2 STR=[SENTINEL] COUNT=1",
+        "MATH16 INT=3 STR=[SENTINEL] COUNT=1",
+        "MATH18 INT=3 STR=[SENTINEL] COUNT=1"
+      ],
+      "survey_case_pointer": "/batches/57/cases/0"
+    },
+    "MATHINVOKE_CBRTCMD": {
+      "batch": "multi-group-101-20261117/57",
+      "markers": [
+        "MATH11",
+        "MATH13",
+        "MATH15",
+        "MATH17",
+        "MATH19"
+      ],
+      "expected_lines": [
+        "MATH11 INT=0 STR=[SENTINEL] COUNT=1",
+        "MATH13 INT=1 STR=[SENTINEL] COUNT=1",
+        "MATH15 INT=2 STR=[SENTINEL] COUNT=1",
+        "MATH17 INT=3 STR=[SENTINEL] COUNT=1",
+        "MATH19 INT=3 STR=[SENTINEL] COUNT=1"
+      ],
+      "survey_case_pointer": "/batches/57/cases/3"
+    },
+    "MATHINVOKE_LOGCMD": {
+      "batch": "multi-group-101-20261117/57",
+      "markers": [
+        "MATH21",
+        "MATH23",
+        "MATH25",
+        "MATH27"
+      ],
+      "expected_lines": [
+        "MATH21 INT=0 STR=[SENTINEL] COUNT=1",
+        "MATH23 INT=0 STR=[SENTINEL] COUNT=1",
+        "MATH25 INT=2 STR=[SENTINEL] COUNT=1",
+        "MATH27 INT=4 STR=[SENTINEL] COUNT=1"
+      ],
+      "survey_case_pointer": "/batches/57/cases/5"
+    },
+    "MATHINVOKE_LOG10CMD": {
+      "batch": "multi-group-101-20261117/57",
+      "markers": [
+        "MATH29",
+        "MATH31",
+        "MATH33",
+        "MATH35"
+      ],
+      "expected_lines": [
+        "MATH29 INT=0 STR=[SENTINEL] COUNT=1",
+        "MATH31 INT=1 STR=[SENTINEL] COUNT=1",
+        "MATH33 INT=2 STR=[SENTINEL] COUNT=1",
+        "MATH35 INT=2 STR=[SENTINEL] COUNT=1"
+      ],
+      "survey_case_pointer": "/batches/57/cases/6"
+    },
+    "MATHINVOKE_EXPONENTEXPR": {
+      "batch": "multi-group-101-20261117/57",
+      "markers": [
+        "MATH36",
+        "MATH38",
+        "MATH40",
+        "MATH42",
+        "MATH44"
+      ],
+      "expected_lines": [
+        "MATH36 INT=0 STR=[SENTINEL] COUNT=1",
+        "MATH38 INT=1 STR=[SENTINEL] COUNT=1",
+        "MATH40 INT=2 STR=[SENTINEL] COUNT=1",
+        "MATH42 INT=7 STR=[SENTINEL] COUNT=1",
+        "MATH44 INT=22026 STR=[SENTINEL] COUNT=1"
+      ],
+      "survey_case_pointer": "/batches/57/cases/1"
+    },
+    "MATHINVOKE_EXPONENTCMD": {
+      "batch": "multi-group-101-20261117/57",
+      "markers": [
+        "MATH37",
+        "MATH39",
+        "MATH41",
+        "MATH43",
+        "MATH45"
+      ],
+      "expected_lines": [
+        "MATH37 INT=0 STR=[SENTINEL] COUNT=1",
+        "MATH39 INT=1 STR=[SENTINEL] COUNT=1",
+        "MATH41 INT=2 STR=[SENTINEL] COUNT=1",
+        "MATH43 INT=7 STR=[SENTINEL] COUNT=1",
+        "MATH45 INT=22026 STR=[SENTINEL] COUNT=1"
+      ],
+      "survey_case_pointer": "/batches/57/cases/4"
+    }
+  }
+}

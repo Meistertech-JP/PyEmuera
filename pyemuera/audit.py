@@ -5,10 +5,11 @@ import re
 from . import __version__, builtins
 from .errors import EraError, Unsupported
 from .expr import parse
+from .function_resolution import expression_user_method
 from .program import command
 from .runtime import supported_command, DISPLAY_OPS, CALL_OPS
 from .registry import COMMAND_SPECS, SYNTAX_SPECS, command_spec
-from .text import split_args, find_assignment, split_printv
+from .text import split_args, split_assignment_values, find_assignment, split_printv
 
 COMPOUNDS = frozenset(SYNTAX_SPECS)
 PARTIAL = (
@@ -38,7 +39,7 @@ def expression_sources(op, arg, numeric_names=None):
         # The RHS of '=' may be raw string content. Runtime type is needed to decide.
         name = parse(lhs)[1]
         return [lhs] + (
-            split_args(rhs) if sign != '=' or name in (numeric_names or set()) else []
+            split_assignment_values(rhs) if sign != '=' or name in (numeric_names or set()) else []
         )
     if op in {
         'IF',
@@ -204,8 +205,18 @@ def _audit_expressions(
 ):
     """Scan expression ASTs in source order; never evaluate values or consume RNG."""
     try:
-        for text in expression_sources(op, arg, numeric_names):
-            node = parse(program.expand(text))
+        width_conversion = op in ('TOFULL', 'TOHALF')
+        if width_conversion:
+            # Keep missing operands so the method's argument contract can
+            # distinguish an absent argument from an explicitly empty slot.
+            parts = split_args(arg) if arg else []
+            nodes = [parse(program.expand(text)) if text else ('missing',) for text in parts]
+            from .expression_arguments import validate_literals
+
+            validate_literals(op, nodes)
+        else:
+            nodes = (parse(program.expand(text)) for text in expression_sources(op, arg, numeric_names))
+        for node in nodes:
             if data and spec and spec.get('argument_mode') in ('string', 'string_form'):
                 for variable in top_level_variables(node):
                     if variable.split('@')[0] not in declared_names:
@@ -220,6 +231,13 @@ def _audit_expressions(
                         'E_FUNCTION',
                         'Unknown expression function ' + name,
                         line.location,
+                    )
+                if (
+                    name in builtins.GUI_ONLY
+                    and expression_user_method(program.functions, name) is None
+                ):
+                    issue(
+                        'E_UNSUPPORTED', name + ' requires the Emuera graphics host', line.location
                     )
                 if name in PARTIAL:
                     partial[name] += 1
@@ -278,6 +296,8 @@ def audit(program, data=None):
                         d.location == line.location for d in program.lexical_diagnostics
                     ):
                         issue('E_UNSUPPORTED', 'Command ' + op, line.location)
+                if op in builtins.GUI_ONLY:
+                    issue('E_UNSUPPORTED', op + ' requires the Emuera graphics host', line.location)
                 if op in PARTIAL or (command_spec(op) or {}).get('column'):
                     partial[op] += 1
                 if op in CALL_OPS and _audit_call(

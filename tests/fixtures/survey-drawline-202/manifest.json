@@ -1,0 +1,42 @@
+{
+  "source": "evidence/display-line-controls-20261113-202",
+  "comparison_sha256": "dc43fff98e6592bacf775a356a57426a7f98b9c186492fff50dcf8c5dded5c7f",
+  "files": {
+    "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "native.log": "15ec0755115d860b7f2c9b9b349e833a9f3fda5e1a607c6d5b0cf730da2219d6",
+    "public.log": "631bcdea87efff5e5e68a5e2713e32eb579e22478dc7bb484b684fe06e4accad",
+    "SEARCHBOUND01.ERB": "0faf8af9e163204600511d618222111343d09017919fad1f73702ea419037281"
+  },
+  "cases": [
+    {
+      "case_id": "DISPLAYLINES202_C202_13",
+      "marker": "C202_13",
+      "command": "DRAWLINE"
+    },
+    {
+      "case_id": "DISPLAYLINES202_C202_14",
+      "marker": "C202_14",
+      "command": "DRAWLINE"
+    },
+    {
+      "case_id": "DISPLAYLINES202_C202_15",
+      "marker": "C202_15",
+      "command": "DRAWLINEFORM"
+    },
+    {
+      "case_id": "DISPLAYLINES202_C202_17",
+      "marker": "C202_17",
+      "command": "CUSTOMDRAWLINE"
+    },
+    {
+      "case_id": "DISPLAYLINES202_C202_18",
+      "marker": "C202_18",
+      "command": "CUSTOMDRAWLINE"
+    },
+    {
+      "case_id": "DISPLAYLINES202_C202_20",
+      "marker": "C202_20",
+      "command": "DRAWLINEFORM"
+    }
+  ]
+}

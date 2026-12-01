@@ -1,0 +1,402 @@
+{
+  "scenario_register_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+  "survey_case_audit_sha256": "a40a61af36d638acfbbbf2c33b8f8079f272ee16521c2e0944f3e3dc02d4c176",
+  "cases": {
+    "GQUERY230_spritegetcolor-expression-missing": {
+      "line": 9,
+      "existing": false,
+      "marker": "OBS230 1 missing VALUE=-1 RESULT=701 RESULTS=[sentinel230] EVAL=1",
+      "done": "DONE230",
+      "files": {
+        "native.log": {
+          "path": "evidence/graphics-native-saved-20261117/assets/QSC0/raw/native-01.bin",
+          "sha256": "7a65ca8e6b426ff783a180ca9d864b49b29cf14a666f04badd42ae3922fd43fe",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "config",
+          "source": "discovery:multi_group_101:shared:spritegetcolor-expression-missing"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/multi-group-101-20261117/assets/32eb4ca61daca9aca375e8570788bb167f657f4cac8a28df01cd142bbd75c5aa.bin",
+          "sha256": "32eb4ca61daca9aca375e8570788bb167f657f4cac8a28df01cd142bbd75c5aa",
+          "role": "fixture",
+          "source": "discovery:multi_group_101:shared:spritegetcolor-expression-missing"
+        }
+      }
+    },
+    "GQUERY230_sprite-expression-existing": {
+      "line": 9,
+      "existing": true,
+      "marker": "OBS230 1 sprite_top_left VALUE=0 RESULT=701 RESULTS=[sentinel230] EVAL=123",
+      "done": "DONE230",
+      "files": {
+        "native.log": {
+          "path": "evidence/graphics-native-saved-20261117/assets/QSP/raw/native-01.bin",
+          "sha256": "ef410f234814bf121012549099b46d21fd3d1d42430aed35e5bdc72c85d0a87d",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "config",
+          "source": "discovery:multi_group_101:shared:sprite-expression-existing"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/multi-group-101-20261117/assets/b4621b5326f9161d71c5495f535483a6fcba1001d429177c67df1895bb86f848.bin",
+          "sha256": "b4621b5326f9161d71c5495f535483a6fcba1001d429177c67df1895bb86f848",
+          "role": "fixture",
+          "source": "discovery:multi_group_101:shared:sprite-expression-existing"
+        },
+        "resources/PIX221.BMP": {
+          "path": "evidence/graphics-native-saved-20261117/assets/QSP/inputs/resources/PIX221.BMP",
+          "sha256": "38ed6e6bf1c90a869cffed28a65fcf7b14c8eb6f0ae95762219f073e05ca5210",
+          "frozen_members": [
+            "evidence/graphics-query-state-20261113-230/sprite-expression-existing/native-01/resources/PIX221.BMP",
+            "evidence/graphics-query-state-20261113-230/sprite-expression-existing/native-02/resources/PIX221.BMP",
+            "evidence/graphics-query-state-20261113-230/sprite-expression-existing/public/resources/PIX221.BMP"
+          ]
+        },
+        "resources/SPRITES230.csv": {
+          "path": "evidence/graphics-native-saved-20261117/assets/QSP/inputs/resources/SPRITES230.csv",
+          "sha256": "9bd1410bee9f00b362309ca399dc882ca1b0052e5f648a8b7655d5aa5f3907b6",
+          "frozen_members": [
+            "evidence/graphics-query-state-20261113-230/sprite-expression-existing/native-01/resources/SPRITES230.csv",
+            "evidence/graphics-query-state-20261113-230/sprite-expression-existing/native-02/resources/SPRITES230.csv",
+            "evidence/graphics-query-state-20261113-230/sprite-expression-existing/public/resources/SPRITES230.csv"
+          ]
+        }
+      }
+    },
+    "GQUERY230_spritegetcolor-method-missing": {
+      "line": 9,
+      "existing": false,
+      "marker": "OBS230 1 missing VALUE=-1 RESULT=-1 RESULTS=[sentinel230] EVAL=1",
+      "done": "DONE230",
+      "files": {
+        "native.log": {
+          "path": "evidence/multi-group-101-20261117/assets/6651128a1f5edd3a870140bee7fb7b2c88a09a02302554f32d623d99c51690c8.bin",
+          "sha256": "6651128a1f5edd3a870140bee7fb7b2c88a09a02302554f32d623d99c51690c8",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "config",
+          "source": "discovery:multi_group_101:shared:spritegetcolor-method-missing"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/multi-group-101-20261117/assets/5bd119d1da125e8d6eff45e52c994bc0341c9b47ba06bb44cc7ead2d1687229a.bin",
+          "sha256": "5bd119d1da125e8d6eff45e52c994bc0341c9b47ba06bb44cc7ead2d1687229a",
+          "role": "fixture",
+          "source": "discovery:multi_group_101:shared:spritegetcolor-method-missing"
+        }
+      }
+    },
+    "GQUERY230_sprite-method-existing": {
+      "line": 9,
+      "existing": true,
+      "marker": "OBS230 1 sprite_top_left VALUE=0 RESULT=0 RESULTS=[sentinel230] EVAL=123",
+      "done": "DONE230",
+      "files": {
+        "native.log": {
+          "path": "evidence/multi-group-101-20261117/assets/0d0da754b7537bce37c1e5021c0c3a00e890e70f945f89b122d49e7fe4968f82.bin",
+          "sha256": "0d0da754b7537bce37c1e5021c0c3a00e890e70f945f89b122d49e7fe4968f82",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "config",
+          "source": "discovery:multi_group_101:shared:sprite-method-existing"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/multi-group-101-20261117/assets/09f019bc4d2b425f0862d95bdd9a303327129b4393ecc3b0b6e2950ac624a3b9.bin",
+          "sha256": "09f019bc4d2b425f0862d95bdd9a303327129b4393ecc3b0b6e2950ac624a3b9",
+          "role": "fixture",
+          "source": "discovery:multi_group_101:shared:sprite-method-existing"
+        },
+        "resources/PIX221.BMP": {
+          "path": "evidence/graphics-native-saved-20261117/assets/QSP/inputs/resources/PIX221.BMP",
+          "sha256": "38ed6e6bf1c90a869cffed28a65fcf7b14c8eb6f0ae95762219f073e05ca5210",
+          "frozen_members": [
+            "evidence/graphics-query-state-20261113-230/sprite-method-existing/native-01/resources/PIX221.BMP",
+            "evidence/graphics-query-state-20261113-230/sprite-method-existing/native-02/resources/PIX221.BMP",
+            "evidence/graphics-query-state-20261113-230/sprite-method-existing/public/resources/PIX221.BMP"
+          ]
+        },
+        "resources/SPRITES230.csv": {
+          "path": "evidence/graphics-native-saved-20261117/assets/QSP/inputs/resources/SPRITES230.csv",
+          "sha256": "9bd1410bee9f00b362309ca399dc882ca1b0052e5f648a8b7655d5aa5f3907b6",
+          "frozen_members": [
+            "evidence/graphics-query-state-20261113-230/sprite-method-existing/native-01/resources/SPRITES230.csv",
+            "evidence/graphics-query-state-20261113-230/sprite-method-existing/native-02/resources/SPRITES230.csv",
+            "evidence/graphics-query-state-20261113-230/sprite-method-existing/public/resources/SPRITES230.csv"
+          ]
+        }
+      }
+    },
+    "SPRITEPOS221_spritemove-expression-existing": {
+      "line": 6,
+      "existing": true,
+      "marker": "O01 RET=1 R=701 RS=[sentinel221] ORDER=123 BEFORE_EXISTS=1 BEFORE_X=10 BEFORE_Y=-20 ",
+      "done": "DONE221",
+      "files": {
+        "native.log": {
+          "path": "evidence/graphics-native-saved-20261117/assets/MOVE/raw/native-01.bin",
+          "sha256": "869ab19d8dea2e41fd235c85c0baec1828f5412be6022580434f30880b6139c2",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/sprite-position-original-historical/spritemove-expression-existing/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact original historical input",
+          "source": "archived_sprite_position_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/sprite-position-original-historical/spritemove-expression-existing/native-01/ERB/SEARCHBOUND01.ERB",
+          "sha256": "bdebd69842b2a9910d0821548440e41f1e63260289304b835271287109e2397c",
+          "role": "exact original historical input",
+          "source": "archived_sprite_position_original_historical"
+        },
+        "resources/PIX221.BMP": {
+          "path": "evidence/sprite-position-original-historical/spritemove-expression-existing/native-01/resources/PIX221.BMP",
+          "sha256": "38ed6e6bf1c90a869cffed28a65fcf7b14c8eb6f0ae95762219f073e05ca5210",
+          "role": "historical authored BMP fixture",
+          "source": "archived_sprite_position_original_historical"
+        },
+        "resources/SPRITES221.csv": {
+          "path": "evidence/sprite-position-original-historical/spritemove-expression-existing/native-01/resources/SPRITES221.csv",
+          "sha256": "2b5c1538d4666231b72be770341d73dae3d577e81f3447572de2207ed63e3141",
+          "role": "exact original historical input",
+          "source": "archived_sprite_position_original_historical"
+        }
+      }
+    },
+    "SPRITEPOS221_spritemove-expression-missing": {
+      "line": 6,
+      "existing": false,
+      "marker": "O01 RET=0 R=701 RS=[sentinel221] ORDER=1 BEFORE_EXISTS=0 BEFORE_X=0 BEFORE_Y=0 EXIST",
+      "done": "DONE221",
+      "files": {
+        "native.log": {
+          "path": "evidence/graphics-native-saved-20261117/assets/MOVE0/raw/native-01.bin",
+          "sha256": "670a2b58cf1725cb2e2524c16e0ef02f4971890034082008f8e2064f75c83f35",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/sprite-position-original-historical/spritemove-expression-missing/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact original historical input",
+          "source": "archived_sprite_position_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/sprite-position-original-historical/spritemove-expression-missing/native-01/ERB/SEARCHBOUND01.ERB",
+          "sha256": "2aa2b83b09352587f4df1183f334bcf3537af9a9b7d21683f811c8bf86c14ff3",
+          "role": "exact original historical input",
+          "source": "archived_sprite_position_original_historical"
+        }
+      }
+    },
+    "SPRITEPOS221_spritemove-command-existing": {
+      "line": 6,
+      "existing": true,
+      "marker": "O01 RET=1 R=1 RS=[sentinel221] ORDER=123 BEFORE_EXISTS=1 BEFORE_X=10 BEFORE_Y=-20 EX",
+      "done": "DONE221",
+      "files": {
+        "native.log": {
+          "path": "evidence/spritemove-20261117/cases/SPRITEPOS221_spritemove-command-existing/raw/native-01.log",
+          "sha256": "045b4297992e49066487e670aee7694ada5a289f6e454a1ba741f6839bc23708",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/sprite-position-original-historical/spritemove-command-existing/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact original historical input",
+          "source": "archived_sprite_position_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/sprite-position-original-historical/spritemove-command-existing/native-01/ERB/SEARCHBOUND01.ERB",
+          "sha256": "716f4db82852c9c721d953b5f50bfec47140b85c8ee83f81061dfdb4afe23cf5",
+          "role": "exact original historical input",
+          "source": "archived_sprite_position_original_historical"
+        },
+        "resources/PIX221.BMP": {
+          "path": "evidence/sprite-position-original-historical/spritemove-command-existing/native-01/resources/PIX221.BMP",
+          "sha256": "38ed6e6bf1c90a869cffed28a65fcf7b14c8eb6f0ae95762219f073e05ca5210",
+          "role": "historical authored BMP fixture",
+          "source": "archived_sprite_position_original_historical"
+        },
+        "resources/SPRITES221.csv": {
+          "path": "evidence/sprite-position-original-historical/spritemove-command-existing/native-01/resources/SPRITES221.csv",
+          "sha256": "2b5c1538d4666231b72be770341d73dae3d577e81f3447572de2207ed63e3141",
+          "role": "exact original historical input",
+          "source": "archived_sprite_position_original_historical"
+        }
+      }
+    },
+    "SPRITEPOS221_spritemove-command-missing": {
+      "line": 6,
+      "existing": false,
+      "marker": "O01 RET=0 R=0 RS=[sentinel221] ORDER=1 BEFORE_EXISTS=0 BEFORE_X=0 BEFORE_Y=0 EXISTS=",
+      "done": "DONE221",
+      "files": {
+        "native.log": {
+          "path": "evidence/spritemove-20261117/cases/SPRITEPOS221_spritemove-command-missing/raw/native-01.log",
+          "sha256": "a9c329369359e62bc9ec3c99040045b4a62a46248fa1977e40d0b2b81f58dd59",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/sprite-position-original-historical/spritemove-command-missing/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact original historical input",
+          "source": "archived_sprite_position_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/sprite-position-original-historical/spritemove-command-missing/native-01/ERB/SEARCHBOUND01.ERB",
+          "sha256": "7795100abd10dc7ae74a0541630f0d146f3932ed9d033d5d550837972c4bc33e",
+          "role": "exact original historical input",
+          "source": "archived_sprite_position_original_historical"
+        }
+      }
+    },
+    "SPRITEPOS221_spritesetpos-expression-existing": {
+      "line": 6,
+      "existing": true,
+      "marker": "O01 RET=1 R=701 RS=[sentinel221] ORDER=123 BEFORE_EXISTS=1 BEFORE_X=10 BEFORE_Y=-20 ",
+      "done": "DONE221",
+      "files": {
+        "native.log": {
+          "path": "evidence/graphics-native-saved-20261117/assets/SETPOS/raw/native-01.bin",
+          "sha256": "1da18f2f1f92062a6eb203ef30bf36ec072294d8e5251656b528242067bc4d47",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/sprite-position-original-historical/spritesetpos-expression-existing/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact original historical input",
+          "source": "archived_sprite_position_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/sprite-position-original-historical/spritesetpos-expression-existing/native-01/ERB/SEARCHBOUND01.ERB",
+          "sha256": "1429b5c0c31fee8008fc16c98e1728f194fc58efe8a97e091c805c4bae22bffe",
+          "role": "exact original historical input",
+          "source": "archived_sprite_position_original_historical"
+        },
+        "resources/PIX221.BMP": {
+          "path": "evidence/sprite-position-original-historical/spritesetpos-expression-existing/native-01/resources/PIX221.BMP",
+          "sha256": "38ed6e6bf1c90a869cffed28a65fcf7b14c8eb6f0ae95762219f073e05ca5210",
+          "role": "historical authored BMP fixture",
+          "source": "archived_sprite_position_original_historical"
+        },
+        "resources/SPRITES221.csv": {
+          "path": "evidence/sprite-position-original-historical/spritesetpos-expression-existing/native-01/resources/SPRITES221.csv",
+          "sha256": "2b5c1538d4666231b72be770341d73dae3d577e81f3447572de2207ed63e3141",
+          "role": "exact original historical input",
+          "source": "archived_sprite_position_original_historical"
+        }
+      }
+    },
+    "SPRITEPOS221_spritesetpos-expression-missing": {
+      "line": 6,
+      "existing": false,
+      "marker": "O01 RET=0 R=701 RS=[sentinel221] ORDER=1 BEFORE_EXISTS=0 BEFORE_X=0 BEFORE_Y=0 EXIST",
+      "done": "DONE221",
+      "files": {
+        "native.log": {
+          "path": "evidence/graphics-native-saved-20261117/assets/SETPOS0/raw/native-01.bin",
+          "sha256": "f5f605fd2528bd196abac397fe57bbab81e3b112b6ae5d7e5bb3312df171463d",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/sprite-position-original-historical/spritesetpos-expression-missing/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact original historical input",
+          "source": "archived_sprite_position_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/sprite-position-original-historical/spritesetpos-expression-missing/native-01/ERB/SEARCHBOUND01.ERB",
+          "sha256": "31cf73db636d569a4f7b02bc414cc0bf4957e8cff162f1e1fa657d37a392cc03",
+          "role": "exact original historical input",
+          "source": "archived_sprite_position_original_historical"
+        }
+      }
+    },
+    "SPRITEPOS221_spritesetpos-command-existing": {
+      "line": 6,
+      "existing": true,
+      "marker": "O01 RET=1 R=1 RS=[sentinel221] ORDER=123 BEFORE_EXISTS=1 BEFORE_X=10 BEFORE_Y=-20 EX",
+      "done": "DONE221",
+      "files": {
+        "native.log": {
+          "path": "evidence/spritesetpos-20261117/cases/SPRITEPOS221_spritesetpos-command-existing/raw/native-01.log",
+          "sha256": "e4ab81393844bfe5d9c0e381d216f711a336f89b287b42e0d2b9b0e806ae5697",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/sprite-position-original-historical/spritesetpos-command-existing/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact original historical input",
+          "source": "archived_sprite_position_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/sprite-position-original-historical/spritesetpos-command-existing/native-01/ERB/SEARCHBOUND01.ERB",
+          "sha256": "7bb14299335cb9a751e4b00cc346f863a093b1d97cfa5aa6ad20443e695854cc",
+          "role": "exact original historical input",
+          "source": "archived_sprite_position_original_historical"
+        },
+        "resources/PIX221.BMP": {
+          "path": "evidence/sprite-position-original-historical/spritesetpos-command-existing/native-01/resources/PIX221.BMP",
+          "sha256": "38ed6e6bf1c90a869cffed28a65fcf7b14c8eb6f0ae95762219f073e05ca5210",
+          "role": "historical authored BMP fixture",
+          "source": "archived_sprite_position_original_historical"
+        },
+        "resources/SPRITES221.csv": {
+          "path": "evidence/sprite-position-original-historical/spritesetpos-command-existing/native-01/resources/SPRITES221.csv",
+          "sha256": "2b5c1538d4666231b72be770341d73dae3d577e81f3447572de2207ed63e3141",
+          "role": "exact original historical input",
+          "source": "archived_sprite_position_original_historical"
+        }
+      }
+    },
+    "SPRITEPOS221_spritesetpos-command-missing": {
+      "line": 6,
+      "existing": false,
+      "marker": "O01 RET=0 R=0 RS=[sentinel221] ORDER=1 BEFORE_EXISTS=0 BEFORE_X=0 BEFORE_Y=0 EXISTS=",
+      "done": "DONE221",
+      "files": {
+        "native.log": {
+          "path": "evidence/spritesetpos-20261117/cases/SPRITEPOS221_spritesetpos-command-missing/raw/native-01.log",
+          "sha256": "70e3c325bc69ebaecb6c35c7732dc8ad4db40f868f6529e35fa0a9804a23f970",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "emuera.config": {
+          "path": "evidence/sprite-position-original-historical/spritesetpos-command-missing/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact original historical input",
+          "source": "archived_sprite_position_original_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/sprite-position-original-historical/spritesetpos-command-missing/native-01/ERB/SEARCHBOUND01.ERB",
+          "sha256": "a896ce2ca11cd23848a3f4c1b8a15ad639c19ac83e985d810c6ac9d7fe834c98",
+          "role": "exact original historical input",
+          "source": "archived_sprite_position_original_historical"
+        }
+      }
+    }
+  }
+}

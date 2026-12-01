@@ -12,19 +12,17 @@ from pathlib import Path
 from types import SimpleNamespace
 import re
 from .errors import EraError, LoadDiagnostic
-from .expr import parse, BP, parse_case_condition
+from .array_diagnostics import check_multidimensional_indices
+from .expr import parse, BP, parse_case_condition, check_increment_target, binary_result_type, INT, STR
 from .program import command
 from .registry import FUNCTION_SPECS, command_spec
-from .text import split_args, split_printv, find_assignment, split_case_args
+from .text import split_args, split_assignment_values, split_printv, find_assignment, split_case_args
 
 TYPE_CONTRACTS = json.loads(
     files('pyemuera')
     .joinpath('specs/argument_types_v24.json')
     .read_text(encoding='utf-8')
 )['functions']
-INT, STR = 'Int64', 'string'
-TYPE_NAMES = {INT: '数値型', STR: '文字列型', None: '不定型'}
-COMPARISONS = frozenset(('==', '!=', '<', '>', '<=', '>='))
 
 
 class StaticContext:
@@ -88,6 +86,14 @@ class StaticContext:
             )
         return self.reducer.reduce(node)
 
+    def cache_plans(self):
+        for text, node in self.plans:
+            # Folding may hide a reference that has a different declaration
+            # in another function. Check the original syntax before sharing.
+            original = parse(text) if text else node
+            if not self.vm.partial_index_terms(original):
+                self.vm._expression_cache[text] = node
+
     def descriptor(self, name):
         if name in ('__INT_MAX__', '__INT_MIN__'):
             return SimpleNamespace(readonly=True)
@@ -102,6 +108,8 @@ class StaticContext:
                     string=declaration.string,
                     character='CHARADATA' in declaration.flags,
                     reference='REF' in declaration.flags,
+                    name=name,
+                    script_declared=True,
                 )
         if '@' in name:
             base, owner = name.split('@', 1)
@@ -124,6 +132,11 @@ class StaticContext:
         dims = getattr(descriptor, 'dims', None)
         if dims is None:
             return None
+        character = getattr(descriptor, 'character', False)
+        if len(dims) > 1:
+            check_multidimensional_indices(name, len(dims), character, len(indices))
+            if not indices:
+                return None
         declaration = next(
             (
                 d
@@ -136,7 +149,6 @@ class StaticContext:
             declaration is not None and 'REF' in declaration.flags
         ):
             return None
-        character = getattr(descriptor, 'character', False)
         implicit = bool(character and len(indices) <= len(dims))
         values = [None] if implicit else []
         for position, index in enumerate(indices):
@@ -222,11 +234,10 @@ class StaticContext:
         dims = getattr(descriptor, 'dims', None)
         if dims is None:
             return node
-        dims = dims or (1,)
         axis = args[1][1] if len(args) > 1 else 0
-        if axis < 0 or axis >= len(dims):
-            raise EraError('VARSIZE axis outside rank', code='E_INDEX')
-        return ('lit', dims[axis])
+        from .variable_sizes import varsize_length
+
+        return ('lit', varsize_length(name, descriptor, axis))
 
     def warning(self, level, message, category):
         if self.runtime:
@@ -303,6 +314,13 @@ class StaticContext:
                     )
             else:
                 actual = self.types[name]
+            if indices:
+                descriptor = self.descriptor(name)
+                dims = getattr(descriptor, 'dims', ())
+                if len(dims) > 1:
+                    check_multidimensional_indices(
+                        name, len(dims), descriptor.character, len(indices)
+                    )
             for index in indices:
                 if index[0] == 'var' and not index[2] and index[1] not in self.types:
                     # CSV keyword lookup is descriptor metadata, not evaluation.
@@ -320,28 +338,16 @@ class StaticContext:
             return actual
         if kind in ('unary', 'inc'):
             child = node[2] if kind == 'unary' else node[1]
-            self.require(self.infer(child), INT)
+            actual = self.infer(child)
+            if kind == 'inc':
+                descriptor = self.descriptor(child[1])
+                if descriptor is not None:
+                    check_increment_target(descriptor, node[2], node[3])
+            self.require(actual, INT)
             return INT
         if kind == 'binary':
             left, right = self.infer(node[2]), self.infer(node[3])
-            if left is None or right is None:
-                return None
-            op = node[1]
-            if left == right == INT:
-                return INT
-            if left == right == STR and op in COMPARISONS | {'+'}:
-                return STR if op == '+' else INT
-            if {left, right} == {INT, STR} and op == '*':
-                return STR
-            message = (
-                TYPE_NAMES[left]
-                + 'と'
-                + TYPE_NAMES[right]
-                + "の演算に二項演算子'"
-                + op
-                + "'は適用できません"
-            )
-            raise EraError(message, code='E_TYPE')
+            return binary_result_type(node[1], left, right)
         if kind == 'ternary':
             self.require(self.infer(node[1]), INT)
             yes, no = self.infer(node[2]), self.infer(node[3])
@@ -447,6 +453,15 @@ class StaticContext:
             # Statement postfix syntax binds to the whole lvalue. Parsing
             # A:1++ as an expression would increment the index literal instead.
             target = text[2:] if text.startswith(('++', '--')) else text.rstrip()[:-2]
+            raw = self.vm.program.expand(target.strip())
+            if ',' in raw and len(split_args(raw)) > 1:
+                raise EraError("代入文の左辺に余分な','があります", code='E_SYNTAX')
+            node = parse(raw)
+            if node[0] != 'var':
+                raise EraError('代入文の左辺に変数以外を指定することはできません', code='E_REFERENCE')
+            descriptor = self.descriptor(node[1])
+            if descriptor is not None:
+                check_increment_target(descriptor, None, False, statement=True)
             self.expression(target.strip(), INT)
             return
         found = find_assignment(text, legacy=True)
@@ -457,7 +472,7 @@ class StaticContext:
         if target == STR and op in ('=', '=='):
             self.form(rhs)
             return
-        for value in split_args(rhs):
+        for value in split_assignment_values(rhs):
             actual = self.expression(value)
             if op in ('=', '==', "'="):
                 self.require(actual, target)
@@ -472,6 +487,29 @@ class StaticContext:
                 )
 
     def statement(self, op, arg):
+        if op == 'SAVEVAR' and self.vm.program.analysis_mode:
+            from .save_commands import check_duplicate_variables
+            from .registry import VARIABLE_SPECS
+
+            parts = split_args(self.vm.program.expand(arg))
+            if len(parts) < 3:
+                raise EraError('SAVEVAR命令:引数が足りません', code='E_ARGUMENT')
+            for part in parts[:2]:
+                self.expression(part, STR)
+            variables = []
+            for part in parts[2:]:
+                self.expression(part)
+                node = self.plans[-1][1]
+                if node[0] != 'var':
+                    return 'handler_contract_pending'
+                token = self.descriptor(node[1])
+                # Limit this projection to ordinary mutable declared globals.
+                if (token is None or token is not self.vm.data.variables.get(node[1])
+                        or node[1] in VARIABLE_SPECS or token.character or token.forbidden or token.readonly):
+                    return 'handler_contract_pending'
+                variables.append((node[1], token))
+            check_duplicate_variables(variables, self.warning)
+            return 'savevar_global_token_identity_checked'
         if op in ('REF', 'REFBYNAME'):
             # v24 SP_REF_ArgumentBuilder's first condition requires both an
             # IdentifierWord and Type==','; ordinary declared REF forms fail
@@ -546,6 +584,11 @@ class StaticContext:
                     self.warning(1, op + '命令:引数が多すぎます', 'excess_arguments')
             elif mode == 'raw':
                 return 'raw_text'
+            elif mode in ('rule', 'rule_raw'):
+                from .printing import check_rule_argument
+
+                check_rule_argument(mode, arg)
+                return 'handler_contract_pending'
             else:
                 return 'handler_contract_pending'
         elif 'FORM' in op and spec.get('family') == 'call':
@@ -557,6 +600,19 @@ class StaticContext:
             from .numeric_instructions import compile_instruction
 
             compile_instruction(self, spec, arg)
+        elif op in ('TOFULL', 'TOHALF') and self.vm.program.analysis_mode:
+            # Statement form calls the built-in StrChangeStyleMethod even
+            # though the command registry also has a statement descriptor.
+            from .expression_arguments import check_count, check_type
+
+            parts = split_args(arg) if arg else []
+            nodes = [parse(self.vm.program.expand(part)) if part else ('missing',)
+                     for part in parts]
+            types = [self.infer(node) for node in nodes]
+            signature = FUNCTION_SPECS[op]
+            check_count(op, signature, nodes)
+            for index, (node, actual) in enumerate(zip(nodes, types)):
+                check_type(op, signature, index, actual, node)
         elif op in FUNCTION_SPECS and not spec:
             self.expression(op + '(' + arg + ')')
         elif op in (
@@ -749,11 +805,24 @@ def compile_arguments(vm):
             for ins in instructions.get(line.location, []):
                 ins.argument_plan = plans
             program.argument_coverage.append(row)
+        # The loader checks nesting and SIF destinations after argument binding.
+        for index, severity, message, *site in fn.structure_diagnostics:
+            instruction = fn.code[index]
+            if instruction.argument_error is not None:
+                continue
+            loc = site[0] if site else instruction.location
+            diagnostic = LoadDiagnostic(
+                severity, 'E_SYNTAX', loc, program.original_source[loc.path][loc.line - 1],
+                message, len(program.argument_diagnostics),
+            )
+            program.argument_diagnostics.append(diagnostic)
+            program.load_diagnostic_events.append(diagnostic)
+            if severity == 2:
+                instruction.argument_error = EraError(message, loc, 'E_SYNTAX')
         if deferred_uncalled is not None:
             program.load_diagnostic_events.append(deferred_uncalled)
         # Cache ASTs only. No operand values, scopes or variable references.
-        for text, node in context.plans:
-            vm._expression_cache[text] = node
+        context.cache_plans()
     if not any(
         row.get('status') == 'call_terms_checked_dynamic_target'
         for row in program.argument_coverage
@@ -843,7 +912,8 @@ def display_diagnostics(vm):
             + diagnostic.reference_message,
             newline=True,
         )
-        vm.console.write(diagnostic.source_text, newline=True)
+        if diagnostic.source_text:
+            vm.console.write(diagnostic.source_text, newline=True)
 
     for diagnostic in early:
         emit(diagnostic)

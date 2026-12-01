@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "case_id": "TRYCGOTO01",
+      "fixture_sha256": "f2ef17bb447978ecb2b6aae16f2ce33d0f95a295bebcbe0befb099ed03aae605",
+      "comparison_member": "evidence/trycgoto-command-20261113-113/COMPARISON.json",
+      "comparison_sha256": "f377f28149b378231f46cfee495f4660f55831b6cb1f0df855775e66550bc455",
+      "channel": "stderr",
+      "markers": [
+        "TRACE_BEFORE_TRYCGOTO",
+        "TRACE_AFTER_TRYCGOTO",
+        "TRACE_AFTER_ENDCATCH"
+      ],
+      "native_runs": 2,
+      "native_log_sha256": "ebd304bdc357f73625aee7c9a2a22f3491faed2c7ffa072a6a44245d9621078f"
+    },
+    {
+      "case_id": "TRYCGOTOFORM02",
+      "fixture_sha256": "07b8860e94c68bad33212c3bc6bbe11a67c19c2ba5090225e7aed8c0945566dc",
+      "comparison_member": "evidence/trycgotoform-catch-literal-20261113-91/COMPARISON.json",
+      "comparison_sha256": "599c5a53f09ca663b35aa8d25e99a37d83787b93ea282a4f7b355aa1103b47c4",
+      "channel": "stdout",
+      "markers": [
+        "BEFORE_TRYCGOTOFORM",
+        "AFTER_TRYCGOTOFORM"
+      ],
+      "excluded": "CATCH_BODY",
+      "native_runs": 1
+    },
+    {
+      "case_id": "TRYCGOTOFORM01",
+      "fixture_sha256": "58aa557bd2c87de378c051edf6257507269380bb7bf32c4561090a0e5f7dcd77",
+      "comparison_member": "evidence/trycgotoform-catch-missing-20261113-90/COMPARISON.json",
+      "comparison_sha256": "2407df5ca8e4a359901876329de86d58562fcd8c7d0b26c68151ae18a5a75c45",
+      "channel": "stdout",
+      "markers": [
+        "BEFORE_TRYCGOTOFORM",
+        "AFTER_TRYCGOTOFORM"
+      ],
+      "excluded": "CATCH_BODY",
+      "native_runs": 2
+    }
+  ]
+}

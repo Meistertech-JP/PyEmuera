@@ -1,0 +1,306 @@
+{
+  "scenario_register_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+  "survey_case_audit_sha256": "a40a61af36d638acfbbbf2c33b8f8079f272ee16521c2e0944f3e3dc02d4c176",
+  "cases": {
+    "GRAPHICS232_gcreatefromfile-expression-direct-missing": {
+      "files": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gcreatefromfile-expression-direct-missing/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "4cc6a8149e1fc02801d472737f8177ccdf8ad8d93b67b23ccbb6c5de71d4c268",
+          "role": "exact ERB fixture",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "emuera.config": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gcreatefromfile-expression-direct-missing/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "native.log": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gcreatefromfile-expression-direct-missing/outputs/Emuera/native-01/emuera.log",
+          "sha256": "aaadd14878730fd4a18fc6a1e5481bdc527d5a398cf6fabba8c91fbbf951c42d",
+          "role": "original Native OUTPUTLOG",
+          "source": "archived_graphics232_observed_historical"
+        }
+      },
+      "line": 9,
+      "code": "E_UNSUPPORTED",
+      "native_diagnostic": null
+    },
+    "GRAPHICS232_gcreatefromfile-expression-invalid-id": {
+      "files": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gcreatefromfile-expression-invalid-id/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "d0b9ca7e7a12759b5e83f2048b4491ed98c83b76aa485edb58f5fbcfa53deb3d",
+          "role": "exact ERB fixture",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "emuera.config": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gcreatefromfile-expression-invalid-id/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "native.log": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gcreatefromfile-expression-invalid-id/outputs/Emuera/native-01/emuera.log",
+          "sha256": "c61b990812009f20e2e1c213ec746c448b84102ec4e7e907314e966ef8cf39e3",
+          "role": "original Native OUTPUTLOG",
+          "source": "archived_graphics232_observed_historical"
+        }
+      },
+      "line": 9,
+      "code": "E_ARGUMENT",
+      "native_diagnostic": "GCREATEFROMFILE関数:GraphicsIDに負の値(-1)が指定されました"
+    },
+    "GRAPHICS232_gcreatefromfile-method-direct-missing": {
+      "files": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gcreatefromfile-method-direct-missing/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "4d9974d8ea77509bd4f9978d62f99b5ad6be5d5a67ad8f533eff0e3d29bc7df5",
+          "role": "exact ERB fixture",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "emuera.config": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gcreatefromfile-method-direct-missing/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "native.log": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gcreatefromfile-method-direct-missing/outputs/Emuera/native-01/emuera.log",
+          "sha256": "573d3473feef7bc5333dbbe8fdcfa660836d8c8b24130ed2c4378125a63488a6",
+          "role": "original Native OUTPUTLOG",
+          "source": "archived_graphics232_observed_historical"
+        }
+      },
+      "line": 9,
+      "code": "E_UNSUPPORTED",
+      "native_diagnostic": null
+    },
+    "GRAPHICS232_gcreatefromfile-method-invalid-id": {
+      "files": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gcreatefromfile-method-invalid-id/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "edcf2fb3894ff030bc16fd62e20a19b617c4254f93fc076dfb95f35c2c5f414a",
+          "role": "exact ERB fixture",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "emuera.config": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gcreatefromfile-method-invalid-id/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "native.log": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gcreatefromfile-method-invalid-id/outputs/Emuera/native-01/emuera.log",
+          "sha256": "6e9d34d83774cff26efb03780ebbbae799a8cef52478f04d76622f7362ecf3c2",
+          "role": "original Native OUTPUTLOG",
+          "source": "archived_graphics232_observed_historical"
+        }
+      },
+      "line": 9,
+      "code": "E_ARGUMENT",
+      "native_diagnostic": "GCREATEFROMFILE関数:GraphicsIDに負の値(-1)が指定されました"
+    },
+    "GRAPHICS232_gsave-expression-direct-missing": {
+      "files": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gsave-expression-direct-missing/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "ca34cae8a5a375227d8d3c241b763251b03702f19d8cc09182fe12c58dfc095f",
+          "role": "exact ERB fixture",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "emuera.config": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gsave-expression-direct-missing/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "native.log": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gsave-expression-direct-missing/outputs/Emuera/native-01/emuera.log",
+          "sha256": "b156ac4de166de404449486dc322be5278ff8cb3e50dfee1bda06fd616869a85",
+          "role": "original Native OUTPUTLOG",
+          "source": "archived_graphics232_observed_historical"
+        }
+      },
+      "line": 9,
+      "code": "E_UNSUPPORTED",
+      "native_diagnostic": null
+    },
+    "GRAPHICS232_gsave-expression-invalid-id": {
+      "files": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gsave-expression-invalid-id/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "228705abd53fcb6ec7368d635b49bda3f73cc1411e06cf2bcda2d830447d64f3",
+          "role": "exact ERB fixture",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "emuera.config": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gsave-expression-invalid-id/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "native.log": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gsave-expression-invalid-id/outputs/Emuera/native-01/emuera.log",
+          "sha256": "12238d81030c80881ea0f7a287e986d9c0dc09d560d135be6a9f276937ebd8c0",
+          "role": "original Native OUTPUTLOG",
+          "source": "archived_graphics232_observed_historical"
+        }
+      },
+      "line": 9,
+      "code": "E_ARGUMENT",
+      "native_diagnostic": "GSAVE関数:GraphicsIDに負の値(-1)が指定されました"
+    },
+    "GRAPHICS232_gsave-method-direct-missing": {
+      "files": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gsave-method-direct-missing/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "820287aef62cc1b3a8f0ec625f783c8a7fb676629ca4285c4e7089fb9a21f641",
+          "role": "exact ERB fixture",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "emuera.config": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gsave-method-direct-missing/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "native.log": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gsave-method-direct-missing/outputs/Emuera/native-01/emuera.log",
+          "sha256": "82331746b1bdecf0320f8abd70a8f9c63167f4cf1fd66920dbb9465650048616",
+          "role": "original Native OUTPUTLOG",
+          "source": "archived_graphics232_observed_historical"
+        }
+      },
+      "line": 9,
+      "code": "E_UNSUPPORTED",
+      "native_diagnostic": null
+    },
+    "GRAPHICS232_gsave-method-invalid-id": {
+      "files": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gsave-method-invalid-id/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "cbfd9ed0cea06d46102d595952ce31d7d4d1e8b7a0e79a0940ac599e2a8bd650",
+          "role": "exact ERB fixture",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "emuera.config": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gsave-method-invalid-id/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "native.log": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gsave-method-invalid-id/outputs/Emuera/native-01/emuera.log",
+          "sha256": "76daff14e44fbd36fd49084744b711fae3d55f18e216f4a608cc942945733a7f",
+          "role": "original Native OUTPUTLOG",
+          "source": "archived_graphics232_observed_historical"
+        }
+      },
+      "line": 9,
+      "code": "E_ARGUMENT",
+      "native_diagnostic": "GSAVE関数:GraphicsIDに負の値(-1)が指定されました"
+    },
+    "GRAPHICS232_gload-expression-direct-missing": {
+      "files": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gload-expression-direct-missing/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "45b1ecf29fa7e7f845c148d92068a44fc57e8badee15ea02fd89b3364ed8debe",
+          "role": "exact ERB fixture",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "emuera.config": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gload-expression-direct-missing/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "native.log": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gload-expression-direct-missing/outputs/Emuera/native-01/emuera.log",
+          "sha256": "da52c048c80ef5e780719bc8c3a6ceb05e11f8565903270f23ac5c0b08e6ac75",
+          "role": "original Native OUTPUTLOG",
+          "source": "archived_graphics232_observed_historical"
+        }
+      },
+      "line": 9,
+      "code": "E_UNSUPPORTED",
+      "native_diagnostic": null
+    },
+    "GRAPHICS232_gload-expression-invalid-id": {
+      "files": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gload-expression-invalid-id/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "3a7082d408a96b06b4602e6167ae2d92219c4d8c9b184a050acc0ca2046e5660",
+          "role": "exact ERB fixture",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "emuera.config": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gload-expression-invalid-id/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "native.log": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gload-expression-invalid-id/outputs/Emuera/native-01/emuera.log",
+          "sha256": "d6de61fd31d805788e2f3ce0c1233a4ddc945eff107df08c5086a48e77b784f8",
+          "role": "original Native OUTPUTLOG",
+          "source": "archived_graphics232_observed_historical"
+        }
+      },
+      "line": 9,
+      "code": "E_ARGUMENT",
+      "native_diagnostic": "GLOAD関数:GraphicsIDに負の値(-1)が指定されました"
+    },
+    "GRAPHICS232_gload-method-direct-missing": {
+      "files": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gload-method-direct-missing/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "681d303a1b32033fc2ad33738f9266d0013615737305261d297d7c61b6b9a5cf",
+          "role": "exact ERB fixture",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "emuera.config": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gload-method-direct-missing/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "native.log": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gload-method-direct-missing/outputs/Emuera/native-01/emuera.log",
+          "sha256": "a50a4867c4af2068dfdec04148961930814f2ab0be33e6d684beabfd6809d0e2",
+          "role": "original Native OUTPUTLOG",
+          "source": "archived_graphics232_observed_historical"
+        }
+      },
+      "line": 9,
+      "code": "E_UNSUPPORTED",
+      "native_diagnostic": null
+    },
+    "GRAPHICS232_gload-method-invalid-id": {
+      "files": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gload-method-invalid-id/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "7753499e29f55f5254e670e722f134ffa9b35503715cc168637edd3c13ff0750",
+          "role": "exact ERB fixture",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "emuera.config": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gload-method-invalid-id/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "native.log": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gload-method-invalid-id/outputs/Emuera/native-01/emuera.log",
+          "sha256": "72cc427f251ee95bc043831a6c6caa872de83b37929dbbcef521acfb88efacb3",
+          "role": "original Native OUTPUTLOG",
+          "source": "archived_graphics232_observed_historical"
+        }
+      },
+      "line": 9,
+      "code": "E_ARGUMENT",
+      "native_diagnostic": "GLOAD関数:GraphicsIDに負の値(-1)が指定されました"
+    }
+  }
+}

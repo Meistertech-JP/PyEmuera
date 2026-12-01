@@ -1,0 +1,611 @@
+{
+  "format_version": 1,
+  "purpose": "Compare saved range and character-match observations with source and pyz runs of the original fixtures.",
+  "case_ids": [
+    "IRCCASE02",
+    "INRANGEARRAYBASE01",
+    "ARRAYRANGEINVOKE_INRANGEARRAYEXPR",
+    "ARRAYRANGEINVOKE_INRANGEARRAYCMD",
+    "CHARARRAYINVOKE_INRANGECARRAYEXPR",
+    "CHARARRAYINVOKE_INRANGECARRAYCMD",
+    "CHARARRAYINVOKE_CMATCHEXPR",
+    "CHARARRAYINVOKE_CMATCHCMD"
+  ],
+  "source_evidence": {
+    "frozen_readonly_copy": {
+      "path": "../work/integrated31-survey/frozen-readonly-recovery/frozen.7z",
+      "sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+      "used_members": [
+        "command-coverage-20261111/evidence/array-range-invocation-20261113-160/",
+        "command-coverage-20261111/evidence/chara-array-invocation-20261113-161/",
+        "command-coverage-20261111/evidence/INRANGECARRAY-independent-20261112/",
+        "command-coverage-20261111/evidence/inrange-array-boundary-parent-review-20261116/"
+      ]
+    },
+    "irccase02_runner_record": {
+      "path": "../3.1.0-runner-verify/irccase02-c92a27a-01/before-after.json",
+      "sha256": "98749481a9d54908560899004ad7187de733afc873a8719755754cf460134b27",
+      "input_sha256": "069a9b76d62574935e999eed7acc77eaa47be61e3698a5bb1cad6e7b09c46ab5",
+      "native_readback_sha256": "4aee0ecd1aa9d7999b3e0915fddc2d5a7c41f7f25e49d43fe82fca9f5711ff09",
+      "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+      "native_observed": [
+        "CHARANUM=3",
+        "VALUES=5,2,8",
+        "EXPLICIT=1",
+        "DEFAULT=1",
+        "DONE"
+      ]
+    },
+    "array_range_3_0_to_3_1_screened_reference": {
+      "path": "../3.1.0-runner-verify/array-range-3.0-to-3.1-01/paired.json",
+      "sha256": "d2752456fa9214ccc2f352cde064ec3dacfa46b3a16a8d51483042ff3956aefe",
+      "case_count": 24,
+      "sample_case_ids": [
+        "SUMARREMPTY",
+        "SUMARRREVERSE",
+        "MAXARREMPTY",
+        "MAXARRREVERSE",
+        "MINARREMPTY",
+        "MINARRREVERSE",
+        "SUMCARREMPTY",
+        "SUMCARRREVERSE"
+      ],
+      "requested_case_id_hits": 0,
+      "disposition": "Screened but excluded as direct input evidence because it contains 24 SUM/MAX/MIN array cases and none of the six registered INRANGEARRAY/INRANGECARRAY case IDs."
+    },
+    "native_executable_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964"
+  },
+  "assets": {
+    "emuera_config": {
+      "object": "objects/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "size": 2164,
+      "source": "../3.0.0/evidence/phase2-scalar-functions-20261112-07/runs/py/INRANGEARRAYBASE01/emuera.config",
+      "role": "shared game configuration"
+    },
+    "inrangearraybase01_erb": {
+      "object": "objects/e2136edfd805082b7a4107a8136a3b2eb2562576a824666e309f5119028de4f8",
+      "sha256": "e2136edfd805082b7a4107a8136a3b2eb2562576a824666e309f5119028de4f8",
+      "size": 212,
+      "source": "../3.0.0/evidence/phase2-scalar-functions-20261112-07/fixtures/INRANGEARRAYBASE01/ERB/INRANGEARRAYBASE01.ERB",
+      "role": "original INRANGEARRAYBASE01 ERB input"
+    },
+    "inrangearraybase01_native_log": {
+      "object": "objects/fba1b8c1772bedcd3d1540d2eb449684398b7b03569f879e1fc29ddb1f07350f",
+      "sha256": "fba1b8c1772bedcd3d1540d2eb449684398b7b03569f879e1fc29ddb1f07350f",
+      "size": 98,
+      "source": "../3.0.0/evidence/phase2-scalar-functions-20261112-07/results/INRANGEARRAYBASE01/native/emuera.log",
+      "role": "saved Emuera v24 output log"
+    },
+    "inrangearraybase01_py30_log": {
+      "object": "objects/bb90fde4a5a902e0e7e8f345ca694cb45e2b4f476d6ecdcd3726a7dbfa796c18",
+      "sha256": "bb90fde4a5a902e0e7e8f345ca694cb45e2b4f476d6ecdcd3726a7dbfa796c18",
+      "size": 98,
+      "source": "../3.0.0/evidence/phase2-scalar-functions-20261112-07/runs/py/INRANGEARRAYBASE01/.pyemuera/logs/emuera.log",
+      "role": "historical PyEmuera 3.0 output log"
+    },
+    "irccase02_erb": {
+      "object": "objects/069a9b76d62574935e999eed7acc77eaa47be61e3698a5bb1cad6e7b09c46ab5",
+      "sha256": "069a9b76d62574935e999eed7acc77eaa47be61e3698a5bb1cad6e7b09c46ab5",
+      "size": 293,
+      "source": "../3.1.0-runner-verify/irccase02-c92a27a-01/public/ERB/IRCCASE02.ERB",
+      "role": "original IRCCASE02 ERB input"
+    },
+    "irccase02_native_readback_png": {
+      "object": "objects/4aee0ecd1aa9d7999b3e0915fddc2d5a7c41f7f25e49d43fe82fca9f5711ff09",
+      "sha256": "4aee0ecd1aa9d7999b3e0915fddc2d5a7c41f7f25e49d43fe82fca9f5711ff09",
+      "size": 1589,
+      "source": "../3.1.0-runner-verify/irccase02-c92a27a-01/native-readback-02.png",
+      "role": "native screen readback showing all five observed lines"
+    },
+    "irccase02_before_after_json": {
+      "object": "objects/98749481a9d54908560899004ad7187de733afc873a8719755754cf460134b27",
+      "sha256": "98749481a9d54908560899004ad7187de733afc873a8719755754cf460134b27",
+      "size": 1965,
+      "source": "../3.1.0-runner-verify/irccase02-c92a27a-01/before-after.json",
+      "role": "pinned native and historical before/after record"
+    },
+    "irccase02_py30_stdout": {
+      "object": "objects/d32691d02e79752375b0b81797773bde555036c079651227a6518629d00fd99a",
+      "sha256": "d32691d02e79752375b0b81797773bde555036c079651227a6518629d00fd99a",
+      "size": 71,
+      "source": "frozen.7z!/command-coverage-20261111/evidence/INRANGECARRAY-independent-20261112/python-run/stdout02.bin",
+      "role": "historical PyEmuera 3.0 output"
+    },
+    "array_invocation_erb": {
+      "object": "objects/f4621b5ddd44a7f559b34e71dfd3a65e2d9cd7dfdfa6a2102135f0444fbcae9d",
+      "sha256": "f4621b5ddd44a7f559b34e71dfd3a65e2d9cd7dfdfa6a2102135f0444fbcae9d",
+      "size": 8321,
+      "source": "frozen.7z!/command-coverage-20261111/evidence/array-range-invocation-20261113-160/native-01/ERB/SEARCHBOUND01.ERB",
+      "role": "original numeric array invocation ERB input"
+    },
+    "array_invocation_native_log": {
+      "object": "objects/16a6763e03fb11cc1e5f5e47dccd4d3e9aa4a8a1523e671a1067d5dc1985c582",
+      "sha256": "16a6763e03fb11cc1e5f5e47dccd4d3e9aa4a8a1523e671a1067d5dc1985c582",
+      "size": 2170,
+      "source": "frozen.7z!/command-coverage-20261111/evidence/array-range-invocation-20261113-160/native-01/emuera.log",
+      "role": "saved Emuera v24 output log, repeated identically in native-02"
+    },
+    "array_invocation_py30_log": {
+      "object": "objects/4cfc93e07260549d02ac608b49fff6fff62b5fcb60ea42d270bec1adcd0e1a50",
+      "sha256": "4cfc93e07260549d02ac608b49fff6fff62b5fcb60ea42d270bec1adcd0e1a50",
+      "size": 2170,
+      "source": "frozen.7z!/command-coverage-20261111/evidence/array-range-invocation-20261113-160/py/.pyemuera/logs/emuera.log",
+      "role": "historical PyEmuera 3.0 output log"
+    },
+    "chara_invocation_erb": {
+      "object": "objects/45d5f394dbd3c6573df4698376afc4d3d4d605befda6501a29861c869e8118c7",
+      "sha256": "45d5f394dbd3c6573df4698376afc4d3d4d605befda6501a29861c869e8118c7",
+      "size": 14356,
+      "source": "frozen.7z!/command-coverage-20261111/evidence/chara-array-invocation-20261113-161/native-01/ERB/SEARCHBOUND01.ERB",
+      "role": "original character-array invocation ERB input"
+    },
+    "chara_invocation_native_log": {
+      "object": "objects/760fad7594a4bf0d8e4b44b40c4ab211a50c7b5415716d154c1db308acf9cfdf",
+      "sha256": "760fad7594a4bf0d8e4b44b40c4ab211a50c7b5415716d154c1db308acf9cfdf",
+      "size": 3816,
+      "source": "frozen.7z!/command-coverage-20261111/evidence/chara-array-invocation-20261113-161/native-01/emuera.log",
+      "role": "saved Emuera v24 output log, repeated identically in native-02"
+    },
+    "chara_invocation_py30_log": {
+      "object": "objects/8fbfcad20b006225f9fc55372a823c7bf533b28a15459838410ef2235772f84a",
+      "sha256": "8fbfcad20b006225f9fc55372a823c7bf533b28a15459838410ef2235772f84a",
+      "size": 3816,
+      "source": "frozen.7z!/command-coverage-20261111/evidence/chara-array-invocation-20261113-161/py/.pyemuera/logs/emuera.log",
+      "role": "historical PyEmuera 3.0 output log"
+    }
+  },
+  "run_groups": {
+    "inrangearray_base": {
+      "input_files": {
+        "ERB/INRANGEARRAYBASE01.ERB": "inrangearraybase01_erb",
+        "emuera.config": "emuera_config"
+      },
+      "create_empty_directories": [
+        "CSV"
+      ],
+      "native": {
+        "asset": "inrangearraybase01_native_log",
+        "encoding": "utf-16",
+        "prefixes": [
+          "RESULT=",
+          "VALUES="
+        ],
+        "exact": [
+          "DONE"
+        ],
+        "repetitions": 1
+      }
+    },
+    "irccase02": {
+      "input_files": {
+        "ERB/IRCCASE02.ERB": "irccase02_erb",
+        "emuera.config": "emuera_config"
+      },
+      "create_empty_directories": [
+        "CSV"
+      ],
+      "native": {
+        "readback_asset": "irccase02_native_readback_png",
+        "lines": [
+          "CHARANUM=3",
+          "VALUES=5,2,8",
+          "EXPLICIT=1",
+          "DEFAULT=1",
+          "DONE"
+        ],
+        "repetitions": 1,
+        "select": {
+          "prefixes": [
+            "CHARANUM=",
+            "VALUES=",
+            "EXPLICIT=",
+            "DEFAULT="
+          ],
+          "exact": [
+            "DONE"
+          ]
+        }
+      }
+    },
+    "array_invocation": {
+      "input_files": {
+        "ERB/SEARCHBOUND01.ERB": "array_invocation_erb",
+        "emuera.config": "emuera_config"
+      },
+      "create_empty_directories": [
+        "CSV"
+      ],
+      "native": {
+        "asset": "array_invocation_native_log",
+        "encoding": "utf-16",
+        "prefixes": [
+          "ARRAY0 ",
+          "ARRAY1 ",
+          "ARRAY2 ",
+          "ARRAY3 ",
+          "ARRAY4 ",
+          "ARRAY5 ",
+          "ARRAY6 ",
+          "ARRAY7 ",
+          "ARRAY8 ",
+          "ARRAY9 ",
+          "ARRAY10 ",
+          "ARRAY11 ",
+          "ARRAY12 ",
+          "ARRAY13 ",
+          "ARRAY14 ",
+          "ARRAY15 "
+        ],
+        "exact": [
+          "DONE"
+        ],
+        "repetitions": 2,
+        "repeated_log_sha256": [
+          "16a6763e03fb11cc1e5f5e47dccd4d3e9aa4a8a1523e671a1067d5dc1985c582",
+          "16a6763e03fb11cc1e5f5e47dccd4d3e9aa4a8a1523e671a1067d5dc1985c582"
+        ]
+      }
+    },
+    "chara_invocation": {
+      "input_files": {
+        "ERB/SEARCHBOUND01.ERB": "chara_invocation_erb",
+        "emuera.config": "emuera_config"
+      },
+      "create_empty_directories": [
+        "CSV"
+      ],
+      "native": {
+        "asset": "chara_invocation_native_log",
+        "encoding": "utf-16",
+        "prefixes": [
+          "CHARS=",
+          "CHARARRAY0 ",
+          "CHARARRAY1 ",
+          "CHARARRAY2 ",
+          "CHARARRAY3 ",
+          "CHARARRAY4 ",
+          "CHARARRAY5 ",
+          "CHARARRAY6 ",
+          "CHARARRAY7 ",
+          "CHARARRAY8 ",
+          "CHARARRAY9 ",
+          "CHARARRAY10 ",
+          "CHARARRAY11 ",
+          "CHARARRAY12 ",
+          "CHARARRAY13 ",
+          "CHARARRAY14 ",
+          "CHARARRAY15 ",
+          "CHARARRAY16 ",
+          "CHARARRAY17 ",
+          "CHARARRAY18 ",
+          "CHARARRAY19 ",
+          "CHARARRAY20 ",
+          "CHARARRAY21 ",
+          "CHARARRAY22 ",
+          "CHARARRAY23 "
+        ],
+        "exact": [
+          "DONE"
+        ],
+        "repetitions": 2,
+        "repeated_log_sha256": [
+          "760fad7594a4bf0d8e4b44b40c4ab211a50c7b5415716d154c1db308acf9cfdf",
+          "760fad7594a4bf0d8e4b44b40c4ab211a50c7b5415716d154c1db308acf9cfdf"
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "INRANGEARRAYBASE01",
+      "target": "INRANGEARRAY",
+      "invocation_kind": "expression_function",
+      "run_group": "inrangearray_base",
+      "select": {
+        "prefixes": [
+          "RESULT=",
+          "VALUES="
+        ],
+        "exact": [
+          "DONE"
+        ]
+      },
+      "historical_pyemuera_3_0": {
+        "asset": "inrangearraybase01_py30_log",
+        "encoding": "utf-16",
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "different_line_count": 1,
+        "value_mismatches": [
+          {
+            "marker": "RESULT",
+            "native": 3,
+            "pyemuera_3_0": 4
+          }
+        ],
+        "scope": "LOCAL=[2,5,8,9], INRANGEARRAY(LOCAL,2,9,0,4), then DONE."
+      },
+      "current_scope": "One numeric LOCAL array, one interval, selected result/state and continuation only."
+    },
+    {
+      "case_id": "IRCCASE02",
+      "target": "INRANGECARRAY",
+      "invocation_kind": "expression_function",
+      "run_group": "irccase02",
+      "select": {
+        "prefixes": [
+          "CHARANUM=",
+          "VALUES=",
+          "EXPLICIT=",
+          "DEFAULT="
+        ],
+        "exact": [
+          "DONE"
+        ]
+      },
+      "historical_pyemuera_3_0": {
+        "asset": "irccase02_py30_stdout",
+        "encoding": "utf-8",
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "different_line_count": 2,
+        "value_mismatches": [
+          {
+            "marker": "EXPLICIT",
+            "native": 1,
+            "pyemuera_3_0": 2
+          },
+          {
+            "marker": "DEFAULT",
+            "native": 1,
+            "pyemuera_3_0": 2
+          }
+        ],
+        "scope": "Three ADDVOIDCHARA-created characters; CFLAG values 5,2,8; explicit [0,3) and default range."
+      },
+      "current_scope": "The native expected lines are transcribed from the pinned runner readback image and before-after record. No character CSV is involved."
+    },
+    {
+      "case_id": "ARRAYRANGEINVOKE_INRANGEARRAYEXPR",
+      "target": "INRANGEARRAY",
+      "invocation_kind": "expression_function",
+      "run_group": "array_invocation",
+      "select": {
+        "prefixes": [
+          "ARRAY0 ",
+          "ARRAY2 ",
+          "ARRAY4 ",
+          "ARRAY6 ",
+          "ARRAY8 ",
+          "ARRAY10 ",
+          "ARRAY12 ",
+          "ARRAY14 "
+        ],
+        "exact": []
+      },
+      "historical_pyemuera_3_0": {
+        "asset": "array_invocation_py30_log",
+        "encoding": "utf-16",
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "different_line_count": 8,
+        "value_mismatches": [
+          {
+            "marker": "ARRAY0",
+            "native": 3,
+            "pyemuera_3_0": 6
+          },
+          {
+            "marker": "ARRAY4",
+            "native": 0,
+            "pyemuera_3_0": 3
+          }
+        ],
+        "helper_order": {
+          "native": "23451",
+          "pyemuera_3_0": "12345",
+          "all_selected_calls_differ": true
+        },
+        "scope": "Even-numbered expression markers ARRAY0 through ARRAY14 only."
+      },
+      "current_scope": "Eight expression-form calls from the shared original SEARCHBOUND01.ERB input; selected return, helper order/count, array state, and DONE are covered by the run group."
+    },
+    {
+      "case_id": "ARRAYRANGEINVOKE_INRANGEARRAYCMD",
+      "target": "INRANGEARRAY",
+      "invocation_kind": "method_as_command",
+      "run_group": "array_invocation",
+      "select": {
+        "prefixes": [
+          "ARRAY1 ",
+          "ARRAY3 ",
+          "ARRAY5 ",
+          "ARRAY7 ",
+          "ARRAY9 ",
+          "ARRAY11 ",
+          "ARRAY13 ",
+          "ARRAY15 "
+        ],
+        "exact": []
+      },
+      "historical_pyemuera_3_0": {
+        "asset": "array_invocation_py30_log",
+        "encoding": "utf-16",
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "different_line_count": 8,
+        "value_mismatches": [
+          {
+            "marker": "ARRAY1",
+            "native": 3,
+            "pyemuera_3_0": 6
+          },
+          {
+            "marker": "ARRAY5",
+            "native": 0,
+            "pyemuera_3_0": 3
+          }
+        ],
+        "helper_order": {
+          "native": "23451",
+          "pyemuera_3_0": "12345",
+          "all_selected_calls_differ": true
+        },
+        "scope": "Odd-numbered command-form markers ARRAY1 through ARRAY15 only."
+      },
+      "current_scope": "Eight method-as-command calls from the shared original SEARCHBOUND01.ERB input; selected return, helper order/count, array state, and DONE are covered by the run group."
+    },
+    {
+      "case_id": "CHARARRAYINVOKE_INRANGECARRAYEXPR",
+      "target": "INRANGECARRAY",
+      "invocation_kind": "expression_function",
+      "run_group": "chara_invocation",
+      "select": {
+        "prefixes": [
+          "CHARARRAY10 ",
+          "CHARARRAY12 ",
+          "CHARARRAY14 ",
+          "CHARARRAY16 ",
+          "CHARARRAY18 ",
+          "CHARARRAY20 ",
+          "CHARARRAY22 "
+        ],
+        "exact": []
+      },
+      "historical_pyemuera_3_0": {
+        "asset": "chara_invocation_py30_log",
+        "encoding": "utf-16",
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "different_line_count": 7,
+        "value_mismatches": [
+          {
+            "marker": "CHARARRAY10",
+            "native": 3,
+            "pyemuera_3_0": 6
+          },
+          {
+            "marker": "CHARARRAY14",
+            "native": 0,
+            "pyemuera_3_0": 3
+          }
+        ],
+        "helper_order": {
+          "native": "23451",
+          "pyemuera_3_0": "12345",
+          "all_selected_calls_differ": true
+        },
+        "scope": "Even-numbered INRANGECARRAY expression markers CHARARRAY10 through CHARARRAY22. Earlier CMATCH markers are input controls, not included in this case."
+      },
+      "current_scope": "Seven expression-form character-array calls from the shared original SEARCHBOUND01.ERB input; the readback includes six character values and continuation."
+    },
+    {
+      "case_id": "CHARARRAYINVOKE_INRANGECARRAYCMD",
+      "target": "INRANGECARRAY",
+      "invocation_kind": "method_as_command",
+      "run_group": "chara_invocation",
+      "select": {
+        "prefixes": [
+          "CHARARRAY11 ",
+          "CHARARRAY13 ",
+          "CHARARRAY15 ",
+          "CHARARRAY17 ",
+          "CHARARRAY19 ",
+          "CHARARRAY21 ",
+          "CHARARRAY23 "
+        ],
+        "exact": []
+      },
+      "historical_pyemuera_3_0": {
+        "asset": "chara_invocation_py30_log",
+        "encoding": "utf-16",
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "different_line_count": 7,
+        "value_mismatches": [
+          {
+            "marker": "CHARARRAY11",
+            "native": 3,
+            "pyemuera_3_0": 6
+          },
+          {
+            "marker": "CHARARRAY15",
+            "native": 0,
+            "pyemuera_3_0": 3
+          }
+        ],
+        "helper_order": {
+          "native": "23451",
+          "pyemuera_3_0": "12345",
+          "all_selected_calls_differ": true
+        },
+        "scope": "Odd-numbered INRANGECARRAY command markers CHARARRAY11 through CHARARRAY23. Earlier CMATCH markers are input controls, not included in this case."
+      },
+      "current_scope": "Seven method-as-command character-array calls from the shared original SEARCHBOUND01.ERB input; the readback includes six character values and continuation."
+    },
+    {
+      "case_id": "CHARARRAYINVOKE_CMATCHEXPR",
+      "target": "CMATCH",
+      "invocation_kind": "expression_function",
+      "run_group": "chara_invocation",
+      "select": {
+        "prefixes": [
+          "CHARARRAY0 ",
+          "CHARARRAY2 ",
+          "CHARARRAY4 ",
+          "CHARARRAY6 ",
+          "CHARARRAY8 "
+        ],
+        "exact": []
+      },
+      "historical_pyemuera_3_0": {
+        "asset": "chara_invocation_py30_log",
+        "encoding": "utf-16",
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "different_line_count": 5,
+        "value_mismatches": [],
+        "helper_order": {
+          "native": "3412",
+          "pyemuera_3_0": "1234",
+          "all_selected_calls_differ": true
+        },
+        "scope": "Five CMATCH calls with RESULT, RESULTS, helper count and order, character count and six CFLAG values."
+      },
+      "current_scope": "Five CMATCH calls with RESULT, RESULTS, helper count and order, character count and six CFLAG values."
+    },
+    {
+      "case_id": "CHARARRAYINVOKE_CMATCHCMD",
+      "target": "CMATCH",
+      "invocation_kind": "method_as_command",
+      "run_group": "chara_invocation",
+      "select": {
+        "prefixes": [
+          "CHARARRAY1 ",
+          "CHARARRAY3 ",
+          "CHARARRAY5 ",
+          "CHARARRAY7 ",
+          "CHARARRAY9 "
+        ],
+        "exact": []
+      },
+      "historical_pyemuera_3_0": {
+        "asset": "chara_invocation_py30_log",
+        "encoding": "utf-16",
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+        "different_line_count": 5,
+        "value_mismatches": [],
+        "helper_order": {
+          "native": "3412",
+          "pyemuera_3_0": "1234",
+          "all_selected_calls_differ": true
+        },
+        "scope": "Five CMATCH calls with RESULT, RESULTS, helper count and order, character count and six CFLAG values."
+      },
+      "current_scope": "Five CMATCH calls with RESULT, RESULTS, helper count and order, character count and six CFLAG values."
+    }
+  ],
+  "authoring_probe": {
+    "repository_head": "5da8b6c4835e7d30f363417c85916d8ccd88316a",
+    "pyz_sha256": "faf90e3f9cd4f895c4afb64492afbb9bcd5f3f91849beee5c830b6a49cc1faa5",
+    "probe_modes": [
+      "source",
+      "pyz"
+    ],
+    "observed_current_result": "Both current 3.1.0 source and pyz matched saved native selected output for all six cases. This is bounded to these fixtures and markers."
+  }
+}

@@ -69,7 +69,7 @@ class CharacterDataVM(Harness):
     def test_chkchara_invalid_header(self):
         vm=self.make();vm.saves.atomic_write(d.paths(vm,'x')[0],b'not a dat');self.assertEqual(vm.eval('CHKCHARADATA("x")'),4)
     def test_append_user_charadata(self):
-        vm=self.script('ADDCHARA 0\nCUSTOM:0:1=77\nSAVECHARA "x","",0\nLOADCHARA "x"',csv=CHARA,headers='#DIM SAVEDATA CHARADATA CUSTOM,3');self.assertEqual(vm.get('CUSTOM:1:1'),77)
+        vm=self.script('ADDCHARA 0\nCUSTOM:0:1=77\nSAVECHARA "x","",0\nLOADCHARA "x"',csv=CHARA,headers='#DIM SAVEDATA CHARADATA CUSTOM,3',config='セーブデータをバイナリ形式で保存する:YES\n');self.assertEqual(vm.get('CUSTOM:1:1'),77)
     def test_save_atomic_failure_preserves_file(self):
         vm=self.script('ADDCHARA 0\nSAVECHARA "x","old",0',csv=CHARA);p=d.paths(vm,'x')[0];before=p.read_bytes()
         with patch('pyemuera.persistence.os.replace',side_effect=OSError('failure')),self.assertRaises(EraError) as error:vm.saves.atomic_write(p,b'new')

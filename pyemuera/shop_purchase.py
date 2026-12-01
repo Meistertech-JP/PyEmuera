@@ -35,6 +35,6 @@ def callback_keeps_input(console):
     """A temporary callback result retries input without SHOW_SHOP again."""
     if not console.temporary_line:
         return False
-    if not console.current.strip():
+    if not console._script_temporary_row and not console.current.strip():
         console.write('無効な値です', True)
     return True

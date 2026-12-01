@@ -85,10 +85,14 @@ class Console:
         self.log_lines = deque(maxlen=10000)
         self.log_current = ''
         self.temporary_line = False
+        self._script_temporary_row = False
         self.display_elements = []
         self.input_buffer = ''
         self.markup_current = []
         self.markup_lines = deque(maxlen=10000)
+        self._markup_line_groups = deque(maxlen=self.markup_lines.maxlen)
+        self._display_line_groups = deque(maxlen=self.lines.maxlen)
+        self._display_group = None
         self.button_context = None
         self.html_focus = 0xFFFF00
         self.line_count = 0
@@ -200,7 +204,7 @@ class Console:
         finally:
             self._writing_rule = old
 
-    def _append_markup(self, text, style):
+    def _append_markup(self, text, style, markup_element=None):
         """Record raw text/style before host emission, merging equal runs.
 
         The markup cache ignores historical background: the surface background
@@ -223,6 +227,11 @@ class Console:
             self._markup_style = mark
         mark = self._markup_style
         chunks = text.split('\n')
+        if markup_element is not None:
+            from dataclasses import replace
+
+            self.markup_current.append((chunks[0], replace(mark, element=markup_element)))
+            chunks[0] = ''
         for index, chunk in enumerate(chunks):
             if chunk:
                 if self.markup_current and self.markup_current[-1][1] == mark:
@@ -237,7 +246,22 @@ class Console:
                         self.ui.get('alignment', 'LEFT') if self.ui else 'LEFT',
                     )
                 )
+                self._markup_line_groups.append(self._display_group)
                 self.markup_current = []
+
+    def markup_display_lines(self, index):
+        """Read one logical HTML history line in physical display order."""
+        group = None
+        rows = []
+        for row, row_group in zip(reversed(self.markup_lines), reversed(self._markup_line_groups)):
+            if row_group is None or row_group is not group:
+                if rows:
+                    break
+                index -= 1
+                group = row_group
+            if index == -1:
+                rows.append(row)
+        return tuple(reversed(rows))
 
     def _emit_text(self, text, rendered, style, rule):
         """Update retained projection or emit to the selected host backend.
@@ -315,7 +339,7 @@ class Console:
     def _append_history(self, text, newline, log_text, rule, style):
         """Append logical history after emission; keep raw and log text distinct.
 
-        OUTPUTLOG blank rows use a space; display history may hold an empty row.
+        OUTPUTLOG may retain data such as CR beyond the display projection.
         Measure host size separately for each completed line, as before. This is
         not an input echo, redraw, or physical suffix-erasure operation.
         """
@@ -351,7 +375,10 @@ class Console:
                     // width,
                 )
             )
-            self.line_count += 1
+            group = self._display_group
+            if group is None or not self._display_line_groups or self._display_line_groups[-1] is not group:
+                self.line_count += 1
+            self._display_line_groups.append(group)
         self.current = pieces[-1]
         if '\n' in text:
             self._reset_shape_projection()
@@ -367,27 +394,36 @@ class Console:
         finally:
             self.skip_print = skipped
 
-    def print_buffer_text(self, text):
+    def print_buffer_text(self, text, *, button=False):
         """PrintStringBuffer.Append's UTF-16 cap; expression strings stay intact.
 
         Style changes move the builder into the parts list before starting a new
-        builder. Consequently the first append after a style change is not
-        truncated; subsequent appends observe total buffer length.
+        builder. The committed parts and active builder have separate limits.
         """
-        style = self.style_override or tuple(
-            (self.ui or {}).get(k) for k in ('color', 'bgcolor', 'style', 'font')
+        text = str(text)
+        if not text:
+            return ''
+        if button:
+            # AppendButton moves the active text and the label to the button
+            # list. That list does not participate in the Append text limit.
+            self._native_print_buffer = (0, 0, None)
+            return text
+        ui = self.ui or {}
+        color, _, bits = self.style_override or (
+            ui.get('color'), ui.get('bgcolor'), ui.get('style')
         )
+        style = (color, bits, ui.get('font'))
         state = getattr(self, '_native_print_buffer', (0, 0, None))
-        total, builder, previous = state
+        committed, builder, previous = state
         out = []
         marker = '※※※バッファーの文字数が2000字(全角1000字)を超えています。これ以降は表示できません※※※'
-        for index, part in enumerate(str(text).split('\n')):
+        for index, part in enumerate(text.split('\n')):
             if index:
                 out.append('\n')
-                total = builder = 0
+                committed = builder = 0
                 previous = None
             raw = part.encode('utf-16-le', errors='surrogatepass')
-            if total > 2000:
+            if committed > 2000:
                 continue
             if builder == 0 or previous == style:
                 if builder > 2000:
@@ -400,37 +436,53 @@ class Console:
                         + marker
                     )
             else:
+                committed += builder
                 builder = 0
             length = len(part.encode('utf-16-le', errors='surrogatepass')) // 2
-            total += length
             builder += length
             previous = style
             out.append(part)
-        self._native_print_buffer = (total, builder, previous)
+        self._native_print_buffer = (committed, builder, previous)
         return ''.join(out)
 
-    def write(self, text: str, newline=False, *, log_text=None):
+    def write(self, text: str, newline=False, *, log_text=None, markup_element=None):
         """Sanitize, prepare markup, emit/present, then commit logical history.
 
         skip_print exits before conversion. A temporary row is discarded before
         new text. Host failure preserves prior committed history and rejects
         later game-output retries; earlier markup/output effects remain visible.
-        REDRAW-suppressed output commits normally without a physical present.
+        OUTPUTLOG retains carriage return as string data while the host projection
+        still strips it as a terminal control. REDRAW-suppressed output commits
+        normally without a physical present.
         """
         rule = getattr(self, '_writing_rule', False)
         if self.skip_print:
             return
         self._check_output()
+        source_text = str(text)
+        carriage_return_text = None
+        if '\r' in source_text:
+            # CR is ERB string data and a terminal cursor control.
+            carriage_return_text = ''.join(
+                c for c in source_text
+                if c in '\n\t\r' or (ord(c) >= 32 and not 127 <= ord(c) < 160)
+            )
+            if log_text is None:
+                log_text = carriage_return_text
         # Remove terminal escape / OSC / C0 / C1 sequences from game text.
         text = ''.join(
             c
-            for c in str(text)
+            for c in source_text
             if c in '\n\t' or (ord(c) >= 32 and not 127 <= ord(c) < 160)
         )
-        if self.temporary_line:
+        if self.temporary_line and not self._script_temporary_row:
             self.discard_current()
             self.temporary_line = False
         if newline:
+            # Native force-flush materializes a space in an empty buffer.
+            # Embedded breaks (for example HTML <br>) are display separators.
+            if not (text or log_text or self.current or self.log_current or self.markup_current):
+                text = ' '
             text += '\n'
         # Replace a completed system temporary row before adding any new
         # markup, retained feed or physical presentation. History is later.
@@ -448,7 +500,10 @@ class Console:
             if self.ui is not None
             else None
         )
-        self._append_markup(text, style)
+        markup_text = text
+        if carriage_return_text is not None:
+            markup_text = carriage_return_text + ('\n' if newline else '')
+        self._append_markup(markup_text, style, markup_element)
         try:
             self._emit_text(text, rendered, style, rule)
         except (OSError, ValueError) as exc:
@@ -461,7 +516,10 @@ class Console:
         if text.endswith('\n'):
             self._native_print_buffer = (0, 0, None)
 
-    def _read_input_entry(self, deadline, one, any_key):
+    def write_display_element(self, text, tag):
+        self.write(text, log_text=tag, markup_element=tag)
+
+    def _read_input_entry(self, deadline, one, any_key, kind=None):
         """Acquire replay/key/timed/line input and translate only ordinary EOF.
 
         Reuse the caller's deadline on retries. A key/timed/prompt read releases
@@ -599,7 +657,7 @@ class Console:
         # Emuera returns from DoScript at a value/key wait and PrintFlush(false)
         # commits the pending PRINT buffer before an input value is echoed.
         # This is an input-boundary flush, not an ERB PRINTL after INPUT.
-        if (self.current or self.log_current) and not self.temporary_line:
+        if (self.current or self.log_current) and (not self.temporary_line or self._script_temporary_row):
             self.write('', True)
         self.flush(force=True)
         self.reset_style()
@@ -617,6 +675,11 @@ class Console:
             time.monotonic() + timeout_ms / 1000 if timeout_ms is not None else None
         )
         while True:
+            if getattr(self, "_api_wait", None):
+                self._api_wait(kind)
+            # Preserve the existing three-argument Host contract. The API
+            # adapter receives the kind through _api_wait above; passing a
+            # fourth positional argument would break old Host overrides.
             text, timed_out = self._read_input_entry(deadline, one, any_key)
             # Disposition belongs to this acquisition, not to a nested
             # validation/journal callback that can perform another input.
@@ -624,7 +687,7 @@ class Console:
             text, timed_out = self._validate_input_entry(
                 text, timed_out, kind, timeout_ms
             )
-            if self.temporary_line:
+            if self.temporary_line and not self._script_temporary_row:
                 self.discard_current()
                 self.temporary_line = False
             self.input_count += 1
@@ -633,6 +696,13 @@ class Console:
             self.last_timeout = timed_out
             if timed_out:
                 return default
+            # doInputToEmueraProgram uses the default only after the timer
+            # stops. Empty Enter submits an empty string or retries an integer.
+            if text == '' and deadline is not None and timeout_ms > 0:
+                if kind in ('timed_integer', 'timed_one_integer'):
+                    continue
+                if kind in ('timed_string', 'timed_one_string'):
+                    return ''
             if one and text:
                 from .input_commands import first_unit
 
@@ -656,7 +726,8 @@ class Console:
             except ValueError:
                 if self.inputs is not None:
                     raise EraError('Expected integer replay input.', code='E_INPUT')
-                self.write('整数を入力してください。', True)
+                if kind != 'timed_one_integer':
+                    self.write('整数を入力してください。', True)
 
     def input_system_integer(self):
         from .system_input import _Acceptance, LegacyInteger
@@ -723,6 +794,9 @@ class Console:
         return call.owner
 
     def _before_system_row_commit(self):
+        if self._script_temporary_row:
+            self._remove_completed_tail()
+            self._script_temporary_row = self.temporary_line = False
         owner = self.__dict__.get('_system_input_row')
         if owner is not None:
             if owner.temporary:
@@ -741,27 +815,39 @@ class Console:
                 or not self.lines or self.lines[-1] is not owner.row
                 or self.line_count != owner.count):
             raise Unsupported('System input row ownership no longer matches history')
+        self._remove_completed_tail()
+        self.__dict__.pop('_system_input_row', None)
+
+    def _remove_completed_tail(self):
+        """Remove a committed temporary row while retaining any pending prefix."""
         self._check_output()
         if self.batch_output:
             self._flush_host()
+        group = self._display_line_groups[-1]
+        count = 1
+        if group is not None:
+            count = 0
+            for row_group in reversed(self._display_line_groups):
+                if row_group is not group:
+                    break
+                count += 1
         if self._retained is not None:
             pending = list(self._retained.current)
             alignment = self._retained.alignment
             try:
-                self._retained.clear(1)
+                self._retained.clear(count)
             finally:
                 # RetainedFrame.clear also empties current. Preserve its
                 # pending styled spans while removing only the completed row.
                 self._retained.current = pending
                 self._retained.alignment = alignment
-        self.lines.pop()
-        for rows in (self.log_lines, self._rule_lines, self.markup_lines):
-            if rows:
-                rows.pop()
-        if self._screen_rows:
-            self._screen_rows.pop()
+        for _ in range(count):
+            self.lines.pop()
+            for rows in (self.log_lines, self._rule_lines, self.markup_lines,
+                         self._markup_line_groups, self._display_line_groups, self._screen_rows):
+                if rows:
+                    rows.pop()
         self.line_count -= 1
-        self.__dict__.pop('_system_input_row', None)
         # A retained backend repaints through its existing presentation path.
         # An inactive stream backend stays append-only, even on VT: host echo
         # and a pending prefix may already be physical. Never cursor-up/erase
@@ -785,22 +871,22 @@ class Console:
                 getattr(self, '_host_line_echo', False)) or self._frame is not None:
             self.write(text, True)
         else:
-            if echo_call is not None:
-                # Only system receipt echo gains these missing projection
-                # records; do not redesign ordinary ERB host echo here.
-                from .layout import project, terminal_width
-                import shutil
+            # Record terminal input for HTML readback and row accounting.
+            # The host has already displayed it, so emit no duplicate.
+            from .layout import project, terminal_width
+            import shutil
 
-                style = self.style_override or (
-                    (self.ui['color'], self.ui['bgcolor'], self.ui['style'])
-                    if self.ui else None)
-                self._append_markup(text + '\n', style)
-                measured = (project(text, self.ambiguous_width)
-                            if self.layout == 'terminal' else text)
-                width = max(1, shutil.get_terminal_size((self.columns, 24)).columns)
-                self._screen_rows.append(max(
-                    1, (terminal_width(measured, self.ambiguous_width) + width - 1) // width))
+            style = self.style_override or (
+                (self.ui['color'], self.ui['bgcolor'], self.ui['style'])
+                if self.ui else None)
+            self._append_markup(text + '\n', style)
+            measured = (project(text, self.ambiguous_width)
+                        if self.layout == 'terminal' else text)
+            width = max(1, shutil.get_terminal_size((self.columns, 24)).columns)
+            self._screen_rows.append(max(
+                1, (terminal_width(measured, self.ambiguous_width) + width - 1) // width))
             self.lines.append(text)
+            self._display_line_groups.append(None)
             self.log_lines.append(text)
             self._rule_lines.append(None)
             if self._retained is not None:
@@ -985,10 +1071,10 @@ class Console:
                 pass
         return None
 
-    def timed_wait(self, milliseconds, force=False):
+    def timed_wait(self, milliseconds, force=False, *, skippable=True):
         self.flush(force=True)
         self.wait_count += 1
-        if self.no_wait or self.skip_print:
+        if self.no_wait or (skippable and self.skip_print):
             return
         if force:
             time.sleep(milliseconds / 1000)
@@ -1092,35 +1178,46 @@ class Console:
             self._flush_host()
             self._last_style = None
 
-    def clear_lines(self, n):
+    def clear_lines(self, n, *, preserve_current=False):
         self._check_output()
         if self.batch_output:
             self._flush_host()
         if n <= 0:
             return
         self.__dict__.pop('_system_input_row', None)
-        count = min(n, len(self.lines))
+        count = logical = 0
+        group = None
+        for row_group in reversed(self._display_line_groups):
+            if row_group is None or row_group is not group:
+                if logical == n:
+                    break
+                logical += 1
+                group = row_group
+            count += 1
         physical = 0
         if self._retained is not None:
+            pending = self._retained.current
+            alignment = self._retained.alignment
             self._retained.clear(count)
+            if preserve_current:
+                self._retained.current = pending
+                self._retained.alignment = alignment
         for _ in range(count):
             self.lines.pop()
+            self._display_line_groups.pop()
             if self._rule_lines:
                 self._rule_lines.pop()
             if self.log_lines:
                 self.log_lines.pop()
             if self.markup_lines:
                 self.markup_lines.pop()
+                self._markup_line_groups.pop()
             physical += self._screen_rows.pop() if self._screen_rows else 1
-        self.line_count = max(0, self.line_count - count)
-        self._native_print_buffer = (0, 0, None)
-        self._reset_shape_projection()
-        self.current = ''
-        self.log_current = ''
-        self.markup_current = []
-        self.emitted_columns = 0
-        self._pending.clear()
-        self._row_has_output = False
+        self.line_count = max(0, self.line_count - logical)
+        if count and self._script_temporary_row:
+            self._script_temporary_row = self.temporary_line = False
+        if not preserve_current:
+            self.discard_current()
         if self._frame is not None:
             return
         if self.is_terminal() and self.vt_enabled:
@@ -1131,6 +1228,21 @@ class Console:
                 'rewrite',
                 'Redirected output is append-only; CLEARLINE updates VM history without emitting fake game text.',
             )
+
+    def print_temporary_line(self, text):
+        """REUSELASTLINE flushes a prefix before committing its temporary row."""
+        if not text:
+            return
+        if self.current or self.log_current:
+            self.write('', True)
+        previous = self._display_group
+        if '\n' in text:
+            self._display_group = object()
+        try:
+            self.write(text, True)
+        finally:
+            self._display_group = previous
+        self._script_temporary_row = self.temporary_line = True
 
     def reuse_line(self, text):
         self._check_output()

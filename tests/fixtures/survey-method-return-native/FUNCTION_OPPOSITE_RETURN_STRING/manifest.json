@@ -1,0 +1,70 @@
+{
+  "schema": "native-method-return-evidence-1",
+  "case_id": "FUNCTION_OPPOSITE_RETURN_STRING",
+  "condition": "FUNCTION_OPPOSITE_RETURN_STRING",
+  "source_bundle_sha256": "ade8812a96390991c1d5662fa13f6cf508c87c8027d76856ccde96e700481794",
+  "fixture_sha256": "7d35da5df1368f7fa4b18b5e015627c456a68f8923faa511c4f619c8d15bc769",
+  "native_executable_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "native_log_sha256": "63ab3e2a75f9961fcf5627cc8ecc2fde64544944ba248c4ba918b13b871a6671",
+  "native_repeated_logs_identical": true,
+  "native_observed_lines": [
+    "Now Loading...",
+    "BEFORE_F_OPPOSITE",
+    "RET=0",
+    "AFTER_F_OPPOSITE"
+  ],
+  "native_run_observations": [
+    {
+      "name": "native-01",
+      "process_exited_after_5s": false,
+      "cleanup_terminate_ok": true,
+      "synthetic_keyboard_events_sent": false
+    },
+    {
+      "name": "native-02",
+      "process_exited_after_5s": false,
+      "cleanup_terminate_ok": true,
+      "synthetic_keyboard_events_sent": false
+    }
+  ],
+  "public_pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+  "public_pyz_returncode": 1,
+  "public_pyz_stderr_lines": [
+    "ERB/SEARCHBOUND01.ERB:10: E_TYPE: RETURNF type mismatch",
+    "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3",
+    "  at @FINTBAD ERB/SEARCHBOUND01.ERB:10"
+  ],
+  "finding": "Native treats a string RETURNF from #FUNCTION as numeric 0 and continues; public PyEmuera raises E_TYPE at RETURNF line 10 and stops before AFTER.",
+  "files": [
+    {
+      "path": "CASE.json",
+      "bytes": 834,
+      "sha256": "ff4adc5751d59524a9b419549b85df3d96b0b95161005a29f5e7e45c80ea9489"
+    },
+    {
+      "path": "COMPARISON.json",
+      "bytes": 2981,
+      "sha256": "4d8b0cb39a737d28e98de658c3d58c7a53eb59cc2df3225f3374e3ce17fe34ef"
+    },
+    {
+      "path": "emuera.config",
+      "bytes": 2164,
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+    },
+    {
+      "path": "fixture.ERB",
+      "bytes": 156,
+      "sha256": "7d35da5df1368f7fa4b18b5e015627c456a68f8923faa511c4f619c8d15bc769"
+    },
+    {
+      "path": "native-01/emuera.log",
+      "bytes": 122,
+      "sha256": "63ab3e2a75f9961fcf5627cc8ecc2fde64544944ba248c4ba918b13b871a6671"
+    },
+    {
+      "path": "native-02/emuera.log",
+      "bytes": 122,
+      "sha256": "63ab3e2a75f9961fcf5627cc8ecc2fde64544944ba248c4ba918b13b871a6671"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {
+      "case_id": "SQRTNEGFAULT01",
+      "fixture": "MAIN.ERB",
+      "fixture_sha256": "752b6c0d74ba600a6e9172663448b96c501c5480f9f916516a799f7f594a7188",
+      "native_log_sha256": "e6e28481a4587ca1ff6a410c7cc8b1ee41c5d058ce22802591fe1d4348c037b4",
+      "native_message": "SQRT関数の引数に負の値が指定されました",
+      "historical_py_stderr_sha256": "14f72039b70fdb733497cff05e68e2336dd736de41d468751f13fb04d0cba290",
+      "native_source": "Creator.Method.cs:1078-1081",
+      "stop_line": 6,
+      "helper_evaluations": 1,
+      "limits": [
+        "only SQRT(-1) via one helper",
+        "Native natural exit and process exit code unobserved",
+        "no other arity/types/domain or post-error state equality claimed"
+      ]
+    }
+  ]
+}

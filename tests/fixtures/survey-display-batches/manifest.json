@@ -1,0 +1,1562 @@
+{
+  "source": {
+    "survey_sha256": "1e727f0ba41798dfa7cfdb494bc94aef5f5240a399ccc34e77ea687c68f63d76",
+    "member": "evidence/display-data-html-batches-historical/index.json",
+    "sha256": "13869fecbd4b1768c12c7b626e61b2d0000ac72a54213ca1c5712f14cbea8dd3"
+  },
+  "batches": {
+    "display-state-expressions-20261113-179": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "sha256": "9faefa0df7ec9718c475ee7107bdccc4af57857f452f609dda686026dd7e6754",
+          "source_member": "evidence/display-data-html-batches-historical/display-state-expressions-20261113-179/ERB/SEARCHBOUND01.ERB"
+        },
+        "emuera.config": {
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "source_member": "evidence/display-data-html-batches-historical/display-state-expressions-20261113-179/emuera.config"
+        }
+      },
+      "native_log_sha256": "96b211c6f4df2811efd0efa1f4a62138cf865d96a7ba4e77597c53cb6c13d43f",
+      "source_logs": {
+        "native-01": {
+          "path": "evidence/display-data-html-batches-historical/display-state-expressions-20261113-179/native-01/emuera.log",
+          "sha256": "96b211c6f4df2811efd0efa1f4a62138cf865d96a7ba4e77597c53cb6c13d43f"
+        },
+        "native-02": {
+          "path": "evidence/display-data-html-batches-historical/display-state-expressions-20261113-179/native-02/emuera.log",
+          "sha256": "96b211c6f4df2811efd0efa1f4a62138cf865d96a7ba4e77597c53cb6c13d43f"
+        },
+        "py300": {
+          "path": "evidence/display-data-html-batches-historical/display-state-expressions-20261113-179/py/emuera.log",
+          "sha256": "96b211c6f4df2811efd0efa1f4a62138cf865d96a7ba4e77597c53cb6c13d43f"
+        }
+      }
+    },
+    "printdata-variants-20261113-170": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "sha256": "5d900e049165837943352912bffa16ffa5d953679348243cbae808696ac225b0",
+          "source_member": "evidence/display-data-html-batches-historical/printdata-variants-20261113-170/ERB/SEARCHBOUND01.ERB"
+        },
+        "emuera.config": {
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "source_member": "evidence/display-data-html-batches-historical/printdata-variants-20261113-170/emuera.config"
+        }
+      },
+      "native_log_sha256": "46b7248c96185f0242397691f2d045a4509a482473cfe6b43c543bc0d2493dd9",
+      "source_logs": {
+        "native-01": {
+          "path": "evidence/display-data-html-batches-historical/printdata-variants-20261113-170/native-01/emuera.log",
+          "sha256": "46b7248c96185f0242397691f2d045a4509a482473cfe6b43c543bc0d2493dd9"
+        },
+        "native-02": {
+          "path": "evidence/display-data-html-batches-historical/printdata-variants-20261113-170/native-02/emuera.log",
+          "sha256": "46b7248c96185f0242397691f2d045a4509a482473cfe6b43c543bc0d2493dd9"
+        },
+        "py300": {
+          "path": "evidence/display-data-html-batches-historical/printdata-variants-20261113-170/py/emuera.log",
+          "sha256": "46b7248c96185f0242397691f2d045a4509a482473cfe6b43c543bc0d2493dd9"
+        }
+      }
+    },
+    "html-string-processing-20261113-201": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "sha256": "47d9c11b8e72c2cf502a7ebb139063299eb30f88a0c11488e4ced433ad1b2b23",
+          "source_member": "evidence/display-data-html-batches-historical/html-string-processing-20261113-201/ERB/SEARCHBOUND01.ERB"
+        },
+        "emuera.config": {
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "source_member": "evidence/display-data-html-batches-historical/html-string-processing-20261113-201/emuera.config"
+        }
+      },
+      "native_log_sha256": "30d21c97eba0814ee24d98e7b442b5e40ad5d6bc3232993e83c9c2b58b7af0b8",
+      "source_logs": {
+        "native-01": {
+          "path": "evidence/display-data-html-batches-historical/html-string-processing-20261113-201/native-01/emuera.log",
+          "sha256": "30d21c97eba0814ee24d98e7b442b5e40ad5d6bc3232993e83c9c2b58b7af0b8"
+        },
+        "native-02": {
+          "path": "evidence/display-data-html-batches-historical/html-string-processing-20261113-201/native-02/emuera.log",
+          "sha256": "30d21c97eba0814ee24d98e7b442b5e40ad5d6bc3232993e83c9c2b58b7af0b8"
+        },
+        "py300": {
+          "path": "evidence/display-data-html-batches-historical/html-string-processing-20261113-201/public-01/emuera.log",
+          "sha256": "30d21c97eba0814ee24d98e7b442b5e40ad5d6bc3232993e83c9c2b58b7af0b8"
+        }
+      }
+    }
+  },
+  "cases": {
+    "DISPLAYEXPR179_GETCOLOR": {
+      "batch": "display-state-expressions-20261113-179",
+      "expected_lines": [
+        "STATE0 GETCOLOR=12632256",
+        "STATE10 GETCOLOR=16711680",
+        "STATE20 GETCOLOR=16711680",
+        "STATE30 GETCOLOR=16711680",
+        "STATE40 GETCOLOR=16711680",
+        "STATE50 GETCOLOR=16711680",
+        "STATE60 GETCOLOR=12632256",
+        "STATE70 GETCOLOR=12632256",
+        "STATE80 GETCOLOR=12632256",
+        "STATE90 GETCOLOR=12632256",
+        "STATE100 GETCOLOR=12632256",
+        "STATE110 GETCOLOR=12632256",
+        "STATE120 GETCOLOR=12632256"
+      ],
+      "source_pointer": "/cases/DISPLAYEXPR179_GETCOLOR"
+    },
+    "DISPLAYEXPR179_GETBGCOLOR": {
+      "batch": "display-state-expressions-20261113-179",
+      "expected_lines": [
+        "STATE1 GETBGCOLOR=0",
+        "STATE11 GETBGCOLOR=0",
+        "STATE21 GETBGCOLOR=255",
+        "STATE31 GETBGCOLOR=255",
+        "STATE41 GETBGCOLOR=255",
+        "STATE51 GETBGCOLOR=255",
+        "STATE61 GETBGCOLOR=255",
+        "STATE71 GETBGCOLOR=0",
+        "STATE81 GETBGCOLOR=0",
+        "STATE91 GETBGCOLOR=0",
+        "STATE101 GETBGCOLOR=0",
+        "STATE111 GETBGCOLOR=0",
+        "STATE121 GETBGCOLOR=0"
+      ],
+      "source_pointer": "/cases/DISPLAYEXPR179_GETBGCOLOR"
+    },
+    "DISPLAYEXPR179_GETDEFCOLOR": {
+      "batch": "display-state-expressions-20261113-179",
+      "expected_lines": [
+        "STATE2 GETDEFCOLOR=12632256",
+        "STATE12 GETDEFCOLOR=12632256",
+        "STATE22 GETDEFCOLOR=12632256",
+        "STATE32 GETDEFCOLOR=12632256",
+        "STATE42 GETDEFCOLOR=12632256",
+        "STATE52 GETDEFCOLOR=12632256",
+        "STATE62 GETDEFCOLOR=12632256",
+        "STATE72 GETDEFCOLOR=12632256",
+        "STATE82 GETDEFCOLOR=12632256",
+        "STATE92 GETDEFCOLOR=12632256",
+        "STATE102 GETDEFCOLOR=12632256",
+        "STATE112 GETDEFCOLOR=12632256",
+        "STATE122 GETDEFCOLOR=12632256"
+      ],
+      "source_pointer": "/cases/DISPLAYEXPR179_GETDEFCOLOR"
+    },
+    "DISPLAYEXPR179_GETDEFBGCOLOR": {
+      "batch": "display-state-expressions-20261113-179",
+      "expected_lines": [
+        "STATE3 GETDEFBGCOLOR=0",
+        "STATE13 GETDEFBGCOLOR=0",
+        "STATE23 GETDEFBGCOLOR=0",
+        "STATE33 GETDEFBGCOLOR=0",
+        "STATE43 GETDEFBGCOLOR=0",
+        "STATE53 GETDEFBGCOLOR=0",
+        "STATE63 GETDEFBGCOLOR=0",
+        "STATE73 GETDEFBGCOLOR=0",
+        "STATE83 GETDEFBGCOLOR=0",
+        "STATE93 GETDEFBGCOLOR=0",
+        "STATE103 GETDEFBGCOLOR=0",
+        "STATE113 GETDEFBGCOLOR=0",
+        "STATE123 GETDEFBGCOLOR=0"
+      ],
+      "source_pointer": "/cases/DISPLAYEXPR179_GETDEFBGCOLOR"
+    },
+    "DISPLAYEXPR179_GETFOCUSCOLOR": {
+      "batch": "display-state-expressions-20261113-179",
+      "expected_lines": [
+        "STATE4 GETFOCUSCOLOR=16776960",
+        "STATE14 GETFOCUSCOLOR=16776960",
+        "STATE24 GETFOCUSCOLOR=16776960",
+        "STATE34 GETFOCUSCOLOR=16776960",
+        "STATE44 GETFOCUSCOLOR=16776960",
+        "STATE54 GETFOCUSCOLOR=16776960",
+        "STATE64 GETFOCUSCOLOR=16776960",
+        "STATE74 GETFOCUSCOLOR=16776960",
+        "STATE84 GETFOCUSCOLOR=16776960",
+        "STATE94 GETFOCUSCOLOR=16776960",
+        "STATE104 GETFOCUSCOLOR=16776960",
+        "STATE114 GETFOCUSCOLOR=16776960",
+        "STATE124 GETFOCUSCOLOR=16776960"
+      ],
+      "source_pointer": "/cases/DISPLAYEXPR179_GETFOCUSCOLOR"
+    },
+    "DISPLAYEXPR179_GETSTYLE": {
+      "batch": "display-state-expressions-20261113-179",
+      "expected_lines": [
+        "STATE5 GETSTYLE=0",
+        "STATE15 GETSTYLE=0",
+        "STATE25 GETSTYLE=0",
+        "STATE35 GETSTYLE=1",
+        "STATE45 GETSTYLE=3",
+        "STATE55 GETSTYLE=0",
+        "STATE65 GETSTYLE=0",
+        "STATE75 GETSTYLE=0",
+        "STATE85 GETSTYLE=0",
+        "STATE95 GETSTYLE=0",
+        "STATE105 GETSTYLE=0",
+        "STATE115 GETSTYLE=0",
+        "STATE125 GETSTYLE=0"
+      ],
+      "source_pointer": "/cases/DISPLAYEXPR179_GETSTYLE"
+    },
+    "DISPLAYEXPR179_GETFONT": {
+      "batch": "display-state-expressions-20261113-179",
+      "expected_lines": [
+        "STATE6 GETFONT=[ＭＳ ゴシック]",
+        "STATE16 GETFONT=[ＭＳ ゴシック]",
+        "STATE26 GETFONT=[ＭＳ ゴシック]",
+        "STATE36 GETFONT=[ＭＳ ゴシック]",
+        "STATE46 GETFONT=[ＭＳ ゴシック]",
+        "STATE56 GETFONT=[ＭＳ ゴシック]",
+        "STATE66 GETFONT=[ＭＳ ゴシック]",
+        "STATE76 GETFONT=[ＭＳ ゴシック]",
+        "STATE86 GETFONT=[ＭＳ ゴシック]",
+        "STATE96 GETFONT=[ＭＳ ゴシック]",
+        "STATE106 GETFONT=[ＭＳ ゴシック]",
+        "STATE116 GETFONT=[ＭＳ ゴシック]",
+        "STATE126 GETFONT=[ＭＳ ゴシック]"
+      ],
+      "source_pointer": "/cases/DISPLAYEXPR179_GETFONT"
+    },
+    "DISPLAYEXPR179_CURRENTALIGN": {
+      "batch": "display-state-expressions-20261113-179",
+      "expected_lines": [
+        "STATE7 CURRENTALIGN=[LEFT]",
+        "STATE17 CURRENTALIGN=[LEFT]",
+        "STATE27 CURRENTALIGN=[LEFT]",
+        "STATE37 CURRENTALIGN=[LEFT]",
+        "STATE47 CURRENTALIGN=[LEFT]",
+        "STATE57 CURRENTALIGN=[LEFT]",
+        "STATE67 CURRENTALIGN=[LEFT]",
+        "STATE77 CURRENTALIGN=[LEFT]",
+        "STATE87 CURRENTALIGN=[LEFT]",
+        "STATE97 CURRENTALIGN=[RIGHT]",
+        "STATE107 CURRENTALIGN=[LEFT]",
+        "STATE117 CURRENTALIGN=[LEFT]",
+        "STATE127 CURRENTALIGN=[LEFT]"
+      ],
+      "source_pointer": "/cases/DISPLAYEXPR179_CURRENTALIGN"
+    },
+    "DISPLAYEXPR179_CURRENTREDRAW": {
+      "batch": "display-state-expressions-20261113-179",
+      "expected_lines": [
+        "STATE8 CURRENTREDRAW=1",
+        "STATE18 CURRENTREDRAW=1",
+        "STATE28 CURRENTREDRAW=1",
+        "STATE38 CURRENTREDRAW=1",
+        "STATE48 CURRENTREDRAW=1",
+        "STATE58 CURRENTREDRAW=1",
+        "STATE68 CURRENTREDRAW=1",
+        "STATE78 CURRENTREDRAW=1",
+        "STATE88 CURRENTREDRAW=1",
+        "STATE98 CURRENTREDRAW=1",
+        "STATE108 CURRENTREDRAW=1",
+        "STATE118 CURRENTREDRAW=0",
+        "STATE128 CURRENTREDRAW=1"
+      ],
+      "source_pointer": "/cases/DISPLAYEXPR179_CURRENTREDRAW"
+    },
+    "DISPLAYEXPR179_LINEISEMPTY": {
+      "batch": "display-state-expressions-20261113-179",
+      "expected_lines": [
+        "STATE9 LINEISEMPTY=1",
+        "STATE19 LINEISEMPTY=1",
+        "STATE29 LINEISEMPTY=1",
+        "STATE39 LINEISEMPTY=1",
+        "STATE49 LINEISEMPTY=1",
+        "STATE59 LINEISEMPTY=1",
+        "STATE69 LINEISEMPTY=1",
+        "STATE79 LINEISEMPTY=1",
+        "STATE89 LINEISEMPTY=1",
+        "STATE99 LINEISEMPTY=1",
+        "STATE109 LINEISEMPTY=1",
+        "STATE119 LINEISEMPTY=1",
+        "STATE129 LINEISEMPTY=1"
+      ],
+      "source_pointer": "/cases/DISPLAYEXPR179_LINEISEMPTY"
+    },
+    "DISPLAYCOMMAND179_SETCOLORBYNAME": {
+      "batch": "display-state-expressions-20261113-179",
+      "expected_lines": [
+        "STATE10 GETCOLOR=16711680",
+        "STATE11 GETBGCOLOR=0",
+        "STATE12 GETDEFCOLOR=12632256",
+        "STATE13 GETDEFBGCOLOR=0",
+        "STATE14 GETFOCUSCOLOR=16776960",
+        "STATE15 GETSTYLE=0",
+        "STATE16 GETFONT=[ＭＳ ゴシック]",
+        "STATE17 CURRENTALIGN=[LEFT]",
+        "STATE18 CURRENTREDRAW=1",
+        "STATE19 LINEISEMPTY=1"
+      ],
+      "source_pointer": "/cases/DISPLAYCOMMAND179_SETCOLORBYNAME"
+    },
+    "DISPLAYCOMMAND179_SETBGCOLORBYNAME": {
+      "batch": "display-state-expressions-20261113-179",
+      "expected_lines": [
+        "STATE20 GETCOLOR=16711680",
+        "STATE21 GETBGCOLOR=255",
+        "STATE22 GETDEFCOLOR=12632256",
+        "STATE23 GETDEFBGCOLOR=0",
+        "STATE24 GETFOCUSCOLOR=16776960",
+        "STATE25 GETSTYLE=0",
+        "STATE26 GETFONT=[ＭＳ ゴシック]",
+        "STATE27 CURRENTALIGN=[LEFT]",
+        "STATE28 CURRENTREDRAW=1",
+        "STATE29 LINEISEMPTY=1"
+      ],
+      "source_pointer": "/cases/DISPLAYCOMMAND179_SETBGCOLORBYNAME"
+    },
+    "DISPLAYCOMMAND179_FONTBOLD": {
+      "batch": "display-state-expressions-20261113-179",
+      "expected_lines": [
+        "STATE30 GETCOLOR=16711680",
+        "STATE31 GETBGCOLOR=255",
+        "STATE32 GETDEFCOLOR=12632256",
+        "STATE33 GETDEFBGCOLOR=0",
+        "STATE34 GETFOCUSCOLOR=16776960",
+        "STATE35 GETSTYLE=1",
+        "STATE36 GETFONT=[ＭＳ ゴシック]",
+        "STATE37 CURRENTALIGN=[LEFT]",
+        "STATE38 CURRENTREDRAW=1",
+        "STATE39 LINEISEMPTY=1"
+      ],
+      "source_pointer": "/cases/DISPLAYCOMMAND179_FONTBOLD"
+    },
+    "DISPLAYCOMMAND179_FONTITALIC": {
+      "batch": "display-state-expressions-20261113-179",
+      "expected_lines": [
+        "STATE40 GETCOLOR=16711680",
+        "STATE41 GETBGCOLOR=255",
+        "STATE42 GETDEFCOLOR=12632256",
+        "STATE43 GETDEFBGCOLOR=0",
+        "STATE44 GETFOCUSCOLOR=16776960",
+        "STATE45 GETSTYLE=3",
+        "STATE46 GETFONT=[ＭＳ ゴシック]",
+        "STATE47 CURRENTALIGN=[LEFT]",
+        "STATE48 CURRENTREDRAW=1",
+        "STATE49 LINEISEMPTY=1"
+      ],
+      "source_pointer": "/cases/DISPLAYCOMMAND179_FONTITALIC"
+    },
+    "DISPLAYCOMMAND179_FONTREGULAR": {
+      "batch": "display-state-expressions-20261113-179",
+      "expected_lines": [
+        "STATE50 GETCOLOR=16711680",
+        "STATE51 GETBGCOLOR=255",
+        "STATE52 GETDEFCOLOR=12632256",
+        "STATE53 GETDEFBGCOLOR=0",
+        "STATE54 GETFOCUSCOLOR=16776960",
+        "STATE55 GETSTYLE=0",
+        "STATE56 GETFONT=[ＭＳ ゴシック]",
+        "STATE57 CURRENTALIGN=[LEFT]",
+        "STATE58 CURRENTREDRAW=1",
+        "STATE59 LINEISEMPTY=1"
+      ],
+      "source_pointer": "/cases/DISPLAYCOMMAND179_FONTREGULAR"
+    },
+    "DISPLAYCOMMAND179_RESETCOLOR": {
+      "batch": "display-state-expressions-20261113-179",
+      "expected_lines": [
+        "STATE60 GETCOLOR=12632256",
+        "STATE61 GETBGCOLOR=255",
+        "STATE62 GETDEFCOLOR=12632256",
+        "STATE63 GETDEFBGCOLOR=0",
+        "STATE64 GETFOCUSCOLOR=16776960",
+        "STATE65 GETSTYLE=0",
+        "STATE66 GETFONT=[ＭＳ ゴシック]",
+        "STATE67 CURRENTALIGN=[LEFT]",
+        "STATE68 CURRENTREDRAW=1",
+        "STATE69 LINEISEMPTY=1"
+      ],
+      "source_pointer": "/cases/DISPLAYCOMMAND179_RESETCOLOR"
+    },
+    "DISPLAYCOMMAND179_RESETBGCOLOR": {
+      "batch": "display-state-expressions-20261113-179",
+      "expected_lines": [
+        "STATE70 GETCOLOR=12632256",
+        "STATE71 GETBGCOLOR=0",
+        "STATE72 GETDEFCOLOR=12632256",
+        "STATE73 GETDEFBGCOLOR=0",
+        "STATE74 GETFOCUSCOLOR=16776960",
+        "STATE75 GETSTYLE=0",
+        "STATE76 GETFONT=[ＭＳ ゴシック]",
+        "STATE77 CURRENTALIGN=[LEFT]",
+        "STATE78 CURRENTREDRAW=1",
+        "STATE79 LINEISEMPTY=1"
+      ],
+      "source_pointer": "/cases/DISPLAYCOMMAND179_RESETBGCOLOR"
+    },
+    "DISPLAYCOMMAND179_SETFONT": {
+      "batch": "display-state-expressions-20261113-179",
+      "expected_lines": [
+        "STATE80 GETCOLOR=12632256",
+        "STATE81 GETBGCOLOR=0",
+        "STATE82 GETDEFCOLOR=12632256",
+        "STATE83 GETDEFBGCOLOR=0",
+        "STATE84 GETFOCUSCOLOR=16776960",
+        "STATE85 GETSTYLE=0",
+        "STATE86 GETFONT=[ＭＳ ゴシック]",
+        "STATE87 CURRENTALIGN=[LEFT]",
+        "STATE88 CURRENTREDRAW=1",
+        "STATE89 LINEISEMPTY=1"
+      ],
+      "source_pointer": "/cases/DISPLAYCOMMAND179_SETFONT"
+    },
+    "DISPLAYCOMMAND179_STRLEN": {
+      "batch": "display-state-expressions-20261113-179",
+      "expected_lines": [
+        "STATE130 LENGTH=4 COUNT=0",
+        "STATE131 LENGTH=0 COUNT=0"
+      ],
+      "source_pointer": "/cases/DISPLAYCOMMAND179_STRLEN"
+    },
+    "DISPLAYCOMMAND179_STRLENU": {
+      "batch": "display-state-expressions-20261113-179",
+      "expected_lines": [
+        "STATE132 LENGTH=3 COUNT=0",
+        "STATE133 LENGTH=0 COUNT=0"
+      ],
+      "source_pointer": "/cases/DISPLAYCOMMAND179_STRLENU"
+    },
+    "DISPLAYCOMMAND179_STRLENFORM": {
+      "batch": "display-state-expressions-20261113-179",
+      "expected_lines": [
+        "STATE134 LENGTH=4 COUNT=1",
+        "STATE135 LENGTH=0 COUNT=0"
+      ],
+      "source_pointer": "/cases/DISPLAYCOMMAND179_STRLENFORM"
+    },
+    "DISPLAYCOMMAND179_STRLENFORMU": {
+      "batch": "display-state-expressions-20261113-179",
+      "expected_lines": [
+        "STATE136 LENGTH=3 COUNT=1",
+        "STATE137 LENGTH=0 COUNT=0"
+      ],
+      "source_pointer": "/cases/DISPLAYCOMMAND179_STRLENFORMU"
+    },
+    "PRINTDATAVARIANTS_0": {
+      "batch": "printdata-variants-20261113-170",
+      "expected_lines": [
+        "BEGINPD0",
+        "TEXT|ENDPD0",
+        "PD0 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD1",
+        "WORD|ENDPD1",
+        "PD1 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD2",
+        "FIRST",
+        "WORD|ENDPD2",
+        "PD2 CHOICE=0 COUNT=1 RAND=5"
+      ],
+      "source_pointer": "/cases/PRINTDATAVARIANTS_0"
+    },
+    "PRINTDATAVARIANTS_1": {
+      "batch": "printdata-variants-20261113-170",
+      "expected_lines": [
+        "BEGINPD3",
+        "TEXT",
+        "|ENDPD3",
+        "PD3 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD4",
+        "WORD",
+        "|ENDPD4",
+        "PD4 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD5",
+        "FIRST",
+        "WORD",
+        "|ENDPD5",
+        "PD5 CHOICE=0 COUNT=1 RAND=5"
+      ],
+      "source_pointer": "/cases/PRINTDATAVARIANTS_1"
+    },
+    "PRINTDATAVARIANTS_2": {
+      "batch": "printdata-variants-20261113-170",
+      "expected_lines": [
+        "BEGINPD0",
+        "TEXT|ENDPD0",
+        "PD0 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD3",
+        "TEXT",
+        "|ENDPD3",
+        "PD3 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD6",
+        "TEXT|ENDPD6",
+        "PD6 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD9",
+        "TEXT",
+        "|ENDPD9",
+        "PD9 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD12",
+        "TEXT|ENDPD12",
+        "PD12 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD15",
+        "TEXT",
+        "|ENDPD15",
+        "PD15 CHOICE=0 COUNT=0 RAND=5"
+      ],
+      "source_pointer": "/cases/PRINTDATAVARIANTS_2"
+    },
+    "PRINTDATAVARIANTS_3": {
+      "batch": "printdata-variants-20261113-170",
+      "expected_lines": [
+        "BEGINPD1",
+        "WORD|ENDPD1",
+        "PD1 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD4",
+        "WORD",
+        "|ENDPD4",
+        "PD4 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD7",
+        "WORD|ENDPD7",
+        "PD7 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD10",
+        "WORD",
+        "|ENDPD10",
+        "PD10 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD13",
+        "WORD|ENDPD13",
+        "PD13 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD16",
+        "WORD",
+        "|ENDPD16",
+        "PD16 CHOICE=0 COUNT=1 RAND=5"
+      ],
+      "source_pointer": "/cases/PRINTDATAVARIANTS_3"
+    },
+    "PRINTDATAVARIANTS_4": {
+      "batch": "printdata-variants-20261113-170",
+      "expected_lines": [
+        "BEGINPD0",
+        "TEXT|ENDPD0",
+        "PD0 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD1",
+        "WORD|ENDPD1",
+        "PD1 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD2",
+        "FIRST",
+        "WORD|ENDPD2",
+        "PD2 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD3",
+        "TEXT",
+        "|ENDPD3",
+        "PD3 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD4",
+        "WORD",
+        "|ENDPD4",
+        "PD4 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD5",
+        "FIRST",
+        "WORD",
+        "|ENDPD5",
+        "PD5 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD6",
+        "TEXT|ENDPD6",
+        "PD6 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD7",
+        "WORD|ENDPD7",
+        "PD7 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD8",
+        "FIRST",
+        "WORD|ENDPD8",
+        "PD8 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD9",
+        "TEXT",
+        "|ENDPD9",
+        "PD9 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD10",
+        "WORD",
+        "|ENDPD10",
+        "PD10 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD11",
+        "FIRST",
+        "WORD",
+        "|ENDPD11",
+        "PD11 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD12",
+        "TEXT|ENDPD12",
+        "PD12 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD13",
+        "WORD|ENDPD13",
+        "PD13 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD14",
+        "FIRST",
+        "WORD|ENDPD14",
+        "PD14 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD15",
+        "TEXT",
+        "|ENDPD15",
+        "PD15 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD16",
+        "WORD",
+        "|ENDPD16",
+        "PD16 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD17",
+        "FIRST",
+        "WORD",
+        "|ENDPD17",
+        "PD17 CHOICE=0 COUNT=1 RAND=5"
+      ],
+      "source_pointer": "/cases/PRINTDATAVARIANTS_4"
+    },
+    "PRINTDATAVARIANTS_5": {
+      "batch": "printdata-variants-20261113-170",
+      "expected_lines": [
+        "BEGINPD2",
+        "FIRST",
+        "WORD|ENDPD2",
+        "PD2 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD5",
+        "FIRST",
+        "WORD",
+        "|ENDPD5",
+        "PD5 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD8",
+        "FIRST",
+        "WORD|ENDPD8",
+        "PD8 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD11",
+        "FIRST",
+        "WORD",
+        "|ENDPD11",
+        "PD11 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD14",
+        "FIRST",
+        "WORD|ENDPD14",
+        "PD14 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD17",
+        "FIRST",
+        "WORD",
+        "|ENDPD17",
+        "PD17 CHOICE=0 COUNT=1 RAND=5"
+      ],
+      "source_pointer": "/cases/PRINTDATAVARIANTS_5"
+    },
+    "PRINTDATAVARIANTS_6": {
+      "batch": "printdata-variants-20261113-170",
+      "expected_lines": [
+        "BEGINPD2",
+        "FIRST",
+        "WORD|ENDPD2",
+        "PD2 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD5",
+        "FIRST",
+        "WORD",
+        "|ENDPD5",
+        "PD5 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD8",
+        "FIRST",
+        "WORD|ENDPD8",
+        "PD8 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD11",
+        "FIRST",
+        "WORD",
+        "|ENDPD11",
+        "PD11 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD14",
+        "FIRST",
+        "WORD|ENDPD14",
+        "PD14 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD17",
+        "FIRST",
+        "WORD",
+        "|ENDPD17",
+        "PD17 CHOICE=0 COUNT=1 RAND=5"
+      ],
+      "source_pointer": "/cases/PRINTDATAVARIANTS_6"
+    },
+    "PRINTDATAVARIANTS_7": {
+      "batch": "printdata-variants-20261113-170",
+      "expected_lines": [
+        "BEGINPD12",
+        "TEXT|ENDPD12",
+        "PD12 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD13",
+        "WORD|ENDPD13",
+        "PD13 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD14",
+        "FIRST",
+        "WORD|ENDPD14",
+        "PD14 CHOICE=0 COUNT=1 RAND=5"
+      ],
+      "source_pointer": "/cases/PRINTDATAVARIANTS_7"
+    },
+    "PRINTDATAVARIANTS_8": {
+      "batch": "printdata-variants-20261113-170",
+      "expected_lines": [
+        "BEGINPD15",
+        "TEXT",
+        "|ENDPD15",
+        "PD15 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD16",
+        "WORD",
+        "|ENDPD16",
+        "PD16 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD17",
+        "FIRST",
+        "WORD",
+        "|ENDPD17",
+        "PD17 CHOICE=0 COUNT=1 RAND=5"
+      ],
+      "source_pointer": "/cases/PRINTDATAVARIANTS_8"
+    },
+    "PRINTDATAVARIANTS_9": {
+      "batch": "printdata-variants-20261113-170",
+      "expected_lines": [
+        "BEGINPD6",
+        "TEXT|ENDPD6",
+        "PD6 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD7",
+        "WORD|ENDPD7",
+        "PD7 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD8",
+        "FIRST",
+        "WORD|ENDPD8",
+        "PD8 CHOICE=0 COUNT=1 RAND=5"
+      ],
+      "source_pointer": "/cases/PRINTDATAVARIANTS_9"
+    },
+    "PRINTDATAVARIANTS_10": {
+      "batch": "printdata-variants-20261113-170",
+      "expected_lines": [
+        "BEGINPD9",
+        "TEXT",
+        "|ENDPD9",
+        "PD9 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD10",
+        "WORD",
+        "|ENDPD10",
+        "PD10 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD11",
+        "FIRST",
+        "WORD",
+        "|ENDPD11",
+        "PD11 CHOICE=0 COUNT=1 RAND=5"
+      ],
+      "source_pointer": "/cases/PRINTDATAVARIANTS_10"
+    },
+    "PRINTDATAVARIANTS_11": {
+      "batch": "printdata-variants-20261113-170",
+      "expected_lines": [
+        "BEGINPD0",
+        "TEXT|ENDPD0",
+        "PD0 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD3",
+        "TEXT",
+        "|ENDPD3",
+        "PD3 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD6",
+        "TEXT|ENDPD6",
+        "PD6 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD9",
+        "TEXT",
+        "|ENDPD9",
+        "PD9 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD12",
+        "TEXT|ENDPD12",
+        "PD12 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD15",
+        "TEXT",
+        "|ENDPD15",
+        "PD15 CHOICE=0 COUNT=0 RAND=5"
+      ],
+      "source_pointer": "/cases/PRINTDATAVARIANTS_11"
+    },
+    "PRINTDATAVARIANTS_12": {
+      "batch": "printdata-variants-20261113-170",
+      "expected_lines": [
+        "BEGINPD1",
+        "WORD|ENDPD1",
+        "PD1 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD4",
+        "WORD",
+        "|ENDPD4",
+        "PD4 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD7",
+        "WORD|ENDPD7",
+        "PD7 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD10",
+        "WORD",
+        "|ENDPD10",
+        "PD10 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD13",
+        "WORD|ENDPD13",
+        "PD13 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD16",
+        "WORD",
+        "|ENDPD16",
+        "PD16 CHOICE=0 COUNT=1 RAND=5"
+      ],
+      "source_pointer": "/cases/PRINTDATAVARIANTS_12"
+    },
+    "PRINTDATAVARIANTS_13": {
+      "batch": "printdata-variants-20261113-170",
+      "expected_lines": [
+        "BEGINPD2",
+        "FIRST",
+        "WORD|ENDPD2",
+        "PD2 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD5",
+        "FIRST",
+        "WORD",
+        "|ENDPD5",
+        "PD5 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD8",
+        "FIRST",
+        "WORD|ENDPD8",
+        "PD8 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD11",
+        "FIRST",
+        "WORD",
+        "|ENDPD11",
+        "PD11 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD14",
+        "FIRST",
+        "WORD|ENDPD14",
+        "PD14 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD17",
+        "FIRST",
+        "WORD",
+        "|ENDPD17",
+        "PD17 CHOICE=0 COUNT=1 RAND=5"
+      ],
+      "source_pointer": "/cases/PRINTDATAVARIANTS_13"
+    },
+    "PRINTDATAVARIANTS_14": {
+      "batch": "printdata-variants-20261113-170",
+      "expected_lines": [
+        "BEGINPD0",
+        "TEXT|ENDPD0",
+        "PD0 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD1",
+        "WORD|ENDPD1",
+        "PD1 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD2",
+        "FIRST",
+        "WORD|ENDPD2",
+        "PD2 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD3",
+        "TEXT",
+        "|ENDPD3",
+        "PD3 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD4",
+        "WORD",
+        "|ENDPD4",
+        "PD4 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD5",
+        "FIRST",
+        "WORD",
+        "|ENDPD5",
+        "PD5 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD6",
+        "TEXT|ENDPD6",
+        "PD6 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD7",
+        "WORD|ENDPD7",
+        "PD7 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD8",
+        "FIRST",
+        "WORD|ENDPD8",
+        "PD8 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD9",
+        "TEXT",
+        "|ENDPD9",
+        "PD9 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD10",
+        "WORD",
+        "|ENDPD10",
+        "PD10 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD11",
+        "FIRST",
+        "WORD",
+        "|ENDPD11",
+        "PD11 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD12",
+        "TEXT|ENDPD12",
+        "PD12 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD13",
+        "WORD|ENDPD13",
+        "PD13 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD14",
+        "FIRST",
+        "WORD|ENDPD14",
+        "PD14 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD15",
+        "TEXT",
+        "|ENDPD15",
+        "PD15 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD16",
+        "WORD",
+        "|ENDPD16",
+        "PD16 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD17",
+        "FIRST",
+        "WORD",
+        "|ENDPD17",
+        "PD17 CHOICE=0 COUNT=1 RAND=5"
+      ],
+      "source_pointer": "/cases/PRINTDATAVARIANTS_14"
+    },
+    "PRINTDATAVARIANTS_15": {
+      "batch": "printdata-variants-20261113-170",
+      "expected_lines": [
+        "BEGINPD2",
+        "FIRST",
+        "WORD|ENDPD2",
+        "PD2 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD5",
+        "FIRST",
+        "WORD",
+        "|ENDPD5",
+        "PD5 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD8",
+        "FIRST",
+        "WORD|ENDPD8",
+        "PD8 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD11",
+        "FIRST",
+        "WORD",
+        "|ENDPD11",
+        "PD11 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD14",
+        "FIRST",
+        "WORD|ENDPD14",
+        "PD14 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD17",
+        "FIRST",
+        "WORD",
+        "|ENDPD17",
+        "PD17 CHOICE=0 COUNT=1 RAND=5"
+      ],
+      "source_pointer": "/cases/PRINTDATAVARIANTS_15"
+    },
+    "PRINTDATAVARIANTS_16": {
+      "batch": "printdata-variants-20261113-170",
+      "expected_lines": [
+        "BEGINPD0",
+        "TEXT|ENDPD0",
+        "PD0 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD1",
+        "WORD|ENDPD1",
+        "PD1 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD2",
+        "FIRST",
+        "WORD|ENDPD2",
+        "PD2 CHOICE=0 COUNT=1 RAND=5"
+      ],
+      "source_pointer": "/cases/PRINTDATAVARIANTS_16"
+    },
+    "PRINTDATAVARIANTS_17": {
+      "batch": "printdata-variants-20261113-170",
+      "expected_lines": [
+        "BEGINPD6",
+        "TEXT|ENDPD6",
+        "PD6 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD7",
+        "WORD|ENDPD7",
+        "PD7 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD8",
+        "FIRST",
+        "WORD|ENDPD8",
+        "PD8 CHOICE=0 COUNT=1 RAND=5"
+      ],
+      "source_pointer": "/cases/PRINTDATAVARIANTS_17"
+    },
+    "PRINTDATAVARIANTS_18": {
+      "batch": "printdata-variants-20261113-170",
+      "expected_lines": [
+        "BEGINPD9",
+        "TEXT",
+        "|ENDPD9",
+        "PD9 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD10",
+        "WORD",
+        "|ENDPD10",
+        "PD10 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD11",
+        "FIRST",
+        "WORD",
+        "|ENDPD11",
+        "PD11 CHOICE=0 COUNT=1 RAND=5"
+      ],
+      "source_pointer": "/cases/PRINTDATAVARIANTS_18"
+    },
+    "PRINTDATAVARIANTS_19": {
+      "batch": "printdata-variants-20261113-170",
+      "expected_lines": [
+        "BEGINPD12",
+        "TEXT|ENDPD12",
+        "PD12 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD13",
+        "WORD|ENDPD13",
+        "PD13 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD14",
+        "FIRST",
+        "WORD|ENDPD14",
+        "PD14 CHOICE=0 COUNT=1 RAND=5"
+      ],
+      "source_pointer": "/cases/PRINTDATAVARIANTS_19"
+    },
+    "PRINTDATAVARIANTS_20": {
+      "batch": "printdata-variants-20261113-170",
+      "expected_lines": [
+        "BEGINPD15",
+        "TEXT",
+        "|ENDPD15",
+        "PD15 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD16",
+        "WORD",
+        "|ENDPD16",
+        "PD16 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD17",
+        "FIRST",
+        "WORD",
+        "|ENDPD17",
+        "PD17 CHOICE=0 COUNT=1 RAND=5"
+      ],
+      "source_pointer": "/cases/PRINTDATAVARIANTS_20"
+    },
+    "PRINTDATAVARIANTS_21": {
+      "batch": "printdata-variants-20261113-170",
+      "expected_lines": [
+        "BEGINPD3",
+        "TEXT",
+        "|ENDPD3",
+        "PD3 CHOICE=0 COUNT=0 RAND=5",
+        "BEGINPD4",
+        "WORD",
+        "|ENDPD4",
+        "PD4 CHOICE=0 COUNT=1 RAND=5",
+        "BEGINPD5",
+        "FIRST",
+        "WORD",
+        "|ENDPD5",
+        "PD5 CHOICE=0 COUNT=1 RAND=5"
+      ],
+      "source_pointer": "/cases/PRINTDATAVARIANTS_21"
+    },
+    "HTMLTEXT201_C201_01": {
+      "batch": "html-string-processing-20261113-201",
+      "expected_lines": [
+        "C201_01_BEGIN",
+        "VALUE=[abc 123]",
+        "STATE R0=701 R1=702 R2=703 C=704",
+        "EVAL A=1 B=1",
+        "S0=[S0]",
+        "S1=[S1]",
+        "S2=[S2]",
+        "S3=[S3]",
+        "S4=[S4]",
+        "S5=[S5]",
+        "S9=[abc 123]",
+        "D0=[D0]",
+        "D1=[D1]",
+        "D2=[D2]",
+        "D3=[D3]",
+        "D4=[D4]",
+        "D5=[D5]",
+        "T0=[T0]",
+        "T1=[T1]",
+        "C201_01_END"
+      ],
+      "source_pointer": "/cases/HTMLTEXT201_C201_01"
+    },
+    "HTMLTEXT201_C201_02": {
+      "batch": "html-string-processing-20261113-201",
+      "expected_lines": [
+        "C201_02_BEGIN",
+        "VALUE=[V0]",
+        "STATE R0=701 R1=702 R2=703 C=704",
+        "EVAL A=1 B=1",
+        "S0=[abc 123]",
+        "S1=[S1]",
+        "S2=[S2]",
+        "S3=[S3]",
+        "S4=[S4]",
+        "S5=[S5]",
+        "S9=[abc 123]",
+        "D0=[D0]",
+        "D1=[D1]",
+        "D2=[D2]",
+        "D3=[D3]",
+        "D4=[D4]",
+        "D5=[D5]",
+        "T0=[T0]",
+        "T1=[T1]",
+        "C201_02_END"
+      ],
+      "source_pointer": "/cases/HTMLTEXT201_C201_02"
+    },
+    "HTMLTEXT201_C201_03": {
+      "batch": "html-string-processing-20261113-201",
+      "expected_lines": [
+        "C201_03_BEGIN",
+        "VALUE=[]",
+        "STATE R0=701 R1=702 R2=703 C=704",
+        "EVAL A=1 B=1",
+        "S0=[S0]",
+        "S1=[S1]",
+        "S2=[S2]",
+        "S3=[S3]",
+        "S4=[S4]",
+        "S5=[S5]",
+        "S9=[]",
+        "D0=[D0]",
+        "D1=[D1]",
+        "D2=[D2]",
+        "D3=[D3]",
+        "D4=[D4]",
+        "D5=[D5]",
+        "T0=[T0]",
+        "T1=[T1]",
+        "C201_03_END"
+      ],
+      "source_pointer": "/cases/HTMLTEXT201_C201_03"
+    },
+    "HTMLTEXT201_C201_04": {
+      "batch": "html-string-processing-20261113-201",
+      "expected_lines": [
+        "C201_04_BEGIN",
+        "VALUE=[V0]",
+        "STATE R0=701 R1=702 R2=703 C=704",
+        "EVAL A=1 B=1",
+        "S0=[]",
+        "S1=[S1]",
+        "S2=[S2]",
+        "S3=[S3]",
+        "S4=[S4]",
+        "S5=[S5]",
+        "S9=[]",
+        "D0=[D0]",
+        "D1=[D1]",
+        "D2=[D2]",
+        "D3=[D3]",
+        "D4=[D4]",
+        "D5=[D5]",
+        "T0=[T0]",
+        "T1=[T1]",
+        "C201_04_END"
+      ],
+      "source_pointer": "/cases/HTMLTEXT201_C201_04"
+    },
+    "HTMLTEXT201_C201_05": {
+      "batch": "html-string-processing-20261113-201",
+      "expected_lines": [
+        "C201_05_BEGIN",
+        "VALUE=[&lt;a&gt;]",
+        "STATE R0=701 R1=702 R2=703 C=704",
+        "EVAL A=1 B=1",
+        "S0=[S0]",
+        "S1=[S1]",
+        "S2=[S2]",
+        "S3=[S3]",
+        "S4=[S4]",
+        "S5=[S5]",
+        "S9=[<a>]",
+        "D0=[D0]",
+        "D1=[D1]",
+        "D2=[D2]",
+        "D3=[D3]",
+        "D4=[D4]",
+        "D5=[D5]",
+        "T0=[T0]",
+        "T1=[T1]",
+        "C201_05_END"
+      ],
+      "source_pointer": "/cases/HTMLTEXT201_C201_05"
+    },
+    "HTMLTEXT201_C201_06": {
+      "batch": "html-string-processing-20261113-201",
+      "expected_lines": [
+        "C201_06_BEGIN",
+        "VALUE=[V0]",
+        "STATE R0=701 R1=702 R2=703 C=704",
+        "EVAL A=1 B=1",
+        "S0=[&lt;a&gt;]",
+        "S1=[S1]",
+        "S2=[S2]",
+        "S3=[S3]",
+        "S4=[S4]",
+        "S5=[S5]",
+        "S9=[<a>]",
+        "D0=[D0]",
+        "D1=[D1]",
+        "D2=[D2]",
+        "D3=[D3]",
+        "D4=[D4]",
+        "D5=[D5]",
+        "T0=[T0]",
+        "T1=[T1]",
+        "C201_06_END"
+      ],
+      "source_pointer": "/cases/HTMLTEXT201_C201_06"
+    },
+    "HTMLTEXT201_C201_07": {
+      "batch": "html-string-processing-20261113-201",
+      "expected_lines": [
+        "C201_07_BEGIN",
+        "VALUE=[&amp;amp;&amp;]",
+        "STATE R0=701 R1=702 R2=703 C=704",
+        "EVAL A=1 B=1",
+        "S0=[S0]",
+        "S1=[S1]",
+        "S2=[S2]",
+        "S3=[S3]",
+        "S4=[S4]",
+        "S5=[S5]",
+        "S9=[&amp;&]",
+        "D0=[D0]",
+        "D1=[D1]",
+        "D2=[D2]",
+        "D3=[D3]",
+        "D4=[D4]",
+        "D5=[D5]",
+        "T0=[T0]",
+        "T1=[T1]",
+        "C201_07_END"
+      ],
+      "source_pointer": "/cases/HTMLTEXT201_C201_07"
+    },
+    "HTMLTEXT201_C201_08": {
+      "batch": "html-string-processing-20261113-201",
+      "expected_lines": [
+        "C201_08_BEGIN",
+        "VALUE=[V0]",
+        "STATE R0=701 R1=702 R2=703 C=704",
+        "EVAL A=1 B=1",
+        "S0=[&amp;amp;&amp;]",
+        "S1=[S1]",
+        "S2=[S2]",
+        "S3=[S3]",
+        "S4=[S4]",
+        "S5=[S5]",
+        "S9=[&amp;&]",
+        "D0=[D0]",
+        "D1=[D1]",
+        "D2=[D2]",
+        "D3=[D3]",
+        "D4=[D4]",
+        "D5=[D5]",
+        "T0=[T0]",
+        "T1=[T1]",
+        "C201_08_END"
+      ],
+      "source_pointer": "/cases/HTMLTEXT201_C201_08"
+    },
+    "HTMLTEXT201_C201_09": {
+      "batch": "html-string-processing-20261113-201",
+      "expected_lines": [
+        "C201_09_BEGIN",
+        "VALUE=[日本語&quot;&apos;]",
+        "STATE R0=701 R1=702 R2=703 C=704",
+        "EVAL A=1 B=1",
+        "S0=[S0]",
+        "S1=[S1]",
+        "S2=[S2]",
+        "S3=[S3]",
+        "S4=[S4]",
+        "S5=[S5]",
+        "S9=[日本語\"']",
+        "D0=[D0]",
+        "D1=[D1]",
+        "D2=[D2]",
+        "D3=[D3]",
+        "D4=[D4]",
+        "D5=[D5]",
+        "T0=[T0]",
+        "T1=[T1]",
+        "C201_09_END"
+      ],
+      "source_pointer": "/cases/HTMLTEXT201_C201_09"
+    },
+    "HTMLTEXT201_C201_10": {
+      "batch": "html-string-processing-20261113-201",
+      "expected_lines": [
+        "C201_10_BEGIN",
+        "VALUE=[V0]",
+        "STATE R0=701 R1=702 R2=703 C=704",
+        "EVAL A=1 B=1",
+        "S0=[日本語&quot;&apos;]",
+        "S1=[S1]",
+        "S2=[S2]",
+        "S3=[S3]",
+        "S4=[S4]",
+        "S5=[S5]",
+        "S9=[日本語\"']",
+        "D0=[D0]",
+        "D1=[D1]",
+        "D2=[D2]",
+        "D3=[D3]",
+        "D4=[D4]",
+        "D5=[D5]",
+        "T0=[T0]",
+        "T1=[T1]",
+        "C201_10_END"
+      ],
+      "source_pointer": "/cases/HTMLTEXT201_C201_10"
+    },
+    "HTMLTEXT201_C201_11": {
+      "batch": "html-string-processing-20261113-201",
+      "expected_lines": [
+        "C201_11_BEGIN",
+        "VALUE=[V0]",
+        "STATE R0=1 R1=702 R2=703 C=704",
+        "EVAL A=1 B=3",
+        "S0=[日本語 abc > tail]",
+        "S1=[S1]",
+        "S2=[S2]",
+        "S3=[S3]",
+        "S4=[S4]",
+        "S5=[S5]",
+        "S9=[日本語 abc > tail]",
+        "D0=[D0]",
+        "D1=[D1]",
+        "D2=[D2]",
+        "D3=[D3]",
+        "D4=[D4]",
+        "D5=[D5]",
+        "T0=[T0]",
+        "T1=[T1]",
+        "C201_11_END"
+      ],
+      "source_pointer": "/cases/HTMLTEXT201_C201_11"
+    },
+    "HTMLTEXT201_C201_12": {
+      "batch": "html-string-processing-20261113-201",
+      "expected_lines": [
+        "C201_12_BEGIN",
+        "VALUE=[V0]",
+        "STATE R0=0 R1=702 R2=703 C=704",
+        "EVAL A=1 B=3",
+        "S0=[S0]",
+        "S1=[S1]",
+        "S2=[S2]",
+        "S3=[S3]",
+        "S4=[S4]",
+        "S5=[S5]",
+        "S9=[]",
+        "D0=[D0]",
+        "D1=[D1]",
+        "D2=[D2]",
+        "D3=[D3]",
+        "D4=[D4]",
+        "D5=[D5]",
+        "T0=[T0]",
+        "T1=[T1]",
+        "C201_12_END"
+      ],
+      "source_pointer": "/cases/HTMLTEXT201_C201_12"
+    },
+    "HTMLTEXT201_C201_13": {
+      "batch": "html-string-processing-20261113-201",
+      "expected_lines": [
+        "C201_13_BEGIN",
+        "VALUE=[V0]",
+        "STATE R0=6 R1=702 R2=703 C=704",
+        "EVAL A=1 B=3",
+        "S0=[pre]",
+        "S1=[<b>]",
+        "S2=[中]",
+        "S3=[</b>]",
+        "S4=[<br>]",
+        "S5=[tail]",
+        "S9=[pre<b>中</b><br>tail]",
+        "D0=[D0]",
+        "D1=[D1]",
+        "D2=[D2]",
+        "D3=[D3]",
+        "D4=[D4]",
+        "D5=[D5]",
+        "T0=[T0]",
+        "T1=[T1]",
+        "C201_13_END"
+      ],
+      "source_pointer": "/cases/HTMLTEXT201_C201_13"
+    },
+    "HTMLTEXT201_C201_14": {
+      "batch": "html-string-processing-20261113-201",
+      "expected_lines": [
+        "C201_14_BEGIN",
+        "VALUE=[V0]",
+        "STATE R0=1 R1=702 R2=703 C=704",
+        "EVAL A=1 B=3",
+        "S0=[&lt;b&gt;&amp;]",
+        "S1=[S1]",
+        "S2=[S2]",
+        "S3=[S3]",
+        "S4=[S4]",
+        "S5=[S5]",
+        "S9=[&lt;b&gt;&amp;]",
+        "D0=[D0]",
+        "D1=[D1]",
+        "D2=[D2]",
+        "D3=[D3]",
+        "D4=[D4]",
+        "D5=[D5]",
+        "T0=[T0]",
+        "T1=[T1]",
+        "C201_14_END"
+      ],
+      "source_pointer": "/cases/HTMLTEXT201_C201_14"
+    },
+    "HTMLTEXT201_C201_15": {
+      "batch": "html-string-processing-20261113-201",
+      "expected_lines": [
+        "C201_15_BEGIN",
+        "VALUE=[V0]",
+        "STATE R0=3 R1=702 R2=703 C=704",
+        "EVAL A=1 B=3",
+        "S0=[a]",
+        "S1=[<x q=\">]",
+        "S2=[\">b]",
+        "S3=[S3]",
+        "S4=[S4]",
+        "S5=[S5]",
+        "S9=[a<x q=\">\">b]",
+        "D0=[D0]",
+        "D1=[D1]",
+        "D2=[D2]",
+        "D3=[D3]",
+        "D4=[D4]",
+        "D5=[D5]",
+        "T0=[T0]",
+        "T1=[T1]",
+        "C201_15_END"
+      ],
+      "source_pointer": "/cases/HTMLTEXT201_C201_15"
+    },
+    "HTMLTEXT201_C201_16": {
+      "batch": "html-string-processing-20261113-201",
+      "expected_lines": [
+        "C201_16_BEGIN",
+        "VALUE=[V0]",
+        "STATE R0=-1 R1=702 R2=703 C=704",
+        "EVAL A=1 B=3",
+        "S0=[S0]",
+        "S1=[S1]",
+        "S2=[S2]",
+        "S3=[S3]",
+        "S4=[S4]",
+        "S5=[S5]",
+        "S9=[pre<b>ok<bad]",
+        "D0=[D0]",
+        "D1=[D1]",
+        "D2=[D2]",
+        "D3=[D3]",
+        "D4=[D4]",
+        "D5=[D5]",
+        "T0=[T0]",
+        "T1=[T1]",
+        "C201_16_END"
+      ],
+      "source_pointer": "/cases/HTMLTEXT201_C201_16"
+    },
+    "HTMLTEXT201_C201_17": {
+      "batch": "html-string-processing-20261113-201",
+      "expected_lines": [
+        "C201_17_BEGIN",
+        "VALUE=[V0]",
+        "STATE R0=701 R1=702 R2=703 C=5",
+        "EVAL A=1 B=3",
+        "S0=[S0]",
+        "S1=[S1]",
+        "S2=[S2]",
+        "S3=[S3]",
+        "S4=[S4]",
+        "S5=[S5]",
+        "S9=[a<b>c</b>d]",
+        "D0=[D0]",
+        "D1=[D1]",
+        "D2=[D2]",
+        "D3=[D3]",
+        "D4=[D4]",
+        "D5=[D5]",
+        "T0=[a]",
+        "T1=[<b>]",
+        "C201_17_END"
+      ],
+      "source_pointer": "/cases/HTMLTEXT201_C201_17"
+    },
+    "HTMLTEXT201_C201_18": {
+      "batch": "html-string-processing-20261113-201",
+      "expected_lines": [
+        "C201_18_BEGIN",
+        "VALUE=[V0]",
+        "STATE R0=701 R1=3 R2=703 C=704",
+        "EVAL A=2 B=31",
+        "S0=[S0]",
+        "S1=[S1]",
+        "S2=[S2]",
+        "S3=[S3]",
+        "S4=[S4]",
+        "S5=[S5]",
+        "S9=[a<b>c]",
+        "D0=[a]",
+        "D1=[<b>]",
+        "D2=[c]",
+        "D3=[D3]",
+        "D4=[D4]",
+        "D5=[D5]",
+        "T0=[T0]",
+        "T1=[T1]",
+        "C201_18_END"
+      ],
+      "source_pointer": "/cases/HTMLTEXT201_C201_18"
+    },
+    "HTMLTEXT201_C201_19": {
+      "batch": "html-string-processing-20261113-201",
+      "expected_lines": [
+        "C201_19_BEGIN",
+        "VALUE=[V0]",
+        "STATE R0=3 R1=702 R2=703 C=704",
+        "EVAL A=1 B=3",
+        "S0=[S0]",
+        "S1=[S1]",
+        "S2=[S2]",
+        "S3=[S3]",
+        "S4=[S4]",
+        "S5=[S5]",
+        "S9=[a<b>c]",
+        "D0=[a]",
+        "D1=[<b>]",
+        "D2=[c]",
+        "D3=[D3]",
+        "D4=[D4]",
+        "D5=[D5]",
+        "T0=[T0]",
+        "T1=[T1]",
+        "C201_19_END"
+      ],
+      "source_pointer": "/cases/HTMLTEXT201_C201_19"
+    },
+    "HTMLTEXT201_C201_20": {
+      "batch": "html-string-processing-20261113-201",
+      "expected_lines": [
+        "C201_20_BEGIN",
+        "VALUE=[V0]",
+        "STATE R0=3 R1=702 R2=703 C=704",
+        "EVAL A=0 B=0",
+        "S0=[a]",
+        "S1=[<b>]",
+        "S2=[c]",
+        "S3=[S3]",
+        "S4=[S4]",
+        "S5=[S5]",
+        "S9=[a<b>c]",
+        "D0=[D0]",
+        "D1=[D1]",
+        "D2=[D2]",
+        "D3=[D3]",
+        "D4=[D4]",
+        "D5=[D5]",
+        "T0=[T0]",
+        "T1=[T1]",
+        "C201_20_END"
+      ],
+      "source_pointer": "/cases/HTMLTEXT201_C201_20"
+    }
+  }
+}

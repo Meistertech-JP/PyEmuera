@@ -23,9 +23,12 @@ def kana(text, mode):
     # Only normalize half-width kana, not the whole string: global NFKC changes
     # unrelated compatibility characters and therefore is not a StrConv clone.
     if mode in (2, 3):
-        text = re.sub(
-            '[\uff61-\uff9f]+', lambda m: unicodedata.normalize('NFKC', m[0]), text
-        )
+        # Native v24 uses Hiragana alone for mode 2; only mode 3 also sets
+        # VbStrConv.Wide and converts half-width kana before Hiragana.
+        if mode == 3:
+            text = re.sub(
+                '[\uff61-\uff9f]+', lambda m: unicodedata.normalize('NFKC', m[0]), text
+            )
         text = ''.join(
             (
                 chr(ord(c) - 0x60)
@@ -34,6 +37,8 @@ def kana(text, mode):
             )
             for c in text
         )
+        # Japanese StrConv retains voiced U as katakana, including after Wide.
+        text = text.replace('ゔ', 'ヴ')
     else:
         text = ''.join(
             (
@@ -105,6 +110,12 @@ def print_style(vm, spec):
         vm.console.style_override = old
 
 
+def check_rule_argument(mode, arg):
+    if not arg and mode in ('rule', 'rule_raw'):
+        prefix = 'DRAWLINEFORM命令:' if mode == 'rule' else ''
+        raise EraError(prefix + '引数が設定されていません', code='E_ARGUMENT')
+
+
 def execute(vm, spec, arg):
     console = vm.console
     if spec.get('debug'):
@@ -118,9 +129,12 @@ def execute(vm, spec, arg):
             sys.stderr.write(text + ('\n' if spec['newline'] else ''))
             sys.stderr.flush()
         return True
+    mode = spec['argument_mode']
+    if not arg:
+        # Native STR/FORM_STR argument builders reject omission before SKIPDISP.
+        check_rule_argument(mode, arg)
     if spec['skip_before_eval'] and console.skip_print:
         return True
-    mode = spec['argument_mode']
     if mode == 'raw':
         text = arg
     elif mode == 'form':
@@ -137,7 +151,7 @@ def execute(vm, spec, arg):
         a = vm.args(arg)
         if len(a) != 2:
             raise EraError('PRINTBUTTON requires label,input-value', code='E_ARGUMENT')
-        text = string(a[0]).replace('\n', '').replace('\r', '')
+        text = string(a[0]).replace('\n', '')
         if type(a[1]) not in (int, str):
             raise EraError('Button value must be integer or string', code='E_TYPE')
     elif mode == 'bar':
@@ -150,17 +164,21 @@ def execute(vm, spec, arg):
     elif mode in ('rule', 'rule_raw', 'rule_default'):
         from .compat1824 import rule_string
 
-        # DRAWLINE/CUSTOMDRAWLINE always start on a fresh logical line.
-        if console.current:
-            console.write('', True)
         pattern = (
             vm.get('DRAWLINESTR')
             if mode == 'rule_default'
             else arg if mode == 'rule_raw' else vm.format(arg)
         )
+        # v24 printCustomBar checks the evaluated argument before any write.
+        if mode != 'rule_default' and not pattern:
+            raise EraError('空文字列によるDRAWLINEが行われました', code='E_ARGUMENT')
         text = rule_string(vm, pattern)
     else:
         raise EraError('Unbound print mode ' + mode, code='E_SPEC')
+    # Native PrintSingleLine returns immediately for null/empty text. Preserve
+    # the pending PRINT buffer and do not serialize an empty display row.
+    if spec['single'] and not text:
+        return True
     if spec['column'] and not text:
         return True
     if spec['kana']:
@@ -180,10 +198,16 @@ def execute(vm, spec, arg):
     try:
         with print_style(vm, spec):
             if mode in ('rule', 'rule_raw', 'rule_default'):
-                console.write_rule(text)
+                # PrintBar appends to the pending line before the command's
+                # newline. Only a standalone rule can use terminal clipping.
+                if console.current:
+                    console.write(text, True)
+                else:
+                    console.write_rule(text)
             else:
                 console.write(
-                    console.print_buffer_text(text), spec['newline'] or spec['single']
+                    console.print_buffer_text(text, button=mode == 'button'),
+                    spec['newline'] or spec['single'],
                 )
     finally:
         console.button_context = previous_button

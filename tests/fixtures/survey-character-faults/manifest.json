@@ -1,0 +1,147 @@
+{
+  "cases": [
+    {
+      "case_id": "ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE_20261113",
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "inputs/26f6d974fea0/SEARCHBOUND01.ERB",
+          "sha256": "26f6d974fea09e122f2c885f471fb81c1389daa94c041d7abcbb6f7d79094ab8"
+        },
+        "csv/CHARA0.CSV": {
+          "path": "inputs/e694bdaaa937/CHARA0.CSV",
+          "sha256": "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7"
+        },
+        "csv/CHARA10.CSV": {
+          "path": "inputs/4995c7b08ebe/CHARA10.CSV",
+          "sha256": "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5"
+        },
+        "csv/GAMEBASE.CSV": {
+          "path": "inputs/465d684138a6/GAMEBASE.CSV",
+          "sha256": "465d684138a679b8f30dccfa2795694a02e42357a3cf648bb3e5a71083ecd241"
+        },
+        "emuera.config": {
+          "path": "inputs/f08f478f133f/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      },
+      "source_comparison_sha256": "a1f158d850518daa205825fbdfb80e058dadc053d4b4e57fe28753a508a7cd73",
+      "native_log_sha256": "a20f6f28cdcf5efe80ce5b96f6f434db3b65b0b42dfacaa92e8604fe3ba468ea",
+      "native_message": "@SYSTEM_TITLE以外でこの命令を使うことはできません",
+      "stop_line": 10,
+      "expected_stdout": [
+        "Now Loading...",
+        "CASE ADDDEFCHARA_OUTSIDE_SYSTEM_TITLE",
+        "HELPER BEFORE"
+      ],
+      "expected_stderr": [
+        "ERB/SEARCHBOUND01.ERB:10: E_FUNCTION: @SYSTEM_TITLE以外でこの命令を使うことはできません",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3",
+        "  at @ADD_OUTSIDE ERB/SEARCHBOUND01.ERB:10"
+      ],
+      "historical_stderr": [
+        "ERB/SEARCHBOUND01.ERB:10: E_FUNCTION: @SYSTEM_TITLE以外でこの命令を使うことはできません",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3",
+        "  at @ADD_OUTSIDE ERB/SEARCHBOUND01.ERB:10"
+      ],
+      "native_natural_exit": "unobserved"
+    },
+    {
+      "case_id": "ADDSPCHARA_NOARGS_20261114",
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "inputs/8b65051f7248/SEARCHBOUND01.ERB",
+          "sha256": "8b65051f7248c2d154f03806f1a8ee52704ba2201cc256a58b484d40f0beaa79"
+        },
+        "csv/CHARA0.CSV": {
+          "path": "inputs/e694bdaaa937/CHARA0.CSV",
+          "sha256": "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7"
+        },
+        "csv/CHARA10.CSV": {
+          "path": "inputs/4995c7b08ebe/CHARA10.CSV",
+          "sha256": "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5"
+        },
+        "csv/CHARA20.CSV": {
+          "path": "inputs/03f288443413/CHARA20.CSV",
+          "sha256": "03f288443413702a3f013c6b281ad15994557e04f326e10763cbd5ce3600e489"
+        },
+        "emuera.config": {
+          "path": "inputs/f08f478f133f/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      },
+      "source_comparison_sha256": "c235c39cde3d714e11078f69252d9d5acddec10765cabb632640f11d25fc75eb",
+      "native_log_sha256": "a0a42fde73997175aa7a267d5d52fe649c72ea1291297002b9e82da8d0e4beda",
+      "native_message": "ADDSPCHARA命令:引数が設定されていません",
+      "stop_line": 4,
+      "expected_stdout": [
+        "Now Loading...",
+        "CASE ADDSPCHARA_NOARGS_20261114",
+        "BEFORE N=0"
+      ],
+      "expected_stderr": [
+        "ERB/SEARCHBOUND01.ERB:4: E_ARGUMENT: ADDSPCHARA命令:引数が設定されていません",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:4"
+      ],
+      "historical_stderr": [
+        "ERB/SEARCHBOUND01.ERB:4: E_ARGUMENT: 引数が設定されていません",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:4"
+      ],
+      "native_natural_exit": "unobserved"
+    },
+    {
+      "case_id": "ADDSPCHARA_UNKNOWN_CSV_20261114",
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "inputs/39d34fe6880b/SEARCHBOUND01.ERB",
+          "sha256": "39d34fe6880bbcb496b85121d572224099270160ed59115efc8bea4ab999a966"
+        },
+        "csv/CHARA0S0.CSV": {
+          "path": "inputs/32ee9eb46c1f/CHARA0S0.CSV",
+          "sha256": "32ee9eb46c1f99db012ca7b057b9211b6917ac0baf6cc1cf6a9767b26f8c564f"
+        },
+        "csv/CHARA0S1.CSV": {
+          "path": "inputs/f4b20eff1431/CHARA0S1.CSV",
+          "sha256": "f4b20eff1431ca08c264d58b41526a4a690a3285cd793e97f09c938a76e16e6c"
+        },
+        "csv/CHARA10S0.CSV": {
+          "path": "inputs/6c1b2b9736d4/CHARA10S0.CSV",
+          "sha256": "6c1b2b9736d45fdc3c86759fa3280d45479c7f430f2e7b35234fa61449bb7b77"
+        },
+        "csv/CHARA10S1.CSV": {
+          "path": "inputs/a01e3f1a55c1/CHARA10S1.CSV",
+          "sha256": "a01e3f1a55c1485ad807e38ca762f6c213867839cd87a9ccd268cb7d53e2aafa"
+        },
+        "csv/CHARA20S0.CSV": {
+          "path": "inputs/9afe327346f8/CHARA20S0.CSV",
+          "sha256": "9afe327346f88677969f2c440620015244f2c4702ca3010218fc2bd5f1aa689e"
+        },
+        "csv/CHARA20S1.CSV": {
+          "path": "inputs/0b1594989dd5/CHARA20S1.CSV",
+          "sha256": "0b1594989dd5d62c5300ef0fe3d86493dfcbd6679386de103dd01f7da93724d9"
+        },
+        "emuera.config": {
+          "path": "inputs/6be6ce0c0b05/emuera.config",
+          "sha256": "6be6ce0c0b05d3b7b0b5de7968977013ded76d0d82f59f77c83ce48061c9ad24"
+        }
+      },
+      "source_comparison_sha256": "1789679fb73e9e69b6c62fc6d28156433e8cad915783c3f00684f7d10cfa6405",
+      "native_log_sha256": "502c4dca165fc7602be5e2ea95b5f7a4efee72453df8d815484a51cea244d555",
+      "native_message": "定義していないキャラクタを作成しようとしました",
+      "stop_line": 4,
+      "expected_stdout": [
+        "Now Loading...",
+        "CASE ADDSPCHARA_UNKNOWN_CSV_20261114",
+        "BEFORE N=0"
+      ],
+      "expected_stderr": [
+        "ERB/SEARCHBOUND01.ERB:4: E_CSV: 定義していないキャラクタを作成しようとしました",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:4"
+      ],
+      "historical_stderr": [
+        "ERB/SEARCHBOUND01.ERB:4: E_CSV: 定義していないキャラクタを作成しようとしました",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:4"
+      ],
+      "native_natural_exit": "unobserved"
+    }
+  ]
+}

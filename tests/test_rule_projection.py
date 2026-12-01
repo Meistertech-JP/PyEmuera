@@ -82,10 +82,15 @@ class Rules(Harness):
         self.assertEqual(vm.get('A'),1);self.assertEqual(list(vm.console.lines),[])
     def test_existing_current_line_boundary_preserved(self):
         c,f=self.terminal('PRINT before\nDRAWLINE\nPRINTL after')
-        self.assertEqual(list(c.lines),['before','-'*100,'after']);self.assertEqual(self.texts(f),['before','-'*99,'after',''])
+        self.assertEqual(list(c.lines),['before'+'-'*100,'after'])
+        self.assertEqual(list(c.log_lines),list(c.lines))
+        self.assertEqual(c.line_count,2)
+        self.assertEqual(self.texts(f),['before'+'-'*93,'-'*7,'after',''])
     def test_rule_error_does_not_change_user_style(self):
-        vm=self.make('@MAIN\nDRAWLINEFORM %""%');vm.console.ui['style']=7
-        with self.assertRaises(EraError):vm.call('MAIN')
+        vm=self.make('@MAIN\nPRINT prefix\nDRAWLINEFORM %""%');vm.console.ui['style']=7
+        with self.assertRaisesRegex(EraError,'空文字列によるDRAWLINEが行われました'):vm.call('MAIN')
+        self.assertEqual(vm.console.current,'prefix')
+        self.assertEqual(list(vm.console.lines),[])
         self.assertEqual(vm.console.ui['style'],7);self.assertIsNone(vm.console.style_override)
     def test_unchanged_rule_does_not_force_full_repaint(self):
         c,f=self.terminal('DRAWLINE');f.present();before=f.stats['host_writes'];f.present()

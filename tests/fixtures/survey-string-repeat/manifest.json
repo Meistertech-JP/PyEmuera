@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "case_id": "OPISOLATED263_repeat-str-int-neg1",
+      "archive_directory": "evidence/operator-isolated-slice-263-20261113/runs/repeat-str-int-neg1",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+        "ERB/REVIEW.ERB": "d83164dc75450d58f6c7974d6abaa95c281a25d23a026b926e101a673653cbf9.erb",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93.erh"
+      },
+      "native_log": "7a1d6dd65950f79256cfbb6fd7f2c45be39cf2a77d03f593ecdda3415cae6623.log",
+      "native_log_sha256": "7a1d6dd65950f79256cfbb6fd7f2c45be39cf2a77d03f593ecdda3415cae6623"
+    },
+    {
+      "case_id": "OPRETRY267_repeat-empty-10000",
+      "archive_directory": "evidence/operator-observer-retry-267-20261113/runs/repeat-empty-10000",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+        "ERB/REVIEW.ERB": "86827320c2872a27569de8c71e9671d97ab327cdde2a83a1fd56ce2c0b671c0e.erb",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93.erh"
+      },
+      "native_log": "0e8055674594d94eca9a64dc7f6a574d7b667f9d58260d493b4285ec5f3bf8fa.log",
+      "native_log_sha256": "0e8055674594d94eca9a64dc7f6a574d7b667f9d58260d493b4285ec5f3bf8fa"
+    },
+    {
+      "case_id": "OPRETRY267_repeat-int-str-2",
+      "archive_directory": "evidence/operator-observer-retry-267-20261113/runs/repeat-int-str-2",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+        "ERB/REVIEW.ERB": "6e04bfd109fa3646b51b5a6f19a223124072b50f86d82931871dfa3f8aee1b53.erb",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93.erh"
+      },
+      "native_log": "8a0e0f057f2858f74f21976287e12cc10c695d24eef88ca24e3bc9dacc9bc264.log",
+      "native_log_sha256": "8a0e0f057f2858f74f21976287e12cc10c695d24eef88ca24e3bc9dacc9bc264"
+    },
+    {
+      "case_id": "OPRETRY267_repeat-str-int-10000",
+      "archive_directory": "evidence/operator-observer-retry-267-20261113/runs/repeat-str-int-10000",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+        "ERB/REVIEW.ERB": "54783bc41420a71ae27fe5dcc4c89ccca63ae2b7ef19da3ae554bf3b7a448a8e.erb",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93.erh"
+      },
+      "native_log": "61e63b41815cc10f7024d2479f3be85ac097e139c19c2dddf1e5c961abb9bcbb.log",
+      "native_log_sha256": "61e63b41815cc10f7024d2479f3be85ac097e139c19c2dddf1e5c961abb9bcbb"
+    },
+    {
+      "case_id": "OPCOUNT1_REPEAT_INT_STR_ONE",
+      "archive_directory": "evidence/operator-repeat-one-20261114/runs/repeat-int-str-one",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+        "ERB/REVIEW.ERB": "4903e473622b8ad6998386df6da2d2ab7d995c21f52664d93bfadb14f2bed316.erb",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93.erh"
+      },
+      "native_log": "b0f11f8f2544643b76f702e9ccd5d22b6a12222383bcb46d414ebfeeb27a604a.log",
+      "native_log_sha256": "b0f11f8f2544643b76f702e9ccd5d22b6a12222383bcb46d414ebfeeb27a604a"
+    },
+    {
+      "case_id": "OPCOUNT1_REPEAT_STR_INT_ONE",
+      "archive_directory": "evidence/operator-repeat-one-20261114/runs/repeat-str-int-one",
+      "inputs": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+        "ERB/REVIEW.ERB": "5b44d62528d60241b00441719173c07746385a28fcc60f43dfd8d79dc3705d18.erb",
+        "ERB/REVIEW.ERH": "a8ff4e3bc735d9d7629a30b79a5a94f8b7b19ca8b01dd34c5ff46028771fdb93.erh"
+      },
+      "native_log": "69e483b2b0101a5f759b0b70afa9c9eebd339e1813500c7a5fa92a4ac5f35b57.log",
+      "native_log_sha256": "69e483b2b0101a5f759b0b70afa9c9eebd339e1813500c7a5fa92a4ac5f35b57"
+    }
+  ]
+}

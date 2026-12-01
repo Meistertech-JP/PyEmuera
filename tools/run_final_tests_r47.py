@@ -44,7 +44,7 @@ def flatten(suite):
         else:
             yield item.id()
 ids = list(flatten(suite))
-assert sorted(ids) == json.loads((PUBLIC_SUITE/'expected-3678-ids.json').read_text(encoding='utf-8')), 'Exact full56 ID union mismatch'
+assert sorted(ids) == json.loads((PUBLIC_SUITE/'expected-3678-ids.json').read_text(encoding='utf-8')), 'Exact test ID union mismatch'
 all_discovered_ids=ids[:]
 scope_path=PUBLIC_SUITE/'test-scope-native56-v2.json'
 scope=json.loads(scope_path.read_text(encoding='utf-8'))
@@ -53,7 +53,7 @@ initial_path=PUBLIC_SUITE/'initial-3384-ids.json'
 assert hashlib.sha256(initial_path.read_bytes()).hexdigest()==scope['initial3384_sha256']
 initial=set(json.loads(initial_path.read_text(encoding='utf-8')))
 char=set(scope['characterization_ids']); release=set(scope['release_ids']); discovered=set(ids)
-assert len(ids)==len(discovered)==3678 and len(char)==22 and len(release)==3656
+assert len(ids)==len(discovered)==scope['all_count']==3947 and len(char)==22 and len(release)==scope['release_count']==3925
 assert char=={entry['id'] for entry in scope['entries']} and char<=discovered
 assert not initial&char and initial<=release and not release&char and release|char==discovered
 for entry in scope['entries']:

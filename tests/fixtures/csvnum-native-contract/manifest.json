@@ -1,0 +1,1036 @@
+{
+  "schema": "csvnum-native-contract-fixtures.v1",
+  "file_count": 206,
+  "files": [
+    {
+      "path": "case-map.json",
+      "size": 38525,
+      "sha256": "d934ed4a75b18129f91c59f267167ff9c554e8611e1607ff198cd705e84aeca3"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVABL_CMD_NEGATIVE_20261116/case.json",
+      "size": 1310,
+      "sha256": "2ad6ba58ac4603fbde2f58a1a181dadb2b05ed08a78b56a623fe72335fbfcf79"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVABL_CMD_NEGATIVE_20261116/expected/public.stdout.txt",
+      "size": 143,
+      "sha256": "58331965744fbe5b70f3b8dbe3e356f299153bf7e8df7d4b06811b5038a65bee"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVABL_CMD_NEGATIVE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVABL_CMD_NEGATIVE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVABL_CMD_NEGATIVE_20261116/variant/ERB/MAIN.ERB",
+      "size": 495,
+      "sha256": "8ca86321563f11428ff6bb2ee826793f575f12f40947b9fb607bbe30da261f0e"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVABL_CMD_SIZE_20261116/case.json",
+      "size": 1290,
+      "sha256": "01ce1f2e520b3c4673c527418067239871cb4bbde079bf9df0fa94f768f6cf58"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVABL_CMD_SIZE_20261116/expected/public.stdout.txt",
+      "size": 139,
+      "sha256": "8ec2863c6bfd8e2873322585140d3bf734e5f6dd899713c24141976d0d7e7544"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVABL_CMD_SIZE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVABL_CMD_SIZE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVABL_CMD_SIZE_20261116/variant/ERB/MAIN.ERB",
+      "size": 484,
+      "sha256": "14d9c5da45192aa99354ec69a8f775330769dcf3aea26e9e68ef313566f1a47f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVABL_EXPR_NEGATIVE_20261116/case.json",
+      "size": 1315,
+      "sha256": "2c040baf0e208e152e48c99c12c955cee1108447154b28539c5511e97be82c1c"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVABL_EXPR_NEGATIVE_20261116/expected/public.stdout.txt",
+      "size": 144,
+      "sha256": "644b575bf65d82eadc087a38ea1d751b463c180467e642ca9a25c83f091acf2a"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVABL_EXPR_NEGATIVE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVABL_EXPR_NEGATIVE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVABL_EXPR_NEGATIVE_20261116/variant/ERB/MAIN.ERB",
+      "size": 496,
+      "sha256": "eb3ef66481bf353e3c9b6b04b3f5d24b246a20d9cf0c64d79d4ee52d095e917e"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVABL_EXPR_SIZE_20261116/case.json",
+      "size": 1295,
+      "sha256": "b407bd13cbd76310fc002367793cf661375c4038ee27fc00d1f94fa64db5743f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVABL_EXPR_SIZE_20261116/expected/public.stdout.txt",
+      "size": 140,
+      "sha256": "c0e0e077ac99bb0fcc8bb867ccfbf91b97961430ca6c193abc0d4cca3b6c9964"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVABL_EXPR_SIZE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVABL_EXPR_SIZE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVABL_EXPR_SIZE_20261116/variant/ERB/MAIN.ERB",
+      "size": 485,
+      "sha256": "0567fceca45ec00c3d4863e391f827c2f52f4f85f54d52c8234d15325abb4892"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_GUARD_OFF_20261116/case.json",
+      "size": 1458,
+      "sha256": "fc9118190c6a7028de773b4bdda18cad7a274a56a352affa616905d569e19c35"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_GUARD_OFF_20261116/expected/public.stdout.txt",
+      "size": 173,
+      "sha256": "95ac06d3d4c6f4ae2e6c100878ab7eefecbd842f4682d0b299957cd774a8f55c"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_GUARD_OFF_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_GUARD_OFF_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_GUARD_OFF_20261116/variant/ERB/MAIN.ERB",
+      "size": 598,
+      "sha256": "f15cc3bd7c6053da7760f0512d00c570673e6b3ffe31caa831251b11f7349400"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_MISSING99_20261116/case.json",
+      "size": 1382,
+      "sha256": "c3f1625ad12cd5032eac21712cb40dbd0b59847ee13a6a480454427706077eb0"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_MISSING99_20261116/expected/public.stdout.txt",
+      "size": 173,
+      "sha256": "70ca773598ce16c10c57cc5dba7e183f86663eb81be0fd106c191c87b7c42824"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_MISSING99_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_MISSING99_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_MISSING99_20261116/variant/ERB/MAIN.ERB",
+      "size": 598,
+      "sha256": "905672872831ba5f2cfb191e018e1bb0254f7b772e6fcf5e208a0dd2750c3235"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_NEGATIVE_20261116/case.json",
+      "size": 1315,
+      "sha256": "ec0bc75f363a8274fc6dadbc9f9a208a0c79c7b3beca0915f60c2452811f1745"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_NEGATIVE_20261116/expected/public.stdout.txt",
+      "size": 144,
+      "sha256": "a9e0bfef0b56f7c6b4279030b528d0d0291d5a1d67846c10954ecc751971e8ac"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_NEGATIVE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_NEGATIVE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_NEGATIVE_20261116/variant/ERB/MAIN.ERB",
+      "size": 499,
+      "sha256": "46d4dd3e5ff757efeeb2c442e132e6c707a37ff0d60f8a801ac61cb26bb7627f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_SIZE_20261116/case.json",
+      "size": 1295,
+      "sha256": "20103ab053b61c039e947dc429d42d8833fb94558ab91203acac4dc8d2c142d4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_SIZE_20261116/expected/public.stdout.txt",
+      "size": 140,
+      "sha256": "38f4b23bd34ce6b02224d6f9aeb466dce429a0b98a03278397391e71ace19050"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_SIZE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_SIZE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_SIZE_20261116/variant/ERB/MAIN.ERB",
+      "size": 488,
+      "sha256": "29f55d60c9cb9bef5513aff06394aa7f73318254e06e29fc1bf7dd5c3df4bc57"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_THIRD_FAULT_0_20261116/case.json",
+      "size": 1373,
+      "sha256": "56bc09f4b7f7b25651d2ec8dcec9047427a4950365420b2141795dfc6f3b7533"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_THIRD_FAULT_0_20261116/expected/public.stdout.txt",
+      "size": 177,
+      "sha256": "f3ee454743d7e5b3d816b2f5c684658c8fd71e70a985277e3d8afc26edb7c05d"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_THIRD_FAULT_0_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_THIRD_FAULT_0_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_THIRD_FAULT_0_20261116/variant/ERB/MAIN.ERB",
+      "size": 616,
+      "sha256": "5fc89e8e26847d77917d82a531dd1c38eb7ed682582df92344a77cf0a8a19a45"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_THIRD_FAULT_1_20261116/case.json",
+      "size": 1602,
+      "sha256": "fb87650357915ff7cb49ea9fa77bd40f0c2f62e1b2d12f58eeab2f02dd2e4a2d"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_THIRD_FAULT_1_20261116/expected/public.stdout.txt",
+      "size": 177,
+      "sha256": "642572991bff71b5339e4691882b3245618521babcaed122518d2ff8972701df"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_THIRD_FAULT_1_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_THIRD_FAULT_1_20261116/variant/csv/CHARA30.CSV",
+      "size": 277,
+      "sha256": "a87682688b5312ae929c6b44ff093a7df2eb1edfe3ae89f81fb4a4b826bb4f60"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_THIRD_FAULT_1_20261116/variant/emuera.config",
+      "size": 2098,
+      "sha256": "7c37efd9049278258fa7b9572e7567d0cac53d6dcc12e2a7d75720136e816a18"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_CMD_THIRD_FAULT_1_20261116/variant/ERB/MAIN.ERB",
+      "size": 616,
+      "sha256": "00803886c4696684edaadd62672529751917dd8f384c42a7b55950dc84fafb07"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_GUARD_OFF_20261116/case.json",
+      "size": 1463,
+      "sha256": "a1899e20d832f6587ff20083bea01d0c256727730ab25582e1316dd2a3cb8769"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_GUARD_OFF_20261116/expected/public.stdout.txt",
+      "size": 174,
+      "sha256": "f30aa9362b2009287900fc3507b533164e714434194f15336e87af8b49c8be76"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_GUARD_OFF_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_GUARD_OFF_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_GUARD_OFF_20261116/variant/ERB/MAIN.ERB",
+      "size": 599,
+      "sha256": "165478a1694890743a9bbd5992c945cf7cac48f57d4652ab059519bac031223b"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_MISSING99_20261116/case.json",
+      "size": 1387,
+      "sha256": "022575eefc18c3392bcdea0d70ea380bc264d98a650dfaf6e00c8bb043c83a4d"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_MISSING99_20261116/expected/public.stdout.txt",
+      "size": 174,
+      "sha256": "e1b15e67503505e887f8a1b92daa5dd5d87d2ddcf4e27918bd44fb06a24f9b92"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_MISSING99_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_MISSING99_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_MISSING99_20261116/variant/ERB/MAIN.ERB",
+      "size": 599,
+      "sha256": "32128ef766a521f2389dfea3391a51c8085fef78aeb504097e7635611b787dab"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_NEGATIVE_20261116/case.json",
+      "size": 1320,
+      "sha256": "ac012f1b8e77620443554e73de47aad1373fd86fcc536b53028be1c8098c1e4d"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_NEGATIVE_20261116/expected/public.stdout.txt",
+      "size": 145,
+      "sha256": "026f76d12b157d7d9039686b57ff1ed94f00b7b944aefc6ade07491ca9699e03"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_NEGATIVE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_NEGATIVE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_NEGATIVE_20261116/variant/ERB/MAIN.ERB",
+      "size": 500,
+      "sha256": "cca828c696ec3ed2911a687391b01c84d253b710be2d415c1e59fa701f3b00e1"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_SIZE_20261116/case.json",
+      "size": 1300,
+      "sha256": "7d9f00417a0e88268e192f00873564f02fe84df5c9c3757be9d7e8dc34e1c6c4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_SIZE_20261116/expected/public.stdout.txt",
+      "size": 141,
+      "sha256": "71260d185f51e147f6ecb79176b3ad07c49146d067f0e02cbe9784becd016cc8"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_SIZE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_SIZE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_SIZE_20261116/variant/ERB/MAIN.ERB",
+      "size": 489,
+      "sha256": "c2bae355627c93d123dcb290da8681c264101a2ed8d2d375c184266823209c0e"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_THIRD_FAULT_0_20261116/case.json",
+      "size": 1378,
+      "sha256": "6a7685a94ab5404dd97c88c5f0f1d8cb3766e346f64bd88b8583ee6efa553552"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_THIRD_FAULT_0_20261116/expected/public.stdout.txt",
+      "size": 178,
+      "sha256": "c78c1ae832ff665b6ba6a973a631095c37b17950c07613ecdd0751f55697741d"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_THIRD_FAULT_0_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_THIRD_FAULT_0_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_THIRD_FAULT_0_20261116/variant/ERB/MAIN.ERB",
+      "size": 617,
+      "sha256": "d9a8e070d26b10128e05c2ec53acccb57d06c7e590337befea81df30526fb29a"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_THIRD_FAULT_1_20261116/case.json",
+      "size": 1607,
+      "sha256": "d29bcea2ede67a3b90e99bfc79d5b57a0b32efb5a393fc1d843461ff2b1fd5a0"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_THIRD_FAULT_1_20261116/expected/public.stdout.txt",
+      "size": 178,
+      "sha256": "31bd2af46cc986407da8cac60c0b43b610a5d88fe8c0451c1d52f0708f82a995"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_THIRD_FAULT_1_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_THIRD_FAULT_1_20261116/variant/csv/CHARA30.CSV",
+      "size": 277,
+      "sha256": "a87682688b5312ae929c6b44ff093a7df2eb1edfe3ae89f81fb4a4b826bb4f60"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_THIRD_FAULT_1_20261116/variant/emuera.config",
+      "size": 2098,
+      "sha256": "7c37efd9049278258fa7b9572e7567d0cac53d6dcc12e2a7d75720136e816a18"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVBASE_EXPR_THIRD_FAULT_1_20261116/variant/ERB/MAIN.ERB",
+      "size": 617,
+      "sha256": "a4d7b08185df78e0d19cc9b4470dd1ff3828c6c62d4360ce5d1df18bed1bab91"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_GUARD_OFF_20261116/case.json",
+      "size": 1458,
+      "sha256": "7fb4c7ddfadb300979222c71b07dadcc53889907cc9629372db1d190d02c7208"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_GUARD_OFF_20261116/expected/public.stdout.txt",
+      "size": 173,
+      "sha256": "dd6d0fc05134438d7ca8cdbf2576695cb5f0a52a7bc2a453f85ad0cdba8fe4d5"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_GUARD_OFF_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_GUARD_OFF_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_GUARD_OFF_20261116/variant/ERB/MAIN.ERB",
+      "size": 601,
+      "sha256": "0a419b1cf86d84fc9f02efc3198f8dfd588d01fed8ad9bf5c4f2fc7b4a78d88b"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_MISSING99_20261116/case.json",
+      "size": 1382,
+      "sha256": "119e3db2b663491f074669b40a08b77317cc30cfecfb44b33d57559255d40488"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_MISSING99_20261116/expected/public.stdout.txt",
+      "size": 173,
+      "sha256": "651610964e114a213cda5f3c39b80052e2d05019ac22a38634a02b65d45bd6e4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_MISSING99_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_MISSING99_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_MISSING99_20261116/variant/ERB/MAIN.ERB",
+      "size": 601,
+      "sha256": "75607ee56401912988676d097863799353b961d7eb69661451f1832a0edf812f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_NEGATIVE_20261116/case.json",
+      "size": 1322,
+      "sha256": "e6e7e57a197e67f23974bf5bee04e43123b54e0f6a463f7e21dd06eb4aacbbe3"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_NEGATIVE_20261116/expected/public.stdout.txt",
+      "size": 144,
+      "sha256": "7ff98d3113c7ad486c26b8ecd2410a2388660c7494a8d76c48e277125be81a38"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_NEGATIVE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_NEGATIVE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_NEGATIVE_20261116/variant/ERB/MAIN.ERB",
+      "size": 502,
+      "sha256": "70bdcff49cda20bce46e04388d7ca7b87dc7db5cf46653684e1592a9deff0af3"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_SIZE_20261116/case.json",
+      "size": 1302,
+      "sha256": "63a1798d9bfee446e4cced87557f33941b6a19144b9a9c4ee81827b45e15a601"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_SIZE_20261116/expected/public.stdout.txt",
+      "size": 140,
+      "sha256": "a8cdea738c8dd4f37284f15e7db46c93adeb6dec618c29d64dadc33f4e97b628"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_SIZE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_SIZE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_SIZE_20261116/variant/ERB/MAIN.ERB",
+      "size": 491,
+      "sha256": "cbc81c06119f59fcc87d92d5419fa7cff73fdd30520ac95504b026d28925a529"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_THIRD_FAULT_0_20261116/case.json",
+      "size": 1373,
+      "sha256": "42f93f3a3164d5dce7a236eb358e57b61e0c21c0ca05f8397149ec3b290cd65f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_THIRD_FAULT_0_20261116/expected/public.stdout.txt",
+      "size": 177,
+      "sha256": "4e274846cb7abd6425835ebe1a7625ff7c8b7ec416a9dc4b11e5e35686b2ce15"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_THIRD_FAULT_0_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_THIRD_FAULT_0_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_THIRD_FAULT_0_20261116/variant/ERB/MAIN.ERB",
+      "size": 619,
+      "sha256": "e6125f0a96879105666764a888592c33fd9202aceeba0b38c264ba458cd10e6f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_THIRD_FAULT_1_20261116/case.json",
+      "size": 1602,
+      "sha256": "3fd9435ccbd35f7da1ff85a73cc0b8c539e7237ddb7c728a924547ede77581cf"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_THIRD_FAULT_1_20261116/expected/public.stdout.txt",
+      "size": 177,
+      "sha256": "42fb44fb04d75cf9b6d5145ed6d3a71b7b27e5357fbb5fb43bc3158f33665f9b"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_THIRD_FAULT_1_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_THIRD_FAULT_1_20261116/variant/csv/CHARA30.CSV",
+      "size": 277,
+      "sha256": "a87682688b5312ae929c6b44ff093a7df2eb1edfe3ae89f81fb4a4b826bb4f60"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_THIRD_FAULT_1_20261116/variant/emuera.config",
+      "size": 2098,
+      "sha256": "7c37efd9049278258fa7b9572e7567d0cac53d6dcc12e2a7d75720136e816a18"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_CMD_THIRD_FAULT_1_20261116/variant/ERB/MAIN.ERB",
+      "size": 619,
+      "sha256": "c9cbb2f8aaf9aa4e04bbedd98bb8bfa7a32eae23bffdc863e3011f5823ffd36c"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_GUARD_OFF_20261116/case.json",
+      "size": 1463,
+      "sha256": "fa1302f2c6b2d0fa6d44c95cb91cedeebe577da8146bb7ee138b8fdad3b9cc45"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_GUARD_OFF_20261116/expected/public.stdout.txt",
+      "size": 174,
+      "sha256": "7191c820762769adf8141d00da20e417afe588d44c304bfd718e216bcef6e444"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_GUARD_OFF_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_GUARD_OFF_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_GUARD_OFF_20261116/variant/ERB/MAIN.ERB",
+      "size": 612,
+      "sha256": "a3bd2ab6369ae860c56bc151dc2315794629355b835852f751fa455001cc4d71"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_MISSING99_20261116/case.json",
+      "size": 1387,
+      "sha256": "f38697236ce64a572403fd8a51234c9274e0310f049d1adb0de70869283b39cf"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_MISSING99_20261116/expected/public.stdout.txt",
+      "size": 174,
+      "sha256": "530e4b7d24b5894075d0961fc72af20b26fe431b7eba151f5f6312398df58e17"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_MISSING99_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_MISSING99_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_MISSING99_20261116/variant/ERB/MAIN.ERB",
+      "size": 612,
+      "sha256": "bd4bf46ded6cf0fad1a359a5bbcf29fe05a2189a856ff81431c89924849393fa"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_NEGATIVE_20261116/case.json",
+      "size": 1327,
+      "sha256": "80679b5c3ba1930c7373597be6c1b616592894140702a05c6bcc923b08cb5349"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_NEGATIVE_20261116/expected/public.stdout.txt",
+      "size": 145,
+      "sha256": "d607b5bd4b5fec8ed0739503b922b2db195cc37678ce763a8b81025e894412bd"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_NEGATIVE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_NEGATIVE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_NEGATIVE_20261116/variant/ERB/MAIN.ERB",
+      "size": 513,
+      "sha256": "a6b4c83ac198c7610af31c73db3a1bbb04f608422fc49d0527c8da8ce027805e"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_SIZE_20261116/case.json",
+      "size": 1307,
+      "sha256": "b7a47b2700a4df6faee878c72bc807505a4ed9e5470d33a44227078b5ede9dca"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_SIZE_20261116/expected/public.stdout.txt",
+      "size": 141,
+      "sha256": "be79c0ad13714b3eca58e6150ffaafab900b80aa7ffecc9dd4320b4c63bf236c"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_SIZE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_SIZE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_SIZE_20261116/variant/ERB/MAIN.ERB",
+      "size": 502,
+      "sha256": "17d8b91f8ff637258a404920afe8f7fad5a0b4b6f158d0bc4b9fb15280fcde88"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_THIRD_FAULT_0_20261116/case.json",
+      "size": 1378,
+      "sha256": "eaa9c9d532449e2a8bf929319f2f96652833d59e9e568ec46b71d2cea60bbf56"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_THIRD_FAULT_0_20261116/expected/public.stdout.txt",
+      "size": 178,
+      "sha256": "5b045424ca9f49d1091a52eaa11152cb26762509f5eb07b12d0d4cdeef74db5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_THIRD_FAULT_0_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_THIRD_FAULT_0_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_THIRD_FAULT_0_20261116/variant/ERB/MAIN.ERB",
+      "size": 630,
+      "sha256": "e9a8b19016df63325b37c281938c2d29caf38efa2118f064990bf47ffd89aab2"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_THIRD_FAULT_1_20261116/case.json",
+      "size": 1607,
+      "sha256": "d341f9932e924f1a65cdc17fb25ebd3fd5d6e131b764b721363241a5d4808fdc"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_THIRD_FAULT_1_20261116/expected/public.stdout.txt",
+      "size": 178,
+      "sha256": "1af3860dbc9fa019461cde15f73fbf63babaaa397cf0e70ceb617fd01e0125e5"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_THIRD_FAULT_1_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_THIRD_FAULT_1_20261116/variant/csv/CHARA30.CSV",
+      "size": 277,
+      "sha256": "a87682688b5312ae929c6b44ff093a7df2eb1edfe3ae89f81fb4a4b826bb4f60"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_THIRD_FAULT_1_20261116/variant/emuera.config",
+      "size": 2098,
+      "sha256": "7c37efd9049278258fa7b9572e7567d0cac53d6dcc12e2a7d75720136e816a18"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVCSTR_EXPR_THIRD_FAULT_1_20261116/variant/ERB/MAIN.ERB",
+      "size": 630,
+      "sha256": "e846471cdfe95226d42a4bba53af9ae9e250af1a6a35bbbf53d38e7720a33e24"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVEXP_CMD_NEGATIVE_20261116/case.json",
+      "size": 1310,
+      "sha256": "1ab9674e6c47fcf81bdab75d8f8a33e613d5d77797d8e180f9ce1fe32629f307"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVEXP_CMD_NEGATIVE_20261116/expected/public.stdout.txt",
+      "size": 143,
+      "sha256": "be1f996051542b51a9b24458213c95de01ea48c4203c16a5be3817519e47116c"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVEXP_CMD_NEGATIVE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVEXP_CMD_NEGATIVE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVEXP_CMD_NEGATIVE_20261116/variant/ERB/MAIN.ERB",
+      "size": 495,
+      "sha256": "4c2e43f366848488fa1c1b50b0f126b23beb55b5e57b1d2238b22d71d9ceb9da"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVEXP_CMD_SIZE_20261116/case.json",
+      "size": 1290,
+      "sha256": "47d7b4d92bcf4bbacacad7551b448865b7aed94b9f01d30be5cfa7626862d508"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVEXP_CMD_SIZE_20261116/expected/public.stdout.txt",
+      "size": 139,
+      "sha256": "622097f57193d20b0dbd64ea640807ad159554570d43a0f338bfe7b84b5211fd"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVEXP_CMD_SIZE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVEXP_CMD_SIZE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVEXP_CMD_SIZE_20261116/variant/ERB/MAIN.ERB",
+      "size": 484,
+      "sha256": "c11a7b5a08ddb5fdd087f9dbb52473dbbf1a0499500c42ee44b10e0a71e86597"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVEXP_EXPR_NEGATIVE_20261116/case.json",
+      "size": 1315,
+      "sha256": "7f5638e2eb4aa17290df2f72bd154348afb98f215d92fe148a1092fb58bf49c5"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVEXP_EXPR_NEGATIVE_20261116/expected/public.stdout.txt",
+      "size": 144,
+      "sha256": "3d68254c6bbb2f41b26b49f928c7cdd770e3547096e4b0affe63ccdb99bad0bf"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVEXP_EXPR_NEGATIVE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVEXP_EXPR_NEGATIVE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVEXP_EXPR_NEGATIVE_20261116/variant/ERB/MAIN.ERB",
+      "size": 496,
+      "sha256": "ad1ff6a41238252e66081c21eb3e5f6f53a7e5df385492edae9260073a8d8153"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVEXP_EXPR_SIZE_20261116/case.json",
+      "size": 1295,
+      "sha256": "5d7b5068ca193075042f7d291f11b35de8a110fc198c775d77a5238bbcaac7cd"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVEXP_EXPR_SIZE_20261116/expected/public.stdout.txt",
+      "size": 140,
+      "sha256": "2c66e4b2e50269fecb6c30a8608e09e75b04b15cb7638020ea89b39605670f85"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVEXP_EXPR_SIZE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVEXP_EXPR_SIZE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVEXP_EXPR_SIZE_20261116/variant/ERB/MAIN.ERB",
+      "size": 485,
+      "sha256": "7e61e3013398732507deaff61e8696eb3db700ee4c2bfe5a35db52b3e564ce07"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVMARK_CMD_NEGATIVE_20261116/case.json",
+      "size": 1315,
+      "sha256": "6046ca2b15453cb8830386f6e1c3cb44ec72fb3f7bda5603bd0b5367cd7b3517"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVMARK_CMD_NEGATIVE_20261116/expected/public.stdout.txt",
+      "size": 144,
+      "sha256": "63b4f1fc57b159bd0d32be0dbbb7cdda006bcee9bde462f477f453c4fb84a056"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVMARK_CMD_NEGATIVE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVMARK_CMD_NEGATIVE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVMARK_CMD_NEGATIVE_20261116/variant/ERB/MAIN.ERB",
+      "size": 499,
+      "sha256": "a14a59957e568e13a24601d155859aa27df298bf18c25ea37ffc43611b600a7f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVMARK_CMD_SIZE_20261116/case.json",
+      "size": 1295,
+      "sha256": "46a88bc69eeae8430fd3c48fbbd025b41f4f9f8789d0561e313eadbc43a18723"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVMARK_CMD_SIZE_20261116/expected/public.stdout.txt",
+      "size": 140,
+      "sha256": "97e53d1ef731f9d0651240e2027a693151ac85304b5390dbfd324bbdfaf00b84"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVMARK_CMD_SIZE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVMARK_CMD_SIZE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVMARK_CMD_SIZE_20261116/variant/ERB/MAIN.ERB",
+      "size": 488,
+      "sha256": "fb00f54a3d5ce9d3776a12538b988a61cefa2553385ce94393fe319634c9d867"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVMARK_EXPR_NEGATIVE_20261116/case.json",
+      "size": 1320,
+      "sha256": "bed186b5fc50e7879ac11c3299a1a4891bea08d057abe68d4f5b1f27e63efe99"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVMARK_EXPR_NEGATIVE_20261116/expected/public.stdout.txt",
+      "size": 145,
+      "sha256": "66fb759ab5c4d65418bcdf604a96396ae0659d309d4c87a039cf07963e727501"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVMARK_EXPR_NEGATIVE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVMARK_EXPR_NEGATIVE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVMARK_EXPR_NEGATIVE_20261116/variant/ERB/MAIN.ERB",
+      "size": 500,
+      "sha256": "3040a114c253809096bd5c3a990bbc1ff26d86de4c1d1a266965825392d055d1"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVMARK_EXPR_SIZE_20261116/case.json",
+      "size": 1300,
+      "sha256": "76aea0b91d1ce11cf3977309332353fbf7f162bf4e9788f9b9bd6034133d9bee"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVMARK_EXPR_SIZE_20261116/expected/public.stdout.txt",
+      "size": 141,
+      "sha256": "291bb8e8f3f7f5c3cf470d1d5d1aadaa470bbd957d0bcf9a057a3f6a8a935de0"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVMARK_EXPR_SIZE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVMARK_EXPR_SIZE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVMARK_EXPR_SIZE_20261116/variant/ERB/MAIN.ERB",
+      "size": 489,
+      "sha256": "8f4e3d1321eadc53b7b06a7653bb4d52c045bd52f36d5434d8dd734463d31791"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVRELATION_CMD_NEGATIVE_20261116/case.json",
+      "size": 1335,
+      "sha256": "f4e08a7243f52583f16919ca0f754b0c7ad7b740c02facb27bdcfa5fb8b3fda6"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVRELATION_CMD_NEGATIVE_20261116/expected/public.stdout.txt",
+      "size": 148,
+      "sha256": "09f9ffbfa3066d7ee519ad73dcdd5f9f2ff9c0eaccbc1ac3b635c7e571941f57"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVRELATION_CMD_NEGATIVE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVRELATION_CMD_NEGATIVE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVRELATION_CMD_NEGATIVE_20261116/variant/ERB/MAIN.ERB",
+      "size": 515,
+      "sha256": "4a2b838ff522256bbb5ce7d82b8c9acd35ac4a1c5abab1446efc60830dc7aef5"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVRELATION_CMD_SIZE_20261116/case.json",
+      "size": 1315,
+      "sha256": "edead8a18de0cff75dcb7fe1ea4950d1e2f0f2dc1d04f71d8a407a1888f602d7"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVRELATION_CMD_SIZE_20261116/expected/public.stdout.txt",
+      "size": 144,
+      "sha256": "aad5dce17206db4442c197891aeb91bb40859adc9d35544d2a9f704027e11a20"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVRELATION_CMD_SIZE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVRELATION_CMD_SIZE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVRELATION_CMD_SIZE_20261116/variant/ERB/MAIN.ERB",
+      "size": 504,
+      "sha256": "49cf111c8aabdf099c2b2047ba818355abd6fa4caf4ce29b1fdbae2a6ef75024"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVRELATION_EXPR_NEGATIVE_20261116/case.json",
+      "size": 1340,
+      "sha256": "a9f36a63f4787e0fd92ce1415712b8706f0d5d0fc4ce9951c07594d36f0c3bb6"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVRELATION_EXPR_NEGATIVE_20261116/expected/public.stdout.txt",
+      "size": 149,
+      "sha256": "8f6576bece10d352630f7a54b448eb5be3a692a5db607401f83321f75affcea0"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVRELATION_EXPR_NEGATIVE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVRELATION_EXPR_NEGATIVE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVRELATION_EXPR_NEGATIVE_20261116/variant/ERB/MAIN.ERB",
+      "size": 516,
+      "sha256": "d71e9b0940bbf1f41e6b7782d79fb3b3ee3ad0b584711d2948d7578d4af9a879"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVRELATION_EXPR_SIZE_20261116/case.json",
+      "size": 1320,
+      "sha256": "24e2b2982affdecfa87b8dfed44ebe1a95869a36288a1e35d20ead87e5784f7d"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVRELATION_EXPR_SIZE_20261116/expected/public.stdout.txt",
+      "size": 145,
+      "sha256": "6d45a6f4ef0d5b75a9117b759c7be84563f54d208c607634bcfa401199ff9ea6"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVRELATION_EXPR_SIZE_20261116/variant/csv/CHARA10.CSV",
+      "size": 269,
+      "sha256": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVRELATION_EXPR_SIZE_20261116/variant/emuera.config",
+      "size": 2097,
+      "sha256": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+    },
+    {
+      "path": "cases/CSVNUM_RECORDED_CSVRELATION_EXPR_SIZE_20261116/variant/ERB/MAIN.ERB",
+      "size": 505,
+      "sha256": "d98d7de01561bc3c82522ecf0d4608aeea072eee0872e3b215b2216fc5a20ba9"
+    },
+    {
+      "path": "README.md",
+      "size": 1441,
+      "sha256": "ffaeabf50190f9053b6186f5d1f5bbae1a5cd42ab24bde2d9fb998f36bb680e4"
+    }
+  ]
+}

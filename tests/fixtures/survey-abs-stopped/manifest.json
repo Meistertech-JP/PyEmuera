@@ -1,0 +1,63 @@
+{
+  "source": "evidence/abs-stopped-state-parent-review-20261116/CASE_RECORDS.json",
+  "source_sha256": "53657f7d6cb3fbf902aaef679a34107a54e1ce595e24e493f3a6d6a2903ed3dd",
+  "cases": [
+    {
+      "case_id": "ABS_STOPPED_20261116_CONTROL",
+      "stop_line": null,
+      "native_selected_reads": [
+        [
+          761116,
+          861116,
+          "ABS_KEEP"
+        ],
+        [
+          7,
+          861116,
+          "ABS_KEEP"
+        ]
+      ],
+      "script": "1fae769981529ebc1aaae174049208ee56adc41a0c91457fbfcb683c8f70241c.erb",
+      "config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+      "native_log": "2a4fdf63ddf4f4684013f889fbcbf61e1bb9119852430dc7d2bf8b97337519d0.log"
+    },
+    {
+      "case_id": "ABS_STOPPED_20261116_ORIGINAL_ERROR",
+      "stop_line": 4,
+      "native_selected_reads": [
+        [
+          0,
+          0,
+          ""
+        ],
+        [
+          0,
+          0,
+          ""
+        ]
+      ],
+      "script": "87073b29e43f5b6b5ab501467f4a36d3fd0a074b3b6d2805ef9ac3e7e3a85d03.erb",
+      "config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+      "native_log": "2439c5820f571366d7b924542ec073d0c03d8bb8a0254817d685476a8ce43ca8.log"
+    },
+    {
+      "case_id": "ABS_STOPPED_20261116_SENTINEL_ERROR",
+      "stop_line": 7,
+      "native_selected_reads": [
+        [
+          761116,
+          861116,
+          "ABS_KEEP"
+        ],
+        [
+          761116,
+          861116,
+          "ABS_KEEP"
+        ]
+      ],
+      "script": "56182dd0cb2aaeb498996a7827fd1cd4141e609c1200b551c94a8f49b0c5d27a.erb",
+      "config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+      "native_log": "ce4de3ed95b1de4b9876c3b5df1916737128cc1377307741d9081370f5b57c40.log"
+    }
+  ]
+}

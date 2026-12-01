@@ -1,0 +1,170 @@
+{
+  "survey_case_audit_sha256": "d0987ec48b0ae5788320f19498e452117dc69c0ec40c4cbe9372b5badd8dbe17",
+  "scenario_register_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+  "cases": {
+    "GMUTATE231_gdispose-expr-missing": {
+      "fixture": {
+        "path": "evidence/multi-group-second-72-20261117/assets/9783159a5e5e54dfd0c487705807335e8cd4523b8d2ceb31015682f304098a1e.bin",
+        "sha256": "9783159a5e5e54dfd0c487705807335e8cd4523b8d2ceb31015682f304098a1e",
+        "role": "fixture",
+        "source": "discovery:multi_group_second_72:shared:gdispose-expr-missing"
+      },
+      "config": {
+        "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_second_72:shared:gdispose-expr-missing"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-second-72-20261117/assets/a38b3f27bf555df58bdebacb872752eeaa013f1a577ee8435d7cf453a3032981.bin",
+        "sha256": "a38b3f27bf555df58bdebacb872752eeaa013f1a577ee8435d7cf453a3032981",
+        "role": "history",
+        "source": "discovery:multi_group_second_72:shared:gdispose-expr-missing"
+      },
+      "native_observations": [
+        "MISSING=0",
+        "MISSING_REPEAT=0",
+        "MISSING_STATE=0,0,0"
+      ],
+      "statement_line": 4,
+      "condition": "gdispose-expr-missing"
+    },
+    "GMUTATE231_gdispose-method-missing": {
+      "fixture": {
+        "path": "evidence/multi-group-second-72-20261117/assets/28775f8ec666dc27e0497dd1704ca0f7c0eae0cf53b4698198f34adbe7da1f0f.bin",
+        "sha256": "28775f8ec666dc27e0497dd1704ca0f7c0eae0cf53b4698198f34adbe7da1f0f",
+        "role": "fixture",
+        "source": "discovery:multi_group_second_72:shared:gdispose-method-missing"
+      },
+      "config": {
+        "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_second_72:shared:gdispose-method-missing"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-second-72-20261117/assets/b7ca47b2dbcf1f9abce4d52f2b6a9e353fd5f8106c87b1d946a4b449f0c077c0.bin",
+        "sha256": "b7ca47b2dbcf1f9abce4d52f2b6a9e353fd5f8106c87b1d946a4b449f0c077c0",
+        "role": "history",
+        "source": "discovery:multi_group_second_72:shared:gdispose-method-missing"
+      },
+      "native_observations": [
+        "MISSING=0",
+        "MISSING_REPEAT=0",
+        "MISSING_STATE=0,0,0"
+      ],
+      "statement_line": 5,
+      "condition": "gdispose-method-missing"
+    },
+    "GMUTATE231_gclear-expr-missing": {
+      "fixture": {
+        "path": "evidence/multi-group-second-72-20261117/assets/80587a296b024ee663554f0673425af53bf811ebe2483857a933d9f6589699fe.bin",
+        "sha256": "80587a296b024ee663554f0673425af53bf811ebe2483857a933d9f6589699fe",
+        "role": "fixture",
+        "source": "discovery:multi_group_second_72:shared:gclear-expr-missing"
+      },
+      "config": {
+        "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_second_72:shared:gclear-expr-missing"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-second-72-20261117/assets/df59c383515d520fb34e0fccb4ad2197d91434f9d1566c80ae5b3774fa981c35.bin",
+        "sha256": "df59c383515d520fb34e0fccb4ad2197d91434f9d1566c80ae5b3774fa981c35",
+        "role": "history",
+        "source": "discovery:multi_group_second_72:shared:gclear-expr-missing"
+      },
+      "native_observations": [
+        "MISSING=0",
+        "MISSING_REPEAT=0",
+        "MISSING_STATE=0,0,0"
+      ],
+      "statement_line": 4,
+      "condition": "gclear-expr-missing"
+    },
+    "GMUTATE231_gclear-method-missing": {
+      "fixture": {
+        "path": "evidence/multi-group-second-72-20261117/assets/1173ce6916af9130a31b20f0058831b1bd3a84be5b33296aa27ff9721626f478.bin",
+        "sha256": "1173ce6916af9130a31b20f0058831b1bd3a84be5b33296aa27ff9721626f478",
+        "role": "fixture",
+        "source": "discovery:multi_group_second_72:shared:gclear-method-missing"
+      },
+      "config": {
+        "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_second_72:shared:gclear-method-missing"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-second-72-20261117/assets/ed5fc6a748f4febedbed711d2b7791657686ecec7c41037df17d8a5a76bd62fb.bin",
+        "sha256": "ed5fc6a748f4febedbed711d2b7791657686ecec7c41037df17d8a5a76bd62fb",
+        "role": "history",
+        "source": "discovery:multi_group_second_72:shared:gclear-method-missing"
+      },
+      "native_observations": [
+        "MISSING=0",
+        "MISSING_REPEAT=0",
+        "MISSING_STATE=0,0,0"
+      ],
+      "statement_line": 5,
+      "condition": "gclear-method-missing"
+    },
+    "GMUTATE231_gsetcolor-expr-missing": {
+      "fixture": {
+        "path": "evidence/multi-group-second-72-20261117/assets/74191d34c7f91c0d7e7706906b627814ef03e31a19b5e929de7102e4a976ce9e.bin",
+        "sha256": "74191d34c7f91c0d7e7706906b627814ef03e31a19b5e929de7102e4a976ce9e",
+        "role": "fixture",
+        "source": "discovery:multi_group_second_72:shared:gsetcolor-expr-missing"
+      },
+      "config": {
+        "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_second_72:shared:gsetcolor-expr-missing"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-second-72-20261117/assets/05ff703a994ac7612f139d088e2a10de7125549d55f6fe19789318128c37e338.bin",
+        "sha256": "05ff703a994ac7612f139d088e2a10de7125549d55f6fe19789318128c37e338",
+        "role": "history",
+        "source": "discovery:multi_group_second_72:shared:gsetcolor-expr-missing"
+      },
+      "native_observations": [
+        "MISSING=0",
+        "MISSING_REPEAT=0",
+        "MISSING_SKIPS_INVALID_COLOR_POINT=0",
+        "MISSING_STATE=0,0,0"
+      ],
+      "statement_line": 4,
+      "condition": "gsetcolor-expr-missing"
+    },
+    "GMUTATE231_gsetcolor-method-missing": {
+      "fixture": {
+        "path": "evidence/multi-group-second-72-20261117/assets/d96a90c4766287a2604432f7f87b276ede919f242d8abe928b85050a18a17e63.bin",
+        "sha256": "d96a90c4766287a2604432f7f87b276ede919f242d8abe928b85050a18a17e63",
+        "role": "fixture",
+        "source": "discovery:multi_group_second_72:shared:gsetcolor-method-missing"
+      },
+      "config": {
+        "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_second_72:shared:gsetcolor-method-missing"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-second-72-20261117/assets/67bb7ec58c99428c47eef677892557569d44c13356bda0f1cf9b2c172900e9fe.bin",
+        "sha256": "67bb7ec58c99428c47eef677892557569d44c13356bda0f1cf9b2c172900e9fe",
+        "role": "history",
+        "source": "discovery:multi_group_second_72:shared:gsetcolor-method-missing"
+      },
+      "native_observations": [
+        "MISSING=0",
+        "MISSING_REPEAT=0",
+        "MISSING_SKIPS_INVALID_COLOR_POINT=0",
+        "MISSING_STATE=0,0,0"
+      ],
+      "statement_line": 5,
+      "condition": "gsetcolor-method-missing"
+    }
+  }
+}

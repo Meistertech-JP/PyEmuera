@@ -1,0 +1,144 @@
+{
+  "survey_case_audit_sha256": "d0987ec48b0ae5788320f19498e452117dc69c0ec40c4cbe9372b5badd8dbe17",
+  "scenario_register_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+  "cases": {
+    "GQUERY230_gwidth-expression-missing": {
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/13c7e927aeb62d64f5ee604c622dd421846a003c2026ca069af94a4fc65a181c.bin",
+        "sha256": "13c7e927aeb62d64f5ee604c622dd421846a003c2026ca069af94a4fc65a181c",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:gwidth-expression-missing"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:gwidth-expression-missing"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/dd57c0d58f1122486367bfbd32fc4750aaf6a42a24676567d3e7fe14f9d48890.bin",
+        "sha256": "dd57c0d58f1122486367bfbd32fc4750aaf6a42a24676567d3e7fe14f9d48890",
+        "role": "history",
+        "source": "discovery:multi_group_101:shared:gwidth-expression-missing"
+      },
+      "native_observation": "OBS230 1 missing VALUE=0 RESULT=701 RESULTS=[sentinel230] EVAL=1",
+      "statement_line": 9,
+      "condition": "gwidth-expression-missing"
+    },
+    "GQUERY230_gheight-expression-missing": {
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/7148a0f14d5c9f1ea85a1ee76e9aa1b5a3a05f9ab4e2b64026d2aaf344c2e5c1.bin",
+        "sha256": "7148a0f14d5c9f1ea85a1ee76e9aa1b5a3a05f9ab4e2b64026d2aaf344c2e5c1",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:gheight-expression-missing"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:gheight-expression-missing"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/5fcffe45143c755d38c813c26f616dfaae59b56a517ebe01f2de914e2ed2f3f3.bin",
+        "sha256": "5fcffe45143c755d38c813c26f616dfaae59b56a517ebe01f2de914e2ed2f3f3",
+        "role": "history",
+        "source": "discovery:multi_group_101:shared:gheight-expression-missing"
+      },
+      "native_observation": "OBS230 1 missing VALUE=0 RESULT=701 RESULTS=[sentinel230] EVAL=1",
+      "statement_line": 9,
+      "condition": "gheight-expression-missing"
+    },
+    "GQUERY230_ggetcolor-expression-missing": {
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/f46cb99f8f1552e7a247030f72722c2c47f4d86d5564528f4095ab07bd61ff6a.bin",
+        "sha256": "f46cb99f8f1552e7a247030f72722c2c47f4d86d5564528f4095ab07bd61ff6a",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:ggetcolor-expression-missing"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:ggetcolor-expression-missing"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/ed4bca81d190a3ad68c6df1510805a4ad71d17695d45e5eae20e7000ccadf15c.bin",
+        "sha256": "ed4bca81d190a3ad68c6df1510805a4ad71d17695d45e5eae20e7000ccadf15c",
+        "role": "history",
+        "source": "discovery:multi_group_101:shared:ggetcolor-expression-missing"
+      },
+      "native_observation": "OBS230 1 missing VALUE=-1 RESULT=701 RESULTS=[sentinel230] EVAL=1",
+      "statement_line": 9,
+      "condition": "ggetcolor-expression-missing"
+    },
+    "GQUERY230_gwidth-method-missing": {
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/8b706ef24362b74a79f74d7e341e5be5814a0856e4b01be3cf4fff81a1fff58f.bin",
+        "sha256": "8b706ef24362b74a79f74d7e341e5be5814a0856e4b01be3cf4fff81a1fff58f",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:gwidth-method-missing"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:gwidth-method-missing"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/88204652082c6e04c0d1faa562e00261c7fc53b53c01e9c73211c42f9455597c.bin",
+        "sha256": "88204652082c6e04c0d1faa562e00261c7fc53b53c01e9c73211c42f9455597c",
+        "role": "history",
+        "source": "discovery:multi_group_101:shared:gwidth-method-missing"
+      },
+      "native_observation": "OBS230 1 missing VALUE=0 RESULT=0 RESULTS=[sentinel230] EVAL=1",
+      "statement_line": 9,
+      "condition": "gwidth-method-missing"
+    },
+    "GQUERY230_gheight-method-missing": {
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/ff59ba06bef8987e4d890c999bff7266e11c4da5c23962a13ddfcc7535cfff4b.bin",
+        "sha256": "ff59ba06bef8987e4d890c999bff7266e11c4da5c23962a13ddfcc7535cfff4b",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:gheight-method-missing"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:gheight-method-missing"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/3491ee010fa5ccd062daa1391d00536ae0805f4f1a0622fd0be075f191cee895.bin",
+        "sha256": "3491ee010fa5ccd062daa1391d00536ae0805f4f1a0622fd0be075f191cee895",
+        "role": "history",
+        "source": "discovery:multi_group_101:shared:gheight-method-missing"
+      },
+      "native_observation": "OBS230 1 missing VALUE=0 RESULT=0 RESULTS=[sentinel230] EVAL=1",
+      "statement_line": 9,
+      "condition": "gheight-method-missing"
+    },
+    "GQUERY230_ggetcolor-method-missing": {
+      "fixture": {
+        "path": "evidence/multi-group-101-20261117/assets/967387c7d5d7b7170b8d6a4f8d40813956894f18225b8ed075746de084d93285.bin",
+        "sha256": "967387c7d5d7b7170b8d6a4f8d40813956894f18225b8ed075746de084d93285",
+        "role": "fixture",
+        "source": "discovery:multi_group_101:shared:ggetcolor-method-missing"
+      },
+      "config": {
+        "path": "evidence/multi-group-101-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_101:shared:ggetcolor-method-missing"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-101-20261117/assets/1974be050fc3b3c6596d1ad5ad06a4513300b77180d1741441072326957730b3.bin",
+        "sha256": "1974be050fc3b3c6596d1ad5ad06a4513300b77180d1741441072326957730b3",
+        "role": "history",
+        "source": "discovery:multi_group_101:shared:ggetcolor-method-missing"
+      },
+      "native_observation": "OBS230 1 missing VALUE=-1 RESULT=-1 RESULTS=[sentinel230] EVAL=1",
+      "statement_line": 9,
+      "condition": "ggetcolor-method-missing"
+    }
+  }
+}

@@ -31,7 +31,7 @@ class FatalProjection(unittest.TestCase):
         report = error.as_dict()
         self.assertEqual(report['code'], 'E_FLOW')
         self.assertEqual(report['diagnostic_presentation']['phase'], 'runtime-system-flow')
-        self.assertEqual(lines(error), ['関数の終端でエラーが発生しました:Emuera', '予期しないスクリプト終端です'])
+        self.assertEqual(lines(error), ['関数の終端でエラーが発生しました:Emuera1824+v24', '予期しないスクリプト終端です'])
         self.assertIsNone(report['file'])
 
     def test_other_flow_errors_keep_their_original_projection(self):

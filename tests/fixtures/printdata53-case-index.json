@@ -1,0 +1,3324 @@
+{
+  "schema": "pyemuera-printdata53-input-and-expectation-v1",
+  "case_count": 53,
+  "historical_1071_matches": 34,
+  "new_survey_cases": 19,
+  "source_archive": {
+    "name": "PyEmuera-Emuera1824-v24-survey-review-12.zip",
+    "sha256": "50d3f67a817a02dc9d35ac7ca42f6f5a57767f35e5010fe3cf2e80c09c9c0cd1",
+    "survey_index_member": "candidate/evidence/printdata-61-20261117/index.json",
+    "survey_index_sha256": "1de16534bf1ee8a309e93793819e409d91da1283864d4f1aac60fdee36cfe4b6"
+  },
+  "reference_note": "Native log contents are not distributed. Each case records the source archive member and SHA-256, with only selected marker lines, diagnostic body, and stop line projected into this index. The executable-to-source build identity was not established in the source survey.",
+  "cases": [
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_CHOICE_GOOD_PRINTDATA",
+      "case_id": "CHOICE_GOOD_PRINTDATA",
+      "batch_id": "BATCH001",
+      "historical_1071_case_id": null,
+      "historical_verdict": "matched_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATA",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/CHOICE_GOOD_PRINTDATA/ERB/MAIN.ERB",
+      "fixture_main_sha256": "91a916df6561e5e3d973c7f9a1892815f1382aaed2ae6b80deabf562fa1a3d37",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL CHOICE_GOOD_PRINTDATA PICK=0 NEXT=42",
+        "TARGET_BEFORE CHOICE_GOOD_PRINTDATA",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG GOOD COUNT=2 ORDER=12 CHOICE_AT_FORM=0",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATA SLOT=0 N=1000 S=[ROLE_0_CHOICE_GOOD_PRINTDATA]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATA SLOT=1 N=1001 S=[ROLE_1_CHOICE_GOOD_PRINTDATA]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATA SLOT=2 N=1002 S=[ROLE_2_CHOICE_GOOD_PRINTDATA]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATA SLOT=3 N=1003 S=[ROLE_3_CHOICE_GOOD_PRINTDATA]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATA SLOT=4 N=1004 S=[ROLE_4_CHOICE_GOOD_PRINTDATA]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATA SLOT=5 N=1005 S=[ROLE_5_CHOICE_GOOD_PRINTDATA]",
+        "FOLLOW CHOICE_GOOD_PRINTDATA",
+        "DERIVED_DONE CHOICE_GOOD_PRINTDATA"
+      ],
+      "native_log_source_member": "assets/BATCH001/native-01/raw.bin",
+      "native_log_sha256": "2c668aac7e5543237872390e5873f3950791eb22218ae7bc0f53f159ed8f1cbc",
+      "native_repeat_log_sha256": "2c668aac7e5543237872390e5873f3950791eb22218ae7bc0f53f159ed8f1cbc",
+      "compatibility_resolution": "new_to_1071",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_public_stop_line": null,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": true,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 0,
+      "saved_public_stdout_sha256": "d4ba02da6c057bca0ec1cae19aaba8bdd53da581fc92fdad91174ebc874904f1",
+      "saved_public_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_CHOICE_GOOD_PRINTDATAL",
+      "case_id": "CHOICE_GOOD_PRINTDATAL",
+      "batch_id": "BATCH002",
+      "historical_1071_case_id": null,
+      "historical_verdict": "matched_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATAL",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/CHOICE_GOOD_PRINTDATAL/ERB/MAIN.ERB",
+      "fixture_main_sha256": "683485d92ab71e7f559a31bdae532dd9d7288cbad2c0d4c7a142f0d4c5edb720",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL CHOICE_GOOD_PRINTDATAL PICK=0 NEXT=42",
+        "TARGET_BEFORE CHOICE_GOOD_PRINTDATAL",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG GOOD COUNT=2 ORDER=12 CHOICE_AT_FORM=0",
+        "TARGET_AFTER CHOICE_GOOD_PRINTDATAL",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAL SLOT=0 N=1000 S=[ROLE_0_CHOICE_GOOD_PRINTDATAL]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAL SLOT=1 N=1001 S=[ROLE_1_CHOICE_GOOD_PRINTDATAL]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAL SLOT=2 N=1002 S=[ROLE_2_CHOICE_GOOD_PRINTDATAL]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAL SLOT=3 N=1003 S=[ROLE_3_CHOICE_GOOD_PRINTDATAL]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAL SLOT=4 N=1004 S=[ROLE_4_CHOICE_GOOD_PRINTDATAL]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAL SLOT=5 N=1005 S=[ROLE_5_CHOICE_GOOD_PRINTDATAL]",
+        "FOLLOW CHOICE_GOOD_PRINTDATAL",
+        "DERIVED_DONE CHOICE_GOOD_PRINTDATAL"
+      ],
+      "native_log_source_member": "assets/BATCH002/native-01/raw.bin",
+      "native_log_sha256": "a916c2bfb6d74c142c48eca446dd27c112de0a648287f1d6d3b9f450a777a7c5",
+      "native_repeat_log_sha256": "a916c2bfb6d74c142c48eca446dd27c112de0a648287f1d6d3b9f450a777a7c5",
+      "compatibility_resolution": "new_to_1071",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_public_stop_line": null,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": true,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 0,
+      "saved_public_stdout_sha256": "1b383f92f26edf787d5012a0be14929d8c9432975a35b8bce754d90405f20403",
+      "saved_public_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_CHOICE_GOOD_PRINTDATAW",
+      "case_id": "CHOICE_GOOD_PRINTDATAW",
+      "batch_id": "BATCH003",
+      "historical_1071_case_id": null,
+      "historical_verdict": "matched_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATAW",
+      "context": "reached",
+      "wait_after_target": true,
+      "fixture_main_member": "inputs/CHOICE_GOOD_PRINTDATAW/ERB/MAIN.ERB",
+      "fixture_main_sha256": "9e9e3a453c442fdd823d2d9e13d1e77aeb5de30d42058d2a3dcbb779b7a7166b",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL CHOICE_GOOD_PRINTDATAW PICK=0 NEXT=42",
+        "TARGET_BEFORE CHOICE_GOOD_PRINTDATAW",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG GOOD COUNT=2 ORDER=12 CHOICE_AT_FORM=0",
+        "TARGET_AFTER CHOICE_GOOD_PRINTDATAW",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAW SLOT=0 N=1000 S=[ROLE_0_CHOICE_GOOD_PRINTDATAW]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAW SLOT=1 N=1001 S=[ROLE_1_CHOICE_GOOD_PRINTDATAW]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAW SLOT=2 N=1002 S=[ROLE_2_CHOICE_GOOD_PRINTDATAW]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAW SLOT=3 N=1003 S=[ROLE_3_CHOICE_GOOD_PRINTDATAW]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAW SLOT=4 N=1004 S=[ROLE_4_CHOICE_GOOD_PRINTDATAW]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAW SLOT=5 N=1005 S=[ROLE_5_CHOICE_GOOD_PRINTDATAW]",
+        "FOLLOW CHOICE_GOOD_PRINTDATAW",
+        "DERIVED_DONE CHOICE_GOOD_PRINTDATAW"
+      ],
+      "native_log_source_member": "assets/BATCH003/native-01/raw.bin",
+      "native_log_sha256": "2e90246e0025d78e8f005f3e8f4f82540b6bd8f5342ef35f87966e6a3f0da91a",
+      "native_repeat_log_sha256": "2e90246e0025d78e8f005f3e8f4f82540b6bd8f5342ef35f87966e6a3f0da91a",
+      "compatibility_resolution": "new_to_1071",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_public_stop_line": null,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": true,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 0,
+      "saved_public_stdout_sha256": "59a630e706b4479ffb666674488ddffed1e86de3c3bb3b2912c18060aeef7b14",
+      "saved_public_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_CHOICE_GOOD_PRINTDATAK",
+      "case_id": "CHOICE_GOOD_PRINTDATAK",
+      "batch_id": "BATCH004",
+      "historical_1071_case_id": null,
+      "historical_verdict": "matched_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATAK",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/CHOICE_GOOD_PRINTDATAK/ERB/MAIN.ERB",
+      "fixture_main_sha256": "10ac0bfc87b17c98defd02bba70964476c1e2968807ea1cd6ffce611ff74fe6d",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL CHOICE_GOOD_PRINTDATAK PICK=0 NEXT=42",
+        "TARGET_BEFORE CHOICE_GOOD_PRINTDATAK",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG GOOD COUNT=2 ORDER=12 CHOICE_AT_FORM=0",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAK SLOT=0 N=1000 S=[ROLE_0_CHOICE_GOOD_PRINTDATAK]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAK SLOT=1 N=1001 S=[ROLE_1_CHOICE_GOOD_PRINTDATAK]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAK SLOT=2 N=1002 S=[ROLE_2_CHOICE_GOOD_PRINTDATAK]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAK SLOT=3 N=1003 S=[ROLE_3_CHOICE_GOOD_PRINTDATAK]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAK SLOT=4 N=1004 S=[ROLE_4_CHOICE_GOOD_PRINTDATAK]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAK SLOT=5 N=1005 S=[ROLE_5_CHOICE_GOOD_PRINTDATAK]",
+        "FOLLOW CHOICE_GOOD_PRINTDATAK",
+        "DERIVED_DONE CHOICE_GOOD_PRINTDATAK"
+      ],
+      "native_log_source_member": "assets/BATCH004/native-01/raw.bin",
+      "native_log_sha256": "60e2f1bac81177c4461b66acbdba23f7d1fa9d66dee6f71437aad8d3f498add5",
+      "native_repeat_log_sha256": "60e2f1bac81177c4461b66acbdba23f7d1fa9d66dee6f71437aad8d3f498add5",
+      "compatibility_resolution": "new_to_1071",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_public_stop_line": null,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": true,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 0,
+      "saved_public_stdout_sha256": "baf2ea62f73b99ebf80fcc3991fd6e832aa21afec94191595853ab44eadcf142",
+      "saved_public_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_CHOICE_GOOD_PRINTDATAKL",
+      "case_id": "CHOICE_GOOD_PRINTDATAKL",
+      "batch_id": "BATCH005",
+      "historical_1071_case_id": null,
+      "historical_verdict": "matched_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATAKL",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/CHOICE_GOOD_PRINTDATAKL/ERB/MAIN.ERB",
+      "fixture_main_sha256": "728504098b52e9a0bb2e152fec7753b2314316c4d268deb9bd4b2b63ce836300",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL CHOICE_GOOD_PRINTDATAKL PICK=0 NEXT=42",
+        "TARGET_BEFORE CHOICE_GOOD_PRINTDATAKL",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG GOOD COUNT=2 ORDER=12 CHOICE_AT_FORM=0",
+        "TARGET_AFTER CHOICE_GOOD_PRINTDATAKL",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAKL SLOT=0 N=1000 S=[ROLE_0_CHOICE_GOOD_PRINTDATAKL]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAKL SLOT=1 N=1001 S=[ROLE_1_CHOICE_GOOD_PRINTDATAKL]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAKL SLOT=2 N=1002 S=[ROLE_2_CHOICE_GOOD_PRINTDATAKL]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAKL SLOT=3 N=1003 S=[ROLE_3_CHOICE_GOOD_PRINTDATAKL]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAKL SLOT=4 N=1004 S=[ROLE_4_CHOICE_GOOD_PRINTDATAKL]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAKL SLOT=5 N=1005 S=[ROLE_5_CHOICE_GOOD_PRINTDATAKL]",
+        "FOLLOW CHOICE_GOOD_PRINTDATAKL",
+        "DERIVED_DONE CHOICE_GOOD_PRINTDATAKL"
+      ],
+      "native_log_source_member": "assets/BATCH005/native-01/raw.bin",
+      "native_log_sha256": "eb111872e4a509c955bf4b0bdefad919facbf7e39dd3adb06f08ee0a88fb076e",
+      "native_repeat_log_sha256": "eb111872e4a509c955bf4b0bdefad919facbf7e39dd3adb06f08ee0a88fb076e",
+      "compatibility_resolution": "new_to_1071",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_public_stop_line": null,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": true,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 0,
+      "saved_public_stdout_sha256": "34cebb9e4eb42d6404b1a4ebbd849e34d3c3defe928fe695ac713272e8bae88d",
+      "saved_public_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_CHOICE_GOOD_PRINTDATAKW",
+      "case_id": "CHOICE_GOOD_PRINTDATAKW",
+      "batch_id": "BATCH006",
+      "historical_1071_case_id": null,
+      "historical_verdict": "matched_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATAKW",
+      "context": "reached",
+      "wait_after_target": true,
+      "fixture_main_member": "inputs/CHOICE_GOOD_PRINTDATAKW/ERB/MAIN.ERB",
+      "fixture_main_sha256": "0c23a718745b9292c72db168e31e7e7adb0371e08c12a03b8d58e8a3dc23fc67",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL CHOICE_GOOD_PRINTDATAKW PICK=0 NEXT=42",
+        "TARGET_BEFORE CHOICE_GOOD_PRINTDATAKW",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG GOOD COUNT=2 ORDER=12 CHOICE_AT_FORM=0",
+        "TARGET_AFTER CHOICE_GOOD_PRINTDATAKW",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAKW SLOT=0 N=1000 S=[ROLE_0_CHOICE_GOOD_PRINTDATAKW]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAKW SLOT=1 N=1001 S=[ROLE_1_CHOICE_GOOD_PRINTDATAKW]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAKW SLOT=2 N=1002 S=[ROLE_2_CHOICE_GOOD_PRINTDATAKW]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAKW SLOT=3 N=1003 S=[ROLE_3_CHOICE_GOOD_PRINTDATAKW]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAKW SLOT=4 N=1004 S=[ROLE_4_CHOICE_GOOD_PRINTDATAKW]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAKW SLOT=5 N=1005 S=[ROLE_5_CHOICE_GOOD_PRINTDATAKW]",
+        "FOLLOW CHOICE_GOOD_PRINTDATAKW",
+        "DERIVED_DONE CHOICE_GOOD_PRINTDATAKW"
+      ],
+      "native_log_source_member": "assets/BATCH006/native-01/raw.bin",
+      "native_log_sha256": "d5069c6c9ff1b0cf3dd0233a90e351038f01767262548b1ef9a92ae7369769db",
+      "native_repeat_log_sha256": "d5069c6c9ff1b0cf3dd0233a90e351038f01767262548b1ef9a92ae7369769db",
+      "compatibility_resolution": "new_to_1071",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_public_stop_line": null,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": true,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 0,
+      "saved_public_stdout_sha256": "c8e9d417c81d583fefef415039e435261d72775918a2df228ccd6d5bb3612646",
+      "saved_public_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_CHOICE_GOOD_PRINTDATAD",
+      "case_id": "CHOICE_GOOD_PRINTDATAD",
+      "batch_id": "BATCH007",
+      "historical_1071_case_id": null,
+      "historical_verdict": "matched_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATAD",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/CHOICE_GOOD_PRINTDATAD/ERB/MAIN.ERB",
+      "fixture_main_sha256": "f8381515ab54b51810b78ab65c0c504a610db4709217537677f64fa73c7a51f4",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL CHOICE_GOOD_PRINTDATAD PICK=0 NEXT=42",
+        "TARGET_BEFORE CHOICE_GOOD_PRINTDATAD",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG GOOD COUNT=2 ORDER=12 CHOICE_AT_FORM=0",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAD SLOT=0 N=1000 S=[ROLE_0_CHOICE_GOOD_PRINTDATAD]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAD SLOT=1 N=1001 S=[ROLE_1_CHOICE_GOOD_PRINTDATAD]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAD SLOT=2 N=1002 S=[ROLE_2_CHOICE_GOOD_PRINTDATAD]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAD SLOT=3 N=1003 S=[ROLE_3_CHOICE_GOOD_PRINTDATAD]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAD SLOT=4 N=1004 S=[ROLE_4_CHOICE_GOOD_PRINTDATAD]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATAD SLOT=5 N=1005 S=[ROLE_5_CHOICE_GOOD_PRINTDATAD]",
+        "FOLLOW CHOICE_GOOD_PRINTDATAD",
+        "DERIVED_DONE CHOICE_GOOD_PRINTDATAD"
+      ],
+      "native_log_source_member": "assets/BATCH007/native-01/raw.bin",
+      "native_log_sha256": "1c1efd83990b238ddbf00a41360b7c02b63c04b7d1cfe07919f3456ad4839ef3",
+      "native_repeat_log_sha256": "1c1efd83990b238ddbf00a41360b7c02b63c04b7d1cfe07919f3456ad4839ef3",
+      "compatibility_resolution": "new_to_1071",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_public_stop_line": null,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": true,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 0,
+      "saved_public_stdout_sha256": "90a267c61c4da80e7beb56d0e1f031498a916dfe2e2ee657ee9d8dc3be8f1239",
+      "saved_public_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_CHOICE_GOOD_PRINTDATADL",
+      "case_id": "CHOICE_GOOD_PRINTDATADL",
+      "batch_id": "BATCH008",
+      "historical_1071_case_id": null,
+      "historical_verdict": "matched_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATADL",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/CHOICE_GOOD_PRINTDATADL/ERB/MAIN.ERB",
+      "fixture_main_sha256": "5bc04baf0e19369f1778b7e6561dfc59cbf5cda5a56b66cec05c4b107b6e5f16",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL CHOICE_GOOD_PRINTDATADL PICK=0 NEXT=42",
+        "TARGET_BEFORE CHOICE_GOOD_PRINTDATADL",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG GOOD COUNT=2 ORDER=12 CHOICE_AT_FORM=0",
+        "TARGET_AFTER CHOICE_GOOD_PRINTDATADL",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATADL SLOT=0 N=1000 S=[ROLE_0_CHOICE_GOOD_PRINTDATADL]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATADL SLOT=1 N=1001 S=[ROLE_1_CHOICE_GOOD_PRINTDATADL]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATADL SLOT=2 N=1002 S=[ROLE_2_CHOICE_GOOD_PRINTDATADL]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATADL SLOT=3 N=1003 S=[ROLE_3_CHOICE_GOOD_PRINTDATADL]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATADL SLOT=4 N=1004 S=[ROLE_4_CHOICE_GOOD_PRINTDATADL]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATADL SLOT=5 N=1005 S=[ROLE_5_CHOICE_GOOD_PRINTDATADL]",
+        "FOLLOW CHOICE_GOOD_PRINTDATADL",
+        "DERIVED_DONE CHOICE_GOOD_PRINTDATADL"
+      ],
+      "native_log_source_member": "assets/BATCH008/native-01/raw.bin",
+      "native_log_sha256": "89f8435f0a499994b2cd77ecb499c4ed0893ec7cc736de4d4fc71c3b0577826e",
+      "native_repeat_log_sha256": "89f8435f0a499994b2cd77ecb499c4ed0893ec7cc736de4d4fc71c3b0577826e",
+      "compatibility_resolution": "new_to_1071",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_public_stop_line": null,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": true,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 0,
+      "saved_public_stdout_sha256": "5daf00b984990ce8d9f3613790cfae7f48ad07f26afe797af34205936370863d",
+      "saved_public_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_CHOICE_GOOD_PRINTDATADW",
+      "case_id": "CHOICE_GOOD_PRINTDATADW",
+      "batch_id": "BATCH009",
+      "historical_1071_case_id": null,
+      "historical_verdict": "matched_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATADW",
+      "context": "reached",
+      "wait_after_target": true,
+      "fixture_main_member": "inputs/CHOICE_GOOD_PRINTDATADW/ERB/MAIN.ERB",
+      "fixture_main_sha256": "c59e48913f15716f73669a067aa38422fe1acda77f2c23df37c66fe4996d7f25",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL CHOICE_GOOD_PRINTDATADW PICK=0 NEXT=42",
+        "TARGET_BEFORE CHOICE_GOOD_PRINTDATADW",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG GOOD COUNT=2 ORDER=12 CHOICE_AT_FORM=0",
+        "TARGET_AFTER CHOICE_GOOD_PRINTDATADW",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATADW SLOT=0 N=1000 S=[ROLE_0_CHOICE_GOOD_PRINTDATADW]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATADW SLOT=1 N=1001 S=[ROLE_1_CHOICE_GOOD_PRINTDATADW]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATADW SLOT=2 N=1002 S=[ROLE_2_CHOICE_GOOD_PRINTDATADW]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATADW SLOT=3 N=1003 S=[ROLE_3_CHOICE_GOOD_PRINTDATADW]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATADW SLOT=4 N=1004 S=[ROLE_4_CHOICE_GOOD_PRINTDATADW]",
+        "ROLE_AFTER CHOICE_GOOD_PRINTDATADW SLOT=5 N=1005 S=[ROLE_5_CHOICE_GOOD_PRINTDATADW]",
+        "FOLLOW CHOICE_GOOD_PRINTDATADW",
+        "DERIVED_DONE CHOICE_GOOD_PRINTDATADW"
+      ],
+      "native_log_source_member": "assets/BATCH009/native-01/raw.bin",
+      "native_log_sha256": "28f096f07676405e731d6ffb52027f8ce74adfb3588f5bcf7bbd1b36eb0720c7",
+      "native_repeat_log_sha256": "28f096f07676405e731d6ffb52027f8ce74adfb3588f5bcf7bbd1b36eb0720c7",
+      "compatibility_resolution": "new_to_1071",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_public_stop_line": null,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": true,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 0,
+      "saved_public_stdout_sha256": "9bfd85917e543726479a069a2269dc0aef519e82ce1408b5e4040541b5c04271",
+      "saved_public_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATA",
+      "case_id": "CHOICE_BAD_PRINTDATA",
+      "batch_id": "BATCH010",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATA",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATA",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/CHOICE_BAD_PRINTDATA/ERB/MAIN.ERB",
+      "fixture_main_sha256": "6d0cad06313934dd60ba8985ea25acd6fc26dd103a646f171331e9adf752ca89",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "native_stop_line": 85,
+      "native_error_body": "0による除算が行なわれました",
+      "native_error_key": "division_by_zero",
+      "expected_error_code": "E_ARITH",
+      "critical_native_lines": [
+        "RNG_CONTROL CHOICE_BAD_PRINTDATA PICK=1 NEXT=25",
+        "TARGET_BEFORE CHOICE_BAD_PRINTDATA",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG BAD COUNT=2 ORDER=13 CHOICE_AT_FORM=1"
+      ],
+      "native_log_source_member": "assets/BATCH010/native-01/raw.bin",
+      "native_log_sha256": "8f0dce68b3ff862939dd806cfc873e5f57183c43c340b227927127b2974fc7f7",
+      "native_repeat_log_sha256": "8f0dce68b3ff862939dd806cfc873e5f57183c43c340b227927127b2974fc7f7",
+      "compatibility_resolution": "baseline_matching_scoped",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 85,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_native_stop_line": 85,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "a0c6a33fa6a2c88e9a91cda8459aaf88c069a75066ca2b5edc21ee8c6e5a9c03",
+      "saved_public_stderr_sha256": "ca214fa8c0db7a9ab269afc09e04f4eb8e7fa9075d1ff639c8a57d8908c3b0aa",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATAL",
+      "case_id": "CHOICE_BAD_PRINTDATAL",
+      "batch_id": "BATCH011",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATAL",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATAL",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/CHOICE_BAD_PRINTDATAL/ERB/MAIN.ERB",
+      "fixture_main_sha256": "f25b6d7a93d7bc68187b8cd6ad1e184c73f5e68f563c874c95fedcfb59432ab3",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "native_stop_line": 85,
+      "native_error_body": "0による除算が行なわれました",
+      "native_error_key": "division_by_zero",
+      "expected_error_code": "E_ARITH",
+      "critical_native_lines": [
+        "RNG_CONTROL CHOICE_BAD_PRINTDATAL PICK=1 NEXT=25",
+        "TARGET_BEFORE CHOICE_BAD_PRINTDATAL",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG BAD COUNT=2 ORDER=13 CHOICE_AT_FORM=1"
+      ],
+      "native_log_source_member": "assets/BATCH011/native-01/raw.bin",
+      "native_log_sha256": "d78964d1a46067478e619dcafdc64eb751693a409bf026fdf85488600bc8ec35",
+      "native_repeat_log_sha256": "d78964d1a46067478e619dcafdc64eb751693a409bf026fdf85488600bc8ec35",
+      "compatibility_resolution": "baseline_matching_scoped",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 85,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_native_stop_line": 85,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "6765057f33bfce11040c500510b6535896edf9fa02ac258cb0b6124317d690dc",
+      "saved_public_stderr_sha256": "ca214fa8c0db7a9ab269afc09e04f4eb8e7fa9075d1ff639c8a57d8908c3b0aa",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATAW",
+      "case_id": "CHOICE_BAD_PRINTDATAW",
+      "batch_id": "BATCH012",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATAW",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATAW",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/CHOICE_BAD_PRINTDATAW/ERB/MAIN.ERB",
+      "fixture_main_sha256": "d360dc78ee6eeae7765f843308692758eb97bb243f63e3758272b5f237d9a103",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "native_stop_line": 85,
+      "native_error_body": "0による除算が行なわれました",
+      "native_error_key": "division_by_zero",
+      "expected_error_code": "E_ARITH",
+      "critical_native_lines": [
+        "RNG_CONTROL CHOICE_BAD_PRINTDATAW PICK=1 NEXT=25",
+        "TARGET_BEFORE CHOICE_BAD_PRINTDATAW",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG BAD COUNT=2 ORDER=13 CHOICE_AT_FORM=1"
+      ],
+      "native_log_source_member": "assets/BATCH012/native-01/raw.bin",
+      "native_log_sha256": "5416119c67dee40bf5bfaa48aa5e7ff8287d94dd952064ef769e48a89bc0e44b",
+      "native_repeat_log_sha256": "5416119c67dee40bf5bfaa48aa5e7ff8287d94dd952064ef769e48a89bc0e44b",
+      "compatibility_resolution": "baseline_matching_scoped",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 85,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_native_stop_line": 85,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "200d80689ad87f48981c38202a133e67a46ca0baa62d9a7ab95a7fa8d13627dd",
+      "saved_public_stderr_sha256": "ca214fa8c0db7a9ab269afc09e04f4eb8e7fa9075d1ff639c8a57d8908c3b0aa",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATAK",
+      "case_id": "CHOICE_BAD_PRINTDATAK",
+      "batch_id": "BATCH013",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATAK",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATAK",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/CHOICE_BAD_PRINTDATAK/ERB/MAIN.ERB",
+      "fixture_main_sha256": "ce7384fa5cd6285bf027ed3efcb453d98f9b24fc2319923d30ea9ecd9a51e685",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "native_stop_line": 85,
+      "native_error_body": "0による除算が行なわれました",
+      "native_error_key": "division_by_zero",
+      "expected_error_code": "E_ARITH",
+      "critical_native_lines": [
+        "RNG_CONTROL CHOICE_BAD_PRINTDATAK PICK=1 NEXT=25",
+        "TARGET_BEFORE CHOICE_BAD_PRINTDATAK",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG BAD COUNT=2 ORDER=13 CHOICE_AT_FORM=1"
+      ],
+      "native_log_source_member": "assets/BATCH013/native-01/raw.bin",
+      "native_log_sha256": "ea0c64b6265849169f73047c9d4e703bc3b19d8e3e2655f67be07606e0f5d445",
+      "native_repeat_log_sha256": "ea0c64b6265849169f73047c9d4e703bc3b19d8e3e2655f67be07606e0f5d445",
+      "compatibility_resolution": "baseline_matching_scoped",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 85,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_native_stop_line": 85,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "631dfd82e2918762ccb55c41a7e4b305661249c12db4ec144791dc84fb92396a",
+      "saved_public_stderr_sha256": "ca214fa8c0db7a9ab269afc09e04f4eb8e7fa9075d1ff639c8a57d8908c3b0aa",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATAKL",
+      "case_id": "CHOICE_BAD_PRINTDATAKL",
+      "batch_id": "BATCH014",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATAKL",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATAKL",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/CHOICE_BAD_PRINTDATAKL/ERB/MAIN.ERB",
+      "fixture_main_sha256": "fd01037e8f584f34172c0d257e2ac57e26fdee1b2d779859a4f04ebda1bc3b0a",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "native_stop_line": 85,
+      "native_error_body": "0による除算が行なわれました",
+      "native_error_key": "division_by_zero",
+      "expected_error_code": "E_ARITH",
+      "critical_native_lines": [
+        "RNG_CONTROL CHOICE_BAD_PRINTDATAKL PICK=1 NEXT=25",
+        "TARGET_BEFORE CHOICE_BAD_PRINTDATAKL",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG BAD COUNT=2 ORDER=13 CHOICE_AT_FORM=1"
+      ],
+      "native_log_source_member": "assets/BATCH014/native-01/raw.bin",
+      "native_log_sha256": "4799dcd206a4b387b978ba78a864be911a2382ff70a3c5826f8e549bf5343c5c",
+      "native_repeat_log_sha256": "4799dcd206a4b387b978ba78a864be911a2382ff70a3c5826f8e549bf5343c5c",
+      "compatibility_resolution": "baseline_matching_scoped",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 85,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_native_stop_line": 85,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "e2800de6da808b8ac4657916c0cfe3431f9ea0b3e389557289fc61578cbdb405",
+      "saved_public_stderr_sha256": "ca214fa8c0db7a9ab269afc09e04f4eb8e7fa9075d1ff639c8a57d8908c3b0aa",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATAKW",
+      "case_id": "CHOICE_BAD_PRINTDATAKW",
+      "batch_id": "BATCH015",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATAKW",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATAKW",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/CHOICE_BAD_PRINTDATAKW/ERB/MAIN.ERB",
+      "fixture_main_sha256": "8b77fea57cb508d26a68591ec7ac2e62859a36ef74637a33a825bf413a705db5",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "native_stop_line": 85,
+      "native_error_body": "0による除算が行なわれました",
+      "native_error_key": "division_by_zero",
+      "expected_error_code": "E_ARITH",
+      "critical_native_lines": [
+        "RNG_CONTROL CHOICE_BAD_PRINTDATAKW PICK=1 NEXT=25",
+        "TARGET_BEFORE CHOICE_BAD_PRINTDATAKW",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG BAD COUNT=2 ORDER=13 CHOICE_AT_FORM=1"
+      ],
+      "native_log_source_member": "assets/BATCH015/native-01/raw.bin",
+      "native_log_sha256": "2bb7176c09fa0182d3e3afb7d9706f2adb182802412dfbc67b7929547e9ab62c",
+      "native_repeat_log_sha256": "2bb7176c09fa0182d3e3afb7d9706f2adb182802412dfbc67b7929547e9ab62c",
+      "compatibility_resolution": "baseline_matching_scoped",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 85,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_native_stop_line": 85,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "1254b312cd29a8a7b6aa5e08c8fb7a482c03201370372f26cc980a7f5c7b2f9b",
+      "saved_public_stderr_sha256": "ca214fa8c0db7a9ab269afc09e04f4eb8e7fa9075d1ff639c8a57d8908c3b0aa",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATAD",
+      "case_id": "CHOICE_BAD_PRINTDATAD",
+      "batch_id": "BATCH016",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATAD",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATAD",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/CHOICE_BAD_PRINTDATAD/ERB/MAIN.ERB",
+      "fixture_main_sha256": "2258ba3322f22950d90271c76b30d70bc5cbfb3f256ea1c00b3ec805d6a17609",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "native_stop_line": 85,
+      "native_error_body": "0による除算が行なわれました",
+      "native_error_key": "division_by_zero",
+      "expected_error_code": "E_ARITH",
+      "critical_native_lines": [
+        "RNG_CONTROL CHOICE_BAD_PRINTDATAD PICK=1 NEXT=25",
+        "TARGET_BEFORE CHOICE_BAD_PRINTDATAD",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG BAD COUNT=2 ORDER=13 CHOICE_AT_FORM=1"
+      ],
+      "native_log_source_member": "assets/BATCH016/native-01/raw.bin",
+      "native_log_sha256": "d60e4b9fa1702bf6bf2e3441c30f123abafd25961d53c4fc76820477e26ca248",
+      "native_repeat_log_sha256": "d60e4b9fa1702bf6bf2e3441c30f123abafd25961d53c4fc76820477e26ca248",
+      "compatibility_resolution": "baseline_matching_scoped",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 85,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_native_stop_line": 85,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "c6eca534d7283a69f6177afb9f0d9470b877f86e13ce33fd378b346e53b91c1d",
+      "saved_public_stderr_sha256": "ca214fa8c0db7a9ab269afc09e04f4eb8e7fa9075d1ff639c8a57d8908c3b0aa",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATADL",
+      "case_id": "CHOICE_BAD_PRINTDATADL",
+      "batch_id": "BATCH017",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATADL",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATADL",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/CHOICE_BAD_PRINTDATADL/ERB/MAIN.ERB",
+      "fixture_main_sha256": "8ecc1b8fab07d054bad1da92cb84a61abf5d8aa9082b33a6a8cb97d083f3522f",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "native_stop_line": 85,
+      "native_error_body": "0による除算が行なわれました",
+      "native_error_key": "division_by_zero",
+      "expected_error_code": "E_ARITH",
+      "critical_native_lines": [
+        "RNG_CONTROL CHOICE_BAD_PRINTDATADL PICK=1 NEXT=25",
+        "TARGET_BEFORE CHOICE_BAD_PRINTDATADL",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG BAD COUNT=2 ORDER=13 CHOICE_AT_FORM=1"
+      ],
+      "native_log_source_member": "assets/BATCH017/native-01/raw.bin",
+      "native_log_sha256": "7b6a956c6483e82e639638ffd545f724be1450ed49141d040879233277e1e708",
+      "native_repeat_log_sha256": "7b6a956c6483e82e639638ffd545f724be1450ed49141d040879233277e1e708",
+      "compatibility_resolution": "baseline_matching_scoped",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 85,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_native_stop_line": 85,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "578a5e973cc15b50da77956256df5e592f394922e4b6d0d9160140af948fb27f",
+      "saved_public_stderr_sha256": "ca214fa8c0db7a9ab269afc09e04f4eb8e7fa9075d1ff639c8a57d8908c3b0aa",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATADW",
+      "case_id": "CHOICE_BAD_PRINTDATADW",
+      "batch_id": "BATCH018",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATADW",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATADW",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/CHOICE_BAD_PRINTDATADW/ERB/MAIN.ERB",
+      "fixture_main_sha256": "8a1c8459a383db4d5049fa5c0887f6edeeada29e9aaa8b7cafb1f92acf0aa780",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "native_stop_line": 85,
+      "native_error_body": "0による除算が行なわれました",
+      "native_error_key": "division_by_zero",
+      "expected_error_code": "E_ARITH",
+      "critical_native_lines": [
+        "RNG_CONTROL CHOICE_BAD_PRINTDATADW PICK=1 NEXT=25",
+        "TARGET_BEFORE CHOICE_BAD_PRINTDATADW",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG BAD COUNT=2 ORDER=13 CHOICE_AT_FORM=1"
+      ],
+      "native_log_source_member": "assets/BATCH018/native-01/raw.bin",
+      "native_log_sha256": "619053bfe81caa04e0c3ad973b74401c5210ec496e0426f9497f615df6cd4597",
+      "native_repeat_log_sha256": "619053bfe81caa04e0c3ad973b74401c5210ec496e0426f9497f615df6cd4597",
+      "compatibility_resolution": "baseline_matching_scoped",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 85,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_native_stop_line": 85,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "3ef538cf378fb36797fed395c76bea739150ee92705c836025649e2155063e06",
+      "saved_public_stderr_sha256": "ca214fa8c0db7a9ab269afc09e04f4eb8e7fa9075d1ff639c8a57d8908c3b0aa",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_PD_OMITTED_DEST",
+      "case_id": "PD_OMITTED_DEST",
+      "batch_id": "BATCH019",
+      "historical_1071_case_id": null,
+      "historical_verdict": "matched_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATA",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/PD_OMITTED_DEST/ERB/MAIN.ERB",
+      "fixture_main_sha256": "e00b55117cf04a907f70f29f0ce49197aa515d18b0b0b7e771431a97a9829fe0",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL PD_OMITTED_DEST PICK=0 NEXT=42",
+        "TARGET_BEFORE PD_OMITTED_DEST",
+        "ARG GOOD COUNT=1 ORDER=2 CHOICE_AT_FORM=99",
+        "ROLE_AFTER PD_OMITTED_DEST SLOT=0 N=1000 S=[ROLE_0_PD_OMITTED_DEST]",
+        "ROLE_AFTER PD_OMITTED_DEST SLOT=1 N=1001 S=[ROLE_1_PD_OMITTED_DEST]",
+        "ROLE_AFTER PD_OMITTED_DEST SLOT=2 N=1002 S=[ROLE_2_PD_OMITTED_DEST]",
+        "ROLE_AFTER PD_OMITTED_DEST SLOT=3 N=1003 S=[ROLE_3_PD_OMITTED_DEST]",
+        "ROLE_AFTER PD_OMITTED_DEST SLOT=4 N=1004 S=[ROLE_4_PD_OMITTED_DEST]",
+        "ROLE_AFTER PD_OMITTED_DEST SLOT=5 N=1005 S=[ROLE_5_PD_OMITTED_DEST]",
+        "FOLLOW PD_OMITTED_DEST",
+        "DERIVED_DONE PD_OMITTED_DEST"
+      ],
+      "native_log_source_member": "assets/BATCH019/native-01/raw.bin",
+      "native_log_sha256": "5c26a756dec0d4bb9e2edfc23121009f333f7b08153ea94bbafbe651f3dae035",
+      "native_repeat_log_sha256": "5c26a756dec0d4bb9e2edfc23121009f333f7b08153ea94bbafbe651f3dae035",
+      "compatibility_resolution": "new_to_1071",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_public_stop_line": null,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": true,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 0,
+      "saved_public_stdout_sha256": "b0700ae54eb4bf2a432841614e1b2be34f3a4ad0e91ce83d97bdaea069560c1e",
+      "saved_public_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_PD_EMPTY_LIST",
+      "case_id": "PD_EMPTY_LIST",
+      "batch_id": "BATCH020",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_PD_EMPTY_LIST",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATA",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/PD_EMPTY_LIST/ERB/MAIN.ERB",
+      "fixture_main_sha256": "610e40d8fb4fb70e1f4c33fc058a9bebe0ed5c263201826247d874d5076d0b33",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL PD_EMPTY_LIST PICK=0 NEXT=42",
+        "TARGET_BEFORE PD_EMPTY_LIST",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "TARGET_AFTER PD_EMPTY_LIST",
+        "ROLE_AFTER PD_EMPTY_LIST SLOT=0 N=1000 S=[ROLE_0_PD_EMPTY_LIST]",
+        "ROLE_AFTER PD_EMPTY_LIST SLOT=1 N=1001 S=[ROLE_1_PD_EMPTY_LIST]",
+        "ROLE_AFTER PD_EMPTY_LIST SLOT=2 N=1002 S=[ROLE_2_PD_EMPTY_LIST]",
+        "ROLE_AFTER PD_EMPTY_LIST SLOT=3 N=1003 S=[ROLE_3_PD_EMPTY_LIST]",
+        "ROLE_AFTER PD_EMPTY_LIST SLOT=4 N=1004 S=[ROLE_4_PD_EMPTY_LIST]",
+        "ROLE_AFTER PD_EMPTY_LIST SLOT=5 N=1005 S=[ROLE_5_PD_EMPTY_LIST]",
+        "ROLE_AFTER PD_EMPTY_LIST SLOT=6 N=1006 S=[ROLE_6_PD_EMPTY_LIST]",
+        "ROLE_AFTER PD_EMPTY_LIST SLOT=7 N=1007 S=[ROLE_7_PD_EMPTY_LIST]",
+        "FOLLOW PD_EMPTY_LIST",
+        "DERIVED_DONE PD_EMPTY_LIST"
+      ],
+      "native_log_source_member": "assets/BATCH020/native-01/raw.bin",
+      "native_log_sha256": "6cfcdce0b85f4f1ca9a9dbb34afaf977557b2460150d0a92f289682c895d199f",
+      "native_repeat_log_sha256": "6cfcdce0b85f4f1ca9a9dbb34afaf977557b2460150d0a92f289682c895d199f",
+      "compatibility_resolution": "presentation_difference_retained",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_public_stop_line": null,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": true,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 0,
+      "saved_public_stdout_sha256": "d6870a27d983ccc46bb377b62f46c5cc5a192398539f24253adbb1218fdbf15c",
+      "saved_public_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_PD_EMPTY_FORM",
+      "case_id": "PD_EMPTY_FORM",
+      "batch_id": "BATCH021",
+      "historical_1071_case_id": null,
+      "historical_verdict": "matched_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATA",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/PD_EMPTY_FORM/ERB/MAIN.ERB",
+      "fixture_main_sha256": "77167db3e67efe4b2480517db4f649a75465f3af29e2b9be5ec2031b2d993535",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL PD_EMPTY_FORM PICK=0 NEXT=42",
+        "TARGET_BEFORE PD_EMPTY_FORM",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "TARGET_AFTER PD_EMPTY_FORM",
+        "ROLE_AFTER PD_EMPTY_FORM SLOT=0 N=1000 S=[ROLE_0_PD_EMPTY_FORM]",
+        "ROLE_AFTER PD_EMPTY_FORM SLOT=1 N=1001 S=[ROLE_1_PD_EMPTY_FORM]",
+        "ROLE_AFTER PD_EMPTY_FORM SLOT=2 N=1002 S=[ROLE_2_PD_EMPTY_FORM]",
+        "ROLE_AFTER PD_EMPTY_FORM SLOT=3 N=1003 S=[ROLE_3_PD_EMPTY_FORM]",
+        "ROLE_AFTER PD_EMPTY_FORM SLOT=4 N=1004 S=[ROLE_4_PD_EMPTY_FORM]",
+        "ROLE_AFTER PD_EMPTY_FORM SLOT=5 N=1005 S=[ROLE_5_PD_EMPTY_FORM]",
+        "FOLLOW PD_EMPTY_FORM",
+        "DERIVED_DONE PD_EMPTY_FORM"
+      ],
+      "native_log_source_member": "assets/BATCH021/native-01/raw.bin",
+      "native_log_sha256": "b7317c29c54da214de41764d6faa93a67e4b8cce657bd47290550c9b6cf90ed3",
+      "native_repeat_log_sha256": "b7317c29c54da214de41764d6faa93a67e4b8cce657bd47290550c9b6cf90ed3",
+      "compatibility_resolution": "new_to_1071",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_public_stop_line": null,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": true,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 0,
+      "saved_public_stdout_sha256": "fe42711277aeff729ec9644894e60860b4358e582eac6f02769105edaf78e15a",
+      "saved_public_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_SD_NO_CHOICES",
+      "case_id": "SD_NO_CHOICES",
+      "batch_id": "BATCH022",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_SD_NO_CHOICES",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "STRDATA",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/SD_NO_CHOICES/ERB/MAIN.ERB",
+      "fixture_main_sha256": "18d42712c2f6641d6a0727ae7af8574cf98c6e54f54e599b014dfc99e3e83a9c",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL SD_NO_CHOICES PICK=-99 NEXT=14",
+        "TARGET_BEFORE SD_NO_CHOICES",
+        "TARGET_AFTER SD_NO_CHOICES",
+        "ROLE_AFTER SD_NO_CHOICES SLOT=0 N=1000 S=[ROLE_0_SD_NO_CHOICES]",
+        "ROLE_AFTER SD_NO_CHOICES SLOT=1 N=1001 S=[ROLE_1_SD_NO_CHOICES]",
+        "ROLE_AFTER SD_NO_CHOICES SLOT=2 N=1002 S=[ROLE_2_SD_NO_CHOICES]",
+        "ROLE_AFTER SD_NO_CHOICES SLOT=3 N=1003 S=[ROLE_3_SD_NO_CHOICES]",
+        "FOLLOW SD_NO_CHOICES",
+        "DERIVED_DONE SD_NO_CHOICES"
+      ],
+      "native_log_source_member": "assets/BATCH022/native-01/raw.bin",
+      "native_log_sha256": "cb88fda324710309ac5c1e36cfd37df118b8b2265f58f62089b30c5dd4288a87",
+      "native_repeat_log_sha256": "cb88fda324710309ac5c1e36cfd37df118b8b2265f58f62089b30c5dd4288a87",
+      "compatibility_resolution": "presentation_difference_retained",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_public_stop_line": null,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": true,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 0,
+      "saved_public_stdout_sha256": "449bdc9551825e155d3155361d238fc9bd61c3b83535ed40039a84e604941915",
+      "saved_public_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_SD_EMPTY_DATA",
+      "case_id": "SD_EMPTY_DATA",
+      "batch_id": "BATCH023",
+      "historical_1071_case_id": null,
+      "historical_verdict": "matched_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "STRDATA",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/SD_EMPTY_DATA/ERB/MAIN.ERB",
+      "fixture_main_sha256": "1e4703134436eeccb307138e75c839c67a0e74a0201ae72fe67ac44b97aa198e",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL SD_EMPTY_DATA PICK=0 NEXT=42",
+        "TARGET_BEFORE SD_EMPTY_DATA",
+        "TARGET_AFTER SD_EMPTY_DATA",
+        "ROLE_AFTER SD_EMPTY_DATA SLOT=0 N=1000 S=[ROLE_0_SD_EMPTY_DATA]",
+        "ROLE_AFTER SD_EMPTY_DATA SLOT=1 N=1001 S=[ROLE_1_SD_EMPTY_DATA]",
+        "ROLE_AFTER SD_EMPTY_DATA SLOT=2 N=1002 S=[ROLE_2_SD_EMPTY_DATA]",
+        "ROLE_AFTER SD_EMPTY_DATA SLOT=3 N=1003 S=[ROLE_3_SD_EMPTY_DATA]",
+        "ROLE_AFTER SD_EMPTY_DATA SLOT=4 N=1004 S=[ROLE_4_SD_EMPTY_DATA]",
+        "ROLE_AFTER SD_EMPTY_DATA SLOT=5 N=1005 S=[ROLE_5_SD_EMPTY_DATA]",
+        "FOLLOW SD_EMPTY_DATA",
+        "DERIVED_DONE SD_EMPTY_DATA"
+      ],
+      "native_log_source_member": "assets/BATCH023/native-01/raw.bin",
+      "native_log_sha256": "c06fad49832fbf7142773b2cd2af856e1cd8b594f013b7d8b6f60212d6f3dd75",
+      "native_repeat_log_sha256": "c06fad49832fbf7142773b2cd2af856e1cd8b594f013b7d8b6f60212d6f3dd75",
+      "compatibility_resolution": "new_to_1071",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_public_stop_line": null,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": true,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 0,
+      "saved_public_stdout_sha256": "093b43bbcf3b0fc089cc96bdd635b1c2765eba4f78265e1f1aea5312d83ac2cc",
+      "saved_public_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_SD_EMPTY_FORM",
+      "case_id": "SD_EMPTY_FORM",
+      "batch_id": "BATCH024",
+      "historical_1071_case_id": null,
+      "historical_verdict": "matched_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "STRDATA",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/SD_EMPTY_FORM/ERB/MAIN.ERB",
+      "fixture_main_sha256": "8a9093efc227a32c3bb769d985f4cd75c4828967c8ab353d3909c6c1526fdc35",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL SD_EMPTY_FORM PICK=0 NEXT=42",
+        "TARGET_BEFORE SD_EMPTY_FORM",
+        "TARGET_AFTER SD_EMPTY_FORM",
+        "ROLE_AFTER SD_EMPTY_FORM SLOT=0 N=1000 S=[ROLE_0_SD_EMPTY_FORM]",
+        "ROLE_AFTER SD_EMPTY_FORM SLOT=1 N=1001 S=[ROLE_1_SD_EMPTY_FORM]",
+        "ROLE_AFTER SD_EMPTY_FORM SLOT=2 N=1002 S=[ROLE_2_SD_EMPTY_FORM]",
+        "ROLE_AFTER SD_EMPTY_FORM SLOT=3 N=1003 S=[ROLE_3_SD_EMPTY_FORM]",
+        "ROLE_AFTER SD_EMPTY_FORM SLOT=4 N=1004 S=[ROLE_4_SD_EMPTY_FORM]",
+        "ROLE_AFTER SD_EMPTY_FORM SLOT=5 N=1005 S=[ROLE_5_SD_EMPTY_FORM]",
+        "FOLLOW SD_EMPTY_FORM",
+        "DERIVED_DONE SD_EMPTY_FORM"
+      ],
+      "native_log_source_member": "assets/BATCH024/native-01/raw.bin",
+      "native_log_sha256": "47bbd300fd7d5dbd6cffd0fff36d227d2cf2115cb708263568dfd8632da3f431",
+      "native_repeat_log_sha256": "47bbd300fd7d5dbd6cffd0fff36d227d2cf2115cb708263568dfd8632da3f431",
+      "compatibility_resolution": "new_to_1071",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_public_stop_line": null,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": true,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 0,
+      "saved_public_stdout_sha256": "3a40101cd9cf79dd8befe26ca6e903cc5f58833bab9fb2a3155c5b6b3c635656",
+      "saved_public_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_SD_EMPTY_LIST",
+      "case_id": "SD_EMPTY_LIST",
+      "batch_id": "BATCH025",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_SD_EMPTY_LIST",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "STRDATA",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/SD_EMPTY_LIST/ERB/MAIN.ERB",
+      "fixture_main_sha256": "30157166c76c74dd5318ce65b922957b4c7fc5b2b726e9d3313a292725283e5c",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL SD_EMPTY_LIST PICK=0 NEXT=42",
+        "TARGET_BEFORE SD_EMPTY_LIST",
+        "TARGET_AFTER SD_EMPTY_LIST",
+        "ROLE_AFTER SD_EMPTY_LIST SLOT=0 N=1000 S=[ROLE_0_SD_EMPTY_LIST]",
+        "ROLE_AFTER SD_EMPTY_LIST SLOT=1 N=1001 S=[ROLE_1_SD_EMPTY_LIST]",
+        "ROLE_AFTER SD_EMPTY_LIST SLOT=2 N=1002 S=[ROLE_2_SD_EMPTY_LIST]",
+        "ROLE_AFTER SD_EMPTY_LIST SLOT=3 N=1003 S=[ROLE_3_SD_EMPTY_LIST]",
+        "ROLE_AFTER SD_EMPTY_LIST SLOT=4 N=1004 S=[ROLE_4_SD_EMPTY_LIST]",
+        "ROLE_AFTER SD_EMPTY_LIST SLOT=5 N=1005 S=[ROLE_5_SD_EMPTY_LIST]",
+        "ROLE_AFTER SD_EMPTY_LIST SLOT=6 N=1006 S=[ROLE_6_SD_EMPTY_LIST]",
+        "ROLE_AFTER SD_EMPTY_LIST SLOT=7 N=1007 S=[ROLE_7_SD_EMPTY_LIST]",
+        "FOLLOW SD_EMPTY_LIST",
+        "DERIVED_DONE SD_EMPTY_LIST"
+      ],
+      "native_log_source_member": "assets/BATCH025/native-01/raw.bin",
+      "native_log_sha256": "de27f8b8ce111807326678a46cfb8e4a0bc1f14be698b20f8e12adf2ce2e1432",
+      "native_repeat_log_sha256": "de27f8b8ce111807326678a46cfb8e4a0bc1f14be698b20f8e12adf2ce2e1432",
+      "compatibility_resolution": "presentation_difference_retained",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_public_stop_line": null,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": true,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 0,
+      "saved_public_stdout_sha256": "80dbf49a84452f967d6f506927467908d96f605bf52192f51d666ab12c63905b",
+      "saved_public_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_SD_DEFAULT",
+      "case_id": "SD_DEFAULT",
+      "batch_id": "BATCH026",
+      "historical_1071_case_id": null,
+      "historical_verdict": "matched_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "STRDATA",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/SD_DEFAULT/ERB/MAIN.ERB",
+      "fixture_main_sha256": "ae7399392cb204d801753ab02bb00faa5e454a49d09beb5b7cf9d884432b00b7",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL SD_DEFAULT PICK=0 NEXT=42",
+        "TARGET_BEFORE SD_DEFAULT",
+        "ARG GOOD COUNT=1 ORDER=2 CHOICE_AT_FORM=99",
+        "TARGET_AFTER SD_DEFAULT",
+        "ROLE_AFTER SD_DEFAULT SLOT=0 N=1000 S=[ROLE_0_SD_DEFAULT]",
+        "ROLE_AFTER SD_DEFAULT SLOT=1 N=1001 S=[ROLE_1_SD_DEFAULT]",
+        "ROLE_AFTER SD_DEFAULT SLOT=2 N=1002 S=[ROLE_2_SD_DEFAULT]",
+        "ROLE_AFTER SD_DEFAULT SLOT=3 N=1003 S=[ROLE_3_SD_DEFAULT]",
+        "ROLE_AFTER SD_DEFAULT SLOT=4 N=1004 S=[ROLE_4_SD_DEFAULT]",
+        "ROLE_AFTER SD_DEFAULT SLOT=5 N=1005 S=[ROLE_5_SD_DEFAULT]",
+        "FOLLOW SD_DEFAULT",
+        "DERIVED_DONE SD_DEFAULT"
+      ],
+      "native_log_source_member": "assets/BATCH026/native-01/raw.bin",
+      "native_log_sha256": "b3655a17b941d8939e189b287b368a9c40805d7c7159a938f51679d0c6c48aa4",
+      "native_repeat_log_sha256": "b3655a17b941d8939e189b287b368a9c40805d7c7159a938f51679d0c6c48aa4",
+      "compatibility_resolution": "new_to_1071",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_public_stop_line": null,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": true,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 0,
+      "saved_public_stdout_sha256": "c68e9ae98c2fb1ad7abbfa8329b8430d5220c5ac0dd462bec4ba36f8ca98051a",
+      "saved_public_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_SD_INDEX",
+      "case_id": "SD_INDEX",
+      "batch_id": "BATCH027",
+      "historical_1071_case_id": null,
+      "historical_verdict": "matched_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "STRDATA",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/SD_INDEX/ERB/MAIN.ERB",
+      "fixture_main_sha256": "eb7f8442d520b3cfe7e9c54436003238871ccaf21ad48d99378e8e3d5a37f4ef",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL SD_INDEX PICK=0 NEXT=42",
+        "TARGET_BEFORE SD_INDEX",
+        "ARG GOOD COUNT=1 ORDER=2 CHOICE_AT_FORM=99",
+        "ARG STRINDEX COUNT=2 ORDER=21 VALUE=0",
+        "TARGET_AFTER SD_INDEX",
+        "ROLE_AFTER SD_INDEX SLOT=0 N=1000 S=[ROLE_0_SD_INDEX]",
+        "ROLE_AFTER SD_INDEX SLOT=1 N=1001 S=[ROLE_1_SD_INDEX]",
+        "ROLE_AFTER SD_INDEX SLOT=2 N=1002 S=[ROLE_2_SD_INDEX]",
+        "ROLE_AFTER SD_INDEX SLOT=3 N=1003 S=[ROLE_3_SD_INDEX]",
+        "ROLE_AFTER SD_INDEX SLOT=4 N=1004 S=[ROLE_4_SD_INDEX]",
+        "ROLE_AFTER SD_INDEX SLOT=5 N=1005 S=[ROLE_5_SD_INDEX]",
+        "FOLLOW SD_INDEX",
+        "DERIVED_DONE SD_INDEX"
+      ],
+      "native_log_source_member": "assets/BATCH027/native-01/raw.bin",
+      "native_log_sha256": "ee4eb4ff9420fc70579f59443d04a52207616d145fb9c31e6dcb2c9e091efc72",
+      "native_repeat_log_sha256": "ee4eb4ff9420fc70579f59443d04a52207616d145fb9c31e6dcb2c9e091efc72",
+      "compatibility_resolution": "new_to_1071",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_public_stop_line": null,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": true,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 0,
+      "saved_public_stdout_sha256": "a150bc5591955bcb11f7d965db67956596feae93532c8489f0c1cc3b9257cdf2",
+      "saved_public_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_PRINTDATA_MISSING_ENDLIST_REACHED",
+      "case_id": "PRINTDATA_MISSING_ENDLIST_REACHED",
+      "batch_id": "BATCH028",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_PRINTDATA_MISSING_ENDLIST_REACHED",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": false,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATA",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/PRINTDATA_MISSING_ENDLIST_REACHED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "d5fd5e87184f89d62fd015c89880547de84f68dccdda75dbe6cfc95898621152",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "native_stop_line": 70,
+      "native_error_body": "PRINTDATAに対応するENDDATAが見つかりません",
+      "native_error_key": "unclosed_printdata",
+      "expected_error_code": "E_SYNTAX",
+      "critical_native_lines": [
+        "RNG_CONTROL PRINTDATA_MISSING_ENDLIST_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE PRINTDATA_MISSING_ENDLIST_REACHED"
+      ],
+      "native_log_source_member": "assets/BATCH028/native-01/raw.bin",
+      "native_log_sha256": "d8d156ce66e6fddc5508ee03051560eb0bc84b820cb419433b8a675c9c1e782d",
+      "native_repeat_log_sha256": "d8d156ce66e6fddc5508ee03051560eb0bc84b820cb419433b8a675c9c1e782d",
+      "compatibility_resolution": "fixed",
+      "saved_public_phase": {
+        "BEFORE": false,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 70,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_native_stop_line": 70,
+      "saved_diagnostic_core_equal": false,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "saved_public_stderr_sha256": "614944cf32d0a4d4a3dc68a6dad87899c7183ce706ce76649a7e4c5d5a27a962",
+      "replayed_public_failed_checks": [
+        "phases",
+        "ordered_projection",
+        "diagnostic_and_line"
+      ]
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_PRINTDATA_MISSING_ENDLIST_UNCALLED",
+      "case_id": "PRINTDATA_MISSING_ENDLIST_UNCALLED",
+      "batch_id": "BATCH029",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_PRINTDATA_MISSING_ENDLIST_UNCALLED",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": false,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATA",
+      "context": "uncalled",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/PRINTDATA_MISSING_ENDLIST_UNCALLED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "a87411bff8f9d5378f2542a00069f73260cbf92b1c1871fc64458631758d82f9",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL PRINTDATA_MISSING_ENDLIST_UNCALLED PICK=-99 NEXT=14",
+        "TARGET_BEFORE PRINTDATA_MISSING_ENDLIST_UNCALLED",
+        "TARGET_AFTER PRINTDATA_MISSING_ENDLIST_UNCALLED",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDLIST_UNCALLED SLOT=0 N=1000 S=[ROLE_0_PRINTDATA_MISS",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDLIST_UNCALLED SLOT=1 N=1001 S=[ROLE_1_PRINTDATA_MISS",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDLIST_UNCALLED SLOT=2 N=1002 S=[ROLE_2_PRINTDATA_MISS",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDLIST_UNCALLED SLOT=3 N=1003 S=[ROLE_3_PRINTDATA_MISS",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDLIST_UNCALLED SLOT=4 N=1004 S=[ROLE_4_PRINTDATA_MISS",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDLIST_UNCALLED SLOT=5 N=1005 S=[ROLE_5_PRINTDATA_MISS",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDLIST_UNCALLED SLOT=6 N=1006 S=[ROLE_6_PRINTDATA_MISS",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDLIST_UNCALLED SLOT=7 N=1007 S=[ROLE_7_PRINTDATA_MISS",
+        "FOLLOW PRINTDATA_MISSING_ENDLIST_UNCALLED",
+        "DERIVED_DONE PRINTDATA_MISSING_ENDLIST_UNCALLED"
+      ],
+      "native_log_source_member": "assets/BATCH029/native-01/raw.bin",
+      "native_log_sha256": "4693c857e7107aa2ea2e3f9f1c8c6ffafb802a05471cfa5def6ed3bbc88efddb",
+      "native_repeat_log_sha256": "4693c857e7107aa2ea2e3f9f1c8c6ffafb802a05471cfa5def6ed3bbc88efddb",
+      "compatibility_resolution": "fixed",
+      "saved_public_phase": {
+        "BEFORE": false,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 70,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": false,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": true,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "saved_public_stderr_sha256": "614944cf32d0a4d4a3dc68a6dad87899c7183ce706ce76649a7e4c5d5a27a962",
+      "replayed_public_failed_checks": [
+        "exit",
+        "phases",
+        "ordered_projection"
+      ]
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_PRINTDATA_MISSING_ENDDATA_REACHED",
+      "case_id": "PRINTDATA_MISSING_ENDDATA_REACHED",
+      "batch_id": "BATCH030",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_PRINTDATA_MISSING_ENDDATA_REACHED",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": false,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATA",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/PRINTDATA_MISSING_ENDDATA_REACHED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "b43a3d6ab93b52e91c5ef694dbefb16d824d6c8a31b4827e92574a2e4a75928d",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "native_stop_line": 54,
+      "native_error_body": "PRINTDATAに対応するENDDATAが見つかりません",
+      "native_error_key": "unclosed_printdata",
+      "expected_error_code": "E_SYNTAX",
+      "critical_native_lines": [
+        "RNG_CONTROL PRINTDATA_MISSING_ENDDATA_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE PRINTDATA_MISSING_ENDDATA_REACHED"
+      ],
+      "native_log_source_member": "assets/BATCH030/native-01/raw.bin",
+      "native_log_sha256": "29df8e75bf233fcad375f7b48e6640921debf13e3ffdec9b2d60e05a3ebe9406",
+      "native_repeat_log_sha256": "29df8e75bf233fcad375f7b48e6640921debf13e3ffdec9b2d60e05a3ebe9406",
+      "compatibility_resolution": "fixed",
+      "saved_public_phase": {
+        "BEFORE": false,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 54,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_native_stop_line": 54,
+      "saved_diagnostic_core_equal": false,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "saved_public_stderr_sha256": "dbd8a4bdd395426fc9d813bab2661da498b9b88526378006f9f9b746862731b9",
+      "replayed_public_failed_checks": [
+        "phases",
+        "ordered_projection",
+        "diagnostic_and_line"
+      ]
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_PRINTDATA_MISSING_ENDDATA_UNCALLED",
+      "case_id": "PRINTDATA_MISSING_ENDDATA_UNCALLED",
+      "batch_id": "BATCH031",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_PRINTDATA_MISSING_ENDDATA_UNCALLED",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": false,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATA",
+      "context": "uncalled",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/PRINTDATA_MISSING_ENDDATA_UNCALLED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "2ac60ad78556673499fd9156932ef727212a1fc675332921740b8e01f39c1bbb",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL PRINTDATA_MISSING_ENDDATA_UNCALLED PICK=-99 NEXT=14",
+        "TARGET_BEFORE PRINTDATA_MISSING_ENDDATA_UNCALLED",
+        "TARGET_AFTER PRINTDATA_MISSING_ENDDATA_UNCALLED",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDDATA_UNCALLED SLOT=0 N=1000 S=[ROLE_0_PRINTDATA_MISS",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDDATA_UNCALLED SLOT=1 N=1001 S=[ROLE_1_PRINTDATA_MISS",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDDATA_UNCALLED SLOT=2 N=1002 S=[ROLE_2_PRINTDATA_MISS",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDDATA_UNCALLED SLOT=3 N=1003 S=[ROLE_3_PRINTDATA_MISS",
+        "FOLLOW PRINTDATA_MISSING_ENDDATA_UNCALLED",
+        "DERIVED_DONE PRINTDATA_MISSING_ENDDATA_UNCALLED"
+      ],
+      "native_log_source_member": "assets/BATCH031/native-01/raw.bin",
+      "native_log_sha256": "cc1f9deed333204579a73beb9ca71c5f37b28cd9424af81024f69f2d4eef3b8c",
+      "native_repeat_log_sha256": "cc1f9deed333204579a73beb9ca71c5f37b28cd9424af81024f69f2d4eef3b8c",
+      "compatibility_resolution": "fixed",
+      "saved_public_phase": {
+        "BEFORE": false,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 54,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": false,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": true,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "saved_public_stderr_sha256": "dbd8a4bdd395426fc9d813bab2661da498b9b88526378006f9f9b746862731b9",
+      "replayed_public_failed_checks": [
+        "exit",
+        "phases",
+        "ordered_projection"
+      ]
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_STRDATA_MISSING_ENDLIST_REACHED",
+      "case_id": "STRDATA_MISSING_ENDLIST_REACHED",
+      "batch_id": "BATCH032",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_STRDATA_MISSING_ENDLIST_REACHED",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": false,
+      "existing_release_test_id_matches": [],
+      "owner": "STRDATA",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/STRDATA_MISSING_ENDLIST_REACHED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "9c559d9ca9c4bc99172b916b497e721813690eed5fb804bf8603c32b288f11c2",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "native_stop_line": 70,
+      "native_error_body": "STRDATAに対応するENDDATAが見つかりません",
+      "native_error_key": "unclosed_strdata",
+      "expected_error_code": "E_SYNTAX",
+      "critical_native_lines": [
+        "RNG_CONTROL STRDATA_MISSING_ENDLIST_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE STRDATA_MISSING_ENDLIST_REACHED"
+      ],
+      "native_log_source_member": "assets/BATCH032/native-01/raw.bin",
+      "native_log_sha256": "92fdb840e4a0fd5d8cb5ccb8f115fe925ec7d8a0655b69b7b716ae4ef78dfbb0",
+      "native_repeat_log_sha256": "92fdb840e4a0fd5d8cb5ccb8f115fe925ec7d8a0655b69b7b716ae4ef78dfbb0",
+      "compatibility_resolution": "fixed",
+      "saved_public_phase": {
+        "BEFORE": false,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 70,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_native_stop_line": 70,
+      "saved_diagnostic_core_equal": false,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "saved_public_stderr_sha256": "614944cf32d0a4d4a3dc68a6dad87899c7183ce706ce76649a7e4c5d5a27a962",
+      "replayed_public_failed_checks": [
+        "phases",
+        "ordered_projection",
+        "diagnostic_and_line"
+      ]
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_STRDATA_MISSING_ENDLIST_UNCALLED",
+      "case_id": "STRDATA_MISSING_ENDLIST_UNCALLED",
+      "batch_id": "BATCH033",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_STRDATA_MISSING_ENDLIST_UNCALLED",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": false,
+      "existing_release_test_id_matches": [],
+      "owner": "STRDATA",
+      "context": "uncalled",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/STRDATA_MISSING_ENDLIST_UNCALLED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "c61aacd48476626a49613740946c81357b147b6e041d560d884730560884585a",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL STRDATA_MISSING_ENDLIST_UNCALLED PICK=-99 NEXT=14",
+        "TARGET_BEFORE STRDATA_MISSING_ENDLIST_UNCALLED",
+        "TARGET_AFTER STRDATA_MISSING_ENDLIST_UNCALLED",
+        "ROLE_AFTER STRDATA_MISSING_ENDLIST_UNCALLED SLOT=0 N=1000 S=[ROLE_0_STRDATA_MISSING_",
+        "ROLE_AFTER STRDATA_MISSING_ENDLIST_UNCALLED SLOT=1 N=1001 S=[ROLE_1_STRDATA_MISSING_",
+        "ROLE_AFTER STRDATA_MISSING_ENDLIST_UNCALLED SLOT=2 N=1002 S=[ROLE_2_STRDATA_MISSING_",
+        "ROLE_AFTER STRDATA_MISSING_ENDLIST_UNCALLED SLOT=3 N=1003 S=[ROLE_3_STRDATA_MISSING_",
+        "ROLE_AFTER STRDATA_MISSING_ENDLIST_UNCALLED SLOT=4 N=1004 S=[ROLE_4_STRDATA_MISSING_",
+        "ROLE_AFTER STRDATA_MISSING_ENDLIST_UNCALLED SLOT=5 N=1005 S=[ROLE_5_STRDATA_MISSING_",
+        "ROLE_AFTER STRDATA_MISSING_ENDLIST_UNCALLED SLOT=6 N=1006 S=[ROLE_6_STRDATA_MISSING_",
+        "ROLE_AFTER STRDATA_MISSING_ENDLIST_UNCALLED SLOT=7 N=1007 S=[ROLE_7_STRDATA_MISSING_",
+        "FOLLOW STRDATA_MISSING_ENDLIST_UNCALLED",
+        "DERIVED_DONE STRDATA_MISSING_ENDLIST_UNCALLED"
+      ],
+      "native_log_source_member": "assets/BATCH033/native-01/raw.bin",
+      "native_log_sha256": "40d43cbadcf179c97e9175430cc226c52680a088110228b6f38f73eacd32a0e2",
+      "native_repeat_log_sha256": "40d43cbadcf179c97e9175430cc226c52680a088110228b6f38f73eacd32a0e2",
+      "compatibility_resolution": "fixed",
+      "saved_public_phase": {
+        "BEFORE": false,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 70,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": false,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": true,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "saved_public_stderr_sha256": "614944cf32d0a4d4a3dc68a6dad87899c7183ce706ce76649a7e4c5d5a27a962",
+      "replayed_public_failed_checks": [
+        "exit",
+        "phases",
+        "ordered_projection"
+      ]
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_STRDATA_MISSING_ENDDATA_REACHED",
+      "case_id": "STRDATA_MISSING_ENDDATA_REACHED",
+      "batch_id": "BATCH034",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_STRDATA_MISSING_ENDDATA_REACHED",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": false,
+      "existing_release_test_id_matches": [],
+      "owner": "STRDATA",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/STRDATA_MISSING_ENDDATA_REACHED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "910b858af5921a68925f5fcd0b8de2439ab58ac1a6adf8ecac234fd5805689ab",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "native_stop_line": 54,
+      "native_error_body": "STRDATAに対応するENDDATAが見つかりません",
+      "native_error_key": "unclosed_strdata",
+      "expected_error_code": "E_SYNTAX",
+      "critical_native_lines": [
+        "RNG_CONTROL STRDATA_MISSING_ENDDATA_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE STRDATA_MISSING_ENDDATA_REACHED"
+      ],
+      "native_log_source_member": "assets/BATCH034/native-01/raw.bin",
+      "native_log_sha256": "09c5e3972fb33687f8fe378676cb44e1fe97eee962a28a510ccb85e2b63a92da",
+      "native_repeat_log_sha256": "09c5e3972fb33687f8fe378676cb44e1fe97eee962a28a510ccb85e2b63a92da",
+      "compatibility_resolution": "fixed",
+      "saved_public_phase": {
+        "BEFORE": false,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 54,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_native_stop_line": 54,
+      "saved_diagnostic_core_equal": false,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "saved_public_stderr_sha256": "dbd8a4bdd395426fc9d813bab2661da498b9b88526378006f9f9b746862731b9",
+      "replayed_public_failed_checks": [
+        "phases",
+        "ordered_projection",
+        "diagnostic_and_line"
+      ]
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_STRDATA_MISSING_ENDDATA_UNCALLED",
+      "case_id": "STRDATA_MISSING_ENDDATA_UNCALLED",
+      "batch_id": "BATCH035",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_STRDATA_MISSING_ENDDATA_UNCALLED",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": false,
+      "existing_release_test_id_matches": [],
+      "owner": "STRDATA",
+      "context": "uncalled",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/STRDATA_MISSING_ENDDATA_UNCALLED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "e2b474cdc0d59fca04ec4f437508ff88f12a30a623791fc8dcf3e38111c37b25",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL STRDATA_MISSING_ENDDATA_UNCALLED PICK=-99 NEXT=14",
+        "TARGET_BEFORE STRDATA_MISSING_ENDDATA_UNCALLED",
+        "TARGET_AFTER STRDATA_MISSING_ENDDATA_UNCALLED",
+        "ROLE_AFTER STRDATA_MISSING_ENDDATA_UNCALLED SLOT=0 N=1000 S=[ROLE_0_STRDATA_MISSING_",
+        "ROLE_AFTER STRDATA_MISSING_ENDDATA_UNCALLED SLOT=1 N=1001 S=[ROLE_1_STRDATA_MISSING_",
+        "ROLE_AFTER STRDATA_MISSING_ENDDATA_UNCALLED SLOT=2 N=1002 S=[ROLE_2_STRDATA_MISSING_",
+        "ROLE_AFTER STRDATA_MISSING_ENDDATA_UNCALLED SLOT=3 N=1003 S=[ROLE_3_STRDATA_MISSING_",
+        "FOLLOW STRDATA_MISSING_ENDDATA_UNCALLED",
+        "DERIVED_DONE STRDATA_MISSING_ENDDATA_UNCALLED"
+      ],
+      "native_log_source_member": "assets/BATCH035/native-01/raw.bin",
+      "native_log_sha256": "05186062dba019bee040ea263d5ee97451ea153f5c02d361d916c0f1e61b4e7c",
+      "native_repeat_log_sha256": "05186062dba019bee040ea263d5ee97451ea153f5c02d361d916c0f1e61b4e7c",
+      "compatibility_resolution": "fixed",
+      "saved_public_phase": {
+        "BEFORE": false,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 54,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": false,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": true,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "saved_public_stderr_sha256": "dbd8a4bdd395426fc9d813bab2661da498b9b88526378006f9f9b746862731b9",
+      "replayed_public_failed_checks": [
+        "exit",
+        "phases",
+        "ordered_projection"
+      ]
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_ORPHAN_DATA_REACHED",
+      "case_id": "ORPHAN_DATA_REACHED",
+      "batch_id": "BATCH036",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_ORPHAN_DATA_REACHED",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": false,
+      "existing_release_test_id_matches": [],
+      "owner": "DATA",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/ORPHAN_DATA_REACHED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "ab9b3156a012b02946e6be86df71fc0a20a69390a9ad3f375d47b2304ecbe2c7",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "native_stop_line": 46,
+      "native_error_body": "対応するPRINTDATA系命令のないDATAです",
+      "native_error_key": "orphan_data",
+      "expected_error_code": "E_SYNTAX",
+      "critical_native_lines": [
+        "RNG_CONTROL ORPHAN_DATA_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE ORPHAN_DATA_REACHED"
+      ],
+      "native_log_source_member": "assets/BATCH036/native-01/raw.bin",
+      "native_log_sha256": "a9e5635ce3e0d36a1391525e07adc8b83aa9cab9d59583bd13c26c1f8418bfd8",
+      "native_repeat_log_sha256": "a9e5635ce3e0d36a1391525e07adc8b83aa9cab9d59583bd13c26c1f8418bfd8",
+      "compatibility_resolution": "fixed",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 46,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_native_stop_line": 46,
+      "saved_diagnostic_core_equal": false,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "5defca2385535a3c513a394d5e0341e7ff984ff24086e4e07ef60ee25fb52b5f",
+      "saved_public_stderr_sha256": "d71367fb8079b8dcc69da9f2299089535b985ecff8506437967167e291c38832",
+      "replayed_public_failed_checks": [
+        "diagnostic_and_line"
+      ]
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_ORPHAN_DATA_UNCALLED",
+      "case_id": "ORPHAN_DATA_UNCALLED",
+      "batch_id": "BATCH037",
+      "historical_1071_case_id": null,
+      "historical_verdict": "matched_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "DATA",
+      "context": "uncalled",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/ORPHAN_DATA_UNCALLED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "b52c66e93d4e2c728bba9cb5612a9a18a2c9ad991e6c34ded3519a0613ff0e6a",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL ORPHAN_DATA_UNCALLED PICK=-99 NEXT=14",
+        "TARGET_BEFORE ORPHAN_DATA_UNCALLED",
+        "TARGET_AFTER ORPHAN_DATA_UNCALLED",
+        "ROLE_AFTER ORPHAN_DATA_UNCALLED SLOT=0 N=1000 S=[ROLE_0_ORPHAN_DATA_UNCALLED]",
+        "ROLE_AFTER ORPHAN_DATA_UNCALLED SLOT=1 N=1001 S=[ROLE_1_ORPHAN_DATA_UNCALLED]",
+        "FOLLOW ORPHAN_DATA_UNCALLED",
+        "DERIVED_DONE ORPHAN_DATA_UNCALLED"
+      ],
+      "native_log_source_member": "assets/BATCH037/native-01/raw.bin",
+      "native_log_sha256": "b73d67a94d5d08a5064956c3eb935163da99f5ddef4b4e44cc0b53d3888772a1",
+      "native_repeat_log_sha256": "b73d67a94d5d08a5064956c3eb935163da99f5ddef4b4e44cc0b53d3888772a1",
+      "compatibility_resolution": "new_to_1071",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_public_stop_line": null,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": true,
+      "saved_uncalled_is_not_body_normal": true,
+      "saved_public_returncode": 0,
+      "saved_public_stdout_sha256": "c7e8ce2194fd1b6fa96c62b11d0f1c0abfd80cfd8555a3bfdb99c7db6085492a",
+      "saved_public_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_ORPHAN_DATAFORM_REACHED",
+      "case_id": "ORPHAN_DATAFORM_REACHED",
+      "batch_id": "BATCH038",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_ORPHAN_DATAFORM_REACHED",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": false,
+      "existing_release_test_id_matches": [],
+      "owner": "DATAFORM",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/ORPHAN_DATAFORM_REACHED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "67afcea1646150bf8b3a10a308f9136536563a6507d96101014d835cf313842f",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "native_stop_line": 46,
+      "native_error_body": "対応するPRINTDATA系命令のないDATAFORMです",
+      "native_error_key": "orphan_dataform",
+      "expected_error_code": "E_SYNTAX",
+      "critical_native_lines": [
+        "RNG_CONTROL ORPHAN_DATAFORM_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE ORPHAN_DATAFORM_REACHED"
+      ],
+      "native_log_source_member": "assets/BATCH038/native-01/raw.bin",
+      "native_log_sha256": "936df7d6a29e555544b133f89e45b5e1aa0c4f15b1a9b1e1a8a7616e7e60f3aa",
+      "native_repeat_log_sha256": "936df7d6a29e555544b133f89e45b5e1aa0c4f15b1a9b1e1a8a7616e7e60f3aa",
+      "compatibility_resolution": "fixed",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 46,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_native_stop_line": 46,
+      "saved_diagnostic_core_equal": false,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "12415a8813bd147918affb2e05b272a1d451c9059ee5dab58a76548ba847550a",
+      "saved_public_stderr_sha256": "bb41b8bab8f55cbbcff6cb80225a5f81b63b704c30675eb7a17f9e782f00a5f4",
+      "replayed_public_failed_checks": [
+        "diagnostic_and_line"
+      ]
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_ORPHAN_DATAFORM_UNCALLED",
+      "case_id": "ORPHAN_DATAFORM_UNCALLED",
+      "batch_id": "BATCH039",
+      "historical_1071_case_id": null,
+      "historical_verdict": "matched_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "DATAFORM",
+      "context": "uncalled",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/ORPHAN_DATAFORM_UNCALLED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "74094cfb0038d3baa0094c10edb099244230ca43ee23ee6bc515a06ed48bb7f8",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL ORPHAN_DATAFORM_UNCALLED PICK=-99 NEXT=14",
+        "TARGET_BEFORE ORPHAN_DATAFORM_UNCALLED",
+        "TARGET_AFTER ORPHAN_DATAFORM_UNCALLED",
+        "ROLE_AFTER ORPHAN_DATAFORM_UNCALLED SLOT=0 N=1000 S=[ROLE_0_ORPHAN_DATAFORM_UNCALLED",
+        "ROLE_AFTER ORPHAN_DATAFORM_UNCALLED SLOT=1 N=1001 S=[ROLE_1_ORPHAN_DATAFORM_UNCALLED",
+        "FOLLOW ORPHAN_DATAFORM_UNCALLED",
+        "DERIVED_DONE ORPHAN_DATAFORM_UNCALLED"
+      ],
+      "native_log_source_member": "assets/BATCH039/native-01/raw.bin",
+      "native_log_sha256": "eb6b0a1059d56337758ae03f7a7e9bb2a5518757e9036e763a69b8cb52ec939a",
+      "native_repeat_log_sha256": "eb6b0a1059d56337758ae03f7a7e9bb2a5518757e9036e763a69b8cb52ec939a",
+      "compatibility_resolution": "new_to_1071",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_public_stop_line": null,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": true,
+      "saved_uncalled_is_not_body_normal": true,
+      "saved_public_returncode": 0,
+      "saved_public_stdout_sha256": "179d5f83dea6462cb6a4e398f7d201a468f24f69322c6fea87ac56bd4d0f1e0b",
+      "saved_public_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_ORPHAN_DATALIST_REACHED",
+      "case_id": "ORPHAN_DATALIST_REACHED",
+      "batch_id": "BATCH040",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_ORPHAN_DATALIST_REACHED",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": false,
+      "existing_release_test_id_matches": [],
+      "owner": "DATALIST",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/ORPHAN_DATALIST_REACHED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "cebbdd0cd76bb9d6fb1995d6194da56c78faf99aa162bdd0921d4b63d2bf7374",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "native_stop_line": 46,
+      "native_error_body": "対応するPRINTDATA系命令のないDATALISTです",
+      "native_error_key": "orphan_datalist",
+      "expected_error_code": "E_SYNTAX",
+      "critical_native_lines": [
+        "RNG_CONTROL ORPHAN_DATALIST_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE ORPHAN_DATALIST_REACHED"
+      ],
+      "native_log_source_member": "assets/BATCH040/native-01/raw.bin",
+      "native_log_sha256": "4dbfe60f423b0919594f0848ca050a8043bb4ecdc20ed9e9e5b375e03c26685f",
+      "native_repeat_log_sha256": "4dbfe60f423b0919594f0848ca050a8043bb4ecdc20ed9e9e5b375e03c26685f",
+      "compatibility_resolution": "fixed",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 46,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_native_stop_line": 46,
+      "saved_diagnostic_core_equal": false,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "d300ff86fd735dc2717ea5abb48d0446b7691788e22e559706e2167829e2d752",
+      "saved_public_stderr_sha256": "cdc2b8849f5ccb103db7e83e87d9820848025fd7594d037bbd430a2de9ae3899",
+      "replayed_public_failed_checks": [
+        "diagnostic_and_line"
+      ]
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_ORPHAN_DATALIST_UNCALLED",
+      "case_id": "ORPHAN_DATALIST_UNCALLED",
+      "batch_id": "BATCH041",
+      "historical_1071_case_id": null,
+      "historical_verdict": "matched_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "DATALIST",
+      "context": "uncalled",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/ORPHAN_DATALIST_UNCALLED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "6f92542a963e6e1047abb14a57a50906287638a501a12b4af17bff56a129f959",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL ORPHAN_DATALIST_UNCALLED PICK=-99 NEXT=14",
+        "TARGET_BEFORE ORPHAN_DATALIST_UNCALLED",
+        "TARGET_AFTER ORPHAN_DATALIST_UNCALLED",
+        "ROLE_AFTER ORPHAN_DATALIST_UNCALLED SLOT=0 N=1000 S=[ROLE_0_ORPHAN_DATALIST_UNCALLED",
+        "ROLE_AFTER ORPHAN_DATALIST_UNCALLED SLOT=1 N=1001 S=[ROLE_1_ORPHAN_DATALIST_UNCALLED",
+        "FOLLOW ORPHAN_DATALIST_UNCALLED",
+        "DERIVED_DONE ORPHAN_DATALIST_UNCALLED"
+      ],
+      "native_log_source_member": "assets/BATCH041/native-01/raw.bin",
+      "native_log_sha256": "5c7045119af489a4abc3c8ecf450f19bb3e4c4c326fb76acb6e58dc172751496",
+      "native_repeat_log_sha256": "5c7045119af489a4abc3c8ecf450f19bb3e4c4c326fb76acb6e58dc172751496",
+      "compatibility_resolution": "new_to_1071",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_public_stop_line": null,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": true,
+      "saved_uncalled_is_not_body_normal": true,
+      "saved_public_returncode": 0,
+      "saved_public_stdout_sha256": "308f96901870a139f74fbfbdcdc862d2e6abfbbe20533a1eb777e25701f9903d",
+      "saved_public_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_ORPHAN_ENDLIST_REACHED",
+      "case_id": "ORPHAN_ENDLIST_REACHED",
+      "batch_id": "BATCH042",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_ORPHAN_ENDLIST_REACHED",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": false,
+      "existing_release_test_id_matches": [],
+      "owner": "ENDLIST",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/ORPHAN_ENDLIST_REACHED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "f47c93c486128eebc093982646df10499f71d09d25ce9eadb9ce48f015a1bcb9",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "native_stop_line": 46,
+      "native_error_body": "対応するDATALISTのないENDLISTです",
+      "native_error_key": "orphan_endlist",
+      "expected_error_code": "E_SYNTAX",
+      "critical_native_lines": [
+        "RNG_CONTROL ORPHAN_ENDLIST_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE ORPHAN_ENDLIST_REACHED"
+      ],
+      "native_log_source_member": "assets/BATCH042/native-01/raw.bin",
+      "native_log_sha256": "7a5650acea288856d0ef05b80ca62a8c8dd77a00240843719c116e48ceadc948",
+      "native_repeat_log_sha256": "7a5650acea288856d0ef05b80ca62a8c8dd77a00240843719c116e48ceadc948",
+      "compatibility_resolution": "fixed",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 46,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_native_stop_line": 46,
+      "saved_diagnostic_core_equal": false,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "f5d6f16f31b011369f08212c16b47eee4eb8dfc171eedaca92c7fc2164ff07a1",
+      "saved_public_stderr_sha256": "8757997f0d3c2f85a87092fdf9038fce173ac621e192fb73b17e9395acae8ba8",
+      "replayed_public_failed_checks": [
+        "diagnostic_and_line"
+      ]
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_ORPHAN_ENDLIST_UNCALLED",
+      "case_id": "ORPHAN_ENDLIST_UNCALLED",
+      "batch_id": "BATCH043",
+      "historical_1071_case_id": null,
+      "historical_verdict": "matched_scoped",
+      "diagnostic_core_equal_in_saved_survey": true,
+      "existing_release_test_id_matches": [],
+      "owner": "ENDLIST",
+      "context": "uncalled",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/ORPHAN_ENDLIST_UNCALLED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "6629a04c1eb2944043bdd2e69204c8144b2dc4c13af37537e4536c7feb7a4db7",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL ORPHAN_ENDLIST_UNCALLED PICK=-99 NEXT=14",
+        "TARGET_BEFORE ORPHAN_ENDLIST_UNCALLED",
+        "TARGET_AFTER ORPHAN_ENDLIST_UNCALLED",
+        "ROLE_AFTER ORPHAN_ENDLIST_UNCALLED SLOT=0 N=1000 S=[ROLE_0_ORPHAN_ENDLIST_UNCALLED]",
+        "ROLE_AFTER ORPHAN_ENDLIST_UNCALLED SLOT=1 N=1001 S=[ROLE_1_ORPHAN_ENDLIST_UNCALLED]",
+        "FOLLOW ORPHAN_ENDLIST_UNCALLED",
+        "DERIVED_DONE ORPHAN_ENDLIST_UNCALLED"
+      ],
+      "native_log_source_member": "assets/BATCH043/native-01/raw.bin",
+      "native_log_sha256": "2f9488365f61d9f55b53b6c2f497d131baa77098d8c1c81e0a7613a192e75d21",
+      "native_repeat_log_sha256": "2f9488365f61d9f55b53b6c2f497d131baa77098d8c1c81e0a7613a192e75d21",
+      "compatibility_resolution": "new_to_1071",
+      "saved_public_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_public_stop_line": null,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": true,
+      "saved_same_returning_state": true,
+      "saved_uncalled_is_not_body_normal": true,
+      "saved_public_returncode": 0,
+      "saved_public_stdout_sha256": "609a27f9fe211ac8c7787b2d9815f99ffd2a2c5c7f26c6cf0846877a00296cfa",
+      "saved_public_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "replayed_public_failed_checks": []
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_ORPHAN_ENDDATA_REACHED",
+      "case_id": "ORPHAN_ENDDATA_REACHED",
+      "batch_id": "BATCH044",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_ORPHAN_ENDDATA_REACHED",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": false,
+      "existing_release_test_id_matches": [],
+      "owner": "ENDDATA",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/ORPHAN_ENDDATA_REACHED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "0c4a4d5b898b28e94fc1c2b851a2193b70f841d71379e05941ebe2a976c49c97",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "native_stop_line": 46,
+      "native_error_body": "対応するPRINTDATA系命令もしくはSTRDATAのないENDDATAです",
+      "native_error_key": "orphan_enddata",
+      "expected_error_code": "E_SYNTAX",
+      "critical_native_lines": [
+        "RNG_CONTROL ORPHAN_ENDDATA_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE ORPHAN_ENDDATA_REACHED"
+      ],
+      "native_log_source_member": "assets/BATCH044/native-01/raw.bin",
+      "native_log_sha256": "dd58ee42056ec846ca2806d0b30c592b3ec464556405f93a7912f1be93539fbc",
+      "native_repeat_log_sha256": "dd58ee42056ec846ca2806d0b30c592b3ec464556405f93a7912f1be93539fbc",
+      "compatibility_resolution": "fixed",
+      "saved_public_phase": {
+        "BEFORE": false,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 46,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_native_stop_line": 46,
+      "saved_diagnostic_core_equal": false,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "saved_public_stderr_sha256": "518f5f5022f08993f4bf4d35ae3ceaf20f724a452a20aac4cd05c4f82a8a7238",
+      "replayed_public_failed_checks": [
+        "phases",
+        "ordered_projection",
+        "diagnostic_and_line"
+      ]
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_ORPHAN_ENDDATA_UNCALLED",
+      "case_id": "ORPHAN_ENDDATA_UNCALLED",
+      "batch_id": "BATCH045",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_ORPHAN_ENDDATA_UNCALLED",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": false,
+      "existing_release_test_id_matches": [],
+      "owner": "ENDDATA",
+      "context": "uncalled",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/ORPHAN_ENDDATA_UNCALLED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "5d2f4000c387f027cc458645b395a7bbb6af48bd9b9f0fe9a379c0b88ae1200f",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL ORPHAN_ENDDATA_UNCALLED PICK=-99 NEXT=14",
+        "TARGET_BEFORE ORPHAN_ENDDATA_UNCALLED",
+        "TARGET_AFTER ORPHAN_ENDDATA_UNCALLED",
+        "ROLE_AFTER ORPHAN_ENDDATA_UNCALLED SLOT=0 N=1000 S=[ROLE_0_ORPHAN_ENDDATA_UNCALLED]",
+        "ROLE_AFTER ORPHAN_ENDDATA_UNCALLED SLOT=1 N=1001 S=[ROLE_1_ORPHAN_ENDDATA_UNCALLED]",
+        "FOLLOW ORPHAN_ENDDATA_UNCALLED",
+        "DERIVED_DONE ORPHAN_ENDDATA_UNCALLED"
+      ],
+      "native_log_source_member": "assets/BATCH045/native-01/raw.bin",
+      "native_log_sha256": "734027f9375357a552095284e2c2c808482c8bf58a06e1479eff034e8118cfb2",
+      "native_repeat_log_sha256": "734027f9375357a552095284e2c2c808482c8bf58a06e1479eff034e8118cfb2",
+      "compatibility_resolution": "fixed",
+      "saved_public_phase": {
+        "BEFORE": false,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 46,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": false,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": true,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "saved_public_stderr_sha256": "518f5f5022f08993f4bf4d35ae3ceaf20f724a452a20aac4cd05c4f82a8a7238",
+      "replayed_public_failed_checks": [
+        "exit",
+        "phases",
+        "ordered_projection"
+      ]
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_NEST_PRINTDATA_PRINTDATA_REACHED",
+      "case_id": "NEST_PRINTDATA_PRINTDATA_REACHED",
+      "batch_id": "BATCH046",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_NEST_PRINTDATA_PRINTDATA_REACHED",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": false,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATA",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/NEST_PRINTDATA_PRINTDATA_REACHED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "313695bf7022c76b4aa70a0832afbcaae475a030d8692c27b59e5cf6a6b1f0fd",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "native_stop_line": 66,
+      "native_error_body": "対応するPRINTDATA系命令もしくはSTRDATAのないENDDATAです",
+      "native_error_key": "orphan_enddata",
+      "expected_error_code": "E_SYNTAX",
+      "critical_native_lines": [
+        "RNG_CONTROL NEST_PRINTDATA_PRINTDATA_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE NEST_PRINTDATA_PRINTDATA_REACHED",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1"
+      ],
+      "native_log_source_member": "assets/BATCH046/native-01/raw.bin",
+      "native_log_sha256": "bd0768c5e41ba713ce5060e638648141427247cf4e9363dde695378bebb7db67",
+      "native_repeat_log_sha256": "bd0768c5e41ba713ce5060e638648141427247cf4e9363dde695378bebb7db67",
+      "compatibility_resolution": "fixed",
+      "saved_public_phase": {
+        "BEFORE": false,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 63,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_native_stop_line": 66,
+      "saved_diagnostic_core_equal": false,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "saved_public_stderr_sha256": "00c38eca16443b17bbdadca90a2d86917742124f7c1c0d6641890d8b5336d78a",
+      "replayed_public_failed_checks": [
+        "phases",
+        "ordered_projection",
+        "diagnostic_and_line"
+      ]
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_NEST_PRINTDATA_PRINTDATA_UNCALLED",
+      "case_id": "NEST_PRINTDATA_PRINTDATA_UNCALLED",
+      "batch_id": "BATCH047",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_NEST_PRINTDATA_PRINTDATA_UNCALLED",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": false,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATA",
+      "context": "uncalled",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/NEST_PRINTDATA_PRINTDATA_UNCALLED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "f19b5952c9f95e68f922b5587e21b65bb4f68c0c876796e1397da73e32905038",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL NEST_PRINTDATA_PRINTDATA_UNCALLED PICK=-99 NEXT=14",
+        "TARGET_BEFORE NEST_PRINTDATA_PRINTDATA_UNCALLED",
+        "TARGET_AFTER NEST_PRINTDATA_PRINTDATA_UNCALLED",
+        "ROLE_AFTER NEST_PRINTDATA_PRINTDATA_UNCALLED SLOT=0 N=1000 S=[ROLE_0_NEST_PRINTDATA_",
+        "ROLE_AFTER NEST_PRINTDATA_PRINTDATA_UNCALLED SLOT=1 N=1001 S=[ROLE_1_NEST_PRINTDATA_",
+        "ROLE_AFTER NEST_PRINTDATA_PRINTDATA_UNCALLED SLOT=2 N=1002 S=[ROLE_2_NEST_PRINTDATA_",
+        "ROLE_AFTER NEST_PRINTDATA_PRINTDATA_UNCALLED SLOT=3 N=1003 S=[ROLE_3_NEST_PRINTDATA_",
+        "ROLE_AFTER NEST_PRINTDATA_PRINTDATA_UNCALLED SLOT=4 N=1004 S=[ROLE_4_NEST_PRINTDATA_",
+        "ROLE_AFTER NEST_PRINTDATA_PRINTDATA_UNCALLED SLOT=5 N=1005 S=[ROLE_5_NEST_PRINTDATA_",
+        "FOLLOW NEST_PRINTDATA_PRINTDATA_UNCALLED",
+        "DERIVED_DONE NEST_PRINTDATA_PRINTDATA_UNCALLED"
+      ],
+      "native_log_source_member": "assets/BATCH047/native-01/raw.bin",
+      "native_log_sha256": "6695586e96836d78db26bf05095ce1090f6bcdb6caf01c9cb945b5e67f4a41bb",
+      "native_repeat_log_sha256": "6695586e96836d78db26bf05095ce1090f6bcdb6caf01c9cb945b5e67f4a41bb",
+      "compatibility_resolution": "fixed",
+      "saved_public_phase": {
+        "BEFORE": false,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 63,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": false,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": true,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "saved_public_stderr_sha256": "00c38eca16443b17bbdadca90a2d86917742124f7c1c0d6641890d8b5336d78a",
+      "replayed_public_failed_checks": [
+        "exit",
+        "phases",
+        "ordered_projection"
+      ]
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_NEST_PRINTDATA_STRDATA_REACHED",
+      "case_id": "NEST_PRINTDATA_STRDATA_REACHED",
+      "batch_id": "BATCH048",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_NEST_PRINTDATA_STRDATA_REACHED",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": false,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATA",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/NEST_PRINTDATA_STRDATA_REACHED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "b8a238103c03f9c4d6a392a038a136a5df9fc99eacf00b0e4c700eef48b1f564",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "native_stop_line": 74,
+      "native_error_body": "対応するPRINTDATA系命令もしくはSTRDATAのないENDDATAです",
+      "native_error_key": "orphan_enddata",
+      "expected_error_code": "E_SYNTAX",
+      "critical_native_lines": [
+        "RNG_CONTROL NEST_PRINTDATA_STRDATA_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE NEST_PRINTDATA_STRDATA_REACHED",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1"
+      ],
+      "native_log_source_member": "assets/BATCH048/native-01/raw.bin",
+      "native_log_sha256": "e46306baded5d029ec266edc13567ddb2feaba58fb6d60a2da70b2f234ba6408",
+      "native_repeat_log_sha256": "e46306baded5d029ec266edc13567ddb2feaba58fb6d60a2da70b2f234ba6408",
+      "compatibility_resolution": "fixed",
+      "saved_public_phase": {
+        "BEFORE": false,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 71,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_native_stop_line": 74,
+      "saved_diagnostic_core_equal": false,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "saved_public_stderr_sha256": "4000d1d02f76f6cd4239b6043c5a224512ea349b22b4936b2d21c9d33c93c148",
+      "replayed_public_failed_checks": [
+        "phases",
+        "ordered_projection",
+        "diagnostic_and_line"
+      ]
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_NEST_PRINTDATA_STRDATA_UNCALLED",
+      "case_id": "NEST_PRINTDATA_STRDATA_UNCALLED",
+      "batch_id": "BATCH049",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_NEST_PRINTDATA_STRDATA_UNCALLED",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": false,
+      "existing_release_test_id_matches": [],
+      "owner": "PRINTDATA",
+      "context": "uncalled",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/NEST_PRINTDATA_STRDATA_UNCALLED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "25516ee9917e39a10f19330402e31233fed05968a273b13da85d7ce29175a29b",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL NEST_PRINTDATA_STRDATA_UNCALLED PICK=-99 NEXT=14",
+        "TARGET_BEFORE NEST_PRINTDATA_STRDATA_UNCALLED",
+        "TARGET_AFTER NEST_PRINTDATA_STRDATA_UNCALLED",
+        "ROLE_AFTER NEST_PRINTDATA_STRDATA_UNCALLED SLOT=0 N=1000 S=[ROLE_0_NEST_PRINTDATA_ST",
+        "ROLE_AFTER NEST_PRINTDATA_STRDATA_UNCALLED SLOT=1 N=1001 S=[ROLE_1_NEST_PRINTDATA_ST",
+        "ROLE_AFTER NEST_PRINTDATA_STRDATA_UNCALLED SLOT=2 N=1002 S=[ROLE_2_NEST_PRINTDATA_ST",
+        "ROLE_AFTER NEST_PRINTDATA_STRDATA_UNCALLED SLOT=3 N=1003 S=[ROLE_3_NEST_PRINTDATA_ST",
+        "ROLE_AFTER NEST_PRINTDATA_STRDATA_UNCALLED SLOT=4 N=1004 S=[ROLE_4_NEST_PRINTDATA_ST",
+        "ROLE_AFTER NEST_PRINTDATA_STRDATA_UNCALLED SLOT=5 N=1005 S=[ROLE_5_NEST_PRINTDATA_ST",
+        "ROLE_AFTER NEST_PRINTDATA_STRDATA_UNCALLED SLOT=6 N=1006 S=[ROLE_6_NEST_PRINTDATA_ST",
+        "ROLE_AFTER NEST_PRINTDATA_STRDATA_UNCALLED SLOT=7 N=1007 S=[ROLE_7_NEST_PRINTDATA_ST",
+        "FOLLOW NEST_PRINTDATA_STRDATA_UNCALLED",
+        "DERIVED_DONE NEST_PRINTDATA_STRDATA_UNCALLED"
+      ],
+      "native_log_source_member": "assets/BATCH049/native-01/raw.bin",
+      "native_log_sha256": "c868837c65d51f38b0378a62fcd9722284acef66d31be77ac2ee840e7515bdea",
+      "native_repeat_log_sha256": "c868837c65d51f38b0378a62fcd9722284acef66d31be77ac2ee840e7515bdea",
+      "compatibility_resolution": "fixed",
+      "saved_public_phase": {
+        "BEFORE": false,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 71,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": false,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": true,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "saved_public_stderr_sha256": "4000d1d02f76f6cd4239b6043c5a224512ea349b22b4936b2d21c9d33c93c148",
+      "replayed_public_failed_checks": [
+        "exit",
+        "phases",
+        "ordered_projection"
+      ]
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_NEST_STRDATA_PRINTDATA_REACHED",
+      "case_id": "NEST_STRDATA_PRINTDATA_REACHED",
+      "batch_id": "BATCH050",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_NEST_STRDATA_PRINTDATA_REACHED",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": false,
+      "existing_release_test_id_matches": [],
+      "owner": "STRDATA",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/NEST_STRDATA_PRINTDATA_REACHED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "fa888602318f9a519b8a3217285a6b4adef8026f523fcd5a45b95c7244457c28",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "native_stop_line": 74,
+      "native_error_body": "対応するPRINTDATA系命令もしくはSTRDATAのないENDDATAです",
+      "native_error_key": "orphan_enddata",
+      "expected_error_code": "E_SYNTAX",
+      "critical_native_lines": [
+        "RNG_CONTROL NEST_STRDATA_PRINTDATA_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE NEST_STRDATA_PRINTDATA_REACHED"
+      ],
+      "native_log_source_member": "assets/BATCH050/native-01/raw.bin",
+      "native_log_sha256": "f8d20a48023b4c351caff5cd3d82c8b4438ab8c499f04c7600cd44ab7c863d89",
+      "native_repeat_log_sha256": "f8d20a48023b4c351caff5cd3d82c8b4438ab8c499f04c7600cd44ab7c863d89",
+      "compatibility_resolution": "fixed",
+      "saved_public_phase": {
+        "BEFORE": false,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 71,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_native_stop_line": 74,
+      "saved_diagnostic_core_equal": false,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "saved_public_stderr_sha256": "2c451a9fd4623a1f5e99b102d2e25977e020253f98ddbba424e62517505cb058",
+      "replayed_public_failed_checks": [
+        "phases",
+        "ordered_projection",
+        "diagnostic_and_line"
+      ]
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_NEST_STRDATA_PRINTDATA_UNCALLED",
+      "case_id": "NEST_STRDATA_PRINTDATA_UNCALLED",
+      "batch_id": "BATCH051",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_NEST_STRDATA_PRINTDATA_UNCALLED",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": false,
+      "existing_release_test_id_matches": [],
+      "owner": "STRDATA",
+      "context": "uncalled",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/NEST_STRDATA_PRINTDATA_UNCALLED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "2499b762700b4c23a65b6a54e5af0db3740763e5bbb52c8961cbb24a0abd14b2",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL NEST_STRDATA_PRINTDATA_UNCALLED PICK=-99 NEXT=14",
+        "TARGET_BEFORE NEST_STRDATA_PRINTDATA_UNCALLED",
+        "TARGET_AFTER NEST_STRDATA_PRINTDATA_UNCALLED",
+        "ROLE_AFTER NEST_STRDATA_PRINTDATA_UNCALLED SLOT=0 N=1000 S=[ROLE_0_NEST_STRDATA_PRIN",
+        "ROLE_AFTER NEST_STRDATA_PRINTDATA_UNCALLED SLOT=1 N=1001 S=[ROLE_1_NEST_STRDATA_PRIN",
+        "ROLE_AFTER NEST_STRDATA_PRINTDATA_UNCALLED SLOT=2 N=1002 S=[ROLE_2_NEST_STRDATA_PRIN",
+        "ROLE_AFTER NEST_STRDATA_PRINTDATA_UNCALLED SLOT=3 N=1003 S=[ROLE_3_NEST_STRDATA_PRIN",
+        "ROLE_AFTER NEST_STRDATA_PRINTDATA_UNCALLED SLOT=4 N=1004 S=[ROLE_4_NEST_STRDATA_PRIN",
+        "ROLE_AFTER NEST_STRDATA_PRINTDATA_UNCALLED SLOT=5 N=1005 S=[ROLE_5_NEST_STRDATA_PRIN",
+        "ROLE_AFTER NEST_STRDATA_PRINTDATA_UNCALLED SLOT=6 N=1006 S=[ROLE_6_NEST_STRDATA_PRIN",
+        "ROLE_AFTER NEST_STRDATA_PRINTDATA_UNCALLED SLOT=7 N=1007 S=[ROLE_7_NEST_STRDATA_PRIN",
+        "FOLLOW NEST_STRDATA_PRINTDATA_UNCALLED",
+        "DERIVED_DONE NEST_STRDATA_PRINTDATA_UNCALLED"
+      ],
+      "native_log_source_member": "assets/BATCH051/native-01/raw.bin",
+      "native_log_sha256": "c8fc8a543575d78c1b91bc60815a2143b552ac6137beebc3e890bab758a2e2d5",
+      "native_repeat_log_sha256": "c8fc8a543575d78c1b91bc60815a2143b552ac6137beebc3e890bab758a2e2d5",
+      "compatibility_resolution": "fixed",
+      "saved_public_phase": {
+        "BEFORE": false,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 71,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": false,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": true,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "saved_public_stderr_sha256": "2c451a9fd4623a1f5e99b102d2e25977e020253f98ddbba424e62517505cb058",
+      "replayed_public_failed_checks": [
+        "exit",
+        "phases",
+        "ordered_projection"
+      ]
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_NEST_STRDATA_STRDATA_REACHED",
+      "case_id": "NEST_STRDATA_STRDATA_REACHED",
+      "batch_id": "BATCH052",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_NEST_STRDATA_STRDATA_REACHED",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": false,
+      "existing_release_test_id_matches": [],
+      "owner": "STRDATA",
+      "context": "reached",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/NEST_STRDATA_STRDATA_REACHED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "b238c0014f36bf47dab02ebb9d59acfa3d58bf4aef437b99daa02743c0094bad",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "native_stop_line": 66,
+      "native_error_body": "対応するPRINTDATA系命令もしくはSTRDATAのないENDDATAです",
+      "native_error_key": "orphan_enddata",
+      "expected_error_code": "E_SYNTAX",
+      "critical_native_lines": [
+        "RNG_CONTROL NEST_STRDATA_STRDATA_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE NEST_STRDATA_STRDATA_REACHED"
+      ],
+      "native_log_source_member": "assets/BATCH052/native-01/raw.bin",
+      "native_log_sha256": "05fec467eae8087e4e8c3470347ce18d733b7778fd43552a9b27f25ea28973fe",
+      "native_repeat_log_sha256": "05fec467eae8087e4e8c3470347ce18d733b7778fd43552a9b27f25ea28973fe",
+      "compatibility_resolution": "fixed",
+      "saved_public_phase": {
+        "BEFORE": false,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 63,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": false
+      },
+      "saved_native_stop_line": 66,
+      "saved_diagnostic_core_equal": false,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": false,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "saved_public_stderr_sha256": "0dfab092a6433e05da587e791ccc375622cbff2cb1a2566b5b580d1a7e57cb70",
+      "replayed_public_failed_checks": [
+        "phases",
+        "ordered_projection",
+        "diagnostic_and_line"
+      ]
+    },
+    {
+      "survey_case_id": "PRINT_DATA_DELTA_NEST_STRDATA_STRDATA_UNCALLED",
+      "case_id": "NEST_STRDATA_STRDATA_UNCALLED",
+      "batch_id": "BATCH053",
+      "historical_1071_case_id": "PRINT_DATA_DELTA_NEST_STRDATA_STRDATA_UNCALLED",
+      "historical_verdict": "different_scoped",
+      "diagnostic_core_equal_in_saved_survey": false,
+      "existing_release_test_id_matches": [],
+      "owner": "STRDATA",
+      "context": "uncalled",
+      "wait_after_target": false,
+      "fixture_main_member": "inputs/NEST_STRDATA_STRDATA_UNCALLED/ERB/MAIN.ERB",
+      "fixture_main_sha256": "7cf382ef724a2fc6d41917863422d4648b9c68f835f4984315a2aed6ba990a32",
+      "fixture_config_member": "inputs/emuera.config",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "native_stop_line": null,
+      "native_error_body": null,
+      "native_error_key": null,
+      "expected_error_code": null,
+      "critical_native_lines": [
+        "RNG_CONTROL NEST_STRDATA_STRDATA_UNCALLED PICK=-99 NEXT=14",
+        "TARGET_BEFORE NEST_STRDATA_STRDATA_UNCALLED",
+        "TARGET_AFTER NEST_STRDATA_STRDATA_UNCALLED",
+        "ROLE_AFTER NEST_STRDATA_STRDATA_UNCALLED SLOT=0 N=1000 S=[ROLE_0_NEST_STRDATA_STRDAT",
+        "ROLE_AFTER NEST_STRDATA_STRDATA_UNCALLED SLOT=1 N=1001 S=[ROLE_1_NEST_STRDATA_STRDAT",
+        "ROLE_AFTER NEST_STRDATA_STRDATA_UNCALLED SLOT=2 N=1002 S=[ROLE_2_NEST_STRDATA_STRDAT",
+        "ROLE_AFTER NEST_STRDATA_STRDATA_UNCALLED SLOT=3 N=1003 S=[ROLE_3_NEST_STRDATA_STRDAT",
+        "ROLE_AFTER NEST_STRDATA_STRDATA_UNCALLED SLOT=4 N=1004 S=[ROLE_4_NEST_STRDATA_STRDAT",
+        "ROLE_AFTER NEST_STRDATA_STRDATA_UNCALLED SLOT=5 N=1005 S=[ROLE_5_NEST_STRDATA_STRDAT",
+        "FOLLOW NEST_STRDATA_STRDATA_UNCALLED",
+        "DERIVED_DONE NEST_STRDATA_STRDATA_UNCALLED"
+      ],
+      "native_log_source_member": "assets/BATCH053/native-01/raw.bin",
+      "native_log_sha256": "ae63c925317bf767a722a3f6d93ac1f4517600f15981b8e0d9f59a38b7313405",
+      "native_repeat_log_sha256": "ae63c925317bf767a722a3f6d93ac1f4517600f15981b8e0d9f59a38b7313405",
+      "compatibility_resolution": "fixed",
+      "saved_public_phase": {
+        "BEFORE": false,
+        "AFTER": false
+      },
+      "saved_public_stop_line": 63,
+      "saved_native_phase": {
+        "BEFORE": true,
+        "AFTER": true
+      },
+      "saved_native_stop_line": null,
+      "saved_diagnostic_core_equal": false,
+      "saved_same_returning_state": null,
+      "saved_uncalled_is_not_body_normal": true,
+      "saved_public_returncode": 1,
+      "saved_public_stdout_sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+      "saved_public_stderr_sha256": "0dfab092a6433e05da587e791ccc375622cbff2cb1a2566b5b580d1a7e57cb70",
+      "replayed_public_failed_checks": [
+        "exit",
+        "phases",
+        "ordered_projection"
+      ]
+    }
+  ],
+  "test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+  "exact_duplicate_release_test_ids": [],
+  "fixture_archive_sha256": "32981f83bf190cd6502a570aa38dba0e663c0dd111de6aa48f197313de7fbae3",
+  "compatibility_resolution_counts": {
+    "new_to_1071": 19,
+    "baseline_matching_scoped": 9,
+    "presentation_difference_retained": 3,
+    "fixed": 22
+  }
+}

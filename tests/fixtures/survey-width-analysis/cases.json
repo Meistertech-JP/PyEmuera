@@ -1,0 +1,79 @@
+{
+  "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+  "cases": [
+    {
+      "case_id": "METHODSTYLECHECK_PINNED_TOFULLTYPE_20261115",
+      "fixture": "TOFULLTYPE.ERB",
+      "fixture_sha256": "f46c5edd60e9f70d86cca3cd6848a031fb0f22cd172436212b67c2c357837746",
+      "warning": "2行目:TOFULL関数:第1引数の型が間違っています",
+      "native_log_sha256": [
+        "8201c9f3790ae274a5362f2e11a522767783931d80c71867e509f85a5d8d407d",
+        "998d306e20f9bffd2ac9c4fc63f233ca53d000df28178ec000bdfbf7aaefc8a3"
+      ]
+    },
+    {
+      "case_id": "METHODSTYLECHECK_PINNED_TOFULLMISSING_20261115",
+      "fixture": "TOFULLMISSING.ERB",
+      "fixture_sha256": "a9413b9bd7a0e66a50d4a662b6cff4a53978c538305fb949bd76ef7c692add6a",
+      "warning": "2行目:TOFULL関数:引数の数が間違っています",
+      "native_log_sha256": [
+        "a561d23c2fe1127c8bdca0222082819e4e838381e0dc5863992fa744ecfcfd5a",
+        "776a6390b15dfb007a65856b5c138e5039196d5651e8e98db075d045c075471c"
+      ]
+    },
+    {
+      "case_id": "METHODSTYLECHECK_PINNED_TOHALFTYPE_20261115",
+      "fixture": "TOHALFTYPE.ERB",
+      "fixture_sha256": "158b6309af0bb080678013fab897e1c135512e8d970cf0389b5fbc27cecdbf18",
+      "warning": "2行目:TOHALF関数:第1引数の型が間違っています",
+      "native_log_sha256": [
+        "474cbc7f21544113532cc6162f95607e49ed2d152ca91ec7e0a94e0159c91969",
+        "4114f03893f64fcda07a15eb731591a79668ab8a9aa124574a69f689b8c07465"
+      ]
+    },
+    {
+      "case_id": "METHODSTYLECHECK_PINNED_TOHALFMISSING_20261115",
+      "fixture": "TOHALFMISSING.ERB",
+      "fixture_sha256": "fc08a1d1013bae906261296ac916eccda40d43fda282bbfc7111fd9eb4ab4d0a",
+      "warning": "2行目:TOHALF関数:引数の数が間違っています",
+      "native_log_sha256": [
+        "7344c13d9b8b0da551a148b29a6c5098eff8c0086492b46320aaa76bec4520a7",
+        "5619bb175a729034d00066341923b3788007ba3100d32bd6aad2141d10fa1aa6"
+      ]
+    }
+  ],
+  "historical_checks": [
+    {
+      "case_id": "METHODSTYLECHECK_TOFULLTYPE",
+      "analysis_case_id": "METHODSTYLECHECK_PINNED_TOFULLTYPE_20261115",
+      "comparison_sha256": "fc69cfd17a717c83ed2f58f6d147bbd2e6e886f94884ee82c4315915a522df9c",
+      "historical_stdout_sha256": "76747feaf32136e46e9ca8fe428e734a3f1356f3401d911b5f09d7047462ef3a",
+      "historical_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "historical_invocation_sha256": "b663dc8ef9d1c6b71cc321598ca6d2787150dbff3c512604dfeb92a27fda62e8"
+    },
+    {
+      "case_id": "METHODSTYLECHECK_TOFULLMISSING",
+      "analysis_case_id": "METHODSTYLECHECK_PINNED_TOFULLMISSING_20261115",
+      "comparison_sha256": "e93a64e48b6f9f568634748586808a3e38abf5e9919ab39cbee6398b292443d1",
+      "historical_stdout_sha256": "76747feaf32136e46e9ca8fe428e734a3f1356f3401d911b5f09d7047462ef3a",
+      "historical_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "historical_invocation_sha256": "b663dc8ef9d1c6b71cc321598ca6d2787150dbff3c512604dfeb92a27fda62e8"
+    },
+    {
+      "case_id": "METHODSTYLECHECK_TOHALFTYPE",
+      "analysis_case_id": "METHODSTYLECHECK_PINNED_TOHALFTYPE_20261115",
+      "comparison_sha256": "3cb0677404c0094610e4a1f6c91965eec028a7d028ca73f6acf47e4c012b77c6",
+      "historical_stdout_sha256": "76747feaf32136e46e9ca8fe428e734a3f1356f3401d911b5f09d7047462ef3a",
+      "historical_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "historical_invocation_sha256": "b663dc8ef9d1c6b71cc321598ca6d2787150dbff3c512604dfeb92a27fda62e8"
+    },
+    {
+      "case_id": "METHODSTYLECHECK_TOHALFMISSING",
+      "analysis_case_id": "METHODSTYLECHECK_PINNED_TOHALFMISSING_20261115",
+      "comparison_sha256": "8d5bd789de5797ec1e21498110bb9f42de536b4f69de563526b9a8c6a070d7aa",
+      "historical_stdout_sha256": "76747feaf32136e46e9ca8fe428e734a3f1356f3401d911b5f09d7047462ef3a",
+      "historical_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "historical_invocation_sha256": "b663dc8ef9d1c6b71cc321598ca6d2787150dbff3c512604dfeb92a27fda62e8"
+    }
+  ]
+}

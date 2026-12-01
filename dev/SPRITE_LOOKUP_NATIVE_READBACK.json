@@ -1,0 +1,86 @@
+{
+  "pyz_sha256": "0804d03f6d46489ec8d3f73ff7acf4e87e1ea4b179b851b39150add71fe90059",
+  "pyz_changed": [
+    "pyemuera/errors.py",
+    "pyemuera/fatal_presentation.py",
+    "pyemuera/platform1824.py",
+    "pyemuera/resources1824.py"
+  ],
+  "source_changed": [
+    "PyEmuera.pyz",
+    "SHA256SUMS.txt",
+    "dev/SURVEY_REGRESSION_IMPORT.json",
+    "pyemuera/errors.py",
+    "pyemuera/fatal_presentation.py",
+    "pyemuera/platform1824.py",
+    "pyemuera/resources1824.py",
+    "tests/fixtures/survey-sprite-boundary/manifest.json",
+    "tests/test_survey_sprite_boundary.py"
+  ],
+  "cases": {
+    "GRAPHICS234_spritedispose-expression-direct": {
+      "exit": 0,
+      "markers": [
+        "B234 1 missing_sprite",
+        "V=0",
+        "R=701",
+        "S=sent234",
+        "E=1"
+      ],
+      "stdout_sha256": "0755b7268125993398cd91d75636216340cec28a4179137f88fe9356a817f918",
+      "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "GRAPHICS234_spriteanimeaddframe-expression-direct": {
+      "exit": 0,
+      "markers": [
+        "B234 1 empty_name",
+        "V=0",
+        "R=701",
+        "S=sent234",
+        "E=1"
+      ],
+      "stdout_sha256": "bc81aaeda9eb4149d0eb0d0a6c0e325798bdc52ce98ed6f03149f59ae5837420",
+      "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "GRAPHICS234_addframe-expression-missing": {
+      "exit": 1,
+      "markers": [
+        "B234 1 nonempty_missing"
+      ],
+      "stdout_sha256": "005fce4a8dff8517f6643477b7e2989d8c8f45d8665e0e999dc8dd1f0a68c484",
+      "stderr_sha256": "832fe6201015a95aa78b0a70ccda9622dfc52ef0833b2872714b87bdd32cb67d"
+    },
+    "GRAPHICS234_spritedispose-method-direct": {
+      "exit": 0,
+      "markers": [
+        "B234 1 missing_sprite",
+        "V=0",
+        "R=0",
+        "S=sent234",
+        "E=1"
+      ],
+      "stdout_sha256": "edbed98696137a60cf2d9c82d0e0cfc4317d5f9d9d3a54aa4f01d1f3bd89aaa3",
+      "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "GRAPHICS234_spriteanimeaddframe-method-direct": {
+      "exit": 0,
+      "markers": [
+        "B234 1 empty_name",
+        "V=0",
+        "R=0",
+        "S=sent234",
+        "E=1"
+      ],
+      "stdout_sha256": "b649c1c338003d3c79ad96492e1c374ba79e56f496a08347a3d71310c8f3d7a6",
+      "stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "GRAPHICS234_addframe-method-missing": {
+      "exit": 1,
+      "markers": [
+        "B234 1 nonempty_missing"
+      ],
+      "stdout_sha256": "005fce4a8dff8517f6643477b7e2989d8c8f45d8665e0e999dc8dd1f0a68c484",
+      "stderr_sha256": "832fe6201015a95aa78b0a70ccda9622dfc52ef0833b2872714b87bdd32cb67d"
+    }
+  }
+}

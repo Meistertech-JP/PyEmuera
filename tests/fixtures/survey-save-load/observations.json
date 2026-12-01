@@ -1,0 +1,1140 @@
+{
+  "repository": "Meistertech-JP/Emuera-Compatibility-Survey",
+  "commit": "1306dcfe74a1b4fb0b6f42e08c8683b377cbf415",
+  "archive_sha256": "50d3f67a817a02dc9d35ac7ca42f6f5a57767f35e5010fe3cf2e80c09c9c0cd1",
+  "cases": [
+    {
+      "case_id": "SAVEDENY01",
+      "invocation": "BEGIN TRAIN invokes @EVENTTRAIN; body prints BEFORE then executes SAVEGAME.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "SAVEDENY01",
+        "verdict": "different_scoped",
+        "observation": "Native diagnostic rejects SAVEGAME during @EVENTTRAIN because __CAN_SAVE__ is absent. Published PyEmuera instead displays the save-slot menu and then reaches input EOF. Scoped mismatch.",
+        "excerpts": [
+          {
+            "engine": "Emuera",
+            "mode": null,
+            "file": "emuera.log",
+            "text": "BEFORE\nSAVEDENY.ERBの8行目でエラーが発生しました:Emuera1824+v24\nエラー内容：@EVENTTRAIN中でSAVEGAME/LOADGAME命令を実行することはできません",
+            "sha256": "6f9afd8e34bbd85314d68a0e2e83b315b42ae984d9ea8f3a5a557543d832fe19"
+          }
+        ],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "One permission context and one run. This does not characterize every BEGIN mode, function or SAVEGAME/LOADGAME path. The LOADGAME denial boundary remains unverified. No engine change was made."
+      }
+    },
+    {
+      "case_id": "SAVEDENYREPLAY01",
+      "invocation": "BEGIN TRAIN invokes @EVENTTRAIN; body prints BEFORE then executes SAVEGAME.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "SAVEDENYREPLAY01",
+        "verdict": "different_scoped",
+        "observation": "Native reports that SAVEGAME cannot run in @EVENTTRAIN. PyEmuera enters the corresponding slot menu then stops at E_INPUT_EOF.",
+        "excerpts": [
+          {
+            "engine": "Emuera",
+            "mode": null,
+            "file": "emuera.log",
+            "text": "BEFORE\nSAVEDENYREPLAY.ERBの8行目でエラーが発生しました:Emuera1824+v24\nエラー内容：@EVENTTRAIN中でSAVEGAME/LOADGAME命令を実行することはできません",
+            "sha256": "5a69c8f1277db70308a8e24f9f114b7ba0663c2f86d31c34c3c6d281cb0affb7"
+          }
+        ],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "One denied @EVENTTRAIN context. Does not test slot selection or all BEGIN/function contexts. No product code changed."
+      }
+    },
+    {
+      "case_id": "LOADDENY01",
+      "invocation": "BEGIN TRAIN invokes @EVENTTRAIN; body prints BEFORE then executes LOADGAME.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "LOADDENY01",
+        "verdict": "different_scoped",
+        "observation": "Native reports that LOADGAME cannot run in @EVENTTRAIN. PyEmuera enters the corresponding slot menu then stops at E_INPUT_EOF.",
+        "excerpts": [
+          {
+            "engine": "Emuera",
+            "mode": null,
+            "file": "emuera.log",
+            "text": "BEFORE\nLOADDENY.ERBの8行目でエラーが発生しました:Emuera1824+v24\nエラー内容：@EVENTTRAIN中でSAVEGAME/LOADGAME命令を実行することはできません",
+            "sha256": "6dbf3f3a2a7b1b13c5c586644174d5cd9e0b0119db8dba401d5bd7e6aee2e918"
+          }
+        ],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "One denied @EVENTTRAIN context. Does not test slot selection or all BEGIN/function contexts. No product code changed."
+      }
+    },
+    {
+      "case_id": "DECL28_DIAGNOSTICS",
+      "invocation": "Historical isolated Native visual observation and paired saved Py text; no new execution.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "DECL28_DIAGNOSTICS",
+        "verdict": "different_scoped",
+        "observation": null,
+        "excerpts": [
+          {
+            "engine": "PyEmuera",
+            "mode": "stderr",
+            "file": "stderr.txt",
+            "text": "[PyEmuera warning] Native variables loaded; src1824 leaves the active RNG unchanged. ERB INITRAND or --native-rng restore applies RANDDATA.",
+            "sha256": "ded906d56c42791794b7423059723034956ba3587574b402209f73dce31c2b85"
+          }
+        ],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Historical cropped Native visual evidence vs saved Py text, not cross-engine byte equality or independent Native repeats. Input hashes and current retained artifacts verified; individual historical Py pyz SHA and Native artifact pre/post hashes are not recorded. DECL28 limited to same execution.",
+        "followup": true
+      }
+    },
+    {
+      "case_id": "SAVEIO204_save_directory_collision",
+      "invocation": "Native twice on isolated desktops; public pyz with pre/post hash receipt.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "SAVEIO204_save_directory_collision",
+        "verdict": "different_scoped",
+        "observation": "save_io_error_continuation_difference: Native AFTER=[True, True]; public AFTER=False exit=1. Same ERB/config with explicit engine-own fault-path mapping; raw outputs/source/fault metadata retained.",
+        "excerpts": [],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Four isolated fault fixtures: directory collision and readonly file mapped to each engine-own slot3 path, not identical literal FS trees; same ERB/config. Readonly file has deliberate probe bytes, no corrupt-file validity inference. Missing load/negative slot errors and one caption exception only; no full I/O failure taxonomy, disk-full/permissions/share races or recovery. Native readonly raw logs differ by own run path; only this path substitution repeats exactly. Public saved log is pre-command snapshot on errors, mutable VM after-state unobserved. Native8 processes alive5s then cleanup, natural exit unobserved."
+      }
+    },
+    {
+      "case_id": "SAVEIO204_save_negative_before_caption",
+      "invocation": "Native twice on isolated desktops; public pyz with pre/post hash receipt.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "SAVEIO204_save_negative_before_caption",
+        "verdict": "different_scoped",
+        "observation": "negative_save_slot_validated_after_caption_effect: Native AFTER=[False, False]; public AFTER=False exit=1. Same ERB/config with explicit engine-own fault-path mapping; raw outputs/source/fault metadata retained.",
+        "excerpts": [],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Four isolated fault fixtures: directory collision and readonly file mapped to each engine-own slot3 path, not identical literal FS trees; same ERB/config. Readonly file has deliberate probe bytes, no corrupt-file validity inference. Missing load/negative slot errors and one caption exception only; no full I/O failure taxonomy, disk-full/permissions/share races or recovery. Native readonly raw logs differ by own run path; only this path substitution repeats exactly. Public saved log is pre-command snapshot on errors, mutable VM after-state unobserved. Native8 processes alive5s then cleanup, natural exit unobserved."
+      }
+    },
+    {
+      "case_id": "SAVEIO204_load_missing",
+      "invocation": "Native twice on isolated desktops; public pyz with pre/post hash receipt.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "SAVEIO204_load_missing",
+        "verdict": "different_scoped",
+        "observation": "missing_load_continues_in_public: Native AFTER=[False, False]; public AFTER=True exit=0. Same ERB/config with explicit engine-own fault-path mapping; raw outputs/source/fault metadata retained.",
+        "excerpts": [],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Four isolated fault fixtures: directory collision and readonly file mapped to each engine-own slot3 path, not identical literal FS trees; same ERB/config. Readonly file has deliberate probe bytes, no corrupt-file validity inference. Missing load/negative slot errors and one caption exception only; no full I/O failure taxonomy, disk-full/permissions/share races or recovery. Native readonly raw logs differ by own run path; only this path substitution repeats exactly. Public saved log is pre-command snapshot on errors, mutable VM after-state unobserved. Native8 processes alive5s then cleanup, natural exit unobserved."
+      }
+    },
+    {
+      "case_id": "GLOBALSAVE205_global_only_RESULT",
+      "invocation": "Native twice on isolated desktops; public pyz with pre/post hash receipt.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "GLOBALSAVE205_global_only_RESULT",
+        "verdict": "different_scoped",
+        "observation": "global_only: SAVEGLOBAL Native preserves RESULT703, public writes1. Other160 selected stage fields agree; own save files retained and later LOADGLOBAL restores selected supported globals.",
+        "excerpts": [],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Two valid same-process fixtures GLOBAL-only and GLOBAL+SAVEDATA,23 selected fields across7 stages. Only SAVEGLOBAL result sentinel differs; missing/success/repeated LOADGLOBAL and selected guards/defaults match. Non-SAVEDATA user GLOBAL is not serialized in either engine. Own formats6 artifacts retained; no byte equality/interoperability, cross-process, all fields/elements, multidimensional/binary/corrupt/permission/version closure. Native4 processes alive5s then own cleanup; natural exit unobserved. Child shared-ledger drift is expected concurrent parent integration, recorded separately; no product/source drift."
+      }
+    },
+    {
+      "case_id": "GLOBALSAVE205_global_savedata_RESULT",
+      "invocation": "Native twice on isolated desktops; public pyz with pre/post hash receipt.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "GLOBALSAVE205_global_savedata_RESULT",
+        "verdict": "different_scoped",
+        "observation": "global_savedata: SAVEGLOBAL Native preserves RESULT703, public writes1. Other160 selected stage fields agree; own save files retained and later LOADGLOBAL restores selected supported globals.",
+        "excerpts": [],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Two valid same-process fixtures GLOBAL-only and GLOBAL+SAVEDATA,23 selected fields across7 stages. Only SAVEGLOBAL result sentinel differs; missing/success/repeated LOADGLOBAL and selected guards/defaults match. Non-SAVEDATA user GLOBAL is not serialized in either engine. Own formats6 artifacts retained; no byte equality/interoperability, cross-process, all fields/elements, multidimensional/binary/corrupt/permission/version closure. Native4 processes alive5s then own cleanup; natural exit unobserved. Child shared-ledger drift is expected concurrent parent integration, recorded separately; no product/source drift."
+      }
+    },
+    {
+      "case_id": "LOADGLOBAL_CORRUPT_TRUNCATION_20261115",
+      "invocation": "Dedicated isolated Native Emuera runner and fixed public pyz verifier, one run per engine for this condition; no synthetic keyboard input.",
+      "survey_verdict": "different_scoped",
+      "joint_adjudication": {
+        "case_ids": [
+          "GLOBAL03",
+          "GLOBALSAVE205_LOADGLOBAL",
+          "LOADGLOBAL_CORRUPT_TRUNCATION_20261115",
+          "LOADGLOBAL_CORRUPT_SECOND_VALUE_20261115"
+        ],
+        "accepted_scope": "Native registration as zero-argument LOADGLOBAL; existing missing/success/repeated valid save-load cases plus two isolated own-format malformed-save cases. Both malformed cases return RESULT=0 and continue. Partial live-state mutation and diagnostics differ as recorded; the mismatch is preserved as a scoped difference.",
+        "out_of_scope_limits": [
+          "permissions/read-only failures",
+          "wrong game identity and version mismatch",
+          "cross-format loading",
+          "all persisted variable fields and shapes",
+          "GUI warning rendering and screenshots",
+          "natural Native exit",
+          "saving behavior and SAVEGLOBAL return value"
+        ]
+      }
+    },
+    {
+      "case_id": "LOADGLOBAL_CORRUPT_SECOND_VALUE_20261115",
+      "invocation": "Dedicated isolated Native Emuera runner and fixed public pyz verifier, one run per engine for this condition; no synthetic keyboard input.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "LOADGLOBAL_CORRUPT_SECOND_VALUE_20261115",
+        "verdict": "different_scoped",
+        "observation": null,
+        "excerpts": [
+          {
+            "engine": "Emuera",
+            "mode": null,
+            "file": "emuera.log",
+            "text": "CORRUPT_RESULT=0\nCORRUPT_GLOBAL0=50\nCORRUPT_GLOBAL1=901\nCORRUPT_GLOBALS0=[SENTINEL0]\nCORRUPT_GLOBALS1=[SENTINEL1]\nCORRUPT_USER0=901\nCORRUPT_USER1=902\nCORRUPT_USER2=903\nCORRUPT_USERS0=[MUT0]\nCORRUPT_USERS1=[MUT1]",
+            "sha256": "f6b6af64980601c5c9b7f09bc3e462de26a057b40760e19486b72da4b282b61a"
+          },
+          {
+            "engine": "PyEmuera",
+            "mode": null,
+            "file": "emuera.log",
+            "text": "CORRUPT_RESULT=0\nCORRUPT_GLOBAL0=900\nCORRUPT_GLOBAL1=901\nCORRUPT_GLOBALS0=[SENTINEL0]\nCORRUPT_GLOBALS1=[SENTINEL1]\nCORRUPT_USER0=901\nCORRUPT_USER1=902\nCORRUPT_USER2=903\nCORRUPT_USERS0=[MUT0]\nCORRUPT_USERS1=[MUT1]",
+            "sha256": "32d3593789b109d6fe1a143c874236ca0bdff35d2a444b60cc19063ad539945b"
+          },
+          {
+            "engine": "PyEmuera",
+            "mode": null,
+            "file": "verified.stderr.bin",
+            "text": "[PyEmuera warning] E_SAVE: Save validation failed; state unchanged: wrong value type\n[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+            "sha256": "22c25940f4589fbd1f7e124a0f95f529ca3d2f30f0911348b9bfba276f8e3ef5"
+          }
+        ],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Two selected malformed own-format cases only. Valid save/load controls come from GLOBALSAVE205_LOADGLOBAL. Permissions, identity/version mismatch, all saved fields, GUI diagnostic rendering and natural Native exit are not covered."
+      }
+    },
+    {
+      "case_id": "LOADVAR_PARSER_OMITTED_20261115",
+      "invocation": "Pinned Native Emuera1824+v24 in a private desktop without synthetic keyboard events; pinned public pyz via isolated canonical runner.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "LOADVAR_PARSER_OMITTED_20261115",
+        "verdict": "different_scoped",
+        "observation": "Omitted argument. Native reports missing argument at line 3 after BEFORE_LOADVAR; public pinned pyz stops at the same line with E_SOURCE_UNIMPLEMENTED; AFTER_LOADVAR is absent.",
+        "excerpts": [
+          {
+            "engine": "Emuera",
+            "mode": null,
+            "file": "emuera.log",
+            "text": "BEFORE_LOADVAR\nSEARCHBOUND01.ERBの3行目でエラーが発生しました:Emuera1824+v24\nエラー内容：LOADVAR命令:引数が足りません",
+            "sha256": "be7aaf24f39c073ced9017a047db631e695a8085b91106977ee21d84e0d5a7bf"
+          },
+          {
+            "engine": "PyEmuera",
+            "mode": null,
+            "file": "verified.stdout.bin",
+            "text": "BEFORE_LOADVAR",
+            "sha256": "b07fb28b87e6a7e403f4ef696a9e2314246cd4d77cd2caff6d53b69d962e3978"
+          },
+          {
+            "engine": "PyEmuera",
+            "mode": null,
+            "file": "verified.stderr.bin",
+            "text": "ERB/SEARCHBOUND01.ERB:3: E_SOURCE_UNIMPLEMENTED: LOADVAR is NotImplCodeEE in the supplied src1824; no fake success implementation",
+            "sha256": "37ff6942b8feff535a2274e0d06a9fb7a7c743873bb90acbcf653ead970a51c9"
+          }
+        ],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Selected argument form only. No file lookup, successful save/load, later state, GUI rendering match, or natural Native process exit is claimed."
+      }
+    },
+    {
+      "case_id": "LOADVAR_PARSER_NUMERIC_20261115",
+      "invocation": "Pinned Native Emuera1824+v24 in a private desktop without synthetic keyboard events; pinned public pyz via isolated canonical runner.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "LOADVAR_PARSER_NUMERIC_20261115",
+        "verdict": "different_scoped",
+        "observation": "Numeric argument. Native rejects argument type at line 3 after BEFORE_LOADVAR; public pinned pyz stops at the same line with E_SOURCE_UNIMPLEMENTED; AFTER_LOADVAR is absent.",
+        "excerpts": [
+          {
+            "engine": "Emuera",
+            "mode": null,
+            "file": "emuera.log",
+            "text": "BEFORE_LOADVAR\nSEARCHBOUND01.ERBの3行目でエラーが発生しました:Emuera1824+v24\nエラー内容：LOADVAR命令:第1引数の型が正しくありません",
+            "sha256": "33eda63e724bb2c24c3ea04d7e9412d4964611b5e8fc2260708438c9faf659aa"
+          },
+          {
+            "engine": "PyEmuera",
+            "mode": null,
+            "file": "verified.stdout.bin",
+            "text": "BEFORE_LOADVAR",
+            "sha256": "b07fb28b87e6a7e403f4ef696a9e2314246cd4d77cd2caff6d53b69d962e3978"
+          },
+          {
+            "engine": "PyEmuera",
+            "mode": null,
+            "file": "verified.stderr.bin",
+            "text": "ERB/SEARCHBOUND01.ERB:3: E_SOURCE_UNIMPLEMENTED: LOADVAR is NotImplCodeEE in the supplied src1824; no fake success implementation",
+            "sha256": "37ff6942b8feff535a2274e0d06a9fb7a7c743873bb90acbcf653ead970a51c9"
+          }
+        ],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Selected argument form only. No file lookup, successful save/load, later state, GUI rendering match, or natural Native process exit is claimed."
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_arity_two",
+      "invocation": "Native Emuera1824+v24 in an isolated desktop (two runs where specified); pinned released public pyz. No synthetic keyboard or mouse input.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "SAVEVAR_PARSER_20261115_arity_two",
+        "verdict": "different_scoped",
+        "observation": "Underlying evidence case arity_two: Native parser rejection at line 3; public pyz stops with E_SOURCE_UNIMPLEMENTED at SAVEVAR before the after-marker. No matching parser diagnostic is asserted.",
+        "excerpts": [],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Ten selected Native parser forms only. Public parser behavior is not observable because the pinned engine stops at its source-only SAVEVAR handler. Specific omitted-term warning, duplicate warning/null return, REF declaration, private-variable path, successful save/roundtrip and later handler behavior remain unverified or unreachable as described in REVIEW_ja.md."
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_filename_numeric",
+      "invocation": "Native Emuera1824+v24 in an isolated desktop (two runs where specified); pinned released public pyz. No synthetic keyboard or mouse input.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "SAVEVAR_PARSER_20261115_filename_numeric",
+        "verdict": "different_scoped",
+        "observation": "Underlying evidence case filename_numeric: Native parser rejection at line 3; public pyz stops with E_SOURCE_UNIMPLEMENTED at SAVEVAR before the after-marker. No matching parser diagnostic is asserted.",
+        "excerpts": [],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Ten selected Native parser forms only. Public parser behavior is not observable because the pinned engine stops at its source-only SAVEVAR handler. Specific omitted-term warning, duplicate warning/null return, REF declaration, private-variable path, successful save/roundtrip and later handler behavior remain unverified or unreachable as described in REVIEW_ja.md."
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_caption_numeric",
+      "invocation": "Native Emuera1824+v24 in an isolated desktop (two runs where specified); pinned released public pyz. No synthetic keyboard or mouse input.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "SAVEVAR_PARSER_20261115_caption_numeric",
+        "verdict": "different_scoped",
+        "observation": "Underlying evidence case caption_numeric: Native parser rejection at line 3; public pyz stops with E_SOURCE_UNIMPLEMENTED at SAVEVAR before the after-marker. No matching parser diagnostic is asserted.",
+        "excerpts": [],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Ten selected Native parser forms only. Public parser behavior is not observable because the pinned engine stops at its source-only SAVEVAR handler. Specific omitted-term warning, duplicate warning/null return, REF declaration, private-variable path, successful save/roundtrip and later handler behavior remain unverified or unreachable as described in REVIEW_ja.md."
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_omitted_variable",
+      "invocation": "Native Emuera1824+v24 in an isolated desktop (two runs where specified); pinned released public pyz. No synthetic keyboard or mouse input.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "SAVEVAR_PARSER_20261115_omitted_variable",
+        "verdict": "different_scoped",
+        "observation": "Underlying evidence case omitted_variable: Native parser rejection at line 3; public pyz stops with E_SOURCE_UNIMPLEMENTED at SAVEVAR before the after-marker. No matching parser diagnostic is asserted.",
+        "excerpts": [],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "The exact omitted/duplicate fixtures were rerun in an isolated Native desktop and public pyz. Native emitted generic parser diagnostics rather than the source-described specific builder warnings; public stops at E_SOURCE_UNIMPLEMENTED before parser behavior is observable. This does not establish successful SAVEVAR persistence, exhaustive parser coverage, or that no other spelling reaches the builder warnings."
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_expression_variable",
+      "invocation": "Native Emuera1824+v24 in an isolated desktop (two runs where specified); pinned released public pyz. No synthetic keyboard or mouse input.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "SAVEVAR_PARSER_20261115_expression_variable",
+        "verdict": "different_scoped",
+        "observation": "Underlying evidence case expression_variable: Native parser rejection at line 3; public pyz stops with E_SOURCE_UNIMPLEMENTED at SAVEVAR before the after-marker. No matching parser diagnostic is asserted.",
+        "excerpts": [],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Ten selected Native parser forms only. Public parser behavior is not observable because the pinned engine stops at its source-only SAVEVAR handler. Specific omitted-term warning, duplicate warning/null return, REF declaration, private-variable path, successful save/roundtrip and later handler behavior remain unverified or unreachable as described in REVIEW_ja.md."
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_character_variable",
+      "invocation": "Native Emuera1824+v24 in an isolated desktop (two runs where specified); pinned released public pyz. No synthetic keyboard or mouse input.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "SAVEVAR_PARSER_20261115_character_variable",
+        "verdict": "different_scoped",
+        "observation": "Underlying evidence case character_variable: Native parser rejection at line 3; public pyz stops with E_SOURCE_UNIMPLEMENTED at SAVEVAR before the after-marker. No matching parser diagnostic is asserted.",
+        "excerpts": [],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Ten selected Native parser forms only. Public parser behavior is not observable because the pinned engine stops at its source-only SAVEVAR handler. Specific omitted-term warning, duplicate warning/null return, REF declaration, private-variable path, successful save/roundtrip and later handler behavior remain unverified or unreachable as described in REVIEW_ja.md."
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_duplicate_variable",
+      "invocation": "Native Emuera1824+v24 in an isolated desktop (two runs where specified); pinned released public pyz. No synthetic keyboard or mouse input.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "SAVEVAR_PARSER_20261115_duplicate_variable",
+        "verdict": "different_scoped",
+        "observation": "Underlying evidence case duplicate_variable: Native parser rejection at line 3; public pyz stops with E_SOURCE_UNIMPLEMENTED at SAVEVAR before the after-marker. No matching parser diagnostic is asserted.",
+        "excerpts": [],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "The exact omitted/duplicate fixtures were rerun in an isolated Native desktop and public pyz. Native emitted generic parser diagnostics rather than the source-described specific builder warnings; public stops at E_SOURCE_UNIMPLEMENTED before parser behavior is observable. This does not establish successful SAVEVAR persistence, exhaustive parser coverage, or that no other spelling reaches the builder warnings."
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_calc_token_charanum",
+      "invocation": "Native Emuera1824+v24 in an isolated desktop (two runs where specified); pinned released public pyz. No synthetic keyboard or mouse input.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "SAVEVAR_PARSER_20261115_calc_token_charanum",
+        "verdict": "different_scoped",
+        "observation": "Underlying evidence case calc_token_charanum: Native parser rejection at line 3; public pyz stops with E_SOURCE_UNIMPLEMENTED at SAVEVAR before the after-marker. No matching parser diagnostic is asserted.",
+        "excerpts": [],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Ten selected Native parser forms only. Public parser behavior is not observable because the pinned engine stops at its source-only SAVEVAR handler. Specific omitted-term warning, duplicate warning/null return, REF declaration, private-variable path, successful save/roundtrip and later handler behavior remain unverified or unreachable as described in REVIEW_ja.md."
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_local_token",
+      "invocation": "Native Emuera1824+v24 in an isolated desktop (two runs where specified); pinned released public pyz. No synthetic keyboard or mouse input.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "SAVEVAR_PARSER_20261115_local_token",
+        "verdict": "different_scoped",
+        "observation": "Underlying evidence case local_token: Native parser rejection at line 3; public pyz stops with E_SOURCE_UNIMPLEMENTED at SAVEVAR before the after-marker. No matching parser diagnostic is asserted.",
+        "excerpts": [],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Ten selected Native parser forms only. Public parser behavior is not observable because the pinned engine stops at its source-only SAVEVAR handler. Specific omitted-term warning, duplicate warning/null return, REF declaration, private-variable path, successful save/roundtrip and later handler behavior remain unverified or unreachable as described in REVIEW_ja.md."
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PARSER_20261115_calc_token_window_title",
+      "invocation": "Native Emuera1824+v24 in an isolated desktop (two runs where specified); pinned released public pyz. No synthetic keyboard or mouse input.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "SAVEVAR_PARSER_20261115_calc_token_window_title",
+        "verdict": "different_scoped",
+        "observation": "Underlying evidence case calc_token_window_title: Native parser rejection at line 3; public pyz stops with E_SOURCE_UNIMPLEMENTED at SAVEVAR before the after-marker. No matching parser diagnostic is asserted.",
+        "excerpts": [],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Ten selected Native parser forms only. Public parser behavior is not observable because the pinned engine stops at its source-only SAVEVAR handler. Specific omitted-term warning, duplicate warning/null return, REF declaration, private-variable path, successful save/roundtrip and later handler behavior remain unverified or unreachable as described in REVIEW_ja.md."
+      }
+    },
+    {
+      "case_id": "MODIFIER_CONST_SAVEDATA_20261115",
+      "invocation": "#DIM SAVEDATA CONST AUD_VALUE = 7; independent same-input Native2/public1.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "MODIFIER_CONST_SAVEDATA_20261115",
+        "verdict": "different_scoped",
+        "observation": "Native load rejection before title; public accepts declaration and reaches BEFORE/AFTER, exit0. Actual acceptance difference, not just text.",
+        "excerpts": [
+          {
+            "engine": "Emuera",
+            "mode": "01",
+            "file": "emuera.log",
+            "text": "警告Lv2:MODIFIER.ERH:1行目:CONSTとSAVEDATAキーワードは同時に指定できません\nERHの読み込み中にエラーが発生したため処理を終了しました",
+            "sha256": "b49e8238f0e5cdc8c3eddcd226890504770f45292130d4501286ba48c10a11fe"
+          },
+          {
+            "engine": "Emuera",
+            "mode": "02",
+            "file": "emuera.log",
+            "text": "警告Lv2:MODIFIER.ERH:1行目:CONSTとSAVEDATAキーワードは同時に指定できません\nERHの読み込み中にエラーが発生したため処理を終了しました",
+            "sha256": "b49e8238f0e5cdc8c3eddcd226890504770f45292130d4501286ba48c10a11fe"
+          },
+          {
+            "engine": "PyEmuera",
+            "mode": "01",
+            "file": "stderr.bin",
+            "text": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          }
+        ],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Only specified original conditions. Matched stop line is not matched error text or same internal guard. No post-rejection state/natural Native exit inferred; source-masked guards are not credited as reached."
+      }
+    },
+    {
+      "case_id": "REF_ref03_savedata_20261115",
+      "invocation": "Header #DIM REF SAVEDATA AUD_R; no STATIC/GLOBAL/CONST or initializer to mask selected storage guard",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "REF_ref03_savedata_20261115",
+        "verdict": "different_scoped",
+        "observation": null,
+        "excerpts": [
+          {
+            "engine": "Emuera",
+            "mode": "01",
+            "file": "emuera.log",
+            "text": "警告Lv2:REFGUARD.ERH:1行目:SAVEDATAとREFキーワードは同時に指定できません\nERHの読み込み中にエラーが発生したため処理を終了しました",
+            "sha256": "aa4e9d8e9501320e659ce24e0090d752557f3d6543ed5d2c4750ab6240910e35"
+          },
+          {
+            "engine": "Emuera",
+            "mode": "02",
+            "file": "emuera.log",
+            "text": "警告Lv2:REFGUARD.ERH:1行目:SAVEDATAとREFキーワードは同時に指定できません\nERHの読み込み中にエラーが発生したため処理を終了しました",
+            "sha256": "aa4e9d8e9501320e659ce24e0090d752557f3d6543ed5d2c4750ab6240910e35"
+          },
+          {
+            "engine": "PyEmuera",
+            "mode": "01",
+            "file": "stderr.bin",
+            "text": "ERB/REFGUARD.ERH:1: E_UNSUPPORTED: Global DYNAMIC / REF declarations",
+            "sha256": "3e0af8bb4f6b373f16bfdcb3c834a3696adf9183ae5e8b0f68c33428d75b09bf"
+          }
+        ],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "No posterror state. Native helper return0 is not process natural exit. UDF initializer public unsupported check masks REF guard; literal case supplies direct REF guard."
+      }
+    },
+    {
+      "case_id": "PERSIST_LOCAL_SAVEDATA_DIM_20261115",
+      "invocation": "local-savedata-dim own-input comparison, Native2/public1; process pair has writer/reader each.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "PERSIST_LOCAL_SAVEDATA_DIM_20261115",
+        "verdict": "different_scoped",
+        "observation": {
+          "registered_observation": "Declaration acceptance/stop only; no unsupported claim of actual text serialization from merely reaching HEADER_BODY_REACHED.",
+          "case_bound_comparison": [
+            {
+              "source": "RAW_READBACK.json",
+              "sha256": "267b678ef58fd1af4556812331701815e5a23bed1f6e15ae43e847d155ebd04d",
+              "observation": {
+                "public_args": [
+                  "--save-format",
+                  "emuera-binary",
+                  "--native-rng",
+                  "source"
+                ]
+              }
+            }
+          ]
+        },
+        "excerpts": [
+          {
+            "engine": "Emuera",
+            "mode": "01",
+            "file": "emuera.log",
+            "text": "警告Lv2:PROBE.ERB:9行目:ローカル変数の宣言にSAVEDATAキーワードは指定できません",
+            "sha256": "044ca1e2a0d80bd8fecfe1e048cf135541d46967dc9a42561b3c02c608881b13"
+          },
+          {
+            "engine": "Emuera",
+            "mode": "02",
+            "file": "emuera.log",
+            "text": "警告Lv2:PROBE.ERB:9行目:ローカル変数の宣言にSAVEDATAキーワードは指定できません",
+            "sha256": "044ca1e2a0d80bd8fecfe1e048cf135541d46967dc9a42561b3c02c608881b13"
+          },
+          {
+            "engine": "PyEmuera",
+            "mode": "01",
+            "file": "stderr.bin",
+            "text": "ERB/PROBE.ERB:9: E_DECLARATION: Storage flag not valid for a private variable",
+            "sha256": "3f55ff777dd48354750a8c2c3db65c4e6cc95d3405b67ebf3d853267adb3fbf5"
+          }
+        ],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Finite requested conditions; diagnostic text and RNG warning separate; stage adapter not INPUT test; guards do not prove serialization."
+      }
+    },
+    {
+      "case_id": "PERSIST_LOCAL_SAVEDATA_DIMS_20261115",
+      "invocation": "local-savedata-dims own-input comparison, Native2/public1; process pair has writer/reader each.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "PERSIST_LOCAL_SAVEDATA_DIMS_20261115",
+        "verdict": "different_scoped",
+        "observation": {
+          "registered_observation": "Declaration acceptance/stop only; no unsupported claim of actual text serialization from merely reaching HEADER_BODY_REACHED.",
+          "case_bound_comparison": [
+            {
+              "source": "RAW_READBACK.json",
+              "sha256": "267b678ef58fd1af4556812331701815e5a23bed1f6e15ae43e847d155ebd04d",
+              "observation": {
+                "public_args": [
+                  "--save-format",
+                  "emuera-binary",
+                  "--native-rng",
+                  "source"
+                ]
+              }
+            }
+          ]
+        },
+        "excerpts": [
+          {
+            "engine": "Emuera",
+            "mode": "01",
+            "file": "emuera.log",
+            "text": "警告Lv2:PROBE.ERB:9行目:ローカル変数の宣言にSAVEDATAキーワードは指定できません",
+            "sha256": "9385b8ef99d463350f4ca12cb079014569fea9aa7563b4fb836b72a9c3ccefd7"
+          },
+          {
+            "engine": "Emuera",
+            "mode": "02",
+            "file": "emuera.log",
+            "text": "警告Lv2:PROBE.ERB:9行目:ローカル変数の宣言にSAVEDATAキーワードは指定できません",
+            "sha256": "9385b8ef99d463350f4ca12cb079014569fea9aa7563b4fb836b72a9c3ccefd7"
+          },
+          {
+            "engine": "PyEmuera",
+            "mode": "01",
+            "file": "stderr.bin",
+            "text": "ERB/PROBE.ERB:9: E_DECLARATION: Storage flag not valid for a private variable",
+            "sha256": "3f55ff777dd48354750a8c2c3db65c4e6cc95d3405b67ebf3d853267adb3fbf5"
+          }
+        ],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Finite requested conditions; diagnostic text and RNG warning separate; stage adapter not INPUT test; guards do not prove serialization."
+      }
+    },
+    {
+      "case_id": "PERSIST_SAVEDATA_DUPLICATE_20261115",
+      "invocation": "savedata-duplicate own-input comparison, Native2/public1; process pair has writer/reader each.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "PERSIST_SAVEDATA_DUPLICATE_20261115",
+        "verdict": "different_scoped",
+        "observation": {
+          "registered_observation": "Declaration acceptance/stop only; no unsupported claim of actual text serialization from merely reaching HEADER_BODY_REACHED.",
+          "case_bound_comparison": [
+            {
+              "source": "RAW_READBACK.json",
+              "sha256": "267b678ef58fd1af4556812331701815e5a23bed1f6e15ae43e847d155ebd04d",
+              "observation": {
+                "public_args": [
+                  "--save-format",
+                  "emuera-binary",
+                  "--native-rng",
+                  "source"
+                ]
+              }
+            }
+          ]
+        },
+        "excerpts": [
+          {
+            "engine": "Emuera",
+            "mode": "01",
+            "file": "emuera.log",
+            "text": "警告Lv2:PROBE.ERH:1行目:SAVEDATAキーワードが二重に指定されています\nERHの読み込み中にエラーが発生したため処理を終了しました",
+            "sha256": "48114b7e1f09df11bc06f6518f50993bc80c624b4c2fdf41365deeb32b039554"
+          },
+          {
+            "engine": "Emuera",
+            "mode": "02",
+            "file": "emuera.log",
+            "text": "警告Lv2:PROBE.ERH:1行目:SAVEDATAキーワードが二重に指定されています\nERHの読み込み中にエラーが発生したため処理を終了しました",
+            "sha256": "48114b7e1f09df11bc06f6518f50993bc80c624b4c2fdf41365deeb32b039554"
+          },
+          {
+            "engine": "PyEmuera",
+            "mode": "01",
+            "file": "stderr.bin",
+            "text": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          }
+        ],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Finite requested conditions; diagnostic text and RNG warning separate; stage adapter not INPUT test; guards do not prove serialization."
+      }
+    },
+    {
+      "case_id": "PERSIST_BINARY_CHAR_INT_OFF_20261115",
+      "invocation": "binary-char-int-off own-input comparison, Native2/public1; process pair has writer/reader each.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "PERSIST_BINARY_CHAR_INT_OFF_20261115",
+        "verdict": "different_scoped",
+        "observation": {
+          "registered_observation": "Declaration acceptance/stop only; no unsupported claim of actual text serialization from merely reaching HEADER_BODY_REACHED.",
+          "case_bound_comparison": [
+            {
+              "source": "RAW_READBACK.json",
+              "sha256": "267b678ef58fd1af4556812331701815e5a23bed1f6e15ae43e847d155ebd04d",
+              "observation": {
+                "public_args": [
+                  "--save-format",
+                  "emuera-text",
+                  "--native-rng",
+                  "source"
+                ]
+              }
+            }
+          ]
+        },
+        "excerpts": [
+          {
+            "engine": "Emuera",
+            "mode": "01",
+            "file": "emuera.log",
+            "text": "警告Lv2:PROBE.ERH:1行目:キャラ型変数にSAVEDATAフラグを付ける場合には「バイナリ型セーブ」オプションが必須です\nERHの読み込み中にエラーが発生したため処理を終了しました",
+            "sha256": "93a8de322c1b223b622714e39dbe73d6a0879688c034e2bbaca6fcab9942a550"
+          },
+          {
+            "engine": "Emuera",
+            "mode": "02",
+            "file": "emuera.log",
+            "text": "警告Lv2:PROBE.ERH:1行目:キャラ型変数にSAVEDATAフラグを付ける場合には「バイナリ型セーブ」オプションが必須です\nERHの読み込み中にエラーが発生したため処理を終了しました",
+            "sha256": "93a8de322c1b223b622714e39dbe73d6a0879688c034e2bbaca6fcab9942a550"
+          },
+          {
+            "engine": "PyEmuera",
+            "mode": "01",
+            "file": "stderr.bin",
+            "text": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          }
+        ],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Finite requested conditions; diagnostic text and RNG warning separate; stage adapter not INPUT test; guards do not prove serialization."
+      }
+    },
+    {
+      "case_id": "PERSIST_BINARY_CHAR_STR_OFF_20261115",
+      "invocation": "binary-char-str-off own-input comparison, Native2/public1; process pair has writer/reader each.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "PERSIST_BINARY_CHAR_STR_OFF_20261115",
+        "verdict": "different_scoped",
+        "observation": {
+          "registered_observation": "Declaration acceptance/stop only; no unsupported claim of actual text serialization from merely reaching HEADER_BODY_REACHED.",
+          "case_bound_comparison": [
+            {
+              "source": "RAW_READBACK.json",
+              "sha256": "267b678ef58fd1af4556812331701815e5a23bed1f6e15ae43e847d155ebd04d",
+              "observation": {
+                "public_args": [
+                  "--save-format",
+                  "emuera-text",
+                  "--native-rng",
+                  "source"
+                ]
+              }
+            }
+          ]
+        },
+        "excerpts": [
+          {
+            "engine": "Emuera",
+            "mode": "01",
+            "file": "emuera.log",
+            "text": "警告Lv2:PROBE.ERH:1行目:キャラ型変数にSAVEDATAフラグを付ける場合には「バイナリ型セーブ」オプションが必須です\nERHの読み込み中にエラーが発生したため処理を終了しました",
+            "sha256": "93a8de322c1b223b622714e39dbe73d6a0879688c034e2bbaca6fcab9942a550"
+          },
+          {
+            "engine": "Emuera",
+            "mode": "02",
+            "file": "emuera.log",
+            "text": "警告Lv2:PROBE.ERH:1行目:キャラ型変数にSAVEDATAフラグを付ける場合には「バイナリ型セーブ」オプションが必須です\nERHの読み込み中にエラーが発生したため処理を終了しました",
+            "sha256": "93a8de322c1b223b622714e39dbe73d6a0879688c034e2bbaca6fcab9942a550"
+          },
+          {
+            "engine": "PyEmuera",
+            "mode": "01",
+            "file": "stderr.bin",
+            "text": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          }
+        ],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Finite requested conditions; diagnostic text and RNG warning separate; stage adapter not INPUT test; guards do not prove serialization."
+      }
+    },
+    {
+      "case_id": "PERSIST_BINARY_STRING_RANK2_OFF_20261115",
+      "invocation": "binary-string-rank2-off own-input comparison, Native2/public1; process pair has writer/reader each.",
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "PERSIST_BINARY_STRING_RANK2_OFF_20261115",
+        "verdict": "different_scoped",
+        "observation": {
+          "registered_observation": "Declaration acceptance/stop only; no unsupported claim of actual text serialization from merely reaching HEADER_BODY_REACHED.",
+          "case_bound_comparison": [
+            {
+              "source": "RAW_READBACK.json",
+              "sha256": "267b678ef58fd1af4556812331701815e5a23bed1f6e15ae43e847d155ebd04d",
+              "observation": {
+                "public_args": [
+                  "--save-format",
+                  "emuera-text",
+                  "--native-rng",
+                  "source"
+                ]
+              }
+            }
+          ]
+        },
+        "excerpts": [
+          {
+            "engine": "Emuera",
+            "mode": "01",
+            "file": "emuera.log",
+            "text": "警告Lv2:PROBE.ERH:1行目:文字列型の多次元配列変数にSAVEDATAフラグを付ける場合には「バイナリ型セーブ」オプションが必須です\nERHの読み込み中にエラーが発生したため処理を終了しました",
+            "sha256": "21e34ca7a6bf0f2950b55ad0390424c9e61676e88f57ebd3b7ce0d4e491f9816"
+          },
+          {
+            "engine": "Emuera",
+            "mode": "02",
+            "file": "emuera.log",
+            "text": "警告Lv2:PROBE.ERH:1行目:文字列型の多次元配列変数にSAVEDATAフラグを付ける場合には「バイナリ型セーブ」オプションが必須です\nERHの読み込み中にエラーが発生したため処理を終了しました",
+            "sha256": "21e34ca7a6bf0f2950b55ad0390424c9e61676e88f57ebd3b7ce0d4e491f9816"
+          },
+          {
+            "engine": "PyEmuera",
+            "mode": "01",
+            "file": "stderr.bin",
+            "text": "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+          }
+        ],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Finite requested conditions; diagnostic text and RNG warning separate; stage adapter not INPUT test; guards do not prove serialization."
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PREP_PRIVATE_LOCAL_20261116",
+      "invocation": {
+        "Native": 2,
+        "line": 9,
+        "public_default": 1,
+        "same_input": true
+      },
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "SAVEVAR_PREP_PRIVATE_LOCAL_20261116",
+        "verdict": "different_scoped",
+        "observation": {
+          "native_actual_diagnostic": "エラー内容：SAVEVAR命令:プライベート変数ZZSV_PRIVATEはセーブできません",
+          "public": "E_SOURCE_UNIMPLEMENTED"
+        },
+        "excerpts": [],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": null
+      }
+    },
+    {
+      "case_id": "SAVEVAR_PREP_CONST_HEADER_20261116",
+      "invocation": {
+        "Native": 2,
+        "line": 7,
+        "public_default": 1,
+        "same_input": true
+      },
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "SAVEVAR_PREP_CONST_HEADER_20261116",
+        "verdict": "different_scoped",
+        "observation": {
+          "native_actual_diagnostic": "エラー内容：SAVEVAR命令:第3引数に変数以外を指定することはできません",
+          "public": "E_SOURCE_UNIMPLEMENTED"
+        },
+        "excerpts": [],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": null
+      }
+    },
+    {
+      "case_id": "DATA_QUERY_BOUNDARY_20261116_CHKDATA_EXPR_CORRUPT",
+      "invocation": {
+        "Native_runs": 2,
+        "exact_form": "D:0=CHKDATA(ZZSLOT())",
+        "fixture": "CORRUPT",
+        "public_default_runs": 1,
+        "shared_process_conditions_not_extra_launches": true,
+        "target_line": 22
+      },
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "DATA_QUERY_BOUNDARY_20261116_CHKDATA_EXPR_CORRUPT",
+        "verdict": "different_scoped",
+        "observation": {
+          "observations": [
+            {
+              "actor": "native-01",
+              "raw": {
+                "size": 4126
+              },
+              "target_line": 22,
+              "exact_query": "D:0=CHKDATA(ZZSLOT())",
+              "actual": {
+                "condition": "CHKDATA_EXPR_CORRUPT",
+                "target": {
+                  "kind": "expression_function",
+                  "name": "CHKDATA"
+                },
+                "D0": 4,
+                "RESULT0_1_2": [
+                  777,
+                  778,
+                  779
+                ],
+                "RESULTS0_1_2": [
+                  "読み取るべき数値がありません",
+                  "SENTINEL1",
+                  "SENTINEL2"
+                ],
+                "helper_lines": [
+                  "HELP ZZSLOT E=1 F=1"
+                ],
+                "independent_globals": [
+                  761116,
+                  861116,
+                  951116
+                ],
+                "helper_E_F": [
+                  1,
+                  1
+                ],
+                "continuation": true,
+                "phase": "target runtime returned; AFTER and final DONE observed",
+                "postfatal_state": "not applicable; no fatal occurred"
+              }
+            },
+            {
+              "actor": "native-02",
+              "raw": {
+                "size": 4126
+              },
+              "target_line": 22,
+              "exact_query": "D:0=CHKDATA(ZZSLOT())",
+              "actual": {
+                "condition": "CHKDATA_EXPR_CORRUPT",
+                "target": {
+                  "kind": "expression_function",
+                  "name": "CHKDATA"
+                },
+                "D0": 4,
+                "RESULT0_1_2": [
+                  777,
+                  778,
+                  779
+                ],
+                "RESULTS0_1_2": [
+                  "読み取るべき数値がありません",
+                  "SENTINEL1",
+                  "SENTINEL2"
+                ],
+                "helper_lines": [
+                  "HELP ZZSLOT E=1 F=1"
+                ],
+                "independent_globals": [
+                  761116,
+                  861116,
+                  951116
+                ],
+                "helper_E_F": [
+                  1,
+                  1
+                ],
+                "continuation": true,
+                "phase": "target runtime returned; AFTER and final DONE observed",
+                "postfatal_state": "not applicable; no fatal occurred"
+              }
+            },
+            {
+              "actor": "public-01",
+              "raw": {
+                "size": 2258
+              },
+              "target_line": 22,
+              "exact_query": "D:0=CHKDATA(ZZSLOT())",
+              "actual": {
+                "condition": "CHKDATA_EXPR_CORRUPT",
+                "target": {
+                  "kind": "expression_function",
+                  "name": "CHKDATA"
+                },
+                "D0": 4,
+                "RESULT0_1_2": [
+                  777,
+                  778,
+                  779
+                ],
+                "RESULTS0_1_2": [
+                  "読み込み中にエラーが発生しました",
+                  "SENTINEL1",
+                  "SENTINEL2"
+                ],
+                "helper_lines": [
+                  "HELP ZZSLOT E=1 F=1"
+                ],
+                "independent_globals": [
+                  761116,
+                  861116,
+                  951116
+                ],
+                "helper_E_F": [
+                  1,
+                  1
+                ],
+                "continuation": true,
+                "phase": "target runtime returned; AFTER and final DONE observed",
+                "postfatal_state": "not applicable; no fatal occurred"
+              }
+            }
+          ]
+        },
+        "excerpts": [],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": null
+      }
+    },
+    {
+      "case_id": "DATA_QUERY_BOUNDARY_20261116_CHKDATA_METHOD_CORRUPT",
+      "invocation": {
+        "Native_runs": 2,
+        "exact_form": "CHKDATA ZZSLOT()",
+        "fixture": "CORRUPT",
+        "public_default_runs": 1,
+        "shared_process_conditions_not_extra_launches": true,
+        "target_line": 49
+      },
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "DATA_QUERY_BOUNDARY_20261116_CHKDATA_METHOD_CORRUPT",
+        "verdict": "different_scoped",
+        "observation": {
+          "observations": [
+            {
+              "actor": "native-01",
+              "raw": {
+                "size": 4126
+              },
+              "target_line": 49,
+              "exact_query": "CHKDATA ZZSLOT()",
+              "actual": {
+                "condition": "CHKDATA_METHOD_CORRUPT",
+                "target": {
+                  "kind": "method_as_command",
+                  "name": "CHKDATA"
+                },
+                "D0": 666,
+                "RESULT0_1_2": [
+                  4,
+                  778,
+                  779
+                ],
+                "RESULTS0_1_2": [
+                  "読み取るべき数値がありません",
+                  "SENTINEL1",
+                  "SENTINEL2"
+                ],
+                "helper_lines": [
+                  "HELP ZZSLOT E=1 F=1"
+                ],
+                "independent_globals": [
+                  761116,
+                  861116,
+                  951116
+                ],
+                "helper_E_F": [
+                  1,
+                  1
+                ],
+                "continuation": true,
+                "phase": "target runtime returned; AFTER and final DONE observed",
+                "postfatal_state": "not applicable; no fatal occurred"
+              }
+            },
+            {
+              "actor": "native-02",
+              "raw": {
+                "size": 4126
+              },
+              "target_line": 49,
+              "exact_query": "CHKDATA ZZSLOT()",
+              "actual": {
+                "condition": "CHKDATA_METHOD_CORRUPT",
+                "target": {
+                  "kind": "method_as_command",
+                  "name": "CHKDATA"
+                },
+                "D0": 666,
+                "RESULT0_1_2": [
+                  4,
+                  778,
+                  779
+                ],
+                "RESULTS0_1_2": [
+                  "読み取るべき数値がありません",
+                  "SENTINEL1",
+                  "SENTINEL2"
+                ],
+                "helper_lines": [
+                  "HELP ZZSLOT E=1 F=1"
+                ],
+                "independent_globals": [
+                  761116,
+                  861116,
+                  951116
+                ],
+                "helper_E_F": [
+                  1,
+                  1
+                ],
+                "continuation": true,
+                "phase": "target runtime returned; AFTER and final DONE observed",
+                "postfatal_state": "not applicable; no fatal occurred"
+              }
+            },
+            {
+              "actor": "public-01",
+              "raw": {
+                "size": 2258
+              },
+              "target_line": 49,
+              "exact_query": "CHKDATA ZZSLOT()",
+              "actual": {
+                "condition": "CHKDATA_METHOD_CORRUPT",
+                "target": {
+                  "kind": "method_as_command",
+                  "name": "CHKDATA"
+                },
+                "D0": 666,
+                "RESULT0_1_2": [
+                  4,
+                  778,
+                  779
+                ],
+                "RESULTS0_1_2": [
+                  "読み込み中にエラーが発生しました",
+                  "SENTINEL1",
+                  "SENTINEL2"
+                ],
+                "helper_lines": [
+                  "HELP ZZSLOT E=1 F=1"
+                ],
+                "independent_globals": [
+                  761116,
+                  861116,
+                  951116
+                ],
+                "helper_E_F": [
+                  1,
+                  1
+                ],
+                "continuation": true,
+                "phase": "target runtime returned; AFTER and final DONE observed",
+                "postfatal_state": "not applicable; no fatal occurred"
+              }
+            }
+          ]
+        },
+        "excerpts": [],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": null
+      }
+    },
+    {
+      "case_id": "SAVEVAR_ANALYSIS_DUPLICATE_DISTINCT_INDICES_20261116",
+      "invocation": {
+        "$case_projection_withheld": "nonincluded_locator"
+      },
+      "survey_verdict": "different_scoped",
+      "saved_observation": {
+        "id": "SAVEVAR_ANALYSIS_DUPLICATE_DISTINCT_INDICES_20261116",
+        "verdict": "different_scoped",
+        "observation": "Native2 directly logs own line2 duplicate Lv1 plus generic fallback Lv2 and Analysis completion. Public1 completes Analysis with vm_steps0, no diagnostics and SAVEVAR coverage handler_contract_pending. Raw paths differ; diagnostic difference is scoped to explicit analysis.",
+        "excerpts": [],
+        "registry_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+        "limits": "Null route is proven by observed unique text and pinned immediate warn/ldnull/ret control flow, not a runtime locals dump. No ordinary-mode replay, postfatal state, save persistence, natural Native exit or broad analysis compatibility claim."
+      }
+    }
+  ]
+}

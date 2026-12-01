@@ -1,0 +1,36 @@
+{
+  "schema": "csvnum-native-contract-case.v1",
+  "case_id": "CSVNUM_RECORDED_CSVBASE_EXPR_MISSING99_20261116",
+  "source_condition_id": "CSVBASE_EXPR_MISSING99",
+  "batch_id": "B040",
+  "historical_verdict": "different_scoped",
+  "input_sha256": {
+    "ERB/MAIN.ERB": "32128ef766a521f2389dfea3391a51c8085fef78aeb504097e7635611b787dab",
+    "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+    "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+  },
+  "expected_returncode": 1,
+  "expected_public_stdout_sha256": "e1b15e67503505e887f8a1b92daa5dd5d87d2ddcf4e27918bd44fb06a24f9b92",
+  "stdout_markers": [
+    "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+    "BEFORE_CSVBASE_EXPR_MISSING99_0",
+    "HELPER_1 COUNT=1 ORDER=1",
+    "HELPER_2 COUNT=2 ORDER=12",
+    "HELPER_3 COUNT=3 ORDER=123"
+  ],
+  "stdout_must_not_emit": [
+    "AFTER_CSVBASE_EXPR_MISSING99_0",
+    "DONE_CSVBASE_EXPR_MISSING99"
+  ],
+  "native_stop_line": 8,
+  "native_diagnostic": "定義していないキャラクタを参照しようとしました",
+  "native_warning_lines": [],
+  "native_warning_source_lines": [],
+  "baseline_94126ec": {
+    "returncode": 1,
+    "native_stop_line_matches": true,
+    "native_diagnostic_present": false,
+    "native_warnings_present": true,
+    "public_stdout_matches_after_newline_normalization": true
+  }
+}

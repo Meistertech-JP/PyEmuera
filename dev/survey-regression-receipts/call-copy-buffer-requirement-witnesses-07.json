@@ -1,0 +1,688 @@
+{
+  "survey_sha256": "61edf167686950760c7da8695df05d0495950170a55b0f8d0daecc6b902ba86e",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "cases": {
+    "ARGBOUND246_copychara-trailing": {
+      "requirement_axes": [
+        "REQ0409"
+      ],
+      "conditions": [
+        {
+          "condition": "normal",
+          "source_lines": [
+            [
+              9,
+              "COPYCHARA 0,0,"
+            ]
+          ],
+          "native_and_candidate": [
+            "BEGIN246 copychara-trailing",
+            "STATE246 A=919 B=818 R=701 N=1 F=173",
+            "DONE246"
+          ],
+          "stop": null,
+          "historical_cli": {
+            "public-stdout.bin": [
+              "Now Loading...",
+              "BEGIN246 copychara-trailing",
+              "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+            ],
+            "public-stderr.bin": [
+              "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+              "ERB/SEARCHBOUND01.ERB:9: E_TYPE: Integer required, got NoneType",
+              "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:9"
+            ]
+          },
+          "input_refs": [
+            {
+              "path": "evidence/legacy11-20261117/cases/ARGBOUND246_copychara-trailing/fixture/SEARCHBOUND01.ERB",
+              "sha256": "64039a9fc9c382015110a9cc4aba731a9cacdbf3ba8d42141d553e60674d2f35"
+            }
+          ],
+          "native_ref": {
+            "path": "evidence/legacy11-20261117/cases/ARGBOUND246_copychara-trailing/raw/native-01-emuera.log",
+            "sha256": "1580685aef4a03608a5dcd4ed86e774adb124b188d9ce82d836e5148bbbc9539"
+          },
+          "old_refs": [
+            {
+              "path": "evidence/legacy11-20261117/cases/ARGBOUND246_copychara-trailing/raw/public-stdout.bin",
+              "sha256": "1c639e9eb325ec421096b1202ad938ae7a917dc920cf45db1e336fd8e258f1fa"
+            },
+            {
+              "path": "evidence/legacy11-20261117/cases/ARGBOUND246_copychara-trailing/raw/public-stderr.bin",
+              "sha256": "e319a40132558220daae96f0c76a93a7f7ef47601c7d87eb797fbcaa5a08b32b"
+            }
+          ],
+          "candidate_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "configuration_scope": "original run metadata records the same configuration hash",
+          "original_run_inputs": {},
+          "candidate_stdout_sha256": "cf85494a7c857e44349774a01d360196bda1afa2d2a7136f803cd8000c0f7415",
+          "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "history_byte_equal": true
+        }
+      ]
+    },
+    "FUNC_LIST_20261116_FL_GATE": {
+      "requirement_axes": [
+        "REQ0610",
+        "REQ0615"
+      ],
+      "conditions": [
+        {
+          "condition": "public-01",
+          "source_lines": [
+            [
+              12,
+              "FUNC ZZFL_GATE"
+            ],
+            [
+              13,
+              "ENDFUNC"
+            ]
+          ],
+          "native_and_candidate": [
+            "BEGIN FL_GATE",
+            "AFTER COUNT=0 BODY=1 VALUE=-777 ORDER=0",
+            "SENTINEL R0=81 R1=702 S=[\"KEEP\"]",
+            "DONE"
+          ],
+          "stop": null,
+          "historical_cli": {
+            "public-01.stdout.bin": [
+              "Now Loading...",
+              "BEGIN FL_GATE",
+              "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+            ],
+            "public-01.stderr.bin": [
+              "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+              "ERB/MAIN.ERB:20: E_UNCALLED: 呼び出されないはずの関数が呼ばれた",
+              "  at @SYSTEM_TITLE ERB/MAIN.ERB:11",
+              "  at @ZZFL_GATE ERB/MAIN.ERB:20"
+            ]
+          },
+          "input_refs": [
+            {
+              "path": "evidence/function-list-originals-20261125/FUNC_LIST_20261116_FL_GATE/MAIN.ERB",
+              "sha256": "0720a3c277ebee1538da74555de7cab0abf1b112d07dfbfc1a4175328b37c8fc"
+            }
+          ],
+          "native_ref": {
+            "path": "evidence/function-list-originals-20261125/FUNC_LIST_20261116_FL_GATE/native.log",
+            "sha256": "03c01e6e95100d750c83f9f1e9668401db7da2af7f3f6e77f822d6117dc8ec6e"
+          },
+          "old_refs": [
+            {
+              "path": "evidence/function-list-originals-20261125/FUNC_LIST_20261116_FL_GATE/public-01.stdout.bin",
+              "sha256": "b3aad0ff830d3d841c13d0da0c773095d3bd4255d5e2266d33661adb59c14ed2"
+            },
+            {
+              "path": "evidence/function-list-originals-20261125/FUNC_LIST_20261116_FL_GATE/public-01.stderr.bin",
+              "sha256": "abde27d79faf774e62d7578cde0745b085845731632629f1a92b37a761311845"
+            }
+          ],
+          "candidate_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "configuration_scope": "both Native runs and the historical CLI mode were checked from the hash-verified extraction",
+          "original_run_inputs": {
+            "command-coverage-20261111/evidence/func-list-followup-20261116/runs/FL_GATE/native-01/ERB/MAIN.ERB": "0720a3c277ebee1538da74555de7cab0abf1b112d07dfbfc1a4175328b37c8fc",
+            "command-coverage-20261111/evidence/func-list-followup-20261116/runs/FL_GATE/native-01/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "command-coverage-20261111/evidence/func-list-followup-20261116/runs/FL_GATE/native-02/ERB/MAIN.ERB": "0720a3c277ebee1538da74555de7cab0abf1b112d07dfbfc1a4175328b37c8fc",
+            "command-coverage-20261111/evidence/func-list-followup-20261116/runs/FL_GATE/native-02/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "command-coverage-20261111/evidence/func-list-followup-20261116/runs/FL_GATE/public-01/ERB/MAIN.ERB": "0720a3c277ebee1538da74555de7cab0abf1b112d07dfbfc1a4175328b37c8fc",
+            "command-coverage-20261111/evidence/func-list-followup-20261116/runs/FL_GATE/public-01/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          },
+          "candidate_stdout_sha256": "1266f872f40c47feca9dc1c5aa6ed19583480258cb8d8cc44f42dec42dfc9f0e",
+          "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "history_byte_equal": true
+        }
+      ]
+    },
+    "FUNC_LIST_20261116_FL_MISSING_FOUND_SUPPRESSED": {
+      "requirement_axes": [
+        "REQ0609",
+        "REQ0614"
+      ],
+      "conditions": [
+        {
+          "condition": "public-01",
+          "source_lines": [
+            [
+              12,
+              "FUNC ZZFL_MISSING_A, ZZFL_ARG(1)"
+            ],
+            [
+              13,
+              "FUNC ZZFL_HIT, ZZFL_ARG(2)"
+            ],
+            [
+              14,
+              "FUNC ZZFL_LATE, ZZFL_FAULT()"
+            ],
+            [
+              15,
+              "ENDFUNC"
+            ]
+          ],
+          "native_and_candidate": [
+            "BEGIN FL_MISSING_FOUND_SUPPRESSED",
+            "ARG ID=2 COUNT=1 ORDER=2",
+            "BODY VALUE=41 COUNT=1 ORDER=2",
+            "AFTER COUNT=1 BODY=1 VALUE=41 ORDER=2",
+            "SENTINEL R0=91 R1=702 S=[\"KEEP\"]",
+            "DONE"
+          ],
+          "stop": null,
+          "historical_cli": {
+            "public-01.stdout.bin": [
+              "Now Loading...",
+              "BEGIN FL_MISSING_FOUND_SUPPRESSED",
+              "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+              "ARG ID=2 COUNT=1 ORDER=2"
+            ],
+            "public-01.stderr.bin": [
+              "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+              "ERB/MAIN.ERB:25: E_UNCALLED: 呼び出されないはずの関数が呼ばれた",
+              "  at @SYSTEM_TITLE ERB/MAIN.ERB:11",
+              "  at @ZZFL_HIT ERB/MAIN.ERB:25"
+            ]
+          },
+          "input_refs": [
+            {
+              "path": "evidence/function-list-originals-20261125/FUNC_LIST_20261116_FL_MISSING_FOUND_SUPPRESSED/MAIN.ERB",
+              "sha256": "fdcacbdded01554fb281ed17a09278348f54b7e84c5e16ca237f84aabc0ff48b"
+            }
+          ],
+          "native_ref": {
+            "path": "evidence/function-list-originals-20261125/FUNC_LIST_20261116_FL_MISSING_FOUND_SUPPRESSED/native.log",
+            "sha256": "b685b2d74ebd6c090973ef903584687206634a523929953ebe963cb44106b259"
+          },
+          "old_refs": [
+            {
+              "path": "evidence/function-list-originals-20261125/FUNC_LIST_20261116_FL_MISSING_FOUND_SUPPRESSED/public-01.stdout.bin",
+              "sha256": "381aab7fff2c0c2de2879af422637325583dde021eee06fdebcbc3b7cc44c09e"
+            },
+            {
+              "path": "evidence/function-list-originals-20261125/FUNC_LIST_20261116_FL_MISSING_FOUND_SUPPRESSED/public-01.stderr.bin",
+              "sha256": "7e1ff46e95755166614a27856b0dc7f163cafda568f3cc7c11175da06bf74218"
+            }
+          ],
+          "candidate_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "configuration_scope": "both Native runs and the historical CLI mode were checked from the hash-verified extraction",
+          "original_run_inputs": {
+            "command-coverage-20261111/evidence/func-list-followup-20261116/runs/FL_MISSING_FOUND_SUPPRESSED/native-01/ERB/MAIN.ERB": "fdcacbdded01554fb281ed17a09278348f54b7e84c5e16ca237f84aabc0ff48b",
+            "command-coverage-20261111/evidence/func-list-followup-20261116/runs/FL_MISSING_FOUND_SUPPRESSED/native-01/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "command-coverage-20261111/evidence/func-list-followup-20261116/runs/FL_MISSING_FOUND_SUPPRESSED/native-02/ERB/MAIN.ERB": "fdcacbdded01554fb281ed17a09278348f54b7e84c5e16ca237f84aabc0ff48b",
+            "command-coverage-20261111/evidence/func-list-followup-20261116/runs/FL_MISSING_FOUND_SUPPRESSED/native-02/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "command-coverage-20261111/evidence/func-list-followup-20261116/runs/FL_MISSING_FOUND_SUPPRESSED/public-01/ERB/MAIN.ERB": "fdcacbdded01554fb281ed17a09278348f54b7e84c5e16ca237f84aabc0ff48b",
+            "command-coverage-20261111/evidence/func-list-followup-20261116/runs/FL_MISSING_FOUND_SUPPRESSED/public-01/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          },
+          "candidate_stdout_sha256": "0fa5bb081d4a6f4326eb1d4814456cd650c98c451e2053f6bb4c503712f45363",
+          "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "history_byte_equal": true
+        },
+        {
+          "condition": "public-debug-01",
+          "source_lines": [
+            [
+              12,
+              "FUNC ZZFL_MISSING_A, ZZFL_ARG(1)"
+            ],
+            [
+              13,
+              "FUNC ZZFL_HIT, ZZFL_ARG(2)"
+            ],
+            [
+              14,
+              "FUNC ZZFL_LATE, ZZFL_FAULT()"
+            ],
+            [
+              15,
+              "ENDFUNC"
+            ]
+          ],
+          "native_and_candidate": [
+            "BEGIN FL_MISSING_FOUND_SUPPRESSED",
+            "ARG ID=2 COUNT=1 ORDER=2",
+            "BODY VALUE=41 COUNT=1 ORDER=2",
+            "AFTER COUNT=1 BODY=1 VALUE=41 ORDER=2",
+            "SENTINEL R0=91 R1=702 S=[\"KEEP\"]",
+            "DONE"
+          ],
+          "stop": null,
+          "historical_cli": {
+            "public-debug-01.stdout.bin": [
+              "Now Loading...",
+              "BEGIN FL_MISSING_FOUND_SUPPRESSED",
+              "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+              "ARG ID=2 COUNT=1 ORDER=2"
+            ],
+            "public-debug-01.stderr.bin": [
+              "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+              "ERB/MAIN.ERB:25: E_UNCALLED: 呼び出されないはずの関数が呼ばれた",
+              "  at @SYSTEM_TITLE ERB/MAIN.ERB:11",
+              "  at @ZZFL_HIT ERB/MAIN.ERB:25"
+            ]
+          },
+          "input_refs": [
+            {
+              "path": "evidence/function-list-originals-20261125/FUNC_LIST_20261116_FL_MISSING_FOUND_SUPPRESSED/MAIN.ERB",
+              "sha256": "fdcacbdded01554fb281ed17a09278348f54b7e84c5e16ca237f84aabc0ff48b"
+            }
+          ],
+          "native_ref": {
+            "path": "evidence/function-list-originals-20261125/FUNC_LIST_20261116_FL_MISSING_FOUND_SUPPRESSED/native.log",
+            "sha256": "b685b2d74ebd6c090973ef903584687206634a523929953ebe963cb44106b259"
+          },
+          "old_refs": [
+            {
+              "path": "evidence/function-list-originals-20261125/FUNC_LIST_20261116_FL_MISSING_FOUND_SUPPRESSED/public-debug-01.stdout.bin",
+              "sha256": "381aab7fff2c0c2de2879af422637325583dde021eee06fdebcbc3b7cc44c09e"
+            },
+            {
+              "path": "evidence/function-list-originals-20261125/FUNC_LIST_20261116_FL_MISSING_FOUND_SUPPRESSED/public-debug-01.stderr.bin",
+              "sha256": "7e1ff46e95755166614a27856b0dc7f163cafda568f3cc7c11175da06bf74218"
+            }
+          ],
+          "candidate_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "configuration_scope": "both Native runs and the historical CLI mode were checked from the hash-verified extraction",
+          "original_run_inputs": {
+            "command-coverage-20261111/evidence/func-list-followup-20261116/runs/FL_MISSING_FOUND_SUPPRESSED/native-01/ERB/MAIN.ERB": "fdcacbdded01554fb281ed17a09278348f54b7e84c5e16ca237f84aabc0ff48b",
+            "command-coverage-20261111/evidence/func-list-followup-20261116/runs/FL_MISSING_FOUND_SUPPRESSED/native-01/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "command-coverage-20261111/evidence/func-list-followup-20261116/runs/FL_MISSING_FOUND_SUPPRESSED/native-02/ERB/MAIN.ERB": "fdcacbdded01554fb281ed17a09278348f54b7e84c5e16ca237f84aabc0ff48b",
+            "command-coverage-20261111/evidence/func-list-followup-20261116/runs/FL_MISSING_FOUND_SUPPRESSED/native-02/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+            "command-coverage-20261111/evidence/func-list-followup-20261116/runs/FL_MISSING_FOUND_SUPPRESSED/public-debug-01/ERB/MAIN.ERB": "fdcacbdded01554fb281ed17a09278348f54b7e84c5e16ca237f84aabc0ff48b",
+            "command-coverage-20261111/evidence/func-list-followup-20261116/runs/FL_MISSING_FOUND_SUPPRESSED/public-debug-01/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+          },
+          "candidate_stdout_sha256": "0fa5bb081d4a6f4326eb1d4814456cd650c98c451e2053f6bb4c503712f45363",
+          "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "history_byte_equal": true
+        }
+      ]
+    },
+    "ARRAYCOPY279_EXTRA_THIRD_FAULT": {
+      "requirement_axes": [
+        "REQ0942",
+        "REQ0945"
+      ],
+      "conditions": [
+        {
+          "condition": "original_native_fixture",
+          "source_lines": [
+            [
+              16,
+              "ARRAYCOPY \"ZZ279_SRC\",\"ZZ279_DST\",ZZ279_EXTRA()"
+            ]
+          ],
+          "native_and_candidate": [
+            "ZZ279_BEFORE=1",
+            "ZZ279_EVENT_BEFORE=1",
+            "ZZ279_PRE_SRC0=1",
+            "ZZ279_PRE_SRC1=2",
+            "ZZ279_PRE_DST0=9",
+            "ZZ279_PRE_DST1=8",
+            "ZZ279_PRE_COUNT=0",
+            "ZZ279_EVENT_AFTER=1",
+            "ZZ279_POST_SRC0=1",
+            "ZZ279_POST_SRC1=2",
+            "ZZ279_POST_DST0=1",
+            "ZZ279_POST_DST1=2",
+            "ZZ279_POST_COUNT=0",
+            "ZZ279_AFTER=1",
+            "ZZ279_DONE=1"
+          ],
+          "stop": null,
+          "historical_cli": {
+            "historical-py-stdout.bin": [
+              "Now Loading...",
+              "ZZ279_BEFORE=1",
+              "ZZ279_EVENT_BEFORE=1",
+              "ZZ279_PRE_SRC0=1",
+              "ZZ279_PRE_SRC1=2",
+              "ZZ279_PRE_DST0=9",
+              "ZZ279_PRE_DST1=8",
+              "ZZ279_PRE_COUNT=0",
+              "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+            ],
+            "historical-py-stderr.bin": [
+              "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+              "ERB/ZZ279.ERB:30: E_ARITH: 0による除算が行なわれました",
+              "  at @SYSTEM_TITLE ERB/ZZ279.ERB:16",
+              "  at @ZZ279_EXTRA ERB/ZZ279.ERB:30"
+            ]
+          },
+          "input_refs": [
+            {
+              "path": "evidence/control-flow-input-originals-20261125/ARRAYCOPY279_EXTRA_THIRD_FAULT/ZZ279.ERB",
+              "sha256": "2251cd003d903e01a8d85426acf67c83dc771d8efe898de3369b6d4f1f913f76"
+            },
+            {
+              "path": "evidence/control-flow-input-originals-20261125/ARRAYCOPY279_EXTRA_THIRD_FAULT/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+            },
+            {
+              "path": "evidence/control-flow-input-originals-20261125/ARRAYCOPY279_EXTRA_THIRD_FAULT/ZZ279.ERH",
+              "sha256": "9e599fa59bb77b7d267fd132813095c2fb0bd711117782fde501a5aafc8aa4b9"
+            }
+          ],
+          "native_ref": {
+            "path": "evidence/control-flow-input-originals-20261125/ARRAYCOPY279_EXTRA_THIRD_FAULT/native-01.log",
+            "sha256": "72d089993c3c7d751c923b92561305ef6d267734b7ec05fd1d52b7127802c3c2"
+          },
+          "old_refs": [
+            {
+              "path": "evidence/control-flow-input-originals-20261125/ARRAYCOPY279_EXTRA_THIRD_FAULT/historical-py-stdout.bin",
+              "sha256": "854b520e14bab543220c83bff701a615d480b201257262d8a029a7a40e7d8899"
+            },
+            {
+              "path": "evidence/control-flow-input-originals-20261125/ARRAYCOPY279_EXTRA_THIRD_FAULT/historical-py-stderr.bin",
+              "sha256": "62433fa8a8e5454c67b1d1b26bce4fabb0ffc0b3b44be9835a13093583de9ba3"
+            }
+          ],
+          "candidate_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "configuration_scope": null,
+          "original_run_inputs": {},
+          "candidate_stdout_sha256": "c1f9d4fc9c252d8d440659ac0a6e42557ee910c854e9f42bd0a79fe89d0ee4fb",
+          "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "history_byte_equal": true
+        }
+      ]
+    },
+    "SAVENOS_DEST_CONFIG_20261116_SN_CONSTANT37": {
+      "requirement_axes": [
+        "REQ0904"
+      ],
+      "conditions": [
+        {
+          "condition": "original_constant_destination_save_count_37",
+          "source_lines": [
+            [
+              10,
+              "SAVENOS 1"
+            ]
+          ],
+          "native_and_candidate": [
+            "BEFORE D2=-777 D3=1234 R0=777 R1=778 S=[SAVENOS_KEEP] COUNT=0"
+          ],
+          "stop": [
+            10,
+            "SAVENOS命令:第1引数に変数以外を指定することはできません"
+          ],
+          "historical_cli": {
+            "indexed_output": [
+              "Now Loading...",
+              "BEFORE D2=-777 D3=1234 R0=777 R1=778 S=[SAVENOS_KEEP] COUNT=0",
+              "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+            ]
+          },
+          "input_refs": [
+            {
+              "path": "evidence/assignment-goto-savenos-originals-20261113/SAVENOS_DEST_CONFIG_20261116_SN_CONSTANT37/MAIN.ERB",
+              "sha256": "84fc44d86f53986e62b8eac6a20d52eefea3ad07de80bd627a258cbb8e35056e",
+              "role": "original_fixture",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/savenos-destination-config-followup-20261116/runs/SN_CONSTANT37/native-01/ERB/MAIN.ERB"
+            },
+            {
+              "path": "evidence/assignment-goto-savenos-originals-20261113/SAVENOS_DEST_CONFIG_20261116_SN_CONSTANT37/emuera.config",
+              "sha256": "ace06ef1d8e4044e0c2e03a8cc7153797113838f613d28c70a8f49c17a9b0c28",
+              "role": "original_settings",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/savenos-destination-config-followup-20261116/runs/SN_CONSTANT37/native-01/emuera.config"
+            }
+          ],
+          "native_ref": {
+            "path": "evidence/observation-adapter-183-20261117/data/objects/62baa781272b10958bc1be3d423d4839917812c89524cea72bf9e86840d7eca5",
+            "sha256": "62baa781272b10958bc1be3d423d4839917812c89524cea72bf9e86840d7eca5",
+            "role": "indexed_output",
+            "source": "core_run_output_index"
+          },
+          "old_refs": [
+            {
+              "path": "evidence/observation-adapter-183-20261117/data/objects/8bb55e3bcb7085953e53fe5d0970f5ef6e25c2f3a4df67bb4238db0d13c3ee08",
+              "sha256": "8bb55e3bcb7085953e53fe5d0970f5ef6e25c2f3a4df67bb4238db0d13c3ee08",
+              "role": "indexed_output",
+              "source": "core_run_output_index"
+            }
+          ],
+          "candidate_config_sha256": "ace06ef1d8e4044e0c2e03a8cc7153797113838f613d28c70a8f49c17a9b0c28",
+          "configuration_scope": null,
+          "original_run_inputs": {},
+          "candidate_stdout_sha256": "b7b022f4593e00d25c90d642456864e33762b980450c115f89439c8f33d78305",
+          "candidate_stderr_sha256": "1cb292b76c91c413a535371b18ca573653bc35d2994293f0fc552b625bb441b4",
+          "history_byte_equal": false
+        }
+      ]
+    },
+    "SORTCHARA_KEY_FOLLOWUP_20261116_NONCHAR": {
+      "requirement_axes": [
+        "REQ0674"
+      ],
+      "conditions": [
+        {
+          "condition": "invalid_non_character_key_with_dynamic_index",
+          "source_lines": [
+            [
+              22,
+              "SORTCHARA A:ZZSCBAD(), FORWARD"
+            ]
+          ],
+          "native_and_candidate": [
+            "BEGIN NONCHAR",
+            "ROSTER NONCHAR COUNT=3 MASTER=-1 TARGET=0 ASSI=2",
+            "BEFORE NONCHAR NO=30,10,20 KEY=30,10,20",
+            "SENTINEL_BEFORE NONCHAR R0=777 R1=778 S0=[SENTINEL0] S1=[SENTINEL1]"
+          ],
+          "stop": [
+            22,
+            "SORTCHARA命令:第１引数はキャラクタ変数でなければなりません"
+          ],
+          "historical_cli": {
+            "historical_pyemuera_stdout": [
+              "Now Loading...",
+              "BEGIN NONCHAR",
+              "ROSTER NONCHAR COUNT=3 MASTER=-1 TARGET=0 ASSI=2",
+              "BEFORE NONCHAR NO=30,10,20 KEY=30,10,20",
+              "SENTINEL_BEFORE NONCHAR R0=777 R1=778 S0=[SENTINEL0] S1=[SENTINEL1]",
+              "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+              "HELPER NONCHAR SLOT=3 COUNT=1 ORDER=3"
+            ],
+            "historical_pyemuera_stderr": [
+              "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+              "ERB/MAIN.ERB:22: E_TYPE: SORTCHARA needs character variable",
+              "  at @SYSTEM_TITLE ERB/MAIN.ERB:22"
+            ]
+          },
+          "input_refs": [
+            {
+              "path": "evidence/sortchara-nonchar-originals-20261116/fixture/ERB/MAIN.ERB",
+              "sha256": "634c4d530f357540ab531296e53b44f0c34a07036218579abb26e918b4d18335",
+              "role": "original_fixture",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/sortchara-key-validation-followup-20261116/runs/NONCHAR/native-01/ERB/MAIN.ERB"
+            },
+            {
+              "path": "evidence/sortchara-nonchar-originals-20261116/fixture/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+              "role": "original_configuration",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/sortchara-key-validation-followup-20261116/runs/NONCHAR/native-01/emuera.config"
+            },
+            {
+              "path": "evidence/sortchara-nonchar-originals-20261116/fixture/CSV/CHARA0.CSV",
+              "sha256": "3bf86609096dfdd169d7aa377de7952b1e624d471524a9703f3c0195d0990596",
+              "role": "original_character_data",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/sortchara-key-validation-followup-20261116/runs/NONCHAR/native-01/csv/CHARA0.CSV"
+            },
+            {
+              "path": "evidence/sortchara-nonchar-originals-20261116/fixture/CSV/CHARA10.CSV",
+              "sha256": "d1264c3020cc3f186177e89ff432a195d39a09f791887ca66cdd58c1fee3848f",
+              "role": "original_character_data",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/sortchara-key-validation-followup-20261116/runs/NONCHAR/native-01/csv/CHARA10.CSV"
+            },
+            {
+              "path": "evidence/sortchara-nonchar-originals-20261116/fixture/CSV/CHARA20.CSV",
+              "sha256": "664213a7ba486a8ffc2810722b8834c7ed7950f02a771b89716f69dce476cacf",
+              "role": "original_character_data",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/sortchara-key-validation-followup-20261116/runs/NONCHAR/native-01/csv/CHARA20.CSV"
+            },
+            {
+              "path": "evidence/sortchara-nonchar-originals-20261116/fixture/CSV/CHARA30.CSV",
+              "sha256": "1d1c4bc5d66bb95d157adf10c8ca51ec0b69ad91c846692b824679e8cfa2bbcc",
+              "role": "original_character_data",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/sortchara-key-validation-followup-20261116/runs/NONCHAR/native-01/csv/CHARA30.CSV"
+            }
+          ],
+          "native_ref": {
+            "path": "evidence/sortchara-nonchar-originals-20261116/native.log",
+            "sha256": "61ecdaab9aad684877e096ab62e949be1fa8509efd6b1ddd6055d3fdd7233b86",
+            "role": "native_history_from_two_identical_runs",
+            "source": "verified_archived_case",
+            "archive_member": "command-coverage-20261111/evidence/sortchara-key-validation-followup-20261116/runs/NONCHAR/native-01/emuera.log"
+          },
+          "old_refs": [
+            {
+              "path": "evidence/sortchara-nonchar-originals-20261116/public.stdout.bin",
+              "sha256": "520b90d3c5bd9016b3e16ab9256f6b2c8e483a3ea289b2c355f2e01f19c52bd8",
+              "role": "historical_pyemuera_stdout",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/sortchara-key-validation-followup-20261116/runs/NONCHAR/public-01/stdout.bin"
+            },
+            {
+              "path": "evidence/sortchara-nonchar-originals-20261116/public.stderr.bin",
+              "sha256": "aa87565fe00d96ff0cc3b82bb193666121a1cdb3e853ae15ccfe432225189ed1",
+              "role": "historical_pyemuera_stderr",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/sortchara-key-validation-followup-20261116/runs/NONCHAR/public-01/stderr.bin"
+            }
+          ],
+          "candidate_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "configuration_scope": null,
+          "original_run_inputs": {},
+          "candidate_stdout_sha256": "d2c43f4a2e20beea40919688e94568b39929573550054c51a7f917eaaec7b50c",
+          "candidate_stderr_sha256": "49287cf7ad52c2eb515936b85299074e7b9b9c6e0ccd41ded3142ec761b7c3ae",
+          "history_byte_equal": false
+        }
+      ]
+    },
+    "LINEBUF20261114_space_zero": {
+      "requirement_axes": [
+        "REQ1819"
+      ],
+      "conditions": [
+        {
+          "condition": "linebuf-space-zero",
+          "source_lines": [
+            [
+              10,
+              "ZZLEV:0=LINEISEMPTY()"
+            ],
+            [
+              19,
+              "ZZLEV:1=LINEISEMPTY()"
+            ],
+            [
+              28,
+              "ZZLEV:2=LINEISEMPTY()"
+            ]
+          ],
+          "native_and_candidate": [
+            "Now Loading...",
+            "BEGIN_LEBUF",
+            " ",
+            "<shape type='space' param='0'>",
+            "BUTTON_LEBUF",
+            "LEBUF I=0 V=1 R0=701 R1=702 S=SENT_LEBUF",
+            "LEBUF I=1 V=0 R0=701 R1=702 S=SENT_LEBUF",
+            "LEBUF I=2 V=0 R0=701 R1=702 S=SENT_LEBUF",
+            "DONE_LEBUF"
+          ],
+          "stop": null,
+          "historical_cli": {
+            "historical_pyemuera_history": [
+              "Now Loading...",
+              "BEGIN_LEBUF",
+              " ",
+              "<shape type='space' param='0'>",
+              "BUTTON_LEBUF",
+              "LEBUF I=0 V=1 R0=701 R1=702 S=SENT_LEBUF",
+              "LEBUF I=1 V=1 R0=701 R1=702 S=SENT_LEBUF",
+              "LEBUF I=2 V=0 R0=701 R1=702 S=SENT_LEBUF",
+              "DONE_LEBUF"
+            ],
+            "historical_pyemuera_stdout": [
+              "Now Loading...",
+              "BEGIN_LEBUF",
+              "",
+              "",
+              "BUTTON_LEBUF",
+              "LEBUF I=0 V=1 R0=701 R1=702 S=SENT_LEBUF",
+              "LEBUF I=1 V=1 R0=701 R1=702 S=SENT_LEBUF",
+              "LEBUF I=2 V=0 R0=701 R1=702 S=SENT_LEBUF",
+              "DONE_LEBUF",
+              "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+            ],
+            "historical_pyemuera_stderr": [
+              "[PyEmuera warning] PRINT_SPACE is quantized to logical cells (100 units = 2 cells); pixel positioning/shape HTML is not reproduced.",
+              "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+            ]
+          },
+          "input_refs": [
+            {
+              "path": "evidence/gui-buffer-originals-20261113-14/linebuf20261114-space-zero/fixture/ERB/SEARCHBOUND01.ERB",
+              "sha256": "f3f1c729508bc64ff59ea9fd410134a49e59d846134e749c581e6127f2e1e152",
+              "role": "original_fixture",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/lineisempty-extra-buffers-20261114/native-01/ERB/SEARCHBOUND01.ERB"
+            },
+            {
+              "path": "evidence/gui-buffer-originals-20261113-14/linebuf20261114-space-zero/fixture/emuera.config",
+              "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+              "role": "original_configuration",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/lineisempty-extra-buffers-20261114/native-01/emuera.config"
+            }
+          ],
+          "native_ref": {
+            "path": "evidence/gui-buffer-originals-20261113-14/linebuf20261114-space-zero/native.log",
+            "sha256": "02f661ce091b6184c136d0463ea618d6b5bafcb7923162a47885c4b53ea7663f",
+            "role": "native_history_from_two_identical_runs",
+            "source": "verified_archived_case",
+            "archive_member": "command-coverage-20261111/evidence/lineisempty-extra-buffers-20261114/native-01/emuera.log"
+          },
+          "old_refs": [
+            {
+              "path": "evidence/gui-buffer-originals-20261113-14/linebuf20261114-space-zero/public.log",
+              "sha256": "fa4801c517227602f14ebf2f54166b64bb76f6f786a23c28f8e44651e34b4088",
+              "role": "historical_pyemuera_history",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/lineisempty-extra-buffers-20261114/public-01/.pyemuera/logs/emuera.log"
+            },
+            {
+              "path": "evidence/gui-buffer-originals-20261113-14/linebuf20261114-space-zero/public.stdout.bin",
+              "sha256": "1e2b8ef7da6f64cca1d273fd0fb58f710d4e71defd7388f40d585b8718ede84a",
+              "role": "historical_pyemuera_stdout",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/lineisempty-extra-buffers-20261114/public-01/verified.stdout.bin"
+            },
+            {
+              "path": "evidence/gui-buffer-originals-20261113-14/linebuf20261114-space-zero/public.stderr.bin",
+              "sha256": "456ae2fd9904734950615f9b04d35be6c99b5ca43cdea322bd2df4d03aba5c75",
+              "role": "historical_pyemuera_stderr",
+              "source": "verified_archived_case",
+              "archive_member": "command-coverage-20261111/evidence/lineisempty-extra-buffers-20261114/public-01/verified.stderr.bin"
+            }
+          ],
+          "candidate_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "configuration_scope": null,
+          "original_run_inputs": {},
+          "candidate_stdout_sha256": "0a677e77336bf44239ee85e20b45230744514c85a6c365e45dad722a5b0bbdb1",
+          "candidate_stderr_sha256": "d0d49e84db1bb3b9a29aab011f26648212a4a0cf22d51468cb63c7ee27515946",
+          "history_byte_equal": true
+        }
+      ]
+    }
+  }
+}

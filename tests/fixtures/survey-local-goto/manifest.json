@@ -1,0 +1,74 @@
+{
+  "scope": "Reached markers, counters and guards; fault cases compare the first diagnostic and stop line. Native natural exit and unprinted post-fault storage are unknown.",
+  "case_count": 4,
+  "cases": [
+    {
+      "case_id": "STRUCTURAL_FINITE_20261116_TRYCGOTO_LOCAL_FAULT",
+      "fixture": "TRYCGOTO_LOCAL_FAULT",
+      "files": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "expected.txt": "446e937899eeef30e786305dbb4eb44c98fe23ad8c4b998ca8c14b542e486008",
+        "MAIN.ERB": "3f78a8f4d9e51dcf14533e2a322dd825c60cbbe9bd3d29f037de8369bf5d13f5",
+        "native-01.bin": "366559b6fb8e8502fd54e40ee6e96b71e0edb4df26f677255fb0205e902e5e53",
+        "native-02.bin": "366559b6fb8e8502fd54e40ee6e96b71e0edb4df26f677255fb0205e902e5e53"
+      },
+      "source_members_root": "evidence/structural-remaining-finite-followup-20261116",
+      "native_runs": [
+        "native-01",
+        "native-02"
+      ],
+      "fault_line": 16
+    },
+    {
+      "case_id": "STRUCTURAL_FINITE_20261116_TRYCGOTO_LOCAL_STRUCTURES",
+      "fixture": "TRYCGOTO_LOCAL_STRUCTURES",
+      "files": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "expected.txt": "cb586f1556ca5dfc2390d3cb64457fc0df25e3c5828ca76f050b5678706da189",
+        "MAIN.ERB": "61f0b5a56d2e4edb13fb99d203681e122038cc00dadd2564237b92767057e177",
+        "native-01.bin": "aecd4bebef8418d61d604b6a5417fdbeb5df7a7853424874c67bed279df08c56",
+        "native-02.bin": "aecd4bebef8418d61d604b6a5417fdbeb5df7a7853424874c67bed279df08c56"
+      },
+      "source_members_root": "evidence/structural-remaining-finite-followup-20261116",
+      "native_runs": [
+        "native-01",
+        "native-02"
+      ],
+      "fault_line": null
+    },
+    {
+      "case_id": "STRUCTURAL_FINITE_20261116_TRYCGOTOFORM_LOCAL_FAULT",
+      "fixture": "TRYCGOTOFORM_LOCAL_FAULT",
+      "files": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "expected.txt": "86bf309afbc36f74844eee3f0106a9c61c42153f498711ac86ebc36089caba0f",
+        "MAIN.ERB": "5173942ac5a8ada346ad62a692a6cca88eba7bd66d03807072c1494b752d3bef",
+        "native-01.bin": "cb140c3f07f0bb91671972d7137fdfc0a6efae19bef0465fc9bad172127a7f62",
+        "native-02.bin": "cb140c3f07f0bb91671972d7137fdfc0a6efae19bef0465fc9bad172127a7f62"
+      },
+      "source_members_root": "evidence/structural-remaining-finite-followup-20261116",
+      "native_runs": [
+        "native-01",
+        "native-02"
+      ],
+      "fault_line": 16
+    },
+    {
+      "case_id": "STRUCTURAL_FINITE_20261116_TRYCGOTOFORM_LOCAL_STRUCTURES",
+      "fixture": "TRYCGOTOFORM_LOCAL_STRUCTURES",
+      "files": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "expected.txt": "46220f85ceb3e0890de93fb25a03e13f20ac13af0cc90cbabbc50f9df986864a",
+        "MAIN.ERB": "5598ff625623270b2e368a5b738d02b107c10bc93fb0c27e61846ba6bc63c50c",
+        "native-01.bin": "fb9ebbc95463e04ae65ab43fc1c553dceba3cf6884e5c89ae0cf49d10ca87e68",
+        "native-02.bin": "fb9ebbc95463e04ae65ab43fc1c553dceba3cf6884e5c89ae0cf49d10ca87e68"
+      },
+      "source_members_root": "evidence/structural-remaining-finite-followup-20261116",
+      "native_runs": [
+        "native-01",
+        "native-02"
+      ],
+      "fault_line": null
+    }
+  ]
+}

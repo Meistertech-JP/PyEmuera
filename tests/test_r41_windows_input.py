@@ -217,14 +217,25 @@ class WindowsInputR41(unittest.TestCase):
                 return 0
             return 1168  # ERROR_NOT_FOUND before kernel read starts.
         backend.cancel = cancel
-        timer = threading.Timer(.05, lambda: signal.raise_signal(signal.SIGINT))
-        with CLIInterrupts():
-            timer.start()
+        from pyemuera import windows_input
+
+        wait = windows_input._wait_for_reader
+        delivered = False
+
+        def interrupt_on_first_wait(done, timeout):
+            nonlocal delivered
+            if not delivered:
+                self.assertTrue(backend.started.wait(2))
+                delivered = True
+                signal.raise_signal(signal.SIGINT)
+            return wait(done, timeout)
+
+        with CLIInterrupts(), patch.object(windows_input, '_wait_for_reader', interrupt_on_first_wait):
             try:
                 with self.assertRaises(KeyboardInterrupt):
                     read_console_line(backend, status)
             finally:
-                timer.join()
+                backend.release.set()
         self.assertGreaterEqual(len(backend.cancel_ids), 2)
         self.assertTrue(status['reader_completed'])
 

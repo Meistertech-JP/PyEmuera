@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "case_id": "FONTCLIENT223_client-command",
+      "condition": "client-command",
+      "host_pixels": [
+        760,
+        461
+      ],
+      "fixture": {
+        "path": "client-command/SEARCHBOUND01.ERB",
+        "sha256": "d08163febc5e3f4aa532cf5744a9fb31b9de219c56478f4614c29c5953f4c8d4"
+      },
+      "native_log": {
+        "path": "client-command/emuera.log",
+        "sha256": "289d98021d0c2c042234bf44d848dc6584b3b163995a37e81eab02a9a799c525"
+      },
+      "config": {
+        "path": "emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    {
+      "case_id": "FONTCLIENT223_height-command",
+      "condition": "height-command",
+      "host_pixels": [
+        760,
+        461
+      ],
+      "fixture": {
+        "path": "height-command/SEARCHBOUND01.ERB",
+        "sha256": "1bab9566d0418828b77e812e837ae1b75efc31ca21a297d11127fb5588c7fbf7"
+      },
+      "native_log": {
+        "path": "height-command/emuera.log",
+        "sha256": "8e46f5cac6a887caf23c9cb2250f4b1ca24df93d97775db31f64ed3476f72426"
+      },
+      "config": {
+        "path": "emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      }
+    },
+    {
+      "case_id": "CLIENTDIM247_SENTINELS_20261114",
+      "condition": "expression-sentinels",
+      "host_pixels": [
+        760,
+        461
+      ],
+      "fixture": {
+        "path": "expression-sentinels/SEARCHBOUND01.ERB",
+        "sha256": "77ee8a7f05b33e3cc0a80a3781e874776b0638b0add0275b660e968163f9b5e2"
+      },
+      "config": {
+        "path": "expression-sentinels/emuera.config",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log": {
+        "path": "expression-sentinels/emuera.log",
+        "sha256": "417fd9232ac869ca990e8e7696b48e8d90e39043a400fd4f05524e31f73e6414"
+      }
+    }
+  ]
+}

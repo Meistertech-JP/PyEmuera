@@ -43,15 +43,21 @@ def execute(vm, spec, arg):
 
 def evaluate_and_commit(vm, spec, arg):
     """Parse nodes in order; builtins owns argument policy; commit only on success."""
-    nodes = (
-        [parse(vm.program.expand(x)) if x else ('missing',) for x in split_args(arg)]
-        if arg
-        else []
-    )
-    builtins.validate_call_arguments(vm, spec['name'], nodes)
-    from .expression_arguments import restructure_runtime
+    parts = split_args(arg) if arg else []
+    if spec['name'] in builtins.GUI_ONLY and parts and not parts[-1]:
+        # Native METHOD parsing drops the terminal empty field.
+        parts.pop()
+    nodes = [parse(vm.program.expand(x)) if x else ('missing',) for x in parts]
+    if spec['name'] not in builtins.GUI_ONLY:
+        builtins.validate_call_arguments(vm, spec['name'], nodes)
+        from .expression_arguments import restructure_runtime
 
-    nodes = restructure_runtime(vm, nodes, spec['name'])
-    value = builtins.call(vm, spec['name'], nodes)
+        nodes = restructure_runtime(vm, nodes, spec['name'])
+    if spec['name'] == 'GETBIT':
+        # GetbitMethod.CheckArgumentType inspects the original SingleTerm.
+        # Checking a folded -1 here would skip evaluation of the first operand.
+        value = builtins.call_value_method(vm, 'GETBIT', nodes)
+    else:
+        value = builtins.call(vm, spec['name'], nodes)
     vm.set('RESULTS' if isinstance(value, str) else 'RESULT', value)
     return True

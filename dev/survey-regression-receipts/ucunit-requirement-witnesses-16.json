@@ -1,0 +1,747 @@
+{
+  "scope": "Original bound inputs, saved native observations and direct run of the shipped regression on the pinned candidate.",
+  "survey_sha256": "0cb00c78882f3a8b6496ce81fdb9deff775babb05ed7e6630297373704a5962c",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "regression_manifest_sha256": "91680d28ffbdbc1ea5f52bd226a42cea9d9dacdce62552678587bf9998c2528b",
+  "comparison_counts": {
+    "stop_location_and_message": 6,
+    "saved_code_unit_output": 8,
+    "host_exception_presentation": 2
+  },
+  "targeted_tests": {
+    "result": "PASS",
+    "count": 3
+  },
+  "cases": {
+    "UCUNIT_20261116_CHARATU_INDEX_FAULT_EMPTY_CMD_INDEX_FAULT": {
+      "requirement_scope": "REQ2629",
+      "comparison_scope": "stop_location_and_message",
+      "invocation_lines": [
+        [
+          19,
+          "CHARATU ZZUC0X1(),ZZUC0X2()"
+        ]
+      ],
+      "historical_bindings": {
+        "native-01": {
+          "path": "evidence/remaining-96-20261117/assets/B070/native-01/raw.bin",
+          "sha256": "f3708164fccbf9a75219747790109876e41ec8f0cc929f5d66d51daba57bdfd9"
+        },
+        "native-02": {
+          "path": "evidence/remaining-96-20261117/assets/B070/native-02/raw.bin",
+          "sha256": "f3708164fccbf9a75219747790109876e41ec8f0cc929f5d66d51daba57bdfd9"
+        },
+        "public-01": {
+          "path": "evidence/remaining-96-20261117/assets/B070/public-01/raw.bin",
+          "sha256": "4ab3ba362ce5eb65075d4a08c4da1dfd1c2f32f050311fb2179d010e587ba193"
+        }
+      },
+      "native_stop_line": 39,
+      "native_selected_rows": [
+        "BEFORE CHARATU_INDEX_FAULT_EMPTY_CMD_INDEX_FAULT",
+        "ARG CHARATU_INDEX_FAULT_EMPTY_CMD_INDEX_FAULT SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_INDEX_FAULT_EMPTY_CMD_INDEX_FAULT SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "old_cli_selected_rows": [
+        "BEFORE CHARATU_INDEX_FAULT_EMPTY_CMD_INDEX_FAULT",
+        "ARG CHARATU_INDEX_FAULT_EMPTY_CMD_INDEX_FAULT SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_INDEX_FAULT_EMPTY_CMD_INDEX_FAULT SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "formal_test_ids": [
+        "test_survey_ucunit.SurveyUCUnit.test_native_emuera_outputlog_and_fault_replays"
+      ]
+    },
+    "UCUNIT_20261116_CHARATU_INDEX_FAULT_EMPTY_EXPR_INDEX_FAULT": {
+      "requirement_scope": "REQ1859",
+      "comparison_scope": "stop_location_and_message",
+      "invocation_lines": [
+        [
+          19,
+          "ZZUCOUT '= CHARATU(ZZUC0X1(),ZZUC0X2())"
+        ]
+      ],
+      "historical_bindings": {
+        "native-01": {
+          "path": "evidence/remaining-96-20261117/assets/B071/native-01/raw.bin",
+          "sha256": "77dc65df4515393f944f099360c69fff204a050ad033b0fc3dc8e11d40a0f906"
+        },
+        "native-02": {
+          "path": "evidence/remaining-96-20261117/assets/B071/native-02/raw.bin",
+          "sha256": "77dc65df4515393f944f099360c69fff204a050ad033b0fc3dc8e11d40a0f906"
+        },
+        "public-01": {
+          "path": "evidence/remaining-96-20261117/assets/B071/public-01/raw.bin",
+          "sha256": "fe4d59be30dbacb4aac108174eaaa18b32652ab01799ef5445c22043bb1cf6ed"
+        }
+      },
+      "native_stop_line": 38,
+      "native_selected_rows": [
+        "BEFORE CHARATU_INDEX_FAULT_EMPTY_EXPR_INDEX_FAULT",
+        "ARG CHARATU_INDEX_FAULT_EMPTY_EXPR_INDEX_FAULT SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_INDEX_FAULT_EMPTY_EXPR_INDEX_FAULT SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "old_cli_selected_rows": [
+        "BEFORE CHARATU_INDEX_FAULT_EMPTY_EXPR_INDEX_FAULT",
+        "ARG CHARATU_INDEX_FAULT_EMPTY_EXPR_INDEX_FAULT SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_INDEX_FAULT_EMPTY_EXPR_INDEX_FAULT SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "formal_test_ids": [
+        "test_survey_ucunit.SurveyUCUnit.test_native_emuera_outputlog_and_fault_replays"
+      ]
+    },
+    "UCUNIT_20261116_CHARATU_INDEX_FAULT_PAIR_CMD_INDEX_FAULT": {
+      "requirement_scope": "REQ2629",
+      "comparison_scope": "stop_location_and_message",
+      "invocation_lines": [
+        [
+          19,
+          "CHARATU ZZUC0X1(),ZZUC0X2()"
+        ]
+      ],
+      "historical_bindings": {
+        "native-01": {
+          "path": "evidence/remaining-96-20261117/assets/B072/native-01/raw.bin",
+          "sha256": "6104b0a762002f2c5689820e98cac7ebae50dc53b1d1b214544ba3996cc717f6"
+        },
+        "native-02": {
+          "path": "evidence/remaining-96-20261117/assets/B072/native-02/raw.bin",
+          "sha256": "6104b0a762002f2c5689820e98cac7ebae50dc53b1d1b214544ba3996cc717f6"
+        },
+        "public-01": {
+          "path": "evidence/remaining-96-20261117/assets/B072/public-01/raw.bin",
+          "sha256": "fde9ab32d4f741f24ea6e1edcc3db6ceb8863cfb17646968ddab921ad18b3225"
+        }
+      },
+      "native_stop_line": 39,
+      "native_selected_rows": [
+        "BEFORE CHARATU_INDEX_FAULT_PAIR_CMD_INDEX_FAULT",
+        "ARG CHARATU_INDEX_FAULT_PAIR_CMD_INDEX_FAULT SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_INDEX_FAULT_PAIR_CMD_INDEX_FAULT SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "old_cli_selected_rows": [
+        "BEFORE CHARATU_INDEX_FAULT_PAIR_CMD_INDEX_FAULT",
+        "ARG CHARATU_INDEX_FAULT_PAIR_CMD_INDEX_FAULT SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_INDEX_FAULT_PAIR_CMD_INDEX_FAULT SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "formal_test_ids": [
+        "test_survey_ucunit.SurveyUCUnit.test_native_emuera_outputlog_and_fault_replays"
+      ]
+    },
+    "UCUNIT_20261116_CHARATU_INDEX_FAULT_PAIR_EXPR_INDEX_FAULT": {
+      "requirement_scope": "REQ1859",
+      "comparison_scope": "stop_location_and_message",
+      "invocation_lines": [
+        [
+          19,
+          "ZZUCOUT '= CHARATU(ZZUC0X1(),ZZUC0X2())"
+        ]
+      ],
+      "historical_bindings": {
+        "native-01": {
+          "path": "evidence/remaining-96-20261117/assets/B073/native-01/raw.bin",
+          "sha256": "eb155c7708fef6224827eb5f609ab46899e5f4b847d465bbb1137567a1bf5a0e"
+        },
+        "native-02": {
+          "path": "evidence/remaining-96-20261117/assets/B073/native-02/raw.bin",
+          "sha256": "eb155c7708fef6224827eb5f609ab46899e5f4b847d465bbb1137567a1bf5a0e"
+        },
+        "public-01": {
+          "path": "evidence/remaining-96-20261117/assets/B073/public-01/raw.bin",
+          "sha256": "3ad3e8df16fc14eedd11c7da27e71c5cfd4845b3206870999170c55035e95b78"
+        }
+      },
+      "native_stop_line": 38,
+      "native_selected_rows": [
+        "BEFORE CHARATU_INDEX_FAULT_PAIR_EXPR_INDEX_FAULT",
+        "ARG CHARATU_INDEX_FAULT_PAIR_EXPR_INDEX_FAULT SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_INDEX_FAULT_PAIR_EXPR_INDEX_FAULT SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "old_cli_selected_rows": [
+        "BEFORE CHARATU_INDEX_FAULT_PAIR_EXPR_INDEX_FAULT",
+        "ARG CHARATU_INDEX_FAULT_PAIR_EXPR_INDEX_FAULT SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_INDEX_FAULT_PAIR_EXPR_INDEX_FAULT SLOT=2 COUNT=2 ORDER=12"
+      ],
+      "formal_test_ids": [
+        "test_survey_ucunit.SurveyUCUnit.test_native_emuera_outputlog_and_fault_replays"
+      ]
+    },
+    "UCUNIT_20261116_CHARATU_UNITS_CMD_PAIR0": {
+      "requirement_scope": "REQ2629",
+      "comparison_scope": "saved_code_unit_output",
+      "invocation_lines": [
+        [
+          19,
+          "CHARATU ZZUC0X1(),ZZUC0X2()"
+        ],
+        [
+          34,
+          "CHARATU ZZUC1X1(),ZZUC1X2()"
+        ],
+        [
+          49,
+          "CHARATU ZZUC2X1(),ZZUC2X2()"
+        ],
+        [
+          64,
+          "CHARATU ZZUC3X1(),ZZUC3X2()"
+        ],
+        [
+          79,
+          "CHARATU ZZUC4X1(),ZZUC4X2()"
+        ]
+      ],
+      "historical_bindings": {
+        "native-01": {
+          "path": "evidence/remaining-96-20261117/assets/B074/native-01/raw.bin",
+          "sha256": "ff177560b7c4e64b9016f4709071995f466489615bb2574df0aafb5e8dc2ae8e"
+        },
+        "native-02": {
+          "path": "evidence/remaining-96-20261117/assets/B074/native-02/raw.bin",
+          "sha256": "ff177560b7c4e64b9016f4709071995f466489615bb2574df0aafb5e8dc2ae8e"
+        },
+        "public-01": {
+          "path": "evidence/remaining-96-20261117/assets/B074/public-01/raw.bin",
+          "sha256": "9c7608f0269684cd8117d8c849fce9d191d5d9a0d46597010369616252351d6e"
+        }
+      },
+      "native_stop_line": null,
+      "native_selected_rows": [
+        "BEFORE CHARATU_UNITS_CMD_PAIR0",
+        "ARG CHARATU_UNITS_CMD_PAIR0 SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_UNITS_CMD_PAIR0 SLOT=2 COUNT=2 ORDER=12",
+        "AFTER CHARATU_UNITS_CMD_PAIR0 D=-888 R=777 SKEEP=0 SLEN=1 N=1 COUNT=2 ORDER=12",
+        "UNITS CHARATU_UNITS_CMD_PAIR0 A=0 D800=0 HIGH=1 LOW=0 REPL=0",
+        "RAW CHARATU_UNITS_CMD_PAIR0 OUT=[�] RESULTS=[�]"
+      ],
+      "old_cli_selected_rows": [
+        "BEFORE CHARATU_UNITS_CMD_PAIR0",
+        "ARG CHARATU_UNITS_CMD_PAIR0 SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_UNITS_CMD_PAIR0 SLOT=2 COUNT=2 ORDER=12",
+        "AFTER CHARATU_UNITS_CMD_PAIR0 D=-888 R=777 SKEEP=0 SLEN=1 N=1 COUNT=2 ORDER=12",
+        "UNITS CHARATU_UNITS_CMD_PAIR0 A=0 D800=0 HIGH=1 LOW=0 REPL=0",
+        "RAW CHARATU_UNITS_CMD_PAIR0 OUT=[\\ud83d] RESULTS=[\\ud83d]"
+      ],
+      "formal_test_ids": [
+        "test_survey_ucunit.SurveyUCUnit.test_native_emuera_outputlog_and_fault_replays"
+      ]
+    },
+    "UCUNIT_20261116_CHARATU_UNITS_CMD_PAIR1": {
+      "requirement_scope": "REQ2629",
+      "comparison_scope": "saved_code_unit_output",
+      "invocation_lines": [
+        [
+          19,
+          "CHARATU ZZUC0X1(),ZZUC0X2()"
+        ],
+        [
+          34,
+          "CHARATU ZZUC1X1(),ZZUC1X2()"
+        ],
+        [
+          49,
+          "CHARATU ZZUC2X1(),ZZUC2X2()"
+        ],
+        [
+          64,
+          "CHARATU ZZUC3X1(),ZZUC3X2()"
+        ],
+        [
+          79,
+          "CHARATU ZZUC4X1(),ZZUC4X2()"
+        ]
+      ],
+      "historical_bindings": {
+        "native-01": {
+          "path": "evidence/remaining-96-20261117/assets/B074/native-01/raw.bin",
+          "sha256": "ff177560b7c4e64b9016f4709071995f466489615bb2574df0aafb5e8dc2ae8e"
+        },
+        "native-02": {
+          "path": "evidence/remaining-96-20261117/assets/B074/native-02/raw.bin",
+          "sha256": "ff177560b7c4e64b9016f4709071995f466489615bb2574df0aafb5e8dc2ae8e"
+        },
+        "public-01": {
+          "path": "evidence/remaining-96-20261117/assets/B074/public-01/raw.bin",
+          "sha256": "9c7608f0269684cd8117d8c849fce9d191d5d9a0d46597010369616252351d6e"
+        }
+      },
+      "native_stop_line": null,
+      "native_selected_rows": [
+        "BEFORE CHARATU_UNITS_CMD_PAIR1",
+        "ARG CHARATU_UNITS_CMD_PAIR1 SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_UNITS_CMD_PAIR1 SLOT=2 COUNT=2 ORDER=12",
+        "AFTER CHARATU_UNITS_CMD_PAIR1 D=-888 R=777 SKEEP=0 SLEN=1 N=1 COUNT=2 ORDER=12",
+        "UNITS CHARATU_UNITS_CMD_PAIR1 A=0 D800=0 HIGH=0 LOW=1 REPL=0",
+        "RAW CHARATU_UNITS_CMD_PAIR1 OUT=[�] RESULTS=[�]"
+      ],
+      "old_cli_selected_rows": [
+        "BEFORE CHARATU_UNITS_CMD_PAIR1",
+        "ARG CHARATU_UNITS_CMD_PAIR1 SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_UNITS_CMD_PAIR1 SLOT=2 COUNT=2 ORDER=12",
+        "AFTER CHARATU_UNITS_CMD_PAIR1 D=-888 R=777 SKEEP=0 SLEN=1 N=1 COUNT=2 ORDER=12",
+        "UNITS CHARATU_UNITS_CMD_PAIR1 A=0 D800=0 HIGH=0 LOW=1 REPL=0",
+        "RAW CHARATU_UNITS_CMD_PAIR1 OUT=[\\ude00] RESULTS=[\\ude00]"
+      ],
+      "formal_test_ids": [
+        "test_survey_ucunit.SurveyUCUnit.test_native_emuera_outputlog_and_fault_replays"
+      ]
+    },
+    "UCUNIT_20261116_CHARATU_UNITS_EXPR_PAIR0": {
+      "requirement_scope": "REQ1859",
+      "comparison_scope": "saved_code_unit_output",
+      "invocation_lines": [
+        [
+          19,
+          "ZZUCOUT '= CHARATU(ZZUC0X1(),ZZUC0X2())"
+        ],
+        [
+          33,
+          "ZZUCOUT '= CHARATU(ZZUC1X1(),ZZUC1X2())"
+        ],
+        [
+          47,
+          "ZZUCOUT '= CHARATU(ZZUC2X1(),ZZUC2X2())"
+        ],
+        [
+          61,
+          "ZZUCOUT '= CHARATU(ZZUC3X1(),ZZUC3X2())"
+        ],
+        [
+          75,
+          "ZZUCOUT '= CHARATU(ZZUC4X1(),ZZUC4X2())"
+        ]
+      ],
+      "historical_bindings": {
+        "native-01": {
+          "path": "evidence/remaining-96-20261117/assets/B075/native-01/raw.bin",
+          "sha256": "e6c1f49ce98129d696fb2da5ea6361caf215ba11317451bd5368e68d82f59aef"
+        },
+        "native-02": {
+          "path": "evidence/remaining-96-20261117/assets/B075/native-02/raw.bin",
+          "sha256": "e6c1f49ce98129d696fb2da5ea6361caf215ba11317451bd5368e68d82f59aef"
+        },
+        "public-01": {
+          "path": "evidence/remaining-96-20261117/assets/B075/public-01/raw.bin",
+          "sha256": "0366c9a2fac4d99e86a5175c57dbad816e22487010b71f5be7008c07ca1fc430"
+        }
+      },
+      "native_stop_line": null,
+      "native_selected_rows": [
+        "BEFORE CHARATU_UNITS_EXPR_PAIR0",
+        "ARG CHARATU_UNITS_EXPR_PAIR0 SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_UNITS_EXPR_PAIR0 SLOT=2 COUNT=2 ORDER=12",
+        "AFTER CHARATU_UNITS_EXPR_PAIR0 D=-888 R=777 SKEEP=1 SLEN=8 N=1 COUNT=2 ORDER=12",
+        "UNITS CHARATU_UNITS_EXPR_PAIR0 A=0 D800=0 HIGH=1 LOW=0 REPL=0",
+        "RAW CHARATU_UNITS_EXPR_PAIR0 OUT=[�] RESULTS=[SENTINEL]"
+      ],
+      "old_cli_selected_rows": [
+        "BEFORE CHARATU_UNITS_EXPR_PAIR0",
+        "ARG CHARATU_UNITS_EXPR_PAIR0 SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_UNITS_EXPR_PAIR0 SLOT=2 COUNT=2 ORDER=12",
+        "AFTER CHARATU_UNITS_EXPR_PAIR0 D=-888 R=777 SKEEP=1 SLEN=8 N=1 COUNT=2 ORDER=12",
+        "UNITS CHARATU_UNITS_EXPR_PAIR0 A=0 D800=0 HIGH=1 LOW=0 REPL=0",
+        "RAW CHARATU_UNITS_EXPR_PAIR0 OUT=[\\ud83d] RESULTS=[SENTINEL]"
+      ],
+      "formal_test_ids": [
+        "test_survey_ucunit.SurveyUCUnit.test_native_emuera_outputlog_and_fault_replays"
+      ]
+    },
+    "UCUNIT_20261116_CHARATU_UNITS_EXPR_PAIR1": {
+      "requirement_scope": "REQ1859",
+      "comparison_scope": "saved_code_unit_output",
+      "invocation_lines": [
+        [
+          19,
+          "ZZUCOUT '= CHARATU(ZZUC0X1(),ZZUC0X2())"
+        ],
+        [
+          33,
+          "ZZUCOUT '= CHARATU(ZZUC1X1(),ZZUC1X2())"
+        ],
+        [
+          47,
+          "ZZUCOUT '= CHARATU(ZZUC2X1(),ZZUC2X2())"
+        ],
+        [
+          61,
+          "ZZUCOUT '= CHARATU(ZZUC3X1(),ZZUC3X2())"
+        ],
+        [
+          75,
+          "ZZUCOUT '= CHARATU(ZZUC4X1(),ZZUC4X2())"
+        ]
+      ],
+      "historical_bindings": {
+        "native-01": {
+          "path": "evidence/remaining-96-20261117/assets/B075/native-01/raw.bin",
+          "sha256": "e6c1f49ce98129d696fb2da5ea6361caf215ba11317451bd5368e68d82f59aef"
+        },
+        "native-02": {
+          "path": "evidence/remaining-96-20261117/assets/B075/native-02/raw.bin",
+          "sha256": "e6c1f49ce98129d696fb2da5ea6361caf215ba11317451bd5368e68d82f59aef"
+        },
+        "public-01": {
+          "path": "evidence/remaining-96-20261117/assets/B075/public-01/raw.bin",
+          "sha256": "0366c9a2fac4d99e86a5175c57dbad816e22487010b71f5be7008c07ca1fc430"
+        }
+      },
+      "native_stop_line": null,
+      "native_selected_rows": [
+        "BEFORE CHARATU_UNITS_EXPR_PAIR1",
+        "ARG CHARATU_UNITS_EXPR_PAIR1 SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_UNITS_EXPR_PAIR1 SLOT=2 COUNT=2 ORDER=12",
+        "AFTER CHARATU_UNITS_EXPR_PAIR1 D=-888 R=777 SKEEP=1 SLEN=8 N=1 COUNT=2 ORDER=12",
+        "UNITS CHARATU_UNITS_EXPR_PAIR1 A=0 D800=0 HIGH=0 LOW=1 REPL=0",
+        "RAW CHARATU_UNITS_EXPR_PAIR1 OUT=[�] RESULTS=[SENTINEL]"
+      ],
+      "old_cli_selected_rows": [
+        "BEFORE CHARATU_UNITS_EXPR_PAIR1",
+        "ARG CHARATU_UNITS_EXPR_PAIR1 SLOT=1 COUNT=1 ORDER=1",
+        "ARG CHARATU_UNITS_EXPR_PAIR1 SLOT=2 COUNT=2 ORDER=12",
+        "AFTER CHARATU_UNITS_EXPR_PAIR1 D=-888 R=777 SKEEP=1 SLEN=8 N=1 COUNT=2 ORDER=12",
+        "UNITS CHARATU_UNITS_EXPR_PAIR1 A=0 D800=0 HIGH=0 LOW=1 REPL=0",
+        "RAW CHARATU_UNITS_EXPR_PAIR1 OUT=[\\ude00] RESULTS=[SENTINEL]"
+      ],
+      "formal_test_ids": [
+        "test_survey_ucunit.SurveyUCUnit.test_native_emuera_outputlog_and_fault_replays"
+      ]
+    },
+    "UCUNIT_20261116_UNICODEBYTE_EMPTY_CMD_EMPTY": {
+      "requirement_scope": "REQ2609",
+      "comparison_scope": "host_exception_presentation",
+      "invocation_lines": [
+        [
+          19,
+          "UNICODEBYTE ZZUC0X1()"
+        ]
+      ],
+      "historical_bindings": {
+        "native-01": {
+          "path": "evidence/remaining-96-20261117/assets/B076/native-01/raw.bin",
+          "sha256": "8a67e754b2d4997165f65b456f9622ff8de2ed9abfc2d07101c571db49f2a23e"
+        },
+        "native-02": {
+          "path": "evidence/remaining-96-20261117/assets/B076/native-02/raw.bin",
+          "sha256": "8a67e754b2d4997165f65b456f9622ff8de2ed9abfc2d07101c571db49f2a23e"
+        },
+        "public-01": {
+          "path": "evidence/remaining-96-20261117/assets/B076/public-01/raw.bin",
+          "sha256": "e0224c32a35329a413406b5f7695558600c39c15e7c7f6a7949715e5b6bc689c"
+        }
+      },
+      "native_stop_line": 19,
+      "native_selected_rows": [
+        "BEFORE UNICODEBYTE_EMPTY_CMD_EMPTY",
+        "ARG UNICODEBYTE_EMPTY_CMD_EMPTY SLOT=1 COUNT=1 ORDER=1"
+      ],
+      "old_cli_selected_rows": [
+        "BEFORE UNICODEBYTE_EMPTY_CMD_EMPTY",
+        "ARG UNICODEBYTE_EMPTY_CMD_EMPTY SLOT=1 COUNT=1 ORDER=1"
+      ],
+      "formal_test_ids": [
+        "test_survey_ucunit.SurveyUCUnit.test_native_emuera_outputlog_and_fault_replays"
+      ]
+    },
+    "UCUNIT_20261116_UNICODEBYTE_EMPTY_EXPR_EMPTY": {
+      "requirement_scope": "REQ1834",
+      "comparison_scope": "host_exception_presentation",
+      "invocation_lines": [
+        [
+          19,
+          "D=UNICODEBYTE(ZZUC0X1())"
+        ]
+      ],
+      "historical_bindings": {
+        "native-01": {
+          "path": "evidence/remaining-96-20261117/assets/B077/native-01/raw.bin",
+          "sha256": "cd85a9c464aa4b155c2e88418220b193b76fcdb5295b083678d5f9bf6c66a637"
+        },
+        "native-02": {
+          "path": "evidence/remaining-96-20261117/assets/B077/native-02/raw.bin",
+          "sha256": "cd85a9c464aa4b155c2e88418220b193b76fcdb5295b083678d5f9bf6c66a637"
+        },
+        "public-01": {
+          "path": "evidence/remaining-96-20261117/assets/B077/public-01/raw.bin",
+          "sha256": "4e57342dead092ec0d59041ad45fc9645242d07786cb71d648df7719f9bf717f"
+        }
+      },
+      "native_stop_line": 19,
+      "native_selected_rows": [
+        "BEFORE UNICODEBYTE_EMPTY_EXPR_EMPTY",
+        "ARG UNICODEBYTE_EMPTY_EXPR_EMPTY SLOT=1 COUNT=1 ORDER=1"
+      ],
+      "old_cli_selected_rows": [
+        "BEFORE UNICODEBYTE_EMPTY_EXPR_EMPTY",
+        "ARG UNICODEBYTE_EMPTY_EXPR_EMPTY SLOT=1 COUNT=1 ORDER=1"
+      ],
+      "formal_test_ids": [
+        "test_survey_ucunit.SurveyUCUnit.test_native_emuera_outputlog_and_fault_replays"
+      ]
+    },
+    "UCUNIT_20261116_UNICODE_D800_CMD_D800": {
+      "requirement_scope": "REQ2604",
+      "comparison_scope": "saved_code_unit_output",
+      "invocation_lines": [
+        [
+          19,
+          "UNICODE ZZUC0X1()"
+        ]
+      ],
+      "historical_bindings": {
+        "native-01": {
+          "path": "evidence/remaining-96-20261117/assets/B080/native-01/raw.bin",
+          "sha256": "0fa4bc79191433869675df05313f28d014a12094521597279d5c8257a6698a6a"
+        },
+        "native-02": {
+          "path": "evidence/remaining-96-20261117/assets/B080/native-02/raw.bin",
+          "sha256": "0fa4bc79191433869675df05313f28d014a12094521597279d5c8257a6698a6a"
+        },
+        "public-01": {
+          "path": "evidence/remaining-96-20261117/assets/B080/public-01/raw.bin",
+          "sha256": "4a0818b3355200597de623393b0a737eb643174d96f7f69e00a44892acef59b8"
+        }
+      },
+      "native_stop_line": null,
+      "native_selected_rows": [
+        "BEFORE UNICODE_D800_CMD_D800",
+        "ARG UNICODE_D800_CMD_D800 SLOT=1 COUNT=1 ORDER=1",
+        "AFTER UNICODE_D800_CMD_D800 D=-888 R=777 SKEEP=0 SLEN=1 N=1 COUNT=1 ORDER=1",
+        "UNITS UNICODE_D800_CMD_D800 A=0 D800=1 HIGH=0 LOW=0 REPL=0",
+        "RAW UNICODE_D800_CMD_D800 OUT=[�] RESULTS=[�]"
+      ],
+      "old_cli_selected_rows": [
+        "BEFORE UNICODE_D800_CMD_D800",
+        "ARG UNICODE_D800_CMD_D800 SLOT=1 COUNT=1 ORDER=1",
+        "AFTER UNICODE_D800_CMD_D800 D=-888 R=777 SKEEP=0 SLEN=1 N=1 COUNT=1 ORDER=1",
+        "UNITS UNICODE_D800_CMD_D800 A=0 D800=1 HIGH=0 LOW=0 REPL=0",
+        "RAW UNICODE_D800_CMD_D800 OUT=[\\ud800] RESULTS=[\\ud800]"
+      ],
+      "formal_test_ids": [
+        "test_survey_ucunit.SurveyUCUnit.test_native_emuera_outputlog_and_fault_replays"
+      ]
+    },
+    "UCUNIT_20261116_UNICODE_D800_EXPR_D800": {
+      "requirement_scope": "REQ1829",
+      "comparison_scope": "saved_code_unit_output",
+      "invocation_lines": [
+        [
+          19,
+          "ZZUCOUT '= UNICODE(ZZUC0X1())"
+        ]
+      ],
+      "historical_bindings": {
+        "native-01": {
+          "path": "evidence/remaining-96-20261117/assets/B081/native-01/raw.bin",
+          "sha256": "e125796f88f8b86eeacb9af051d95b5a145afb7d642b68a2443a5bf50e16d2de"
+        },
+        "native-02": {
+          "path": "evidence/remaining-96-20261117/assets/B081/native-02/raw.bin",
+          "sha256": "e125796f88f8b86eeacb9af051d95b5a145afb7d642b68a2443a5bf50e16d2de"
+        },
+        "public-01": {
+          "path": "evidence/remaining-96-20261117/assets/B081/public-01/raw.bin",
+          "sha256": "4ab3b4e09835f562a0f93a84454ae3b726a8b9c2dcfdefb3eb4b1e0f805fbb62"
+        }
+      },
+      "native_stop_line": null,
+      "native_selected_rows": [
+        "BEFORE UNICODE_D800_EXPR_D800",
+        "ARG UNICODE_D800_EXPR_D800 SLOT=1 COUNT=1 ORDER=1",
+        "AFTER UNICODE_D800_EXPR_D800 D=-888 R=777 SKEEP=1 SLEN=8 N=1 COUNT=1 ORDER=1",
+        "UNITS UNICODE_D800_EXPR_D800 A=0 D800=1 HIGH=0 LOW=0 REPL=0",
+        "RAW UNICODE_D800_EXPR_D800 OUT=[�] RESULTS=[SENTINEL]"
+      ],
+      "old_cli_selected_rows": [
+        "BEFORE UNICODE_D800_EXPR_D800",
+        "ARG UNICODE_D800_EXPR_D800 SLOT=1 COUNT=1 ORDER=1",
+        "AFTER UNICODE_D800_EXPR_D800 D=-888 R=777 SKEEP=1 SLEN=8 N=1 COUNT=1 ORDER=1",
+        "UNITS UNICODE_D800_EXPR_D800 A=0 D800=1 HIGH=0 LOW=0 REPL=0",
+        "RAW UNICODE_D800_EXPR_D800 OUT=[\\ud800] RESULTS=[SENTINEL]"
+      ],
+      "formal_test_ids": [
+        "test_survey_ucunit.SurveyUCUnit.test_native_emuera_outputlog_and_fault_replays"
+      ]
+    },
+    "UCUNIT_REUSE_20261116_UNICODE_CMD_13": {
+      "requirement_scope": "REQ2604",
+      "comparison_scope": "saved_code_unit_output",
+      "invocation_lines": [
+        [
+          8,
+          "UNICODE ZZVAL()"
+        ]
+      ],
+      "historical_bindings": {
+        "native.log": {
+          "path": "evidence/encoding-search-original-historical/UCUNIT_REUSE_20261116_UNICODE_CMD_13/native.log",
+          "sha256": "6e4c09f21abc00bba45f20bd080b205f2418191fe565d3f4ff3606e73c2d314b",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/encoding-search-original-historical/UCUNIT_REUSE_20261116_UNICODE_CMD_13/stdout.bin",
+          "sha256": "efcb85e11d1005026369e24ebea1318d448600b0efa5afe136073c889bbf9c16",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/encoding-search-original-historical/UCUNIT_REUSE_20261116_UNICODE_CMD_13/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "cp932"
+        },
+        "pyemuera-emuera.log": {
+          "path": "evidence/encoding-search-original-historical/UCUNIT_REUSE_20261116_UNICODE_CMD_13/pyemuera-emuera.log",
+          "sha256": "00f2f0aa9425227e4311aca0c3c8c228b36bde1c89b6e817a94f407a90f50cd5",
+          "encoding": "utf-16"
+        }
+      },
+      "native_stop_line": null,
+      "native_selected_rows": [
+        "CASE UNICODE_METHOD_BOUNDARY_000D_20261114",
+        "BEFORE",
+        "HELPER A=1 B=1",
+        "AFTER VALUE=[\r] N=1 A=1 B=1 RESULT=777 RESULTS0=[\r]",
+        "DONE"
+      ],
+      "old_cli_selected_rows": [
+        "CASE UNICODE_METHOD_BOUNDARY_000D_20261114",
+        "BEFORE",
+        "HELPER A=1 B=1",
+        "AFTER VALUE=[] N=1 A=1 B=1 RESULT=777 RESULTS0=[]",
+        "DONE"
+      ],
+      "formal_test_ids": [
+        "test_survey_ucunit.SurveyUCUnit.test_native_emuera_outputlog_and_fault_replays"
+      ]
+    },
+    "UCUNIT_REUSE_20261116_UNICODE_CMD_65536": {
+      "requirement_scope": "REQ2604",
+      "comparison_scope": "stop_location_and_message",
+      "invocation_lines": [
+        [
+          8,
+          "UNICODE ZZVAL()"
+        ]
+      ],
+      "historical_bindings": {
+        "native.log": {
+          "path": "evidence/encoding-search-original-historical/UCUNIT_REUSE_20261116_UNICODE_CMD_65536/native.log",
+          "sha256": "2a14f8a7666dc1b9c6c139a8ef13f06250db76d8ca90082cf35e147724217c87",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/encoding-search-original-historical/UCUNIT_REUSE_20261116_UNICODE_CMD_65536/stdout.bin",
+          "sha256": "07699a40bd7c498f1f0fa65ce2b9eab4aaa3b6e5183fb710ddfca4e5aa2a1466",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/encoding-search-original-historical/UCUNIT_REUSE_20261116_UNICODE_CMD_65536/stderr.bin",
+          "sha256": "be7665d892d1b0daf94f86541be03f45e293d57906710344b17b417e789f8b51",
+          "encoding": "cp932"
+        }
+      },
+      "native_stop_line": 8,
+      "native_selected_rows": [
+        "CASE UNICODE_METHOD_BOUNDARY_10000_20261114",
+        "BEFORE",
+        "HELPER A=1 B=1"
+      ],
+      "old_cli_selected_rows": [
+        "CASE UNICODE_METHOD_BOUNDARY_10000_20261114",
+        "BEFORE",
+        "HELPER A=1 B=1"
+      ],
+      "formal_test_ids": [
+        "test_survey_ucunit.SurveyUCUnit.test_native_emuera_outputlog_and_fault_replays"
+      ]
+    },
+    "UCUNIT_REUSE_20261116_UNICODE_EXPR_13": {
+      "requirement_scope": "REQ1829",
+      "comparison_scope": "saved_code_unit_output",
+      "invocation_lines": [
+        [
+          8,
+          "LOCALS '= UNICODE(ZZVAL())"
+        ]
+      ],
+      "historical_bindings": {
+        "native.log": {
+          "path": "evidence/encoding-search-original-historical/UCUNIT_REUSE_20261116_UNICODE_EXPR_13/native.log",
+          "sha256": "f00b453d066846cff7a58064be2e8d8381fe3fab30aa8aa1786379b5627be093",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/encoding-search-original-historical/UCUNIT_REUSE_20261116_UNICODE_EXPR_13/stdout.bin",
+          "sha256": "2141651b931620cc85994424a89f960cd07d78cb7a7f6e23c730d8086a6ea52a",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/encoding-search-original-historical/UCUNIT_REUSE_20261116_UNICODE_EXPR_13/stderr.bin",
+          "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+          "encoding": "cp932"
+        },
+        "pyemuera-emuera.log": {
+          "path": "evidence/encoding-search-original-historical/UCUNIT_REUSE_20261116_UNICODE_EXPR_13/pyemuera-emuera.log",
+          "sha256": "d4d1d0567c2ae762f9e28e871edf637e06db0fdfaff903af86edc9dd86998369",
+          "encoding": "utf-16"
+        }
+      },
+      "native_stop_line": null,
+      "native_selected_rows": [
+        "CASE UNICODE_EXPRESSION_BOUNDARY_000D_20261114",
+        "BEFORE",
+        "HELPER A=1 B=1",
+        "AFTER VALUE=[\r] N=1 A=1 B=1 RESULT=777 RESULTS0=[SENTINEL]",
+        "DONE"
+      ],
+      "old_cli_selected_rows": [
+        "CASE UNICODE_EXPRESSION_BOUNDARY_000D_20261114",
+        "BEFORE",
+        "HELPER A=1 B=1",
+        "AFTER VALUE=[] N=1 A=1 B=1 RESULT=777 RESULTS0=[SENTINEL]",
+        "DONE"
+      ],
+      "formal_test_ids": [
+        "test_survey_ucunit.SurveyUCUnit.test_native_emuera_outputlog_and_fault_replays"
+      ]
+    },
+    "UCUNIT_REUSE_20261116_UNICODE_EXPR_65536": {
+      "requirement_scope": "REQ1829",
+      "comparison_scope": "stop_location_and_message",
+      "invocation_lines": [
+        [
+          8,
+          "LOCALS '= UNICODE(ZZVAL())"
+        ]
+      ],
+      "historical_bindings": {
+        "native.log": {
+          "path": "evidence/encoding-search-original-historical/UCUNIT_REUSE_20261116_UNICODE_EXPR_65536/native.log",
+          "sha256": "2a020d4214f85683abc87c7a1e0e94ede8bca4ff8230bb7be0964787367c84d5",
+          "encoding": "utf-16"
+        },
+        "stdout.bin": {
+          "path": "evidence/encoding-search-original-historical/UCUNIT_REUSE_20261116_UNICODE_EXPR_65536/stdout.bin",
+          "sha256": "adf1436e507854e0289d723545f6071a1f67596be86817a01ce93f2d7045c859",
+          "encoding": "cp932"
+        },
+        "stderr.bin": {
+          "path": "evidence/encoding-search-original-historical/UCUNIT_REUSE_20261116_UNICODE_EXPR_65536/stderr.bin",
+          "sha256": "be7665d892d1b0daf94f86541be03f45e293d57906710344b17b417e789f8b51",
+          "encoding": "cp932"
+        }
+      },
+      "native_stop_line": 8,
+      "native_selected_rows": [
+        "CASE UNICODE_EXPRESSION_BOUNDARY_10000_20261114",
+        "BEFORE",
+        "HELPER A=1 B=1"
+      ],
+      "old_cli_selected_rows": [
+        "CASE UNICODE_EXPRESSION_BOUNDARY_10000_20261114",
+        "BEFORE",
+        "HELPER A=1 B=1"
+      ],
+      "formal_test_ids": [
+        "test_survey_ucunit.SurveyUCUnit.test_native_emuera_outputlog_and_fault_replays"
+      ]
+    }
+  }
+}

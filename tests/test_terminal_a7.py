@@ -47,6 +47,7 @@ class ProjectionA7(unittest.TestCase):
 class PrintA7(Harness):
     def test_forcekana_basic(self):
         self.assertEqual(kana('あいうABC',1),'アイウABC');self.assertEqual(kana('アイウABC',2),'あいうABC');self.assertEqual(kana('ｶﾞ A1',3),'が　Ａ１')
+        self.assertEqual(kana('ｳﾞ ヴ ゔ', 3), 'ヴ　ヴ　ヴ')
     def test_forcekana_not_global_nfkc(self):self.assertEqual(kana('①あ',1),'①ア')
     def test_forcekana_invalid(self):
         with self.assertRaises(EraError):self.script('FORCEKANA 4')

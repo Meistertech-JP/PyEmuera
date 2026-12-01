@@ -1,0 +1,1518 @@
+{
+  "schema_version": 1,
+  "source_head": "951b94ae73bc8faa67d57e40773682c21ecc8eff",
+  "source_comparison": "command-coverage-20261111/evidence/string-color-destination-parent-review-20261116/INDEPENDENT_COMPARISON.json",
+  "cases": [
+    {
+      "name": "JOIN_NEGCOUNT",
+      "role": "STRJOIN",
+      "fixture_hashes": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/MAIN.ERB": "ed28d2e6245e45d4b9ba3406862df0d432c489a2af8b6ca99de85ffd9811f7f8",
+        "ERB/STATE.ERH": "61069820867b7ad82f13004a23d2d0420754ae4f81af5d530371102c8df559cc"
+      },
+      "native_primary": [
+        {
+          "mode": "primary-native-01",
+          "raw_sha256": "28f4d551c140edd56ba9625da0160104264730cc4230a0a875bd4793bc8c3a8c",
+          "markers": [
+            "BEGIN JOIN_NEGCOUNT",
+            "BEFORE JOIN_NEGCOUNT R0=761116 R1=861116 RS=[KEEP_RS] D=[KEEP_DEST] C=0 O=0",
+            "TRACE ARG=2 C=1 O=2",
+            "TRACE ARG=3 C=2 O=23",
+            "TRACE ARG=4 C=3 O=234"
+          ],
+          "raw_file": "native-primary/JOIN_NEGCOUNT/emuera.log"
+        },
+        {
+          "mode": "primary-native-02",
+          "raw_sha256": "28f4d551c140edd56ba9625da0160104264730cc4230a0a875bd4793bc8c3a8c",
+          "markers": [
+            "BEGIN JOIN_NEGCOUNT",
+            "BEFORE JOIN_NEGCOUNT R0=761116 R1=861116 RS=[KEEP_RS] D=[KEEP_DEST] C=0 O=0",
+            "TRACE ARG=2 C=1 O=2",
+            "TRACE ARG=3 C=2 O=23",
+            "TRACE ARG=4 C=3 O=234"
+          ],
+          "raw_file": "native-primary/JOIN_NEGCOUNT/emuera.log"
+        }
+      ],
+      "native_auxiliary_state": {
+        "RESULT": [
+          761116,
+          861116
+        ],
+        "RESULTS": [
+          "KEEP_RS"
+        ],
+        "ZZSCOUT": [
+          "KEEP_DEST"
+        ],
+        "ZZSCN": [
+          3
+        ],
+        "ZZSCORD": [
+          234
+        ],
+        "ZZSCARR": [
+          "A",
+          "",
+          "B",
+          ""
+        ]
+      },
+      "independent_auxiliary_state": {
+        "RESULT": {
+          "dims": [
+            1000
+          ],
+          "default_type": "int",
+          "values": [
+            761116,
+            861116
+          ],
+          "value_types": [
+            "int",
+            "int"
+          ]
+        },
+        "RESULTS": {
+          "dims": [
+            100
+          ],
+          "default_type": "str",
+          "values": [
+            "KEEP_RS"
+          ],
+          "value_types": [
+            "str"
+          ]
+        },
+        "ZZSCOUT": {
+          "dims": [
+            1
+          ],
+          "default_type": "str",
+          "values": [
+            "KEEP_DEST"
+          ],
+          "value_types": [
+            "str"
+          ]
+        },
+        "ZZSCN": {
+          "dims": [
+            1
+          ],
+          "default_type": "int",
+          "values": [
+            3
+          ],
+          "value_types": [
+            "int"
+          ]
+        },
+        "ZZSCORD": {
+          "dims": [
+            1
+          ],
+          "default_type": "int",
+          "values": [
+            234
+          ],
+          "value_types": [
+            "int"
+          ]
+        },
+        "ZZSCARR": {
+          "dims": [
+            4
+          ],
+          "default_type": "str",
+          "values": [
+            "A",
+            "",
+            "B",
+            ""
+          ],
+          "value_types": [
+            "str",
+            "str",
+            "str",
+            "str"
+          ]
+        },
+        "ZZSCIO": {
+          "dims": [
+            1
+          ],
+          "default_type": "int",
+          "values": [
+            0
+          ],
+          "value_types": [
+            "int"
+          ]
+        }
+      },
+      "independent_auxiliary_diagnostic": {
+        "code": "E_INDEX",
+        "message": "STRJOIN range",
+        "diagnostic_message": "STRJOIN range",
+        "internal_message": "STRJOIN range",
+        "file": "ERB/MAIN.ERB",
+        "line": 19,
+        "stack": [
+          {
+            "function": "SYSTEM_TITLE",
+            "file": "ERB/MAIN.ERB",
+            "line": 19
+          }
+        ]
+      },
+      "auxiliary_execution_count": 1,
+      "primary_observations": [
+        {
+          "mode": "primary-native-01",
+          "raw_sha256": "28f4d551c140edd56ba9625da0160104264730cc4230a0a875bd4793bc8c3a8c",
+          "trace": [
+            [
+              "2",
+              1,
+              2
+            ],
+            [
+              "3",
+              2,
+              23
+            ],
+            [
+              "4",
+              3,
+              234
+            ]
+          ],
+          "actual_AFTER": false,
+          "primary_after_fatal_storage": "UNOBSERVED"
+        },
+        {
+          "mode": "primary-native-02",
+          "raw_sha256": "28f4d551c140edd56ba9625da0160104264730cc4230a0a875bd4793bc8c3a8c",
+          "trace": [
+            [
+              "2",
+              1,
+              2
+            ],
+            [
+              "3",
+              2,
+              23
+            ],
+            [
+              "4",
+              3,
+              234
+            ]
+          ],
+          "actual_AFTER": false,
+          "primary_after_fatal_storage": "UNOBSERVED"
+        },
+        {
+          "mode": "primary-public-01",
+          "raw_sha256": "46bcbcad6d0df75699efbd160976379b52e1b9be10f91c16f4ce54ad7b77ecd4",
+          "trace": [
+            [
+              "2",
+              1,
+              2
+            ],
+            [
+              "3",
+              2,
+              23
+            ],
+            [
+              "4",
+              3,
+              234
+            ]
+          ],
+          "actual_AFTER": false,
+          "primary_after_fatal_storage": "UNOBSERVED"
+        }
+      ],
+      "native_primary_diagnostic": {
+        "code": "E_INDEX",
+        "line": 19,
+        "message": "エラー内容：STRJOINの第4引数(-1)が負の値になっています",
+        "encoding": "utf-16-with-bom",
+        "native_log_sha256": "28f4d551c140edd56ba9625da0160104264730cc4230a0a875bd4793bc8c3a8c"
+      },
+      "official_case_id": "STRING_COLOR_DEST_20261116_JOIN_NEGCOUNT",
+      "official_catalog_pointer": "/main_scenarios/1026",
+      "live_pyz_diagnostic": {
+        "code": "E_INDEX",
+        "file": "ERB/MAIN.ERB",
+        "line": 19,
+        "message": "STRJOINの第4引数(-1)が負の値になっています"
+      },
+      "case_id": "STRING_COLOR_DEST_20261116_JOIN_NEGCOUNT"
+    },
+    {
+      "name": "JOIN_NEGSTART",
+      "role": "STRJOIN",
+      "fixture_hashes": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/MAIN.ERB": "92a444e23efa1c8622b211eefa72b2005f5af07c132a07c6b17f4d2416668767",
+        "ERB/STATE.ERH": "61069820867b7ad82f13004a23d2d0420754ae4f81af5d530371102c8df559cc"
+      },
+      "native_primary": [
+        {
+          "mode": "primary-native-01",
+          "raw_sha256": "d1807c275e9b39c33258d8d1571bf3bbed45135fd7759f09f4f41d0ef6443fc1",
+          "markers": [
+            "BEGIN JOIN_NEGSTART",
+            "BEFORE JOIN_NEGSTART R0=761116 R1=861116 RS=[KEEP_RS] D=[KEEP_DEST] C=0 O=0",
+            "TRACE ARG=2 C=1 O=2",
+            "TRACE ARG=3 C=2 O=23",
+            "TRACE ARG=4 C=3 O=234"
+          ],
+          "raw_file": "native-primary/JOIN_NEGSTART/emuera.log"
+        },
+        {
+          "mode": "primary-native-02",
+          "raw_sha256": "d1807c275e9b39c33258d8d1571bf3bbed45135fd7759f09f4f41d0ef6443fc1",
+          "markers": [
+            "BEGIN JOIN_NEGSTART",
+            "BEFORE JOIN_NEGSTART R0=761116 R1=861116 RS=[KEEP_RS] D=[KEEP_DEST] C=0 O=0",
+            "TRACE ARG=2 C=1 O=2",
+            "TRACE ARG=3 C=2 O=23",
+            "TRACE ARG=4 C=3 O=234"
+          ],
+          "raw_file": "native-primary/JOIN_NEGSTART/emuera.log"
+        }
+      ],
+      "native_auxiliary_state": {
+        "RESULT": [
+          761116,
+          861116
+        ],
+        "RESULTS": [
+          "KEEP_RS"
+        ],
+        "ZZSCOUT": [
+          "KEEP_DEST"
+        ],
+        "ZZSCN": [
+          3
+        ],
+        "ZZSCORD": [
+          234
+        ],
+        "ZZSCARR": [
+          "A",
+          "",
+          "B",
+          ""
+        ]
+      },
+      "independent_auxiliary_state": {
+        "RESULT": {
+          "dims": [
+            1000
+          ],
+          "default_type": "int",
+          "values": [
+            761116,
+            861116
+          ],
+          "value_types": [
+            "int",
+            "int"
+          ]
+        },
+        "RESULTS": {
+          "dims": [
+            100
+          ],
+          "default_type": "str",
+          "values": [
+            "KEEP_RS"
+          ],
+          "value_types": [
+            "str"
+          ]
+        },
+        "ZZSCOUT": {
+          "dims": [
+            1
+          ],
+          "default_type": "str",
+          "values": [
+            "KEEP_DEST"
+          ],
+          "value_types": [
+            "str"
+          ]
+        },
+        "ZZSCN": {
+          "dims": [
+            1
+          ],
+          "default_type": "int",
+          "values": [
+            3
+          ],
+          "value_types": [
+            "int"
+          ]
+        },
+        "ZZSCORD": {
+          "dims": [
+            1
+          ],
+          "default_type": "int",
+          "values": [
+            234
+          ],
+          "value_types": [
+            "int"
+          ]
+        },
+        "ZZSCARR": {
+          "dims": [
+            4
+          ],
+          "default_type": "str",
+          "values": [
+            "A",
+            "",
+            "B",
+            ""
+          ],
+          "value_types": [
+            "str",
+            "str",
+            "str",
+            "str"
+          ]
+        },
+        "ZZSCIO": {
+          "dims": [
+            1
+          ],
+          "default_type": "int",
+          "values": [
+            0
+          ],
+          "value_types": [
+            "int"
+          ]
+        }
+      },
+      "independent_auxiliary_diagnostic": {
+        "code": "E_INDEX",
+        "message": "STRJOIN range",
+        "diagnostic_message": "STRJOIN range",
+        "internal_message": "STRJOIN range",
+        "file": "ERB/MAIN.ERB",
+        "line": 19,
+        "stack": [
+          {
+            "function": "SYSTEM_TITLE",
+            "file": "ERB/MAIN.ERB",
+            "line": 19
+          }
+        ]
+      },
+      "auxiliary_execution_count": 1,
+      "primary_observations": [
+        {
+          "mode": "primary-native-01",
+          "raw_sha256": "d1807c275e9b39c33258d8d1571bf3bbed45135fd7759f09f4f41d0ef6443fc1",
+          "trace": [
+            [
+              "2",
+              1,
+              2
+            ],
+            [
+              "3",
+              2,
+              23
+            ],
+            [
+              "4",
+              3,
+              234
+            ]
+          ],
+          "actual_AFTER": false,
+          "primary_after_fatal_storage": "UNOBSERVED"
+        },
+        {
+          "mode": "primary-native-02",
+          "raw_sha256": "d1807c275e9b39c33258d8d1571bf3bbed45135fd7759f09f4f41d0ef6443fc1",
+          "trace": [
+            [
+              "2",
+              1,
+              2
+            ],
+            [
+              "3",
+              2,
+              23
+            ],
+            [
+              "4",
+              3,
+              234
+            ]
+          ],
+          "actual_AFTER": false,
+          "primary_after_fatal_storage": "UNOBSERVED"
+        },
+        {
+          "mode": "primary-public-01",
+          "raw_sha256": "c23e6dd627f0cec48cc458018bda9bb348ee1574a0ddd7807d43f1e37d602c38",
+          "trace": [
+            [
+              "2",
+              1,
+              2
+            ],
+            [
+              "3",
+              2,
+              23
+            ],
+            [
+              "4",
+              3,
+              234
+            ]
+          ],
+          "actual_AFTER": false,
+          "primary_after_fatal_storage": "UNOBSERVED"
+        }
+      ],
+      "native_primary_diagnostic": {
+        "code": "E_INDEX",
+        "line": 19,
+        "message": "エラー内容：STRJOIN命令の第2引数(-1)は配列ZZSCARRの範囲外です",
+        "encoding": "utf-16-with-bom",
+        "native_log_sha256": "d1807c275e9b39c33258d8d1571bf3bbed45135fd7759f09f4f41d0ef6443fc1"
+      },
+      "official_case_id": "STRING_COLOR_DEST_20261116_JOIN_NEGSTART",
+      "official_catalog_pointer": "/main_scenarios/1027",
+      "live_pyz_diagnostic": {
+        "code": "E_INDEX",
+        "file": "ERB/MAIN.ERB",
+        "line": 19,
+        "message": "STRJOIN命令の第2引数(-1)は配列ZZSCARRの範囲外です"
+      },
+      "case_id": "STRING_COLOR_DEST_20261116_JOIN_NEGSTART"
+    },
+    {
+      "name": "JOIN_START5",
+      "role": "STRJOIN",
+      "fixture_hashes": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/MAIN.ERB": "41229902f45ca792a77d80da99d92b5fc948605df36403864c2d98b046a8c416",
+        "ERB/STATE.ERH": "61069820867b7ad82f13004a23d2d0420754ae4f81af5d530371102c8df559cc"
+      },
+      "native_primary": [
+        {
+          "mode": "primary-native-01",
+          "raw_sha256": "0bda6edb7f222f7bc0263d02c357a88c121dba918f481bc1848a131d1f63f108",
+          "markers": [
+            "BEGIN JOIN_START5",
+            "BEFORE JOIN_START5 R0=761116 R1=861116 RS=[KEEP_RS] D=[KEEP_DEST] C=0 O=0",
+            "TRACE ARG=2 C=1 O=2",
+            "TRACE ARG=3 C=2 O=23",
+            "TRACE ARG=4 C=3 O=234"
+          ],
+          "raw_file": "native-primary/JOIN_START5/emuera.log"
+        },
+        {
+          "mode": "primary-native-02",
+          "raw_sha256": "0bda6edb7f222f7bc0263d02c357a88c121dba918f481bc1848a131d1f63f108",
+          "markers": [
+            "BEGIN JOIN_START5",
+            "BEFORE JOIN_START5 R0=761116 R1=861116 RS=[KEEP_RS] D=[KEEP_DEST] C=0 O=0",
+            "TRACE ARG=2 C=1 O=2",
+            "TRACE ARG=3 C=2 O=23",
+            "TRACE ARG=4 C=3 O=234"
+          ],
+          "raw_file": "native-primary/JOIN_START5/emuera.log"
+        }
+      ],
+      "native_auxiliary_state": {
+        "RESULT": [
+          761116,
+          861116
+        ],
+        "RESULTS": [
+          "KEEP_RS"
+        ],
+        "ZZSCOUT": [
+          "KEEP_DEST"
+        ],
+        "ZZSCN": [
+          3
+        ],
+        "ZZSCORD": [
+          234
+        ],
+        "ZZSCARR": [
+          "A",
+          "",
+          "B",
+          ""
+        ]
+      },
+      "independent_auxiliary_state": {
+        "RESULT": {
+          "dims": [
+            1000
+          ],
+          "default_type": "int",
+          "values": [
+            761116,
+            861116
+          ],
+          "value_types": [
+            "int",
+            "int"
+          ]
+        },
+        "RESULTS": {
+          "dims": [
+            100
+          ],
+          "default_type": "str",
+          "values": [
+            "KEEP_RS"
+          ],
+          "value_types": [
+            "str"
+          ]
+        },
+        "ZZSCOUT": {
+          "dims": [
+            1
+          ],
+          "default_type": "str",
+          "values": [
+            "KEEP_DEST"
+          ],
+          "value_types": [
+            "str"
+          ]
+        },
+        "ZZSCN": {
+          "dims": [
+            1
+          ],
+          "default_type": "int",
+          "values": [
+            3
+          ],
+          "value_types": [
+            "int"
+          ]
+        },
+        "ZZSCORD": {
+          "dims": [
+            1
+          ],
+          "default_type": "int",
+          "values": [
+            234
+          ],
+          "value_types": [
+            "int"
+          ]
+        },
+        "ZZSCARR": {
+          "dims": [
+            4
+          ],
+          "default_type": "str",
+          "values": [
+            "A",
+            "",
+            "B",
+            ""
+          ],
+          "value_types": [
+            "str",
+            "str",
+            "str",
+            "str"
+          ]
+        },
+        "ZZSCIO": {
+          "dims": [
+            1
+          ],
+          "default_type": "int",
+          "values": [
+            0
+          ],
+          "value_types": [
+            "int"
+          ]
+        }
+      },
+      "independent_auxiliary_diagnostic": {
+        "code": "E_INDEX",
+        "message": "STRJOIN range",
+        "diagnostic_message": "STRJOIN range",
+        "internal_message": "STRJOIN range",
+        "file": "ERB/MAIN.ERB",
+        "line": 19,
+        "stack": [
+          {
+            "function": "SYSTEM_TITLE",
+            "file": "ERB/MAIN.ERB",
+            "line": 19
+          }
+        ]
+      },
+      "auxiliary_execution_count": 1,
+      "primary_observations": [
+        {
+          "mode": "primary-native-01",
+          "raw_sha256": "0bda6edb7f222f7bc0263d02c357a88c121dba918f481bc1848a131d1f63f108",
+          "trace": [
+            [
+              "2",
+              1,
+              2
+            ],
+            [
+              "3",
+              2,
+              23
+            ],
+            [
+              "4",
+              3,
+              234
+            ]
+          ],
+          "actual_AFTER": false,
+          "primary_after_fatal_storage": "UNOBSERVED"
+        },
+        {
+          "mode": "primary-native-02",
+          "raw_sha256": "0bda6edb7f222f7bc0263d02c357a88c121dba918f481bc1848a131d1f63f108",
+          "trace": [
+            [
+              "2",
+              1,
+              2
+            ],
+            [
+              "3",
+              2,
+              23
+            ],
+            [
+              "4",
+              3,
+              234
+            ]
+          ],
+          "actual_AFTER": false,
+          "primary_after_fatal_storage": "UNOBSERVED"
+        },
+        {
+          "mode": "primary-public-01",
+          "raw_sha256": "0fd1e1f99fa6fef50d872fdbb92b1624a89bf02eb2d581f34b3a3c33ef81899e",
+          "trace": [
+            [
+              "2",
+              1,
+              2
+            ],
+            [
+              "3",
+              2,
+              23
+            ],
+            [
+              "4",
+              3,
+              234
+            ]
+          ],
+          "actual_AFTER": false,
+          "primary_after_fatal_storage": "UNOBSERVED"
+        }
+      ],
+      "native_primary_diagnostic": {
+        "code": "E_INDEX",
+        "line": 19,
+        "message": "エラー内容：STRJOIN命令の第2引数(5)は配列ZZSCARRの範囲外です",
+        "encoding": "utf-16-with-bom",
+        "native_log_sha256": "0bda6edb7f222f7bc0263d02c357a88c121dba918f481bc1848a131d1f63f108"
+      },
+      "official_case_id": "STRING_COLOR_DEST_20261116_JOIN_START5",
+      "official_catalog_pointer": "/main_scenarios/1028",
+      "live_pyz_diagnostic": {
+        "code": "E_INDEX",
+        "file": "ERB/MAIN.ERB",
+        "line": 19,
+        "message": "STRJOIN命令の第2引数(5)は配列ZZSCARRの範囲外です"
+      },
+      "case_id": "STRING_COLOR_DEST_20261116_JOIN_START5"
+    },
+    {
+      "name": "JOIN_END5",
+      "role": "STRJOIN",
+      "fixture_hashes": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/MAIN.ERB": "16a6397165fe8b9de3063e31b1d04298a566587c639658b54208b6fbcfc6b4a6",
+        "ERB/STATE.ERH": "61069820867b7ad82f13004a23d2d0420754ae4f81af5d530371102c8df559cc"
+      },
+      "native_primary": [
+        {
+          "mode": "primary-native-01",
+          "raw_sha256": "1fde5d91c1bda63d4c1137ce7c335c30ddacd424b956d5a754566f00c59265ea",
+          "markers": [
+            "BEGIN JOIN_END5",
+            "BEFORE JOIN_END5 R0=761116 R1=861116 RS=[KEEP_RS] D=[KEEP_DEST] C=0 O=0",
+            "TRACE ARG=2 C=1 O=2",
+            "TRACE ARG=3 C=2 O=23",
+            "TRACE ARG=4 C=3 O=234"
+          ],
+          "raw_file": "native-primary/JOIN_END5/emuera.log"
+        },
+        {
+          "mode": "primary-native-02",
+          "raw_sha256": "1fde5d91c1bda63d4c1137ce7c335c30ddacd424b956d5a754566f00c59265ea",
+          "markers": [
+            "BEGIN JOIN_END5",
+            "BEFORE JOIN_END5 R0=761116 R1=861116 RS=[KEEP_RS] D=[KEEP_DEST] C=0 O=0",
+            "TRACE ARG=2 C=1 O=2",
+            "TRACE ARG=3 C=2 O=23",
+            "TRACE ARG=4 C=3 O=234"
+          ],
+          "raw_file": "native-primary/JOIN_END5/emuera.log"
+        }
+      ],
+      "native_auxiliary_state": {
+        "RESULT": [
+          761116,
+          861116
+        ],
+        "RESULTS": [
+          "KEEP_RS"
+        ],
+        "ZZSCOUT": [
+          "KEEP_DEST"
+        ],
+        "ZZSCN": [
+          3
+        ],
+        "ZZSCORD": [
+          234
+        ],
+        "ZZSCARR": [
+          "A",
+          "",
+          "B",
+          ""
+        ]
+      },
+      "independent_auxiliary_state": {
+        "RESULT": {
+          "dims": [
+            1000
+          ],
+          "default_type": "int",
+          "values": [
+            761116,
+            861116
+          ],
+          "value_types": [
+            "int",
+            "int"
+          ]
+        },
+        "RESULTS": {
+          "dims": [
+            100
+          ],
+          "default_type": "str",
+          "values": [
+            "KEEP_RS"
+          ],
+          "value_types": [
+            "str"
+          ]
+        },
+        "ZZSCOUT": {
+          "dims": [
+            1
+          ],
+          "default_type": "str",
+          "values": [
+            "KEEP_DEST"
+          ],
+          "value_types": [
+            "str"
+          ]
+        },
+        "ZZSCN": {
+          "dims": [
+            1
+          ],
+          "default_type": "int",
+          "values": [
+            3
+          ],
+          "value_types": [
+            "int"
+          ]
+        },
+        "ZZSCORD": {
+          "dims": [
+            1
+          ],
+          "default_type": "int",
+          "values": [
+            234
+          ],
+          "value_types": [
+            "int"
+          ]
+        },
+        "ZZSCARR": {
+          "dims": [
+            4
+          ],
+          "default_type": "str",
+          "values": [
+            "A",
+            "",
+            "B",
+            ""
+          ],
+          "value_types": [
+            "str",
+            "str",
+            "str",
+            "str"
+          ]
+        },
+        "ZZSCIO": {
+          "dims": [
+            1
+          ],
+          "default_type": "int",
+          "values": [
+            0
+          ],
+          "value_types": [
+            "int"
+          ]
+        }
+      },
+      "independent_auxiliary_diagnostic": {
+        "code": "E_INDEX",
+        "message": "STRJOIN range",
+        "diagnostic_message": "STRJOIN range",
+        "internal_message": "STRJOIN range",
+        "file": "ERB/MAIN.ERB",
+        "line": 19,
+        "stack": [
+          {
+            "function": "SYSTEM_TITLE",
+            "file": "ERB/MAIN.ERB",
+            "line": 19
+          }
+        ]
+      },
+      "auxiliary_execution_count": 1,
+      "primary_observations": [
+        {
+          "mode": "primary-native-01",
+          "raw_sha256": "1fde5d91c1bda63d4c1137ce7c335c30ddacd424b956d5a754566f00c59265ea",
+          "trace": [
+            [
+              "2",
+              1,
+              2
+            ],
+            [
+              "3",
+              2,
+              23
+            ],
+            [
+              "4",
+              3,
+              234
+            ]
+          ],
+          "actual_AFTER": false,
+          "primary_after_fatal_storage": "UNOBSERVED"
+        },
+        {
+          "mode": "primary-native-02",
+          "raw_sha256": "1fde5d91c1bda63d4c1137ce7c335c30ddacd424b956d5a754566f00c59265ea",
+          "trace": [
+            [
+              "2",
+              1,
+              2
+            ],
+            [
+              "3",
+              2,
+              23
+            ],
+            [
+              "4",
+              3,
+              234
+            ]
+          ],
+          "actual_AFTER": false,
+          "primary_after_fatal_storage": "UNOBSERVED"
+        },
+        {
+          "mode": "primary-public-01",
+          "raw_sha256": "2a16531653b47b8bce01605dfb17a7923de1b708f8269a5493f382c3b428fe32",
+          "trace": [
+            [
+              "2",
+              1,
+              2
+            ],
+            [
+              "3",
+              2,
+              23
+            ],
+            [
+              "4",
+              3,
+              234
+            ]
+          ],
+          "actual_AFTER": false,
+          "primary_after_fatal_storage": "UNOBSERVED"
+        }
+      ],
+      "native_primary_diagnostic": {
+        "code": "E_INDEX",
+        "line": 19,
+        "message": "エラー内容：STRJOIN命令の第3引数(5)は配列ZZSCARRの範囲外です",
+        "encoding": "utf-16-with-bom",
+        "native_log_sha256": "1fde5d91c1bda63d4c1137ce7c335c30ddacd424b956d5a754566f00c59265ea"
+      },
+      "official_case_id": "STRING_COLOR_DEST_20261116_JOIN_END5",
+      "official_catalog_pointer": "/main_scenarios/1029",
+      "live_pyz_diagnostic": {
+        "code": "E_INDEX",
+        "file": "ERB/MAIN.ERB",
+        "line": 19,
+        "message": "STRJOIN命令の第3引数(5)は配列ZZSCARRの範囲外です"
+      },
+      "case_id": "STRING_COLOR_DEST_20261116_JOIN_END5"
+    },
+    {
+      "name": "RGB_NEGFIRST_LATEFAULT",
+      "role": "COLOR_FROMRGB",
+      "fixture_hashes": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/MAIN.ERB": "6b2be8949c9d558d394589dffeeec9e02d6f946240b942581c8cfd580549f1fa",
+        "ERB/STATE.ERH": "61069820867b7ad82f13004a23d2d0420754ae4f81af5d530371102c8df559cc"
+      },
+      "native_primary": [
+        {
+          "mode": "primary-native-01",
+          "raw_sha256": "aedc2cc84d9e4a597e2e7da6a8f5f39a5defd283c04681273f7ee333ab4fb7c9",
+          "markers": [
+            "BEGIN RGB_NEGFIRST_LATEFAULT",
+            "BEFORE RGB_NEGFIRST_LATEFAULT R0=761116 R1=861116 RS=[KEEP_RS] D=[KEEP_DEST] C=0 O=0",
+            "TRACE ARG=1 C=1 O=1"
+          ],
+          "raw_file": "native-primary/RGB_NEGFIRST_LATEFAULT/emuera.log"
+        },
+        {
+          "mode": "primary-native-02",
+          "raw_sha256": "aedc2cc84d9e4a597e2e7da6a8f5f39a5defd283c04681273f7ee333ab4fb7c9",
+          "markers": [
+            "BEGIN RGB_NEGFIRST_LATEFAULT",
+            "BEFORE RGB_NEGFIRST_LATEFAULT R0=761116 R1=861116 RS=[KEEP_RS] D=[KEEP_DEST] C=0 O=0",
+            "TRACE ARG=1 C=1 O=1"
+          ],
+          "raw_file": "native-primary/RGB_NEGFIRST_LATEFAULT/emuera.log"
+        }
+      ],
+      "native_auxiliary_state": {
+        "RESULT": [
+          761116,
+          861116
+        ],
+        "RESULTS": [
+          "KEEP_RS"
+        ],
+        "ZZSCOUT": [
+          "KEEP_DEST"
+        ],
+        "ZZSCN": [
+          1
+        ],
+        "ZZSCORD": [
+          1
+        ],
+        "ZZSCARR": [
+          "A",
+          "",
+          "B",
+          ""
+        ]
+      },
+      "independent_auxiliary_state": {
+        "RESULT": {
+          "dims": [
+            1000
+          ],
+          "default_type": "int",
+          "values": [
+            761116,
+            861116
+          ],
+          "value_types": [
+            "int",
+            "int"
+          ]
+        },
+        "RESULTS": {
+          "dims": [
+            100
+          ],
+          "default_type": "str",
+          "values": [
+            "KEEP_RS"
+          ],
+          "value_types": [
+            "str"
+          ]
+        },
+        "ZZSCOUT": {
+          "dims": [
+            1
+          ],
+          "default_type": "str",
+          "values": [
+            "KEEP_DEST"
+          ],
+          "value_types": [
+            "str"
+          ]
+        },
+        "ZZSCN": {
+          "dims": [
+            1
+          ],
+          "default_type": "int",
+          "values": [
+            2
+          ],
+          "value_types": [
+            "int"
+          ]
+        },
+        "ZZSCORD": {
+          "dims": [
+            1
+          ],
+          "default_type": "int",
+          "values": [
+            12
+          ],
+          "value_types": [
+            "int"
+          ]
+        },
+        "ZZSCARR": {
+          "dims": [
+            4
+          ],
+          "default_type": "str",
+          "values": [
+            "A",
+            "",
+            "B",
+            ""
+          ],
+          "value_types": [
+            "str",
+            "str",
+            "str",
+            "str"
+          ]
+        },
+        "ZZSCIO": {
+          "dims": [
+            1
+          ],
+          "default_type": "int",
+          "values": [
+            0
+          ],
+          "value_types": [
+            "int"
+          ]
+        }
+      },
+      "independent_auxiliary_diagnostic": {
+        "code": "E_ARITH",
+        "message": "Division by zero",
+        "diagnostic_message": "0による除算が行なわれました",
+        "internal_message": "Division by zero",
+        "file": "ERB/MAIN.ERB",
+        "line": 54,
+        "stack": [
+          {
+            "function": "SYSTEM_TITLE",
+            "file": "ERB/MAIN.ERB",
+            "line": 19
+          },
+          {
+            "function": "ZZSCFAULT",
+            "file": "ERB/MAIN.ERB",
+            "line": 54
+          }
+        ]
+      },
+      "auxiliary_execution_count": 1,
+      "primary_observations": [
+        {
+          "mode": "primary-native-01",
+          "raw_sha256": "aedc2cc84d9e4a597e2e7da6a8f5f39a5defd283c04681273f7ee333ab4fb7c9",
+          "trace": [
+            [
+              "1",
+              1,
+              1
+            ]
+          ],
+          "actual_AFTER": false,
+          "primary_after_fatal_storage": "UNOBSERVED"
+        },
+        {
+          "mode": "primary-native-02",
+          "raw_sha256": "aedc2cc84d9e4a597e2e7da6a8f5f39a5defd283c04681273f7ee333ab4fb7c9",
+          "trace": [
+            [
+              "1",
+              1,
+              1
+            ]
+          ],
+          "actual_AFTER": false,
+          "primary_after_fatal_storage": "UNOBSERVED"
+        },
+        {
+          "mode": "primary-public-01",
+          "raw_sha256": "5967d00cd8d9bc6ab0967c6acee96378242c566ef628e277602e478e6202a017",
+          "trace": [
+            [
+              "1",
+              1,
+              1
+            ],
+            [
+              "FAULT",
+              2,
+              12
+            ]
+          ],
+          "actual_AFTER": false,
+          "primary_after_fatal_storage": "UNOBSERVED"
+        }
+      ],
+      "native_primary_diagnostic": {
+        "code": "E_ARGUMENT",
+        "line": 19,
+        "message": "エラー内容：第１引数が0から255の範囲外です",
+        "encoding": "utf-16-with-bom",
+        "native_log_sha256": "aedc2cc84d9e4a597e2e7da6a8f5f39a5defd283c04681273f7ee333ab4fb7c9"
+      },
+      "official_case_id": "STRING_COLOR_DEST_20261116_RGB_NEGFIRST_LATEFAULT",
+      "official_catalog_pointer": "/main_scenarios/1030",
+      "live_pyz_diagnostic": {
+        "code": "E_ARGUMENT",
+        "file": "ERB/MAIN.ERB",
+        "line": 19,
+        "message": "第１引数が0から255の範囲外です"
+      },
+      "case_id": "STRING_COLOR_DEST_20261116_RGB_NEGFIRST_LATEFAULT"
+    },
+    {
+      "name": "LINE_EMPTY_DYNAMIC",
+      "role": "GETLINESTR",
+      "fixture_hashes": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/MAIN.ERB": "095124f54d522b8c8b7c8c544c6b061ab7a0ee217c15187e3221648b30f30532",
+        "ERB/STATE.ERH": "61069820867b7ad82f13004a23d2d0420754ae4f81af5d530371102c8df559cc"
+      },
+      "native_primary": [
+        {
+          "mode": "primary-native-01",
+          "raw_sha256": "922b0acd452afe5c03b2e42b77fdb3df058ac2882094937854d33e1d051141cf",
+          "markers": [
+            "BEGIN LINE_EMPTY_DYNAMIC",
+            "BEFORE LINE_EMPTY_DYNAMIC R0=761116 R1=861116 RS=[KEEP_RS] D=[KEEP_DEST] C=0 O=0",
+            "TRACE ARG=EMPTY C=1 O=1"
+          ],
+          "raw_file": "native-primary/LINE_EMPTY_DYNAMIC/emuera.log"
+        },
+        {
+          "mode": "primary-native-02",
+          "raw_sha256": "922b0acd452afe5c03b2e42b77fdb3df058ac2882094937854d33e1d051141cf",
+          "markers": [
+            "BEGIN LINE_EMPTY_DYNAMIC",
+            "BEFORE LINE_EMPTY_DYNAMIC R0=761116 R1=861116 RS=[KEEP_RS] D=[KEEP_DEST] C=0 O=0",
+            "TRACE ARG=EMPTY C=1 O=1"
+          ],
+          "raw_file": "native-primary/LINE_EMPTY_DYNAMIC/emuera.log"
+        }
+      ],
+      "native_auxiliary_state": {
+        "RESULT": [
+          761116,
+          861116
+        ],
+        "RESULTS": [
+          "KEEP_RS"
+        ],
+        "ZZSCOUT": [
+          "KEEP_DEST"
+        ],
+        "ZZSCN": [
+          1
+        ],
+        "ZZSCORD": [
+          1
+        ],
+        "ZZSCARR": [
+          "A",
+          "",
+          "B",
+          ""
+        ]
+      },
+      "independent_auxiliary_state": {
+        "RESULT": {
+          "dims": [
+            1000
+          ],
+          "default_type": "int",
+          "values": [
+            761116,
+            861116
+          ],
+          "value_types": [
+            "int",
+            "int"
+          ]
+        },
+        "RESULTS": {
+          "dims": [
+            100
+          ],
+          "default_type": "str",
+          "values": [
+            "KEEP_RS"
+          ],
+          "value_types": [
+            "str"
+          ]
+        },
+        "ZZSCOUT": {
+          "dims": [
+            1
+          ],
+          "default_type": "str",
+          "values": [
+            "KEEP_DEST"
+          ],
+          "value_types": [
+            "str"
+          ]
+        },
+        "ZZSCN": {
+          "dims": [
+            1
+          ],
+          "default_type": "int",
+          "values": [
+            1
+          ],
+          "value_types": [
+            "int"
+          ]
+        },
+        "ZZSCORD": {
+          "dims": [
+            1
+          ],
+          "default_type": "int",
+          "values": [
+            1
+          ],
+          "value_types": [
+            "int"
+          ]
+        },
+        "ZZSCARR": {
+          "dims": [
+            4
+          ],
+          "default_type": "str",
+          "values": [
+            "A",
+            "",
+            "B",
+            ""
+          ],
+          "value_types": [
+            "str",
+            "str",
+            "str",
+            "str"
+          ]
+        },
+        "ZZSCIO": {
+          "dims": [
+            1
+          ],
+          "default_type": "int",
+          "values": [
+            0
+          ],
+          "value_types": [
+            "int"
+          ]
+        }
+      },
+      "independent_auxiliary_diagnostic": {
+        "code": "E_ARGUMENT",
+        "message": "GETLINESTR関数の引数が空文字列です",
+        "diagnostic_message": "GETLINESTR関数の引数が空文字列です",
+        "internal_message": "GETLINESTR関数の引数が空文字列です",
+        "file": "ERB/MAIN.ERB",
+        "line": 19,
+        "stack": [
+          {
+            "function": "SYSTEM_TITLE",
+            "file": "ERB/MAIN.ERB",
+            "line": 19
+          }
+        ]
+      },
+      "auxiliary_execution_count": 1,
+      "primary_observations": [
+        {
+          "mode": "primary-native-01",
+          "raw_sha256": "922b0acd452afe5c03b2e42b77fdb3df058ac2882094937854d33e1d051141cf",
+          "trace": [
+            [
+              "EMPTY",
+              1,
+              1
+            ]
+          ],
+          "actual_AFTER": false,
+          "primary_after_fatal_storage": "UNOBSERVED"
+        },
+        {
+          "mode": "primary-native-02",
+          "raw_sha256": "922b0acd452afe5c03b2e42b77fdb3df058ac2882094937854d33e1d051141cf",
+          "trace": [
+            [
+              "EMPTY",
+              1,
+              1
+            ]
+          ],
+          "actual_AFTER": false,
+          "primary_after_fatal_storage": "UNOBSERVED"
+        },
+        {
+          "mode": "primary-public-01",
+          "raw_sha256": "19c6ff6ceb932d54aa03b972e63c5cd1ca5a7029d5a14806f72401fcc3e12ad5",
+          "trace": [
+            [
+              "EMPTY",
+              1,
+              1
+            ]
+          ],
+          "actual_AFTER": false,
+          "primary_after_fatal_storage": "UNOBSERVED"
+        }
+      ],
+      "native_primary_diagnostic": {
+        "code": "E_ARGUMENT",
+        "line": 19,
+        "message": "エラー内容：GETLINESTR関数の引数が空文字列です",
+        "encoding": "utf-16-with-bom",
+        "native_log_sha256": "922b0acd452afe5c03b2e42b77fdb3df058ac2882094937854d33e1d051141cf"
+      },
+      "official_case_id": "STRING_COLOR_DEST_20261116_LINE_EMPTY_DYNAMIC",
+      "official_catalog_pointer": "/main_scenarios/1031",
+      "live_pyz_diagnostic": {
+        "code": "E_ARGUMENT",
+        "file": "ERB/MAIN.ERB",
+        "line": 19,
+        "message": "GETLINESTR関数の引数が空文字列です"
+      },
+      "case_id": "STRING_COLOR_DEST_20261116_LINE_EMPTY_DYNAMIC"
+    }
+  ],
+  "fixture_files": {
+    "JOIN_END5/csv/.keep": "5a988c3be38ad6c5e58f998b0f51f332879ee8a68e15d0be07159c86cbabd1c1",
+    "JOIN_END5/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "JOIN_END5/ERB/MAIN.ERB": "16a6397165fe8b9de3063e31b1d04298a566587c639658b54208b6fbcfc6b4a6",
+    "JOIN_END5/ERB/STATE.ERH": "61069820867b7ad82f13004a23d2d0420754ae4f81af5d530371102c8df559cc",
+    "JOIN_NEGCOUNT/csv/.keep": "5a988c3be38ad6c5e58f998b0f51f332879ee8a68e15d0be07159c86cbabd1c1",
+    "JOIN_NEGCOUNT/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "JOIN_NEGCOUNT/ERB/MAIN.ERB": "ed28d2e6245e45d4b9ba3406862df0d432c489a2af8b6ca99de85ffd9811f7f8",
+    "JOIN_NEGCOUNT/ERB/STATE.ERH": "61069820867b7ad82f13004a23d2d0420754ae4f81af5d530371102c8df559cc",
+    "JOIN_NEGSTART/csv/.keep": "5a988c3be38ad6c5e58f998b0f51f332879ee8a68e15d0be07159c86cbabd1c1",
+    "JOIN_NEGSTART/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "JOIN_NEGSTART/ERB/MAIN.ERB": "92a444e23efa1c8622b211eefa72b2005f5af07c132a07c6b17f4d2416668767",
+    "JOIN_NEGSTART/ERB/STATE.ERH": "61069820867b7ad82f13004a23d2d0420754ae4f81af5d530371102c8df559cc",
+    "JOIN_START5/csv/.keep": "5a988c3be38ad6c5e58f998b0f51f332879ee8a68e15d0be07159c86cbabd1c1",
+    "JOIN_START5/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "JOIN_START5/ERB/MAIN.ERB": "41229902f45ca792a77d80da99d92b5fc948605df36403864c2d98b046a8c416",
+    "JOIN_START5/ERB/STATE.ERH": "61069820867b7ad82f13004a23d2d0420754ae4f81af5d530371102c8df559cc",
+    "LINE_EMPTY_DYNAMIC/csv/.keep": "5a988c3be38ad6c5e58f998b0f51f332879ee8a68e15d0be07159c86cbabd1c1",
+    "LINE_EMPTY_DYNAMIC/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "LINE_EMPTY_DYNAMIC/ERB/MAIN.ERB": "095124f54d522b8c8b7c8c544c6b061ab7a0ee217c15187e3221648b30f30532",
+    "LINE_EMPTY_DYNAMIC/ERB/STATE.ERH": "61069820867b7ad82f13004a23d2d0420754ae4f81af5d530371102c8df559cc",
+    "native-primary/JOIN_END5/emuera.log": "1fde5d91c1bda63d4c1137ce7c335c30ddacd424b956d5a754566f00c59265ea",
+    "native-primary/JOIN_NEGCOUNT/emuera.log": "28f4d551c140edd56ba9625da0160104264730cc4230a0a875bd4793bc8c3a8c",
+    "native-primary/JOIN_NEGSTART/emuera.log": "d1807c275e9b39c33258d8d1571bf3bbed45135fd7759f09f4f41d0ef6443fc1",
+    "native-primary/JOIN_START5/emuera.log": "0bda6edb7f222f7bc0263d02c357a88c121dba918f481bc1848a131d1f63f108",
+    "native-primary/LINE_EMPTY_DYNAMIC/emuera.log": "922b0acd452afe5c03b2e42b77fdb3df058ac2882094937854d33e1d051141cf",
+    "native-primary/RGB_NEGFIRST_LATEFAULT/emuera.log": "aedc2cc84d9e4a597e2e7da6a8f5f39a5defd283c04681273f7ee333ab4fb7c9",
+    "README.md": "5764e1013c81f4b8b53bab8e2b85daf6e6c2489453ba5d4f63a51d55b095640c",
+    "RGB_NEGFIRST_LATEFAULT/csv/.keep": "5a988c3be38ad6c5e58f998b0f51f332879ee8a68e15d0be07159c86cbabd1c1",
+    "RGB_NEGFIRST_LATEFAULT/emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "RGB_NEGFIRST_LATEFAULT/ERB/MAIN.ERB": "6b2be8949c9d558d394589dffeeec9e02d6f946240b942581c8cfd580549f1fa",
+    "RGB_NEGFIRST_LATEFAULT/ERB/STATE.ERH": "61069820867b7ad82f13004a23d2d0420754ae4f81af5d530371102c8df559cc"
+  }
+}

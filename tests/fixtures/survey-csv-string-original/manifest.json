@@ -1,0 +1,445 @@
+{
+  "survey_provenance": {
+    "zip_sha256": "b8b96f057a9d4505d3997640dc95d3e0d4de8cc32300443c658d041e55ff5366",
+    "indexes": {
+      "evidence/csv-string-historical/index.json": "0a5247ace4a443f851835bba0ee119c867b830619e7f03785d8a8e561acbbb37",
+      "evidence/csv-string-process-historical/index.json": "6859ec0624b1e6901ee822c0b0ffa0f04c41d082aabc08dd83d739d2f017065a"
+    }
+  },
+  "cases": {
+    "CSVSTR_CURRENT_CSVCALLNAME_CMD_OFF_FAULT_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "4342333a6aa0d1402b8a9a7228033e654a736e877202b2912bc772da5ce6a1e7",
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "81858b72f4a839fc052242633abf7053e3a71b55e28193259e15e0f6dbdde9c4",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVCALLNAME_CMD_OFF_FAULT_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVCALLNAME_CMD_OFF_FAULT_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVCALLNAME_CMD_OFF_FAULT_20261115",
+      "stop_line": 27,
+      "py_diagnostic_code": "E_ARITH"
+    },
+    "CSVSTR_CURRENT_CSVCALLNAME_CMD_OFF_GUARD_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "785d669b46fb8eb8af4c7809e29dc71843534ad69b5c90ed5d3ffb129691396b",
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "67367e1872da886328b44ac822da4002e7d5fe23367553a26b43b3b14b8354e1",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVCALLNAME_CMD_OFF_GUARD_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVCALLNAME_CMD_OFF_GUARD_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVCALLNAME_CMD_OFF_GUARD_20261115",
+      "stop_line": 11,
+      "py_diagnostic_code": "E_ARGUMENT"
+    },
+    "CSVSTR_CURRENT_CSVCALLNAME_CMD_ON_FAULT_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "4342333a6aa0d1402b8a9a7228033e654a736e877202b2912bc772da5ce6a1e7",
+        "csv/CHARA10S0.CSV": "ef95aa857828937ac035632145d85b8c686ecf3176b8e5ca633c31c9c0958f9a",
+        "csv/CHARA10S1.CSV": "8e916fdf52be226283d0e64f2b0fcaa105d31f8f08d8f1062bdc4990c42e098a",
+        "csv/CHARA20S0.CSV": "3b0d8eed33925e3f8beab7a4a96e984baa7f4d660c90c7963855a740d6889582",
+        "csv/CHARA30S1.CSV": "a7adb5dc2832f010352f5f37ec55a40c5b70a53e9b92ecfa8a85e20da1245f69",
+        "emuera.config": "6be6ce0c0b05d3b7b0b5de7968977013ded76d0d82f59f77c83ce48061c9ad24"
+      },
+      "native_log_sha256": "81858b72f4a839fc052242633abf7053e3a71b55e28193259e15e0f6dbdde9c4",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVCALLNAME_CMD_ON_FAULT_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVCALLNAME_CMD_ON_FAULT_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVCALLNAME_CMD_ON_FAULT_20261115",
+      "stop_line": 27,
+      "py_diagnostic_code": "E_ARITH"
+    },
+    "CSVSTR_CURRENT_CSVCALLNAME_EXPR_OFF_FAULT_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "c010aedde31b8d0fe4426819e1f3731b58bc5ec8d4b58d53cf35575c982ebaed",
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "99447d2f4ee332e9cfd4143c4a51013cdb82d3627d1ec16464a69333ec346751",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVCALLNAME_EXPR_OFF_FAULT_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVCALLNAME_EXPR_OFF_FAULT_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVCALLNAME_EXPR_OFF_FAULT_20261115",
+      "stop_line": 26,
+      "py_diagnostic_code": "E_ARITH"
+    },
+    "CSVSTR_CURRENT_CSVCALLNAME_EXPR_OFF_GUARD_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "cec68dda389f7e7c2c7257b8862da845e90ac4dac8c95cd9c28ca9bd47ed9600",
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "1866253215e92c3066379c36b775221c779d0863ea75a113390421674bb594c1",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVCALLNAME_EXPR_OFF_GUARD_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVCALLNAME_EXPR_OFF_GUARD_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVCALLNAME_EXPR_OFF_GUARD_20261115",
+      "stop_line": 11,
+      "py_diagnostic_code": "E_ARGUMENT"
+    },
+    "CSVSTR_CURRENT_CSVCALLNAME_EXPR_ON_FAULT_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "c010aedde31b8d0fe4426819e1f3731b58bc5ec8d4b58d53cf35575c982ebaed",
+        "csv/CHARA10S0.CSV": "ef95aa857828937ac035632145d85b8c686ecf3176b8e5ca633c31c9c0958f9a",
+        "csv/CHARA10S1.CSV": "8e916fdf52be226283d0e64f2b0fcaa105d31f8f08d8f1062bdc4990c42e098a",
+        "csv/CHARA20S0.CSV": "3b0d8eed33925e3f8beab7a4a96e984baa7f4d660c90c7963855a740d6889582",
+        "csv/CHARA30S1.CSV": "a7adb5dc2832f010352f5f37ec55a40c5b70a53e9b92ecfa8a85e20da1245f69",
+        "emuera.config": "6be6ce0c0b05d3b7b0b5de7968977013ded76d0d82f59f77c83ce48061c9ad24"
+      },
+      "native_log_sha256": "99447d2f4ee332e9cfd4143c4a51013cdb82d3627d1ec16464a69333ec346751",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVCALLNAME_EXPR_ON_FAULT_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVCALLNAME_EXPR_ON_FAULT_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVCALLNAME_EXPR_ON_FAULT_20261115",
+      "stop_line": 26,
+      "py_diagnostic_code": "E_ARITH"
+    },
+    "CSVSTR_CURRENT_CSVMASTERNAME_CMD_OFF_FAULT_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "ed318f007910a4a0e4ed658cb26e0f2df9a7681810a319ac1e94717186f3a181",
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "81858b72f4a839fc052242633abf7053e3a71b55e28193259e15e0f6dbdde9c4",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVMASTERNAME_CMD_OFF_FAULT_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVMASTERNAME_CMD_OFF_FAULT_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVMASTERNAME_CMD_OFF_FAULT_20261115",
+      "stop_line": 27,
+      "py_diagnostic_code": "E_ARITH"
+    },
+    "CSVSTR_CURRENT_CSVMASTERNAME_CMD_OFF_GUARD_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "137de5ddbbd6e3eb525306070ab51cb74fa40775d1c0ed5b333fcd27aecfd706",
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "08c7e26584f1e19a402599dd953869e5645784777c5722eb3878f97de0a55418",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVMASTERNAME_CMD_OFF_GUARD_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVMASTERNAME_CMD_OFF_GUARD_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVMASTERNAME_CMD_OFF_GUARD_20261115",
+      "stop_line": 11,
+      "py_diagnostic_code": "E_ARGUMENT"
+    },
+    "CSVSTR_CURRENT_CSVMASTERNAME_CMD_ON_FAULT_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "ed318f007910a4a0e4ed658cb26e0f2df9a7681810a319ac1e94717186f3a181",
+        "csv/CHARA10S0.CSV": "ef95aa857828937ac035632145d85b8c686ecf3176b8e5ca633c31c9c0958f9a",
+        "csv/CHARA10S1.CSV": "8e916fdf52be226283d0e64f2b0fcaa105d31f8f08d8f1062bdc4990c42e098a",
+        "csv/CHARA20S0.CSV": "3b0d8eed33925e3f8beab7a4a96e984baa7f4d660c90c7963855a740d6889582",
+        "csv/CHARA30S1.CSV": "a7adb5dc2832f010352f5f37ec55a40c5b70a53e9b92ecfa8a85e20da1245f69",
+        "emuera.config": "6be6ce0c0b05d3b7b0b5de7968977013ded76d0d82f59f77c83ce48061c9ad24"
+      },
+      "native_log_sha256": "81858b72f4a839fc052242633abf7053e3a71b55e28193259e15e0f6dbdde9c4",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVMASTERNAME_CMD_ON_FAULT_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVMASTERNAME_CMD_ON_FAULT_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVMASTERNAME_CMD_ON_FAULT_20261115",
+      "stop_line": 27,
+      "py_diagnostic_code": "E_ARITH"
+    },
+    "CSVSTR_CURRENT_CSVMASTERNAME_EXPR_OFF_FAULT_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "45495169f530c460c5662995632af6fc222b6800d70b45c44603c68d2efdbd71",
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "99447d2f4ee332e9cfd4143c4a51013cdb82d3627d1ec16464a69333ec346751",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVMASTERNAME_EXPR_OFF_FAULT_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVMASTERNAME_EXPR_OFF_FAULT_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVMASTERNAME_EXPR_OFF_FAULT_20261115",
+      "stop_line": 26,
+      "py_diagnostic_code": "E_ARITH"
+    },
+    "CSVSTR_CURRENT_CSVMASTERNAME_EXPR_OFF_GUARD_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "cb5f2036eb1dacec6b215da2fa9f712ef81ea7d9931c5fb727c54cb9d0e61ec9",
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "157e319a16cc152a3ab054b58d0030103c508b5044455909ed8bb751f417fa4c",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVMASTERNAME_EXPR_OFF_GUARD_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVMASTERNAME_EXPR_OFF_GUARD_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVMASTERNAME_EXPR_OFF_GUARD_20261115",
+      "stop_line": 11,
+      "py_diagnostic_code": "E_ARGUMENT"
+    },
+    "CSVSTR_CURRENT_CSVMASTERNAME_EXPR_ON_FAULT_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "45495169f530c460c5662995632af6fc222b6800d70b45c44603c68d2efdbd71",
+        "csv/CHARA10S0.CSV": "ef95aa857828937ac035632145d85b8c686ecf3176b8e5ca633c31c9c0958f9a",
+        "csv/CHARA10S1.CSV": "8e916fdf52be226283d0e64f2b0fcaa105d31f8f08d8f1062bdc4990c42e098a",
+        "csv/CHARA20S0.CSV": "3b0d8eed33925e3f8beab7a4a96e984baa7f4d660c90c7963855a740d6889582",
+        "csv/CHARA30S1.CSV": "a7adb5dc2832f010352f5f37ec55a40c5b70a53e9b92ecfa8a85e20da1245f69",
+        "emuera.config": "6be6ce0c0b05d3b7b0b5de7968977013ded76d0d82f59f77c83ce48061c9ad24"
+      },
+      "native_log_sha256": "99447d2f4ee332e9cfd4143c4a51013cdb82d3627d1ec16464a69333ec346751",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVMASTERNAME_EXPR_ON_FAULT_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVMASTERNAME_EXPR_ON_FAULT_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVMASTERNAME_EXPR_ON_FAULT_20261115",
+      "stop_line": 26,
+      "py_diagnostic_code": "E_ARITH"
+    },
+    "CSVSTR_CURRENT_CSVNAME_CMD_OFF_FAULT_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "0ebc94646f34fb4a566ed60d6b50e51f12af700b37f4f780436fd276afadadba",
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "81858b72f4a839fc052242633abf7053e3a71b55e28193259e15e0f6dbdde9c4",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNAME_CMD_OFF_FAULT_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNAME_CMD_OFF_FAULT_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVNAME_CMD_OFF_FAULT_20261115",
+      "stop_line": 27,
+      "py_diagnostic_code": "E_ARITH"
+    },
+    "CSVSTR_CURRENT_CSVNAME_CMD_OFF_GUARD_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "2bea6e98dee14ace09d884cf57123ce119b25c86d3f6c8c8a1f34629c0f2f53b",
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "553f77bd2efa2a8bb0593f746867ed29f163af934339dc0ad1f4469017ff30a1",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNAME_CMD_OFF_GUARD_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNAME_CMD_OFF_GUARD_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVNAME_CMD_OFF_GUARD_20261115",
+      "stop_line": 11,
+      "py_diagnostic_code": "E_ARGUMENT"
+    },
+    "CSVSTR_CURRENT_CSVNAME_CMD_ON_FAULT_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "0ebc94646f34fb4a566ed60d6b50e51f12af700b37f4f780436fd276afadadba",
+        "csv/CHARA10S0.CSV": "ef95aa857828937ac035632145d85b8c686ecf3176b8e5ca633c31c9c0958f9a",
+        "csv/CHARA10S1.CSV": "8e916fdf52be226283d0e64f2b0fcaa105d31f8f08d8f1062bdc4990c42e098a",
+        "csv/CHARA20S0.CSV": "3b0d8eed33925e3f8beab7a4a96e984baa7f4d660c90c7963855a740d6889582",
+        "csv/CHARA30S1.CSV": "a7adb5dc2832f010352f5f37ec55a40c5b70a53e9b92ecfa8a85e20da1245f69",
+        "emuera.config": "6be6ce0c0b05d3b7b0b5de7968977013ded76d0d82f59f77c83ce48061c9ad24"
+      },
+      "native_log_sha256": "81858b72f4a839fc052242633abf7053e3a71b55e28193259e15e0f6dbdde9c4",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNAME_CMD_ON_FAULT_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNAME_CMD_ON_FAULT_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVNAME_CMD_ON_FAULT_20261115",
+      "stop_line": 27,
+      "py_diagnostic_code": "E_ARITH"
+    },
+    "CSVSTR_CURRENT_CSVNAME_EXPR_OFF_FAULT_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "09e3a53a3c6fa6de42fe50887a2e948738374f9ba8f9a4dca31d23adc2c6298e",
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "99447d2f4ee332e9cfd4143c4a51013cdb82d3627d1ec16464a69333ec346751",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNAME_EXPR_OFF_FAULT_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNAME_EXPR_OFF_FAULT_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVNAME_EXPR_OFF_FAULT_20261115",
+      "stop_line": 26,
+      "py_diagnostic_code": "E_ARITH"
+    },
+    "CSVSTR_CURRENT_CSVNAME_EXPR_OFF_GUARD_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "d0848d699cc4ce3ad035ffe9128983280b0d2092d50bd981e450a594b351b7d3",
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "c7ab71406f12ec7c8c0360b82944f664a02b54d57c2bac1c77dbd48f232b8a79",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNAME_EXPR_OFF_GUARD_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNAME_EXPR_OFF_GUARD_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVNAME_EXPR_OFF_GUARD_20261115",
+      "stop_line": 11,
+      "py_diagnostic_code": "E_ARGUMENT"
+    },
+    "CSVSTR_CURRENT_CSVNAME_EXPR_ON_FAULT_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "09e3a53a3c6fa6de42fe50887a2e948738374f9ba8f9a4dca31d23adc2c6298e",
+        "csv/CHARA10S0.CSV": "ef95aa857828937ac035632145d85b8c686ecf3176b8e5ca633c31c9c0958f9a",
+        "csv/CHARA10S1.CSV": "8e916fdf52be226283d0e64f2b0fcaa105d31f8f08d8f1062bdc4990c42e098a",
+        "csv/CHARA20S0.CSV": "3b0d8eed33925e3f8beab7a4a96e984baa7f4d660c90c7963855a740d6889582",
+        "csv/CHARA30S1.CSV": "a7adb5dc2832f010352f5f37ec55a40c5b70a53e9b92ecfa8a85e20da1245f69",
+        "emuera.config": "6be6ce0c0b05d3b7b0b5de7968977013ded76d0d82f59f77c83ce48061c9ad24"
+      },
+      "native_log_sha256": "99447d2f4ee332e9cfd4143c4a51013cdb82d3627d1ec16464a69333ec346751",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNAME_EXPR_ON_FAULT_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNAME_EXPR_ON_FAULT_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVNAME_EXPR_ON_FAULT_20261115",
+      "stop_line": 26,
+      "py_diagnostic_code": "E_ARITH"
+    },
+    "CSVSTR_CURRENT_CSVNICKNAME_CMD_OFF_FAULT_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "8353f1dbc7e9aa3fbe388f4c515f871042f0fabe9a362fdecfdd623a80b810aa",
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "81858b72f4a839fc052242633abf7053e3a71b55e28193259e15e0f6dbdde9c4",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNICKNAME_CMD_OFF_FAULT_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNICKNAME_CMD_OFF_FAULT_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVNICKNAME_CMD_OFF_FAULT_20261115",
+      "stop_line": 27,
+      "py_diagnostic_code": "E_ARITH"
+    },
+    "CSVSTR_CURRENT_CSVNICKNAME_CMD_OFF_GUARD_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "2b95e76d338c0c5bbed46db67328f42b2d4b562122787a89faf1688543b247c6",
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "79871fdf5a59e48eea7a342ff7709a4d64ac1fda949d04e6f9b0460315e04108",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNICKNAME_CMD_OFF_GUARD_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNICKNAME_CMD_OFF_GUARD_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVNICKNAME_CMD_OFF_GUARD_20261115",
+      "stop_line": 11,
+      "py_diagnostic_code": "E_ARGUMENT"
+    },
+    "CSVSTR_CURRENT_CSVNICKNAME_CMD_ON_FAULT_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "8353f1dbc7e9aa3fbe388f4c515f871042f0fabe9a362fdecfdd623a80b810aa",
+        "csv/CHARA10S0.CSV": "ef95aa857828937ac035632145d85b8c686ecf3176b8e5ca633c31c9c0958f9a",
+        "csv/CHARA10S1.CSV": "8e916fdf52be226283d0e64f2b0fcaa105d31f8f08d8f1062bdc4990c42e098a",
+        "csv/CHARA20S0.CSV": "3b0d8eed33925e3f8beab7a4a96e984baa7f4d660c90c7963855a740d6889582",
+        "csv/CHARA30S1.CSV": "a7adb5dc2832f010352f5f37ec55a40c5b70a53e9b92ecfa8a85e20da1245f69",
+        "emuera.config": "6be6ce0c0b05d3b7b0b5de7968977013ded76d0d82f59f77c83ce48061c9ad24"
+      },
+      "native_log_sha256": "81858b72f4a839fc052242633abf7053e3a71b55e28193259e15e0f6dbdde9c4",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNICKNAME_CMD_ON_FAULT_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNICKNAME_CMD_ON_FAULT_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVNICKNAME_CMD_ON_FAULT_20261115",
+      "stop_line": 27,
+      "py_diagnostic_code": "E_ARITH"
+    },
+    "CSVSTR_CURRENT_CSVNICKNAME_EXPR_OFF_FAULT_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "efdbdeeb763efdcf7c4823bd9888d31a586438f1a44eacdfd9cc9088108a282e",
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "99447d2f4ee332e9cfd4143c4a51013cdb82d3627d1ec16464a69333ec346751",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNICKNAME_EXPR_OFF_FAULT_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNICKNAME_EXPR_OFF_FAULT_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVNICKNAME_EXPR_OFF_FAULT_20261115",
+      "stop_line": 26,
+      "py_diagnostic_code": "E_ARITH"
+    },
+    "CSVSTR_CURRENT_CSVNICKNAME_EXPR_OFF_GUARD_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "f76950221794ffe6a80a94d4b9e1ba8353147ccd7400d08995346099582133ac",
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "3f80bb2bf0447fc2fcd8aecacb7d4bb52611ee87c0aadc78f6fab209f83ebc9a",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNICKNAME_EXPR_OFF_GUARD_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNICKNAME_EXPR_OFF_GUARD_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVNICKNAME_EXPR_OFF_GUARD_20261115",
+      "stop_line": 11,
+      "py_diagnostic_code": "E_ARGUMENT"
+    },
+    "CSVSTR_CURRENT_CSVNICKNAME_EXPR_ON_FAULT_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "efdbdeeb763efdcf7c4823bd9888d31a586438f1a44eacdfd9cc9088108a282e",
+        "csv/CHARA10S0.CSV": "ef95aa857828937ac035632145d85b8c686ecf3176b8e5ca633c31c9c0958f9a",
+        "csv/CHARA10S1.CSV": "8e916fdf52be226283d0e64f2b0fcaa105d31f8f08d8f1062bdc4990c42e098a",
+        "csv/CHARA20S0.CSV": "3b0d8eed33925e3f8beab7a4a96e984baa7f4d660c90c7963855a740d6889582",
+        "csv/CHARA30S1.CSV": "a7adb5dc2832f010352f5f37ec55a40c5b70a53e9b92ecfa8a85e20da1245f69",
+        "emuera.config": "6be6ce0c0b05d3b7b0b5de7968977013ded76d0d82f59f77c83ce48061c9ad24"
+      },
+      "native_log_sha256": "99447d2f4ee332e9cfd4143c4a51013cdb82d3627d1ec16464a69333ec346751",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNICKNAME_EXPR_ON_FAULT_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_CSVNICKNAME_EXPR_ON_FAULT_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_CSVNICKNAME_EXPR_ON_FAULT_20261115",
+      "stop_line": 26,
+      "py_diagnostic_code": "E_ARITH"
+    },
+    "CSVSTR_CURRENT_NORMAL_OFF_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "741f0d412856953399b3b2870c00e627adc031edf244fd1fa59e2ed9a3ead2d9",
+        "csv/CHARA10.CSV": "d7200934c43d9b2864b2ee181a537240fde718d05c820700a184089dd3f9527b",
+        "csv/CHARA20.CSV": "10cc12037ea8e6a26aa53ee6523d53ad5b06332926a057b8ff0561e26e57e8dc",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": "5aeea940cd2735c2cca5d69841563bbce5c1ee5cf72d9de0538734cf615b6fa1",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_NORMAL_OFF_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_NORMAL_OFF_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_NORMAL_OFF_20261115",
+      "stop_line": null,
+      "py_diagnostic_code": null
+    },
+    "CSVSTR_CURRENT_NORMAL_ON_20261115": {
+      "inputs": {
+        "ERB/SEARCHBOUND01.ERB": "0b4ca4e00b38277b6118a072fdedd3d77904a8e9add88a5e1fc57e04cf460e74",
+        "csv/CHARA10S0.CSV": "ef95aa857828937ac035632145d85b8c686ecf3176b8e5ca633c31c9c0958f9a",
+        "csv/CHARA10S1.CSV": "8e916fdf52be226283d0e64f2b0fcaa105d31f8f08d8f1062bdc4990c42e098a",
+        "csv/CHARA20S0.CSV": "3b0d8eed33925e3f8beab7a4a96e984baa7f4d660c90c7963855a740d6889582",
+        "csv/CHARA30S1.CSV": "a7adb5dc2832f010352f5f37ec55a40c5b70a53e9b92ecfa8a85e20da1245f69",
+        "emuera.config": "6be6ce0c0b05d3b7b0b5de7968977013ded76d0d82f59f77c83ce48061c9ad24"
+      },
+      "native_log_sha256": "96e51ac2116f0722346b6432211a05193a46dc1d1ef920c11645adc9a41f5ba4",
+      "native_source_members": [
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_NORMAL_ON_20261115/Emuera/native-01.log",
+        "evidence/csv-string-historical/outputs/CSVSTR_CURRENT_NORMAL_ON_20261115/Emuera/native-02.log"
+      ],
+      "source_pointer": "/cases/CSVSTR_CURRENT_NORMAL_ON_20261115",
+      "stop_line": null,
+      "py_diagnostic_code": null
+    }
+  }
+}

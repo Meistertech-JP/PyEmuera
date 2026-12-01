@@ -1,0 +1,174 @@
+{
+  "survey_commit": "1306dcfe74a1b4fb0b6f42e08c8683b377cbf415",
+  "cases": [
+    {
+      "case_id": "SUMARREMPTY",
+      "fixture_sha256": "44c918faf89ce2682c4046db201ae75b480688c1c93fdbd63b7c5eb3efda8297",
+      "native_log_sha256": "d5e963d5b2281ce780843b870a5c1d08490812a81b3a25c6413a58ea2fa18eaf",
+      "expected": "VALUE=0",
+      "native_log_member": "runs/isolated-native-b23d73b22b724460b94bc9b315427deb/emuera.log"
+    },
+    {
+      "case_id": "SUMARRREVERSE",
+      "fixture_sha256": "72718532e7fa85023e84ba3b1e51aaa357a4019fe54b3a6cd8d81e70ddcf3053",
+      "native_log_sha256": "d5e963d5b2281ce780843b870a5c1d08490812a81b3a25c6413a58ea2fa18eaf",
+      "expected": "VALUE=0",
+      "native_log_member": "runs/isolated-native-0105f162c80146f78dc3ff498b3b5ab2/emuera.log"
+    },
+    {
+      "case_id": "MAXARREMPTY",
+      "fixture_sha256": "0ad687c772d7529bb257d7f240ba4e66ce26f6d697b30ffefeca73ce1d8787d0",
+      "native_log_sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+      "expected": "VALUE=2",
+      "native_log_member": "runs/isolated-native-5c9ff5d118f142c4a281c3c287d579f3/emuera.log"
+    },
+    {
+      "case_id": "MAXARRREVERSE",
+      "fixture_sha256": "c2fec706454694ad41b2a1f163fec943356e350006f9a20f985f47236c876895",
+      "native_log_sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+      "expected": "VALUE=8",
+      "native_log_member": "runs/isolated-native-9bf397ee269748beaa604b451b4bc994/emuera.log"
+    },
+    {
+      "case_id": "MINARREMPTY",
+      "fixture_sha256": "8bc5519fcbb5ef74a55a91c1e5b2b9c1899a2d580e86e9f3852185677902169e",
+      "native_log_sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+      "expected": "VALUE=2",
+      "native_log_member": "runs/isolated-native-13a09b5004564248ab90cabbad6f6150/emuera.log"
+    },
+    {
+      "case_id": "MINARRREVERSE",
+      "fixture_sha256": "01c86178743c6521e14b8a8386e2cf8442d185c30a33312e1954a7a6c968f75c",
+      "native_log_sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+      "expected": "VALUE=8",
+      "native_log_member": "runs/isolated-native-95bec0f477d1428f9fa9144709bf5126/emuera.log"
+    },
+    {
+      "case_id": "SUMCARREMPTY",
+      "fixture_sha256": "1e1e530795d424d8434cb68187e000fdc32bf3384d1dc4aa4af4d76a098fc701",
+      "native_log_sha256": "d5e963d5b2281ce780843b870a5c1d08490812a81b3a25c6413a58ea2fa18eaf",
+      "expected": "VALUE=0",
+      "native_log_member": "runs/isolated-native-d5093776385c463882c3f90ab1742010/emuera.log"
+    },
+    {
+      "case_id": "SUMCARRREVERSE",
+      "fixture_sha256": "02d4000006d8f6ab5bda1b81f888ed751a9f51e8f6257412490f977ab2afe564",
+      "native_log_sha256": "d5e963d5b2281ce780843b870a5c1d08490812a81b3a25c6413a58ea2fa18eaf",
+      "expected": "VALUE=0",
+      "native_log_member": "runs/isolated-native-806621c174b342c4a7129f0d4ed5ba37/emuera.log"
+    },
+    {
+      "case_id": "MAXCARREMPTY",
+      "fixture_sha256": "ac9c24971e539cf09f68bdedca2a1af02ef117c44f6938abee885104c1563142",
+      "native_log_sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+      "expected": "VALUE=2",
+      "native_log_member": "runs/isolated-native-81f5cc9b5b5747d28fdf25532ad117c1/emuera.log"
+    },
+    {
+      "case_id": "MAXCARRREVERSE",
+      "fixture_sha256": "d564fbd949e464e7e268eacd39e491dd852be002b3805bbb7a733bb9b7f7a535",
+      "native_log_sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+      "expected": "VALUE=8",
+      "native_log_member": "runs/isolated-native-37e08ced5131491c9905190afc188f0c/emuera.log"
+    },
+    {
+      "case_id": "MINCARREMPTY",
+      "fixture_sha256": "9eacea5b6ddc7e4f6f19e1a502e2ac08006cb67d9e36c52b07d99c40fa0b89e9",
+      "native_log_sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+      "expected": "VALUE=2",
+      "native_log_member": "runs/isolated-native-4d9cbb889ab04f42af2a09a1b08aa373/emuera.log"
+    },
+    {
+      "case_id": "MINCARRREVERSE",
+      "fixture_sha256": "68cec71ae96bd8cb3d27bcdb4f32bdee700884e0678e68e3cf12a680413226dd",
+      "native_log_sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+      "expected": "VALUE=8",
+      "native_log_member": "runs/isolated-native-d119cb7983fa432f982b73e87ae67850/emuera.log"
+    },
+    {
+      "case_id": "CMDSUMARREMPTY",
+      "fixture_sha256": "f72e909fcc053ec3e803ab6ea3e418e88c7f188e074f725921e86df51a88ab19",
+      "native_log_sha256": "d5e963d5b2281ce780843b870a5c1d08490812a81b3a25c6413a58ea2fa18eaf",
+      "expected": "VALUE=0",
+      "native_log_member": "runs/isolated-native-276ec20425ca412da7a56e3a5e13d43e/emuera.log"
+    },
+    {
+      "case_id": "CMDSUMARRREVERSE",
+      "fixture_sha256": "7e5e5028812322784854ccf39ac00009ed241f89b82ae3ce8738035c714ef87f",
+      "native_log_sha256": "d5e963d5b2281ce780843b870a5c1d08490812a81b3a25c6413a58ea2fa18eaf",
+      "expected": "VALUE=0",
+      "native_log_member": "runs/isolated-native-2108a381dad847c78f57b8df5925c8db/emuera.log"
+    },
+    {
+      "case_id": "CMDMAXARREMPTY",
+      "fixture_sha256": "f64ddcf6c47c2fa1933df8a6cc4a6eab6ac94e8ce9b6d93c785ce32f971df035",
+      "native_log_sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+      "expected": "VALUE=2",
+      "native_log_member": "runs/isolated-native-ceb7493f6f14485ea119ac417403884d/emuera.log"
+    },
+    {
+      "case_id": "CMDMAXARRREVERSE",
+      "fixture_sha256": "1d90df035ade50211c0cc65d884cc52ca9dad3dbf7245fab80978e22d5027fc0",
+      "native_log_sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+      "expected": "VALUE=8",
+      "native_log_member": "runs/isolated-native-073b8762eb5f44ddb0141f2ee4926cde/emuera.log"
+    },
+    {
+      "case_id": "CMDMINARREMPTY",
+      "fixture_sha256": "0c03fd12c7fcfdd525435399a3e7b2da2b9b4b44f249b612e06737c5b68d5d53",
+      "native_log_sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+      "expected": "VALUE=2",
+      "native_log_member": "runs/isolated-native-602937b9044548209049c42f23c48b6c/emuera.log"
+    },
+    {
+      "case_id": "CMDMINARRREVERSE",
+      "fixture_sha256": "0b76d286d364858be23b7325392761e08d80591755140b3d78b2d2b17a017017",
+      "native_log_sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+      "expected": "VALUE=8",
+      "native_log_member": "runs/isolated-native-145e9bb07dd3496e8ae12e04bf79d453/emuera.log"
+    },
+    {
+      "case_id": "CMDSUMCARREMPTY",
+      "fixture_sha256": "06ed20b8abb3cf089400df29309c89881558618e79576ddb04a031ce53246bc8",
+      "native_log_sha256": "d5e963d5b2281ce780843b870a5c1d08490812a81b3a25c6413a58ea2fa18eaf",
+      "expected": "VALUE=0",
+      "native_log_member": "runs/isolated-native-47ac58fb01f4454bb69934e9f4d117ed/emuera.log"
+    },
+    {
+      "case_id": "CMDSUMCARRREVERSE",
+      "fixture_sha256": "fd09685df26d0db2cec7d1058bd9202e6ddc26a8f32c286d797325e765edccec",
+      "native_log_sha256": "d5e963d5b2281ce780843b870a5c1d08490812a81b3a25c6413a58ea2fa18eaf",
+      "expected": "VALUE=0",
+      "native_log_member": "runs/isolated-native-e141c2646c1046f6aa03ae2699449182/emuera.log"
+    },
+    {
+      "case_id": "CMDMAXCARREMPTY",
+      "fixture_sha256": "a3b8e4e366ef0c62360a6aa88f71c171992fff5aa839dd9fca6bf273375a3971",
+      "native_log_sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+      "expected": "VALUE=2",
+      "native_log_member": "runs/isolated-native-3088b05ff8f44429be5f55339d883ee8/emuera.log"
+    },
+    {
+      "case_id": "CMDMAXCARRREVERSE",
+      "fixture_sha256": "9f3fc8b90d437777eb6ee8b568a79c8ed57b4a6cf8046372469600aee9c1decd",
+      "native_log_sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+      "expected": "VALUE=8",
+      "native_log_member": "runs/isolated-native-73231dfceb7e4a09a57202f3cf37ebf1/emuera.log"
+    },
+    {
+      "case_id": "CMDMINCARREMPTY",
+      "fixture_sha256": "d877c5d1d88d1fd4a79522b35f625d6e289e29e5a201ad8ba8220c5b82d6105f",
+      "native_log_sha256": "ff123e766d4c7a9f9f7d9f26a1ad67587cca96c2d30ddfc28cce1e26fa97944c",
+      "expected": "VALUE=2",
+      "native_log_member": "runs/isolated-native-391fa166016847a0a53310b863ab2def/emuera.log"
+    },
+    {
+      "case_id": "CMDMINCARRREVERSE",
+      "fixture_sha256": "e0334fc9e67fa2930ec1ac5e2c9fc90cd6c97f82722ac76e0f33a51664b8de6b",
+      "native_log_sha256": "0ba505b807c6ca098fa903dc1b2dbae993b63aaf8638483d366c93f9a6e20073",
+      "expected": "VALUE=8",
+      "native_log_member": "runs/isolated-native-cf2d180635c0446aa44a1b21520ca7e0/emuera.log"
+    }
+  ],
+  "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+}

@@ -1,0 +1,1087 @@
+{
+  "format_version": 1,
+  "source": {
+    "before_json_sha256": "d27665a81777dd390c521780e5821d95e9481d03dcb175e36c68d1d8920dd6b3",
+    "validated_json_sha256": "169a023e4c04e04c6fe4f76c54935a709202f9e25a769e7ae48416a40694ef79",
+    "archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+    "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964"
+  },
+  "measured_scope": {
+    "cases": 16,
+    "native_duplicate_runs_byte_identical": 16,
+    "description": "Native primary diagnostic filename, line and message and game output up to the saved boundary. PyEmuera stdout, stderr and process exit are checked separately. Native warning presentation, stack formatting and process exit are outside the comparison. The successful DYNAMIC log ends before the OUTPUTLOG host notice."
+  },
+  "files": {
+    "inputs/const-charadata/emuera.config": {
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "size": 2164
+    },
+    "inputs/const-charadata/ERB/MODIFIER.ERB": {
+      "sha256": "e7dedeef9d9011bf684665b310f5010aab11f6df54c9e00d249e5931e175ab5e",
+      "size": 73
+    },
+    "inputs/const-charadata/ERB/MODIFIER.ERH": {
+      "sha256": "9fab9d243adb7da1311936d8a23d6807f9ec813237b57b1e3521c21fd940e26b",
+      "size": 36
+    },
+    "inputs/const-dynamic-shared/emuera.config": {
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "size": 2164
+    },
+    "inputs/const-dynamic-shared/ERB/MODIFIER.ERB": {
+      "sha256": "07314f38fdc37b654847b9d79ea5b016010025a687b886b4e50bf1f4cb5bb2cf",
+      "size": 139
+    },
+    "inputs/const-global/emuera.config": {
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "size": 2164
+    },
+    "inputs/const-global/ERB/MODIFIER.ERB": {
+      "sha256": "e7dedeef9d9011bf684665b310f5010aab11f6df54c9e00d249e5931e175ab5e",
+      "size": 73
+    },
+    "inputs/const-global/ERB/MODIFIER.ERH": {
+      "sha256": "6694ceb46c6357167f95ac908049d08a1b80ee5c295928fddaf249b67aa2e431",
+      "size": 33
+    },
+    "inputs/const-initializer-type/emuera.config": {
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "size": 2164
+    },
+    "inputs/const-initializer-type/ERB/MODIFIER.ERB": {
+      "sha256": "bc4fcf47f9325141e323325857f95b1b0fbb64c4010690ac1dc63328b30fc4d9",
+      "size": 137
+    },
+    "inputs/const-multidimensional/emuera.config": {
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "size": 2164
+    },
+    "inputs/const-multidimensional/ERB/MODIFIER.ERB": {
+      "sha256": "93db5253c2f893a9a2eedbb435923b7efd016e64b1ee4c75134e7418fe7286d5",
+      "size": 137
+    },
+    "inputs/const-nonconstant-initializer/emuera.config": {
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "size": 2164
+    },
+    "inputs/const-nonconstant-initializer/ERB/MODIFIER.ERB": {
+      "sha256": "c090b5b6d77e0ec24c43e9c487240a2de9756553f71ab082d6ee3e160d8bc32b",
+      "size": 133
+    },
+    "inputs/const-ref/emuera.config": {
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "size": 2164
+    },
+    "inputs/const-ref/ERB/MODIFIER.ERB": {
+      "sha256": "e7dedeef9d9011bf684665b310f5010aab11f6df54c9e00d249e5931e175ab5e",
+      "size": 73
+    },
+    "inputs/const-ref/ERB/MODIFIER.ERH": {
+      "sha256": "2f00239fc6a5b1d94bb649fc3cf29eabcf9cff324bef959bf21c66d7a6ffa8a9",
+      "size": 30
+    },
+    "inputs/const-savedata/emuera.config": {
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "size": 2164
+    },
+    "inputs/const-savedata/ERB/MODIFIER.ERB": {
+      "sha256": "e7dedeef9d9011bf684665b310f5010aab11f6df54c9e00d249e5931e175ab5e",
+      "size": 73
+    },
+    "inputs/const-savedata/ERB/MODIFIER.ERH": {
+      "sha256": "9964f56aceaa1f07a95fa616561cfa255b972f50b30b76c257cdb708a67d678a",
+      "size": 35
+    },
+    "inputs/dynamic-charadata-context/emuera.config": {
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "size": 2164
+    },
+    "inputs/dynamic-charadata-context/ERB/MODIFIER.ERB": {
+      "sha256": "e7dedeef9d9011bf684665b310f5010aab11f6df54c9e00d249e5931e175ab5e",
+      "size": 73
+    },
+    "inputs/dynamic-charadata-context/ERB/MODIFIER.ERH": {
+      "sha256": "8e71a6980ec2153222208e7cb81d45c4ea27760cb79447fc30465853f45580df",
+      "size": 34
+    },
+    "inputs/dynamic-explicit-initializer/emuera.config": {
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "size": 2164
+    },
+    "inputs/dynamic-explicit-initializer/ERB/MODIFIER.ERB": {
+      "sha256": "82625e6e812cad7584de7beadf30f50566e7323ea5d65d08ba2410b55270d839",
+      "size": 309
+    },
+    "inputs/dynamic-header/emuera.config": {
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "size": 2164
+    },
+    "inputs/dynamic-header/ERB/MODIFIER.ERB": {
+      "sha256": "e7dedeef9d9011bf684665b310f5010aab11f6df54c9e00d249e5931e175ab5e",
+      "size": 73
+    },
+    "inputs/dynamic-header/ERB/MODIFIER.ERH": {
+      "sha256": "36c1f9045f3ea29bcc6b7e8b8337dd4689d8ba653bfcc93bc6f58c02901ad494",
+      "size": 24
+    },
+    "inputs/decl16_numeric_write_original/emuera.config": {
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "size": 2164
+    },
+    "inputs/decl16_numeric_write_original/ERB/SEARCHBOUND01.ERB": {
+      "sha256": "026dc8e73277b64f862f4ab6b6fdc4d4dd01f77ade610c415390e07f7ff36498",
+      "size": 125
+    },
+    "inputs/initializer_count_mismatch/emuera.config": {
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "size": 2164
+    },
+    "inputs/initializer_count_mismatch/ERB/SEARCHBOUND01.ERB": {
+      "sha256": "972a3891062ce35ce5858ba85ed493a92708258299394cfdd1e106ce2c95c4aa",
+      "size": 157
+    },
+    "inputs/missing_initializer/emuera.config": {
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "size": 2164
+    },
+    "inputs/missing_initializer/ERB/SEARCHBOUND01.ERB": {
+      "sha256": "03e72498b0d4568c21d0029b8c694002e5207970a7f1179bbf8be5063964beed",
+      "size": 146
+    },
+    "inputs/numeric_write/emuera.config": {
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "size": 2164
+    },
+    "inputs/numeric_write/ERB/SEARCHBOUND01.ERB": {
+      "sha256": "3230b00f935a99a06a965c91c463b08dd3b90952ba9e186f829dad0b12fad8df",
+      "size": 164
+    },
+    "inputs/string_write/emuera.config": {
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "size": 2164
+    },
+    "inputs/string_write/ERB/SEARCHBOUND01.ERB": {
+      "sha256": "e3d76405e092ecf791f1b780e40bc6358c63a659e666d5ad23b16bf4f2ffe783",
+      "size": 176
+    },
+    "native/91de43d91cf2baed2485689bafe6831101e0dc7fc133ea6bc4e5ef276ea4a8b2.bin": {
+      "sha256": "91de43d91cf2baed2485689bafe6831101e0dc7fc133ea6bc4e5ef276ea4a8b2",
+      "size": 208
+    },
+    "native/c362605ca2594a43b0c584e30e9a3d9e090bacaf84ef07f4a1a153cc06425ca0.bin": {
+      "sha256": "c362605ca2594a43b0c584e30e9a3d9e090bacaf84ef07f4a1a153cc06425ca0",
+      "size": 414
+    },
+    "native/b6afeb4e164931cb28337473563dee42546eada933d1f00a4da48840ee6c7cea.bin": {
+      "sha256": "b6afeb4e164931cb28337473563dee42546eada933d1f00a4da48840ee6c7cea",
+      "size": 202
+    },
+    "native/ba8b774286cc94cf56a1143b81d10b9905e531ac090818f545c558e8b2ef2157.bin": {
+      "sha256": "ba8b774286cc94cf56a1143b81d10b9905e531ac090818f545c558e8b2ef2157",
+      "size": 390
+    },
+    "native/0ab543934ec4d28462b11432b6820915d0dfd793ac75ddbd9f74dfce60ce9423.bin": {
+      "sha256": "0ab543934ec4d28462b11432b6820915d0dfd793ac75ddbd9f74dfce60ce9423",
+      "size": 388
+    },
+    "native/69d9e6cbe798acccbc1fac63826de63fd887024d6ceeb1743b917dafef3954a9.bin": {
+      "sha256": "69d9e6cbe798acccbc1fac63826de63fd887024d6ceeb1743b917dafef3954a9",
+      "size": 380
+    },
+    "native/f6e9d310151b5d435b3c061ff04c27144dfedd6787824fe4d8b70a9f03f8f83b.bin": {
+      "sha256": "f6e9d310151b5d435b3c061ff04c27144dfedd6787824fe4d8b70a9f03f8f83b",
+      "size": 196
+    },
+    "native/b49e8238f0e5cdc8c3eddcd226890504770f45292130d4501286ba48c10a11fe.bin": {
+      "sha256": "b49e8238f0e5cdc8c3eddcd226890504770f45292130d4501286ba48c10a11fe",
+      "size": 206
+    },
+    "native/ec400d86b5b7a8b273945a8f7edeb11a5a7dc4a9f81fe4a391c1fb0b47c781e0.bin": {
+      "sha256": "ec400d86b5b7a8b273945a8f7edeb11a5a7dc4a9f81fe4a391c1fb0b47c781e0",
+      "size": 202
+    },
+    "native/220035bb0a8182a43d59250a4f1ce614e0e9ff0943179ad749a32fa6787ffc1a.bin": {
+      "sha256": "220035bb0a8182a43d59250a4f1ce614e0e9ff0943179ad749a32fa6787ffc1a",
+      "size": 304
+    },
+    "native/abfb1c67e0abb8603178a478395ae92d7785702d2f5803d272c4d72dcb97986b.bin": {
+      "sha256": "abfb1c67e0abb8603178a478395ae92d7785702d2f5803d272c4d72dcb97986b",
+      "size": 440
+    },
+    "native/f60eee27b5e3b305a5287d9b0828376c1339ca9bcebd1241e77c8bb8cdfd4f8f.bin": {
+      "sha256": "f60eee27b5e3b305a5287d9b0828376c1339ca9bcebd1241e77c8bb8cdfd4f8f",
+      "size": 410
+    },
+    "native/86f52c8203f447e62e47bd8e8d7087545ff3b979709f825d9b1e29d0a3d64931.bin": {
+      "sha256": "86f52c8203f447e62e47bd8e8d7087545ff3b979709f825d9b1e29d0a3d64931",
+      "size": 422
+    },
+    "native/7590703d5c795ff2ba2a969e0157865c47de27114c1007cdbb00149b91db61d4.bin": {
+      "sha256": "7590703d5c795ff2ba2a969e0157865c47de27114c1007cdbb00149b91db61d4",
+      "size": 474
+    },
+    "native/b6ba0d358da7cd28dcef4ca0e1c77cc84c21836f22fd54a264d7ff7175a9cb33.bin": {
+      "sha256": "b6ba0d358da7cd28dcef4ca0e1c77cc84c21836f22fd54a264d7ff7175a9cb33",
+      "size": 488
+    },
+    "native/numeric-post-error-debugger.txt": {
+      "size": 473,
+      "sha256": "c66042d3623b3462e27b3eb72e0d4db3c14f9160f3d12c2fed3f9e39319de9fc"
+    },
+    "native/string-post-error-debugger.txt": {
+      "size": 486,
+      "sha256": "1d713858eac67a8e957db5abf4c6b44b60aea88e69d92aaf052aa4eb89c776f2"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "MODIFIER_CONST_CHARADATA_20261115",
+      "inputs": [
+        "inputs/const-charadata/emuera.config",
+        "inputs/const-charadata/ERB/MODIFIER.ERB",
+        "inputs/const-charadata/ERB/MODIFIER.ERH"
+      ],
+      "before": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERH:1: E_DECLARATION: CONSTとCHARADATAキーワードは同時に指定できません"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "validated": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERH:1: E_DECLARATION: CONSTとCHARADATAキーワードは同時に指定できません"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "native_log": "native/91de43d91cf2baed2485689bafe6831101e0dc7fc133ea6bc4e5ef276ea4a8b2.bin",
+      "native_log_sha256": "91de43d91cf2baed2485689bafe6831101e0dc7fc133ea6bc4e5ef276ea4a8b2",
+      "native_archive_members": [
+        "command-coverage-20261111/evidence/const-dynamic-gaps-20261115/const-charadata/native-01/emuera.log",
+        "command-coverage-20261111/evidence/const-dynamic-gaps-20261115/const-charadata/native-02/emuera.log"
+      ],
+      "run_label": "const-charadata",
+      "public_3_0_0": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERH:1: E_DECLARATION: Invalid CONST flags"
+        ],
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+      }
+    },
+    {
+      "case_id": "MODIFIER_CONST_DYNAMIC_SHARED_20261115",
+      "inputs": [
+        "inputs/const-dynamic-shared/emuera.config",
+        "inputs/const-dynamic-shared/ERB/MODIFIER.ERB"
+      ],
+      "before": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERB:8: E_DECLARATION: CONSTとDYNAMICキーワードは同時に指定できません"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "validated": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERB:8: E_DECLARATION: CONSTとDYNAMICキーワードは同時に指定できません"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "native_log": "native/c362605ca2594a43b0c584e30e9a3d9e090bacaf84ef07f4a1a153cc06425ca0.bin",
+      "native_log_sha256": "c362605ca2594a43b0c584e30e9a3d9e090bacaf84ef07f4a1a153cc06425ca0",
+      "native_archive_members": [
+        "command-coverage-20261111/evidence/const-dynamic-gaps-20261115/const-dynamic-shared/native-01/emuera.log",
+        "command-coverage-20261111/evidence/const-dynamic-gaps-20261115/const-dynamic-shared/native-02/emuera.log"
+      ],
+      "run_label": "const-dynamic-shared",
+      "public_3_0_0": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERB:8: E_DECLARATION: Invalid CONST flags"
+        ],
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+      }
+    },
+    {
+      "case_id": "MODIFIER_CONST_GLOBAL_20261115",
+      "inputs": [
+        "inputs/const-global/emuera.config",
+        "inputs/const-global/ERB/MODIFIER.ERB",
+        "inputs/const-global/ERB/MODIFIER.ERH"
+      ],
+      "before": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERH:1: E_DECLARATION: CONSTとGLOBALキーワードは同時に指定できません"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "validated": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERH:1: E_DECLARATION: CONSTとGLOBALキーワードは同時に指定できません"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "native_log": "native/b6afeb4e164931cb28337473563dee42546eada933d1f00a4da48840ee6c7cea.bin",
+      "native_log_sha256": "b6afeb4e164931cb28337473563dee42546eada933d1f00a4da48840ee6c7cea",
+      "native_archive_members": [
+        "command-coverage-20261111/evidence/const-dynamic-gaps-20261115/const-global/native-01/emuera.log",
+        "command-coverage-20261111/evidence/const-dynamic-gaps-20261115/const-global/native-02/emuera.log"
+      ],
+      "run_label": "const-global",
+      "public_3_0_0": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERH:1: E_DECLARATION: Invalid CONST flags"
+        ],
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+      }
+    },
+    {
+      "case_id": "MODIFIER_CONST_INITIALIZER_TYPE_20261115",
+      "inputs": [
+        "inputs/const-initializer-type/emuera.config",
+        "inputs/const-initializer-type/ERB/MODIFIER.ERB"
+      ],
+      "before": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERB:8: E_TYPE: Initializer type mismatch"
+        ],
+        "exact_diagnostic_text": [
+          false
+        ]
+      },
+      "validated": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERB:8: E_TYPE: 変数の型と初期値の型が一致していません"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "native_log": "native/ba8b774286cc94cf56a1143b81d10b9905e531ac090818f545c558e8b2ef2157.bin",
+      "native_log_sha256": "ba8b774286cc94cf56a1143b81d10b9905e531ac090818f545c558e8b2ef2157",
+      "native_archive_members": [
+        "command-coverage-20261111/evidence/const-dynamic-gaps-20261115/const-initializer-type/native-01/emuera.log",
+        "command-coverage-20261111/evidence/const-dynamic-gaps-20261115/const-initializer-type/native-02/emuera.log"
+      ],
+      "run_label": "const-initializer-type",
+      "public_3_0_0": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERB:8: E_TYPE: Initializer type mismatch"
+        ],
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+      }
+    },
+    {
+      "case_id": "MODIFIER_CONST_MULTIDIMENSIONAL_20261115",
+      "inputs": [
+        "inputs/const-multidimensional/emuera.config",
+        "inputs/const-multidimensional/ERB/MODIFIER.ERB"
+      ],
+      "before": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERB:8: E_DECLARATION: Initializer does not fit a 1D array"
+        ],
+        "exact_diagnostic_text": [
+          false
+        ]
+      },
+      "validated": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERB:8: E_DECLARATION: 多次元変数には初期値を設定できません"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "native_log": "native/0ab543934ec4d28462b11432b6820915d0dfd793ac75ddbd9f74dfce60ce9423.bin",
+      "native_log_sha256": "0ab543934ec4d28462b11432b6820915d0dfd793ac75ddbd9f74dfce60ce9423",
+      "native_archive_members": [
+        "command-coverage-20261111/evidence/const-dynamic-gaps-20261115/const-multidimensional/native-01/emuera.log",
+        "command-coverage-20261111/evidence/const-dynamic-gaps-20261115/const-multidimensional/native-02/emuera.log"
+      ],
+      "run_label": "const-multidimensional",
+      "public_3_0_0": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERB:8: E_DECLARATION: Initializer does not fit a 1D array"
+        ],
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+      }
+    },
+    {
+      "case_id": "MODIFIER_CONST_NONCONSTANT_INITIALIZER_20261115",
+      "inputs": [
+        "inputs/const-nonconstant-initializer/emuera.config",
+        "inputs/const-nonconstant-initializer/ERB/MODIFIER.ERB"
+      ],
+      "before": {
+        "exit": 0,
+        "stdout": [
+          "Now Loading...",
+          "AUDIT_BEFORE",
+          "AUDIT_AFTER",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+        ],
+        "stderr": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ],
+        "exact_diagnostic_text": [
+          false
+        ]
+      },
+      "validated": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERB:8: E_DECLARATION: 配列の初期値には定数のみ指定できます"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "native_log": "native/69d9e6cbe798acccbc1fac63826de63fd887024d6ceeb1743b917dafef3954a9.bin",
+      "native_log_sha256": "69d9e6cbe798acccbc1fac63826de63fd887024d6ceeb1743b917dafef3954a9",
+      "native_archive_members": [
+        "command-coverage-20261111/evidence/const-dynamic-gaps-20261115/const-nonconstant-initializer/native-01/emuera.log",
+        "command-coverage-20261111/evidence/const-dynamic-gaps-20261115/const-nonconstant-initializer/native-02/emuera.log"
+      ],
+      "run_label": "const-nonconstant-initializer",
+      "public_3_0_0": {
+        "exit": 0,
+        "stdout": [
+          "Now Loading...",
+          "AUDIT_BEFORE",
+          "AUDIT_AFTER",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+        ],
+        "stderr": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ],
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+      }
+    },
+    {
+      "case_id": "MODIFIER_CONST_REF_20261115",
+      "inputs": [
+        "inputs/const-ref/emuera.config",
+        "inputs/const-ref/ERB/MODIFIER.ERB",
+        "inputs/const-ref/ERB/MODIFIER.ERH"
+      ],
+      "before": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERH:1: E_DECLARATION: CONSTとREFキーワードは同時に指定できません"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "validated": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERH:1: E_DECLARATION: CONSTとREFキーワードは同時に指定できません"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "native_log": "native/f6e9d310151b5d435b3c061ff04c27144dfedd6787824fe4d8b70a9f03f8f83b.bin",
+      "native_log_sha256": "f6e9d310151b5d435b3c061ff04c27144dfedd6787824fe4d8b70a9f03f8f83b",
+      "native_archive_members": [
+        "command-coverage-20261111/evidence/const-dynamic-gaps-20261115/const-ref/native-01/emuera.log",
+        "command-coverage-20261111/evidence/const-dynamic-gaps-20261115/const-ref/native-02/emuera.log"
+      ],
+      "run_label": "const-ref",
+      "public_3_0_0": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERH:1: E_UNSUPPORTED: Global DYNAMIC / REF declarations"
+        ],
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+      }
+    },
+    {
+      "case_id": "MODIFIER_CONST_SAVEDATA_20261115",
+      "inputs": [
+        "inputs/const-savedata/emuera.config",
+        "inputs/const-savedata/ERB/MODIFIER.ERB",
+        "inputs/const-savedata/ERB/MODIFIER.ERH"
+      ],
+      "before": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERH:1: E_DECLARATION: CONSTとSAVEDATAキーワードは同時に指定できません"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "validated": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERH:1: E_DECLARATION: CONSTとSAVEDATAキーワードは同時に指定できません"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "native_log": "native/b49e8238f0e5cdc8c3eddcd226890504770f45292130d4501286ba48c10a11fe.bin",
+      "native_log_sha256": "b49e8238f0e5cdc8c3eddcd226890504770f45292130d4501286ba48c10a11fe",
+      "native_archive_members": [
+        "command-coverage-20261111/evidence/const-dynamic-gaps-20261115/const-savedata/native-01/emuera.log",
+        "command-coverage-20261111/evidence/const-dynamic-gaps-20261115/const-savedata/native-02/emuera.log"
+      ],
+      "run_label": "const-savedata",
+      "public_3_0_0": {
+        "exit": 0,
+        "stdout": [
+          "Now Loading...",
+          "AUDIT_BEFORE",
+          "AUDIT_AFTER",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+        ],
+        "stderr": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ],
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+      }
+    },
+    {
+      "case_id": "MODIFIER_DYNAMIC_CHARADATA_CONTEXT_20261115",
+      "inputs": [
+        "inputs/dynamic-charadata-context/emuera.config",
+        "inputs/dynamic-charadata-context/ERB/MODIFIER.ERB",
+        "inputs/dynamic-charadata-context/ERB/MODIFIER.ERH"
+      ],
+      "before": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERH:1: E_DECLARATION: 広域変数の宣言にDYNAMICキーワードは指定できません"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "validated": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERH:1: E_DECLARATION: 広域変数の宣言にDYNAMICキーワードは指定できません"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "native_log": "native/ec400d86b5b7a8b273945a8f7edeb11a5a7dc4a9f81fe4a391c1fb0b47c781e0.bin",
+      "native_log_sha256": "ec400d86b5b7a8b273945a8f7edeb11a5a7dc4a9f81fe4a391c1fb0b47c781e0",
+      "native_archive_members": [
+        "command-coverage-20261111/evidence/const-dynamic-gaps-20261115/dynamic-charadata-context/native-01/emuera.log",
+        "command-coverage-20261111/evidence/const-dynamic-gaps-20261115/dynamic-charadata-context/native-02/emuera.log"
+      ],
+      "run_label": "dynamic-charadata-context",
+      "public_3_0_0": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERH:1: E_UNSUPPORTED: Global DYNAMIC / REF declarations"
+        ],
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+      }
+    },
+    {
+      "case_id": "MODIFIER_DYNAMIC_EXPLICIT_INITIALIZER_20261115",
+      "inputs": [
+        "inputs/dynamic-explicit-initializer/emuera.config",
+        "inputs/dynamic-explicit-initializer/ERB/MODIFIER.ERB"
+      ],
+      "before": {
+        "exit": 0,
+        "stdout": [
+          "Now Loading...",
+          "AUDIT_BEFORE",
+          "AUDIT_ENTRY N=7 S=[seed]",
+          "AUDIT_EXIT N=8 S=[changed]",
+          "AUDIT_ENTRY N=7 S=[seed]",
+          "AUDIT_EXIT N=8 S=[changed]",
+          "AUDIT_AFTER",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+        ],
+        "stderr": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ],
+        "exact_diagnostic_text": []
+      },
+      "validated": {
+        "exit": 0,
+        "stdout": [
+          "Now Loading...",
+          "AUDIT_BEFORE",
+          "AUDIT_ENTRY N=7 S=[seed]",
+          "AUDIT_EXIT N=8 S=[changed]",
+          "AUDIT_ENTRY N=7 S=[seed]",
+          "AUDIT_EXIT N=8 S=[changed]",
+          "AUDIT_AFTER",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+        ],
+        "stderr": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ],
+        "exact_diagnostic_text": []
+      },
+      "native_log": "native/220035bb0a8182a43d59250a4f1ce614e0e9ff0943179ad749a32fa6787ffc1a.bin",
+      "native_log_sha256": "220035bb0a8182a43d59250a4f1ce614e0e9ff0943179ad749a32fa6787ffc1a",
+      "native_archive_members": [
+        "command-coverage-20261111/evidence/const-dynamic-gaps-20261115/dynamic-explicit-initializer/native-01/emuera.log",
+        "command-coverage-20261111/evidence/const-dynamic-gaps-20261115/dynamic-explicit-initializer/native-02/emuera.log"
+      ],
+      "run_label": "dynamic-explicit-initializer",
+      "public_3_0_0": {
+        "exit": 0,
+        "stdout": [
+          "Now Loading...",
+          "AUDIT_BEFORE",
+          "AUDIT_ENTRY N=7 S=[seed]",
+          "AUDIT_EXIT N=8 S=[changed]",
+          "AUDIT_ENTRY N=7 S=[seed]",
+          "AUDIT_EXIT N=8 S=[changed]",
+          "AUDIT_AFTER",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+        ],
+        "stderr": [
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ],
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+      }
+    },
+    {
+      "case_id": "MODIFIER_DYNAMIC_HEADER_20261115",
+      "inputs": [
+        "inputs/dynamic-header/emuera.config",
+        "inputs/dynamic-header/ERB/MODIFIER.ERB",
+        "inputs/dynamic-header/ERB/MODIFIER.ERH"
+      ],
+      "before": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERH:1: E_DECLARATION: 広域変数の宣言にDYNAMICキーワードは指定できません"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "validated": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERH:1: E_DECLARATION: 広域変数の宣言にDYNAMICキーワードは指定できません"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "native_log": "native/ec400d86b5b7a8b273945a8f7edeb11a5a7dc4a9f81fe4a391c1fb0b47c781e0.bin",
+      "native_log_sha256": "ec400d86b5b7a8b273945a8f7edeb11a5a7dc4a9f81fe4a391c1fb0b47c781e0",
+      "native_archive_members": [
+        "command-coverage-20261111/evidence/const-dynamic-gaps-20261115/dynamic-header/native-01/emuera.log",
+        "command-coverage-20261111/evidence/const-dynamic-gaps-20261115/dynamic-header/native-02/emuera.log"
+      ],
+      "run_label": "dynamic-header",
+      "public_3_0_0": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/MODIFIER.ERH:1: E_UNSUPPORTED: Global DYNAMIC / REF declarations"
+        ],
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+      }
+    },
+    {
+      "case_id": "CONST_DECL16_NUMERIC_WRITE_20261115",
+      "inputs": [
+        "inputs/decl16_numeric_write_original/emuera.config",
+        "inputs/decl16_numeric_write_original/ERB/SEARCHBOUND01.ERB"
+      ],
+      "before": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading...",
+          "BEFORE"
+        ],
+        "stderr": [
+          "ERB/SEARCHBOUND01.ERB:8: E_TYPE: 代入文の左辺に変更できない変数を指定することはできません",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3",
+          "  at @ONE ERB/SEARCHBOUND01.ERB:8"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "validated": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading...",
+          "BEFORE"
+        ],
+        "stderr": [
+          "ERB/SEARCHBOUND01.ERB:8: E_TYPE: 代入文の左辺に変更できない変数を指定することはできません",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3",
+          "  at @ONE ERB/SEARCHBOUND01.ERB:8"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "native_log": "native/abfb1c67e0abb8603178a478395ae92d7785702d2f5803d272c4d72dcb97986b.bin",
+      "native_log_sha256": "abfb1c67e0abb8603178a478395ae92d7785702d2f5803d272c4d72dcb97986b",
+      "native_archive_members": [
+        "command-coverage-20261111/evidence/const-write-boundaries-20261115/decl16_numeric_write_original/native-01/emuera.log",
+        "command-coverage-20261111/evidence/const-write-boundaries-20261115/decl16_numeric_write_original/native-02/emuera.log"
+      ],
+      "run_label": "decl16_numeric_write_original",
+      "public_3_0_0": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading...",
+          "BEFORE"
+        ],
+        "stderr": [
+          "ERB/SEARCHBOUND01.ERB:8: E_TYPE: Invalid assignment type/readonly destination",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3",
+          "  at @ONE ERB/SEARCHBOUND01.ERB:8"
+        ],
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+      },
+      "native_post_error_debugger": {
+        "path": "native/numeric-post-error-debugger.txt",
+        "sha256": "c66042d3623b3462e27b3eb72e0d4db3c14f9160f3d12c2fed3f9e39319de9fc",
+        "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "arguments": [
+          "-Debug"
+        ],
+        "process_outcome": "forced_termination",
+        "expression": "ZZ_AUDIT_CONST",
+        "fatal_line": 8
+      }
+    },
+    {
+      "case_id": "CONST_INITIALIZER_COUNT_MISMATCH_20261115",
+      "inputs": [
+        "inputs/initializer_count_mismatch/emuera.config",
+        "inputs/initializer_count_mismatch/ERB/SEARCHBOUND01.ERB"
+      ],
+      "before": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/SEARCHBOUND01.ERB:8: E_DECLARATION: CONST requires a complete initializer"
+        ],
+        "exact_diagnostic_text": [
+          false
+        ]
+      },
+      "validated": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/SEARCHBOUND01.ERB:8: E_DECLARATION: 定数の初期値の数が配列のサイズと一致しません"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "native_log": "native/f60eee27b5e3b305a5287d9b0828376c1339ca9bcebd1241e77c8bb8cdfd4f8f.bin",
+      "native_log_sha256": "f60eee27b5e3b305a5287d9b0828376c1339ca9bcebd1241e77c8bb8cdfd4f8f",
+      "native_archive_members": [
+        "command-coverage-20261111/evidence/const-write-boundaries-20261115/initializer_count_mismatch/native-01/emuera.log",
+        "command-coverage-20261111/evidence/const-write-boundaries-20261115/initializer_count_mismatch/native-02/emuera.log"
+      ],
+      "run_label": "initializer_count_mismatch",
+      "public_3_0_0": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/SEARCHBOUND01.ERB:8: E_DECLARATION: CONST requires a complete initializer"
+        ],
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+      }
+    },
+    {
+      "case_id": "CONST_MISSING_INITIALIZER_20261115",
+      "inputs": [
+        "inputs/missing_initializer/emuera.config",
+        "inputs/missing_initializer/ERB/SEARCHBOUND01.ERB"
+      ],
+      "before": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/SEARCHBOUND01.ERB:8: E_DECLARATION: CONST requires a complete initializer"
+        ],
+        "exact_diagnostic_text": [
+          false
+        ]
+      },
+      "validated": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/SEARCHBOUND01.ERB:8: E_DECLARATION: CONSTキーワードが指定されていますが初期値が設定されていません"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "native_log": "native/86f52c8203f447e62e47bd8e8d7087545ff3b979709f825d9b1e29d0a3d64931.bin",
+      "native_log_sha256": "86f52c8203f447e62e47bd8e8d7087545ff3b979709f825d9b1e29d0a3d64931",
+      "native_archive_members": [
+        "command-coverage-20261111/evidence/const-write-boundaries-20261115/missing_initializer/native-01/emuera.log",
+        "command-coverage-20261111/evidence/const-write-boundaries-20261115/missing_initializer/native-02/emuera.log"
+      ],
+      "run_label": "missing_initializer",
+      "public_3_0_0": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading..."
+        ],
+        "stderr": [
+          "ERB/SEARCHBOUND01.ERB:8: E_DECLARATION: CONST requires a complete initializer"
+        ],
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+      }
+    },
+    {
+      "case_id": "CONST_NUMERIC_WRITE_COMPANION",
+      "inputs": [
+        "inputs/numeric_write/emuera.config",
+        "inputs/numeric_write/ERB/SEARCHBOUND01.ERB"
+      ],
+      "before": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading...",
+          "BEFORE_NUMERIC_WRITE"
+        ],
+        "stderr": [
+          "ERB/SEARCHBOUND01.ERB:9: E_TYPE: 代入文の左辺に変更できない変数を指定することはできません",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3",
+          "  at @CONSTNUM ERB/SEARCHBOUND01.ERB:9"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "validated": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading...",
+          "BEFORE_NUMERIC_WRITE"
+        ],
+        "stderr": [
+          "ERB/SEARCHBOUND01.ERB:9: E_TYPE: 代入文の左辺に変更できない変数を指定することはできません",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3",
+          "  at @CONSTNUM ERB/SEARCHBOUND01.ERB:9"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "native_log": "native/7590703d5c795ff2ba2a969e0157865c47de27114c1007cdbb00149b91db61d4.bin",
+      "native_log_sha256": "7590703d5c795ff2ba2a969e0157865c47de27114c1007cdbb00149b91db61d4",
+      "native_archive_members": [
+        "command-coverage-20261111/evidence/const-write-boundaries-20261115/numeric_write/native-01/emuera.log",
+        "command-coverage-20261111/evidence/const-write-boundaries-20261115/numeric_write/native-02/emuera.log"
+      ],
+      "run_label": "numeric_write",
+      "public_3_0_0": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading...",
+          "BEFORE_NUMERIC_WRITE"
+        ],
+        "stderr": [
+          "ERB/SEARCHBOUND01.ERB:9: E_TYPE: Invalid assignment type/readonly destination",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3",
+          "  at @CONSTNUM ERB/SEARCHBOUND01.ERB:9"
+        ],
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+      }
+    },
+    {
+      "case_id": "CONST_DIMS_STRING_WRITE_20261115",
+      "inputs": [
+        "inputs/string_write/emuera.config",
+        "inputs/string_write/ERB/SEARCHBOUND01.ERB"
+      ],
+      "before": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading...",
+          "BEFORE_STRING_WRITE"
+        ],
+        "stderr": [
+          "ERB/SEARCHBOUND01.ERB:9: E_TYPE: 代入文の左辺に変更できない変数を指定することはできません",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3",
+          "  at @CONSTSTR ERB/SEARCHBOUND01.ERB:9"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "validated": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading...",
+          "BEFORE_STRING_WRITE"
+        ],
+        "stderr": [
+          "ERB/SEARCHBOUND01.ERB:9: E_TYPE: 代入文の左辺に変更できない変数を指定することはできません",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3",
+          "  at @CONSTSTR ERB/SEARCHBOUND01.ERB:9"
+        ],
+        "exact_diagnostic_text": [
+          true
+        ]
+      },
+      "native_log": "native/b6ba0d358da7cd28dcef4ca0e1c77cc84c21836f22fd54a264d7ff7175a9cb33.bin",
+      "native_log_sha256": "b6ba0d358da7cd28dcef4ca0e1c77cc84c21836f22fd54a264d7ff7175a9cb33",
+      "native_archive_members": [
+        "command-coverage-20261111/evidence/const-write-boundaries-20261115/string_write/native-01/emuera.log",
+        "command-coverage-20261111/evidence/const-write-boundaries-20261115/string_write/native-02/emuera.log"
+      ],
+      "run_label": "string_write",
+      "public_3_0_0": {
+        "exit": 1,
+        "stdout": [
+          "Now Loading...",
+          "BEFORE_STRING_WRITE"
+        ],
+        "stderr": [
+          "ERB/SEARCHBOUND01.ERB:9: E_READONLY: ZZ_AUDIT_STR is read-only",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:3",
+          "  at @CONSTSTR ERB/SEARCHBOUND01.ERB:9"
+        ],
+        "pyz_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+      },
+      "native_post_error_debugger": {
+        "path": "native/string-post-error-debugger.txt",
+        "sha256": "1d713858eac67a8e957db5abf4c6b44b60aea88e69d92aaf052aa4eb89c776f2",
+        "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+        "arguments": [
+          "-Debug"
+        ],
+        "process_outcome": "forced_termination",
+        "expression": "ZZ_AUDIT_STR",
+        "fatal_line": 9
+      }
+    }
+  ]
+}

@@ -1,17 +1,17 @@
 """Emuera1824+v24 LangManager.GetSubStringLang (40-95).
 
 Walk UTF-16 units, skip the unit crossing start, include the unit crossing end.
-CP932 unencodable units use one replacement byte. Whole surrogate pair costs
-TWO replacement bytes in archived Windows grids; not Python scalar encoding.
-Other Windows best-fit/culture conditions remain independently pending.
+Each unit uses the Framework CP932 byte width, including its best-fit mappings.
+A surrogate pair occupies two replacement bytes in the archived Windows grids.
 """
 
 from .unicode_boundary import units, from_units
+from .text import display_width
 from functools import lru_cache
 
 
 def unit_width(n):
-    return len(chr(n).encode('cp932', errors='replace'))
+    return display_width(chr(n))
 
 
 @lru_cache(maxsize=65536)
@@ -33,6 +33,25 @@ def _short_text_measure(text):
     # Bounded immutable source measurements, never sliced results or positions.
     # The caller's size guard also bounds retained text and measurement arrays.
     return _measure(text)
+
+
+def find_legacy(text, word, start):
+    """Translate StrfindMethod's CP932 byte offset with LangManager.GetUFTIndex."""
+    start = ((start + (1 << 31)) & 0xffffffff) - (1 << 31)
+    if text.isascii() and word.isascii():
+        return text.find(word, max(0, start)) if max(0, start) < len(text) else -1
+    hay, widths, total = _measure(text)
+    if start >= total or not hay:
+        return -1
+    offset = 0
+    index = 0
+    while offset < start:
+        offset += widths[index]
+        index += 1
+    # Search on unit boundaries, even when the start splits a surrogate pair.
+    unit_text = ''.join(map(chr, hay))
+    found = unit_text.find(''.join(map(chr, units(word))), index)
+    return -1 if found < 0 else offset + sum(widths[index:found])
 
 
 def substring(text, start, length=-1):

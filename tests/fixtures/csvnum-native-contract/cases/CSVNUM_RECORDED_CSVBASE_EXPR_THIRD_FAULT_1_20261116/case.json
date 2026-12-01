@@ -1,0 +1,41 @@
+{
+  "schema": "csvnum-native-contract-case.v1",
+  "case_id": "CSVNUM_RECORDED_CSVBASE_EXPR_THIRD_FAULT_1_20261116",
+  "source_condition_id": "CSVBASE_EXPR_THIRD_FAULT_1",
+  "batch_id": "B037",
+  "historical_verdict": "different_scoped",
+  "input_sha256": {
+    "ERB/MAIN.ERB": "a4d7b08185df78e0d19cc9b4470dd1ff3828c6c62d4360ce5d1df18bed1bab91",
+    "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+    "csv/CHARA30.CSV": "a87682688b5312ae929c6b44ff093a7df2eb1edfe3ae89f81fb4a4b826bb4f60",
+    "emuera.config": "7c37efd9049278258fa7b9572e7567d0cac53d6dcc12e2a7d75720136e816a18"
+  },
+  "expected_returncode": 1,
+  "expected_public_stdout_sha256": "31bd2af46cc986407da8cac60c0b43b610a5d88fe8c0451c1d52f0708f82a995",
+  "stdout_markers": [
+    "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+    "BEFORE_CSVBASE_EXPR_THIRD_FAULT_1_0",
+    "HELPER_1 COUNT=1 ORDER=1",
+    "HELPER_2 COUNT=2 ORDER=12",
+    "HELPER_3 COUNT=3 ORDER=123"
+  ],
+  "stdout_must_not_emit": [
+    "AFTER_CSVBASE_EXPR_THIRD_FAULT_1_0",
+    "DONE_CSVBASE_EXPR_THIRD_FAULT_1"
+  ],
+  "native_stop_line": 29,
+  "native_diagnostic": "0による除算が行なわれました",
+  "native_warning_lines": [
+    "警告Lv1:CHARA30.CSV:22行目:CFLAGの0番目の要素は既に定義されています(上書きします)"
+  ],
+  "native_warning_source_lines": [
+    "CFLAG,0,1"
+  ],
+  "baseline_94126ec": {
+    "returncode": 1,
+    "native_stop_line_matches": true,
+    "native_diagnostic_present": true,
+    "native_warnings_present": false,
+    "public_stdout_matches_after_newline_normalization": true
+  }
+}

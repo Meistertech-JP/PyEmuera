@@ -1,0 +1,542 @@
+{
+  "survey_sha256": "9a9497c5cff98477e17d068d10e06a97f29f0dd2306650d8bd64b3041c943124",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "cases": {
+    "CATCH_REQUIRED_MISSING_ENDCATCH_20261115": {
+      "requirement_axes": [
+        "REQ3107",
+        "REQ3139"
+      ],
+      "scope": "paired or orphan CATCH guard and observed continuation",
+      "stored_native_markers": [
+        "警告Lv2:CASE.ERB:6行目:CATCHに対応するENDCATCHが見つかりません",
+        "BEFORE_MISSING_ENDCATCH",
+        "MISSING_CLOSER_CATCH_BODY",
+        "AFTER_BODY_WITHOUT_CLOSER"
+      ],
+      "candidate_exit": 0,
+      "stop": null,
+      "candidate_stack": [],
+      "post_fault_state": null,
+      "historical_cli_markers": [],
+      "historical_cli_stderr": [
+        "ERB/CASE.ERB:4: E_SYNTAX: Unclosed CATCH"
+      ],
+      "candidate_stdout_sha256": "ff28ca6c8161df42a62b461118c5d5fc8f82caac5630445b277b830b1c7dc821",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "refs": {
+        "fixture": {
+          "path": "evidence/catch-diagnostics-20261124/CATCH_REQUIRED_MISSING_ENDCATCH_20261115/CASE.ERB",
+          "sha256": "3bd25c4647473368652d1577232db81ce2bd695b8d620bc201f0ac6dc21fa466"
+        },
+        "native": {
+          "path": "evidence/catch-diagnostics-20261124/CATCH_REQUIRED_MISSING_ENDCATCH_20261115/native-01.log",
+          "sha256": "e1e408664f9cf804f0da103b40a4421ad685758ff3796cf6db1be2a2194a1815"
+        },
+        "native-02": {
+          "path": "evidence/catch-diagnostics-20261124/CATCH_REQUIRED_MISSING_ENDCATCH_20261115/native-02.log",
+          "sha256": "e1e408664f9cf804f0da103b40a4421ad685758ff3796cf6db1be2a2194a1815"
+        },
+        "before_stdout": {
+          "path": "evidence/catch-diagnostics-20261124/CATCH_REQUIRED_MISSING_ENDCATCH_20261115/public-stdout.txt",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+        },
+        "before_stderr": {
+          "path": "evidence/catch-diagnostics-20261124/CATCH_REQUIRED_MISSING_ENDCATCH_20261115/public-stderr.txt",
+          "sha256": "bef53733c1ef4b94d81212909829fe77fe40d1be29a060760537b357726951ba"
+        }
+      }
+    },
+    "CATCH_REQUIRED_ORPHAN_ENDCATCH_20261115": {
+      "requirement_axes": [
+        "REQ3107",
+        "REQ3139"
+      ],
+      "scope": "paired or orphan CATCH guard and observed continuation",
+      "stored_native_markers": [
+        "警告Lv2:CASE.ERB:4行目:対応するCATCHのないENDCATCHです",
+        "BEFORE_ORPHAN_ENDCATCH"
+      ],
+      "candidate_exit": 1,
+      "stop": [
+        4,
+        "対応するCATCHのないENDCATCHです"
+      ],
+      "candidate_stack": [
+        "at @SYSTEM_TITLE ERB/CASE.ERB:4"
+      ],
+      "post_fault_state": null,
+      "historical_cli_markers": [],
+      "historical_cli_stderr": [
+        "ERB/CASE.ERB:4: E_SYNTAX: Unmatched ENDCATCH"
+      ],
+      "candidate_stdout_sha256": "5a8f0a785dd3dcd46d6d61f5fe5436f372594a71c0078beaf87079bb5a9f629e",
+      "candidate_stderr_sha256": "320304cb535c6e4547d0d62b408b9e022f6bc53c38f515e92db16bcf6b34c1d8",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "refs": {
+        "fixture": {
+          "path": "evidence/catch-diagnostics-20261124/CATCH_REQUIRED_ORPHAN_ENDCATCH_20261115/CASE.ERB",
+          "sha256": "1c5d6831ea952eed06a9ab900044f3b7cdc3c4893e254db456d20b40b96428fc"
+        },
+        "native": {
+          "path": "evidence/catch-diagnostics-20261124/CATCH_REQUIRED_ORPHAN_ENDCATCH_20261115/native-01.log",
+          "sha256": "5bf5cc87fc78148dbb964fdff36d5c19a959899ed658951cd5b81b08d1714740"
+        },
+        "native-02": {
+          "path": "evidence/catch-diagnostics-20261124/CATCH_REQUIRED_ORPHAN_ENDCATCH_20261115/native-02.log",
+          "sha256": "5bf5cc87fc78148dbb964fdff36d5c19a959899ed658951cd5b81b08d1714740"
+        },
+        "before_stdout": {
+          "path": "evidence/catch-diagnostics-20261124/CATCH_REQUIRED_ORPHAN_ENDCATCH_20261115/public-stdout.txt",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+        },
+        "before_stderr": {
+          "path": "evidence/catch-diagnostics-20261124/CATCH_REQUIRED_ORPHAN_ENDCATCH_20261115/public-stderr.txt",
+          "sha256": "306f3994e6f2a93ec1d543f41f984dc35bed11e30d69f3b44eb1b0c4c9191e42"
+        }
+      }
+    },
+    "TRYTRANSFER285_TRYJUMP_found_callee_fault": {
+      "requirement_axes": [
+        "REQ0499"
+      ],
+      "scope": "callee reached before fault; selected stack and markers",
+      "stored_native_markers": [
+        "ZZ285_TRYJUMP_BEFORE=1",
+        "ZZ285_CALLEE_ENTERED=1",
+        "ZZ285_CALLEE_ARG=41",
+        "ZZ285_COUNT_AT_ENTRY=1",
+        "ZZ285_ORDER_AT_ENTRY=1"
+      ],
+      "candidate_exit": 1,
+      "stop": [
+        18,
+        "0による除算が行なわれました"
+      ],
+      "candidate_stack": [
+        "at @SYSTEM_TITLE ERB/ZZ285.ERB:7",
+        "at @ZZ285_FAULT ERB/ZZ285.ERB:18"
+      ],
+      "post_fault_state": null,
+      "historical_cli_markers": [
+        "ZZ285_TRYJUMP_BEFORE=1",
+        "ZZ285_CALLEE_ENTERED=1",
+        "ZZ285_CALLEE_ARG=41",
+        "ZZ285_COUNT_AT_ENTRY=1",
+        "ZZ285_ORDER_AT_ENTRY=1"
+      ],
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/ZZ285.ERB:18: E_ARITH: 0による除算が行なわれました",
+        "  at @ZZ285_FAULT ERB/ZZ285.ERB:18"
+      ],
+      "candidate_stdout_sha256": "f5c0134d5a0e099b0cbd9609d7ac6428e24390934fb3885a2ca35eef345799a3",
+      "candidate_stderr_sha256": "c7bc99c01930d20ebae9af1850bb90b9fd1f738a18cb86ec03942e2a86ae0749",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "refs": {
+        "fixture": {
+          "path": "evidence/try-transfer-diagnostics-20261124/ZZ285_TRYJUMP_FAULT/ERB/ZZ285.ERB",
+          "sha256": "75548815cb8d4e3753779a829a6f0bfeab595227fee7e9621e0cb126b6f22aa7"
+        },
+        "header": {
+          "path": "evidence/try-transfer-diagnostics-20261124/ZZ285_TRYJUMP_FAULT/ERB/ZZ285.ERH",
+          "sha256": "ff6114a4ab50a67ed91582dbbbbb987bfee3f4d79e26d1c4401fc47238e700f4"
+        },
+        "native-01": {
+          "path": "evidence/try-transfer-diagnostics-20261124/ZZ285_TRYJUMP_FAULT/native-01/emuera.log",
+          "sha256": "d53ea103e4ecc25e6c6b86f0495423beecf7d68e6f4e8e4a2bb411783e6100ab"
+        },
+        "native-02": {
+          "path": "evidence/try-transfer-diagnostics-20261124/ZZ285_TRYJUMP_FAULT/native-02/emuera.log",
+          "sha256": "d53ea103e4ecc25e6c6b86f0495423beecf7d68e6f4e8e4a2bb411783e6100ab"
+        },
+        "before_stdout": {
+          "path": "evidence/try-transfer-diagnostics-20261124/ZZ285_TRYJUMP_FAULT/public-01/verified.stdout.bin",
+          "sha256": "a812287dd09c1514329f39f155a4a76502ef6d2092bd5267589893a478113abe"
+        },
+        "before_stderr": {
+          "path": "evidence/try-transfer-diagnostics-20261124/ZZ285_TRYJUMP_FAULT/public-01/verified.stderr.bin",
+          "sha256": "42b55428eaa571eaa76e89209220bb807d9a14e2829c23d28e21604e4e2f5b71"
+        },
+        "native": {
+          "path": "evidence/try-transfer-diagnostics-20261124/ZZ285_TRYJUMP_FAULT/native-01/emuera.log",
+          "sha256": "d53ea103e4ecc25e6c6b86f0495423beecf7d68e6f4e8e4a2bb411783e6100ab"
+        }
+      }
+    },
+    "TRYJUMP_TCJ_ARGUMENT_FAULT_20261116": {
+      "requirement_axes": [
+        "REQ0564",
+        "REQ3266"
+      ],
+      "scope": "fault before transfer with post-fault debugger fields",
+      "stored_native_markers": [
+        "BEFORE",
+        "MAIN_ENTER",
+        "ARG N=0 A=1 O=2"
+      ],
+      "candidate_exit": 1,
+      "stop": [
+        20,
+        "0による除算が行なわれました"
+      ],
+      "candidate_stack": [
+        "at @SYSTEM_TITLE ERB/CASE.ERB:12",
+        "at @TJ_MAIN ERB/CASE.ERB:20"
+      ],
+      "post_fault_state": {
+        "fixture_capture": {
+          "path": "inputs/tryjump-tcj-argument-fault/native-debugger.txt",
+          "sha256": "b443873d0f8e90eb1031ee4d377723dfca15c90a7ad2370042133f0452b1d44c",
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "arguments": [
+            "-Debug"
+          ],
+          "process_outcome": "forced_termination"
+        },
+        "matched_fields": {
+          "NAME": 0,
+          "ARG": 1,
+          "ORDER": 2,
+          "BODY": 0,
+          "CATCH": 0,
+          "A": 0,
+          "RESULT": 701,
+          "RESULTS": "\"KEEP\""
+        }
+      },
+      "historical_cli_markers": [
+        "BEFORE",
+        "MAIN_ENTER",
+        "ARG N=0 A=1 O=2"
+      ],
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/CASE.ERB:20: E_ARITH: 0による除算が行なわれました",
+        "  at @SYSTEM_TITLE ERB/CASE.ERB:12",
+        "  at @TJ_MAIN ERB/CASE.ERB:20"
+      ],
+      "candidate_stdout_sha256": "88d39ada3e5b24701d252b4156d102fd3be2bd2eda13fdedec8e1db5a1b5414b",
+      "candidate_stderr_sha256": "c25830e17b4d90535b25397c7380c3a22200e348c5a0e6bb68eb7150934c0dd7",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "refs": {
+        "fixture": {
+          "path": "evidence/try-jump-followup-20261116/TCJ_ARGUMENT_FAULT/CASE.ERB",
+          "sha256": "7231d397b1235470aa4d8405c2e3053e3f157e18d31e724f4823299a1bd2d29b"
+        },
+        "header": {
+          "path": "evidence/try-jump-followup-20261116/Header.ERH",
+          "sha256": "8b72f7150fae9042bd87808daa8ebc1caa5fe11d19e41dc16f93ae50b5bd94d7"
+        },
+        "native": {
+          "path": "evidence/try-jump-followup-20261116/TCJ_ARGUMENT_FAULT/native.log",
+          "sha256": "6a4910bd225859109e023e44f7d66e9a7df031ecb5ecf51e885cdef72ff8b16c"
+        },
+        "before_stdout": {
+          "path": "evidence/try-jump-followup-20261116/TCJ_ARGUMENT_FAULT/pyemuera-3.0.0.stdout.bin",
+          "sha256": "fb7873e8dd3bfc533977f99affdd3be49b982c6ebe1a51fc268bdd7636f718e8"
+        },
+        "before_stderr": {
+          "path": "evidence/try-jump-followup-20261116/TCJ_ARGUMENT_FAULT/pyemuera-3.0.0.stderr.bin",
+          "sha256": "d3fb18d363cd01f8faa846b9fd40010fe773cc427c1dd055332e8a3c0a651a88"
+        }
+      }
+    },
+    "TRYJUMP_TCJ_CALLEE_FAULT_20261116": {
+      "requirement_axes": [
+        "REQ0564",
+        "REQ3266"
+      ],
+      "scope": "callee reached before fault; selected stack and markers",
+      "stored_native_markers": [
+        "BEFORE",
+        "MAIN_ENTER",
+        "ARG N=0 A=1 O=2",
+        "BODY X=41 Y=73 N=0 A=1 O=2"
+      ],
+      "candidate_exit": 1,
+      "stop": [
+        47,
+        "0による除算が行なわれました"
+      ],
+      "candidate_stack": [
+        "at @SYSTEM_TITLE ERB/CASE.ERB:12",
+        "at @TJ_MAIN ERB/CASE.ERB:20",
+        "at @TJ_DEST ERB/CASE.ERB:47"
+      ],
+      "post_fault_state": null,
+      "historical_cli_markers": [
+        "BEFORE",
+        "MAIN_ENTER",
+        "ARG N=0 A=1 O=2",
+        "BODY X=41 Y=73 N=0 A=1 O=2"
+      ],
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/CASE.ERB:47: E_ARITH: 0による除算が行なわれました",
+        "  at @SYSTEM_TITLE ERB/CASE.ERB:12",
+        "  at @TJ_DEST ERB/CASE.ERB:47"
+      ],
+      "candidate_stdout_sha256": "3098af62845c3c20f04358e7bdcfa223fbfd2046ae34710ec87bdc37b68a614b",
+      "candidate_stderr_sha256": "e16935c916fecfbba46cd7ca2653afbdcff3f58a223bef231ab236f7341a04c7",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "refs": {
+        "fixture": {
+          "path": "evidence/try-jump-followup-20261116/TCJ_CALLEE_FAULT/CASE.ERB",
+          "sha256": "64aa9e1793f522a690ef7c528beb0cec5ef5a0f8f462faf0918f67e3cf71f573"
+        },
+        "header": {
+          "path": "evidence/try-jump-followup-20261116/Header.ERH",
+          "sha256": "8b72f7150fae9042bd87808daa8ebc1caa5fe11d19e41dc16f93ae50b5bd94d7"
+        },
+        "native": {
+          "path": "evidence/try-jump-followup-20261116/TCJ_CALLEE_FAULT/native.log",
+          "sha256": "8035a8a2253d10e4a27c223b7bbb9403d183d9359f7483e2ef1c435bcbaac0c7"
+        },
+        "before_stdout": {
+          "path": "evidence/try-jump-followup-20261116/TCJ_CALLEE_FAULT/pyemuera-3.0.0.stdout.bin",
+          "sha256": "f8061323c9407abf46ec9b7230a75255a040b18c6b7a41904f3e0a4e7d3ae0d0"
+        },
+        "before_stderr": {
+          "path": "evidence/try-jump-followup-20261116/TCJ_CALLEE_FAULT/pyemuera-3.0.0.stderr.bin",
+          "sha256": "b63512a913561c0d538a969d5fc6b486de014147d2374d8f8ac4578a10aa3c47"
+        }
+      }
+    },
+    "TRYJUMP_TCJF_ARGUMENT_FAULT_20261116": {
+      "requirement_axes": [
+        "REQ0579",
+        "REQ3270"
+      ],
+      "scope": "fault before transfer with post-fault debugger fields",
+      "stored_native_markers": [
+        "BEFORE",
+        "MAIN_ENTER",
+        "NAME N=1 A=0 O=1",
+        "ARG N=1 A=1 O=12"
+      ],
+      "candidate_exit": 1,
+      "stop": [
+        20,
+        "0による除算が行なわれました"
+      ],
+      "candidate_stack": [
+        "at @SYSTEM_TITLE ERB/CASE.ERB:12",
+        "at @TJ_MAIN ERB/CASE.ERB:20"
+      ],
+      "post_fault_state": {
+        "fixture_capture": {
+          "path": "inputs/tryjump-tcjf-argument-fault/native-debugger.txt",
+          "sha256": "01acb5024f827f301ad1dd0515953d6410dd74c4720c75a35de75fba67bebd49",
+          "engine_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+          "arguments": [
+            "-Debug"
+          ],
+          "process_outcome": "forced_termination"
+        },
+        "matched_fields": {
+          "NAME": 1,
+          "ARG": 1,
+          "ORDER": 12,
+          "BODY": 0,
+          "CATCH": 0,
+          "A": 0,
+          "RESULT": 701,
+          "RESULTS": "\"KEEP\""
+        }
+      },
+      "historical_cli_markers": [
+        "BEFORE",
+        "MAIN_ENTER",
+        "NAME N=1 A=0 O=1",
+        "ARG N=1 A=1 O=12"
+      ],
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/CASE.ERB:20: E_ARITH: 0による除算が行なわれました",
+        "  at @SYSTEM_TITLE ERB/CASE.ERB:12",
+        "  at @TJ_MAIN ERB/CASE.ERB:20"
+      ],
+      "candidate_stdout_sha256": "f47da443286733103fc6162e0f43a9b90b3eb868a49418fb662db71f7f899aae",
+      "candidate_stderr_sha256": "c25830e17b4d90535b25397c7380c3a22200e348c5a0e6bb68eb7150934c0dd7",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "refs": {
+        "fixture": {
+          "path": "evidence/try-jump-followup-20261116/TCJF_ARGUMENT_FAULT/CASE.ERB",
+          "sha256": "ef20606f3bfe19b41ec57dad8f2157765b6eb0342b32022174c569e648880eeb"
+        },
+        "header": {
+          "path": "evidence/try-jump-followup-20261116/Header.ERH",
+          "sha256": "8b72f7150fae9042bd87808daa8ebc1caa5fe11d19e41dc16f93ae50b5bd94d7"
+        },
+        "native": {
+          "path": "evidence/try-jump-followup-20261116/TCJF_ARGUMENT_FAULT/native.log",
+          "sha256": "c44461c8e500af61550150906b4fbf3cccaa278d1f47831ca81e06f39b371a1b"
+        },
+        "before_stdout": {
+          "path": "evidence/try-jump-followup-20261116/TCJF_ARGUMENT_FAULT/pyemuera-3.0.0.stdout.bin",
+          "sha256": "765ab2273c976dc13edc80ccc7921c8b5f446404227c72cdd4df843ba3ad91d0"
+        },
+        "before_stderr": {
+          "path": "evidence/try-jump-followup-20261116/TCJF_ARGUMENT_FAULT/pyemuera-3.0.0.stderr.bin",
+          "sha256": "d3fb18d363cd01f8faa846b9fd40010fe773cc427c1dd055332e8a3c0a651a88"
+        }
+      }
+    },
+    "TRYJUMP_TCJF_CALLEE_FAULT_20261116": {
+      "requirement_axes": [
+        "REQ0579",
+        "REQ3270"
+      ],
+      "scope": "callee reached before fault; selected stack and markers",
+      "stored_native_markers": [
+        "BEFORE",
+        "MAIN_ENTER",
+        "NAME N=1 A=0 O=1",
+        "ARG N=1 A=1 O=12",
+        "BODY X=41 Y=73 N=1 A=1 O=12"
+      ],
+      "candidate_exit": 1,
+      "stop": [
+        47,
+        "0による除算が行なわれました"
+      ],
+      "candidate_stack": [
+        "at @SYSTEM_TITLE ERB/CASE.ERB:12",
+        "at @TJ_MAIN ERB/CASE.ERB:20",
+        "at @TJ_DEST ERB/CASE.ERB:47"
+      ],
+      "post_fault_state": null,
+      "historical_cli_markers": [
+        "BEFORE",
+        "MAIN_ENTER",
+        "NAME N=1 A=0 O=1",
+        "ARG N=1 A=1 O=12",
+        "BODY X=41 Y=73 N=1 A=1 O=12"
+      ],
+      "historical_cli_stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/CASE.ERB:47: E_ARITH: 0による除算が行なわれました",
+        "  at @SYSTEM_TITLE ERB/CASE.ERB:12",
+        "  at @TJ_DEST ERB/CASE.ERB:47"
+      ],
+      "candidate_stdout_sha256": "e422e1d516d8f54a0a1bea68df18161f0c0174a79b66f44a70dca4354269c5d0",
+      "candidate_stderr_sha256": "e16935c916fecfbba46cd7ca2653afbdcff3f58a223bef231ab236f7341a04c7",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "refs": {
+        "fixture": {
+          "path": "evidence/try-jump-followup-20261116/TCJF_CALLEE_FAULT/CASE.ERB",
+          "sha256": "040f6f6a21153e336304369d145bd83d831f8120b29b920f97145cc361da2351"
+        },
+        "header": {
+          "path": "evidence/try-jump-followup-20261116/Header.ERH",
+          "sha256": "8b72f7150fae9042bd87808daa8ebc1caa5fe11d19e41dc16f93ae50b5bd94d7"
+        },
+        "native": {
+          "path": "evidence/try-jump-followup-20261116/TCJF_CALLEE_FAULT/native.log",
+          "sha256": "d4facca1ded5358f577bc6165e7d28e6a4ef720031fc07ab38d82fd189552983"
+        },
+        "before_stdout": {
+          "path": "evidence/try-jump-followup-20261116/TCJF_CALLEE_FAULT/pyemuera-3.0.0.stdout.bin",
+          "sha256": "53b38b5792431bac78a006d6077ccb06ef7439cf81efeb4f80160f717b1eedc5"
+        },
+        "before_stderr": {
+          "path": "evidence/try-jump-followup-20261116/TCJF_CALLEE_FAULT/pyemuera-3.0.0.stderr.bin",
+          "sha256": "b63512a913561c0d538a969d5fc6b486de014147d2374d8f8ac4578a10aa3c47"
+        }
+      }
+    },
+    "TRYFORM_SHARED_MISSING_ENDCATCH_20261116": {
+      "requirement_axes": [
+        "REQ3255"
+      ],
+      "scope": "fixture repeated from shared TRYCCALL parser guard; no independent invocation of target spelling",
+      "stored_native_markers": [
+        "警告Lv2:CASE.ERB:6行目:CATCHに対応するENDCATCHが見つかりません",
+        "BEFORE_MISSING_ENDCATCH",
+        "MISSING_CLOSER_CATCH_BODY",
+        "AFTER_BODY_WITHOUT_CLOSER"
+      ],
+      "candidate_exit": 0,
+      "stop": null,
+      "candidate_stack": [],
+      "post_fault_state": null,
+      "historical_cli_markers": [],
+      "historical_cli_stderr": [
+        "ERB/CASE.ERB:4: E_SYNTAX: Unclosed CATCH"
+      ],
+      "candidate_stdout_sha256": "ff28ca6c8161df42a62b461118c5d5fc8f82caac5630445b277b830b1c7dc821",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "refs": {
+        "fixture": {
+          "path": "evidence/catch-diagnostics-20261124/CATCH_REQUIRED_MISSING_ENDCATCH_20261115/CASE.ERB",
+          "sha256": "3bd25c4647473368652d1577232db81ce2bd695b8d620bc201f0ac6dc21fa466"
+        },
+        "native": {
+          "path": "evidence/catch-diagnostics-20261124/CATCH_REQUIRED_MISSING_ENDCATCH_20261115/native-01.log",
+          "sha256": "e1e408664f9cf804f0da103b40a4421ad685758ff3796cf6db1be2a2194a1815"
+        },
+        "native-02": {
+          "path": "evidence/catch-diagnostics-20261124/CATCH_REQUIRED_MISSING_ENDCATCH_20261115/native-02.log",
+          "sha256": "e1e408664f9cf804f0da103b40a4421ad685758ff3796cf6db1be2a2194a1815"
+        },
+        "before_stdout": {
+          "path": "evidence/catch-diagnostics-20261124/CATCH_REQUIRED_MISSING_ENDCATCH_20261115/public-stdout.txt",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+        },
+        "before_stderr": {
+          "path": "evidence/catch-diagnostics-20261124/CATCH_REQUIRED_MISSING_ENDCATCH_20261115/public-stderr.txt",
+          "sha256": "bef53733c1ef4b94d81212909829fe77fe40d1be29a060760537b357726951ba"
+        }
+      }
+    },
+    "TRYJUMP_SHARED_ENDCATCH_GUARD_20261116": {
+      "requirement_axes": [
+        "REQ3267",
+        "REQ3271"
+      ],
+      "scope": "fixture repeated from shared TRYCCALL parser guard; no independent invocation of target spelling",
+      "stored_native_markers": [
+        "警告Lv2:CASE.ERB:6行目:CATCHに対応するENDCATCHが見つかりません",
+        "BEFORE_MISSING_ENDCATCH",
+        "MISSING_CLOSER_CATCH_BODY",
+        "AFTER_BODY_WITHOUT_CLOSER"
+      ],
+      "candidate_exit": 0,
+      "stop": null,
+      "candidate_stack": [],
+      "post_fault_state": null,
+      "historical_cli_markers": [],
+      "historical_cli_stderr": [
+        "ERB/CASE.ERB:4: E_SYNTAX: Unclosed CATCH"
+      ],
+      "candidate_stdout_sha256": "ff28ca6c8161df42a62b461118c5d5fc8f82caac5630445b277b830b1c7dc821",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "fixture_config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "refs": {
+        "fixture": {
+          "path": "evidence/catch-diagnostics-20261124/CATCH_REQUIRED_MISSING_ENDCATCH_20261115/CASE.ERB",
+          "sha256": "3bd25c4647473368652d1577232db81ce2bd695b8d620bc201f0ac6dc21fa466"
+        },
+        "native": {
+          "path": "evidence/catch-diagnostics-20261124/CATCH_REQUIRED_MISSING_ENDCATCH_20261115/native-01.log",
+          "sha256": "e1e408664f9cf804f0da103b40a4421ad685758ff3796cf6db1be2a2194a1815"
+        },
+        "native-02": {
+          "path": "evidence/catch-diagnostics-20261124/CATCH_REQUIRED_MISSING_ENDCATCH_20261115/native-02.log",
+          "sha256": "e1e408664f9cf804f0da103b40a4421ad685758ff3796cf6db1be2a2194a1815"
+        },
+        "before_stdout": {
+          "path": "evidence/catch-diagnostics-20261124/CATCH_REQUIRED_MISSING_ENDCATCH_20261115/public-stdout.txt",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265"
+        },
+        "before_stderr": {
+          "path": "evidence/catch-diagnostics-20261124/CATCH_REQUIRED_MISSING_ENDCATCH_20261115/public-stderr.txt",
+          "sha256": "bef53733c1ef4b94d81212909829fe77fe40d1be29a060760537b357726951ba"
+        }
+      }
+    }
+  }
+}

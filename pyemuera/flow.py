@@ -23,14 +23,17 @@ STATES = {
 DOTRAIN_PHASES = {'EVENTTRAIN', 'SHOW_STATUS', 'SHOW_USERCOM', 'USERCOM', 'EVENTCOMEND'}
 
 
-def phase_call(vm, name, *, event=False, optional=True):
+def phase_call(vm, name, *, event=False, optional=True, phase=None):
     previous = vm.train_phase
-    vm.train_phase = name
+    vm.train_phase = phase or name
     if vm.journal:
         vm.journal.phase = name
         vm.journal.note('system_call', function=name)
     try:
-        return vm.event(name) if event else vm.call(name, optional=optional)
+        result = vm.event(name) if event else vm.call(name, optional=optional)
+        if vm.pending_train_command is not None and not vm.frames:
+            raise TrainRequest(vm.pending_train_command)
+        return result
     finally:
         vm.train_phase = previous
         if vm.journal:
@@ -46,12 +49,7 @@ def finish_queue(vm, *, skip_callback=False):
     vm.console.skip_print = skip_callback
     # CALLTRAINEND is not an event and runs inline for STOPCALLTRAIN.
     if vm.train_context and vm.train_phase is None:
-        previous = vm.train_phase
-        vm.train_phase = 'EVENTCOMEND'
-        try:
-            vm.call('CALLTRAINEND', optional=True)
-        finally:
-            vm.train_phase = previous
+        phase_call(vm, 'CALLTRAINEND', optional=True, phase='EVENTCOMEND')
     else:
         vm.call('CALLTRAINEND', optional=True)
 
@@ -93,7 +91,10 @@ def request_begin(vm, keyword):
         )
     vm.pending_begin = keyword
     try:
-        vm._finish([0])
+        # BEGIN calls ProcessState.Return(0) directly. The RETURN instruction
+        # writes RESULT separately; BEGIN must preserve it for the next state.
+        frame = vm.frames[-1]
+        vm._return_frame('' if 'FUNCTIONS' in frame.function.attributes else 0)
     finally:
         vm.ui.update(
             color=vm.default_color,
@@ -121,6 +122,8 @@ def native_train_phase(vm):
         'SHOW_JUEL': 'Ablup_CallShowJuel',
         'SHOW_ABLUP_SELECT': 'Ablup_CallShowAblupSelect',
     }
+    if vm.pending_train_command is not None:
+        return 'Train_DoTrain'
     phase = vm.train_phase or ''
     if phase in names:
         return names[phase]
@@ -136,7 +139,16 @@ def train_command(vm, op, arg):
         raise EraError(op + ' cannot run inside an expression function', code='E_FLOW')
     if op == 'STOPCALLTRAIN':
         # VOID argument builder discards any text without evaluating it.
+        has_callback = vm.train_queue is not None and 'CALLTRAINEND' in vm.program.functions
         finish_queue(vm)
+        if has_callback:
+            # ClearCommands dispatches CALLTRAINEND with a null return address.
+            # Returning into the still-active STOPCALLTRAIN caller stops the
+            # native interpreter at runScriptProc's next line lookup.
+            raise EraError(
+                'System.NullReferenceException:オブジェクト参照がオブジェクト インスタンスに設定されていません。',
+                code='E_FLOW',
+            )
         return
     # Native ArgumentBuilder runs before DoInstruction, even when the VM
     # lazily constructs a first-used instruction. It may reject types or
@@ -153,7 +165,7 @@ def train_command(vm, op, arg):
     context.runtime = True
     integer_terms(context, op, arg)
     if op == 'DOTRAIN':
-        if vm.train_context is None or vm.train_phase not in DOTRAIN_PHASES:
+        if vm.train_context is None or vm.train_phase not in DOTRAIN_PHASES or vm.pending_train_command is not None:
             vm.console.write(native_train_phase(vm), True)
             raise EraError(
                 'DOTRAIN命令をこの位置で実行することはできません', code='E_FLOW'
@@ -195,7 +207,8 @@ def train_command(vm, op, arg):
         raise EraError(
             'DOTRAIN命令にTRAINNAMEの配列数以上の値が渡されました', code='E_INDEX'
         )
-    raise TrainRequest(value)
+    # Train_DoTrain is dispatched only after the active script returns.
+    vm.pending_train_command = value
 
 
 def transition_required(vm, event):
@@ -309,7 +322,7 @@ def shop(vm, loaded=False, *, autosave=True):
 
 
 def clear_selection_temporaries(vm):
-    for name in ('UP', 'DOWN', 'LOSEBASE'):
+    for name in ('UP', 'DOWN', 'LOSEBASE', 'DOWNBASE', 'CUP', 'CDOWN'):
         vm.data.variables[name].values.clear()
 
 
@@ -380,7 +393,7 @@ def execute_selected(vm, csv_id):
 def train(vm):
     for name, value in [('ASSIPLAY', 0), ('PREVCOM', -1), ('NEXTCOM', -1)]:
         vm.set(name, value)
-    for name in ('TFLAG', 'GOTJUEL', 'TEQUIP', 'EX', 'PALAM', 'SOURCE'):
+    for name in ('TFLAG', 'GOTJUEL', 'TEQUIP', 'EX', 'PALAM', 'SOURCE', 'TCVAR'):
         vm.data.variables[name].values.clear()
     for character in range(vm.data.character_count):
         vm.data.reset_stain(character)
@@ -416,12 +429,11 @@ def train(vm):
                     vm.console.wait()
                 # PREVCOM is script-managed, apart from its BEGIN TRAIN reset.
             except TrainRequest as request:
-                vm.clear_frames()
-                vm.train_queue = None  # DOTRAIN cancels without CALLTRAINEND.
-                vm.train_queue_index = 0
+                vm.pending_train_command = None
                 pending = request.command
     finally:
         vm.train_context = None
+        vm.pending_train_command = None
         vm.train_phase = None
 
 

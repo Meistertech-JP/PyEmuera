@@ -221,6 +221,100 @@
         "Int64"
       ]
     },
+    "CBGCLEAR": {
+      "min_args": 0,
+      "max_args": 0,
+      "handler": "unsupported_gui",
+      "reference_first": false,
+      "status": "argument_validation_only",
+      "source_implementation": "CBGClearMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": []
+    },
+    "CBGCLEARBUTTON": {
+      "min_args": 0,
+      "max_args": 0,
+      "handler": "unsupported_gui",
+      "reference_first": false,
+      "status": "argument_validation_only",
+      "source_implementation": "CBGClearButtonMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": []
+    },
+    "CBGREMOVEBMAP": {
+      "min_args": 0,
+      "max_args": 0,
+      "handler": "unsupported_gui",
+      "reference_first": false,
+      "status": "argument_validation_only",
+      "source_implementation": "CBGRemoveBMapMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": []
+    },
+    "CBGREMOVERANGE": {
+      "min_args": 2,
+      "max_args": 2,
+      "handler": "platform",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "CBGRemoveRangeMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "Int64",
+        "Int64"
+      ]
+    },
+    "CBGSETBMAPG": {
+      "min_args": 1,
+      "max_args": 1,
+      "handler": "unsupported_gui",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "CBGSetBMapGMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "Int64"
+      ]
+    },
+    "CBGSETBUTTONSPRITE": {
+      "min_args": 6,
+      "max_args": 7,
+      "handler": "platform",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "CBGSETButtonSpriteMethod"
+    },
+    "CBGSETG": {
+      "min_args": 4,
+      "max_args": 4,
+      "handler": "unsupported_gui",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "CBGSetGraphicsMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "Int64",
+        "Int64",
+        "Int64",
+        "Int64"
+      ]
+    },
+    "CBGSETSPRITE": {
+      "min_args": 4,
+      "max_args": 4,
+      "handler": "resource",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "CBGSetCIMGMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "string",
+        "Int64",
+        "Int64",
+        "Int64"
+      ],
+      "scope": "Missing-sprite result and existing-sprite coordinate validation; actual background update needs a graphics host"
+    },
     "CBRT": {
       "min_args": 1,
       "max_args": 1,
@@ -3164,6 +3258,45 @@
       "argument_diagnostic_policy": "v24_default_fixed",
       "argument_diagnostic_types": []
     },
+    "GGETCOLOR": {
+      "min_args": 3,
+      "max_args": 3,
+      "handler": "platform",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "GraphicsGetColorMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "Int64",
+        "Int64",
+        "Int64"
+      ]
+    },
+    "GHEIGHT": {
+      "min_args": 1,
+      "max_args": 1,
+      "handler": "platform",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "GraphicsStateMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "Int64"
+      ]
+    },
+    "GLOAD": {
+      "min_args": 2,
+      "max_args": 2,
+      "handler": "platform",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "GraphicsLoadMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "Int64",
+        "Int64"
+      ]
+    },
     "GROUPMATCH": {
       "min_args": 2,
       "max_args": 100000,
@@ -3216,6 +3349,18 @@
       },
       "v24_reference_id": "emuera1824-v24:fd0dd5b83ab3f929e69de0b9af739fa9bf785b6f510b30d11aaf44db35af182a",
       "v24_semantic_status": "runtime_pending"
+    },
+    "GWIDTH": {
+      "min_args": 1,
+      "max_args": 1,
+      "handler": "platform",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "GraphicsStateMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "Int64"
+      ]
     },
     "HTML_ESCAPE": {
       "min_args": 1,
@@ -4500,6 +4645,28 @@
       "v24_reference_id": "emuera1824-v24:fd0dd5b83ab3f929e69de0b9af739fa9bf785b6f510b30d11aaf44db35af182a",
       "v24_semantic_status": "runtime_pending"
     },
+    "MOUSEX": {
+      "min_args": 0,
+      "max_args": 0,
+      "handler": "platform",
+      "reference_first": false,
+      "status": "argument_validation_only",
+      "source_implementation": "MousePosMethod",
+      "host_requirement": "Native GUI viewport",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": []
+    },
+    "MOUSEY": {
+      "min_args": 0,
+      "max_args": 0,
+      "handler": "platform",
+      "reference_first": false,
+      "status": "argument_validation_only",
+      "source_implementation": "MousePosMethod",
+      "host_requirement": "Native GUI viewport",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": []
+    },
     "NOSAMES": {
       "min_args": 2,
       "max_args": 100000,
@@ -4926,6 +5093,16 @@
       "v24_reference_id": "emuera1824-v24:fd0dd5b83ab3f929e69de0b9af739fa9bf785b6f510b30d11aaf44db35af182a",
       "v24_semantic_status": "runtime_pending"
     },
+    "SETANIMETIMER": {
+      "min_args": 1,
+      "max_args": 1,
+      "handler": "platform",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "SetAnimeTimerMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": ["Int64"]
+    },
     "SIGN": {
       "min_args": 1,
       "max_args": 1,
@@ -4976,6 +5153,60 @@
       "argument_diagnostic_policy": "v24_default_fixed",
       "argument_diagnostic_types": [
         "Int64"
+      ]
+    },
+    "SPRITEANIMEADDFRAME": {
+      "min_args": 9,
+      "max_args": 9,
+      "handler": "unsupported_gui",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "SpriteAnimeAddFrameMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "string",
+        "Int64",
+        "Int64",
+        "Int64",
+        "Int64",
+        "Int64",
+        "Int64",
+        "Int64",
+        "Int64"
+      ]
+    },
+    "SPRITEANIMECREATE": {
+      "min_args": 3,
+      "max_args": 3,
+      "handler": "unsupported_gui",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "SpriteAnimeCreateMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "string",
+        "Int64",
+        "Int64"
+      ]
+    },
+    "SPRITECREATE": {
+      "min_args": 2,
+      "max_args": 6,
+      "handler": "unsupported_gui",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "SpriteCreateMethod"
+    },
+    "SPRITEDISPOSE": {
+      "min_args": 1,
+      "max_args": 1,
+      "handler": "resource",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "SpriteDisposeMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "string"
       ]
     },
     "SQRT": {
@@ -6318,6 +6549,186 @@
       "v24_reference_id": "emuera1824-v24:fd0dd5b83ab3f929e69de0b9af739fa9bf785b6f510b30d11aaf44db35af182a",
       "v24_semantic_status": "runtime_pending"
     },
+    "GCLEAR": {
+      "min_args": 2,
+      "max_args": 2,
+      "handler": "platform",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "GraphicsClearMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "Int64",
+        "Int64"
+      ]
+    },
+    "GCREATE": {
+      "min_args": 3,
+      "max_args": 3,
+      "handler": "platform",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "GraphicsCreateMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "Int64",
+        "Int64",
+        "Int64"
+      ]
+    },
+    "GCREATED": {
+      "min_args": 1,
+      "max_args": 1,
+      "handler": "platform",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "GraphicsStateMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "Int64"
+      ]
+    },
+    "GCREATEFROMFILE": {
+      "min_args": 2,
+      "max_args": 2,
+      "handler": "platform",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "GraphicsCreateFromFileMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "Int64",
+        "string"
+      ]
+    },
+    "GDISPOSE": {
+      "min_args": 1,
+      "max_args": 1,
+      "handler": "platform",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "GraphicsDisposeMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "Int64"
+      ]
+    },
+    "GDRAWG": {
+      "min_args": 10,
+      "max_args": 11,
+      "handler": "unsupported_gui",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "GraphicsDrawGMethod"
+    },
+    "GDRAWGWITHMASK": {
+      "min_args": 5,
+      "max_args": 5,
+      "handler": "unsupported_gui",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "GraphicsDrawGWithMaskMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "Int64",
+        "Int64",
+        "Int64",
+        "Int64",
+        "Int64"
+      ]
+    },
+    "GDRAWSPRITE": {
+      "min_args": 2,
+      "max_args": 7,
+      "handler": "unsupported_gui",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "GraphicsDrawSpriteMethod"
+    },
+    "GFILLRECTANGLE": {
+      "min_args": 5,
+      "max_args": 5,
+      "handler": "unsupported_gui",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "GraphicsFillRectangleMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "Int64",
+        "Int64",
+        "Int64",
+        "Int64",
+        "Int64"
+      ]
+    },
+    "GSAVE": {
+      "min_args": 2,
+      "max_args": 2,
+      "handler": "platform",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "GraphicsSaveMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "Int64",
+        "Int64"
+      ]
+    },
+    "GSETBRUSH": {
+      "min_args": 2,
+      "max_args": 2,
+      "handler": "unsupported_gui",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "GraphicsSetBrushMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "Int64",
+        "Int64"
+      ]
+    },
+    "GSETCOLOR": {
+      "min_args": 4,
+      "max_args": 4,
+      "handler": "platform",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "GraphicsSetColorMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "Int64",
+        "Int64",
+        "Int64",
+        "Int64"
+      ]
+    },
+    "GSETFONT": {
+      "min_args": 3,
+      "max_args": 3,
+      "handler": "unsupported_gui",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "GraphicsSetFontMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "Int64",
+        "string",
+        "Int64"
+      ]
+    },
+    "GSETPEN": {
+      "min_args": 2,
+      "max_args": 2,
+      "handler": "unsupported_gui",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "GraphicsSetPenMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "Int64",
+        "Int64"
+      ]
+    },
     "HTML_GETPRINTEDSTR": {
       "min_args": 0,
       "max_args": 1,
@@ -6663,6 +7074,139 @@
       "argument_diagnostic_types": []
     },
     "SPRITECREATED": {
+      "min_args": 1,
+      "max_args": 1,
+      "handler": "resource",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "SpriteStateMethod",
+      "source_fixed_parameter_types": [
+        "string"
+      ],
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "string"
+      ],
+      "source_contract": {
+        "file": "GameData/Function/Creator.Method.cs",
+        "start_line": 3199,
+        "end_line": 3237,
+        "sha256": "c48c10978c72cb1e79a2430a82361a7e02439b44fc4356fcfa439dfd7258cd58"
+      },
+      "scope": "Absent sprite only for empty/comment-only RESOURCES catalog; active declarations fail E_UNSUPPORTED"
+    },
+    "SPRITESETPOS": {
+      "min_args": 3,
+      "max_args": 3,
+      "handler": "resource",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "SpriteSetPosMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "string",
+        "Int64",
+        "Int64"
+      ],
+      "scope": "Missing-sprite result, coordinate validation, and uncompressed BMP pixel reads; in-range PNG and animation reads require the graphics host"
+    },
+    "SPRITEWIDTH": {
+      "min_args": 1,
+      "max_args": 1,
+      "handler": "resource",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "SpriteStateMethod",
+      "source_fixed_parameter_types": [
+        "string"
+      ],
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "string"
+      ],
+      "source_contract": {
+        "file": "GameData/Function/Creator.Method.cs",
+        "start_line": 3199,
+        "end_line": 3237,
+        "sha256": "c48c10978c72cb1e79a2430a82361a7e02439b44fc4356fcfa439dfd7258cd58"
+      },
+      "scope": "Absent sprite only for empty/comment-only RESOURCES catalog; active declarations fail E_UNSUPPORTED"
+    },
+    "SPRITEGETCOLOR": {
+      "min_args": 3,
+      "max_args": 3,
+      "handler": "resource",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "SpriteGetColorMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "string",
+        "Int64",
+        "Int64"
+      ],
+      "scope": "Missing-sprite result, coordinate validation, and uncompressed BMP pixel reads; in-range PNG and animation reads require the graphics host"
+    },
+    "SPRITEHEIGHT": {
+      "min_args": 1,
+      "max_args": 1,
+      "handler": "resource",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "SpriteStateMethod",
+      "source_fixed_parameter_types": [
+        "string"
+      ],
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "string"
+      ],
+      "source_contract": {
+        "file": "GameData/Function/Creator.Method.cs",
+        "start_line": 3199,
+        "end_line": 3237,
+        "sha256": "c48c10978c72cb1e79a2430a82361a7e02439b44fc4356fcfa439dfd7258cd58"
+      },
+      "scope": "Absent sprite only for empty/comment-only RESOURCES catalog; active declarations fail E_UNSUPPORTED"
+    },
+    "SPRITEMOVE": {
+      "min_args": 3,
+      "max_args": 3,
+      "handler": "resource",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "SpriteSetPosMethod",
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "string",
+        "Int64",
+        "Int64"
+      ],
+      "scope": "Missing-sprite result, coordinate validation, and uncompressed BMP pixel reads; in-range PNG and animation reads require the graphics host"
+    },
+    "SPRITEPOSX": {
+      "min_args": 1,
+      "max_args": 1,
+      "handler": "resource",
+      "reference_first": false,
+      "status": "subset",
+      "source_implementation": "SpriteStateMethod",
+      "source_fixed_parameter_types": [
+        "string"
+      ],
+      "argument_diagnostic_policy": "v24_default_fixed",
+      "argument_diagnostic_types": [
+        "string"
+      ],
+      "source_contract": {
+        "file": "GameData/Function/Creator.Method.cs",
+        "start_line": 3199,
+        "end_line": 3237,
+        "sha256": "c48c10978c72cb1e79a2430a82361a7e02439b44fc4356fcfa439dfd7258cd58"
+      },
+      "scope": "Absent sprite only for empty/comment-only RESOURCES catalog; active declarations fail E_UNSUPPORTED"
+    },
+    "SPRITEPOSY": {
       "min_args": 1,
       "max_args": 1,
       "handler": "resource",

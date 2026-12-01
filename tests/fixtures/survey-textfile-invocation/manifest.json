@@ -1,0 +1,271 @@
+{
+  "cases": [
+    {
+      "case_id": "TEXTFILEINVOKE_SAVETEXTEXPR",
+      "route": "text-file-invocation-20261113-173",
+      "native_log_sha256": "449c0c0375d4449bb397a20ead03877696ae108e6214601df77a9b196c8f7891",
+      "markers": [
+        "TEXTIO0",
+        "TEXTIO4",
+        "TEXTIO8",
+        "TEXTIO12",
+        "TEXTIO16",
+        "TEXTIO20",
+        "TEXTIO24",
+        "TEXTIO28",
+        "TEXTIO32",
+        "TEXTIO35",
+        "TEXTIO37"
+      ]
+    },
+    {
+      "case_id": "TEXTFILEINVOKE_SAVETEXTCMD",
+      "route": "text-file-invocation-20261113-173",
+      "native_log_sha256": "449c0c0375d4449bb397a20ead03877696ae108e6214601df77a9b196c8f7891",
+      "markers": [
+        "TEXTIO2",
+        "TEXTIO6",
+        "TEXTIO10",
+        "TEXTIO14",
+        "TEXTIO18",
+        "TEXTIO22",
+        "TEXTIO26",
+        "TEXTIO30",
+        "TEXTIO39",
+        "TEXTIO42",
+        "TEXTIO44"
+      ]
+    },
+    {
+      "case_id": "TEXTFILEINVOKE_LOADTEXTEXPR",
+      "route": "text-file-invocation-20261113-173",
+      "native_log_sha256": "449c0c0375d4449bb397a20ead03877696ae108e6214601df77a9b196c8f7891",
+      "markers": [
+        "TEXTIO1",
+        "TEXTIO5",
+        "TEXTIO9",
+        "TEXTIO13",
+        "TEXTIO17",
+        "TEXTIO21",
+        "TEXTIO25",
+        "TEXTIO29",
+        "TEXTIO33",
+        "TEXTIO34",
+        "TEXTIO36",
+        "TEXTIO38"
+      ]
+    },
+    {
+      "case_id": "TEXTFILEINVOKE_LOADTEXTCMD",
+      "route": "text-file-invocation-20261113-173",
+      "native_log_sha256": "449c0c0375d4449bb397a20ead03877696ae108e6214601df77a9b196c8f7891",
+      "markers": [
+        "TEXTIO3",
+        "TEXTIO7",
+        "TEXTIO11",
+        "TEXTIO15",
+        "TEXTIO19",
+        "TEXTIO23",
+        "TEXTIO27",
+        "TEXTIO31",
+        "TEXTIO40",
+        "TEXTIO41",
+        "TEXTIO43",
+        "TEXTIO45"
+      ]
+    },
+    {
+      "case_id": "TEXTFILECOLLISION_LOADTEXTCMD",
+      "route": "LOADTEXTCMD",
+      "native_log_sha256": "a1611df52722ebe68d90da8468a9ec8c74c2ec82a0b3ed3bec398b6b759cf3ae",
+      "markers": []
+    },
+    {
+      "case_id": "TEXTFILECOLLISION_LOADTEXTEXPR",
+      "route": "LOADTEXTEXPR",
+      "native_log_sha256": "a1611df52722ebe68d90da8468a9ec8c74c2ec82a0b3ed3bec398b6b759cf3ae",
+      "markers": []
+    },
+    {
+      "case_id": "TEXTFILECOLLISION_SAVETEXTCMD",
+      "route": "SAVETEXTCMD",
+      "native_log_sha256": "0b42c419994dacbe3bfc9b13345bf003f3305984a26ef5e1ef266114cf10a234",
+      "markers": []
+    },
+    {
+      "case_id": "TEXTFILECOLLISION_SAVETEXTEXPR",
+      "route": "SAVETEXTEXPR",
+      "native_log_sha256": "0b42c419994dacbe3bfc9b13345bf003f3305984a26ef5e1ef266114cf10a234",
+      "markers": []
+    },
+    {
+      "case_id": "TEXTIO_PARENT_NORMAL_SAVETEXT_EXPR_20261116",
+      "route": "textio-parent-normal-gate-v2",
+      "native_log_sha256": "724b526dd91cc3515cbcfc163167d7d58837a024a0b130de784bf4e210f7a327",
+      "markers": [
+        "BEFORE SAVETEXT_EXPR_E0",
+        "AFTER SAVETEXT_EXPR_E0 C=1 INT=777 STR=[SENTINEL] OUT=[OUT_SENTINEL] COUNT=4 ORDER=1234",
+        "BEFORE SAVETEXT_EXPR_E1",
+        "AFTER SAVETEXT_EXPR_E1 C=1 INT=777 STR=[SENTINEL] OUT=[OUT_SENTINEL] COUNT=4 ORDER=1234",
+        "DONE NORMAL_GATE_V2"
+      ]
+    },
+    {
+      "case_id": "TEXTIO_PARENT_NORMAL_LOADTEXT_EXPR_20261116",
+      "route": "textio-parent-normal-gate-v2",
+      "native_log_sha256": "724b526dd91cc3515cbcfc163167d7d58837a024a0b130de784bf4e210f7a327",
+      "markers": [
+        "BEFORE LOADTEXT_EXPR_E0",
+        "AFTER LOADTEXT_EXPR_E0 C=-999 INT=777 STR=[SENTINEL] OUT=[ASCII] COUNT=3 ORDER=123",
+        "BEFORE LOADTEXT_EXPR_E1",
+        "AFTER LOADTEXT_EXPR_E1 C=-999 INT=777 STR=[SENTINEL] OUT=[ASCII] COUNT=3 ORDER=123",
+        "DONE NORMAL_GATE_V2"
+      ]
+    },
+    {
+      "case_id": "TEXTIO_PARENT_NORMAL_SAVETEXT_CMD_20261116",
+      "route": "textio-parent-normal-gate-v2",
+      "native_log_sha256": "724b526dd91cc3515cbcfc163167d7d58837a024a0b130de784bf4e210f7a327",
+      "markers": [
+        "BEFORE SAVETEXT_CMD_E0",
+        "AFTER SAVETEXT_CMD_E0 C=-999 INT=1 STR=[SENTINEL] OUT=[OUT_SENTINEL] COUNT=4 ORDER=1234",
+        "BEFORE SAVETEXT_CMD_E1",
+        "AFTER SAVETEXT_CMD_E1 C=-999 INT=1 STR=[SENTINEL] OUT=[OUT_SENTINEL] COUNT=4 ORDER=1234",
+        "DONE NORMAL_GATE_V2"
+      ]
+    },
+    {
+      "case_id": "TEXTIO_PARENT_NORMAL_LOADTEXT_CMD_20261116",
+      "route": "textio-parent-normal-gate-v2",
+      "native_log_sha256": "724b526dd91cc3515cbcfc163167d7d58837a024a0b130de784bf4e210f7a327",
+      "markers": [
+        "BEFORE LOADTEXT_CMD_E0",
+        "AFTER LOADTEXT_CMD_E0 C=-999 INT=777 STR=[ASCII] OUT=[OUT_SENTINEL] COUNT=3 ORDER=123",
+        "BEFORE LOADTEXT_CMD_E1",
+        "AFTER LOADTEXT_CMD_E1 C=-999 INT=777 STR=[ASCII] OUT=[OUT_SENTINEL] COUNT=3 ORDER=123",
+        "DONE NORMAL_GATE_V2"
+      ]
+    }
+  ],
+  "routes": {
+    "text-file-invocation-20261113-173": {
+      "inputs": {
+        "emuera.config": "objects/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/SEARCHBOUND01.ERB": "objects/7bfbbdcb8d9298ee60588e4bac9d1a61cf0761b4d8bdb5a30c02f41a77ede711"
+      },
+      "collision": false,
+      "native_log": "objects/449c0c0375d4449bb397a20ead03877696ae108e6214601df77a9b196c8f7891",
+      "written_files": {
+        ".pyemuera/text-root/txt00.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".pyemuera/text-root/txt01.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".pyemuera/text-root/txt02.txt": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+        ".pyemuera/text-root/txt03.txt": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+        ".pyemuera/text-root/txt04.txt": "481868aabe586b2a08c07657e7c2deb37bfa054baedf4e5d81e5f2a7c87124ac",
+        ".pyemuera/text-root/txt05.txt": "481868aabe586b2a08c07657e7c2deb37bfa054baedf4e5d81e5f2a7c87124ac",
+        ".pyemuera/text-root/txt06.txt": "3c3d758dba3e30091e3aa6aa0491c96fb38a39d239a7d53c5a47f2cb169650d5",
+        ".pyemuera/text-root/txt07.txt": "3c3d758dba3e30091e3aa6aa0491c96fb38a39d239a7d53c5a47f2cb169650d5",
+        ".pyemuera/text-root/txt08.txt": "f6f2c2de70e2c2c52a37b25caabfdeed834a11574d9f3bd346a1f4ad3b8db94e",
+        ".pyemuera/text-root/txt09.txt": "f6f2c2de70e2c2c52a37b25caabfdeed834a11574d9f3bd346a1f4ad3b8db94e",
+        ".pyemuera/text-root/txt10.txt": "35838b347017e0ce51757ce68f85b85bc70dd5610ce558cebb01f25f8cef6999",
+        ".pyemuera/text-root/txt11.txt": "35838b347017e0ce51757ce68f85b85bc70dd5610ce558cebb01f25f8cef6999",
+        ".pyemuera/text-root/txt12.txt": "76abfec101af50529a04704db28332f8edece7be044d9037ac7fa1dc94f7d092",
+        ".pyemuera/text-root/txt13.txt": "76abfec101af50529a04704db28332f8edece7be044d9037ac7fa1dc94f7d092",
+        ".pyemuera/text-root/txt14.txt": "b9842e9eaf57f04dd6933c0bf949190ebe12beef0815a83615d82d4d70374a6c",
+        ".pyemuera/text-root/txt15.txt": "b9842e9eaf57f04dd6933c0bf949190ebe12beef0815a83615d82d4d70374a6c",
+        ".pyemuera/text-sav/txt16.txt": "268a0aaff6cb5cafd132bf66776beffa4742e5ca29a71f9d10c0e930d3c15f5e",
+        ".pyemuera/text-sav/txt17.txt": "268a0aaff6cb5cafd132bf66776beffa4742e5ca29a71f9d10c0e930d3c15f5e"
+      },
+      "source_folder": "command-coverage-20261111/evidence/text-file-invocation-20261113-173/native-01"
+    },
+    "LOADTEXTCMD": {
+      "inputs": {
+        "emuera.config": "objects/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/SEARCHBOUND01.ERB": "objects/356b9811f7d3c0ca281de238d99d337aef4730dc6b97a0cccfb828a6ab84d7e3"
+      },
+      "collision": true,
+      "native_log": "objects/a1611df52722ebe68d90da8468a9ec8c74c2ec82a0b3ed3bec398b6b759cf3ae",
+      "written_files": {},
+      "source_folder": "command-coverage-20261111/evidence/text-file-collision-20261113-174/LOADTEXTCMD/native-01"
+    },
+    "LOADTEXTEXPR": {
+      "inputs": {
+        "emuera.config": "objects/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/SEARCHBOUND01.ERB": "objects/2ab2aa186b5e01c2f1ef6c2c9d47dbcd4bbf13a014e33b02d8287793aefb2f62"
+      },
+      "collision": true,
+      "native_log": "objects/a1611df52722ebe68d90da8468a9ec8c74c2ec82a0b3ed3bec398b6b759cf3ae",
+      "written_files": {},
+      "source_folder": "command-coverage-20261111/evidence/text-file-collision-20261113-174/LOADTEXTEXPR/native-01"
+    },
+    "SAVETEXTCMD": {
+      "inputs": {
+        "emuera.config": "objects/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/SEARCHBOUND01.ERB": "objects/1bc0963f2bd18fc06ce04d397d4e26f134b9345117850583889275353fa1a61a"
+      },
+      "collision": true,
+      "native_log": "objects/0b42c419994dacbe3bfc9b13345bf003f3305984a26ef5e1ef266114cf10a234",
+      "written_files": {},
+      "source_folder": "command-coverage-20261111/evidence/text-file-collision-20261113-174/SAVETEXTCMD/native-01"
+    },
+    "SAVETEXTEXPR": {
+      "inputs": {
+        "emuera.config": "objects/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "ERB/SEARCHBOUND01.ERB": "objects/a47d3aaf2607f811d218e0f06f5bb2e5ab7f1c5e88ec82ce71145c03e9cfe897"
+      },
+      "collision": true,
+      "native_log": "objects/0b42c419994dacbe3bfc9b13345bf003f3305984a26ef5e1ef266114cf10a234",
+      "written_files": {},
+      "source_folder": "command-coverage-20261111/evidence/text-file-collision-20261113-174/SAVETEXTEXPR/native-01"
+    },
+    "textio-parent-normal-gate-v2": {
+      "inputs": {
+        "ERB/TEXTIO.ERB": "objects/a66fb0b303e9ae42f0eee3a8a38e6f240b983dba24f4a5197cde9a23af1f7ef5",
+        "emuera.config": "objects/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "collision": false,
+      "native_log": "objects/724b526dd91cc3515cbcfc163167d7d58837a024a0b130de784bf4e210f7a327",
+      "written_files": {
+        ".pyemuera/text-root/txt07.txt": "3c3d758dba3e30091e3aa6aa0491c96fb38a39d239a7d53c5a47f2cb169650d5"
+      },
+      "native_wrap_joins": [
+        [
+          "AFTER SAVETEXT_EXPR_E0 C=1 INT=777 STR=[SENTINEL] OUT=[OUT_SENTINEL] COUNT=4 ORDER=1",
+          "234"
+        ],
+        [
+          "AFTER SAVETEXT_EXPR_E1 C=1 INT=777 STR=[SENTINEL] OUT=[OUT_SENTINEL] COUNT=4 ORDER=1",
+          "234"
+        ],
+        [
+          "AFTER SAVETEXT_CMD_E0 C=-999 INT=1 STR=[SENTINEL] OUT=[OUT_SENTINEL] COUNT=4 ORDER=1",
+          "234"
+        ],
+        [
+          "AFTER SAVETEXT_CMD_E1 C=-999 INT=1 STR=[SENTINEL] OUT=[OUT_SENTINEL] COUNT=4 ORDER=1",
+          "234"
+        ],
+        [
+          "AFTER LOADTEXT_CMD_E0 C=-999 INT=777 STR=[ASCII] OUT=[OUT_SENTINEL] COUNT=3 ORDER=12",
+          "3"
+        ],
+        [
+          "AFTER LOADTEXT_CMD_E1 C=-999 INT=777 STR=[ASCII] OUT=[OUT_SENTINEL] COUNT=3 ORDER=12",
+          "3"
+        ]
+      ],
+      "cli_arguments": [
+        "--debug",
+        "."
+      ],
+      "survey_source": {
+        "archive_sha256": "e5456003864cb94857b7c14d313f470f1d2357456a77c19ae6378a48d55f7ad2",
+        "index": "evidence/textio-gate-readback-historical/index.json",
+        "index_sha256": "2a6f58d49282b2a67362af9bbb5deb16ca136f5cfa7e4ed55d624609cfd56867",
+        "input_encoding_options": [
+          0,
+          1
+        ]
+      }
+    }
+  }
+}

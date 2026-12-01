@@ -1,0 +1,64 @@
+{
+  "config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.config",
+  "config_archive_member": "evidence/encodetouni-expression-order-20261113-190/empty_zero/native-01/emuera.config",
+  "cases": [
+    {
+      "case_id": "ENCODEUNIORDER190_empty_zero",
+      "script": "57d4430a669c5b991fe1f3e78ac6c3bf2905203d4c75e52db123479ead933074.erb",
+      "name": "SEARCHBOUND01.ERB",
+      "native_log": "8142298bf1cad13b8f37ebf2de6075efc93d190d693a67f828da8cc844668fb6.log",
+      "archive_directory": "evidence/encodetouni-expression-order-20261113-190/empty_zero",
+      "historical_verdict": "different_scoped"
+    },
+    {
+      "case_id": "ENCODEUNIORDER190_empty_negative",
+      "script": "886062bb20f3b543bb6e9acd1260387234f0cbd346ec2407faafe8f98e3439cc.erb",
+      "name": "SEARCHBOUND01.ERB",
+      "native_log": "8142298bf1cad13b8f37ebf2de6075efc93d190d693a67f828da8cc844668fb6.log",
+      "archive_directory": "evidence/encodetouni-expression-order-20261113-190/empty_negative",
+      "historical_verdict": "different_scoped"
+    },
+    {
+      "case_id": "ENCODEUNIORDER190_bmp_first",
+      "script": "7f7765d235f697f0ffeb24b6c1c95d4a0627c1d35fba0062e8757f2a0081a5fc.erb",
+      "name": "SEARCHBOUND01.ERB",
+      "native_log": "63ac577ac54c06c30d8dbc4f510020f27ff7f7513b29c2f299d759b7b6f38764.log",
+      "archive_directory": "evidence/encodetouni-expression-order-20261113-190/bmp_first",
+      "historical_verdict": "matched_scoped"
+    },
+    {
+      "case_id": "ENCODEUNIORDER190_bmp_second",
+      "script": "bc066f6748e4e994c4b92266246eedbc128ad44c9cd941655de6dc28e50d1b54.erb",
+      "name": "SEARCHBOUND01.ERB",
+      "native_log": "7a8a7d443c4fa772d29e2417294ea5137a3e924457cc29ea13f1bb7a4d7ffbff.log",
+      "archive_directory": "evidence/encodetouni-expression-order-20261113-190/bmp_second",
+      "historical_verdict": "matched_scoped"
+    },
+    {
+      "case_id": "ENCODEUNIORDER190_empty_error",
+      "script": "70690380c21f77e179e40c424f03244f2692ab6f9e2280f9d1cfcfeffab23703.erb",
+      "name": "SEARCHBOUND01.ERB",
+      "native_log": "8142298bf1cad13b8f37ebf2de6075efc93d190d693a67f828da8cc844668fb6.log",
+      "archive_directory": "evidence/encodetouni-expression-order-20261113-190/empty_error",
+      "historical_verdict": "different_scoped"
+    },
+    {
+      "case_id": "ENCODEUNIHELPER190_negative_nonempty_boundary",
+      "script": "2deb6e749e99d2cc792e4e27fc35e6c82110cd2baec9c47db956ae00e29f0f47.erb",
+      "name": "MAIN.ERB",
+      "native_log": "b25374de8df23aaea34cba9c7e20ee17f44126fb8917b58da2eea93d690aaa16.log",
+      "archive_directory": "evidence/encodetouni-expression-helper-boundary-20261114",
+      "run_id": "ENCODEIDXNEG01",
+      "historical_verdict": "different_scoped"
+    },
+    {
+      "case_id": "ENCODEUNIHELPER190_length_nonempty_boundary",
+      "script": "de4ae6368f3eabb9c28280108c938075dee4f0c36f7fce9c3e04cf31a62ebf4c.erb",
+      "name": "MAIN.ERB",
+      "native_log": "36a5e91db66fcc9e52625b0c3f74b81099f9ba359d29dec940bca893eb794ec2.log",
+      "archive_directory": "evidence/encodetouni-expression-helper-boundary-20261114",
+      "run_id": "ENCODEIDXLEN01",
+      "historical_verdict": "different_scoped"
+    }
+  ]
+}

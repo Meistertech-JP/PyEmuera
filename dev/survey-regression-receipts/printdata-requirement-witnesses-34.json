@@ -1,0 +1,1441 @@
+{
+  "scope": "New condition-level witnesses for structural branch requirements. A witness does not establish every condition of its requirement. For faults no post-fault state; for uncalled bodies no normal target execution.",
+  "survey_index_sha256": "1de16534bf1ee8a309e93793819e409d91da1283864d4f1aac60fdee36cfe4b6",
+  "requirements_sha256": "dfb37832a1aca187edb0de8948d74da1d1bb3bc365d865445d93155a381bd8ca",
+  "case_readback_sha256": "f49dcdf3406a3aad1f253b5baf925fe1854b768e940f3823ce7ba73e6040dbc0",
+  "replay_results_sha256": "d5e99fdc30753d09dfbc748c31bb9c7608f9ea92e7cce88e384a939a52e37daa",
+  "pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "counts": {
+    "selected_dataform_fault_and_partial_side_effects": 9,
+    "empty_choice_structure_returning_state": 3,
+    "unterminated_block_rejected_at_runtime": 4,
+    "deferred_fault_in_uncalled_body": 9,
+    "orphan_token_rejected_at_runtime": 5,
+    "nested_owner_reached_then_orphan_enddata_fault": 4
+  },
+  "cases": {
+    "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATA": {
+      "requirement_id": "REQ3191",
+      "axis": "selected_dataform_fault_and_partial_side_effects",
+      "fixture_condition": "printdata.01",
+      "context": "reached",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "6d0cad06313934dd60ba8985ea25acd6fc26dd103a646f171331e9adf752ca89",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH010/native-01/raw.bin",
+          "sha256": "8f0dce68b3ff862939dd806cfc873e5f57183c43c340b227927127b2974fc7f7",
+          "size": 2104
+        },
+        {
+          "path": "assets/BATCH010/native-02/raw.bin",
+          "sha256": "8f0dce68b3ff862939dd806cfc873e5f57183c43c340b227927127b2974fc7f7",
+          "size": 2104
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "checked_lines": [
+        "RNG_CONTROL CHOICE_BAD_PRINTDATA PICK=1 NEXT=25",
+        "TARGET_BEFORE CHOICE_BAD_PRINTDATA",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG BAD COUNT=2 ORDER=13 CHOICE_AT_FORM=1"
+      ],
+      "native_stop_line": 85,
+      "expected_error_code": "E_ARITH",
+      "diagnostic_body": "0による除算が行なわれました",
+      "current_stdout_sha256": "7f92c56a7d54f51bbaa83c5bc0b690839b9b5d1d8c49eb1f8274c3691cade743",
+      "current_stderr_sha256": "92f4218b1b916ccf0401d36efd1d620e69336c2d1a04a80d0b18f47111aaf22e",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATAL": {
+      "requirement_id": "REQ3219",
+      "axis": "selected_dataform_fault_and_partial_side_effects",
+      "fixture_condition": "printdata.01",
+      "context": "reached",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "f25b6d7a93d7bc68187b8cd6ad1e184c73f5e68f563c874c95fedcfb59432ab3",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH011/native-01/raw.bin",
+          "sha256": "d78964d1a46067478e619dcafdc64eb751693a409bf026fdf85488600bc8ec35",
+          "size": 2136
+        },
+        {
+          "path": "assets/BATCH011/native-02/raw.bin",
+          "sha256": "d78964d1a46067478e619dcafdc64eb751693a409bf026fdf85488600bc8ec35",
+          "size": 2136
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "checked_lines": [
+        "RNG_CONTROL CHOICE_BAD_PRINTDATAL PICK=1 NEXT=25",
+        "TARGET_BEFORE CHOICE_BAD_PRINTDATAL",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG BAD COUNT=2 ORDER=13 CHOICE_AT_FORM=1"
+      ],
+      "native_stop_line": 85,
+      "expected_error_code": "E_ARITH",
+      "diagnostic_body": "0による除算が行なわれました",
+      "current_stdout_sha256": "cfe8cd99e03c245ef5f4b46e020871d50aae9c2bcb1de33b773576f0d0286275",
+      "current_stderr_sha256": "92f4218b1b916ccf0401d36efd1d620e69336c2d1a04a80d0b18f47111aaf22e",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATAW": {
+      "requirement_id": "REQ3223",
+      "axis": "selected_dataform_fault_and_partial_side_effects",
+      "fixture_condition": "printdata.01",
+      "context": "reached",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "d360dc78ee6eeae7765f843308692758eb97bb243f63e3758272b5f237d9a103",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH012/native-01/raw.bin",
+          "sha256": "5416119c67dee40bf5bfaa48aa5e7ff8287d94dd952064ef769e48a89bc0e44b",
+          "size": 2136
+        },
+        {
+          "path": "assets/BATCH012/native-02/raw.bin",
+          "sha256": "5416119c67dee40bf5bfaa48aa5e7ff8287d94dd952064ef769e48a89bc0e44b",
+          "size": 2136
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "checked_lines": [
+        "RNG_CONTROL CHOICE_BAD_PRINTDATAW PICK=1 NEXT=25",
+        "TARGET_BEFORE CHOICE_BAD_PRINTDATAW",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG BAD COUNT=2 ORDER=13 CHOICE_AT_FORM=1"
+      ],
+      "native_stop_line": 85,
+      "expected_error_code": "E_ARITH",
+      "diagnostic_body": "0による除算が行なわれました",
+      "current_stdout_sha256": "a6d4cbf33615b2f5831fda7e24800e18c04920669b7ce3e68346282133d6cf9b",
+      "current_stderr_sha256": "92f4218b1b916ccf0401d36efd1d620e69336c2d1a04a80d0b18f47111aaf22e",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATAK": {
+      "requirement_id": "REQ3207",
+      "axis": "selected_dataform_fault_and_partial_side_effects",
+      "fixture_condition": "printdata.01",
+      "context": "reached",
+      "structural_role_in_original_registration": false,
+      "main_sha256": "ce7384fa5cd6285bf027ed3efcb453d98f9b24fc2319923d30ea9ecd9a51e685",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH013/native-01/raw.bin",
+          "sha256": "ea0c64b6265849169f73047c9d4e703bc3b19d8e3e2655f67be07606e0f5d445",
+          "size": 2136
+        },
+        {
+          "path": "assets/BATCH013/native-02/raw.bin",
+          "sha256": "ea0c64b6265849169f73047c9d4e703bc3b19d8e3e2655f67be07606e0f5d445",
+          "size": 2136
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "checked_lines": [
+        "RNG_CONTROL CHOICE_BAD_PRINTDATAK PICK=1 NEXT=25",
+        "TARGET_BEFORE CHOICE_BAD_PRINTDATAK",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG BAD COUNT=2 ORDER=13 CHOICE_AT_FORM=1"
+      ],
+      "native_stop_line": 85,
+      "expected_error_code": "E_ARITH",
+      "diagnostic_body": "0による除算が行なわれました",
+      "current_stdout_sha256": "47a2f2819b5669e700b343f14d927c53257ea3c1c5d443a4b033623bdcea438a",
+      "current_stderr_sha256": "92f4218b1b916ccf0401d36efd1d620e69336c2d1a04a80d0b18f47111aaf22e",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATAKL": {
+      "requirement_id": "REQ3211",
+      "axis": "selected_dataform_fault_and_partial_side_effects",
+      "fixture_condition": "printdata.01",
+      "context": "reached",
+      "structural_role_in_original_registration": false,
+      "main_sha256": "fd01037e8f584f34172c0d257e2ac57e26fdee1b2d779859a4f04ebda1bc3b0a",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH014/native-01/raw.bin",
+          "sha256": "4799dcd206a4b387b978ba78a864be911a2382ff70a3c5826f8e549bf5343c5c",
+          "size": 2168
+        },
+        {
+          "path": "assets/BATCH014/native-02/raw.bin",
+          "sha256": "4799dcd206a4b387b978ba78a864be911a2382ff70a3c5826f8e549bf5343c5c",
+          "size": 2168
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "checked_lines": [
+        "RNG_CONTROL CHOICE_BAD_PRINTDATAKL PICK=1 NEXT=25",
+        "TARGET_BEFORE CHOICE_BAD_PRINTDATAKL",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG BAD COUNT=2 ORDER=13 CHOICE_AT_FORM=1"
+      ],
+      "native_stop_line": 85,
+      "expected_error_code": "E_ARITH",
+      "diagnostic_body": "0による除算が行なわれました",
+      "current_stdout_sha256": "5db7ae4a3636d2a0c9c9d81247e8da1a1422a4e3c394947d664a23027934ff13",
+      "current_stderr_sha256": "92f4218b1b916ccf0401d36efd1d620e69336c2d1a04a80d0b18f47111aaf22e",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATAKW": {
+      "requirement_id": "REQ3215",
+      "axis": "selected_dataform_fault_and_partial_side_effects",
+      "fixture_condition": "printdata.01",
+      "context": "reached",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "8b77fea57cb508d26a68591ec7ac2e62859a36ef74637a33a825bf413a705db5",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH015/native-01/raw.bin",
+          "sha256": "2bb7176c09fa0182d3e3afb7d9706f2adb182802412dfbc67b7929547e9ab62c",
+          "size": 2168
+        },
+        {
+          "path": "assets/BATCH015/native-02/raw.bin",
+          "sha256": "2bb7176c09fa0182d3e3afb7d9706f2adb182802412dfbc67b7929547e9ab62c",
+          "size": 2168
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "checked_lines": [
+        "RNG_CONTROL CHOICE_BAD_PRINTDATAKW PICK=1 NEXT=25",
+        "TARGET_BEFORE CHOICE_BAD_PRINTDATAKW",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG BAD COUNT=2 ORDER=13 CHOICE_AT_FORM=1"
+      ],
+      "native_stop_line": 85,
+      "expected_error_code": "E_ARITH",
+      "diagnostic_body": "0による除算が行なわれました",
+      "current_stdout_sha256": "774f86fa71bccccfc3a46e050dc33484246c6c9a69559fe3fd6668b1b4088cd8",
+      "current_stderr_sha256": "92f4218b1b916ccf0401d36efd1d620e69336c2d1a04a80d0b18f47111aaf22e",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATAD": {
+      "requirement_id": "REQ3195",
+      "axis": "selected_dataform_fault_and_partial_side_effects",
+      "fixture_condition": "printdata.01",
+      "context": "reached",
+      "structural_role_in_original_registration": false,
+      "main_sha256": "2258ba3322f22950d90271c76b30d70bc5cbfb3f256ea1c00b3ec805d6a17609",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH016/native-01/raw.bin",
+          "sha256": "d60e4b9fa1702bf6bf2e3441c30f123abafd25961d53c4fc76820477e26ca248",
+          "size": 2136
+        },
+        {
+          "path": "assets/BATCH016/native-02/raw.bin",
+          "sha256": "d60e4b9fa1702bf6bf2e3441c30f123abafd25961d53c4fc76820477e26ca248",
+          "size": 2136
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "checked_lines": [
+        "RNG_CONTROL CHOICE_BAD_PRINTDATAD PICK=1 NEXT=25",
+        "TARGET_BEFORE CHOICE_BAD_PRINTDATAD",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG BAD COUNT=2 ORDER=13 CHOICE_AT_FORM=1"
+      ],
+      "native_stop_line": 85,
+      "expected_error_code": "E_ARITH",
+      "diagnostic_body": "0による除算が行なわれました",
+      "current_stdout_sha256": "11e04aebde6eeee0ed825869410fe6fefb0914b0bed88792c0d5e7cddf70e721",
+      "current_stderr_sha256": "92f4218b1b916ccf0401d36efd1d620e69336c2d1a04a80d0b18f47111aaf22e",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATADL": {
+      "requirement_id": "REQ3199",
+      "axis": "selected_dataform_fault_and_partial_side_effects",
+      "fixture_condition": "printdata.01",
+      "context": "reached",
+      "structural_role_in_original_registration": false,
+      "main_sha256": "8ecc1b8fab07d054bad1da92cb84a61abf5d8aa9082b33a6a8cb97d083f3522f",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH017/native-01/raw.bin",
+          "sha256": "7b6a956c6483e82e639638ffd545f724be1450ed49141d040879233277e1e708",
+          "size": 2168
+        },
+        {
+          "path": "assets/BATCH017/native-02/raw.bin",
+          "sha256": "7b6a956c6483e82e639638ffd545f724be1450ed49141d040879233277e1e708",
+          "size": 2168
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "checked_lines": [
+        "RNG_CONTROL CHOICE_BAD_PRINTDATADL PICK=1 NEXT=25",
+        "TARGET_BEFORE CHOICE_BAD_PRINTDATADL",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG BAD COUNT=2 ORDER=13 CHOICE_AT_FORM=1"
+      ],
+      "native_stop_line": 85,
+      "expected_error_code": "E_ARITH",
+      "diagnostic_body": "0による除算が行なわれました",
+      "current_stdout_sha256": "b15a0f40150255b5d5a606d4650a68077b5817bd458ebb7590336012f6b0bd02",
+      "current_stderr_sha256": "92f4218b1b916ccf0401d36efd1d620e69336c2d1a04a80d0b18f47111aaf22e",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_CHOICE_BAD_PRINTDATADW": {
+      "requirement_id": "REQ3203",
+      "axis": "selected_dataform_fault_and_partial_side_effects",
+      "fixture_condition": "printdata.01",
+      "context": "reached",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "8a1c8459a383db4d5049fa5c0887f6edeeada29e9aaa8b7cafb1f92acf0aa780",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH018/native-01/raw.bin",
+          "sha256": "619053bfe81caa04e0c3ad973b74401c5210ec496e0426f9497f615df6cd4597",
+          "size": 2168
+        },
+        {
+          "path": "assets/BATCH018/native-02/raw.bin",
+          "sha256": "619053bfe81caa04e0c3ad973b74401c5210ec496e0426f9497f615df6cd4597",
+          "size": 2168
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "checked_lines": [
+        "RNG_CONTROL CHOICE_BAD_PRINTDATADW PICK=1 NEXT=25",
+        "TARGET_BEFORE CHOICE_BAD_PRINTDATADW",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "ARG BAD COUNT=2 ORDER=13 CHOICE_AT_FORM=1"
+      ],
+      "native_stop_line": 85,
+      "expected_error_code": "E_ARITH",
+      "diagnostic_body": "0による除算が行なわれました",
+      "current_stdout_sha256": "e08a009ed3c35ac24058d980c18585bfba7c6e59285a66a11a467716093a9f1f",
+      "current_stderr_sha256": "92f4218b1b916ccf0401d36efd1d620e69336c2d1a04a80d0b18f47111aaf22e",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_PD_EMPTY_LIST": {
+      "requirement_id": "REQ3191",
+      "axis": "empty_choice_structure_returning_state",
+      "fixture_condition": "data_roles.01",
+      "context": "reached",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "610e40d8fb4fb70e1f4c33fc058a9bebe0ed5c263201826247d874d5076d0b33",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH020/native-01/raw.bin",
+          "sha256": "6cfcdce0b85f4f1ca9a9dbb34afaf977557b2460150d0a92f289682c895d199f",
+          "size": 3414
+        },
+        {
+          "path": "assets/BATCH020/native-02/raw.bin",
+          "sha256": "6cfcdce0b85f4f1ca9a9dbb34afaf977557b2460150d0a92f289682c895d199f",
+          "size": 3414
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "checked_lines": [
+        "RNG_CONTROL PD_EMPTY_LIST PICK=0 NEXT=42",
+        "TARGET_BEFORE PD_EMPTY_LIST",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1",
+        "TARGET_AFTER PD_EMPTY_LIST",
+        "ROLE_AFTER PD_EMPTY_LIST SLOT=0 N=1000 S=[ROLE_0_PD_EMPTY_LIST]",
+        "ROLE_AFTER PD_EMPTY_LIST SLOT=1 N=1001 S=[ROLE_1_PD_EMPTY_LIST]",
+        "ROLE_AFTER PD_EMPTY_LIST SLOT=2 N=1002 S=[ROLE_2_PD_EMPTY_LIST]",
+        "ROLE_AFTER PD_EMPTY_LIST SLOT=3 N=1003 S=[ROLE_3_PD_EMPTY_LIST]",
+        "ROLE_AFTER PD_EMPTY_LIST SLOT=4 N=1004 S=[ROLE_4_PD_EMPTY_LIST]",
+        "ROLE_AFTER PD_EMPTY_LIST SLOT=5 N=1005 S=[ROLE_5_PD_EMPTY_LIST]",
+        "ROLE_AFTER PD_EMPTY_LIST SLOT=6 N=1006 S=[ROLE_6_PD_EMPTY_LIST]",
+        "ROLE_AFTER PD_EMPTY_LIST SLOT=7 N=1007 S=[ROLE_7_PD_EMPTY_LIST]",
+        "FOLLOW PD_EMPTY_LIST",
+        "DERIVED_DONE PD_EMPTY_LIST"
+      ],
+      "native_stop_line": null,
+      "expected_error_code": null,
+      "diagnostic_body": null,
+      "current_stdout_sha256": "97b8f0e1357a4e36888fed37f66e3382ac2c12d66ff90e97675d55f7306ba326",
+      "current_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_SD_NO_CHOICES": {
+      "requirement_id": "REQ3243",
+      "axis": "empty_choice_structure_returning_state",
+      "fixture_condition": "data_roles.01",
+      "context": "reached",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "18d42712c2f6641d6a0727ae7af8574cf98c6e54f54e599b014dfc99e3e83a9c",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH022/native-01/raw.bin",
+          "sha256": "cb88fda324710309ac5c1e36cfd37df118b8b2265f58f62089b30c5dd4288a87",
+          "size": 2272
+        },
+        {
+          "path": "assets/BATCH022/native-02/raw.bin",
+          "sha256": "cb88fda324710309ac5c1e36cfd37df118b8b2265f58f62089b30c5dd4288a87",
+          "size": 2272
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "checked_lines": [
+        "RNG_CONTROL SD_NO_CHOICES PICK=-99 NEXT=14",
+        "TARGET_BEFORE SD_NO_CHOICES",
+        "TARGET_AFTER SD_NO_CHOICES",
+        "ROLE_AFTER SD_NO_CHOICES SLOT=0 N=1000 S=[ROLE_0_SD_NO_CHOICES]",
+        "ROLE_AFTER SD_NO_CHOICES SLOT=1 N=1001 S=[ROLE_1_SD_NO_CHOICES]",
+        "ROLE_AFTER SD_NO_CHOICES SLOT=2 N=1002 S=[ROLE_2_SD_NO_CHOICES]",
+        "ROLE_AFTER SD_NO_CHOICES SLOT=3 N=1003 S=[ROLE_3_SD_NO_CHOICES]",
+        "FOLLOW SD_NO_CHOICES",
+        "DERIVED_DONE SD_NO_CHOICES"
+      ],
+      "native_stop_line": null,
+      "expected_error_code": null,
+      "diagnostic_body": null,
+      "current_stdout_sha256": "4d1f2946612ea8a7835c7896fc42d3de1373f3e90b52da41578669b6619f6683",
+      "current_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_SD_EMPTY_LIST": {
+      "requirement_id": "REQ3243",
+      "axis": "empty_choice_structure_returning_state",
+      "fixture_condition": "data_roles.01",
+      "context": "reached",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "30157166c76c74dd5318ce65b922957b4c7fc5b2b726e9d3313a292725283e5c",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH025/native-01/raw.bin",
+          "sha256": "de27f8b8ce111807326678a46cfb8e4a0bc1f14be698b20f8e12adf2ce2e1432",
+          "size": 3312
+        },
+        {
+          "path": "assets/BATCH025/native-02/raw.bin",
+          "sha256": "de27f8b8ce111807326678a46cfb8e4a0bc1f14be698b20f8e12adf2ce2e1432",
+          "size": 3312
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "checked_lines": [
+        "RNG_CONTROL SD_EMPTY_LIST PICK=0 NEXT=42",
+        "TARGET_BEFORE SD_EMPTY_LIST",
+        "TARGET_AFTER SD_EMPTY_LIST",
+        "ROLE_AFTER SD_EMPTY_LIST SLOT=0 N=1000 S=[ROLE_0_SD_EMPTY_LIST]",
+        "ROLE_AFTER SD_EMPTY_LIST SLOT=1 N=1001 S=[ROLE_1_SD_EMPTY_LIST]",
+        "ROLE_AFTER SD_EMPTY_LIST SLOT=2 N=1002 S=[ROLE_2_SD_EMPTY_LIST]",
+        "ROLE_AFTER SD_EMPTY_LIST SLOT=3 N=1003 S=[ROLE_3_SD_EMPTY_LIST]",
+        "ROLE_AFTER SD_EMPTY_LIST SLOT=4 N=1004 S=[ROLE_4_SD_EMPTY_LIST]",
+        "ROLE_AFTER SD_EMPTY_LIST SLOT=5 N=1005 S=[ROLE_5_SD_EMPTY_LIST]",
+        "ROLE_AFTER SD_EMPTY_LIST SLOT=6 N=1006 S=[ROLE_6_SD_EMPTY_LIST]",
+        "ROLE_AFTER SD_EMPTY_LIST SLOT=7 N=1007 S=[ROLE_7_SD_EMPTY_LIST]",
+        "FOLLOW SD_EMPTY_LIST",
+        "DERIVED_DONE SD_EMPTY_LIST"
+      ],
+      "native_stop_line": null,
+      "expected_error_code": null,
+      "diagnostic_body": null,
+      "current_stdout_sha256": "24a707a2d77ab1a1f21a65be8ba69d3795041955cc91a8f3bfa08379fe80ca41",
+      "current_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_PRINTDATA_MISSING_ENDLIST_REACHED": {
+      "requirement_id": "REQ3191",
+      "axis": "unterminated_block_rejected_at_runtime",
+      "fixture_condition": "data_roles.02",
+      "context": "reached",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "d5fd5e87184f89d62fd015c89880547de84f68dccdda75dbe6cfc95898621152",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH028/native-01/raw.bin",
+          "sha256": "d8d156ce66e6fddc5508ee03051560eb0bc84b820cb419433b8a675c9c1e782d",
+          "size": 3432
+        },
+        {
+          "path": "assets/BATCH028/native-02/raw.bin",
+          "sha256": "d8d156ce66e6fddc5508ee03051560eb0bc84b820cb419433b8a675c9c1e782d",
+          "size": 3432
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "checked_lines": [
+        "RNG_CONTROL PRINTDATA_MISSING_ENDLIST_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE PRINTDATA_MISSING_ENDLIST_REACHED"
+      ],
+      "native_stop_line": 70,
+      "expected_error_code": "E_SYNTAX",
+      "diagnostic_body": "PRINTDATAに対応するENDDATAが見つかりません",
+      "current_stdout_sha256": "f47032b0575d4e1a6bb9b648cd192a6788228cce4be5347d9974fe93243e85de",
+      "current_stderr_sha256": "b2105ff723f21828351ad8ff9cfbe53a52ab13de24afdaaccda1c1923add1570",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_PRINTDATA_MISSING_ENDLIST_UNCALLED": {
+      "requirement_id": "REQ3191",
+      "axis": "deferred_fault_in_uncalled_body",
+      "fixture_condition": "data_roles.02",
+      "context": "uncalled",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "a87411bff8f9d5378f2542a00069f73260cbf92b1c1871fc64458631758d82f9",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH029/native-01/raw.bin",
+          "sha256": "4693c857e7107aa2ea2e3f9f1c8c6ffafb802a05471cfa5def6ed3bbc88efddb",
+          "size": 4992
+        },
+        {
+          "path": "assets/BATCH029/native-02/raw.bin",
+          "sha256": "4693c857e7107aa2ea2e3f9f1c8c6ffafb802a05471cfa5def6ed3bbc88efddb",
+          "size": 4992
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "checked_lines": [
+        "RNG_CONTROL PRINTDATA_MISSING_ENDLIST_UNCALLED PICK=-99 NEXT=14",
+        "TARGET_BEFORE PRINTDATA_MISSING_ENDLIST_UNCALLED",
+        "TARGET_AFTER PRINTDATA_MISSING_ENDLIST_UNCALLED",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDLIST_UNCALLED SLOT=0 N=1000 S=[ROLE_0_PRINTDATA_MISS",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDLIST_UNCALLED SLOT=1 N=1001 S=[ROLE_1_PRINTDATA_MISS",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDLIST_UNCALLED SLOT=2 N=1002 S=[ROLE_2_PRINTDATA_MISS",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDLIST_UNCALLED SLOT=3 N=1003 S=[ROLE_3_PRINTDATA_MISS",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDLIST_UNCALLED SLOT=4 N=1004 S=[ROLE_4_PRINTDATA_MISS",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDLIST_UNCALLED SLOT=5 N=1005 S=[ROLE_5_PRINTDATA_MISS",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDLIST_UNCALLED SLOT=6 N=1006 S=[ROLE_6_PRINTDATA_MISS",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDLIST_UNCALLED SLOT=7 N=1007 S=[ROLE_7_PRINTDATA_MISS",
+        "FOLLOW PRINTDATA_MISSING_ENDLIST_UNCALLED",
+        "DERIVED_DONE PRINTDATA_MISSING_ENDLIST_UNCALLED"
+      ],
+      "native_stop_line": null,
+      "expected_error_code": null,
+      "diagnostic_body": null,
+      "current_stdout_sha256": "d88fbf426acb54eeae6b7f35b6f1a5f87e0c8055ce048573beec872a38b4b0ea",
+      "current_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_PRINTDATA_MISSING_ENDDATA_REACHED": {
+      "requirement_id": "REQ3191",
+      "axis": "unterminated_block_rejected_at_runtime",
+      "fixture_condition": "data_roles.02",
+      "context": "reached",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "b43a3d6ab93b52e91c5ef694dbefb16d824d6c8a31b4827e92574a2e4a75928d",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH030/native-01/raw.bin",
+          "sha256": "29df8e75bf233fcad375f7b48e6640921debf13e3ffdec9b2d60e05a3ebe9406",
+          "size": 2314
+        },
+        {
+          "path": "assets/BATCH030/native-02/raw.bin",
+          "sha256": "29df8e75bf233fcad375f7b48e6640921debf13e3ffdec9b2d60e05a3ebe9406",
+          "size": 2314
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "checked_lines": [
+        "RNG_CONTROL PRINTDATA_MISSING_ENDDATA_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE PRINTDATA_MISSING_ENDDATA_REACHED"
+      ],
+      "native_stop_line": 54,
+      "expected_error_code": "E_SYNTAX",
+      "diagnostic_body": "PRINTDATAに対応するENDDATAが見つかりません",
+      "current_stdout_sha256": "929543191443d1dd2fbf8370ebae080e1fe5223906fb9b2d663a40876c86ff5f",
+      "current_stderr_sha256": "d552d8619642e3db7973f59a738b6f210d124e7ec60900367f540a0adae78c50",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_PRINTDATA_MISSING_ENDDATA_UNCALLED": {
+      "requirement_id": "REQ3191",
+      "axis": "deferred_fault_in_uncalled_body",
+      "fixture_condition": "data_roles.02",
+      "context": "uncalled",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "2ac60ad78556673499fd9156932ef727212a1fc675332921740b8e01f39c1bbb",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH031/native-01/raw.bin",
+          "sha256": "cc1f9deed333204579a73beb9ca71c5f37b28cd9424af81024f69f2d4eef3b8c",
+          "size": 3240
+        },
+        {
+          "path": "assets/BATCH031/native-02/raw.bin",
+          "sha256": "cc1f9deed333204579a73beb9ca71c5f37b28cd9424af81024f69f2d4eef3b8c",
+          "size": 3240
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "checked_lines": [
+        "RNG_CONTROL PRINTDATA_MISSING_ENDDATA_UNCALLED PICK=-99 NEXT=14",
+        "TARGET_BEFORE PRINTDATA_MISSING_ENDDATA_UNCALLED",
+        "TARGET_AFTER PRINTDATA_MISSING_ENDDATA_UNCALLED",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDDATA_UNCALLED SLOT=0 N=1000 S=[ROLE_0_PRINTDATA_MISS",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDDATA_UNCALLED SLOT=1 N=1001 S=[ROLE_1_PRINTDATA_MISS",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDDATA_UNCALLED SLOT=2 N=1002 S=[ROLE_2_PRINTDATA_MISS",
+        "ROLE_AFTER PRINTDATA_MISSING_ENDDATA_UNCALLED SLOT=3 N=1003 S=[ROLE_3_PRINTDATA_MISS",
+        "FOLLOW PRINTDATA_MISSING_ENDDATA_UNCALLED",
+        "DERIVED_DONE PRINTDATA_MISSING_ENDDATA_UNCALLED"
+      ],
+      "native_stop_line": null,
+      "expected_error_code": null,
+      "diagnostic_body": null,
+      "current_stdout_sha256": "2ac83ae5a758f0eafc9f516552ba5c4b70b933d85754ce32f1b7a6a9a7c1e143",
+      "current_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_STRDATA_MISSING_ENDLIST_REACHED": {
+      "requirement_id": "REQ3243",
+      "axis": "unterminated_block_rejected_at_runtime",
+      "fixture_condition": "data_roles.02",
+      "context": "reached",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "9c559d9ca9c4bc99172b916b497e721813690eed5fb804bf8603c32b288f11c2",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH032/native-01/raw.bin",
+          "sha256": "92fdb840e4a0fd5d8cb5ccb8f115fe925ec7d8a0655b69b7b716ae4ef78dfbb0",
+          "size": 3312
+        },
+        {
+          "path": "assets/BATCH032/native-02/raw.bin",
+          "sha256": "92fdb840e4a0fd5d8cb5ccb8f115fe925ec7d8a0655b69b7b716ae4ef78dfbb0",
+          "size": 3312
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "checked_lines": [
+        "RNG_CONTROL STRDATA_MISSING_ENDLIST_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE STRDATA_MISSING_ENDLIST_REACHED"
+      ],
+      "native_stop_line": 70,
+      "expected_error_code": "E_SYNTAX",
+      "diagnostic_body": "STRDATAに対応するENDDATAが見つかりません",
+      "current_stdout_sha256": "6bfac93f6afa239936760a21117cf92cd910cf175815e08acb3684064ba80e4c",
+      "current_stderr_sha256": "1eb92fe3c336c76bde6b37205e81f3754b8c0b23a42b6f5d8193908a95996c0f",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_STRDATA_MISSING_ENDLIST_UNCALLED": {
+      "requirement_id": "REQ3243",
+      "axis": "deferred_fault_in_uncalled_body",
+      "fixture_condition": "data_roles.02",
+      "context": "uncalled",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "c61aacd48476626a49613740946c81357b147b6e041d560d884730560884585a",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH033/native-01/raw.bin",
+          "sha256": "40d43cbadcf179c97e9175430cc226c52680a088110228b6f38f73eacd32a0e2",
+          "size": 4832
+        },
+        {
+          "path": "assets/BATCH033/native-02/raw.bin",
+          "sha256": "40d43cbadcf179c97e9175430cc226c52680a088110228b6f38f73eacd32a0e2",
+          "size": 4832
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "checked_lines": [
+        "RNG_CONTROL STRDATA_MISSING_ENDLIST_UNCALLED PICK=-99 NEXT=14",
+        "TARGET_BEFORE STRDATA_MISSING_ENDLIST_UNCALLED",
+        "TARGET_AFTER STRDATA_MISSING_ENDLIST_UNCALLED",
+        "ROLE_AFTER STRDATA_MISSING_ENDLIST_UNCALLED SLOT=0 N=1000 S=[ROLE_0_STRDATA_MISSING_",
+        "ROLE_AFTER STRDATA_MISSING_ENDLIST_UNCALLED SLOT=1 N=1001 S=[ROLE_1_STRDATA_MISSING_",
+        "ROLE_AFTER STRDATA_MISSING_ENDLIST_UNCALLED SLOT=2 N=1002 S=[ROLE_2_STRDATA_MISSING_",
+        "ROLE_AFTER STRDATA_MISSING_ENDLIST_UNCALLED SLOT=3 N=1003 S=[ROLE_3_STRDATA_MISSING_",
+        "ROLE_AFTER STRDATA_MISSING_ENDLIST_UNCALLED SLOT=4 N=1004 S=[ROLE_4_STRDATA_MISSING_",
+        "ROLE_AFTER STRDATA_MISSING_ENDLIST_UNCALLED SLOT=5 N=1005 S=[ROLE_5_STRDATA_MISSING_",
+        "ROLE_AFTER STRDATA_MISSING_ENDLIST_UNCALLED SLOT=6 N=1006 S=[ROLE_6_STRDATA_MISSING_",
+        "ROLE_AFTER STRDATA_MISSING_ENDLIST_UNCALLED SLOT=7 N=1007 S=[ROLE_7_STRDATA_MISSING_",
+        "FOLLOW STRDATA_MISSING_ENDLIST_UNCALLED",
+        "DERIVED_DONE STRDATA_MISSING_ENDLIST_UNCALLED"
+      ],
+      "native_stop_line": null,
+      "expected_error_code": null,
+      "diagnostic_body": null,
+      "current_stdout_sha256": "63fce7bf827fb5dab3c0cb360a31969cfa1e00c04d8fe0876adcc40f346c2fd0",
+      "current_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_STRDATA_MISSING_ENDDATA_REACHED": {
+      "requirement_id": "REQ3243",
+      "axis": "unterminated_block_rejected_at_runtime",
+      "fixture_condition": "data_roles.02",
+      "context": "reached",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "910b858af5921a68925f5fcd0b8de2439ab58ac1a6adf8ecac234fd5805689ab",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH034/native-01/raw.bin",
+          "sha256": "09c5e3972fb33687f8fe378676cb44e1fe97eee962a28a510ccb85e2b63a92da",
+          "size": 2226
+        },
+        {
+          "path": "assets/BATCH034/native-02/raw.bin",
+          "sha256": "09c5e3972fb33687f8fe378676cb44e1fe97eee962a28a510ccb85e2b63a92da",
+          "size": 2226
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "checked_lines": [
+        "RNG_CONTROL STRDATA_MISSING_ENDDATA_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE STRDATA_MISSING_ENDDATA_REACHED"
+      ],
+      "native_stop_line": 54,
+      "expected_error_code": "E_SYNTAX",
+      "diagnostic_body": "STRDATAに対応するENDDATAが見つかりません",
+      "current_stdout_sha256": "50bad99738c155847fc33c9fb8e9f597deac8889969830fc258255805b103022",
+      "current_stderr_sha256": "9f4bf8d5f3b0b31128c852031fa6f65d5111a76bf01029fc2f643cd6518c3a41",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_STRDATA_MISSING_ENDDATA_UNCALLED": {
+      "requirement_id": "REQ3243",
+      "axis": "deferred_fault_in_uncalled_body",
+      "fixture_condition": "data_roles.02",
+      "context": "uncalled",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "e2b474cdc0d59fca04ec4f437508ff88f12a30a623791fc8dcf3e38111c37b25",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH035/native-01/raw.bin",
+          "sha256": "05186062dba019bee040ea263d5ee97451ea153f5c02d361d916c0f1e61b4e7c",
+          "size": 3144
+        },
+        {
+          "path": "assets/BATCH035/native-02/raw.bin",
+          "sha256": "05186062dba019bee040ea263d5ee97451ea153f5c02d361d916c0f1e61b4e7c",
+          "size": 3144
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "checked_lines": [
+        "RNG_CONTROL STRDATA_MISSING_ENDDATA_UNCALLED PICK=-99 NEXT=14",
+        "TARGET_BEFORE STRDATA_MISSING_ENDDATA_UNCALLED",
+        "TARGET_AFTER STRDATA_MISSING_ENDDATA_UNCALLED",
+        "ROLE_AFTER STRDATA_MISSING_ENDDATA_UNCALLED SLOT=0 N=1000 S=[ROLE_0_STRDATA_MISSING_",
+        "ROLE_AFTER STRDATA_MISSING_ENDDATA_UNCALLED SLOT=1 N=1001 S=[ROLE_1_STRDATA_MISSING_",
+        "ROLE_AFTER STRDATA_MISSING_ENDDATA_UNCALLED SLOT=2 N=1002 S=[ROLE_2_STRDATA_MISSING_",
+        "ROLE_AFTER STRDATA_MISSING_ENDDATA_UNCALLED SLOT=3 N=1003 S=[ROLE_3_STRDATA_MISSING_",
+        "FOLLOW STRDATA_MISSING_ENDDATA_UNCALLED",
+        "DERIVED_DONE STRDATA_MISSING_ENDDATA_UNCALLED"
+      ],
+      "native_stop_line": null,
+      "expected_error_code": null,
+      "diagnostic_body": null,
+      "current_stdout_sha256": "4f6bd201ddf294847ccbcf50089c7de81677370f5393ab7c79c4a1caadf789e6",
+      "current_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_ORPHAN_DATA_REACHED": {
+      "requirement_id": "REQ3115",
+      "axis": "orphan_token_rejected_at_runtime",
+      "fixture_condition": "data_roles.02",
+      "context": "reached",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "ab9b3156a012b02946e6be86df71fc0a20a69390a9ad3f375d47b2304ecbe2c7",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH036/native-01/raw.bin",
+          "sha256": "a9e5635ce3e0d36a1391525e07adc8b83aa9cab9d59583bd13c26c1f8418bfd8",
+          "size": 1590
+        },
+        {
+          "path": "assets/BATCH036/native-02/raw.bin",
+          "sha256": "a9e5635ce3e0d36a1391525e07adc8b83aa9cab9d59583bd13c26c1f8418bfd8",
+          "size": 1590
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "checked_lines": [
+        "RNG_CONTROL ORPHAN_DATA_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE ORPHAN_DATA_REACHED"
+      ],
+      "native_stop_line": 46,
+      "expected_error_code": "E_SYNTAX",
+      "diagnostic_body": "対応するPRINTDATA系命令のないDATAです",
+      "current_stdout_sha256": "4b76ec9b1c606cbe61a63bc10f00768147cba52ecdc6afce19bdc2b175d095a9",
+      "current_stderr_sha256": "c335ef6e410e26a53ba8e2f20910e2572b5124bfd4b993124bdfbb048279b509",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_ORPHAN_DATAFORM_REACHED": {
+      "requirement_id": "REQ3119",
+      "axis": "orphan_token_rejected_at_runtime",
+      "fixture_condition": "data_roles.02",
+      "context": "reached",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "67afcea1646150bf8b3a10a308f9136536563a6507d96101014d835cf313842f",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH038/native-01/raw.bin",
+          "sha256": "936df7d6a29e555544b133f89e45b5e1aa0c4f15b1a9b1e1a8a7616e7e60f3aa",
+          "size": 1730
+        },
+        {
+          "path": "assets/BATCH038/native-02/raw.bin",
+          "sha256": "936df7d6a29e555544b133f89e45b5e1aa0c4f15b1a9b1e1a8a7616e7e60f3aa",
+          "size": 1730
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "checked_lines": [
+        "RNG_CONTROL ORPHAN_DATAFORM_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE ORPHAN_DATAFORM_REACHED"
+      ],
+      "native_stop_line": 46,
+      "expected_error_code": "E_SYNTAX",
+      "diagnostic_body": "対応するPRINTDATA系命令のないDATAFORMです",
+      "current_stdout_sha256": "a888dd679fefeb8d099488be842cf236d8fbe62fb3d5444334e02a3a6484981b",
+      "current_stderr_sha256": "b3daa8e4df14bd5457a9a86c1573021efb1fbc44c4a54dc3086eeff308a30d47",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_ORPHAN_DATALIST_REACHED": {
+      "requirement_id": "REQ3123",
+      "axis": "orphan_token_rejected_at_runtime",
+      "fixture_condition": "data_roles.02",
+      "context": "reached",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "cebbdd0cd76bb9d6fb1995d6194da56c78faf99aa162bdd0921d4b63d2bf7374",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH040/native-01/raw.bin",
+          "sha256": "4dbfe60f423b0919594f0848ca050a8043bb4ecdc20ed9e9e5b375e03c26685f",
+          "size": 1634
+        },
+        {
+          "path": "assets/BATCH040/native-02/raw.bin",
+          "sha256": "4dbfe60f423b0919594f0848ca050a8043bb4ecdc20ed9e9e5b375e03c26685f",
+          "size": 1634
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "checked_lines": [
+        "RNG_CONTROL ORPHAN_DATALIST_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE ORPHAN_DATALIST_REACHED"
+      ],
+      "native_stop_line": 46,
+      "expected_error_code": "E_SYNTAX",
+      "diagnostic_body": "対応するPRINTDATA系命令のないDATALISTです",
+      "current_stdout_sha256": "7cd8d3dd2d06fc4e6cfa3d994c8e2c3d0cc8db72022e240e810230ebe72f7306",
+      "current_stderr_sha256": "dbfa5973deccba9024c0dfad5ec371b136018d9fefc6d8c0f589e74197ebcfa9",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_ORPHAN_ENDLIST_REACHED": {
+      "requirement_id": "REQ3155",
+      "axis": "orphan_token_rejected_at_runtime",
+      "fixture_condition": "data_roles.02",
+      "context": "reached",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "f47c93c486128eebc093982646df10499f71d09d25ce9eadb9ce48f015a1bcb9",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH042/native-01/raw.bin",
+          "sha256": "7a5650acea288856d0ef05b80ca62a8c8dd77a00240843719c116e48ceadc948",
+          "size": 1592
+        },
+        {
+          "path": "assets/BATCH042/native-02/raw.bin",
+          "sha256": "7a5650acea288856d0ef05b80ca62a8c8dd77a00240843719c116e48ceadc948",
+          "size": 1592
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "checked_lines": [
+        "RNG_CONTROL ORPHAN_ENDLIST_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE ORPHAN_ENDLIST_REACHED"
+      ],
+      "native_stop_line": 46,
+      "expected_error_code": "E_SYNTAX",
+      "diagnostic_body": "対応するDATALISTのないENDLISTです",
+      "current_stdout_sha256": "3b0b4fc348f132f7a8b090ad3133160dc54069bb375eb726771c39c9d9123b45",
+      "current_stderr_sha256": "cca66cd44bc2c231eaca9ca491429bb0794c66f9df43399714063abf224233ad",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_ORPHAN_ENDDATA_REACHED": {
+      "requirement_id": "REQ3143",
+      "axis": "orphan_token_rejected_at_runtime",
+      "fixture_condition": "data_roles.02",
+      "context": "reached",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "0c4a4d5b898b28e94fc1c2b851a2193b70f841d71379e05941ebe2a976c49c97",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH044/native-01/raw.bin",
+          "sha256": "dd58ee42056ec846ca2806d0b30c592b3ec464556405f93a7912f1be93539fbc",
+          "size": 1652
+        },
+        {
+          "path": "assets/BATCH044/native-02/raw.bin",
+          "sha256": "dd58ee42056ec846ca2806d0b30c592b3ec464556405f93a7912f1be93539fbc",
+          "size": 1652
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "checked_lines": [
+        "RNG_CONTROL ORPHAN_ENDDATA_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE ORPHAN_ENDDATA_REACHED"
+      ],
+      "native_stop_line": 46,
+      "expected_error_code": "E_SYNTAX",
+      "diagnostic_body": "対応するPRINTDATA系命令もしくはSTRDATAのないENDDATAです",
+      "current_stdout_sha256": "a2a182040d041fbfe41bd0e065b6a67efbe5e20b9b2f8ebf87c6d00e30a79364",
+      "current_stderr_sha256": "0d10f5109aec0bc4dd76d644461c02498a6e47fca12455c135b0b4caed767327",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_ORPHAN_ENDDATA_UNCALLED": {
+      "requirement_id": "REQ3143",
+      "axis": "deferred_fault_in_uncalled_body",
+      "fixture_condition": "data_roles.02",
+      "context": "uncalled",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "5d2f4000c387f027cc458645b395a7bbb6af48bd9b9f0fe9a379c0b88ae1200f",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH045/native-01/raw.bin",
+          "sha256": "734027f9375357a552095284e2c2c808482c8bf58a06e1479eff034e8118cfb2",
+          "size": 1998
+        },
+        {
+          "path": "assets/BATCH045/native-02/raw.bin",
+          "sha256": "734027f9375357a552095284e2c2c808482c8bf58a06e1479eff034e8118cfb2",
+          "size": 1998
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "checked_lines": [
+        "RNG_CONTROL ORPHAN_ENDDATA_UNCALLED PICK=-99 NEXT=14",
+        "TARGET_BEFORE ORPHAN_ENDDATA_UNCALLED",
+        "TARGET_AFTER ORPHAN_ENDDATA_UNCALLED",
+        "ROLE_AFTER ORPHAN_ENDDATA_UNCALLED SLOT=0 N=1000 S=[ROLE_0_ORPHAN_ENDDATA_UNCALLED]",
+        "ROLE_AFTER ORPHAN_ENDDATA_UNCALLED SLOT=1 N=1001 S=[ROLE_1_ORPHAN_ENDDATA_UNCALLED]",
+        "FOLLOW ORPHAN_ENDDATA_UNCALLED",
+        "DERIVED_DONE ORPHAN_ENDDATA_UNCALLED"
+      ],
+      "native_stop_line": null,
+      "expected_error_code": null,
+      "diagnostic_body": null,
+      "current_stdout_sha256": "cc51244c7deb66aeefdee5af6220dfe64df34d1fa2e1d751860629e11371805e",
+      "current_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_NEST_PRINTDATA_PRINTDATA_REACHED": {
+      "requirement_id": "REQ3191",
+      "axis": "nested_owner_reached_then_orphan_enddata_fault",
+      "fixture_condition": "data_roles.04",
+      "context": "reached",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "313695bf7022c76b4aa70a0832afbcaae475a030d8692c27b59e5cf6a6b1f0fd",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH046/native-01/raw.bin",
+          "sha256": "bd0768c5e41ba713ce5060e638648141427247cf4e9363dde695378bebb7db67",
+          "size": 2946
+        },
+        {
+          "path": "assets/BATCH046/native-02/raw.bin",
+          "sha256": "bd0768c5e41ba713ce5060e638648141427247cf4e9363dde695378bebb7db67",
+          "size": 2946
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "checked_lines": [
+        "RNG_CONTROL NEST_PRINTDATA_PRINTDATA_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE NEST_PRINTDATA_PRINTDATA_REACHED",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1"
+      ],
+      "native_stop_line": 66,
+      "expected_error_code": "E_SYNTAX",
+      "diagnostic_body": "対応するPRINTDATA系命令もしくはSTRDATAのないENDDATAです",
+      "current_stdout_sha256": "6e54700c004e1d957a3ef73fe063ceb6ed33fd38d89f4fc3d67dbbeedac1610a",
+      "current_stderr_sha256": "a5d8ca92bc0d490cef885d5f458940d19312eeb9efe12046eda080fc0fe4c02b",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_NEST_PRINTDATA_PRINTDATA_UNCALLED": {
+      "requirement_id": "REQ3191",
+      "axis": "deferred_fault_in_uncalled_body",
+      "fixture_condition": "data_roles.04",
+      "context": "uncalled",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "f19b5952c9f95e68f922b5587e21b65bb4f68c0c876796e1397da73e32905038",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH047/native-01/raw.bin",
+          "sha256": "6695586e96836d78db26bf05095ce1090f6bcdb6caf01c9cb945b5e67f4a41bb",
+          "size": 4050
+        },
+        {
+          "path": "assets/BATCH047/native-02/raw.bin",
+          "sha256": "6695586e96836d78db26bf05095ce1090f6bcdb6caf01c9cb945b5e67f4a41bb",
+          "size": 4050
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "checked_lines": [
+        "RNG_CONTROL NEST_PRINTDATA_PRINTDATA_UNCALLED PICK=-99 NEXT=14",
+        "TARGET_BEFORE NEST_PRINTDATA_PRINTDATA_UNCALLED",
+        "TARGET_AFTER NEST_PRINTDATA_PRINTDATA_UNCALLED",
+        "ROLE_AFTER NEST_PRINTDATA_PRINTDATA_UNCALLED SLOT=0 N=1000 S=[ROLE_0_NEST_PRINTDATA_",
+        "ROLE_AFTER NEST_PRINTDATA_PRINTDATA_UNCALLED SLOT=1 N=1001 S=[ROLE_1_NEST_PRINTDATA_",
+        "ROLE_AFTER NEST_PRINTDATA_PRINTDATA_UNCALLED SLOT=2 N=1002 S=[ROLE_2_NEST_PRINTDATA_",
+        "ROLE_AFTER NEST_PRINTDATA_PRINTDATA_UNCALLED SLOT=3 N=1003 S=[ROLE_3_NEST_PRINTDATA_",
+        "ROLE_AFTER NEST_PRINTDATA_PRINTDATA_UNCALLED SLOT=4 N=1004 S=[ROLE_4_NEST_PRINTDATA_",
+        "ROLE_AFTER NEST_PRINTDATA_PRINTDATA_UNCALLED SLOT=5 N=1005 S=[ROLE_5_NEST_PRINTDATA_",
+        "FOLLOW NEST_PRINTDATA_PRINTDATA_UNCALLED",
+        "DERIVED_DONE NEST_PRINTDATA_PRINTDATA_UNCALLED"
+      ],
+      "native_stop_line": null,
+      "expected_error_code": null,
+      "diagnostic_body": null,
+      "current_stdout_sha256": "e75b914e56c626da0d34242de7b08baf5c17e5f16ff8f43e9e8f1c9d81d4461c",
+      "current_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_NEST_PRINTDATA_STRDATA_REACHED": {
+      "requirement_id": "REQ3191",
+      "axis": "nested_owner_reached_then_orphan_enddata_fault",
+      "fixture_condition": "data_roles.04",
+      "context": "reached",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "b8a238103c03f9c4d6a392a038a136a5df9fc99eacf00b0e4c700eef48b1f564",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH048/native-01/raw.bin",
+          "sha256": "e46306baded5d029ec266edc13567ddb2feaba58fb6d60a2da70b2f234ba6408",
+          "size": 3268
+        },
+        {
+          "path": "assets/BATCH048/native-02/raw.bin",
+          "sha256": "e46306baded5d029ec266edc13567ddb2feaba58fb6d60a2da70b2f234ba6408",
+          "size": 3268
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "checked_lines": [
+        "RNG_CONTROL NEST_PRINTDATA_STRDATA_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE NEST_PRINTDATA_STRDATA_REACHED",
+        "ARG INDEX COUNT=1 ORDER=1 VALUE=1"
+      ],
+      "native_stop_line": 74,
+      "expected_error_code": "E_SYNTAX",
+      "diagnostic_body": "対応するPRINTDATA系命令もしくはSTRDATAのないENDDATAです",
+      "current_stdout_sha256": "212c3e189e3c487289357eae0d6d3d3a680aa693ef108f088dcdc5f22d2604d0",
+      "current_stderr_sha256": "50a4653b958de89107e18e037d55caeca1ff4b0bf68f0f900d8eeac038cfacf7",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_NEST_PRINTDATA_STRDATA_UNCALLED": {
+      "requirement_id": "REQ3191",
+      "axis": "deferred_fault_in_uncalled_body",
+      "fixture_condition": "data_roles.04",
+      "context": "uncalled",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "25516ee9917e39a10f19330402e31233fed05968a273b13da85d7ce29175a29b",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH049/native-01/raw.bin",
+          "sha256": "c868837c65d51f38b0378a62fcd9722284acef66d31be77ac2ee840e7515bdea",
+          "size": 4750
+        },
+        {
+          "path": "assets/BATCH049/native-02/raw.bin",
+          "sha256": "c868837c65d51f38b0378a62fcd9722284acef66d31be77ac2ee840e7515bdea",
+          "size": 4750
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "checked_lines": [
+        "RNG_CONTROL NEST_PRINTDATA_STRDATA_UNCALLED PICK=-99 NEXT=14",
+        "TARGET_BEFORE NEST_PRINTDATA_STRDATA_UNCALLED",
+        "TARGET_AFTER NEST_PRINTDATA_STRDATA_UNCALLED",
+        "ROLE_AFTER NEST_PRINTDATA_STRDATA_UNCALLED SLOT=0 N=1000 S=[ROLE_0_NEST_PRINTDATA_ST",
+        "ROLE_AFTER NEST_PRINTDATA_STRDATA_UNCALLED SLOT=1 N=1001 S=[ROLE_1_NEST_PRINTDATA_ST",
+        "ROLE_AFTER NEST_PRINTDATA_STRDATA_UNCALLED SLOT=2 N=1002 S=[ROLE_2_NEST_PRINTDATA_ST",
+        "ROLE_AFTER NEST_PRINTDATA_STRDATA_UNCALLED SLOT=3 N=1003 S=[ROLE_3_NEST_PRINTDATA_ST",
+        "ROLE_AFTER NEST_PRINTDATA_STRDATA_UNCALLED SLOT=4 N=1004 S=[ROLE_4_NEST_PRINTDATA_ST",
+        "ROLE_AFTER NEST_PRINTDATA_STRDATA_UNCALLED SLOT=5 N=1005 S=[ROLE_5_NEST_PRINTDATA_ST",
+        "ROLE_AFTER NEST_PRINTDATA_STRDATA_UNCALLED SLOT=6 N=1006 S=[ROLE_6_NEST_PRINTDATA_ST",
+        "ROLE_AFTER NEST_PRINTDATA_STRDATA_UNCALLED SLOT=7 N=1007 S=[ROLE_7_NEST_PRINTDATA_ST",
+        "FOLLOW NEST_PRINTDATA_STRDATA_UNCALLED",
+        "DERIVED_DONE NEST_PRINTDATA_STRDATA_UNCALLED"
+      ],
+      "native_stop_line": null,
+      "expected_error_code": null,
+      "diagnostic_body": null,
+      "current_stdout_sha256": "cc53e6ed10cbf825c23c6ba9fcb56ed98a435caa7405d4b56d639e8ae1d3fde8",
+      "current_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_NEST_STRDATA_PRINTDATA_REACHED": {
+      "requirement_id": "REQ3243",
+      "axis": "nested_owner_reached_then_orphan_enddata_fault",
+      "fixture_condition": "data_roles.04",
+      "context": "reached",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "fa888602318f9a519b8a3217285a6b4adef8026f523fcd5a45b95c7244457c28",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH050/native-01/raw.bin",
+          "sha256": "f8d20a48023b4c351caff5cd3d82c8b4438ab8c499f04c7600cd44ab7c863d89",
+          "size": 3196
+        },
+        {
+          "path": "assets/BATCH050/native-02/raw.bin",
+          "sha256": "f8d20a48023b4c351caff5cd3d82c8b4438ab8c499f04c7600cd44ab7c863d89",
+          "size": 3196
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "checked_lines": [
+        "RNG_CONTROL NEST_STRDATA_PRINTDATA_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE NEST_STRDATA_PRINTDATA_REACHED"
+      ],
+      "native_stop_line": 74,
+      "expected_error_code": "E_SYNTAX",
+      "diagnostic_body": "対応するPRINTDATA系命令もしくはSTRDATAのないENDDATAです",
+      "current_stdout_sha256": "5e3174127ff9af44793ceb7e5fc332e3f1997266f71cab6fbdac6d38ec0e6ec0",
+      "current_stderr_sha256": "50a4653b958de89107e18e037d55caeca1ff4b0bf68f0f900d8eeac038cfacf7",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_NEST_STRDATA_PRINTDATA_UNCALLED": {
+      "requirement_id": "REQ3243",
+      "axis": "deferred_fault_in_uncalled_body",
+      "fixture_condition": "data_roles.04",
+      "context": "uncalled",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "2499b762700b4c23a65b6a54e5af0db3740763e5bbb52c8961cbb24a0abd14b2",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH051/native-01/raw.bin",
+          "sha256": "c8fc8a543575d78c1b91bc60815a2143b552ac6137beebc3e890bab758a2e2d5",
+          "size": 4750
+        },
+        {
+          "path": "assets/BATCH051/native-02/raw.bin",
+          "sha256": "c8fc8a543575d78c1b91bc60815a2143b552ac6137beebc3e890bab758a2e2d5",
+          "size": 4750
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "checked_lines": [
+        "RNG_CONTROL NEST_STRDATA_PRINTDATA_UNCALLED PICK=-99 NEXT=14",
+        "TARGET_BEFORE NEST_STRDATA_PRINTDATA_UNCALLED",
+        "TARGET_AFTER NEST_STRDATA_PRINTDATA_UNCALLED",
+        "ROLE_AFTER NEST_STRDATA_PRINTDATA_UNCALLED SLOT=0 N=1000 S=[ROLE_0_NEST_STRDATA_PRIN",
+        "ROLE_AFTER NEST_STRDATA_PRINTDATA_UNCALLED SLOT=1 N=1001 S=[ROLE_1_NEST_STRDATA_PRIN",
+        "ROLE_AFTER NEST_STRDATA_PRINTDATA_UNCALLED SLOT=2 N=1002 S=[ROLE_2_NEST_STRDATA_PRIN",
+        "ROLE_AFTER NEST_STRDATA_PRINTDATA_UNCALLED SLOT=3 N=1003 S=[ROLE_3_NEST_STRDATA_PRIN",
+        "ROLE_AFTER NEST_STRDATA_PRINTDATA_UNCALLED SLOT=4 N=1004 S=[ROLE_4_NEST_STRDATA_PRIN",
+        "ROLE_AFTER NEST_STRDATA_PRINTDATA_UNCALLED SLOT=5 N=1005 S=[ROLE_5_NEST_STRDATA_PRIN",
+        "ROLE_AFTER NEST_STRDATA_PRINTDATA_UNCALLED SLOT=6 N=1006 S=[ROLE_6_NEST_STRDATA_PRIN",
+        "ROLE_AFTER NEST_STRDATA_PRINTDATA_UNCALLED SLOT=7 N=1007 S=[ROLE_7_NEST_STRDATA_PRIN",
+        "FOLLOW NEST_STRDATA_PRINTDATA_UNCALLED",
+        "DERIVED_DONE NEST_STRDATA_PRINTDATA_UNCALLED"
+      ],
+      "native_stop_line": null,
+      "expected_error_code": null,
+      "diagnostic_body": null,
+      "current_stdout_sha256": "dbf8fabbc9a2d414bbffffa68346e0ce7db7ea664de2ae04ef7fc9efb39c658b",
+      "current_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_NEST_STRDATA_STRDATA_REACHED": {
+      "requirement_id": "REQ3243",
+      "axis": "nested_owner_reached_then_orphan_enddata_fault",
+      "fixture_condition": "data_roles.04",
+      "context": "reached",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "b238c0014f36bf47dab02ebb9d59acfa3d58bf4aef437b99daa02743c0094bad",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH052/native-01/raw.bin",
+          "sha256": "05fec467eae8087e4e8c3470347ce18d733b7778fd43552a9b27f25ea28973fe",
+          "size": 2702
+        },
+        {
+          "path": "assets/BATCH052/native-02/raw.bin",
+          "sha256": "05fec467eae8087e4e8c3470347ce18d733b7778fd43552a9b27f25ea28973fe",
+          "size": 2702
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": false,
+        "FOLLOW": false,
+        "DERIVED_DONE": false
+      },
+      "checked_lines": [
+        "RNG_CONTROL NEST_STRDATA_STRDATA_REACHED PICK=-99 NEXT=14",
+        "TARGET_BEFORE NEST_STRDATA_STRDATA_REACHED"
+      ],
+      "native_stop_line": 66,
+      "expected_error_code": "E_SYNTAX",
+      "diagnostic_body": "対応するPRINTDATA系命令もしくはSTRDATAのないENDDATAです",
+      "current_stdout_sha256": "fa682ae1eb22308cda9fc880562aa7fad931b0e719f7d179291762ffc3c35226",
+      "current_stderr_sha256": "a5d8ca92bc0d490cef885d5f458940d19312eeb9efe12046eda080fc0fe4c02b",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    },
+    "PRINT_DATA_DELTA_NEST_STRDATA_STRDATA_UNCALLED": {
+      "requirement_id": "REQ3243",
+      "axis": "deferred_fault_in_uncalled_body",
+      "fixture_condition": "data_roles.04",
+      "context": "uncalled",
+      "structural_role_in_original_registration": true,
+      "main_sha256": "7cf382ef724a2fc6d41917863422d4648b9c68f835f4984315a2aed6ba990a32",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "native_logs": [
+        {
+          "path": "assets/BATCH053/native-01/raw.bin",
+          "sha256": "ae63c925317bf767a722a3f6d93ac1f4517600f15981b8e0d9f59a38b7313405",
+          "size": 3794
+        },
+        {
+          "path": "assets/BATCH053/native-02/raw.bin",
+          "sha256": "ae63c925317bf767a722a3f6d93ac1f4517600f15981b8e0d9f59a38b7313405",
+          "size": 3794
+        }
+      ],
+      "native_markers": {
+        "TARGET_BEFORE": true,
+        "TARGET_AFTER": true,
+        "FOLLOW": true,
+        "DERIVED_DONE": true
+      },
+      "checked_lines": [
+        "RNG_CONTROL NEST_STRDATA_STRDATA_UNCALLED PICK=-99 NEXT=14",
+        "TARGET_BEFORE NEST_STRDATA_STRDATA_UNCALLED",
+        "TARGET_AFTER NEST_STRDATA_STRDATA_UNCALLED",
+        "ROLE_AFTER NEST_STRDATA_STRDATA_UNCALLED SLOT=0 N=1000 S=[ROLE_0_NEST_STRDATA_STRDAT",
+        "ROLE_AFTER NEST_STRDATA_STRDATA_UNCALLED SLOT=1 N=1001 S=[ROLE_1_NEST_STRDATA_STRDAT",
+        "ROLE_AFTER NEST_STRDATA_STRDATA_UNCALLED SLOT=2 N=1002 S=[ROLE_2_NEST_STRDATA_STRDAT",
+        "ROLE_AFTER NEST_STRDATA_STRDATA_UNCALLED SLOT=3 N=1003 S=[ROLE_3_NEST_STRDATA_STRDAT",
+        "ROLE_AFTER NEST_STRDATA_STRDATA_UNCALLED SLOT=4 N=1004 S=[ROLE_4_NEST_STRDATA_STRDAT",
+        "ROLE_AFTER NEST_STRDATA_STRDATA_UNCALLED SLOT=5 N=1005 S=[ROLE_5_NEST_STRDATA_STRDAT",
+        "FOLLOW NEST_STRDATA_STRDATA_UNCALLED",
+        "DERIVED_DONE NEST_STRDATA_STRDATA_UNCALLED"
+      ],
+      "native_stop_line": null,
+      "expected_error_code": null,
+      "diagnostic_body": null,
+      "current_stdout_sha256": "0c622769e9e6971737062757cee9f354639da652702b2d099a4e4371af617964",
+      "current_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+      "formal_test_id": "test_survey_printdata53.PrintdataSurvey53.test_53_survey_cases_match_markers_diagnostics_and_stop_lines",
+      "group_implementation_or_replay_commit": null
+    }
+  }
+}

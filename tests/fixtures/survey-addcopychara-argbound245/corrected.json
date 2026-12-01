@@ -1,0 +1,323 @@
+{
+  "empty": {
+    "replicates_equal": true,
+    "native_sha256": "e039706f6cdc43e92b856f04ddeab0b8986be31fd584554189110810ee52afe2",
+    "native": [
+      "Now Loading...",
+      "BEGIN245 empty",
+      "BEFORE245 N=1 R=701",
+      "※※※ログファイルをemuera.logに出力しました※※※",
+      "SEARCHBOUND01.ERBの9行目でエラーが発生しました:Emuera1824+v24",
+      "ADDCOPYCHARA",
+      "エラー内容：ADDCOPYCHARA命令:引数が設定されていません",
+      "現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "public": {
+      "exit": 1,
+      "stdout": [
+        "Now Loading...",
+        "BEGIN245 empty",
+        "BEFORE245 N=1 R=701",
+        "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+      ],
+      "stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/SEARCHBOUND01.ERB:9: E_ARGUMENT: ADDCOPYCHARA: expected 1..1 arguments, got 0",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:9"
+      ],
+      "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+    },
+    "current": {
+      "exit": 1,
+      "stdout": [
+        "Now Loading...",
+        "BEGIN245 empty",
+        "BEFORE245 N=1 R=701",
+        "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+      ],
+      "stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/SEARCHBOUND01.ERB:9: E_ARGUMENT: ADDCOPYCHARA: expected 1..1 arguments, got 0",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:9"
+      ],
+      "engine_sha256": "e2f8110e560698911cccf4023e05689fb0358bd752aafddbe4528106a0072e7f"
+    },
+    "candidate_sha256": "2759e80cb0ff18d42ec63dd002fcb2ebf951f897b0647a4ead789cecb9590989",
+    "matched_markers": [
+      "BEGIN245 empty",
+      "BEFORE245 N=1 R=701"
+    ],
+    "matched_error": "ADDCOPYCHARA命令:引数が設定されていません"
+  },
+  "triple": {
+    "replicates_equal": true,
+    "native_sha256": "f44c5715c2e8d1a069227099a38fb624f947f971c4d4bb59f7ce827e3b4ded1b",
+    "native": [
+      "Now Loading...",
+      "BEGIN245 triple",
+      "BEFORE245 N=1 R=701",
+      "※※※ログファイルをemuera.logに出力しました※※※",
+      "AFTER245 N=4 R=701",
+      "FIRST245 F=173 NAME=[SRC245]",
+      "LAST245 F=173 NAME=[SRC245]",
+      "DONE245"
+    ],
+    "public": {
+      "exit": 1,
+      "stdout": [
+        "Now Loading...",
+        "BEGIN245 triple",
+        "BEFORE245 N=1 R=701",
+        "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+      ],
+      "stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/SEARCHBOUND01.ERB:9: E_ARGUMENT: ADDCOPYCHARA: expected 1..1 arguments, got 3",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:9"
+      ],
+      "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+    },
+    "current": {
+      "exit": 1,
+      "stdout": [
+        "Now Loading...",
+        "BEGIN245 triple",
+        "BEFORE245 N=1 R=701",
+        "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+      ],
+      "stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/SEARCHBOUND01.ERB:9: E_ARGUMENT: ADDCOPYCHARA: expected 1..1 arguments, got 3",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:9"
+      ],
+      "engine_sha256": "e2f8110e560698911cccf4023e05689fb0358bd752aafddbe4528106a0072e7f"
+    },
+    "candidate_sha256": "2759e80cb0ff18d42ec63dd002fcb2ebf951f897b0647a4ead789cecb9590989",
+    "matched_markers": [
+      "BEGIN245 triple",
+      "BEFORE245 N=1 R=701",
+      "AFTER245 N=4 R=701",
+      "FIRST245 F=173 NAME=[SRC245]",
+      "LAST245 F=173 NAME=[SRC245]",
+      "DONE245"
+    ],
+    "matched_error": null
+  },
+  "hole_middle": {
+    "replicates_equal": true,
+    "native_sha256": "a9dbc5de8f2d05e0dcac33e9fe1f76ad68994b5a20c3519890da50fca470dfb2",
+    "native": [
+      "Now Loading...",
+      "BEGIN245 hole_middle",
+      "BEFORE245 N=1 R=701",
+      "※※※ログファイルをemuera.logに出力しました※※※",
+      "SEARCHBOUND01.ERBの9行目でエラーが発生しました:Emuera1824+v24",
+      "ADDCOPYCHARA 0,,0",
+      "エラー内容：ADDCOPYCHARA命令:第2引数を認識できません",
+      "現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "public": {
+      "exit": 1,
+      "stdout": [
+        "Now Loading...",
+        "BEGIN245 hole_middle",
+        "BEFORE245 N=1 R=701",
+        "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+      ],
+      "stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/SEARCHBOUND01.ERB:9: E_TYPE: Integer required, got NoneType",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:9"
+      ],
+      "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+    },
+    "current": {
+      "exit": 1,
+      "stdout": [
+        "Now Loading...",
+        "BEGIN245 hole_middle",
+        "BEFORE245 N=1 R=701",
+        "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+      ],
+      "stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/SEARCHBOUND01.ERB:9: E_TYPE: Integer required, got NoneType",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:9"
+      ],
+      "engine_sha256": "e2f8110e560698911cccf4023e05689fb0358bd752aafddbe4528106a0072e7f"
+    },
+    "candidate_sha256": "2759e80cb0ff18d42ec63dd002fcb2ebf951f897b0647a4ead789cecb9590989",
+    "matched_markers": [
+      "BEGIN245 hole_middle",
+      "BEFORE245 N=1 R=701"
+    ],
+    "matched_error": "ADDCOPYCHARA命令:第2引数を認識できません"
+  },
+  "string_numeric": {
+    "replicates_equal": true,
+    "native_sha256": "7ef9c74ca10777d2bdbba55b7dc282c819651ea6d4a73bc7a8001577c8437fc9",
+    "native": [
+      "Now Loading...",
+      "BEGIN245 string_numeric",
+      "BEFORE245 N=1 R=701",
+      "※※※ログファイルをemuera.logに出力しました※※※",
+      "SEARCHBOUND01.ERBの9行目でエラーが発生しました:Emuera1824+v24",
+      "ADDCOPYCHARA \"0\"",
+      "エラー内容：ADDCOPYCHARA命令:第1引数の型が正しくありません",
+      "現在の関数：@SYSTEM_TITLE（SEARCHBOUND01.ERBの1行目）",
+      "関数呼び出しスタック："
+    ],
+    "public": {
+      "exit": 1,
+      "stdout": [
+        "Now Loading...",
+        "BEGIN245 string_numeric",
+        "BEFORE245 N=1 R=701",
+        "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+      ],
+      "stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/SEARCHBOUND01.ERB:9: E_TYPE: 式の結果が数値ではありません",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:9"
+      ],
+      "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+    },
+    "current": {
+      "exit": 1,
+      "stdout": [
+        "Now Loading...",
+        "BEGIN245 string_numeric",
+        "BEFORE245 N=1 R=701",
+        "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+      ],
+      "stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/SEARCHBOUND01.ERB:9: E_TYPE: 式の結果が数値ではありません",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:9"
+      ],
+      "engine_sha256": "e2f8110e560698911cccf4023e05689fb0358bd752aafddbe4528106a0072e7f"
+    },
+    "candidate_sha256": "2759e80cb0ff18d42ec63dd002fcb2ebf951f897b0647a4ead789cecb9590989",
+    "matched_markers": [
+      "BEGIN245 string_numeric",
+      "BEFORE245 N=1 R=701"
+    ],
+    "matched_error": "ADDCOPYCHARA命令:第1引数の型が正しくありません"
+  },
+  "trailing_hole": {
+    "replicates_equal": true,
+    "native_sha256": "f9037bfc4a090299fa882cf4b1df526c7091cfa99742c00f57dac71c5be89db1",
+    "native": [
+      "Now Loading...",
+      "BEGIN245 trailing_hole",
+      "BEFORE245 N=1 R=701",
+      "※※※ログファイルをemuera.logに出力しました※※※",
+      "AFTER245 N=2 R=701",
+      "FIRST245 F=173 NAME=[SRC245]",
+      "LAST245 F=173 NAME=[SRC245]",
+      "DONE245"
+    ],
+    "public": {
+      "exit": 1,
+      "stdout": [
+        "Now Loading...",
+        "BEGIN245 trailing_hole",
+        "BEFORE245 N=1 R=701",
+        "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+      ],
+      "stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/SEARCHBOUND01.ERB:9: E_TYPE: Integer required, got NoneType",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:9"
+      ],
+      "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+    },
+    "current": {
+      "exit": 1,
+      "stdout": [
+        "Now Loading...",
+        "BEGIN245 trailing_hole",
+        "BEFORE245 N=1 R=701",
+        "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+      ],
+      "stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+        "ERB/SEARCHBOUND01.ERB:9: E_TYPE: Integer required, got NoneType",
+        "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:9"
+      ],
+      "engine_sha256": "e2f8110e560698911cccf4023e05689fb0358bd752aafddbe4528106a0072e7f"
+    },
+    "candidate_sha256": "2759e80cb0ff18d42ec63dd002fcb2ebf951f897b0647a4ead789cecb9590989",
+    "matched_markers": [
+      "BEGIN245 trailing_hole",
+      "BEFORE245 N=1 R=701",
+      "AFTER245 N=2 R=701",
+      "FIRST245 F=173 NAME=[SRC245]",
+      "LAST245 F=173 NAME=[SRC245]",
+      "DONE245"
+    ],
+    "matched_error": null
+  },
+  "dead_hole": {
+    "replicates_equal": true,
+    "native_sha256": "20fbe2bbdc649d5454771748e29a6ef4b1e373b36010bd5555443e044fad147f",
+    "native": [
+      "Now Loading...",
+      "BEGIN245 dead_hole",
+      "BEFORE245 N=1 R=701",
+      "※※※ログファイルをemuera.logに出力しました※※※",
+      "AFTER245 N=1 R=701",
+      "FIRST245 F=173 NAME=[SRC245]",
+      "LAST245 F=173 NAME=[SRC245]",
+      "DONE245"
+    ],
+    "public": {
+      "exit": 0,
+      "stdout": [
+        "Now Loading...",
+        "BEGIN245 dead_hole",
+        "BEFORE245 N=1 R=701",
+        "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+        "AFTER245 N=1 R=701",
+        "FIRST245 F=173 NAME=[SRC245]",
+        "LAST245 F=173 NAME=[SRC245]",
+        "DONE245",
+        "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+      ],
+      "stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+      ],
+      "engine_sha256": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35"
+    },
+    "current": {
+      "exit": 0,
+      "stdout": [
+        "Now Loading...",
+        "BEGIN245 dead_hole",
+        "BEFORE245 N=1 R=701",
+        "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+        "AFTER245 N=1 R=701",
+        "FIRST245 F=173 NAME=[SRC245]",
+        "LAST245 F=173 NAME=[SRC245]",
+        "DONE245",
+        "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+      ],
+      "stderr": [
+        "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+      ],
+      "engine_sha256": "e2f8110e560698911cccf4023e05689fb0358bd752aafddbe4528106a0072e7f"
+    },
+    "candidate_sha256": "2759e80cb0ff18d42ec63dd002fcb2ebf951f897b0647a4ead789cecb9590989",
+    "matched_markers": [
+      "BEGIN245 dead_hole",
+      "BEFORE245 N=1 R=701",
+      "AFTER245 N=1 R=701",
+      "FIRST245 F=173 NAME=[SRC245]",
+      "LAST245 F=173 NAME=[SRC245]",
+      "DONE245"
+    ],
+    "matched_error": null
+  }
+}

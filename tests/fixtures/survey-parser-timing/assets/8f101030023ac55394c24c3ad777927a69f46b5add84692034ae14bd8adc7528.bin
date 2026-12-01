@@ -1,0 +1,8 @@
+{
+  "engine": "baseline-3.1.0-source",
+  "case": "P38B",
+  "returncode": 1,
+  "fixture_sha256": "8DCA42EA4C22D9B457C7A90233E5D02A5934F3EE2978C58BD072403C858FE5D0",
+  "stdout": "Now Loading...\r\n",
+  "stderr": "ERB/P38B.ERB:3: E_SYNTAX: Unclosed IF\r\n"
+}

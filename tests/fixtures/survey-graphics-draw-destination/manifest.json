@@ -1,0 +1,485 @@
+{
+  "cases": {
+    "GRAPHICS235_gdrawg-expression-missing-dest": {
+      "fixture": {
+        "path": "evidence/multi-group-second-72-20261117/assets/f99bcfe2524aa48e3eaa1793ec838d4979e18da5f931bd42de7451bf521638ea.bin",
+        "sha256": "f99bcfe2524aa48e3eaa1793ec838d4979e18da5f931bd42de7451bf521638ea",
+        "role": "fixture",
+        "source": "discovery:multi_group_second_72:shared:gdrawg-expression-missing-dest"
+      },
+      "config": {
+        "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_second_72:shared:gdrawg-expression-missing-dest"
+      },
+      "native_log": {
+        "path": "evidence/graphics-native-saved-20261117/assets/DG0/raw/native-01.bin",
+        "sha256": "5b78464ca9ef7d0cf1015a7b947d667af5c75fccef0f46f18bb6b08142099c81",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "archive_origin": "evidence/graphics-drawing-copy-mask-20261113-235/gdrawg-expression-missing-dest/native-02/emuera.log",
+      "target_statement": "B=GDRAWG(ZZ235D(235),ZZ235S(236),0,0,4,3,0,0,4,3)",
+      "statement_line": 9,
+      "operand_trace": "EVAL=1",
+      "native_return": "RET=0",
+      "condition": "gdrawg-expression-missing-dest"
+    },
+    "GRAPHICS235_gdrawg-method-missing-dest": {
+      "fixture": {
+        "path": "evidence/multi-group-second-72-20261117/assets/145ed22e54faf895b242650e16e00c468941263bec9ddf28fad4230405b1f954.bin",
+        "sha256": "145ed22e54faf895b242650e16e00c468941263bec9ddf28fad4230405b1f954",
+        "role": "fixture",
+        "source": "discovery:multi_group_second_72:shared:gdrawg-method-missing-dest"
+      },
+      "config": {
+        "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_second_72:shared:gdrawg-method-missing-dest"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-second-72-20261117/assets/fcb763cecafef38388dbc6f416d878742ad2a1edd8182c5445b841bf5971f132.bin",
+        "sha256": "fcb763cecafef38388dbc6f416d878742ad2a1edd8182c5445b841bf5971f132",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "archive_origin": "evidence/graphics-drawing-copy-mask-20261113-235/gdrawg-method-missing-dest/native-02/emuera.log",
+      "target_statement": "GDRAWG ZZ235D(235),ZZ235S(236),0,0,4,3,0,0,4,3",
+      "statement_line": 9,
+      "operand_trace": "EVAL=1",
+      "native_return": "RET=0",
+      "condition": "gdrawg-method-missing-dest"
+    },
+    "GRAPHICS235_gdrawsprite-expression-missing-dest": {
+      "fixture": {
+        "path": "evidence/multi-group-second-72-20261117/assets/d1769f1c4577ef77e270929ef609f8efa9d63f8876444550f0a4c4e11f17b0ff.bin",
+        "sha256": "d1769f1c4577ef77e270929ef609f8efa9d63f8876444550f0a4c4e11f17b0ff",
+        "role": "fixture",
+        "source": "discovery:multi_group_second_72:shared:gdrawsprite-expression-missing-dest"
+      },
+      "config": {
+        "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_second_72:shared:gdrawsprite-expression-missing-dest"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-second-72-20261117/assets/314b7ec0f46f9cf36341cbfc44094948699a21ad541ed07a1a107448fdec7ba7.bin",
+        "sha256": "314b7ec0f46f9cf36341cbfc44094948699a21ad541ed07a1a107448fdec7ba7",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "archive_origin": "evidence/graphics-drawing-copy-mask-20261113-235/gdrawsprite-expression-missing-dest/native-02/emuera.log",
+      "target_statement": "B=GDRAWSPRITE(ZZ235D(235),ZZ235N(\"SPR235\"),ZZ235X(0),0,4,3)",
+      "statement_line": 9,
+      "operand_trace": "EVAL=1",
+      "native_return": "RET=0",
+      "condition": "gdrawsprite-expression-missing-dest"
+    },
+    "GRAPHICS235_gdrawsprite-method-missing-dest": {
+      "fixture": {
+        "path": "evidence/multi-group-second-72-20261117/assets/6247b7a4684b9c1ed216d2f52b6456998e6a6a5ce2f1f18f70a5ddb5f39aec88.bin",
+        "sha256": "6247b7a4684b9c1ed216d2f52b6456998e6a6a5ce2f1f18f70a5ddb5f39aec88",
+        "role": "fixture",
+        "source": "discovery:multi_group_second_72:shared:gdrawsprite-method-missing-dest"
+      },
+      "config": {
+        "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_second_72:shared:gdrawsprite-method-missing-dest"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-second-72-20261117/assets/071a08a24f34a765953bfc5287f025e938c78c402af48ffebd328d342ca26e65.bin",
+        "sha256": "071a08a24f34a765953bfc5287f025e938c78c402af48ffebd328d342ca26e65",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "archive_origin": "evidence/graphics-drawing-copy-mask-20261113-235/gdrawsprite-method-missing-dest/native-02/emuera.log",
+      "target_statement": "GDRAWSPRITE ZZ235D(235),ZZ235N(\"SPR235\"),ZZ235X(0),0,4,3",
+      "statement_line": 9,
+      "operand_trace": "EVAL=1",
+      "native_return": "RET=0",
+      "condition": "gdrawsprite-method-missing-dest"
+    },
+    "GRAPHICS235_gdrawgwithmask-expression-missing-dest": {
+      "fixture": {
+        "path": "evidence/multi-group-second-72-20261117/assets/3a5add3b27e2cd44d828faff5cfd4f50b59e6420dedc711c728738ba46e4146b.bin",
+        "sha256": "3a5add3b27e2cd44d828faff5cfd4f50b59e6420dedc711c728738ba46e4146b",
+        "role": "fixture",
+        "source": "discovery:multi_group_second_72:shared:gdrawgwithmask-expression-missing-dest"
+      },
+      "config": {
+        "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_second_72:shared:gdrawgwithmask-expression-missing-dest"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-second-72-20261117/assets/8a184c276693caac6035ddea2a39d25b444c121507efd4de64574f68b4bb5afd.bin",
+        "sha256": "8a184c276693caac6035ddea2a39d25b444c121507efd4de64574f68b4bb5afd",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "archive_origin": "evidence/graphics-drawing-copy-mask-20261113-235/gdrawgwithmask-expression-missing-dest/native-02/emuera.log",
+      "target_statement": "B=GDRAWGWITHMASK(ZZ235D(235),ZZ235S(236),ZZ235M(237),ZZ235X(0),0)",
+      "statement_line": 9,
+      "operand_trace": "EVAL=1",
+      "native_return": "RET=0",
+      "condition": "gdrawgwithmask-expression-missing-dest"
+    },
+    "GRAPHICS235_gdrawgwithmask-method-missing-dest": {
+      "fixture": {
+        "path": "evidence/multi-group-second-72-20261117/assets/e16637d8e7e663c49cd108f2dc06bf951c59bb966a09fa299fb4eeb5c0e625d1.bin",
+        "sha256": "e16637d8e7e663c49cd108f2dc06bf951c59bb966a09fa299fb4eeb5c0e625d1",
+        "role": "fixture",
+        "source": "discovery:multi_group_second_72:shared:gdrawgwithmask-method-missing-dest"
+      },
+      "config": {
+        "path": "evidence/multi-group-second-72-20261117/assets/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc.bin",
+        "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "role": "config",
+        "source": "discovery:multi_group_second_72:shared:gdrawgwithmask-method-missing-dest"
+      },
+      "native_log": {
+        "path": "evidence/multi-group-second-72-20261117/assets/d5be1930cee5d4adcec9e50e5d72eaf1dc0a13e7a24afda197fe71b2b46211a5.bin",
+        "sha256": "d5be1930cee5d4adcec9e50e5d72eaf1dc0a13e7a24afda197fe71b2b46211a5",
+        "role": "indexed_output",
+        "source": "core_run_output_index"
+      },
+      "archive_origin": "evidence/graphics-drawing-copy-mask-20261113-235/gdrawgwithmask-method-missing-dest/native-02/emuera.log",
+      "target_statement": "GDRAWGWITHMASK ZZ235D(235),ZZ235S(236),ZZ235M(237),ZZ235X(0),0",
+      "statement_line": 9,
+      "operand_trace": "EVAL=1",
+      "native_return": "RET=0",
+      "condition": "gdrawgwithmask-method-missing-dest"
+    }
+  },
+  "register_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+  "survey_case_audit_sha256": "dff0dcefafe5460293115efb60832c1135a5fd0fdfce7d10a6f3fea15970b34e",
+  "source_contract": {
+    "archive_sha256": "fd0dd5b83ab3f929e69de0b9af739fa9bf785b6f510b30d11aaf44db35af182a",
+    "member": "Emuera1824+v24/src1824+v24/src1824/Emuera/GameData/Function/Creator.Method.cs",
+    "member_sha256": "e4efac8f8a81734e9cc75f893008dd8d5120e44e3391c44c075a582c0661cf08",
+    "spans": {
+      "ReadGraphics": {
+        "start_line": 2930,
+        "end_line": 2938,
+        "sha256": "9d63bbf2160a8b41110044b460b465aed8bff8fd77e6f987ac32db893d50f050"
+      },
+      "GraphicsDrawGMethod": {
+        "start_line": 3545,
+        "end_line": 3610,
+        "sha256": "7fc673bf87fc3992d4dbcef1baefa5bc47476a1e9beca02383a208a53c2adea4"
+      },
+      "GraphicsDrawGWithMaskMethod": {
+        "start_line": 3615,
+        "end_line": 3651,
+        "sha256": "5f28cbe687803233a6210571a68d8cbf782f4e0c67c1d1cb86bb3fd10200ac90"
+      },
+      "GraphicsDrawSpriteMethod": {
+        "start_line": 3656,
+        "end_line": 3743,
+        "sha256": "7e79e1d17f055db96c10a2576d20f52757cefae1f8dc49a8b963cc40b346657d"
+      }
+    }
+  },
+  "scope": "Original Native saved output to the missing-destination observation. CLI checks the arguments and refuses the graphics lookup after the first argument.",
+  "exact_fixture_comparison": {
+    "engines": {
+      "public_3_0_0": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+      "preceding_candidate": "3b2443494bac3be7be44276fdc3aea4fbf3e632cc366453637223b28ab37b865",
+      "candidate": "3783d040c5dfe7d4c7b5b5cac68ff1068f274c209b7dc72ff2988142b89abb05"
+    },
+    "cases": {
+      "GRAPHICS235_gdrawg-expression-missing-dest": {
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "ea277511c3a4d3eb37fb5f75addfeb7e89d75c1f35e1e8a7905939ce497cfac9",
+          "stderr_sha256": "6df9607e6c96726360f8bf697851791a9436baba4c1f7351eaf74e4937247fee",
+          "before_target": true,
+          "after_target": false,
+          "host_refusal": false
+        },
+        "preceding_candidate": {
+          "returncode": 1,
+          "stdout_sha256": "ea277511c3a4d3eb37fb5f75addfeb7e89d75c1f35e1e8a7905939ce497cfac9",
+          "stderr_sha256": "6df9607e6c96726360f8bf697851791a9436baba4c1f7351eaf74e4937247fee",
+          "before_target": true,
+          "after_target": false,
+          "host_refusal": false
+        },
+        "candidate": {
+          "returncode": 1,
+          "stdout_sha256": "ea277511c3a4d3eb37fb5f75addfeb7e89d75c1f35e1e8a7905939ce497cfac9",
+          "stderr_sha256": "b9bb64937c556d18bfad43e8c9ca893209ef24ed561ed0fce3c49ed612031f62",
+          "before_target": true,
+          "after_target": false,
+          "host_refusal": true
+        }
+      },
+      "GRAPHICS235_gdrawg-method-missing-dest": {
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "dcd4e20769c5829ff84d3e6e20bc3e373ace766544d69090d7e9b528333a1f1d",
+          "stderr_sha256": "9afb9cd20a9663712ec180562638ad19d84965a8827d840db0236dd21f7732db",
+          "before_target": false,
+          "after_target": false,
+          "host_refusal": false
+        },
+        "preceding_candidate": {
+          "returncode": 1,
+          "stdout_sha256": "dcd4e20769c5829ff84d3e6e20bc3e373ace766544d69090d7e9b528333a1f1d",
+          "stderr_sha256": "9afb9cd20a9663712ec180562638ad19d84965a8827d840db0236dd21f7732db",
+          "before_target": false,
+          "after_target": false,
+          "host_refusal": false
+        },
+        "candidate": {
+          "returncode": 1,
+          "stdout_sha256": "a2c44cb0debe8311cea711c0d09dfc9c43fc0c2f8b4542d1753388ccec636a9e",
+          "stderr_sha256": "b9bb64937c556d18bfad43e8c9ca893209ef24ed561ed0fce3c49ed612031f62",
+          "before_target": true,
+          "after_target": false,
+          "host_refusal": true
+        }
+      },
+      "GRAPHICS235_gdrawsprite-expression-missing-dest": {
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "1fe44ab67f8e160848af94c1ccb445f76cd5b585df577a3ff9b6167bf50a45c0",
+          "stderr_sha256": "6a18403265899dc8e5986fd46213f106b3b2b0b59be6815551a3c80eeea7cb2e",
+          "before_target": true,
+          "after_target": false,
+          "host_refusal": false
+        },
+        "preceding_candidate": {
+          "returncode": 1,
+          "stdout_sha256": "1fe44ab67f8e160848af94c1ccb445f76cd5b585df577a3ff9b6167bf50a45c0",
+          "stderr_sha256": "6a18403265899dc8e5986fd46213f106b3b2b0b59be6815551a3c80eeea7cb2e",
+          "before_target": true,
+          "after_target": false,
+          "host_refusal": false
+        },
+        "candidate": {
+          "returncode": 1,
+          "stdout_sha256": "1fe44ab67f8e160848af94c1ccb445f76cd5b585df577a3ff9b6167bf50a45c0",
+          "stderr_sha256": "5fc668ddd8619d0568c3605de706945527f2dd64d92388e9df34fbeb5f2a2e1d",
+          "before_target": true,
+          "after_target": false,
+          "host_refusal": true
+        }
+      },
+      "GRAPHICS235_gdrawsprite-method-missing-dest": {
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "95249054b2ffec9f2b6f17903b99d81c5e1cc948f2441a13fb46612ab165ea65",
+          "stderr_sha256": "9afb9cd20a9663712ec180562638ad19d84965a8827d840db0236dd21f7732db",
+          "before_target": false,
+          "after_target": false,
+          "host_refusal": false
+        },
+        "preceding_candidate": {
+          "returncode": 1,
+          "stdout_sha256": "95249054b2ffec9f2b6f17903b99d81c5e1cc948f2441a13fb46612ab165ea65",
+          "stderr_sha256": "9afb9cd20a9663712ec180562638ad19d84965a8827d840db0236dd21f7732db",
+          "before_target": false,
+          "after_target": false,
+          "host_refusal": false
+        },
+        "candidate": {
+          "returncode": 1,
+          "stdout_sha256": "2ffc1e691e424fd6d7e3d11958319e7e29cc3cc26a881dc7f2aff4f8b47582d4",
+          "stderr_sha256": "5fc668ddd8619d0568c3605de706945527f2dd64d92388e9df34fbeb5f2a2e1d",
+          "before_target": true,
+          "after_target": false,
+          "host_refusal": true
+        }
+      },
+      "GRAPHICS235_gdrawgwithmask-expression-missing-dest": {
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "4a96417d78616cc09c5c72e6303d776ef4d916657446e51ecbad6a3938b50d37",
+          "stderr_sha256": "9a0b5f119924ff565b074d577b5444a2f707589f408e1916179900f0b35a8d02",
+          "before_target": true,
+          "after_target": false,
+          "host_refusal": false
+        },
+        "preceding_candidate": {
+          "returncode": 1,
+          "stdout_sha256": "4a96417d78616cc09c5c72e6303d776ef4d916657446e51ecbad6a3938b50d37",
+          "stderr_sha256": "9a0b5f119924ff565b074d577b5444a2f707589f408e1916179900f0b35a8d02",
+          "before_target": true,
+          "after_target": false,
+          "host_refusal": false
+        },
+        "candidate": {
+          "returncode": 1,
+          "stdout_sha256": "4a96417d78616cc09c5c72e6303d776ef4d916657446e51ecbad6a3938b50d37",
+          "stderr_sha256": "420c085a7197fc11ddbb5c5eefeede4d4fc6dfa8f7576760990150a9c88213b5",
+          "before_target": true,
+          "after_target": false,
+          "host_refusal": true
+        }
+      },
+      "GRAPHICS235_gdrawgwithmask-method-missing-dest": {
+        "public_3_0_0": {
+          "returncode": 1,
+          "stdout_sha256": "20252264c93eb14be46f92d0183f1000046a04944b6513b777f41cfd9cd5ca76",
+          "stderr_sha256": "9afb9cd20a9663712ec180562638ad19d84965a8827d840db0236dd21f7732db",
+          "before_target": false,
+          "after_target": false,
+          "host_refusal": false
+        },
+        "preceding_candidate": {
+          "returncode": 1,
+          "stdout_sha256": "20252264c93eb14be46f92d0183f1000046a04944b6513b777f41cfd9cd5ca76",
+          "stderr_sha256": "9afb9cd20a9663712ec180562638ad19d84965a8827d840db0236dd21f7732db",
+          "before_target": false,
+          "after_target": false,
+          "host_refusal": false
+        },
+        "candidate": {
+          "returncode": 1,
+          "stdout_sha256": "4ca7dc8cccbf440eed788c070cbdd254df52ce654ea34b5921d170a7d4841ad0",
+          "stderr_sha256": "420c085a7197fc11ddbb5c5eefeede4d4fc6dfa8f7576760990150a9c88213b5",
+          "before_target": true,
+          "after_target": false,
+          "host_refusal": true
+        }
+      }
+    },
+    "sha256": "ea0a67c8d5b2e461af524b70cdda42a2737d22bcdb3c96e5060d61bd49db1975"
+  },
+  "additional_native_argument_controls": {
+    "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "candidate_pyz_sha256": "3783d040c5dfe7d4c7b5b5cac68ff1068f274c209b7dc72ff2988142b89abb05",
+    "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+    "cases": {
+      "gdrawg-too-few": {
+        "started_utc": "2026-11-26T05:09:29.337704+00:00",
+        "native_finished_utc": "2026-11-26T05:09:34.385024+00:00",
+        "fixture_sha256": "1f22d451be0f704d483ab05e04066278c603049f3727d3a810a82c549017db5c",
+        "trace": [],
+        "native_diagnostic": "GDRAWG関数:少なくとも10個の引数が必要です",
+        "native_output_sha256": "efb1ffa3b6a7f7206014a9f1130127f436e9bb8df5be837eedea0d1e5ea7bbb6",
+        "native_natural_exit": false,
+        "candidate_stdout_sha256": "7738edf66e98f0be3ae94d88facdfff512e6f08f3d31e1ed437cf968dce4e3dd",
+        "candidate_stderr_sha256": "3513ba57a08adb1e34fbb7ad595bb1834b436073170695e93634323b54030b0d",
+        "candidate_diagnostic": "E_ARGUMENT",
+        "command_line": 6
+      },
+      "gdrawg-invalid-matrix": {
+        "started_utc": "2026-11-26T05:09:35.246975+00:00",
+        "native_finished_utc": "2026-11-26T05:09:40.288750+00:00",
+        "fixture_sha256": "d4f93e1e6921ec6d725a3d8e9f09361dde955e8c34755186a7c560c5846fb996",
+        "trace": [],
+        "native_diagnostic": "GDRAWG関数:ColorMatrixに5x5以上の二次元数値型配列変数でない引数が指定されました",
+        "native_output_sha256": "592b966cc3a9469c40090724a8bc30408d3091f964c80a57481637086e7c0422",
+        "native_natural_exit": false,
+        "candidate_stdout_sha256": "7738edf66e98f0be3ae94d88facdfff512e6f08f3d31e1ed437cf968dce4e3dd",
+        "candidate_stderr_sha256": "36a13b4ee456c4820391510d82b03472a146b30a62402dbbcd2eada66e8deaf7",
+        "candidate_diagnostic": "E_REFERENCE",
+        "command_line": 6
+      },
+      "gdrawsprite-disallowed-count": {
+        "started_utc": "2026-11-26T05:09:41.140807+00:00",
+        "native_finished_utc": "2026-11-26T05:09:46.188142+00:00",
+        "fixture_sha256": "29e19710f3cfc306d02bb97e308c0d6d86cf42b02d1c6a96eceabcaaf9e9a17e",
+        "trace": [],
+        "native_diagnostic": "GDRAWSPRITE関数:引数の数が間違っています",
+        "native_output_sha256": "15d7a24d1370812dd477a76ca336ef3726bbb8a964c3bd852d1962f37189bd30",
+        "native_natural_exit": false,
+        "candidate_stdout_sha256": "7738edf66e98f0be3ae94d88facdfff512e6f08f3d31e1ed437cf968dce4e3dd",
+        "candidate_stderr_sha256": "e7b8be0128eb03aafde0d4e6877e4a8047c8f4f01e6f0c920b697c23c97cc08e",
+        "candidate_diagnostic": "E_ARGUMENT",
+        "command_line": 6
+      },
+      "gdrawsprite-string-matrix": {
+        "started_utc": "2026-11-26T05:09:47.032874+00:00",
+        "native_finished_utc": "2026-11-26T05:09:52.072772+00:00",
+        "fixture_sha256": "4fd659ba53f0c3edb5867b9b8d63692c40efa7188fbd94275e90fb96f169ed08",
+        "trace": [],
+        "native_diagnostic": "GDRAWSPRITE関数:ColorMatrixに5x5以上の二次元数値型配列変数でない引数が指定されました",
+        "native_output_sha256": "d76b12783c7cee80774729495d9935945e3e670a45c65f1dc5d2a4e7c4374d2a",
+        "native_natural_exit": false,
+        "candidate_stdout_sha256": "7738edf66e98f0be3ae94d88facdfff512e6f08f3d31e1ed437cf968dce4e3dd",
+        "candidate_stderr_sha256": "23834cdca3be42c8ac0b7f9cebb60e88e4b502a947e0038cca44848945687c1d",
+        "candidate_diagnostic": "E_REFERENCE",
+        "command_line": 6
+      },
+      "gdrawg-rank2": {
+        "started_utc": "2026-11-26T05:09:52.953701+00:00",
+        "native_finished_utc": "2026-11-26T05:09:57.994979+00:00",
+        "fixture_sha256": "a979db216dad99b854f2e6e812780e4c312252f498c6d8b76d6256223d4787ae",
+        "trace": [
+          "TRACE_GUARD=235"
+        ],
+        "native_diagnostic": null,
+        "native_output_sha256": "345d876b5947f46da517b1aa39ff3e26c341d8cb0687ee1e427b305679b2f0d3",
+        "native_natural_exit": false,
+        "candidate_stdout_sha256": "4ac68a40992a1799b7e3594ce21e6b80144ce640ee53acf37814b7c17aff453a",
+        "candidate_stderr_sha256": "33404f99e9c3660780df039ad7759d79e95c61f2b2ea0b5a8f82ae622f9d6f7c",
+        "candidate_diagnostic": "E_UNSUPPORTED",
+        "command_line": 6
+      },
+      "gdrawsprite-rank2": {
+        "started_utc": "2026-11-26T05:09:58.911382+00:00",
+        "native_finished_utc": "2026-11-26T05:10:03.958789+00:00",
+        "fixture_sha256": "be907da1b38944cabeee11ed5e210074f33dc86d94f623627bbff4a2d717f0b2",
+        "trace": [
+          "TRACE_GUARD=235"
+        ],
+        "native_diagnostic": null,
+        "native_output_sha256": "345d876b5947f46da517b1aa39ff3e26c341d8cb0687ee1e427b305679b2f0d3",
+        "native_natural_exit": false,
+        "candidate_stdout_sha256": "4ac68a40992a1799b7e3594ce21e6b80144ce640ee53acf37814b7c17aff453a",
+        "candidate_stderr_sha256": "97d01c14cd236c330140cbb1f6537f063eb54fd296777f9e7a4c5ca1956f6842",
+        "candidate_diagnostic": "E_UNSUPPORTED",
+        "command_line": 6
+      }
+    },
+    "sha256": "0b7e3741a7069d53e6dcb2fabdca1615bb36fd49da1c478f5e66c33ae9f25edd"
+  },
+  "review_native_controls": {
+    "candidate_pyz_sha256": "3783d040c5dfe7d4c7b5b5cac68ff1068f274c209b7dc72ff2988142b89abb05",
+    "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "cases": {
+      "g-omitted-call": {
+        "fixture_sha256": "16d1b365ed0d21690bdff463c61cfeaafda161f8708dd3b88125909eba1046fe",
+        "config_sha256": "590ed137dd5767b2e3744a40d0f4001eb0f5ad16b65d217f6b2e26c7fb9605ac",
+        "native_log_sha256": "eef96befc443c4ea7d1a700e9585bbd153df5317e39038a612180a92de240b89",
+        "current_stdout_sha256": "4a4f5a718ddd85a9b5ce3ef8d6760f7ea00458f6ac7243e6fc5dc6728a2d7377",
+        "current_stderr_sha256": "c5dcf0411539b6416a83821f79b72db1cd35d04245eac343bcda327ec17151e6",
+        "candidate_code": "E_UNSUPPORTED"
+      },
+      "g-omitted-statement": {
+        "fixture_sha256": "124161994120c1fd9a543c6f0efc00bb99e2a1ed42d0f9baddad633c0b8ba742",
+        "config_sha256": "590ed137dd5767b2e3744a40d0f4001eb0f5ad16b65d217f6b2e26c7fb9605ac",
+        "native_log_sha256": "eef96befc443c4ea7d1a700e9585bbd153df5317e39038a612180a92de240b89",
+        "current_stdout_sha256": "4a4f5a718ddd85a9b5ce3ef8d6760f7ea00458f6ac7243e6fc5dc6728a2d7377",
+        "current_stderr_sha256": "c5dcf0411539b6416a83821f79b72db1cd35d04245eac343bcda327ec17151e6",
+        "candidate_code": "E_UNSUPPORTED"
+      },
+      "mask-call": {
+        "fixture_sha256": "88999035b26fd3db5cc4d6b34f03bbfd4ccda92f5becb516b947d07625f9f31c",
+        "config_sha256": "3ad6511522902af5a118bba16fc96b2a31b69bd07a8126c37f81856916f27d59",
+        "native_log_sha256": "2a439d02fee229f1c4bc53e9662da797d35743f6eb9cd660511a26eef4293095",
+        "current_stdout_sha256": "4a4f5a718ddd85a9b5ce3ef8d6760f7ea00458f6ac7243e6fc5dc6728a2d7377",
+        "current_stderr_sha256": "ca7a702538d33930dc6c70a559fb000f004f2f838dface50046ef7c828551cc9",
+        "candidate_code": "E_ARITH"
+      },
+      "mask-statement": {
+        "fixture_sha256": "a7c290065c70e2efaa52c33e32d7a8a01b7ae6fc6ffcb216a1f66030e3b401ee",
+        "config_sha256": "3ad6511522902af5a118bba16fc96b2a31b69bd07a8126c37f81856916f27d59",
+        "native_log_sha256": "5680699a6f33a68f5c3867c2cab0e9b040f4b3a19ed90a1c0441ff20f88259e5",
+        "current_stdout_sha256": "4a4f5a718ddd85a9b5ce3ef8d6760f7ea00458f6ac7243e6fc5dc6728a2d7377",
+        "current_stderr_sha256": "ca7a702538d33930dc6c70a559fb000f004f2f838dface50046ef7c828551cc9",
+        "candidate_code": "E_ARITH"
+      }
+    },
+    "sha256": "c3fa1644b8e636686662ae7101408ea789af2aabd00ff6c4e52c48e010523955"
+  }
+}

@@ -1,0 +1,4256 @@
+{
+  "scope": "String arrays, search form and direction, selector and pattern, range, selected results, diagnostic and operand order. The existing product test compares diagnostic text but not the reported stop line. Numeric array requirements and post-fault state are out of this witness scope.",
+  "survey_sha256": "0cb00c78882f3a8b6496ce81fdb9deff775babb05ed7e6630297373704a5962c",
+  "requirements_sha256": "dfb37832a1aca187edb0de8948d74da1d1bb3bc365d865445d93155a381bd8ca",
+  "conditions_sha256": "30cf8838438d17ce43a8d660f28c0e0001c97535d92abdff6214f4b62cb07fa9",
+  "conditions_crlf_checkout_sha256": "ebb5e9df714528c257eb273f07669fd311ee9970345b283cbd70abdbe8886452",
+  "product_fixture_manifest_sha256": "4be7786bb5b9f80654cdfffbf7459ff09cafce1ba5ff0fe0ea6ef943b9a9d857",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "counts": {
+    "return": 32,
+    "range_error": 16,
+    "regex_error": 16
+  },
+  "cases": {
+    "FIND_ELEMENT_STRING_PARENT_20261116_GATE_0": {
+      "requirement_id": "REQ1719",
+      "condition": {
+        "label": "EXACT_AB",
+        "pattern": "ab",
+        "start": 0,
+        "end": 4,
+        "selector": 1,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": true
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F001/ERB/MAIN.ERB",
+          "sha256": "d8115b1f70301065e715a1d8fcd65308d0503849e364d422c50b2632adff9c88",
+          "size": 3536
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F001/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE GATE_0",
+        "ARG GATE_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG GATE_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG GATE_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG GATE_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER GATE_0 R=777 SK=1 OUT=0",
+        "EVAL GATE_0 COUNT=4 ORDER=3452",
+        "ARRAY GATE_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F001/native-01/emuera.log",
+          "sha256": "6389027ee93ad8f81de0697c623e6b93add0a788318d192c5d1aaee80bb78bff",
+          "size": 2648
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F001/native-02/emuera.log",
+          "sha256": "6389027ee93ad8f81de0697c623e6b93add0a788318d192c5d1aaee80bb78bff",
+          "size": 2648
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_GATE_1": {
+      "requirement_id": "REQ2494",
+      "condition": {
+        "label": "EXACT_AB",
+        "pattern": "ab",
+        "start": 0,
+        "end": 4,
+        "selector": 1,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": true
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F001/ERB/MAIN.ERB",
+          "sha256": "d8115b1f70301065e715a1d8fcd65308d0503849e364d422c50b2632adff9c88",
+          "size": 3536
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F001/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 33,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE GATE_1",
+        "ARG GATE_1 SLOT=3 COUNT=1 ORDER=3",
+        "ARG GATE_1 SLOT=4 COUNT=2 ORDER=34",
+        "ARG GATE_1 SLOT=5 COUNT=3 ORDER=345",
+        "ARG GATE_1 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER GATE_1 R=0 SK=1 OUT=888",
+        "EVAL GATE_1 COUNT=4 ORDER=3452",
+        "ARRAY GATE_1 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F001/native-01/emuera.log",
+          "sha256": "6389027ee93ad8f81de0697c623e6b93add0a788318d192c5d1aaee80bb78bff",
+          "size": 2648
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F001/native-02/emuera.log",
+          "sha256": "6389027ee93ad8f81de0697c623e6b93add0a788318d192c5d1aaee80bb78bff",
+          "size": 2648
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_GATE_2": {
+      "requirement_id": "REQ1724",
+      "condition": {
+        "label": "EXACT_AB",
+        "pattern": "ab",
+        "start": 0,
+        "end": 4,
+        "selector": 1,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": true
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDLASTELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F001/ERB/MAIN.ERB",
+          "sha256": "d8115b1f70301065e715a1d8fcd65308d0503849e364d422c50b2632adff9c88",
+          "size": 3536
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F001/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 49,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE GATE_2",
+        "ARG GATE_2 SLOT=3 COUNT=1 ORDER=3",
+        "ARG GATE_2 SLOT=4 COUNT=2 ORDER=34",
+        "ARG GATE_2 SLOT=5 COUNT=3 ORDER=345",
+        "ARG GATE_2 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER GATE_2 R=777 SK=1 OUT=2",
+        "EVAL GATE_2 COUNT=4 ORDER=3452",
+        "ARRAY GATE_2 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F001/native-01/emuera.log",
+          "sha256": "6389027ee93ad8f81de0697c623e6b93add0a788318d192c5d1aaee80bb78bff",
+          "size": 2648
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F001/native-02/emuera.log",
+          "sha256": "6389027ee93ad8f81de0697c623e6b93add0a788318d192c5d1aaee80bb78bff",
+          "size": 2648
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_GATE_3": {
+      "requirement_id": "REQ2499",
+      "condition": {
+        "label": "EXACT_AB",
+        "pattern": "ab",
+        "start": 0,
+        "end": 4,
+        "selector": 1,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": true
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDLASTELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F001/ERB/MAIN.ERB",
+          "sha256": "d8115b1f70301065e715a1d8fcd65308d0503849e364d422c50b2632adff9c88",
+          "size": 3536
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F001/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 65,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE GATE_3",
+        "ARG GATE_3 SLOT=3 COUNT=1 ORDER=3",
+        "ARG GATE_3 SLOT=4 COUNT=2 ORDER=34",
+        "ARG GATE_3 SLOT=5 COUNT=3 ORDER=345",
+        "ARG GATE_3 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER GATE_3 R=2 SK=1 OUT=888",
+        "EVAL GATE_3 COUNT=4 ORDER=3452",
+        "ARRAY GATE_3 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F001/native-01/emuera.log",
+          "sha256": "6389027ee93ad8f81de0697c623e6b93add0a788318d192c5d1aaee80bb78bff",
+          "size": 2648
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F001/native-02/emuera.log",
+          "sha256": "6389027ee93ad8f81de0697c623e6b93add0a788318d192c5d1aaee80bb78bff",
+          "size": 2648
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R0_REGEX_A_0": {
+      "requirement_id": "REQ1719",
+      "condition": {
+        "label": "REGEX_A",
+        "pattern": "a",
+        "start": 0,
+        "end": 4,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F002/ERB/MAIN.ERB",
+          "sha256": "fd7938ebfaba441276aec2510430db1f88db741a249ed07eb33efd3af84d9fbb",
+          "size": 1032
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F002/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R0_REGEX_A_0",
+        "ARG R0_REGEX_A_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R0_REGEX_A_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R0_REGEX_A_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R0_REGEX_A_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R0_REGEX_A_0 R=777 SK=1 OUT=0",
+        "EVAL R0_REGEX_A_0 COUNT=4 ORDER=3452",
+        "ARRAY R0_REGEX_A_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F002/native-01/emuera.log",
+          "sha256": "40625e62a4275434a7c477a9ef036323fc5c5ab2b49029dcfc3872136f50cfc6",
+          "size": 890
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F002/native-02/emuera.log",
+          "sha256": "40625e62a4275434a7c477a9ef036323fc5c5ab2b49029dcfc3872136f50cfc6",
+          "size": 890
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R0_EXACT_A_0": {
+      "requirement_id": "REQ1719",
+      "condition": {
+        "label": "EXACT_A",
+        "pattern": "a",
+        "start": 0,
+        "end": 4,
+        "selector": 1,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F003/ERB/MAIN.ERB",
+          "sha256": "26541344f2befa72bded20d7a0e6ce08a42354e1e64a06e5b8dec907cc2aba7a",
+          "size": 1032
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F003/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R0_EXACT_A_0",
+        "ARG R0_EXACT_A_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R0_EXACT_A_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R0_EXACT_A_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R0_EXACT_A_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R0_EXACT_A_0 R=777 SK=1 OUT=1",
+        "EVAL R0_EXACT_A_0 COUNT=4 ORDER=3452",
+        "ARRAY R0_EXACT_A_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F003/native-01/emuera.log",
+          "sha256": "e7176c2d4eda85314e49534e96eea803eb27b7cd30f1032974fdaa8d5dd48804",
+          "size": 890
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F003/native-02/emuera.log",
+          "sha256": "e7176c2d4eda85314e49534e96eea803eb27b7cd30f1032974fdaa8d5dd48804",
+          "size": 890
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R0_REGEX_ANCHOR_0": {
+      "requirement_id": "REQ1719",
+      "condition": {
+        "label": "REGEX_ANCHOR",
+        "pattern": "^a",
+        "start": 0,
+        "end": 4,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F004/ERB/MAIN.ERB",
+          "sha256": "5f6b41b7b295792d6283a615a1fb42baa2c3b6c7e5cbd8e050a088dda391e31e",
+          "size": 1083
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F004/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R0_REGEX_ANCHOR_0",
+        "ARG R0_REGEX_ANCHOR_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R0_REGEX_ANCHOR_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R0_REGEX_ANCHOR_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R0_REGEX_ANCHOR_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R0_REGEX_ANCHOR_0 R=777 SK=1 OUT=0",
+        "EVAL R0_REGEX_ANCHOR_0 COUNT=4 ORDER=3452",
+        "ARRAY R0_REGEX_ANCHOR_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F004/native-01/emuera.log",
+          "sha256": "5440a80a09b15e1d512ee6dfd9b865efb85f894b0a6351a4dac7a68ca53ba5d7",
+          "size": 990
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F004/native-02/emuera.log",
+          "sha256": "5440a80a09b15e1d512ee6dfd9b865efb85f894b0a6351a4dac7a68ca53ba5d7",
+          "size": 990
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R0_EXACT_ANCHOR_0": {
+      "requirement_id": "REQ1719",
+      "condition": {
+        "label": "EXACT_ANCHOR",
+        "pattern": "^a",
+        "start": 0,
+        "end": 4,
+        "selector": 1,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F005/ERB/MAIN.ERB",
+          "sha256": "35e80c7f74e39d07782a455f70b52a54c82dbea66c2fed201ce866c6973e95cd",
+          "size": 1083
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F005/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R0_EXACT_ANCHOR_0",
+        "ARG R0_EXACT_ANCHOR_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R0_EXACT_ANCHOR_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R0_EXACT_ANCHOR_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R0_EXACT_ANCHOR_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R0_EXACT_ANCHOR_0 R=777 SK=1 OUT=1",
+        "EVAL R0_EXACT_ANCHOR_0 COUNT=4 ORDER=3452",
+        "ARRAY R0_EXACT_ANCHOR_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F005/native-01/emuera.log",
+          "sha256": "e7956da4c4369831550ba8ae3ecae5c4c3de32ac9a8fd70c69293ca08636a66e",
+          "size": 990
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F005/native-02/emuera.log",
+          "sha256": "e7956da4c4369831550ba8ae3ecae5c4c3de32ac9a8fd70c69293ca08636a66e",
+          "size": 990
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R0_EMPTY_VALUE_0": {
+      "requirement_id": "REQ1719",
+      "condition": {
+        "label": "EMPTY_VALUE",
+        "pattern": "",
+        "start": 0,
+        "end": 4,
+        "selector": 1,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F006/ERB/MAIN.ERB",
+          "sha256": "0447fe35177c270a4a586f5142a4bd3c296e93bfd9bbfe52cd85b1d0578ffbc8",
+          "size": 1071
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F006/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R0_EMPTY_VALUE_0",
+        "ARG R0_EMPTY_VALUE_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R0_EMPTY_VALUE_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R0_EMPTY_VALUE_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R0_EMPTY_VALUE_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R0_EMPTY_VALUE_0 R=777 SK=1 OUT=3",
+        "EVAL R0_EMPTY_VALUE_0 COUNT=4 ORDER=3452",
+        "ARRAY R0_EMPTY_VALUE_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F006/native-01/emuera.log",
+          "sha256": "5c0f0f5a332dd07ab537afc6c683da6df01d2e11cd6241264d37861a5e721d64",
+          "size": 970
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F006/native-02/emuera.log",
+          "sha256": "5c0f0f5a332dd07ab537afc6c683da6df01d2e11cd6241264d37861a5e721d64",
+          "size": 970
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R0_EMPTY_RANGE_0": {
+      "requirement_id": "REQ1719",
+      "condition": {
+        "label": "EMPTY_RANGE",
+        "pattern": "a",
+        "start": 2,
+        "end": 2,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F007/ERB/MAIN.ERB",
+          "sha256": "a9ec1e2ede8e686bb7fe91eee4b850e798816f2ff33bc776e8b4a5a08a720e8e",
+          "size": 1072
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F007/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R0_EMPTY_RANGE_0",
+        "ARG R0_EMPTY_RANGE_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R0_EMPTY_RANGE_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R0_EMPTY_RANGE_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R0_EMPTY_RANGE_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R0_EMPTY_RANGE_0 R=777 SK=1 OUT=-1",
+        "EVAL R0_EMPTY_RANGE_0 COUNT=4 ORDER=3452",
+        "ARRAY R0_EMPTY_RANGE_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F007/native-01/emuera.log",
+          "sha256": "52eacc3c42261634326d3171638b025752cea1a5a7f2c28c3774e35596cf738c",
+          "size": 972
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F007/native-02/emuera.log",
+          "sha256": "52eacc3c42261634326d3171638b025752cea1a5a7f2c28c3774e35596cf738c",
+          "size": 972
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R0_REVERSE_0": {
+      "requirement_id": "REQ1719",
+      "condition": {
+        "label": "REVERSE",
+        "pattern": "a",
+        "start": 3,
+        "end": 1,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F008/ERB/MAIN.ERB",
+          "sha256": "1b09c93eafa8326915c2f0e201a1f8bb510e7a16c6f950485a9467912d3ca2aa",
+          "size": 1032
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F008/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R0_REVERSE_0",
+        "ARG R0_REVERSE_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R0_REVERSE_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R0_REVERSE_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R0_REVERSE_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R0_REVERSE_0 R=777 SK=1 OUT=-1",
+        "EVAL R0_REVERSE_0 COUNT=4 ORDER=3452",
+        "ARRAY R0_REVERSE_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F008/native-01/emuera.log",
+          "sha256": "af33a828a87839dbaf1827585338fd5f5604b1ad50d0c71cf568090538fe944b",
+          "size": 892
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F008/native-02/emuera.log",
+          "sha256": "af33a828a87839dbaf1827585338fd5f5604b1ad50d0c71cf568090538fe944b",
+          "size": 892
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R0_START_NEG_0": {
+      "requirement_id": "REQ1719",
+      "condition": {
+        "label": "START_NEG",
+        "pattern": "a",
+        "start": -1,
+        "end": 4,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F009/ERB/MAIN.ERB",
+          "sha256": "5260b504dbf7e721a0c8f5704bd05dcc35f774567fc17560a5379cb820a64706",
+          "size": 1053
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F009/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "range_error",
+      "native_diagnostic": "エラー内容：FINDELEMENT命令の第3引数(-1)は配列ZZFSARRの範囲外です",
+      "native_markers": [
+        "BEFORE R0_START_NEG_0",
+        "ARG R0_START_NEG_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R0_START_NEG_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R0_START_NEG_0 SLOT=5 COUNT=3 ORDER=345"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F009/native-01/emuera.log",
+          "sha256": "c174710816880453e58e819f21fb3b17356bcd9809f4af863ba57bb455f860e6",
+          "size": 934
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F009/native-02/emuera.log",
+          "sha256": "c174710816880453e58e819f21fb3b17356bcd9809f4af863ba57bb455f860e6",
+          "size": 934
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R0_END5_0": {
+      "requirement_id": "REQ1719",
+      "condition": {
+        "label": "END5",
+        "pattern": "a",
+        "start": 0,
+        "end": 5,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F010/ERB/MAIN.ERB",
+          "sha256": "ad4102ce8809604878e10d69685a4b17a63deb35424e57043933e50aa1b76272",
+          "size": 1002
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F010/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "range_error",
+      "native_diagnostic": "エラー内容：FINDELEMENT命令の第4引数(5)は配列ZZFSARRの範囲外です",
+      "native_markers": [
+        "BEFORE R0_END5_0",
+        "ARG R0_END5_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R0_END5_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R0_END5_0 SLOT=5 COUNT=3 ORDER=345"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F010/native-01/emuera.log",
+          "sha256": "a7e7d25ecf4e456e5dba6a4c86bc910810b231aa968312233eee1fd17b8bdb31",
+          "size": 882
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F010/native-02/emuera.log",
+          "sha256": "a7e7d25ecf4e456e5dba6a4c86bc910810b231aa968312233eee1fd17b8bdb31",
+          "size": 882
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R0_BAD_REGEX_0": {
+      "requirement_id": "REQ1719",
+      "condition": {
+        "label": "BAD_REGEX",
+        "pattern": "[",
+        "start": 0,
+        "end": 4,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F011/ERB/MAIN.ERB",
+          "sha256": "f694f829d3dce440ac610cf1922beb57be79b74b458cb98e0498a22005438821",
+          "size": 1052
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F011/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "regex_error",
+      "native_diagnostic": "エラー内容：第2引数が正規表現として不正です",
+      "native_markers": [
+        "BEFORE R0_BAD_REGEX_0",
+        "ARG R0_BAD_REGEX_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R0_BAD_REGEX_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R0_BAD_REGEX_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R0_BAD_REGEX_0 SLOT=2 COUNT=4 ORDER=3452"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F011/native-01/emuera.log",
+          "sha256": "65c67cbc42265632a9de2fbb37ac6a61fdfc4d6ba84685ea4a435f0c93c09b58",
+          "size": 982
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F011/native-02/emuera.log",
+          "sha256": "65c67cbc42265632a9de2fbb37ac6a61fdfc4d6ba84685ea4a435f0c93c09b58",
+          "size": 982
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R0_BAD_EXACT_0": {
+      "requirement_id": "REQ1719",
+      "condition": {
+        "label": "BAD_EXACT",
+        "pattern": "[",
+        "start": 0,
+        "end": 4,
+        "selector": 1,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F012/ERB/MAIN.ERB",
+          "sha256": "edfb45f93aa697169d138c487eb152ebc4c53390131b9ff43ce524c0c5a4fc19",
+          "size": 1052
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F012/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "regex_error",
+      "native_diagnostic": "エラー内容：第2引数が正規表現として不正です",
+      "native_markers": [
+        "BEFORE R0_BAD_EXACT_0",
+        "ARG R0_BAD_EXACT_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R0_BAD_EXACT_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R0_BAD_EXACT_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R0_BAD_EXACT_0 SLOT=2 COUNT=4 ORDER=3452"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F012/native-01/emuera.log",
+          "sha256": "0cfdd334f92615553ff6b159e5501be3f14574f059a2efe0510085bf8bfebfa0",
+          "size": 982
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F012/native-02/emuera.log",
+          "sha256": "0cfdd334f92615553ff6b159e5501be3f14574f059a2efe0510085bf8bfebfa0",
+          "size": 982
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R0_BAD_EMPTY_0": {
+      "requirement_id": "REQ1719",
+      "condition": {
+        "label": "BAD_EMPTY",
+        "pattern": "[",
+        "start": 2,
+        "end": 2,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "peer",
+          "path": "objects/3760568e6c60c525f68d152862938bfda3bef65c4aa2478534fc6ec60009fd92",
+          "sha256": "3760568e6c60c525f68d152862938bfda3bef65c4aa2478534fc6ec60009fd92",
+          "size": 1052
+        },
+        "emuera.config": {
+          "root": "peer",
+          "path": "objects/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "regex_error",
+      "native_diagnostic": "エラー内容：第2引数が正規表現として不正です",
+      "native_markers": [
+        "BEFORE R0_BAD_EMPTY_0",
+        "ARG R0_BAD_EMPTY_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R0_BAD_EMPTY_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R0_BAD_EMPTY_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R0_BAD_EMPTY_0 SLOT=2 COUNT=4 ORDER=3452"
+      ],
+      "native_logs": [
+        {
+          "root": "peer",
+          "path": "objects/e6e9380100eb5722f186e6b7f8d0f08b0be1645529929518265f3839920fa20c",
+          "sha256": "e6e9380100eb5722f186e6b7f8d0f08b0be1645529929518265f3839920fa20c",
+          "size": 982
+        },
+        {
+          "root": "peer",
+          "path": "objects/e6e9380100eb5722f186e6b7f8d0f08b0be1645529929518265f3839920fa20c",
+          "sha256": "e6e9380100eb5722f186e6b7f8d0f08b0be1645529929518265f3839920fa20c",
+          "size": 982
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R0_BAD_REVERSE_0": {
+      "requirement_id": "REQ1719",
+      "condition": {
+        "label": "BAD_REVERSE",
+        "pattern": "[",
+        "start": 3,
+        "end": 1,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F014/ERB/MAIN.ERB",
+          "sha256": "3a599a9088fae35a0f7300c9cde5cc4e0ce368aa8dfb97f60fc0986500fe0636",
+          "size": 1072
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F014/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "regex_error",
+      "native_diagnostic": "エラー内容：第2引数が正規表現として不正です",
+      "native_markers": [
+        "BEFORE R0_BAD_REVERSE_0",
+        "ARG R0_BAD_REVERSE_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R0_BAD_REVERSE_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R0_BAD_REVERSE_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R0_BAD_REVERSE_0 SLOT=2 COUNT=4 ORDER=3452"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F014/native-01/emuera.log",
+          "sha256": "04105f0b0362f1377a422af7a7794f32267682e44f33b7e03f08fd15dc752210",
+          "size": 1006
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F014/native-02/emuera.log",
+          "sha256": "04105f0b0362f1377a422af7a7794f32267682e44f33b7e03f08fd15dc752210",
+          "size": 1006
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R0_BAD_START_0": {
+      "requirement_id": "REQ1719",
+      "condition": {
+        "label": "BAD_START",
+        "pattern": "[",
+        "start": -1,
+        "end": 4,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F015/ERB/MAIN.ERB",
+          "sha256": "a5de1c5209b819781aa2f45a14daa16bde0dcfaf84b2e8f0e8242cd3d6139374",
+          "size": 1053
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F015/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "range_error",
+      "native_diagnostic": "エラー内容：FINDELEMENT命令の第3引数(-1)は配列ZZFSARRの範囲外です",
+      "native_markers": [
+        "BEFORE R0_BAD_START_0",
+        "ARG R0_BAD_START_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R0_BAD_START_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R0_BAD_START_0 SLOT=5 COUNT=3 ORDER=345"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F015/native-01/emuera.log",
+          "sha256": "bd98f94abb81e681d6d8fe9d702bbbef0d9066a1b0da9c87dfb19194d57789e2",
+          "size": 934
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F015/native-02/emuera.log",
+          "sha256": "bd98f94abb81e681d6d8fe9d702bbbef0d9066a1b0da9c87dfb19194d57789e2",
+          "size": 934
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R0_BAD_END5_0": {
+      "requirement_id": "REQ1719",
+      "condition": {
+        "label": "BAD_END5",
+        "pattern": "[",
+        "start": 0,
+        "end": 5,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F016/ERB/MAIN.ERB",
+          "sha256": "f49ba6d43f37d0c5051935a587448a8243679a1981f08e05998b264b67b4571a",
+          "size": 1042
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F016/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "range_error",
+      "native_diagnostic": "エラー内容：FINDELEMENT命令の第4引数(5)は配列ZZFSARRの範囲外です",
+      "native_markers": [
+        "BEFORE R0_BAD_END5_0",
+        "ARG R0_BAD_END5_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R0_BAD_END5_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R0_BAD_END5_0 SLOT=5 COUNT=3 ORDER=345"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F016/native-01/emuera.log",
+          "sha256": "f21a115be301152a022eca17e3e3688a6631f6056be6095c356f0cf8eb578d44",
+          "size": 922
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F016/native-02/emuera.log",
+          "sha256": "f21a115be301152a022eca17e3e3688a6631f6056be6095c356f0cf8eb578d44",
+          "size": 922
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R1_REGEX_A_0": {
+      "requirement_id": "REQ2494",
+      "condition": {
+        "label": "REGEX_A",
+        "pattern": "a",
+        "start": 0,
+        "end": 4,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F017/ERB/MAIN.ERB",
+          "sha256": "5d81ea078a42b9c915c1279c30df3f4f6a6ce6ee86827d73368701af03d05624",
+          "size": 1021
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F017/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R1_REGEX_A_0",
+        "ARG R1_REGEX_A_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R1_REGEX_A_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R1_REGEX_A_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R1_REGEX_A_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R1_REGEX_A_0 R=0 SK=1 OUT=888",
+        "EVAL R1_REGEX_A_0 COUNT=4 ORDER=3452",
+        "ARRAY R1_REGEX_A_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F017/native-01/emuera.log",
+          "sha256": "7d3db56e3a10d7eb113cec818a5309b75e825207b6df352a63d2eb8d5736a2d0",
+          "size": 890
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F017/native-02/emuera.log",
+          "sha256": "7d3db56e3a10d7eb113cec818a5309b75e825207b6df352a63d2eb8d5736a2d0",
+          "size": 890
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R1_EXACT_A_0": {
+      "requirement_id": "REQ2494",
+      "condition": {
+        "label": "EXACT_A",
+        "pattern": "a",
+        "start": 0,
+        "end": 4,
+        "selector": 1,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F018/ERB/MAIN.ERB",
+          "sha256": "84da98c1c96ead2748d2fbb471f1b5c1bdff93eca8a4f034b3e27659abe12c5a",
+          "size": 1021
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F018/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R1_EXACT_A_0",
+        "ARG R1_EXACT_A_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R1_EXACT_A_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R1_EXACT_A_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R1_EXACT_A_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R1_EXACT_A_0 R=1 SK=1 OUT=888",
+        "EVAL R1_EXACT_A_0 COUNT=4 ORDER=3452",
+        "ARRAY R1_EXACT_A_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F018/native-01/emuera.log",
+          "sha256": "ca0204c106e10d214e7a17dfdfedc05e8c2bfd12d81e5db94136cd763cf76f41",
+          "size": 890
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F018/native-02/emuera.log",
+          "sha256": "ca0204c106e10d214e7a17dfdfedc05e8c2bfd12d81e5db94136cd763cf76f41",
+          "size": 890
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R1_REGEX_ANCHOR_0": {
+      "requirement_id": "REQ2494",
+      "condition": {
+        "label": "REGEX_ANCHOR",
+        "pattern": "^a",
+        "start": 0,
+        "end": 4,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F019/ERB/MAIN.ERB",
+          "sha256": "eae44d5dcd06c3cf8abfbc81f6f15713861b2d8cc8caee5e534ed6d16836e2f8",
+          "size": 1072
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F019/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R1_REGEX_ANCHOR_0",
+        "ARG R1_REGEX_ANCHOR_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R1_REGEX_ANCHOR_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R1_REGEX_ANCHOR_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R1_REGEX_ANCHOR_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R1_REGEX_ANCHOR_0 R=0 SK=1 OUT=888",
+        "EVAL R1_REGEX_ANCHOR_0 COUNT=4 ORDER=3452",
+        "ARRAY R1_REGEX_ANCHOR_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F019/native-01/emuera.log",
+          "sha256": "ef9059b98675250391d711a4cf36acc1658d8c320a4d65faa63d8cf5e32c3fd6",
+          "size": 990
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F019/native-02/emuera.log",
+          "sha256": "ef9059b98675250391d711a4cf36acc1658d8c320a4d65faa63d8cf5e32c3fd6",
+          "size": 990
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R1_EXACT_ANCHOR_0": {
+      "requirement_id": "REQ2494",
+      "condition": {
+        "label": "EXACT_ANCHOR",
+        "pattern": "^a",
+        "start": 0,
+        "end": 4,
+        "selector": 1,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F020/ERB/MAIN.ERB",
+          "sha256": "1826df50d4f20516da2cb2c172ad6504e165f9dcd7c564ce1732e8ca0a475ca6",
+          "size": 1072
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F020/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R1_EXACT_ANCHOR_0",
+        "ARG R1_EXACT_ANCHOR_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R1_EXACT_ANCHOR_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R1_EXACT_ANCHOR_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R1_EXACT_ANCHOR_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R1_EXACT_ANCHOR_0 R=1 SK=1 OUT=888",
+        "EVAL R1_EXACT_ANCHOR_0 COUNT=4 ORDER=3452",
+        "ARRAY R1_EXACT_ANCHOR_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F020/native-01/emuera.log",
+          "sha256": "ef5eed18c3e483374dc3a7ccfe39f7d50d8fe832f3d8835da37b25a4014dc879",
+          "size": 990
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F020/native-02/emuera.log",
+          "sha256": "ef5eed18c3e483374dc3a7ccfe39f7d50d8fe832f3d8835da37b25a4014dc879",
+          "size": 990
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R1_EMPTY_VALUE_0": {
+      "requirement_id": "REQ2494",
+      "condition": {
+        "label": "EMPTY_VALUE",
+        "pattern": "",
+        "start": 0,
+        "end": 4,
+        "selector": 1,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F021/ERB/MAIN.ERB",
+          "sha256": "1978f176ffc398d351995ff479fb6ecf079814dd353aa2b2e927e50fe837a572",
+          "size": 1060
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F021/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R1_EMPTY_VALUE_0",
+        "ARG R1_EMPTY_VALUE_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R1_EMPTY_VALUE_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R1_EMPTY_VALUE_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R1_EMPTY_VALUE_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R1_EMPTY_VALUE_0 R=3 SK=1 OUT=888",
+        "EVAL R1_EMPTY_VALUE_0 COUNT=4 ORDER=3452",
+        "ARRAY R1_EMPTY_VALUE_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F021/native-01/emuera.log",
+          "sha256": "827f13e6feaabc945f434ac2728ffe22d671e5703f9f0fc05bab4158fbcfe8ed",
+          "size": 970
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F021/native-02/emuera.log",
+          "sha256": "827f13e6feaabc945f434ac2728ffe22d671e5703f9f0fc05bab4158fbcfe8ed",
+          "size": 970
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R1_EMPTY_RANGE_0": {
+      "requirement_id": "REQ2494",
+      "condition": {
+        "label": "EMPTY_RANGE",
+        "pattern": "a",
+        "start": 2,
+        "end": 2,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F022/ERB/MAIN.ERB",
+          "sha256": "bda4cbda3d74ccb063f370c22cbf23ef8ca30fb57b54a638cd683d26677d30be",
+          "size": 1061
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F022/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R1_EMPTY_RANGE_0",
+        "ARG R1_EMPTY_RANGE_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R1_EMPTY_RANGE_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R1_EMPTY_RANGE_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R1_EMPTY_RANGE_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R1_EMPTY_RANGE_0 R=-1 SK=1 OUT=888",
+        "EVAL R1_EMPTY_RANGE_0 COUNT=4 ORDER=3452",
+        "ARRAY R1_EMPTY_RANGE_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F022/native-01/emuera.log",
+          "sha256": "0e381f9b45a6790c9d2dee1eb282f22335b04d4cf39cf345dafee8d110e74d3d",
+          "size": 972
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F022/native-02/emuera.log",
+          "sha256": "0e381f9b45a6790c9d2dee1eb282f22335b04d4cf39cf345dafee8d110e74d3d",
+          "size": 972
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R1_REVERSE_0": {
+      "requirement_id": "REQ2494",
+      "condition": {
+        "label": "REVERSE",
+        "pattern": "a",
+        "start": 3,
+        "end": 1,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F023/ERB/MAIN.ERB",
+          "sha256": "8496bd94e3ba703e5e1bd5ff59790644183a8bb0026c77f8a48163a4131df577",
+          "size": 1021
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F023/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R1_REVERSE_0",
+        "ARG R1_REVERSE_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R1_REVERSE_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R1_REVERSE_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R1_REVERSE_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R1_REVERSE_0 R=-1 SK=1 OUT=888",
+        "EVAL R1_REVERSE_0 COUNT=4 ORDER=3452",
+        "ARRAY R1_REVERSE_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F023/native-01/emuera.log",
+          "sha256": "8276b8eef9d91a9b1e420739655bcd8be5c348a27e7b1350a4cfcd72193c46ff",
+          "size": 892
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F023/native-02/emuera.log",
+          "sha256": "8276b8eef9d91a9b1e420739655bcd8be5c348a27e7b1350a4cfcd72193c46ff",
+          "size": 892
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R1_START_NEG_0": {
+      "requirement_id": "REQ2494",
+      "condition": {
+        "label": "START_NEG",
+        "pattern": "a",
+        "start": -1,
+        "end": 4,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F024/ERB/MAIN.ERB",
+          "sha256": "33ec53cad7a51fd3b390d9b6471614c78d01858b19daa65b6e8a65e7850922bd",
+          "size": 1042
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F024/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "range_error",
+      "native_diagnostic": "エラー内容：FINDELEMENT命令の第3引数(-1)は配列ZZFSARRの範囲外です",
+      "native_markers": [
+        "BEFORE R1_START_NEG_0",
+        "ARG R1_START_NEG_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R1_START_NEG_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R1_START_NEG_0 SLOT=5 COUNT=3 ORDER=345"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F024/native-01/emuera.log",
+          "sha256": "21c5bab01acdd64469025f655fde5708177ede26d74bc24782a434d2c93dbca6",
+          "size": 912
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F024/native-02/emuera.log",
+          "sha256": "21c5bab01acdd64469025f655fde5708177ede26d74bc24782a434d2c93dbca6",
+          "size": 912
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R1_END5_0": {
+      "requirement_id": "REQ2494",
+      "condition": {
+        "label": "END5",
+        "pattern": "a",
+        "start": 0,
+        "end": 5,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F025/ERB/MAIN.ERB",
+          "sha256": "eaf470e5f9d931a07f5c1de365ceeaf4823948eba95632b8c307aa9c1b2f3b9b",
+          "size": 991
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F025/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "range_error",
+      "native_diagnostic": "エラー内容：FINDELEMENT命令の第4引数(5)は配列ZZFSARRの範囲外です",
+      "native_markers": [
+        "BEFORE R1_END5_0",
+        "ARG R1_END5_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R1_END5_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R1_END5_0 SLOT=5 COUNT=3 ORDER=345"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F025/native-01/emuera.log",
+          "sha256": "8ff9cf1ce0282ef2e1c603692dd6b1ddda1bd9157f24806c68aadc037a9f39f2",
+          "size": 860
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F025/native-02/emuera.log",
+          "sha256": "8ff9cf1ce0282ef2e1c603692dd6b1ddda1bd9157f24806c68aadc037a9f39f2",
+          "size": 860
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R1_BAD_REGEX_0": {
+      "requirement_id": "REQ2494",
+      "condition": {
+        "label": "BAD_REGEX",
+        "pattern": "[",
+        "start": 0,
+        "end": 4,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F026/ERB/MAIN.ERB",
+          "sha256": "22a61183f67e3e2c18adf38f20fb8df824eb448c83999eda49e5de55536887f1",
+          "size": 1041
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F026/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "regex_error",
+      "native_diagnostic": "エラー内容：第2引数が正規表現として不正です",
+      "native_markers": [
+        "BEFORE R1_BAD_REGEX_0",
+        "ARG R1_BAD_REGEX_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R1_BAD_REGEX_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R1_BAD_REGEX_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R1_BAD_REGEX_0 SLOT=2 COUNT=4 ORDER=3452"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F026/native-01/emuera.log",
+          "sha256": "d496b6920285be83d016798d24ebbed963892450949d5bb9d9ec9c3507bb680e",
+          "size": 960
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F026/native-02/emuera.log",
+          "sha256": "d496b6920285be83d016798d24ebbed963892450949d5bb9d9ec9c3507bb680e",
+          "size": 960
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R1_BAD_EXACT_0": {
+      "requirement_id": "REQ2494",
+      "condition": {
+        "label": "BAD_EXACT",
+        "pattern": "[",
+        "start": 0,
+        "end": 4,
+        "selector": 1,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F027/ERB/MAIN.ERB",
+          "sha256": "b8bba64bb618ab9cb7b949d9dd6cec93e50e56fbba5ecbfc5c8e159512380d0c",
+          "size": 1041
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F027/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "regex_error",
+      "native_diagnostic": "エラー内容：第2引数が正規表現として不正です",
+      "native_markers": [
+        "BEFORE R1_BAD_EXACT_0",
+        "ARG R1_BAD_EXACT_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R1_BAD_EXACT_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R1_BAD_EXACT_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R1_BAD_EXACT_0 SLOT=2 COUNT=4 ORDER=3452"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F027/native-01/emuera.log",
+          "sha256": "b4af9a0f4419115340cf2c9a663aa7adc31bf6d91d2c4feb641ff5d51d2a9f8e",
+          "size": 960
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F027/native-02/emuera.log",
+          "sha256": "b4af9a0f4419115340cf2c9a663aa7adc31bf6d91d2c4feb641ff5d51d2a9f8e",
+          "size": 960
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R1_BAD_EMPTY_0": {
+      "requirement_id": "REQ2494",
+      "condition": {
+        "label": "BAD_EMPTY",
+        "pattern": "[",
+        "start": 2,
+        "end": 2,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F028/ERB/MAIN.ERB",
+          "sha256": "8454252934126f161b7c883a3e010ade479615a80fd651eb4b44451bec5815be",
+          "size": 1041
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F028/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "regex_error",
+      "native_diagnostic": "エラー内容：第2引数が正規表現として不正です",
+      "native_markers": [
+        "BEFORE R1_BAD_EMPTY_0",
+        "ARG R1_BAD_EMPTY_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R1_BAD_EMPTY_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R1_BAD_EMPTY_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R1_BAD_EMPTY_0 SLOT=2 COUNT=4 ORDER=3452"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F028/native-01/emuera.log",
+          "sha256": "0c3954bd7411c7ab90648e20f5f25395c7143cb0d6d5349ddd11969efc158a06",
+          "size": 960
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F028/native-02/emuera.log",
+          "sha256": "0c3954bd7411c7ab90648e20f5f25395c7143cb0d6d5349ddd11969efc158a06",
+          "size": 960
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R1_BAD_REVERSE_0": {
+      "requirement_id": "REQ2494",
+      "condition": {
+        "label": "BAD_REVERSE",
+        "pattern": "[",
+        "start": 3,
+        "end": 1,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F029/ERB/MAIN.ERB",
+          "sha256": "1c704ae6eb82a607387402213441c3966e542ca93aeeee91d4f603820c2550cc",
+          "size": 1061
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F029/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "regex_error",
+      "native_diagnostic": "エラー内容：第2引数が正規表現として不正です",
+      "native_markers": [
+        "BEFORE R1_BAD_REVERSE_0",
+        "ARG R1_BAD_REVERSE_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R1_BAD_REVERSE_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R1_BAD_REVERSE_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R1_BAD_REVERSE_0 SLOT=2 COUNT=4 ORDER=3452"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F029/native-01/emuera.log",
+          "sha256": "d22daf1c6907cfe35fb432799be1b71ee47982b0ce45d3bc094920cc3529b818",
+          "size": 984
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F029/native-02/emuera.log",
+          "sha256": "d22daf1c6907cfe35fb432799be1b71ee47982b0ce45d3bc094920cc3529b818",
+          "size": 984
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R1_BAD_START_0": {
+      "requirement_id": "REQ2494",
+      "condition": {
+        "label": "BAD_START",
+        "pattern": "[",
+        "start": -1,
+        "end": 4,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F030/ERB/MAIN.ERB",
+          "sha256": "07944343251b635bf8cba1aa798dba3ab689ca6352b72f1310cc5153dc039872",
+          "size": 1042
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F030/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "range_error",
+      "native_diagnostic": "エラー内容：FINDELEMENT命令の第3引数(-1)は配列ZZFSARRの範囲外です",
+      "native_markers": [
+        "BEFORE R1_BAD_START_0",
+        "ARG R1_BAD_START_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R1_BAD_START_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R1_BAD_START_0 SLOT=5 COUNT=3 ORDER=345"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F030/native-01/emuera.log",
+          "sha256": "cf02924562cb7156fe229c93045c0d07554b5c76f9ee75b415f2430f5f84324a",
+          "size": 912
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F030/native-02/emuera.log",
+          "sha256": "cf02924562cb7156fe229c93045c0d07554b5c76f9ee75b415f2430f5f84324a",
+          "size": 912
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R1_BAD_END5_0": {
+      "requirement_id": "REQ2494",
+      "condition": {
+        "label": "BAD_END5",
+        "pattern": "[",
+        "start": 0,
+        "end": 5,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F031/ERB/MAIN.ERB",
+          "sha256": "9f5cb70b5528c7d4dbec29e901fc107d9d46ceb71ce03b197e886cb3d9bec3ae",
+          "size": 1031
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F031/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "range_error",
+      "native_diagnostic": "エラー内容：FINDELEMENT命令の第4引数(5)は配列ZZFSARRの範囲外です",
+      "native_markers": [
+        "BEFORE R1_BAD_END5_0",
+        "ARG R1_BAD_END5_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R1_BAD_END5_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R1_BAD_END5_0 SLOT=5 COUNT=3 ORDER=345"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F031/native-01/emuera.log",
+          "sha256": "459604f67e1558db4d1f6b53b85909e94d0c1eea613914bd3e5a0e869adf2503",
+          "size": 900
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F031/native-02/emuera.log",
+          "sha256": "459604f67e1558db4d1f6b53b85909e94d0c1eea613914bd3e5a0e869adf2503",
+          "size": 900
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R2_REGEX_A_0": {
+      "requirement_id": "REQ1724",
+      "condition": {
+        "label": "REGEX_A",
+        "pattern": "a",
+        "start": 0,
+        "end": 4,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDLASTELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F032/ERB/MAIN.ERB",
+          "sha256": "7b8ad36ded1b1e582161470c5c30432f7913c69cf2125567e456a2232d07cb54",
+          "size": 1036
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F032/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R2_REGEX_A_0",
+        "ARG R2_REGEX_A_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R2_REGEX_A_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R2_REGEX_A_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R2_REGEX_A_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R2_REGEX_A_0 R=777 SK=1 OUT=2",
+        "EVAL R2_REGEX_A_0 COUNT=4 ORDER=3452",
+        "ARRAY R2_REGEX_A_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F032/native-01/emuera.log",
+          "sha256": "6960d5ffeb93bd8a3b937bf155cb78b589c972eeed1f3398fbd28a4bebec28c0",
+          "size": 890
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F032/native-02/emuera.log",
+          "sha256": "6960d5ffeb93bd8a3b937bf155cb78b589c972eeed1f3398fbd28a4bebec28c0",
+          "size": 890
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R2_EXACT_A_0": {
+      "requirement_id": "REQ1724",
+      "condition": {
+        "label": "EXACT_A",
+        "pattern": "a",
+        "start": 0,
+        "end": 4,
+        "selector": 1,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDLASTELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F033/ERB/MAIN.ERB",
+          "sha256": "d00ba02d6436de6bfe5c1d5555d9d794ce4484f7ea2292ae8561ef7611da27ca",
+          "size": 1036
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F033/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R2_EXACT_A_0",
+        "ARG R2_EXACT_A_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R2_EXACT_A_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R2_EXACT_A_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R2_EXACT_A_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R2_EXACT_A_0 R=777 SK=1 OUT=1",
+        "EVAL R2_EXACT_A_0 COUNT=4 ORDER=3452",
+        "ARRAY R2_EXACT_A_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F033/native-01/emuera.log",
+          "sha256": "1d16360beb524108014299ac9330204554f25c67f78f9582f9177c659d5b6be7",
+          "size": 890
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F033/native-02/emuera.log",
+          "sha256": "1d16360beb524108014299ac9330204554f25c67f78f9582f9177c659d5b6be7",
+          "size": 890
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R2_REGEX_ANCHOR_0": {
+      "requirement_id": "REQ1724",
+      "condition": {
+        "label": "REGEX_ANCHOR",
+        "pattern": "^a",
+        "start": 0,
+        "end": 4,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDLASTELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F034/ERB/MAIN.ERB",
+          "sha256": "25e2b412812c5f38b80e6a95e045a0374f4424cf8bd30ac7cbaa95f345e427d1",
+          "size": 1087
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F034/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R2_REGEX_ANCHOR_0",
+        "ARG R2_REGEX_ANCHOR_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R2_REGEX_ANCHOR_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R2_REGEX_ANCHOR_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R2_REGEX_ANCHOR_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R2_REGEX_ANCHOR_0 R=777 SK=1 OUT=2",
+        "EVAL R2_REGEX_ANCHOR_0 COUNT=4 ORDER=3452",
+        "ARRAY R2_REGEX_ANCHOR_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F034/native-01/emuera.log",
+          "sha256": "f2de9e673309ac74c94f387c785e624c0975429854908e32134fcc47d5690774",
+          "size": 990
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F034/native-02/emuera.log",
+          "sha256": "f2de9e673309ac74c94f387c785e624c0975429854908e32134fcc47d5690774",
+          "size": 990
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R2_EXACT_ANCHOR_0": {
+      "requirement_id": "REQ1724",
+      "condition": {
+        "label": "EXACT_ANCHOR",
+        "pattern": "^a",
+        "start": 0,
+        "end": 4,
+        "selector": 1,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDLASTELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F035/ERB/MAIN.ERB",
+          "sha256": "3e0e893730cda92c182d2158cf7fdae517b6d6d4126dddf62d810e940f9f7106",
+          "size": 1087
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F035/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R2_EXACT_ANCHOR_0",
+        "ARG R2_EXACT_ANCHOR_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R2_EXACT_ANCHOR_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R2_EXACT_ANCHOR_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R2_EXACT_ANCHOR_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R2_EXACT_ANCHOR_0 R=777 SK=1 OUT=1",
+        "EVAL R2_EXACT_ANCHOR_0 COUNT=4 ORDER=3452",
+        "ARRAY R2_EXACT_ANCHOR_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F035/native-01/emuera.log",
+          "sha256": "3bebf60cd19bd3b1e83698456611950234df1ff7cfeb0ccfbd7b4dca91d391f4",
+          "size": 990
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F035/native-02/emuera.log",
+          "sha256": "3bebf60cd19bd3b1e83698456611950234df1ff7cfeb0ccfbd7b4dca91d391f4",
+          "size": 990
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R2_EMPTY_VALUE_0": {
+      "requirement_id": "REQ1724",
+      "condition": {
+        "label": "EMPTY_VALUE",
+        "pattern": "",
+        "start": 0,
+        "end": 4,
+        "selector": 1,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDLASTELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F036/ERB/MAIN.ERB",
+          "sha256": "77a45db8c6a15843228ec6ffe5506150018a5a8a964f285b30742688e320246c",
+          "size": 1075
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F036/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R2_EMPTY_VALUE_0",
+        "ARG R2_EMPTY_VALUE_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R2_EMPTY_VALUE_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R2_EMPTY_VALUE_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R2_EMPTY_VALUE_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R2_EMPTY_VALUE_0 R=777 SK=1 OUT=3",
+        "EVAL R2_EMPTY_VALUE_0 COUNT=4 ORDER=3452",
+        "ARRAY R2_EMPTY_VALUE_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F036/native-01/emuera.log",
+          "sha256": "d204d3cd1da6ffbabce461a35eaeb71ce7e86e741f6c49dc6604e3186148ced5",
+          "size": 970
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F036/native-02/emuera.log",
+          "sha256": "d204d3cd1da6ffbabce461a35eaeb71ce7e86e741f6c49dc6604e3186148ced5",
+          "size": 970
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R2_EMPTY_RANGE_0": {
+      "requirement_id": "REQ1724",
+      "condition": {
+        "label": "EMPTY_RANGE",
+        "pattern": "a",
+        "start": 2,
+        "end": 2,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDLASTELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F037/ERB/MAIN.ERB",
+          "sha256": "399a7bc8258bec5fb1fd8a84f1e849b79c9962d93baf745e058efda95aea79a1",
+          "size": 1076
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F037/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R2_EMPTY_RANGE_0",
+        "ARG R2_EMPTY_RANGE_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R2_EMPTY_RANGE_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R2_EMPTY_RANGE_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R2_EMPTY_RANGE_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R2_EMPTY_RANGE_0 R=777 SK=1 OUT=-1",
+        "EVAL R2_EMPTY_RANGE_0 COUNT=4 ORDER=3452",
+        "ARRAY R2_EMPTY_RANGE_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F037/native-01/emuera.log",
+          "sha256": "04825c6c25191f2c27818d139406d150a7df37aba7bee362d847231741000088",
+          "size": 972
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F037/native-02/emuera.log",
+          "sha256": "04825c6c25191f2c27818d139406d150a7df37aba7bee362d847231741000088",
+          "size": 972
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R2_REVERSE_0": {
+      "requirement_id": "REQ1724",
+      "condition": {
+        "label": "REVERSE",
+        "pattern": "a",
+        "start": 3,
+        "end": 1,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDLASTELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F038/ERB/MAIN.ERB",
+          "sha256": "2f43341966845d2371ac0bae13caae0ba862dd94589813d1801f056dc31a607a",
+          "size": 1036
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F038/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R2_REVERSE_0",
+        "ARG R2_REVERSE_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R2_REVERSE_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R2_REVERSE_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R2_REVERSE_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R2_REVERSE_0 R=777 SK=1 OUT=-1",
+        "EVAL R2_REVERSE_0 COUNT=4 ORDER=3452",
+        "ARRAY R2_REVERSE_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F038/native-01/emuera.log",
+          "sha256": "6f8611222e82119fd1320cc2d8c0f71e50d6dfad08f0b816707332bf2cf43c2a",
+          "size": 892
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F038/native-02/emuera.log",
+          "sha256": "6f8611222e82119fd1320cc2d8c0f71e50d6dfad08f0b816707332bf2cf43c2a",
+          "size": 892
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R2_START_NEG_0": {
+      "requirement_id": "REQ1724",
+      "condition": {
+        "label": "START_NEG",
+        "pattern": "a",
+        "start": -1,
+        "end": 4,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDLASTELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F039/ERB/MAIN.ERB",
+          "sha256": "c6a76d395d922eef3a69dfe09123d7630db6f0fac410f1da634998995244ba89",
+          "size": 1057
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F039/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "range_error",
+      "native_diagnostic": "エラー内容：FINDLASTELEMENT命令の第3引数(-1)は配列ZZFSARRの範囲外です",
+      "native_markers": [
+        "BEFORE R2_START_NEG_0",
+        "ARG R2_START_NEG_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R2_START_NEG_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R2_START_NEG_0 SLOT=5 COUNT=3 ORDER=345"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F039/native-01/emuera.log",
+          "sha256": "f39df7379ba614da8fd01f80a92479465183b63e9839385afb2bac39036599a2",
+          "size": 950
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F039/native-02/emuera.log",
+          "sha256": "f39df7379ba614da8fd01f80a92479465183b63e9839385afb2bac39036599a2",
+          "size": 950
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R2_END5_0": {
+      "requirement_id": "REQ1724",
+      "condition": {
+        "label": "END5",
+        "pattern": "a",
+        "start": 0,
+        "end": 5,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDLASTELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F040/ERB/MAIN.ERB",
+          "sha256": "e86498e843082c32bb477b278adaf173d72011c7251857ddd7e76d80fea9cbfe",
+          "size": 1006
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F040/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "range_error",
+      "native_diagnostic": "エラー内容：FINDLASTELEMENT命令の第4引数(5)は配列ZZFSARRの範囲外です",
+      "native_markers": [
+        "BEFORE R2_END5_0",
+        "ARG R2_END5_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R2_END5_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R2_END5_0 SLOT=5 COUNT=3 ORDER=345"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F040/native-01/emuera.log",
+          "sha256": "4742b8b7438e38f173e1ee6f1621e29e9e170fb04dd8b0993e0645a414715769",
+          "size": 898
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F040/native-02/emuera.log",
+          "sha256": "4742b8b7438e38f173e1ee6f1621e29e9e170fb04dd8b0993e0645a414715769",
+          "size": 898
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R2_BAD_REGEX_0": {
+      "requirement_id": "REQ1724",
+      "condition": {
+        "label": "BAD_REGEX",
+        "pattern": "[",
+        "start": 0,
+        "end": 4,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDLASTELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F041/ERB/MAIN.ERB",
+          "sha256": "1852870774a69f1d751c88ed62c76f43feee79dba166e3f96130a68b6f427e3f",
+          "size": 1056
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F041/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "regex_error",
+      "native_diagnostic": "エラー内容：第2引数が正規表現として不正です",
+      "native_markers": [
+        "BEFORE R2_BAD_REGEX_0",
+        "ARG R2_BAD_REGEX_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R2_BAD_REGEX_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R2_BAD_REGEX_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R2_BAD_REGEX_0 SLOT=2 COUNT=4 ORDER=3452"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F041/native-01/emuera.log",
+          "sha256": "d95edadef64446a1827f4b83d998739a9d178756068d30221232b1b3e53e21d6",
+          "size": 990
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F041/native-02/emuera.log",
+          "sha256": "d95edadef64446a1827f4b83d998739a9d178756068d30221232b1b3e53e21d6",
+          "size": 990
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R2_BAD_EXACT_0": {
+      "requirement_id": "REQ1724",
+      "condition": {
+        "label": "BAD_EXACT",
+        "pattern": "[",
+        "start": 0,
+        "end": 4,
+        "selector": 1,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDLASTELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F042/ERB/MAIN.ERB",
+          "sha256": "6c9e9c9d9c6d59e472edca598064bcad43b360814f843e5bb79b35b3584d75b9",
+          "size": 1056
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F042/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "regex_error",
+      "native_diagnostic": "エラー内容：第2引数が正規表現として不正です",
+      "native_markers": [
+        "BEFORE R2_BAD_EXACT_0",
+        "ARG R2_BAD_EXACT_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R2_BAD_EXACT_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R2_BAD_EXACT_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R2_BAD_EXACT_0 SLOT=2 COUNT=4 ORDER=3452"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F042/native-01/emuera.log",
+          "sha256": "58645f3609edf17defcc33ce7b9e319e1a2314a6f1fb035577295bca35edca57",
+          "size": 990
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F042/native-02/emuera.log",
+          "sha256": "58645f3609edf17defcc33ce7b9e319e1a2314a6f1fb035577295bca35edca57",
+          "size": 990
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R2_BAD_EMPTY_0": {
+      "requirement_id": "REQ1724",
+      "condition": {
+        "label": "BAD_EMPTY",
+        "pattern": "[",
+        "start": 2,
+        "end": 2,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDLASTELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F043/ERB/MAIN.ERB",
+          "sha256": "b4e36c7bb3607d68fb32c4d74ace41af27098f0a81202d2a0f70cef1dc3637c8",
+          "size": 1056
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F043/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "regex_error",
+      "native_diagnostic": "エラー内容：第2引数が正規表現として不正です",
+      "native_markers": [
+        "BEFORE R2_BAD_EMPTY_0",
+        "ARG R2_BAD_EMPTY_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R2_BAD_EMPTY_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R2_BAD_EMPTY_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R2_BAD_EMPTY_0 SLOT=2 COUNT=4 ORDER=3452"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F043/native-01/emuera.log",
+          "sha256": "af69bcc1af803bdc1ba1790f83cd8006bc2fa7a7f11e5b4b13b92dbc255eb26b",
+          "size": 990
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F043/native-02/emuera.log",
+          "sha256": "af69bcc1af803bdc1ba1790f83cd8006bc2fa7a7f11e5b4b13b92dbc255eb26b",
+          "size": 990
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R2_BAD_REVERSE_0": {
+      "requirement_id": "REQ1724",
+      "condition": {
+        "label": "BAD_REVERSE",
+        "pattern": "[",
+        "start": 3,
+        "end": 1,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDLASTELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F044/ERB/MAIN.ERB",
+          "sha256": "987c13a972ce3d8da4a0ed8402f21cec85bbffba807aea8a2e325249003156b2",
+          "size": 1076
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F044/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "regex_error",
+      "native_diagnostic": "エラー内容：第2引数が正規表現として不正です",
+      "native_markers": [
+        "BEFORE R2_BAD_REVERSE_0",
+        "ARG R2_BAD_REVERSE_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R2_BAD_REVERSE_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R2_BAD_REVERSE_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R2_BAD_REVERSE_0 SLOT=2 COUNT=4 ORDER=3452"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F044/native-01/emuera.log",
+          "sha256": "db5ccc22d028a96c3525bbeb251c1d46e61059c9aa8eb018141dce19208a8853",
+          "size": 1014
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F044/native-02/emuera.log",
+          "sha256": "db5ccc22d028a96c3525bbeb251c1d46e61059c9aa8eb018141dce19208a8853",
+          "size": 1014
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R2_BAD_START_0": {
+      "requirement_id": "REQ1724",
+      "condition": {
+        "label": "BAD_START",
+        "pattern": "[",
+        "start": -1,
+        "end": 4,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDLASTELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F045/ERB/MAIN.ERB",
+          "sha256": "c702ed22a2963123b0a2953dde61e75a06086629b11604d5b5a2ed62d001cee0",
+          "size": 1057
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F045/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "range_error",
+      "native_diagnostic": "エラー内容：FINDLASTELEMENT命令の第3引数(-1)は配列ZZFSARRの範囲外です",
+      "native_markers": [
+        "BEFORE R2_BAD_START_0",
+        "ARG R2_BAD_START_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R2_BAD_START_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R2_BAD_START_0 SLOT=5 COUNT=3 ORDER=345"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F045/native-01/emuera.log",
+          "sha256": "9aede31691ea53fcddd06a9e2ee4e721468209680bb8fec728f32244e640eb64",
+          "size": 950
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F045/native-02/emuera.log",
+          "sha256": "9aede31691ea53fcddd06a9e2ee4e721468209680bb8fec728f32244e640eb64",
+          "size": 950
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R2_BAD_END5_0": {
+      "requirement_id": "REQ1724",
+      "condition": {
+        "label": "BAD_END5",
+        "pattern": "[",
+        "start": 0,
+        "end": 5,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "expression_function",
+        "name": "FINDLASTELEMENT",
+        "form": "EXPR"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F046/ERB/MAIN.ERB",
+          "sha256": "95c4f07891a718ed85ba5a1f24e1780ef3627fcd08ac05a9cab5ea84dc48c2e3",
+          "size": 1046
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F046/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "range_error",
+      "native_diagnostic": "エラー内容：FINDLASTELEMENT命令の第4引数(5)は配列ZZFSARRの範囲外です",
+      "native_markers": [
+        "BEFORE R2_BAD_END5_0",
+        "ARG R2_BAD_END5_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R2_BAD_END5_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R2_BAD_END5_0 SLOT=5 COUNT=3 ORDER=345"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F046/native-01/emuera.log",
+          "sha256": "87623bd8a2d6ed46e114c6fb8a66f74e53e59724e76620d66f18e3de5e19b17f",
+          "size": 938
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F046/native-02/emuera.log",
+          "sha256": "87623bd8a2d6ed46e114c6fb8a66f74e53e59724e76620d66f18e3de5e19b17f",
+          "size": 938
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R3_REGEX_A_0": {
+      "requirement_id": "REQ2499",
+      "condition": {
+        "label": "REGEX_A",
+        "pattern": "a",
+        "start": 0,
+        "end": 4,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDLASTELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F047/ERB/MAIN.ERB",
+          "sha256": "241592a775e80ba3ff66b44f1490cfadd24819e8ef504ce5f33aa4ad01a4ec8a",
+          "size": 1025
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F047/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R3_REGEX_A_0",
+        "ARG R3_REGEX_A_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R3_REGEX_A_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R3_REGEX_A_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R3_REGEX_A_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R3_REGEX_A_0 R=2 SK=1 OUT=888",
+        "EVAL R3_REGEX_A_0 COUNT=4 ORDER=3452",
+        "ARRAY R3_REGEX_A_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F047/native-01/emuera.log",
+          "sha256": "89a926f837081e0354bb6b0cfee0b3b03542245f209ebe6b4bb803c585f06914",
+          "size": 890
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F047/native-02/emuera.log",
+          "sha256": "89a926f837081e0354bb6b0cfee0b3b03542245f209ebe6b4bb803c585f06914",
+          "size": 890
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R3_EXACT_A_0": {
+      "requirement_id": "REQ2499",
+      "condition": {
+        "label": "EXACT_A",
+        "pattern": "a",
+        "start": 0,
+        "end": 4,
+        "selector": 1,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDLASTELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F048/ERB/MAIN.ERB",
+          "sha256": "5c1de526468be59f36242a7c51fcab6550e1ab096100dd50623304486c019fd7",
+          "size": 1025
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F048/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R3_EXACT_A_0",
+        "ARG R3_EXACT_A_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R3_EXACT_A_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R3_EXACT_A_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R3_EXACT_A_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R3_EXACT_A_0 R=1 SK=1 OUT=888",
+        "EVAL R3_EXACT_A_0 COUNT=4 ORDER=3452",
+        "ARRAY R3_EXACT_A_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F048/native-01/emuera.log",
+          "sha256": "635eb3d4d50d0b25ae27131af539038ee18b534069d26997cbf7de5be2d51b3a",
+          "size": 890
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F048/native-02/emuera.log",
+          "sha256": "635eb3d4d50d0b25ae27131af539038ee18b534069d26997cbf7de5be2d51b3a",
+          "size": 890
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R3_REGEX_ANCHOR_0": {
+      "requirement_id": "REQ2499",
+      "condition": {
+        "label": "REGEX_ANCHOR",
+        "pattern": "^a",
+        "start": 0,
+        "end": 4,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDLASTELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F049/ERB/MAIN.ERB",
+          "sha256": "35b6fcef6a72189f64ee5b679a60c2838ec531b488c28c1c4521570ea64784b4",
+          "size": 1076
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F049/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R3_REGEX_ANCHOR_0",
+        "ARG R3_REGEX_ANCHOR_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R3_REGEX_ANCHOR_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R3_REGEX_ANCHOR_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R3_REGEX_ANCHOR_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R3_REGEX_ANCHOR_0 R=2 SK=1 OUT=888",
+        "EVAL R3_REGEX_ANCHOR_0 COUNT=4 ORDER=3452",
+        "ARRAY R3_REGEX_ANCHOR_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F049/native-01/emuera.log",
+          "sha256": "cba12e6e1aa16043057b03e28181610cb8da449d4f594f9bb59a438dd2838719",
+          "size": 990
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F049/native-02/emuera.log",
+          "sha256": "cba12e6e1aa16043057b03e28181610cb8da449d4f594f9bb59a438dd2838719",
+          "size": 990
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R3_EXACT_ANCHOR_0": {
+      "requirement_id": "REQ2499",
+      "condition": {
+        "label": "EXACT_ANCHOR",
+        "pattern": "^a",
+        "start": 0,
+        "end": 4,
+        "selector": 1,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDLASTELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F050/ERB/MAIN.ERB",
+          "sha256": "4741612918a829669b5e8c9be24555f66a0233a212de4b53d95ab9b2dd200bbd",
+          "size": 1076
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F050/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R3_EXACT_ANCHOR_0",
+        "ARG R3_EXACT_ANCHOR_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R3_EXACT_ANCHOR_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R3_EXACT_ANCHOR_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R3_EXACT_ANCHOR_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R3_EXACT_ANCHOR_0 R=1 SK=1 OUT=888",
+        "EVAL R3_EXACT_ANCHOR_0 COUNT=4 ORDER=3452",
+        "ARRAY R3_EXACT_ANCHOR_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F050/native-01/emuera.log",
+          "sha256": "736116f3156990d7069f708ce0243536b835e588b784bfa4ecf1ae25c390209f",
+          "size": 990
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F050/native-02/emuera.log",
+          "sha256": "736116f3156990d7069f708ce0243536b835e588b784bfa4ecf1ae25c390209f",
+          "size": 990
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R3_EMPTY_VALUE_0": {
+      "requirement_id": "REQ2499",
+      "condition": {
+        "label": "EMPTY_VALUE",
+        "pattern": "",
+        "start": 0,
+        "end": 4,
+        "selector": 1,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDLASTELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F051/ERB/MAIN.ERB",
+          "sha256": "63dff8a4cfcf6b27ed5ac4b236cf1e88a97b88f127bbe83abb78ff92dcb54571",
+          "size": 1064
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F051/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R3_EMPTY_VALUE_0",
+        "ARG R3_EMPTY_VALUE_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R3_EMPTY_VALUE_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R3_EMPTY_VALUE_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R3_EMPTY_VALUE_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R3_EMPTY_VALUE_0 R=3 SK=1 OUT=888",
+        "EVAL R3_EMPTY_VALUE_0 COUNT=4 ORDER=3452",
+        "ARRAY R3_EMPTY_VALUE_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F051/native-01/emuera.log",
+          "sha256": "54263584ece4f761ea6f336fa20c2581c75e36b934c001168dfdc3aca4ce3920",
+          "size": 970
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F051/native-02/emuera.log",
+          "sha256": "54263584ece4f761ea6f336fa20c2581c75e36b934c001168dfdc3aca4ce3920",
+          "size": 970
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R3_EMPTY_RANGE_0": {
+      "requirement_id": "REQ2499",
+      "condition": {
+        "label": "EMPTY_RANGE",
+        "pattern": "a",
+        "start": 2,
+        "end": 2,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDLASTELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F052/ERB/MAIN.ERB",
+          "sha256": "fc9f647cc3d22c9ce3ac4e60a0d844685db1e6f95ae0e873d57ac646e4e2b612",
+          "size": 1065
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F052/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R3_EMPTY_RANGE_0",
+        "ARG R3_EMPTY_RANGE_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R3_EMPTY_RANGE_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R3_EMPTY_RANGE_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R3_EMPTY_RANGE_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R3_EMPTY_RANGE_0 R=-1 SK=1 OUT=888",
+        "EVAL R3_EMPTY_RANGE_0 COUNT=4 ORDER=3452",
+        "ARRAY R3_EMPTY_RANGE_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F052/native-01/emuera.log",
+          "sha256": "2bfcca33c59c57441dee5590b169a1b571dd7f3b0528510db2e61929cb4f3b0a",
+          "size": 972
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F052/native-02/emuera.log",
+          "sha256": "2bfcca33c59c57441dee5590b169a1b571dd7f3b0528510db2e61929cb4f3b0a",
+          "size": 972
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R3_REVERSE_0": {
+      "requirement_id": "REQ2499",
+      "condition": {
+        "label": "REVERSE",
+        "pattern": "a",
+        "start": 3,
+        "end": 1,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDLASTELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F053/ERB/MAIN.ERB",
+          "sha256": "588ea2c070ee8bae114d459c5b88b06c1044d286004b81f560006f2098fc86d3",
+          "size": 1025
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F053/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "return",
+      "native_diagnostic": null,
+      "native_markers": [
+        "BEFORE R3_REVERSE_0",
+        "ARG R3_REVERSE_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R3_REVERSE_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R3_REVERSE_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R3_REVERSE_0 SLOT=2 COUNT=4 ORDER=3452",
+        "AFTER R3_REVERSE_0 R=-1 SK=1 OUT=888",
+        "EVAL R3_REVERSE_0 COUNT=4 ORDER=3452",
+        "ARRAY R3_REVERSE_0 [ab|a|ab|]"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F053/native-01/emuera.log",
+          "sha256": "54faa2ef989d87952d0d76d94a0803ff2febf8ea457e7d8f923bb15bfad7f2d1",
+          "size": 892
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F053/native-02/emuera.log",
+          "sha256": "54faa2ef989d87952d0d76d94a0803ff2febf8ea457e7d8f923bb15bfad7f2d1",
+          "size": 892
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R3_START_NEG_0": {
+      "requirement_id": "REQ2499",
+      "condition": {
+        "label": "START_NEG",
+        "pattern": "a",
+        "start": -1,
+        "end": 4,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDLASTELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F054/ERB/MAIN.ERB",
+          "sha256": "31b41bb9a36e8e125390aa0601f567ced73faff4d60592adf40bf7e32ca42599",
+          "size": 1046
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F054/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "range_error",
+      "native_diagnostic": "エラー内容：FINDLASTELEMENT命令の第3引数(-1)は配列ZZFSARRの範囲外です",
+      "native_markers": [
+        "BEFORE R3_START_NEG_0",
+        "ARG R3_START_NEG_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R3_START_NEG_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R3_START_NEG_0 SLOT=5 COUNT=3 ORDER=345"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F054/native-01/emuera.log",
+          "sha256": "a4846c80fa18aa69fb6139cd1ae12628c154fadfa2905f7e252a3bb8efe19086",
+          "size": 928
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F054/native-02/emuera.log",
+          "sha256": "a4846c80fa18aa69fb6139cd1ae12628c154fadfa2905f7e252a3bb8efe19086",
+          "size": 928
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R3_END5_0": {
+      "requirement_id": "REQ2499",
+      "condition": {
+        "label": "END5",
+        "pattern": "a",
+        "start": 0,
+        "end": 5,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDLASTELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F055/ERB/MAIN.ERB",
+          "sha256": "121629d6208aa36e39cad516c0b46afca4439660f4dc31d3909926e3056c6080",
+          "size": 995
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F055/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "range_error",
+      "native_diagnostic": "エラー内容：FINDLASTELEMENT命令の第4引数(5)は配列ZZFSARRの範囲外です",
+      "native_markers": [
+        "BEFORE R3_END5_0",
+        "ARG R3_END5_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R3_END5_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R3_END5_0 SLOT=5 COUNT=3 ORDER=345"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F055/native-01/emuera.log",
+          "sha256": "7fe3e372c428a2d372cf86800299c564162c26b7f4300b1b35c30199adc0b19f",
+          "size": 876
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F055/native-02/emuera.log",
+          "sha256": "7fe3e372c428a2d372cf86800299c564162c26b7f4300b1b35c30199adc0b19f",
+          "size": 876
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R3_BAD_REGEX_0": {
+      "requirement_id": "REQ2499",
+      "condition": {
+        "label": "BAD_REGEX",
+        "pattern": "[",
+        "start": 0,
+        "end": 4,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDLASTELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F056/ERB/MAIN.ERB",
+          "sha256": "1d2dfa8fc11bcbc67b744b884a626a4aecb8b41a7ab74c55bed61fdfb67b8b9c",
+          "size": 1045
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F056/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "regex_error",
+      "native_diagnostic": "エラー内容：第2引数が正規表現として不正です",
+      "native_markers": [
+        "BEFORE R3_BAD_REGEX_0",
+        "ARG R3_BAD_REGEX_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R3_BAD_REGEX_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R3_BAD_REGEX_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R3_BAD_REGEX_0 SLOT=2 COUNT=4 ORDER=3452"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F056/native-01/emuera.log",
+          "sha256": "fd81901be0c7e64852b5bdcbbe30f7ad5d43ca408554c89062f1902c0b344e4d",
+          "size": 968
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F056/native-02/emuera.log",
+          "sha256": "fd81901be0c7e64852b5bdcbbe30f7ad5d43ca408554c89062f1902c0b344e4d",
+          "size": 968
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R3_BAD_EXACT_0": {
+      "requirement_id": "REQ2499",
+      "condition": {
+        "label": "BAD_EXACT",
+        "pattern": "[",
+        "start": 0,
+        "end": 4,
+        "selector": 1,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDLASTELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F057/ERB/MAIN.ERB",
+          "sha256": "a182dd965290d4fa1695ff4bb7dd1b6cbe1560707b700a646f834d8ac601eba9",
+          "size": 1045
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F057/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "regex_error",
+      "native_diagnostic": "エラー内容：第2引数が正規表現として不正です",
+      "native_markers": [
+        "BEFORE R3_BAD_EXACT_0",
+        "ARG R3_BAD_EXACT_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R3_BAD_EXACT_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R3_BAD_EXACT_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R3_BAD_EXACT_0 SLOT=2 COUNT=4 ORDER=3452"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F057/native-01/emuera.log",
+          "sha256": "8bd179de3a702c823de00219a7d4ef09d4c47f0033e8b909882d27a7e3682454",
+          "size": 968
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F057/native-02/emuera.log",
+          "sha256": "8bd179de3a702c823de00219a7d4ef09d4c47f0033e8b909882d27a7e3682454",
+          "size": 968
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R3_BAD_EMPTY_0": {
+      "requirement_id": "REQ2499",
+      "condition": {
+        "label": "BAD_EMPTY",
+        "pattern": "[",
+        "start": 2,
+        "end": 2,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDLASTELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F058/ERB/MAIN.ERB",
+          "sha256": "c655e3d6b8f343b04588a8ce3fb595a19570adb3b200e3bc610c802918db885e",
+          "size": 1045
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F058/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "regex_error",
+      "native_diagnostic": "エラー内容：第2引数が正規表現として不正です",
+      "native_markers": [
+        "BEFORE R3_BAD_EMPTY_0",
+        "ARG R3_BAD_EMPTY_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R3_BAD_EMPTY_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R3_BAD_EMPTY_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R3_BAD_EMPTY_0 SLOT=2 COUNT=4 ORDER=3452"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F058/native-01/emuera.log",
+          "sha256": "b9167348426a065c4a05382450f1a5d1d8bc79dc6a3e0cc7b8e7930769923020",
+          "size": 968
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F058/native-02/emuera.log",
+          "sha256": "b9167348426a065c4a05382450f1a5d1d8bc79dc6a3e0cc7b8e7930769923020",
+          "size": 968
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R3_BAD_REVERSE_0": {
+      "requirement_id": "REQ2499",
+      "condition": {
+        "label": "BAD_REVERSE",
+        "pattern": "[",
+        "start": 3,
+        "end": 1,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDLASTELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F059/ERB/MAIN.ERB",
+          "sha256": "ce6d5a01337946d3fc96e68171b840fc1b89c23d02d7afbb43772bbdb680136e",
+          "size": 1065
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F059/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "regex_error",
+      "native_diagnostic": "エラー内容：第2引数が正規表現として不正です",
+      "native_markers": [
+        "BEFORE R3_BAD_REVERSE_0",
+        "ARG R3_BAD_REVERSE_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R3_BAD_REVERSE_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R3_BAD_REVERSE_0 SLOT=5 COUNT=3 ORDER=345",
+        "ARG R3_BAD_REVERSE_0 SLOT=2 COUNT=4 ORDER=3452"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F059/native-01/emuera.log",
+          "sha256": "662a59e4f2e6283a3e02beaa7c0e67eda4b2162b386d569cf8bb9a87d91401fe",
+          "size": 992
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F059/native-02/emuera.log",
+          "sha256": "662a59e4f2e6283a3e02beaa7c0e67eda4b2162b386d569cf8bb9a87d91401fe",
+          "size": 992
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R3_BAD_START_0": {
+      "requirement_id": "REQ2499",
+      "condition": {
+        "label": "BAD_START",
+        "pattern": "[",
+        "start": -1,
+        "end": 4,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDLASTELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F060/ERB/MAIN.ERB",
+          "sha256": "f31f999e31d4c448980eb9e6a341798c88a8a67d1dceca939b465342a9adf8b6",
+          "size": 1046
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F060/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "range_error",
+      "native_diagnostic": "エラー内容：FINDLASTELEMENT命令の第3引数(-1)は配列ZZFSARRの範囲外です",
+      "native_markers": [
+        "BEFORE R3_BAD_START_0",
+        "ARG R3_BAD_START_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R3_BAD_START_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R3_BAD_START_0 SLOT=5 COUNT=3 ORDER=345"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F060/native-01/emuera.log",
+          "sha256": "d5ba6be7f81cb17948b753ccd464eb3453e2808367dd02f42d0538ecc3064b08",
+          "size": 928
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F060/native-02/emuera.log",
+          "sha256": "d5ba6be7f81cb17948b753ccd464eb3453e2808367dd02f42d0538ecc3064b08",
+          "size": 928
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    },
+    "FIND_ELEMENT_STRING_PARENT_20261116_R3_BAD_END5_0": {
+      "requirement_id": "REQ2499",
+      "condition": {
+        "label": "BAD_END5",
+        "pattern": "[",
+        "start": 0,
+        "end": 5,
+        "selector": 0,
+        "array": [
+          "ab",
+          "a",
+          "ab",
+          ""
+        ],
+        "size": 4,
+        "gate": false
+      },
+      "target": {
+        "kind": "method_as_command",
+        "name": "FINDLASTELEMENT",
+        "form": "CMD"
+      },
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": {
+          "root": "bundle",
+          "path": "fixtures/F061/ERB/MAIN.ERB",
+          "sha256": "d8d1c96df3d691e6063abe01c31bf156c946bb164ed1b8fd29cfa467b57071ae",
+          "size": 1035
+        },
+        "emuera.config": {
+          "root": "bundle",
+          "path": "fixtures/F061/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      },
+      "call_line": 17,
+      "native_outcome": "range_error",
+      "native_diagnostic": "エラー内容：FINDLASTELEMENT命令の第4引数(5)は配列ZZFSARRの範囲外です",
+      "native_markers": [
+        "BEFORE R3_BAD_END5_0",
+        "ARG R3_BAD_END5_0 SLOT=3 COUNT=1 ORDER=3",
+        "ARG R3_BAD_END5_0 SLOT=4 COUNT=2 ORDER=34",
+        "ARG R3_BAD_END5_0 SLOT=5 COUNT=3 ORDER=345"
+      ],
+      "native_logs": [
+        {
+          "root": "bundle",
+          "path": "raw/F061/native-01/emuera.log",
+          "sha256": "e8021c8df5fc13017ff69cd347cf65fe746d4ef234062d8ce26b1ed017d5705e",
+          "size": 916
+        },
+        {
+          "root": "bundle",
+          "path": "raw/F061/native-02/emuera.log",
+          "sha256": "e8021c8df5fc13017ff69cd347cf65fe746d4ef234062d8ce26b1ed017d5705e",
+          "size": 916
+        }
+      ],
+      "formal_test_ids": [
+        "test_survey_find_element.SurveyFindElement.test_native_markers_and_diagnostics"
+      ],
+      "source_replay_commit": "0bb95cc529f3a7142119407cdd8330d29a47f9c1"
+    }
+  }
+}

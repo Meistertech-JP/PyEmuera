@@ -1,0 +1,442 @@
+{
+  "scope": "Four fatal guards in both invocation forms. Sentinels are pre-stop observations; post-fault state unobserved.",
+  "survey_sha256": "0cb00c78882f3a8b6496ce81fdb9deff775babb05ed7e6630297373704a5962c",
+  "survey_index_sha256": "473727aca33ffa4e38d1a9fe1ba6f021f351c348c6280d216a85fe0b10aff4d4",
+  "native_archive_sha256": "fd0dd5b83ab3f929e69de0b9af739fa9bf785b6f510b30d11aaf44db35af182a",
+  "pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "regression_manifest_sha256": "bdc1a1c0b91f37b714d63da15ceb77dcd237c371f467f2d75e22de3b00e75d07",
+  "cases": {
+    "CONFIGQUERY_GETCONFIG_EXPR_UNKNOWN_20261116": {
+      "requirement_scope": "REQ1879",
+      "guard": "UNKNOWN",
+      "line": 13,
+      "statement": "C = GETCONFIG(ZZKEY0())",
+      "csharp": {
+        "member_suffix": "Config/ConfigData.cs",
+        "sha256": "08df8afcfc8e4dceb0f2434835cac8be91eac1f05b81bac87d5451ae6877bf56",
+        "start_line": 281,
+        "end_line": 285
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/CONFIGQUERY_GETCONFIG_EXPR_UNKNOWN_20261116/native.log",
+        "sha256": "60930fd491a069f6c647342c65b2d569cc7498cd46a601f77056d016381dfea0",
+        "encoding": "utf-16"
+      },
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_diagnostic": "GETCONFIG関数:文字列\"ZZ_NO_CONFIG\"は適切なコンフィグ名ではありません",
+      "candidate_stdout_sha256": "719e8f55a1516dafb6b4cf4bbcfbcf9b770f838c8905b37432971fc4b803b8eb",
+      "candidate_stderr_sha256": "cd16fa538817b6eaabc3b6d1fab92c011a809d9cfb8dccd33161e752a1943b4b",
+      "historical_trace_matches": true,
+      "historical_diagnostic_matches": true,
+      "historical_returncode": 1
+    },
+    "CONFIGQUERY_GETCONFIG_EXPR_EMPTY_20261116": {
+      "requirement_scope": "REQ1879",
+      "guard": "EMPTY",
+      "line": 13,
+      "statement": "C = GETCONFIG(ZZKEY0())",
+      "csharp": {
+        "member_suffix": "GameData/Function/Creator.Method.cs",
+        "sha256": "e4efac8f8a81734e9cc75f893008dd8d5120e44e3391c44c075a582c0661cf08",
+        "start_line": 2815,
+        "end_line": 2816
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/CONFIGQUERY_GETCONFIG_EXPR_EMPTY_20261116/native.log",
+        "sha256": "464e0dedacb2717e7024d8178ad70e57671cdb07275f9f9aa779fb742865803a",
+        "encoding": "utf-16"
+      },
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_diagnostic": "GETCONFIG関数に空文字列が渡されました",
+      "candidate_stdout_sha256": "54210ee64e9713daf7572103aa17a6b1312ff97e5137d03dcc5440c395c756ca",
+      "candidate_stderr_sha256": "443755cb601b94059bec6281e95dea21b1890327b7100d17c7d4ead84a0a6c93",
+      "historical_trace_matches": true,
+      "historical_diagnostic_matches": true,
+      "historical_returncode": 1
+    },
+    "CONFIGQUERY_GETCONFIG_EXPR_OPPOSITE_20261116": {
+      "requirement_scope": "REQ1879",
+      "guard": "OPPOSITE",
+      "line": 13,
+      "statement": "C = GETCONFIG(ZZKEY0())",
+      "csharp": {
+        "member_suffix": "GameData/Function/Creator.Method.cs",
+        "sha256": "e4efac8f8a81734e9cc75f893008dd8d5120e44e3391c44c075a582c0661cf08",
+        "start_line": 2827,
+        "end_line": 2829
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/CONFIGQUERY_GETCONFIG_EXPR_OPPOSITE_20261116/native.log",
+        "sha256": "5eb6d0b0c4cdbb92c86ec69ee5048564cb120de9563b5f9ef9fd7366c05a2c55",
+        "encoding": "utf-16"
+      },
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_diagnostic": "GETCONFIG関数:型が違います（GETCONFIGS関数を使用してください）",
+      "candidate_stdout_sha256": "225e68d8e96277ce346ac334a6c7f5fc249ac15624e53ad796a6f32fbb611faf",
+      "candidate_stderr_sha256": "65c6888e6f38ca368b72e5e9f440441b0d09a697108d199c385b4b925e39c00c",
+      "historical_trace_matches": true,
+      "historical_diagnostic_matches": true,
+      "historical_returncode": 1
+    },
+    "CONFIGQUERY_GETCONFIG_EXPR_DISALLOWED_20261116": {
+      "requirement_scope": "REQ1879",
+      "guard": "DISALLOWED",
+      "line": 13,
+      "statement": "C = GETCONFIG(ZZKEY0())",
+      "csharp": {
+        "member_suffix": "Config/ConfigData.cs",
+        "sha256": "08df8afcfc8e4dceb0f2434835cac8be91eac1f05b81bac87d5451ae6877bf56",
+        "start_line": 346,
+        "end_line": 349
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/CONFIGQUERY_GETCONFIG_EXPR_DISALLOWED_20261116/native.log",
+        "sha256": "4e8363e31a88d987b54cec6d05cdb30f4eba2a87fed849b92be66c330175122e",
+        "encoding": "utf-16"
+      },
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_diagnostic": "GETCONFIG関数:コンフィグ文字列\"ウィンドウ高さ\"の値の取得は許可されていません",
+      "candidate_stdout_sha256": "3765653db449ce0c10fb92e722172b5fd5179ec3e1b5b04ae03f39a9f0a20c54",
+      "candidate_stderr_sha256": "4057890c0994b166e825c42afb591d97ad8b94206a274067db205ccdb4c74f54",
+      "historical_trace_matches": true,
+      "historical_diagnostic_matches": true,
+      "historical_returncode": 1
+    },
+    "CONFIGQUERY_GETCONFIGS_EXPR_UNKNOWN_20261116": {
+      "requirement_scope": "REQ1884",
+      "guard": "UNKNOWN",
+      "line": 13,
+      "statement": "ZZOUT '= GETCONFIGS(ZZKEY0())",
+      "csharp": {
+        "member_suffix": "Config/ConfigData.cs",
+        "sha256": "08df8afcfc8e4dceb0f2434835cac8be91eac1f05b81bac87d5451ae6877bf56",
+        "start_line": 281,
+        "end_line": 285
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/CONFIGQUERY_GETCONFIGS_EXPR_UNKNOWN_20261116/native.log",
+        "sha256": "45d3eed7bcd5b8a3e09b9bdc221b89448b1451168ddfd587ffffd209a447ea68",
+        "encoding": "utf-16"
+      },
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_diagnostic": "GETCONFIGS関数:文字列\"ZZ_NO_CONFIG\"は適切なコンフィグ名ではありません",
+      "candidate_stdout_sha256": "d94470d5b6119f4d85139817c8570d0cd1fac54b4fa83c926c263ed7e4dbd054",
+      "candidate_stderr_sha256": "305547bb0d40133f61afb7cff1624216047617e90a562339c4a78aeb1a18064a",
+      "historical_trace_matches": true,
+      "historical_diagnostic_matches": true,
+      "historical_returncode": 1
+    },
+    "CONFIGQUERY_GETCONFIGS_EXPR_EMPTY_20261116": {
+      "requirement_scope": "REQ1884",
+      "guard": "EMPTY",
+      "line": 13,
+      "statement": "ZZOUT '= GETCONFIGS(ZZKEY0())",
+      "csharp": {
+        "member_suffix": "GameData/Function/Creator.Method.cs",
+        "sha256": "e4efac8f8a81734e9cc75f893008dd8d5120e44e3391c44c075a582c0661cf08",
+        "start_line": 2815,
+        "end_line": 2816
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/CONFIGQUERY_GETCONFIGS_EXPR_EMPTY_20261116/native.log",
+        "sha256": "01d27cfaf66c204cf3bae13973dc17e1956aab04e8f4bc9c0a19652e653d6cc9",
+        "encoding": "utf-16"
+      },
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_diagnostic": "GETCONFIGS関数に空文字列が渡されました",
+      "candidate_stdout_sha256": "1b76bbac2360112e274623fcd1cce35cb844f7ec1f0848bde5269d2207ce451c",
+      "candidate_stderr_sha256": "84c103eba672426374ed1d27f47082a7269761c24848d1f62fb150e19139fd2f",
+      "historical_trace_matches": true,
+      "historical_diagnostic_matches": true,
+      "historical_returncode": 1
+    },
+    "CONFIGQUERY_GETCONFIGS_EXPR_OPPOSITE_20261116": {
+      "requirement_scope": "REQ1884",
+      "guard": "OPPOSITE",
+      "line": 13,
+      "statement": "ZZOUT '= GETCONFIGS(ZZKEY0())",
+      "csharp": {
+        "member_suffix": "GameData/Function/Creator.Method.cs",
+        "sha256": "e4efac8f8a81734e9cc75f893008dd8d5120e44e3391c44c075a582c0661cf08",
+        "start_line": 2836,
+        "end_line": 2838
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/CONFIGQUERY_GETCONFIGS_EXPR_OPPOSITE_20261116/native.log",
+        "sha256": "3b0e939ce9e8eb5cb835c2ed46c2d92fecda09707899ded726ba02b46e59fd32",
+        "encoding": "utf-16"
+      },
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_diagnostic": "GETCONFIGS関数:型が違います（GETCONFIG関数を使用してください）",
+      "candidate_stdout_sha256": "91197f9b4bb2fdb0d4f7afe87164d65b2cdf24cf5795c1e8234cbcaeb2294370",
+      "candidate_stderr_sha256": "2a6db50cac0e275ec754fee23c2a818e02245cc5af3299c13683c741aa6b3a20",
+      "historical_trace_matches": true,
+      "historical_diagnostic_matches": true,
+      "historical_returncode": 1
+    },
+    "CONFIGQUERY_GETCONFIGS_EXPR_DISALLOWED_20261116": {
+      "requirement_scope": "REQ1884",
+      "guard": "DISALLOWED",
+      "line": 13,
+      "statement": "ZZOUT '= GETCONFIGS(ZZKEY0())",
+      "csharp": {
+        "member_suffix": "Config/ConfigData.cs",
+        "sha256": "08df8afcfc8e4dceb0f2434835cac8be91eac1f05b81bac87d5451ae6877bf56",
+        "start_line": 346,
+        "end_line": 349
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/CONFIGQUERY_GETCONFIGS_EXPR_DISALLOWED_20261116/native.log",
+        "sha256": "a248bd80a62f28ca02d0557a341a5fccd948e2c2702f5254820e124d682297a9",
+        "encoding": "utf-16"
+      },
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_diagnostic": "GETCONFIGS関数:コンフィグ文字列\"ウィンドウ高さ\"の値の取得は許可されていません",
+      "candidate_stdout_sha256": "db62eda5acd1dff391154ff836b936db18008b2d1c23689c9f2cbcf1b6b4030e",
+      "candidate_stderr_sha256": "15211945013e3931b487905b08d01951c1b2673c5663a4e488a7a4b5d411f982",
+      "historical_trace_matches": true,
+      "historical_diagnostic_matches": true,
+      "historical_returncode": 1
+    },
+    "CONFIGQUERY_GETCONFIG_CMD_UNKNOWN_20261116": {
+      "requirement_scope": "REQ2649",
+      "guard": "UNKNOWN",
+      "line": 13,
+      "statement": "GETCONFIG ZZKEY0()",
+      "csharp": {
+        "member_suffix": "Config/ConfigData.cs",
+        "sha256": "08df8afcfc8e4dceb0f2434835cac8be91eac1f05b81bac87d5451ae6877bf56",
+        "start_line": 281,
+        "end_line": 285
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/CONFIGQUERY_GETCONFIG_CMD_UNKNOWN_20261116/native.log",
+        "sha256": "8f74dd19603a31238209989af267f01b148c69ae927d9289c3d8c4a1f6baeec4",
+        "encoding": "utf-16"
+      },
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_diagnostic": "GETCONFIG関数:文字列\"ZZ_NO_CONFIG\"は適切なコンフィグ名ではありません",
+      "candidate_stdout_sha256": "65b090557027c68585d666f710d300fa9552fb75df362d75d9943c951aef49e7",
+      "candidate_stderr_sha256": "cd16fa538817b6eaabc3b6d1fab92c011a809d9cfb8dccd33161e752a1943b4b",
+      "historical_trace_matches": true,
+      "historical_diagnostic_matches": true,
+      "historical_returncode": 1
+    },
+    "CONFIGQUERY_GETCONFIG_CMD_EMPTY_20261116": {
+      "requirement_scope": "REQ2649",
+      "guard": "EMPTY",
+      "line": 13,
+      "statement": "GETCONFIG ZZKEY0()",
+      "csharp": {
+        "member_suffix": "GameData/Function/Creator.Method.cs",
+        "sha256": "e4efac8f8a81734e9cc75f893008dd8d5120e44e3391c44c075a582c0661cf08",
+        "start_line": 2815,
+        "end_line": 2816
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/CONFIGQUERY_GETCONFIG_CMD_EMPTY_20261116/native.log",
+        "sha256": "2ef0945ecd480bb86c6a58ba936aae2cf42ee531ca5335d74b8ac4b4f5c9dcf3",
+        "encoding": "utf-16"
+      },
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_diagnostic": "GETCONFIG関数に空文字列が渡されました",
+      "candidate_stdout_sha256": "871de5ec93a1de2427bf0692008dcc82bd491a7af312ed0460833f3f29bc9c1d",
+      "candidate_stderr_sha256": "443755cb601b94059bec6281e95dea21b1890327b7100d17c7d4ead84a0a6c93",
+      "historical_trace_matches": true,
+      "historical_diagnostic_matches": true,
+      "historical_returncode": 1
+    },
+    "CONFIGQUERY_GETCONFIG_CMD_OPPOSITE_20261116": {
+      "requirement_scope": "REQ2649",
+      "guard": "OPPOSITE",
+      "line": 13,
+      "statement": "GETCONFIG ZZKEY0()",
+      "csharp": {
+        "member_suffix": "GameData/Function/Creator.Method.cs",
+        "sha256": "e4efac8f8a81734e9cc75f893008dd8d5120e44e3391c44c075a582c0661cf08",
+        "start_line": 2827,
+        "end_line": 2829
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/CONFIGQUERY_GETCONFIG_CMD_OPPOSITE_20261116/native.log",
+        "sha256": "c63f586e8612080eba949b796aebb65f80dc6568a2a5c1f4c419a6d8a6cfcfc4",
+        "encoding": "utf-16"
+      },
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_diagnostic": "GETCONFIG関数:型が違います（GETCONFIGS関数を使用してください）",
+      "candidate_stdout_sha256": "cbe841ffae180539ebe88aba84af7f157df4febc02865065c4763a99c113e505",
+      "candidate_stderr_sha256": "65c6888e6f38ca368b72e5e9f440441b0d09a697108d199c385b4b925e39c00c",
+      "historical_trace_matches": true,
+      "historical_diagnostic_matches": true,
+      "historical_returncode": 1
+    },
+    "CONFIGQUERY_GETCONFIG_CMD_DISALLOWED_20261116": {
+      "requirement_scope": "REQ2649",
+      "guard": "DISALLOWED",
+      "line": 13,
+      "statement": "GETCONFIG ZZKEY0()",
+      "csharp": {
+        "member_suffix": "Config/ConfigData.cs",
+        "sha256": "08df8afcfc8e4dceb0f2434835cac8be91eac1f05b81bac87d5451ae6877bf56",
+        "start_line": 346,
+        "end_line": 349
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/CONFIGQUERY_GETCONFIG_CMD_DISALLOWED_20261116/native.log",
+        "sha256": "00845060891cfe26d3ed18340181290e3532339457a2e9ed176506d7508dbb4d",
+        "encoding": "utf-16"
+      },
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_diagnostic": "GETCONFIG関数:コンフィグ文字列\"ウィンドウ高さ\"の値の取得は許可されていません",
+      "candidate_stdout_sha256": "564fc654d1944863d8f942086454ab3f39b1e9ff4a860a2aa34502b0b09588ad",
+      "candidate_stderr_sha256": "4057890c0994b166e825c42afb591d97ad8b94206a274067db205ccdb4c74f54",
+      "historical_trace_matches": true,
+      "historical_diagnostic_matches": true,
+      "historical_returncode": 1
+    },
+    "CONFIGQUERY_GETCONFIGS_CMD_UNKNOWN_20261116": {
+      "requirement_scope": "REQ2654",
+      "guard": "UNKNOWN",
+      "line": 13,
+      "statement": "GETCONFIGS ZZKEY0()",
+      "csharp": {
+        "member_suffix": "Config/ConfigData.cs",
+        "sha256": "08df8afcfc8e4dceb0f2434835cac8be91eac1f05b81bac87d5451ae6877bf56",
+        "start_line": 281,
+        "end_line": 285
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/CONFIGQUERY_GETCONFIGS_CMD_UNKNOWN_20261116/native.log",
+        "sha256": "598962e5638e2fe88dd7479510d0c893f4bfbf2b1b5d45a1405739a002c30471",
+        "encoding": "utf-16"
+      },
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_diagnostic": "GETCONFIGS関数:文字列\"ZZ_NO_CONFIG\"は適切なコンフィグ名ではありません",
+      "candidate_stdout_sha256": "6505b184ed883ab2999c4c40a7bff22e7da489e3656b9709b5c4279d1ef775fd",
+      "candidate_stderr_sha256": "305547bb0d40133f61afb7cff1624216047617e90a562339c4a78aeb1a18064a",
+      "historical_trace_matches": true,
+      "historical_diagnostic_matches": true,
+      "historical_returncode": 1
+    },
+    "CONFIGQUERY_GETCONFIGS_CMD_EMPTY_20261116": {
+      "requirement_scope": "REQ2654",
+      "guard": "EMPTY",
+      "line": 13,
+      "statement": "GETCONFIGS ZZKEY0()",
+      "csharp": {
+        "member_suffix": "GameData/Function/Creator.Method.cs",
+        "sha256": "e4efac8f8a81734e9cc75f893008dd8d5120e44e3391c44c075a582c0661cf08",
+        "start_line": 2815,
+        "end_line": 2816
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/CONFIGQUERY_GETCONFIGS_CMD_EMPTY_20261116/native.log",
+        "sha256": "290918622263c3da0eef5f16701166ff52d262bf139ee5ea748b041abba71d3d",
+        "encoding": "utf-16"
+      },
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_diagnostic": "GETCONFIGS関数に空文字列が渡されました",
+      "candidate_stdout_sha256": "a1ea1b8812ffc0c79d7bca1260a4648b602b9f7a70b585fdd1b28fbc3f014872",
+      "candidate_stderr_sha256": "84c103eba672426374ed1d27f47082a7269761c24848d1f62fb150e19139fd2f",
+      "historical_trace_matches": true,
+      "historical_diagnostic_matches": true,
+      "historical_returncode": 1
+    },
+    "CONFIGQUERY_GETCONFIGS_CMD_OPPOSITE_20261116": {
+      "requirement_scope": "REQ2654",
+      "guard": "OPPOSITE",
+      "line": 13,
+      "statement": "GETCONFIGS ZZKEY0()",
+      "csharp": {
+        "member_suffix": "GameData/Function/Creator.Method.cs",
+        "sha256": "e4efac8f8a81734e9cc75f893008dd8d5120e44e3391c44c075a582c0661cf08",
+        "start_line": 2836,
+        "end_line": 2838
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/CONFIGQUERY_GETCONFIGS_CMD_OPPOSITE_20261116/native.log",
+        "sha256": "4febbd2c97b953d2ca085355c1f0359ae2244e39b76677fb4c34a4b33ae638b0",
+        "encoding": "utf-16"
+      },
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_diagnostic": "GETCONFIGS関数:型が違います（GETCONFIG関数を使用してください）",
+      "candidate_stdout_sha256": "d30ef8ba07cc3683e01f034d58f2d4829fc1a08964d4ca8d4182e0744900d8c2",
+      "candidate_stderr_sha256": "2a6db50cac0e275ec754fee23c2a818e02245cc5af3299c13683c741aa6b3a20",
+      "historical_trace_matches": true,
+      "historical_diagnostic_matches": true,
+      "historical_returncode": 1
+    },
+    "CONFIGQUERY_GETCONFIGS_CMD_DISALLOWED_20261116": {
+      "requirement_scope": "REQ2654",
+      "guard": "DISALLOWED",
+      "line": 13,
+      "statement": "GETCONFIGS ZZKEY0()",
+      "csharp": {
+        "member_suffix": "Config/ConfigData.cs",
+        "sha256": "08df8afcfc8e4dceb0f2434835cac8be91eac1f05b81bac87d5451ae6877bf56",
+        "start_line": 346,
+        "end_line": 349
+      },
+      "native_log": {
+        "path": "evidence/inrange-config-original-historical/CONFIGQUERY_GETCONFIGS_CMD_DISALLOWED_20261116/native.log",
+        "sha256": "00147dfb12bf15965c230ef7d8a2669f5e214ec1cbcd579233bd53776700f58f",
+        "encoding": "utf-16"
+      },
+      "native_markers": [
+        "BEFORE TARGET I=777 S=[SENTINEL]",
+        "HELPER COUNT=1 ORDER=1 I=777 S=[SENTINEL]"
+      ],
+      "native_diagnostic": "GETCONFIGS関数:コンフィグ文字列\"ウィンドウ高さ\"の値の取得は許可されていません",
+      "candidate_stdout_sha256": "4fab07a91b554ad2db930c114453d5299c561d062db833646c598fc1f216fb03",
+      "candidate_stderr_sha256": "15211945013e3931b487905b08d01951c1b2673c5663a4e488a7a4b5d411f982",
+      "historical_trace_matches": true,
+      "historical_diagnostic_matches": true,
+      "historical_returncode": 1
+    }
+  }
+}

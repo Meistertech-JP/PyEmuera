@@ -122,7 +122,7 @@ def _validate_command(name, spec):
         raise _error('load argument handler ' + name)
     if spec.get('load_argument_contract', {}).get(
         'handler'
-    ) == 'character_terms' and name not in ('ADDCHARA', 'ADDSPCHARA'):
+    ) == 'character_terms' and name not in ('ADDCHARA', 'ADDSPCHARA', 'ADDCOPYCHARA'):
         raise _error('character argument binding ' + name)
     if spec.get('load_argument_contract', {}).get(
         'handler'
@@ -225,6 +225,7 @@ def _validate_function(name, spec):
             'platform',
             'regex1824',
             'resource',
+            'unsupported_gui',
             'scalar_numeric',
         )
         or type(spec.get('reference_first')) is not bool

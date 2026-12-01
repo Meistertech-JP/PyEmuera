@@ -1,0 +1,162 @@
+{
+  "source_commit": "8b07d40ae786e5a3eff31648632a891f478af473",
+  "cases": [
+    {
+      "files": [
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "2dd981baa63a26e3a74ce7c1fa9c1daafb863bd8d9f65c7ab58e8c8409968a50",
+          "size": 1515
+        },
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "CSV/CHARA0.CSV",
+          "sha256": "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7",
+          "size": 28
+        },
+        {
+          "path": "CSV/CHARA10.CSV",
+          "sha256": "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5",
+          "size": 30
+        },
+        {
+          "path": "CSV/CHARA20.CSV",
+          "sha256": "03f288443413702a3f013c6b281ad15994557e04f326e10763cbd5ce3600e489",
+          "size": 30
+        }
+      ],
+      "native_repeats": [
+        {
+          "member": "BOUNDARY241_addcopy_dynamic_growth_retry/observed/native-01.log",
+          "sha256": "d5d01c7e464786cad311bd6e27d4c4aea207778164addda6f02cf00ea843e748"
+        },
+        {
+          "member": "BOUNDARY241_addcopy_dynamic_growth_retry/observed/native-02.log",
+          "sha256": "d5d01c7e464786cad311bd6e27d4c4aea207778164addda6f02cf00ea843e748"
+        }
+      ],
+      "frozen_archive_path": "command-coverage-20261111/evidence/character-copy-delete-boundaries-20261113-241/addcopy_dynamic_growth_retry",
+      "case_id": "BOUNDARY241_addcopy_dynamic_growth_retry"
+    },
+    {
+      "files": [
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "80d14984fc05bb0dd39c34d475666afa5bb10987952a55b3e8c0adc185aca366",
+          "size": 1517
+        },
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "CSV/CHARA0.CSV",
+          "sha256": "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7",
+          "size": 28
+        },
+        {
+          "path": "CSV/CHARA10.CSV",
+          "sha256": "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5",
+          "size": 30
+        },
+        {
+          "path": "CSV/CHARA20.CSV",
+          "sha256": "03f288443413702a3f013c6b281ad15994557e04f326e10763cbd5ce3600e489",
+          "size": 30
+        }
+      ],
+      "native_repeats": [
+        {
+          "member": "BOUNDARY241_addcopy_valid_then_invalid_retry/observed/native-01.log",
+          "sha256": "c48288050cfed1ebeea106aba9fe471fffd623a3ee15c6f9b49391f91a7b366f"
+        },
+        {
+          "member": "BOUNDARY241_addcopy_valid_then_invalid_retry/observed/native-02.log",
+          "sha256": "c48288050cfed1ebeea106aba9fe471fffd623a3ee15c6f9b49391f91a7b366f"
+        }
+      ],
+      "frozen_archive_path": "command-coverage-20261111/evidence/character-copy-delete-boundaries-20261113-241/addcopy_valid_then_invalid_retry",
+      "case_id": "BOUNDARY241_addcopy_valid_then_invalid_retry"
+    },
+    {
+      "files": [
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "88118072711e7b16cb19571b0414e4b04941548e7fa3242bab1ff799ec7b3ae0",
+          "size": 1512
+        },
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        },
+        {
+          "path": "CSV/CHARA0.CSV",
+          "sha256": "e694bdaaa9374205bab9dc42fa158bfe0f0abe99768abd3023a65f0f957121e7",
+          "size": 28
+        },
+        {
+          "path": "CSV/CHARA10.CSV",
+          "sha256": "4995c7b08ebe83596c0621e97c61b9b53a323cff880f03206fa3f04c9e9676b5",
+          "size": 30
+        },
+        {
+          "path": "CSV/CHARA20.CSV",
+          "sha256": "03f288443413702a3f013c6b281ad15994557e04f326e10763cbd5ce3600e489",
+          "size": 30
+        }
+      ],
+      "native_repeats": [
+        {
+          "member": "BOUNDARY241_addcopy_invalid_then_helper_retry/observed/native-01.log",
+          "sha256": "a888654f2d3272c558dca550b6b0e106c0c23a000ed03872351ffddfc405fe80"
+        },
+        {
+          "member": "BOUNDARY241_addcopy_invalid_then_helper_retry/observed/native-02.log",
+          "sha256": "a888654f2d3272c558dca550b6b0e106c0c23a000ed03872351ffddfc405fe80"
+        }
+      ],
+      "frozen_archive_path": "command-coverage-20261111/evidence/character-copy-delete-boundaries-20261113-241/addcopy_invalid_then_helper_retry",
+      "case_id": "BOUNDARY241_addcopy_invalid_then_helper_retry"
+    },
+    {
+      "files": [
+        {
+          "path": "ERB/SEARCHBOUND01.ERB",
+          "sha256": "594675a2c93b1c89dbc113bddf7db2080588ea7621a51887f6ef3730afce85e3",
+          "size": 144
+        },
+        {
+          "path": "emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "size": 2164
+        }
+      ],
+      "native_repeats": [
+        {
+          "member": "BOUNDARY244_minimal_multiple_sources/observed/native-01.log",
+          "sha256": "0d08f9b803a53549aeb89fe3960db77eb56c9d6a052fd98627e78ea4e3b811f8"
+        },
+        {
+          "member": "BOUNDARY244_minimal_multiple_sources/observed/native-02.log",
+          "sha256": "0d08f9b803a53549aeb89fe3960db77eb56c9d6a052fd98627e78ea4e3b811f8"
+        }
+      ],
+      "frozen_archive_path": "command-coverage-20261111/evidence/addcopy-multi-minimal-20261113-244/minimal",
+      "case_id": "BOUNDARY244_minimal_multiple_sources"
+    }
+  ],
+  "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "case_ids": [
+    "BOUNDARY241_addcopy_dynamic_growth_retry",
+    "BOUNDARY241_addcopy_valid_then_invalid_retry",
+    "BOUNDARY241_addcopy_invalid_then_helper_retry",
+    "BOUNDARY244_minimal_multiple_sources"
+  ],
+  "scope": "Observed game markers and runtime diagnostic at line 23. Native process exit was not observed."
+}

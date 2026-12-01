@@ -107,7 +107,7 @@ class ConfigAndSyntax(Harness):
         self.script('PRINTCD x\nPRINTFORMCD {4}',csv={'_fixed.config':'PRINTCを並べる数:2\nPRINTCの文字数:5'})
         self.assertEqual(self.output.getvalue(),'    x    4')
     def test_printsingle_empty_newline(self):
-        self.script('PRINTSINGLEFORM');self.assertEqual(self.output.getvalue(),'\n')
+        self.script('PRINT prefix\nPRINTSINGLEFORM\nPRINT suffix');self.assertEqual(self.output.getvalue(),'prefixsuffix')
     def test_printsingle_separate_lines(self):
         self.script('PRINT prefix\nPRINTSINGLEFORM x{4}\nPRINT suffix');self.assertEqual(self.output.getvalue(),'prefix\nx4\nsuffix')
     def test_printsingle_skip_no_eval(self):
@@ -157,8 +157,13 @@ class Timers(Harness):
         self.assertEqual(j.records,[{'kind':'timed_wait','text':''}])
     def test_tinput_replay_value(self):
         v=self.script('TINPUT 5000,-1,0\nA=RESULT',inputs=['9']);self.assertEqual(v.get('A'),9)
+        vm = self.script('RESULT=99\nTINPUT 30000,42,0\nA=RESULT\nINPUT\nB=RESULT', inputs=['', '0', '7'])
+        self.assertEqual((vm.get('A'), vm.get('B')), (0, 7))
+        timeout = {'kind': 'timed_integer', 'text': '', 'timeout': True}
+        vm = self.script('TINPUT 30000,42,0\nA=RESULT', inputs=['', timeout])
+        self.assertEqual(vm.get('A'), 42)
     def test_tinput_timeout_replay(self):
-        v=self.script('TINPUT 500,-7,0,"expired"\nA=RESULT',inputs=[{'kind':'timed_integer','text':'','timeout':True}]);self.assertEqual(v.get('A'),-7);self.assertEqual(self.output.getvalue(),'expired\n')
+        v=self.script('TINPUT 500,-7,0,"expired"\nA=RESULT',inputs=[{'kind':'timed_integer','text':'','timeout':True}]);self.assertEqual(v.get('A'),-7);self.assertEqual(self.output.getvalue(),'expired\n-7\n')
     def test_tinputs_timeout(self):
         v=self.script('TINPUTS 1,"fallback",0,""',inputs=[{'kind':'timed_string','text':'','timeout':True}]);self.assertEqual(v.get('RESULTS'),'fallback')
     def test_tinput_nonpositive_disables_deadline(self):

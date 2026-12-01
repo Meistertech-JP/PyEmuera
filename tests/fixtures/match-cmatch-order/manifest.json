@@ -1,0 +1,32 @@
+{
+  "cases": {
+    "MATCHORDER01": {
+      "sha256": "2efc5ab6348795d8afdada21a24e06879b22f0eff7664eb497fef972e8ed9abe",
+      "markers": [
+        "RESULT=1,AFTER=2"
+      ],
+      "exit": 0,
+      "native_log_sha256": "68c8a2bdb260d4104085af52e8b7a01f571260fb83116138e1d041ab7bad4c9b"
+    },
+    "MATCHORDER02": {
+      "sha256": "56c28b9ac0792cd0974f40c0b6fba4b0926415e2273c41bab7b8d8c3db708bc1",
+      "markers": [
+        "BEFORE"
+      ],
+      "exit": 1,
+      "diagnostic": "MATCH命令の第3引数(-1)は配列LOCALの範囲外です",
+      "absent": [
+        "VALUE_EVAL"
+      ],
+      "native_log_sha256": "f31768d92c96603e73d43864e52f7d46397ad79d058407b9644e4952e67850ef"
+    },
+    "CMATCHORDER01": {
+      "sha256": "bb4cafd30f348dfde03ee295e72ce3e401637ba96fe08610a5ee570bfa074489",
+      "markers": [
+        "RESULT=1,AFTER=2"
+      ],
+      "exit": 0,
+      "native_log_sha256": "68c8a2bdb260d4104085af52e8b7a01f571260fb83116138e1d041ab7bad4c9b"
+    }
+  }
+}

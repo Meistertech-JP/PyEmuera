@@ -1,81 +1,80 @@
 # PyEmuera (Pamyura)
 
-**PyEmuera 3.0.0 (`3.0.0`)** · [日本語](README.md)
+PyEmuera 3.1.0 · [日本語](README_ja.md)
 
-PyEmuera is an independent Python implementation for running Emuera game variants (ERB, ERH, and CSV files) in a text-only terminal, generally without changing the game's files. Its compatibility reference is **Emuera1824+v24**; it is not an official Emuera distribution.
+PyEmuera is an independent Python implementation for running Emuera variants (ERB, ERH and CSV) in a terminal. Use it to play games, develop variants, replay inputs for testing, or connect an external tool. It uses Emuera1824+v24 as its compatibility reference.
 
-Images, audio, mouse input, and rendering by Emuera's original GUI are out of scope.
+## Run a variant
 
-## Why a New Runtime?
+Download and extract `PyEmuera-3.1.0-runtime.zip` from [Releases](https://github.com/Meistertech-JP/PyEmuera/releases). You need Python 3.10 or later. On Windows, drag the variant folder containing `ERB` and `CSV` onto `Start_PyEmuera.bat`. From a terminal, run:
 
-The original Emuera developed primarily around Windows, so running it on other operating systems could require extra effort. Investigating or correcting subtle differences in behavior also meant editing and rebuilding C# code. Some operations, including parts of string handling, depend on the .NET runtime or the operating system, which can make their behavior difficult to trace from the application source alone.
-
-PyEmuera was created to make the runtime **easier to inspect, modify, and experiment with** while preserving access to existing Emuera variants. Python lets developers edit the source and try changes without a separate compilation step. Its text-based interface uses standard input and output, making it easier to connect to other programs.
-
-This also opens up AI-assisted variant development and testing, automated play, integration with external tools, and new ways to explore Emuera content. **PyEmuera is not just a way to play Emuera games; it is a runtime for doing new things with them.**
-
-Across three fixed game-variant routes, **median execution time was reduced by 26.7–35.0% compared with Beta 3, with improved input response times**. This compares the complete releases, including corrections toward original Emuera behavior. Results depend on the variant and route. See the [measurement conditions](README_ja.md#性能の確認範囲).
-
-## Download and run
-
-Download **`PyEmuera-3.0.0-runtime.zip`** from [Releases](https://github.com/Meistertech-JP/PyEmuera/releases) and extract it. The separate **`PyEmuera-3.0.0-source.zip`** contains source code and tests. GitHub's automatically generated `Source code` archives are not the runtime distribution.
-
-Install Python 3.10 or later separately. On Windows, drag a game variant folder onto `Start_PyEmuera.bat`. You can also use the terminal:
-
-```console
-python PyEmuera.pyz "path/to/variant"
+```sh
+python PyEmuera.pyz "variant-folder"
 ```
 
-Examples using the bundled games:
+Use `python3` if that is the command on your system. The standalone `PyEmuera.pyz` can run variants you already have. For source and tests, download `PyEmuera-3.1.0-source.zip`.
 
-```console
-python PyEmuera.pyz ZORKERB
+![Gameplay in a terminal](docs/images/gameplay-demo.webp)
+
+## Changes in 3.1.0
+
+- Compatibility fixes based on observed Emuera behavior cover expressions, arrays, control flow, input, and saving and loading.
+- The runtime ZIP includes ZORKERB I and II.
+- The JSONL API exposes session state, choices and variables and accepts player input.
+- Reduced work during initialization, expression evaluation, and repeated operations. The effect varies by variant and input sequence.
+- In fixed-route benchmarks, processing time fell by up to 25.9% compared with the previous release.
+
+PyEmuera 3.1.0 is a CLI engine. It can manipulate certain bitmaps and sprites internally and displays text in the terminal. Image support in the JSONL API and a graphical front end are future development work. [Feature overview](docs/features.md)
+
+![Real-time wireframe rendering in ERB](docs/images/wireframe-demo.webp)
+
+## Bundled games
+
+[ZORKERB r30](https://github.com/Meistertech-JP/ZORKERB/releases/tag/r30) ports Infocom's Zork I and II to ERB. On Windows, double-click `ZORKERB-I.bat` or `ZORKERB-II.bat`. You can also select a game by folder from the extracted runtime. Enter `0` at its title screen to start a new game. In-game commands are in English.
+
+```sh
+python PyEmuera.pyz ZORKERB-I
+python PyEmuera.pyz ZORKERB-II
 python PyEmuera.pyz sample --inputs sample/replay.txt --no-wait
 ```
 
-The runtime ZIP includes Pamyura Walkbook (`sample/`) and [ZORKERB r29](https://github.com/Meistertech-JP/ZORKERB/releases/tag/r29) (`ZORKERB/`). ZORKERB is an unofficial ERB port of Zork I, descended from the text adventure Zork created on mainframes in the 1970s. The independent [ZORKERB project](https://github.com/Meistertech-JP/ZORKERB) aims to port Zork I, II, and III; r29 covers I. Input is in English; neither a Z-machine nor Frotz is needed. On Windows, drag the `ZORKERB` folder onto `Start_PyEmuera.bat`. For rights and license terms, see `ZORKERB/LICENSE`, `ZORKERB/THIRD_PARTY_NOTICES.md`, and `ZORKERB/licenses/`.
+The third command replays the Pamyura Walkbook sample. See the ZORKERB [notices](examples/zorkerb/THIRD_PARTY_NOTICES.md) and [sources](examples/zorkerb/docs/SOURCES.md) for the port and the original stories. The runtime ZIP includes shared documents and licenses under `zorkerb/`.
 
-Use `python3` when appropriate. A variant folder normally contains `ERB` and `CSV` directories. The published v3.0.0 runtime ZIP includes `HOW_TO_USE_ja.txt` (Japanese usage guide). An English `README_en.txt` has been added to the source tree for the next runtime package; the [detailed reference](README_ja.md) is also in Japanese.
+From the source ZIP, run the same engine with `examples/zorkerb/ZORKERB-I` or `examples/zorkerb/ZORKERB-II` as the variant path. The original documents under `examples/zorkerb/` describe the standalone r30 package. Use the root `SHA256SUMS.txt` to verify the source ZIP contents and the r30 release to verify the upstream checksum list.
 
-## Changes in 3.0.0
+## PyPy
 
-- Reduced repeated variable, reference and index checks. Runtime effects depend on the game and route.
-- Raw string assignment follows the original boundary-literal handling for ASCII whitespace, preserving fullwidth spaces (U+3000) and whitespace in substituted values.
-- Fresh `NEXTCOM` and `PREVCOM` values are 0; `BEGIN TRAIN` still sets them to -1.
-- On successful `SAVEDATA`, `RESULT` is not overwritten after argument evaluation.
-- System menus echo the original input once and request another entry for invalid input.
+You can also run PyEmuera on PyPy with a supported Python version. Its JIT can speed up calculation-heavy ERB programs and loops. The effect depends on the program and environment.
 
-## Requirements and compatibility
-
-| Area | Scope |
-| --- | --- |
-| Runtime | Python 3.10+, text-capable terminal |
-| Development and full unit suite | Python 3.11+ |
-| Windows | Historical checks, including earlier releases, used Windows 10; Windows 11 coverage remains limited |
-| Linux | Historical checks, including earlier releases, used x86_64 Linux; terminal behavior depends on the environment |
-| Other systems | macOS and Android/Termux have not been verified |
-
-These historical environment examples do not establish a current 3.0.0 pass on every platform.
-
-Running the engine requires only Python's standard library, not .NET or third-party Python packages.
-
-For string collation, Windows uses its native NLS API; other systems use a bundled fixed Japanese (`ja-JP`) profile. The portable comparator matched all 36,864 saved .NET Framework old-Hangul/Jamo comparison directions for a Windows 10 NLS `0x60305` reference. This does not establish complete compatibility with all Unicode strings or Windows releases.
-
-Japanese IME input and input/interruption in Windows Terminal (ConPTY) have been checked in representative Windows configurations, without covering every IME or setting. Time acquisition has tests for fixed clocks, date/second boundaries and write order; exhaustive comparisons of unsynchronized live clocks remain limited. A known timing-sensitive interruption test remains documented in the developer guide.
-
-See [Compatibility](COMPATIBILITY_ja.md) for limitations, including the graphical interface and save-file interoperability.
-
-## Source, licenses, and support
-
-From an extracted source distribution:
-
-```console
-python run_pyemuera.py --help
-python run_pyemuera.py examples/smoke --inputs examples/smoke/replay.txt --no-wait
+```sh
+pypy3 PyEmuera.pyz "variant-folder"
 ```
 
-The [developer guide](README_DEVELOPERS_ja.md) (Japanese) covers testing, rebuilding, and packaging. See [Architecture](ARCHITECTURE_ja.md), [Direct Jamo comparison](docs/portable-jamo-state-machine.md), and [Sources](SOURCES.md) for technical information.
+[BadAppleERB v1.0.0](https://github.com/Meistertech-JP/BadAppleERB/releases/tag/v1.0.0) reconstructs the Bad Apple!! silhouettes in ERB and draws them as text in a 79-column by 24-row terminal. Its 6,573 frames span 3 minutes 39.1 seconds on a 30 fps timeline. The published Windows and Linux bundles ship with PyEmuera 3.0.0 and PyPy 8.0.1 (Python 3.12.15).
 
-PyEmuera is licensed under the [MIT License](LICENSE). Third-party components retain their respective terms; see [Third-party notices](THIRD_PARTY_NOTICES.md) and [NLS data notice](THIRD_PARTY_MS_NLS_NOTICE_ja.md).
+With PyEmuera 3.1.0, the full time-synchronized playback averaged **29.4 fps with PyPy 8.0.1** and **5.9 fps with CPython 3.12.10** in an 80×25 Windows 10 ConPTY terminal.
 
-Report reproducible issues at [GitHub Issues](https://github.com/Meistertech-JP/PyEmuera/issues), including the version, OS, Python, game variant, steps, and observed results. Remove private details and game content from diagnostic records before sharing.
+## Smartphones
+
+Use a smartphone terminal with Python 3.10 or later. Run `python PyEmuera.pyz "variant-folder"` (or use `python3`) with the same pyz as on a PC. The terminal app needs access to the variant files and permission to write saves.
+
+## Saving in Emuera formats
+
+PyEmuera can write Emuera text and binary saves. Start the variant with either command and save from within the game.
+
+```sh
+python PyEmuera.pyz "variant-folder" --save-format emuera-text
+python PyEmuera.pyz "variant-folder" --save-format emuera-binary
+```
+
+Emuera-format saves go in the variant's `.pyemuera/native-saves` directory. PyEmuera uses JSON saves by default and can load existing Emuera saves. Include the `.pyemuera` directory when backing up a variant.
+
+## Documentation
+
+- [Command-line options](docs/cli.md) · [Features](docs/features.md) · [Compatibility (Japanese)](COMPATIBILITY_ja.md)
+- [JSONL API](docs/jsonl-api.md) · [Changelog](CHANGELOG.md)
+- [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+Run `python PyEmuera.pyz --help` to list options. From the source directory, `python run_pyemuera.py --help` also works. The [developer guide](README_DEVELOPERS_ja.md) covers tests and builds.
+
+Report reproducible problems in [GitHub Issues](https://github.com/Meistertech-JP/PyEmuera/issues) with the PyEmuera version, OS, Python version, variant, and steps to reproduce.

@@ -121,6 +121,15 @@ class NativeCodec(unittest.TestCase):
     def test_text_global_custom_arrays(self):
         x=c.NativeSave(123,1,global_save=True,variables={'GLOBAL':c.Record((3,),False,{(2,):10}), 'USER':c.Record((2,),True,{(1,):'text'},True)})
         y=c.decode(c.encode_text(x),True);self.assertEqual(sparse(y.variables),sparse(x.variables))
+        for separator in ('\r', '\n', '\r\n'):
+            with self.subTest(separator=separator):
+                record = c.Record((4,), True, {(0,): 'LEFT' + separator + 'RIGHT', (1,): 'TAIL'})
+                save = c.NativeSave(123, 1, variables={'SAVESTR': record})
+                raw = c.encode_text(save)
+                self.assertIn(b'LEFT' + separator.encode() + b'RIGHT\r\nTAIL\r\n', raw)
+                actual = c.decode(raw).variables['SAVESTR'].values
+                self.assertEqual(actual, {(0,): 'LEFT', (1,): 'RIGHT', (2,): 'TAIL'})
+                self.assertEqual(c.decode(c.encode_binary(save)).variables['SAVESTR'].values, record.values)
     def test_text_2d_3d_custom(self):
         x=c.NativeSave(123,1,variables={'CUSTOM':c.Record((2,3,4),False,{(1,2,3):42},True)})
         y=c.decode(c.encode_text(x));self.assertEqual(sparse(y.variables),sparse(x.variables));self.assertEqual(len(y.variables['CUSTOM'].values),24)
@@ -199,7 +208,7 @@ class NativeIntegration(Harness):
         self.create_original(vm,c.NativeSave(123,1,global_save=True,variables={'GLOBAL':c.Record((2,),False,{(1,):8})}),'global')
         vm.saves.load('global');self.assertEqual(vm.get('MONEY'),99);self.assertEqual(vm.get('GLOBAL'),0);self.assertEqual(vm.get('GLOBAL:1'),8)
     def test_binary_user_charadata(self):
-        vm=self.script('ADDCHARA 0\nTARGET=0\nCUSTOM:0:1=19',csv=CHARA,headers='#DIM SAVEDATA CHARADATA CUSTOM,3')
+        vm=self.script('ADDCHARA 0\nTARGET=0\nCUSTOM:0:1=19',csv=CHARA,headers='#DIM SAVEDATA CHARADATA CUSTOM,3',config='セーブデータをバイナリ形式で保存する:YES\n')
         vm.saves.format='emuera-binary';vm.saves.write(1);vm.set('CUSTOM:0:1',0);vm.saves.load(1);self.assertEqual(vm.get('CUSTOM:0:1'),19)
     def test_native_text_user_zero_overrides_initializer(self):
         vm=self.make(csv=CHARA,headers='#DIM SAVEDATA CUSTOM,3=7,8,9');vm.set('CUSTOM:1',0);vm.set('CUSTOM:2',0)
@@ -266,5 +275,74 @@ for rank in (1,2,3):
             x=c.NativeSave(1,1,variables={'CUSTOM':c.Record(dims,is_string,{key:v},True)})
             y=c.decode(c.encode_binary(x));self.assertEqual(x.variables,y.variables)
         setattr(NativeCodec,f'test_binary_sparse_rank{rank}_{"str" if is_string else "int"}',check)
+
+
+class LoadResetScope(Harness):
+    """Audit SL-4: JSON load must reset private/static and LOCAL/ARG too."""
+
+    SOURCE = (
+        '@COUNT' + chr(10)
+        + '#DIM PRIVCNT' + chr(10)
+        + 'PRIVCNT = PRIVCNT + 1' + chr(10)
+        + 'LOCAL:0 = LOCAL:0 + 1' + chr(10)
+        + 'RETURN PRIVCNT * 100 + LOCAL:0' + chr(10)
+    )
+
+    def test_json_load_resets_private_static_and_local(self):
+        vm = self.make(self.SOURCE)
+        self.assertEqual(vm.call('COUNT'), 101)
+        vm.saves.format = 'json'
+        vm.saves.write(0)
+        self.assertEqual(vm.call('COUNT'), 202)
+        self.assertEqual(vm.saves.load(0), 1)
+        self.assertEqual(vm.call('COUNT'), 101)
+
+    def test_native_binary_load_resets_private_static_and_local(self):
+        vm = self.make(self.SOURCE)
+        self.assertEqual(vm.call('COUNT'), 101)
+        vm.saves.format = 'emuera-binary'
+        vm.saves.write(0)
+        self.assertEqual(vm.call('COUNT'), 202)
+        self.assertEqual(vm.saves.load(0), 1)
+        self.assertEqual(vm.call('COUNT'), 101)
+
+
+class RngLoadContracts(Harness):
+    """Audit SL-5: RNG behavior differs by save format and mode, not no-diff."""
+
+    def consume(self, vm):
+        return vm.eval('RAND(1000)')
+
+    def test_json_load_restores_saved_rng(self):
+        vm = self.make()
+        saved_value = self.consume(vm)
+        vm.saves.format = 'json'
+        vm.saves.write(0)
+        after_save_value = self.consume(vm)
+        self.assertEqual(vm.saves.load(0), 1)
+        restored_value = self.consume(vm)
+        self.assertEqual(restored_value, after_save_value)
+        self.assertNotEqual(restored_value, saved_value)
+
+    def test_native_source_load_keeps_active_rng(self):
+        vm = self.make()
+        vm.saves.format = 'emuera-binary'
+        vm.saves.native_rng = 'source'
+        vm.saves.write(0)
+        active_before = vm.rng.getstate()
+        self.assertEqual(vm.saves.load(0), 1)
+        self.assertEqual(vm.rng.getstate(), active_before)
+
+    def test_native_restore_load_restores_saved_rng(self):
+        vm = self.make()
+        vm.saves.format = 'emuera-binary'
+        vm.saves.native_rng = 'restore'
+        before_save = self.consume(vm)
+        vm.saves.write(0)
+        after_save_value = self.consume(vm)
+        self.assertNotEqual(after_save_value, self.consume(vm))
+        self.assertEqual(vm.saves.load(0), 1)
+        restored_value = self.consume(vm)
+        self.assertEqual(restored_value, after_save_value)
 
 if __name__=='__main__':unittest.main()

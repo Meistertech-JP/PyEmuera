@@ -152,18 +152,27 @@ class PhysicalSourceReaders(Harness):
         folder.mkdir()
         (folder / 'resource.csv').write_text(';comment\u2028inside\u2029comment\r\n\r\nname,image.png\r\n',
                                             encoding='utf-8-sig', newline='')
+        (folder / 'image.png').write_bytes(b'\x89PNG\r\n\x1a\n')
         with self.assertRaises(EraError) as caught:
             vm.eval('SPRITECREATED("name")')
-        self.assertEqual(caught.exception.code, 'E_UNSUPPORTED')
+        self.assertEqual(caught.exception.code, 'E_RESOURCE')
         self.assertEqual(caught.exception.location.line, 3)
 
     def test_image_resource_csv_keeps_unicode_resource_name(self):
+        import zlib
+
+        def chunk(kind, data):
+            return struct.pack('>I', len(data)) + kind + data + struct.pack('>I', zlib.crc32(kind + data))
+
         vm = self.make()
         folder = vm.root / 'resources'
         folder.mkdir()
         value = 'A\u2028B\u2029C'
         (folder / 'resource.csv').write_text(value + ',image.png\n', encoding='utf-8-sig')
-        (folder / 'image.png').write_bytes(b'\x89PNG\r\n\x1a\n' + b'\0' * 8 + struct.pack('>II', 12, 34))
+        (folder / 'image.png').write_bytes(
+            b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', 12, 34, 8, 2, 0, 0, 0))
+            + chunk(b'IDAT', zlib.compress(b'\0' * (34 * 37))) + chunk(b'IEND', b'')
+        )
         resource = image_resource(vm, value)
         self.assertIsNotNone(resource)
         self.assertEqual((resource['width'], resource['height']), (12, 34))

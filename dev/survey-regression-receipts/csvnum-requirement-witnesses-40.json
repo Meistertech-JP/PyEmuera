@@ -1,0 +1,2022 @@
+{
+  "scope": "Specific error and operand-order witnesses. These paths stop before success and provide no return value, post-fault state or successful RESULT/RESULTS routing evidence.",
+  "survey_sha256": "0cb00c78882f3a8b6496ce81fdb9deff775babb05ed7e6630297373704a5962c",
+  "requirements_sha256": "dfb37832a1aca187edb0de8948d74da1d1bb3bc365d865445d93155a381bd8ca",
+  "case_map_sha256": "d934ed4a75b18129f91c59f267167ff9c554e8611e1607ff198cd705e84aeca3",
+  "c3_receipts_sha256": "f49dcdf3406a3aad1f253b5baf925fe1854b768e940f3823ce7ba73e6040dbc0",
+  "product_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "counts": {
+    "negative_csv_index": 12,
+    "size_csv_index": 12,
+    "sp_flag_with_configuration_off": 4,
+    "missing_character_99": 4,
+    "third_operand_fault_sp_disabled": 4,
+    "third_operand_fault_sp_enabled": 4
+  },
+  "cases": {
+    "CSVNUM_RECORDED_CSVABL_CMD_NEGATIVE_20261116": {
+      "requirement_id": "REQ2189",
+      "typed_target": {
+        "kind": "method_as_command",
+        "name": "CSVABL"
+      },
+      "witness_axis": "negative_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "8ca86321563f11428ff6bb2ee826793f575f12f40947b9fb607bbe30da261f0e",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "-1"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B012/native-01/raw.bin",
+          "sha256": "ca2d5d0a08041f9e24f2bfe59dd521e2f3f74d27ffb272382d7b78589d6ff1c6"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B012/native-02/raw.bin",
+          "sha256": "ca2d5d0a08041f9e24f2bfe59dd521e2f3f74d27ffb272382d7b78589d6ff1c6"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVABL_CMD_NEGATIVE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "2ad6ba58ac4603fbde2f58a1a181dadb2b05ed08a78b56a623fe72335fbfcf79",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVABL_CMD_SIZE_20261116": {
+      "requirement_id": "REQ2189",
+      "typed_target": {
+        "kind": "method_as_command",
+        "name": "CSVABL"
+      },
+      "witness_axis": "size_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "14d9c5da45192aa99354ec69a8f775330769dcf3aea26e9e68ef313566f1a47f",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "100"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B013/native-01/raw.bin",
+          "sha256": "2d88cc75182fe653b5b56a89b7aad5e96dac3f593fcb3def197735ad04d9967a"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B013/native-02/raw.bin",
+          "sha256": "2d88cc75182fe653b5b56a89b7aad5e96dac3f593fcb3def197735ad04d9967a"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVABL_CMD_SIZE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "01ce1f2e520b3c4673c527418067239871cb4bbde079bf9df0fa94f768f6cf58",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVABL_EXPR_NEGATIVE_20261116": {
+      "requirement_id": "REQ1374",
+      "typed_target": {
+        "kind": "expression_function",
+        "name": "CSVABL"
+      },
+      "witness_axis": "negative_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "eb3ef66481bf353e3c9b6b04b3f5d24b246a20d9cf0c64d79d4ee52d095e917e",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "-1"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B010/native-01/raw.bin",
+          "sha256": "63618a4f373a014e0fb18d839327a24e182a392bc7e7afffc718df4987664dba"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B010/native-02/raw.bin",
+          "sha256": "63618a4f373a014e0fb18d839327a24e182a392bc7e7afffc718df4987664dba"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVABL_EXPR_NEGATIVE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "2c040baf0e208e152e48c99c12c955cee1108447154b28539c5511e97be82c1c",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVABL_EXPR_SIZE_20261116": {
+      "requirement_id": "REQ1374",
+      "typed_target": {
+        "kind": "expression_function",
+        "name": "CSVABL"
+      },
+      "witness_axis": "size_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "0567fceca45ec00c3d4863e391f827c2f52f4f85f54d52c8234d15325abb4892",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "100"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B011/native-01/raw.bin",
+          "sha256": "b3d72430939226bdb5de1fd62e8debfc2fb76815d1d37d49533b2febe6fd9f05"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B011/native-02/raw.bin",
+          "sha256": "b3d72430939226bdb5de1fd62e8debfc2fb76815d1d37d49533b2febe6fd9f05"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVABL_EXPR_SIZE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "b407bd13cbd76310fc002367793cf661375c4038ee27fc00d1f94fa64db5743f",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVBASE_CMD_GUARD_OFF_20261116": {
+      "requirement_id": "REQ2184",
+      "typed_target": {
+        "kind": "method_as_command",
+        "name": "CSVBASE"
+      },
+      "witness_axis": "sp_flag_with_configuration_off",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "f15cc3bd7c6053da7760f0512d00c570673e6b3ffe31caa831251b11f7349400",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "0",
+        "1"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B043/native-01/raw.bin",
+          "sha256": "1de4142ae4e81457a06fcaef9f274bcd35ea4072b626beb192c952bea7d88708"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B043/native-02/raw.bin",
+          "sha256": "1de4142ae4e81457a06fcaef9f274bcd35ea4072b626beb192c952bea7d88708"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "SPキャラ関係の機能は標準では使用できません(互換性オプション「SPキャラを使用する」をONにしてください)",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVBASE_CMD_GUARD_OFF_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12",
+        "HELPER_3 COUNT=3 ORDER=123"
+      ],
+      "case_expected_sha256": "fc9118190c6a7028de773b4bdda18cad7a274a56a352affa616905d569e19c35",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVBASE_CMD_MISSING99_20261116": {
+      "requirement_id": "REQ2184",
+      "typed_target": {
+        "kind": "method_as_command",
+        "name": "CSVBASE"
+      },
+      "witness_axis": "missing_character_99",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "905672872831ba5f2cfb191e018e1bb0254f7b772e6fcf5e208a0dd2750c3235",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "99",
+        "0",
+        "0"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B045/native-01/raw.bin",
+          "sha256": "19276c18b0f031d7650d4bc885287ce680a4e417257bfbd26e1f660e4f49f6db"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B045/native-02/raw.bin",
+          "sha256": "19276c18b0f031d7650d4bc885287ce680a4e417257bfbd26e1f660e4f49f6db"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "定義していないキャラクタを参照しようとしました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVBASE_CMD_MISSING99_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12",
+        "HELPER_3 COUNT=3 ORDER=123"
+      ],
+      "case_expected_sha256": "c3f1625ad12cd5032eac21712cb40dbd0b59847ee13a6a480454427706077eb0",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVBASE_CMD_NEGATIVE_20261116": {
+      "requirement_id": "REQ2184",
+      "typed_target": {
+        "kind": "method_as_command",
+        "name": "CSVBASE"
+      },
+      "witness_axis": "negative_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "46d4dd3e5ff757efeeb2c442e132e6c707a37ff0d60f8a801ac61cb26bb7627f",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "-1"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B008/native-01/raw.bin",
+          "sha256": "12df494652773d6cb721d58f7af8cadf3a864a1c3ff1402408d15100ea33a507"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B008/native-02/raw.bin",
+          "sha256": "12df494652773d6cb721d58f7af8cadf3a864a1c3ff1402408d15100ea33a507"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVBASE_CMD_NEGATIVE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "ec0bc75f363a8274fc6dadbc9f9a208a0c79c7b3beca0915f60c2452811f1745",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVBASE_CMD_SIZE_20261116": {
+      "requirement_id": "REQ2184",
+      "typed_target": {
+        "kind": "method_as_command",
+        "name": "CSVBASE"
+      },
+      "witness_axis": "size_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "29f55d60c9cb9bef5513aff06394aa7f73318254e06e29fc1bf7dd5c3df4bc57",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "100"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B009/native-01/raw.bin",
+          "sha256": "aa5c8a410a9310442d33538fd60f3d80a55145929b858dd8a04ea41d0d58abdd"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B009/native-02/raw.bin",
+          "sha256": "aa5c8a410a9310442d33538fd60f3d80a55145929b858dd8a04ea41d0d58abdd"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVBASE_CMD_SIZE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "20103ab053b61c039e947dc429d42d8833fb94558ab91203acac4dc8d2c142d4",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVBASE_CMD_THIRD_FAULT_0_20261116": {
+      "requirement_id": "REQ2184",
+      "typed_target": {
+        "kind": "method_as_command",
+        "name": "CSVBASE"
+      },
+      "witness_axis": "third_operand_fault_sp_disabled",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "5fc89e8e26847d77917d82a531dd1c38eb7ed682582df92344a77cf0a8a19a45",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "0",
+        "1/(A-A)"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B041/native-01/raw.bin",
+          "sha256": "90286f264dc219c804726860bf2b0c22ed46110b345b59361713207b5c280dca"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B041/native-02/raw.bin",
+          "sha256": "90286f264dc219c804726860bf2b0c22ed46110b345b59361713207b5c280dca"
+        }
+      ],
+      "native_stop_line": 29,
+      "native_diagnostic": "0による除算が行なわれました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVBASE_CMD_THIRD_FAULT_0_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12",
+        "HELPER_3 COUNT=3 ORDER=123"
+      ],
+      "case_expected_sha256": "56bc09f4b7f7b25651d2ec8dcec9047427a4950365420b2141795dfc6f3b7533",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVBASE_CMD_THIRD_FAULT_1_20261116": {
+      "requirement_id": "REQ2184",
+      "typed_target": {
+        "kind": "method_as_command",
+        "name": "CSVBASE"
+      },
+      "witness_axis": "third_operand_fault_sp_enabled",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "00803886c4696684edaadd62672529751917dd8f384c42a7b55950dc84fafb07",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "csv/CHARA30.CSV": "a87682688b5312ae929c6b44ff093a7df2eb1edfe3ae89f81fb4a4b826bb4f60",
+        "emuera.config": "7c37efd9049278258fa7b9572e7567d0cac53d6dcc12e2a7d75720136e816a18"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "0",
+        "1/(A-A)"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B042/native-01/raw.bin",
+          "sha256": "5606bc437c3594d84450fe636cb70031e87de29562856d5aa475a688c23e1650"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B042/native-02/raw.bin",
+          "sha256": "5606bc437c3594d84450fe636cb70031e87de29562856d5aa475a688c23e1650"
+        }
+      ],
+      "native_stop_line": 29,
+      "native_diagnostic": "0による除算が行なわれました",
+      "native_warning_lines": [
+        "警告Lv1:CHARA30.CSV:22行目:CFLAGの0番目の要素は既に定義されています(上書きします)"
+      ],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVBASE_CMD_THIRD_FAULT_1_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12",
+        "HELPER_3 COUNT=3 ORDER=123"
+      ],
+      "case_expected_sha256": "fb87650357915ff7cb49ea9fa77bd40f0c2f62e1b2d12f58eeab2f02dd2e4a2d",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVBASE_EXPR_GUARD_OFF_20261116": {
+      "requirement_id": "REQ1369",
+      "typed_target": {
+        "kind": "expression_function",
+        "name": "CSVBASE"
+      },
+      "witness_axis": "sp_flag_with_configuration_off",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "165478a1694890743a9bbd5992c945cf7cac48f57d4652ab059519bac031223b",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "0",
+        "1"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B038/native-01/raw.bin",
+          "sha256": "6ba1de1cb7024634a7c2950c2b3fa1f47007321cb8a0e4d355bf0624cc5a081e"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B038/native-02/raw.bin",
+          "sha256": "6ba1de1cb7024634a7c2950c2b3fa1f47007321cb8a0e4d355bf0624cc5a081e"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "SPキャラ関係の機能は標準では使用できません(互換性オプション「SPキャラを使用する」をONにしてください)",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVBASE_EXPR_GUARD_OFF_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12",
+        "HELPER_3 COUNT=3 ORDER=123"
+      ],
+      "case_expected_sha256": "a1899e20d832f6587ff20083bea01d0c256727730ab25582e1316dd2a3cb8769",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVBASE_EXPR_MISSING99_20261116": {
+      "requirement_id": "REQ1369",
+      "typed_target": {
+        "kind": "expression_function",
+        "name": "CSVBASE"
+      },
+      "witness_axis": "missing_character_99",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "32128ef766a521f2389dfea3391a51c8085fef78aeb504097e7635611b787dab",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "99",
+        "0",
+        "0"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B040/native-01/raw.bin",
+          "sha256": "37b6487b300a3dd61a29498c73e4430fcf4a6fb87a3cc2a1914a22e0f3732f79"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B040/native-02/raw.bin",
+          "sha256": "37b6487b300a3dd61a29498c73e4430fcf4a6fb87a3cc2a1914a22e0f3732f79"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "定義していないキャラクタを参照しようとしました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVBASE_EXPR_MISSING99_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12",
+        "HELPER_3 COUNT=3 ORDER=123"
+      ],
+      "case_expected_sha256": "022575eefc18c3392bcdea0d70ea380bc264d98a650dfaf6e00c8bb043c83a4d",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVBASE_EXPR_NEGATIVE_20261116": {
+      "requirement_id": "REQ1369",
+      "typed_target": {
+        "kind": "expression_function",
+        "name": "CSVBASE"
+      },
+      "witness_axis": "negative_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "cca828c696ec3ed2911a687391b01c84d253b710be2d415c1e59fa701f3b00e1",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "-1"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B006/native-01/raw.bin",
+          "sha256": "47ad19918dec2650ce95de70bafea253919063ff411b406511d1b863f22ad25b"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B006/native-02/raw.bin",
+          "sha256": "47ad19918dec2650ce95de70bafea253919063ff411b406511d1b863f22ad25b"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVBASE_EXPR_NEGATIVE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "ac012f1b8e77620443554e73de47aad1373fd86fcc536b53028be1c8098c1e4d",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVBASE_EXPR_SIZE_20261116": {
+      "requirement_id": "REQ1369",
+      "typed_target": {
+        "kind": "expression_function",
+        "name": "CSVBASE"
+      },
+      "witness_axis": "size_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "c2bae355627c93d123dcb290da8681c264101a2ed8d2d375c184266823209c0e",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "100"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B007/native-01/raw.bin",
+          "sha256": "9b3fdcf3a46923fdf76350e25d45154c667cf8ec2814d3b6ac39547cedd5e411"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B007/native-02/raw.bin",
+          "sha256": "9b3fdcf3a46923fdf76350e25d45154c667cf8ec2814d3b6ac39547cedd5e411"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVBASE_EXPR_SIZE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "7d9f00417a0e88268e192f00873564f02fe84df5c9c3757be9d7e8dc34e1c6c4",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVBASE_EXPR_THIRD_FAULT_0_20261116": {
+      "requirement_id": "REQ1369",
+      "typed_target": {
+        "kind": "expression_function",
+        "name": "CSVBASE"
+      },
+      "witness_axis": "third_operand_fault_sp_disabled",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "d9a8e070d26b10128e05c2ec53acccb57d06c7e590337befea81df30526fb29a",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "0",
+        "1/(A-A)"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B036/native-01/raw.bin",
+          "sha256": "ac50a77d55e17bece6eb89769f0b87a4080813b6cc5007f70aca6198b2bc87b1"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B036/native-02/raw.bin",
+          "sha256": "ac50a77d55e17bece6eb89769f0b87a4080813b6cc5007f70aca6198b2bc87b1"
+        }
+      ],
+      "native_stop_line": 29,
+      "native_diagnostic": "0による除算が行なわれました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVBASE_EXPR_THIRD_FAULT_0_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12",
+        "HELPER_3 COUNT=3 ORDER=123"
+      ],
+      "case_expected_sha256": "6a7685a94ab5404dd97c88c5f0f1d8cb3766e346f64bd88b8583ee6efa553552",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVBASE_EXPR_THIRD_FAULT_1_20261116": {
+      "requirement_id": "REQ1369",
+      "typed_target": {
+        "kind": "expression_function",
+        "name": "CSVBASE"
+      },
+      "witness_axis": "third_operand_fault_sp_enabled",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "a4d7b08185df78e0d19cc9b4470dd1ff3828c6c62d4360ce5d1df18bed1bab91",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "csv/CHARA30.CSV": "a87682688b5312ae929c6b44ff093a7df2eb1edfe3ae89f81fb4a4b826bb4f60",
+        "emuera.config": "7c37efd9049278258fa7b9572e7567d0cac53d6dcc12e2a7d75720136e816a18"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "0",
+        "1/(A-A)"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B037/native-01/raw.bin",
+          "sha256": "3d6fede1a9acfd007af52da6414138873d63f6cb4ca3d4ce50c4bbe34b218349"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B037/native-02/raw.bin",
+          "sha256": "3d6fede1a9acfd007af52da6414138873d63f6cb4ca3d4ce50c4bbe34b218349"
+        }
+      ],
+      "native_stop_line": 29,
+      "native_diagnostic": "0による除算が行なわれました",
+      "native_warning_lines": [
+        "警告Lv1:CHARA30.CSV:22行目:CFLAGの0番目の要素は既に定義されています(上書きします)"
+      ],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVBASE_EXPR_THIRD_FAULT_1_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12",
+        "HELPER_3 COUNT=3 ORDER=123"
+      ],
+      "case_expected_sha256": "d29bcea2ede67a3b90e99bfc79d5b57a0b32efb5a393fc1d843461ff2b1fd5a0",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVCSTR_CMD_GUARD_OFF_20261116": {
+      "requirement_id": "REQ2179",
+      "typed_target": {
+        "kind": "method_as_command",
+        "name": "CSVCSTR"
+      },
+      "witness_axis": "sp_flag_with_configuration_off",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "0a419b1cf86d84fc9f02efc3198f8dfd588d01fed8ad9bf5c4f2fc7b4a78d88b",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "0",
+        "1"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B033/native-01/raw.bin",
+          "sha256": "1864445d484a7536783a7a5aabf55b27b93c3b91c315dd4a6b14926ddf26c54c"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B033/native-02/raw.bin",
+          "sha256": "1864445d484a7536783a7a5aabf55b27b93c3b91c315dd4a6b14926ddf26c54c"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "SPキャラ関係の機能は標準では使用できません(互換性オプション「SPキャラを使用する」をONにしてください)",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVCSTR_CMD_GUARD_OFF_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12",
+        "HELPER_3 COUNT=3 ORDER=123"
+      ],
+      "case_expected_sha256": "7fb4c7ddfadb300979222c71b07dadcc53889907cc9629372db1d190d02c7208",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVCSTR_CMD_MISSING99_20261116": {
+      "requirement_id": "REQ2179",
+      "typed_target": {
+        "kind": "method_as_command",
+        "name": "CSVCSTR"
+      },
+      "witness_axis": "missing_character_99",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "75607ee56401912988676d097863799353b961d7eb69661451f1832a0edf812f",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "99",
+        "0",
+        "0"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B035/native-01/raw.bin",
+          "sha256": "573632abf592cd923c6b249547d2a9f74e21a75ad5c1b47418dc079802d024c4"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B035/native-02/raw.bin",
+          "sha256": "573632abf592cd923c6b249547d2a9f74e21a75ad5c1b47418dc079802d024c4"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "定義していないキャラクタを参照しようとしました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVCSTR_CMD_MISSING99_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12",
+        "HELPER_3 COUNT=3 ORDER=123"
+      ],
+      "case_expected_sha256": "119e3db2b663491f074669b40a08b77317cc30cfecfb44b33d57559255d40488",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVCSTR_CMD_NEGATIVE_20261116": {
+      "requirement_id": "REQ2179",
+      "typed_target": {
+        "kind": "method_as_command",
+        "name": "CSVCSTR"
+      },
+      "witness_axis": "negative_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "70bdcff49cda20bce46e04388d7ca7b87dc7db5cf46653684e1592a9deff0af3",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "-1"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B004/native-01/raw.bin",
+          "sha256": "9854768b23fc019f3eb2df319ba7a611e53dab580503b73562f363b6995fee09"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B004/native-02/raw.bin",
+          "sha256": "9854768b23fc019f3eb2df319ba7a611e53dab580503b73562f363b6995fee09"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "CSTRの参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVCSTR_CMD_NEGATIVE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "e6e7e57a197e67f23974bf5bee04e43123b54e0f6a463f7e21dd06eb4aacbbe3",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVCSTR_CMD_SIZE_20261116": {
+      "requirement_id": "REQ2179",
+      "typed_target": {
+        "kind": "method_as_command",
+        "name": "CSVCSTR"
+      },
+      "witness_axis": "size_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "cbc81c06119f59fcc87d92d5419fa7cff73fdd30520ac95504b026d28925a529",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "100"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B005/native-01/raw.bin",
+          "sha256": "90d81fe752d0980fd8f3cd853da0d79bb628e084103496fcbcad7c6cc2597405"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B005/native-02/raw.bin",
+          "sha256": "90d81fe752d0980fd8f3cd853da0d79bb628e084103496fcbcad7c6cc2597405"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "CSTRの参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVCSTR_CMD_SIZE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "63a1798d9bfee446e4cced87557f33941b6a19144b9a9c4ee81827b45e15a601",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVCSTR_CMD_THIRD_FAULT_0_20261116": {
+      "requirement_id": "REQ2179",
+      "typed_target": {
+        "kind": "method_as_command",
+        "name": "CSVCSTR"
+      },
+      "witness_axis": "third_operand_fault_sp_disabled",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "e6125f0a96879105666764a888592c33fd9202aceeba0b38c264ba458cd10e6f",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "0",
+        "1/(A-A)"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B031/native-01/raw.bin",
+          "sha256": "62450c890ecd042e733d016a5286fc7dd86b2a454b0657bac6b28ec06285e6ed"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B031/native-02/raw.bin",
+          "sha256": "62450c890ecd042e733d016a5286fc7dd86b2a454b0657bac6b28ec06285e6ed"
+        }
+      ],
+      "native_stop_line": 29,
+      "native_diagnostic": "0による除算が行なわれました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVCSTR_CMD_THIRD_FAULT_0_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12",
+        "HELPER_3 COUNT=3 ORDER=123"
+      ],
+      "case_expected_sha256": "42f93f3a3164d5dce7a236eb358e57b61e0c21c0ca05f8397149ec3b290cd65f",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVCSTR_CMD_THIRD_FAULT_1_20261116": {
+      "requirement_id": "REQ2179",
+      "typed_target": {
+        "kind": "method_as_command",
+        "name": "CSVCSTR"
+      },
+      "witness_axis": "third_operand_fault_sp_enabled",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "c9cbb2f8aaf9aa4e04bbedd98bb8bfa7a32eae23bffdc863e3011f5823ffd36c",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "csv/CHARA30.CSV": "a87682688b5312ae929c6b44ff093a7df2eb1edfe3ae89f81fb4a4b826bb4f60",
+        "emuera.config": "7c37efd9049278258fa7b9572e7567d0cac53d6dcc12e2a7d75720136e816a18"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "0",
+        "1/(A-A)"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B032/native-01/raw.bin",
+          "sha256": "0aa625b66e00c11ee8f60450b9438b4ab3b00d8634233aa98eaa2a20575fd9db"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B032/native-02/raw.bin",
+          "sha256": "0aa625b66e00c11ee8f60450b9438b4ab3b00d8634233aa98eaa2a20575fd9db"
+        }
+      ],
+      "native_stop_line": 29,
+      "native_diagnostic": "0による除算が行なわれました",
+      "native_warning_lines": [
+        "警告Lv1:CHARA30.CSV:22行目:CFLAGの0番目の要素は既に定義されています(上書きします)"
+      ],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVCSTR_CMD_THIRD_FAULT_1_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12",
+        "HELPER_3 COUNT=3 ORDER=123"
+      ],
+      "case_expected_sha256": "3fd9435ccbd35f7da1ff85a73cc0b8c539e7237ddb7c728a924547ede77581cf",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVCSTR_EXPR_GUARD_OFF_20261116": {
+      "requirement_id": "REQ1364",
+      "typed_target": {
+        "kind": "expression_function",
+        "name": "CSVCSTR"
+      },
+      "witness_axis": "sp_flag_with_configuration_off",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "a3bd2ab6369ae860c56bc151dc2315794629355b835852f751fa455001cc4d71",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "0",
+        "1"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B028/native-01/raw.bin",
+          "sha256": "58f9c84c86a2688d0432ca43473489037316484fb47f9b2f01a025c642dbb318"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B028/native-02/raw.bin",
+          "sha256": "58f9c84c86a2688d0432ca43473489037316484fb47f9b2f01a025c642dbb318"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "SPキャラ関係の機能は標準では使用できません(互換性オプション「SPキャラを使用する」をONにしてください)",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVCSTR_EXPR_GUARD_OFF_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12",
+        "HELPER_3 COUNT=3 ORDER=123"
+      ],
+      "case_expected_sha256": "fa1302f2c6b2d0fa6d44c95cb91cedeebe577da8146bb7ee138b8fdad3b9cc45",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVCSTR_EXPR_MISSING99_20261116": {
+      "requirement_id": "REQ1364",
+      "typed_target": {
+        "kind": "expression_function",
+        "name": "CSVCSTR"
+      },
+      "witness_axis": "missing_character_99",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "bd4bf46ded6cf0fad1a359a5bbcf29fe05a2189a856ff81431c89924849393fa",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "99",
+        "0",
+        "0"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B030/native-01/raw.bin",
+          "sha256": "8d5378c84527ed638634ba5429f7b5c02f233962004c996654cdcd003e5aa22c"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B030/native-02/raw.bin",
+          "sha256": "8d5378c84527ed638634ba5429f7b5c02f233962004c996654cdcd003e5aa22c"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "定義していないキャラクタを参照しようとしました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVCSTR_EXPR_MISSING99_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12",
+        "HELPER_3 COUNT=3 ORDER=123"
+      ],
+      "case_expected_sha256": "f38697236ce64a572403fd8a51234c9274e0310f049d1adb0de70869283b39cf",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVCSTR_EXPR_NEGATIVE_20261116": {
+      "requirement_id": "REQ1364",
+      "typed_target": {
+        "kind": "expression_function",
+        "name": "CSVCSTR"
+      },
+      "witness_axis": "negative_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "a6b4c83ac198c7610af31c73db3a1bbb04f608422fc49d0527c8da8ce027805e",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "-1"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B002/native-01/raw.bin",
+          "sha256": "942e7cd1f39d82392cb33c3adefcb1a4ebac51cf2ade2080fc8f9cd46cf82195"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B002/native-02/raw.bin",
+          "sha256": "942e7cd1f39d82392cb33c3adefcb1a4ebac51cf2ade2080fc8f9cd46cf82195"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "CSTRの参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVCSTR_EXPR_NEGATIVE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "80679b5c3ba1930c7373597be6c1b616592894140702a05c6bcc923b08cb5349",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVCSTR_EXPR_SIZE_20261116": {
+      "requirement_id": "REQ1364",
+      "typed_target": {
+        "kind": "expression_function",
+        "name": "CSVCSTR"
+      },
+      "witness_axis": "size_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "17d8b91f8ff637258a404920afe8f7fad5a0b4b6f158d0bc4b9fb15280fcde88",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "100"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B003/native-01/raw.bin",
+          "sha256": "98606389e3b98968d4f9839634854eddfe0becb60cc72db73a648a20328c54ba"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B003/native-02/raw.bin",
+          "sha256": "98606389e3b98968d4f9839634854eddfe0becb60cc72db73a648a20328c54ba"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "CSTRの参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVCSTR_EXPR_SIZE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "b7a47b2700a4df6faee878c72bc807505a4ed9e5470d33a44227078b5ede9dca",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVCSTR_EXPR_THIRD_FAULT_0_20261116": {
+      "requirement_id": "REQ1364",
+      "typed_target": {
+        "kind": "expression_function",
+        "name": "CSVCSTR"
+      },
+      "witness_axis": "third_operand_fault_sp_disabled",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "e9a8b19016df63325b37c281938c2d29caf38efa2118f064990bf47ffd89aab2",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "0",
+        "1/(A-A)"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B026/native-01/raw.bin",
+          "sha256": "117454342341000b776bfd615563021b288644ddc1b9d1608c7eb52caa6cd040"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B026/native-02/raw.bin",
+          "sha256": "117454342341000b776bfd615563021b288644ddc1b9d1608c7eb52caa6cd040"
+        }
+      ],
+      "native_stop_line": 29,
+      "native_diagnostic": "0による除算が行なわれました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVCSTR_EXPR_THIRD_FAULT_0_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12",
+        "HELPER_3 COUNT=3 ORDER=123"
+      ],
+      "case_expected_sha256": "eaa9c9d532449e2a8bf929319f2f96652833d59e9e568ec46b71d2cea60bbf56",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVCSTR_EXPR_THIRD_FAULT_1_20261116": {
+      "requirement_id": "REQ1364",
+      "typed_target": {
+        "kind": "expression_function",
+        "name": "CSVCSTR"
+      },
+      "witness_axis": "third_operand_fault_sp_enabled",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "e846471cdfe95226d42a4bba53af9ae9e250af1a6a35bbbf53d38e7720a33e24",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "csv/CHARA30.CSV": "a87682688b5312ae929c6b44ff093a7df2eb1edfe3ae89f81fb4a4b826bb4f60",
+        "emuera.config": "7c37efd9049278258fa7b9572e7567d0cac53d6dcc12e2a7d75720136e816a18"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "0",
+        "1/(A-A)"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B027/native-01/raw.bin",
+          "sha256": "22542e337389d02a8f565e797bbf6f477a982c0d44c7f45f2e0567fa0e18c5da"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B027/native-02/raw.bin",
+          "sha256": "22542e337389d02a8f565e797bbf6f477a982c0d44c7f45f2e0567fa0e18c5da"
+        }
+      ],
+      "native_stop_line": 29,
+      "native_diagnostic": "0による除算が行なわれました",
+      "native_warning_lines": [
+        "警告Lv1:CHARA30.CSV:22行目:CFLAGの0番目の要素は既に定義されています(上書きします)"
+      ],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVCSTR_EXPR_THIRD_FAULT_1_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12",
+        "HELPER_3 COUNT=3 ORDER=123"
+      ],
+      "case_expected_sha256": "d341f9932e924f1a65cdc17fb25ebd3fd5d6e131b764b721363241a5d4808fdc",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVEXP_CMD_NEGATIVE_20261116": {
+      "requirement_id": "REQ2199",
+      "typed_target": {
+        "kind": "method_as_command",
+        "name": "CSVEXP"
+      },
+      "witness_axis": "negative_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "4c2e43f366848488fa1c1b50b0f126b23beb55b5e57b1d2238b22d71d9ceb9da",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "-1"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B020/native-01/raw.bin",
+          "sha256": "d1b257c9b865fb653796959850240dbb6c6dd0bdfbcf0f2146061a033e634711"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B020/native-02/raw.bin",
+          "sha256": "d1b257c9b865fb653796959850240dbb6c6dd0bdfbcf0f2146061a033e634711"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVEXP_CMD_NEGATIVE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "1ab9674e6c47fcf81bdab75d8f8a33e613d5d77797d8e180f9ce1fe32629f307",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVEXP_CMD_SIZE_20261116": {
+      "requirement_id": "REQ2199",
+      "typed_target": {
+        "kind": "method_as_command",
+        "name": "CSVEXP"
+      },
+      "witness_axis": "size_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "c11a7b5a08ddb5fdd087f9dbb52473dbbf1a0499500c42ee44b10e0a71e86597",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "100"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B021/native-01/raw.bin",
+          "sha256": "f27ad7f17a35c254ac6cd18ba5db49dd36d53277db17014432a2e2d9f1cda096"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B021/native-02/raw.bin",
+          "sha256": "f27ad7f17a35c254ac6cd18ba5db49dd36d53277db17014432a2e2d9f1cda096"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVEXP_CMD_SIZE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "47d7b4d92bcf4bbacacad7551b448865b7aed94b9f01d30be5cfa7626862d508",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVEXP_EXPR_NEGATIVE_20261116": {
+      "requirement_id": "REQ1384",
+      "typed_target": {
+        "kind": "expression_function",
+        "name": "CSVEXP"
+      },
+      "witness_axis": "negative_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "ad1ff6a41238252e66081c21eb3e5f6f53a7e5df385492edae9260073a8d8153",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "-1"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B018/native-01/raw.bin",
+          "sha256": "a0a826b4e84f618b025ec21d1de3741c2f37248912f568bb1567b948c5bc0c50"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B018/native-02/raw.bin",
+          "sha256": "a0a826b4e84f618b025ec21d1de3741c2f37248912f568bb1567b948c5bc0c50"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVEXP_EXPR_NEGATIVE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "7f5638e2eb4aa17290df2f72bd154348afb98f215d92fe148a1092fb58bf49c5",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVEXP_EXPR_SIZE_20261116": {
+      "requirement_id": "REQ1384",
+      "typed_target": {
+        "kind": "expression_function",
+        "name": "CSVEXP"
+      },
+      "witness_axis": "size_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "7e61e3013398732507deaff61e8696eb3db700ee4c2bfe5a35db52b3e564ce07",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "100"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B019/native-01/raw.bin",
+          "sha256": "f495c7603447d04685f2b9b57d642c8a23e3a538b861ddf2df0d08e03273edf7"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B019/native-02/raw.bin",
+          "sha256": "f495c7603447d04685f2b9b57d642c8a23e3a538b861ddf2df0d08e03273edf7"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVEXP_EXPR_SIZE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "5d7b5068ca193075042f7d291f11b35de8a110fc198c775d77a5238bbcaac7cd",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVMARK_CMD_NEGATIVE_20261116": {
+      "requirement_id": "REQ2194",
+      "typed_target": {
+        "kind": "method_as_command",
+        "name": "CSVMARK"
+      },
+      "witness_axis": "negative_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "a14a59957e568e13a24601d155859aa27df298bf18c25ea37ffc43611b600a7f",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "-1"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B016/native-01/raw.bin",
+          "sha256": "e55ad491220e8d4fe1ba891648bb18822dc78c5c03accfb40ed777ed813fe167"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B016/native-02/raw.bin",
+          "sha256": "e55ad491220e8d4fe1ba891648bb18822dc78c5c03accfb40ed777ed813fe167"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVMARK_CMD_NEGATIVE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "6046ca2b15453cb8830386f6e1c3cb44ec72fb3f7bda5603bd0b5367cd7b3517",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVMARK_CMD_SIZE_20261116": {
+      "requirement_id": "REQ2194",
+      "typed_target": {
+        "kind": "method_as_command",
+        "name": "CSVMARK"
+      },
+      "witness_axis": "size_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "fb00f54a3d5ce9d3776a12538b988a61cefa2553385ce94393fe319634c9d867",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "100"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B017/native-01/raw.bin",
+          "sha256": "f2ec59db2fbcbdb3ed0f5fedeba3be334d807b737d1dbca5ab7c1001b9fbec22"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B017/native-02/raw.bin",
+          "sha256": "f2ec59db2fbcbdb3ed0f5fedeba3be334d807b737d1dbca5ab7c1001b9fbec22"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVMARK_CMD_SIZE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "46a88bc69eeae8430fd3c48fbbd025b41f4f9f8789d0561e313eadbc43a18723",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVMARK_EXPR_NEGATIVE_20261116": {
+      "requirement_id": "REQ1379",
+      "typed_target": {
+        "kind": "expression_function",
+        "name": "CSVMARK"
+      },
+      "witness_axis": "negative_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "3040a114c253809096bd5c3a990bbc1ff26d86de4c1d1a266965825392d055d1",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "-1"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B014/native-01/raw.bin",
+          "sha256": "c4de14039ecb2e74437a44e1b4915e3132356b6d45a29bdf8d547052b6e994d1"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B014/native-02/raw.bin",
+          "sha256": "c4de14039ecb2e74437a44e1b4915e3132356b6d45a29bdf8d547052b6e994d1"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVMARK_EXPR_NEGATIVE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "bed186b5fc50e7879ac11c3299a1a4891bea08d057abe68d4f5b1f27e63efe99",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVMARK_EXPR_SIZE_20261116": {
+      "requirement_id": "REQ1379",
+      "typed_target": {
+        "kind": "expression_function",
+        "name": "CSVMARK"
+      },
+      "witness_axis": "size_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "8f4e3d1321eadc53b7b06a7653bb4d52c045bd52f36d5434d8dd734463d31791",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "100"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B015/native-01/raw.bin",
+          "sha256": "0500f32297c700b2b8f667c0836ae298b6d8d87ca52e32f072921674045d42d6"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B015/native-02/raw.bin",
+          "sha256": "0500f32297c700b2b8f667c0836ae298b6d8d87ca52e32f072921674045d42d6"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVMARK_EXPR_SIZE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "76aea0b91d1ce11cf3977309332353fbf7f162bf4e9788f9b9bd6034133d9bee",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVRELATION_CMD_NEGATIVE_20261116": {
+      "requirement_id": "REQ2204",
+      "typed_target": {
+        "kind": "method_as_command",
+        "name": "CSVRELATION"
+      },
+      "witness_axis": "negative_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "4a2b838ff522256bbb5ce7d82b8c9acd35ac4a1c5abab1446efc60830dc7aef5",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "-1"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B024/native-01/raw.bin",
+          "sha256": "556d6d14031395a4f37e95e0328ca3843cf1207a9ceadc01328a67d6781bbd41"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B024/native-02/raw.bin",
+          "sha256": "556d6d14031395a4f37e95e0328ca3843cf1207a9ceadc01328a67d6781bbd41"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVRELATION_CMD_NEGATIVE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "f4e08a7243f52583f16919ca0f754b0c7ad7b740c02facb27bdcfa5fb8b3fda6",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVRELATION_CMD_SIZE_20261116": {
+      "requirement_id": "REQ2204",
+      "typed_target": {
+        "kind": "method_as_command",
+        "name": "CSVRELATION"
+      },
+      "witness_axis": "size_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "49cf111c8aabdf099c2b2047ba818355abd6fa4caf4ce29b1fdbae2a6ef75024",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "100"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B025/native-01/raw.bin",
+          "sha256": "54a5e84479c351621db04d69a48c8ff2bc7570904f6126c1f37ae447f3b78c41"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B025/native-02/raw.bin",
+          "sha256": "54a5e84479c351621db04d69a48c8ff2bc7570904f6126c1f37ae447f3b78c41"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVRELATION_CMD_SIZE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "edead8a18de0cff75dcb7fe1ea4950d1e2f0f2dc1d04f71d8a407a1888f602d7",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVRELATION_EXPR_NEGATIVE_20261116": {
+      "requirement_id": "REQ1389",
+      "typed_target": {
+        "kind": "expression_function",
+        "name": "CSVRELATION"
+      },
+      "witness_axis": "negative_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "d71e9b0940bbf1f41e6b7782d79fb3b3ee3ad0b584711d2948d7578d4af9a879",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "-1"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B022/native-01/raw.bin",
+          "sha256": "8651783269bba98371bf1d7ca90ca158fee80a24c541cecefb1ad939be3e33f9"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B022/native-02/raw.bin",
+          "sha256": "8651783269bba98371bf1d7ca90ca158fee80a24c541cecefb1ad939be3e33f9"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVRELATION_EXPR_NEGATIVE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "a9f36a63f4787e0fd92ce1415712b8706f0d5d0fc4ce9951c07594d36f0c3bb6",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    },
+    "CSVNUM_RECORDED_CSVRELATION_EXPR_SIZE_20261116": {
+      "requirement_id": "REQ1389",
+      "typed_target": {
+        "kind": "expression_function",
+        "name": "CSVRELATION"
+      },
+      "witness_axis": "size_csv_index",
+      "fixture_inputs": {
+        "ERB/MAIN.ERB": "d98d7de01561bc3c82522ecf0d4608aeea072eee0872e3b215b2216fc5a20ba9",
+        "csv/CHARA10.CSV": "c4699a6a0e30cd621cf9b0adcb0ff3fb3a312b35fddd90611d9ed418a4093d5f",
+        "emuera.config": "b2a753dee3820126d56cd380e5b696e145811f721dc80e9147b3a8670cfdd4f4"
+      },
+      "operand_helper_expressions": [
+        "10",
+        "100"
+      ],
+      "native_outputs": [
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B023/native-01/raw.bin",
+          "sha256": "f05afa782bb7a26ffccabde2f27bb9ff7bb01de37167dd3b56ac24219f07320d"
+        },
+        {
+          "path": "evidence/csv-numeric-45-20261117/assets/B023/native-02/raw.bin",
+          "sha256": "f05afa782bb7a26ffccabde2f27bb9ff7bb01de37167dd3b56ac24219f07320d"
+        }
+      ],
+      "native_stop_line": 8,
+      "native_diagnostic": "参照可能範囲外を参照しました",
+      "native_warning_lines": [],
+      "observed_markers": [
+        "SETUP_EXPECT_NO10_AND_NUMERIC_INDICES_ONLY",
+        "BEFORE_CSVRELATION_EXPR_SIZE_0",
+        "HELPER_1 COUNT=1 ORDER=1",
+        "HELPER_2 COUNT=2 ORDER=12"
+      ],
+      "case_expected_sha256": "24e2b2982affdecfa87b8dfed44ebe1a95869a36288a1e35d20ead87e5784f7d",
+      "formal_results": {
+        "Windows": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        },
+        "Linux": {
+          "test_csvnum_native_contract.CsvnumNativeContractTests.test_all_cases_match_saved_native_contract": {
+            "outcome": "PASS"
+          }
+        }
+      }
+    }
+  }
+}

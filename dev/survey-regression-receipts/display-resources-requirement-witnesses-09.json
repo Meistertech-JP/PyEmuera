@@ -1,0 +1,755 @@
+{
+  "survey_sha256": "61edf167686950760c7da8695df05d0495950170a55b0f8d0daecc6b902ba86e",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "cases": {
+    "CLIENTDIM247_SENTINELS_20261114": {
+      "requirement_axes": [
+        "REQ1944",
+        "REQ1949"
+      ],
+      "observed_scope": "controlled pixel adapter; exact Emuera history",
+      "host_pixels": [
+        760,
+        461
+      ],
+      "native_lines": [
+        "Now Loading...",
+        "BEFORE_DIMENSIONS RESULT=200002 RESULTS=[\"PRESERVE_SENTINEL\"]",
+        "WIDTH=760",
+        "WIDTH_SENTINELS RESULT=200002 RESULTS=[\"PRESERVE_SENTINEL\"]",
+        "HEIGHT=461",
+        "HEIGHT_SENTINELS RESULT=200002 RESULTS=[\"PRESERVE_SENTINEL\"]",
+        "DONE_DIMENSIONS_SENTINELS"
+      ],
+      "joined_gui_wraps": 0,
+      "inputs": [
+        {
+          "path": "evidence/gui-buffer-originals-20261113-14/clientdim247-sentinels-20261114/fixture/ERB/SEARCHBOUND01.ERB",
+          "sha256": "77ee8a7f05b33e3cc0a80a3781e874776b0638b0add0275b660e968163f9b5e2",
+          "role": "original_fixture",
+          "source": "verified_archived_case",
+          "archive_member": "command-coverage-20261111/evidence/client-dimensions-result-sentinels-20261114/native-01/ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/gui-buffer-originals-20261113-14/clientdim247-sentinels-20261114/fixture/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "original_configuration",
+          "source": "verified_archived_case",
+          "archive_member": "command-coverage-20261111/evidence/client-dimensions-result-sentinels-20261114/native-01/emuera.config"
+        }
+      ],
+      "native_ref": {
+        "path": "evidence/gui-buffer-originals-20261113-14/clientdim247-sentinels-20261114/native.log",
+        "sha256": "417fd9232ac869ca990e8e7696b48e8d90e39043a400fd4f05524e31f73e6414",
+        "role": "native_history_from_two_identical_runs",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/client-dimensions-result-sentinels-20261114/native-01/emuera.log"
+      },
+      "historical_streams": [
+        {
+          "path": "evidence/gui-buffer-originals-20261113-14/clientdim247-sentinels-20261114/public.log",
+          "sha256": "7a0e1dce87dca76da48447aa12a1a7e1fca8a0c17f776004c708cee7119b3810",
+          "role": "historical_pyemuera_history",
+          "source": "verified_archived_case",
+          "archive_member": "command-coverage-20261111/evidence/client-dimensions-result-sentinels-20261114/public-01/.pyemuera/logs/emuera.log"
+        },
+        {
+          "path": "evidence/gui-buffer-originals-20261113-14/clientdim247-sentinels-20261114/public-visible-conhost.log",
+          "sha256": "d1292fa695b02e86a9fb3ac383adb79e92614ae2c776264921bf8ee6b42d0499",
+          "role": "historical_pyemuera_visible_classic_conhost_history",
+          "source": "verified_archived_case",
+          "archive_member": "command-coverage-20261111/evidence/client-dimensions-result-sentinels-20261114/diagnostic-01/public-01/.pyemuera/logs/emuera.log"
+        }
+      ],
+      "historical_cli": {
+        "historical_pyemuera_history": [
+          "Now Loading...",
+          "BEFORE_DIMENSIONS RESULT=200002 RESULTS=[\"PRESERVE_SENTINEL\"]",
+          "WIDTH=0",
+          "WIDTH_SENTINELS RESULT=200002 RESULTS=[\"PRESERVE_SENTINEL\"]",
+          "HEIGHT=0",
+          "HEIGHT_SENTINELS RESULT=200002 RESULTS=[\"PRESERVE_SENTINEL\"]",
+          "DONE_DIMENSIONS_SENTINELS"
+        ],
+        "historical_pyemuera_visible_classic_conhost_history": [
+          "Now Loading...",
+          "BEFORE_DIMENSIONS RESULT=200002 RESULTS=[\"PRESERVE_SENTINEL\"]",
+          "WIDTH=640",
+          "WIDTH_SENTINELS RESULT=200002 RESULTS=[\"PRESERVE_SENTINEL\"]",
+          "HEIGHT=450",
+          "HEIGHT_SENTINELS RESULT=200002 RESULTS=[\"PRESERVE_SENTINEL\"]",
+          "DONE_DIMENSIONS_SENTINELS"
+        ]
+      },
+      "candidate_history_sha256": "417fd9232ac869ca990e8e7696b48e8d90e39043a400fd4f05524e31f73e6414"
+    },
+    "REDRAW_BITFLAGS_20261113": {
+      "requirement_axes": [
+        "REQ0774",
+        "REQ1504",
+        "REQ2314"
+      ],
+      "observed_scope": "candidate CLI",
+      "host_pixels": null,
+      "native_lines": [
+        "Now Loading...",
+        "METHOD_NEGATIVE_ONE INT=1 STR=[SENTINEL]",
+        "EXPR_NEGATIVE_ONE VALUE=1 R=1 STR=[SENTINEL]",
+        "METHOD_TWO INT=0 STR=[SENTINEL]",
+        "EXPR_TWO VALUE=0 R=0 STR=[SENTINEL]",
+        "METHOD_HELPER_TWO INT=0 STR=[SENTINEL]",
+        "EXPR_HELPER_TWO VALUE=0 R=0 STR=[SENTINEL]",
+        "HELPER_CALLS=1",
+        "REDRAW_BITS_DONE"
+      ],
+      "joined_gui_wraps": 0,
+      "inputs": [
+        {
+          "path": "evidence/remaining-cli-comparison-originals-20261113-17/REDRAW_BITFLAGS_20261113/fixture/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "original_config_files",
+          "source": "verified_archived_case",
+          "preservation": "frozen_7z",
+          "preserved_member": "command-coverage-20261111/evidence/redraw-bitflags-20261113/attempt-05/native-01/emuera.config"
+        },
+        {
+          "path": "evidence/remaining-cli-comparison-originals-20261113-17/REDRAW_BITFLAGS_20261113/fixture/ERB/SEARCHBOUND01.ERB",
+          "sha256": "154b9d6b1ed4ee3106cb25a0de82b3bf318c891317b2d7aca40142197b50d6f1",
+          "role": "original_fixtures",
+          "source": "verified_archived_case",
+          "preservation": "frozen_7z",
+          "preserved_member": "command-coverage-20261111/evidence/redraw-bitflags-20261113/attempt-05/native-01/ERB/SEARCHBOUND01.ERB"
+        }
+      ],
+      "native_ref": {
+        "path": "evidence/remaining-cli-comparison-originals-20261113-17/REDRAW_BITFLAGS_20261113/native.log",
+        "sha256": "a8ce0d175adce6fdfc4e31e06a5109f8085adb7a032161e1b3c1590df6d5451f",
+        "role": "native_history_from_two_identical_runs",
+        "source": "verified_archived_case",
+        "preservation": "frozen_7z",
+        "preserved_member": "command-coverage-20261111/evidence/redraw-bitflags-20261113/attempt-05/native-01/emuera.log"
+      },
+      "historical_streams": [
+        {
+          "path": "evidence/remaining-cli-comparison-originals-20261113-17/REDRAW_BITFLAGS_20261113/public.log",
+          "sha256": "4b5b50e116b044faeec46dead0a29b35614cf51b695fed32d51a2d447c4ae970",
+          "role": "historical_pyemuera_log",
+          "source": "verified_archived_case",
+          "preservation": "frozen_7z",
+          "preserved_member": "command-coverage-20261111/evidence/redraw-bitflags-20261113/attempt-05/public-01/.pyemuera/logs/emuera.log"
+        },
+        {
+          "path": "evidence/remaining-cli-comparison-originals-20261113-17/REDRAW_BITFLAGS_20261113/public.stderr.bin",
+          "sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee",
+          "role": "historical_pyemuera_stderr",
+          "source": "verified_archived_case",
+          "preservation": "frozen_7z",
+          "preserved_member": "command-coverage-20261111/evidence/redraw-bitflags-20261113/attempt-05/public-01/runner.stderr.bin"
+        },
+        {
+          "path": "evidence/remaining-cli-comparison-originals-20261113-17/REDRAW_BITFLAGS_20261113/public.stdout.bin",
+          "sha256": "303dab2e04df10e8b6e41aa737c0973fca16fe6d406181f98b6f6fe1eaa3178c",
+          "role": "historical_pyemuera_stdout",
+          "source": "verified_archived_case",
+          "preservation": "frozen_7z",
+          "preserved_member": "command-coverage-20261111/evidence/redraw-bitflags-20261113/attempt-05/public-01/runner.stdout.bin"
+        }
+      ],
+      "historical_cli": {
+        "historical_pyemuera_log": [
+          "Now Loading...",
+          "METHOD_NEGATIVE_ONE INT=-1 STR=[SENTINEL]",
+          "EXPR_NEGATIVE_ONE VALUE=-1 R=-1 STR=[SENTINEL]",
+          "METHOD_TWO INT=2 STR=[SENTINEL]",
+          "EXPR_TWO VALUE=2 R=2 STR=[SENTINEL]",
+          "METHOD_HELPER_TWO INT=2 STR=[SENTINEL]",
+          "EXPR_HELPER_TWO VALUE=2 R=2 STR=[SENTINEL]",
+          "HELPER_CALLS=1",
+          "REDRAW_BITS_DONE"
+        ],
+        "historical_pyemuera_stderr": [
+          "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.",
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ],
+        "historical_pyemuera_stdout": [
+          "Now Loading...",
+          "METHOD_NEGATIVE_ONE INT=-1 STR=[SENTINEL]",
+          "EXPR_NEGATIVE_ONE VALUE=-1 R=-1 STR=[SENTINEL]",
+          "METHOD_TWO INT=2 STR=[SENTINEL]",
+          "EXPR_TWO VALUE=2 R=2 STR=[SENTINEL]",
+          "METHOD_HELPER_TWO INT=2 STR=[SENTINEL]",
+          "EXPR_HELPER_TWO VALUE=2 R=2 STR=[SENTINEL]",
+          "HELPER_CALLS=1",
+          "REDRAW_BITS_DONE",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+        ]
+      },
+      "candidate_history_sha256": "a8ce0d175adce6fdfc4e31e06a5109f8085adb7a032161e1b3c1590df6d5451f"
+    },
+    "SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113": {
+      "requirement_axes": [
+        "REQ1909"
+      ],
+      "observed_scope": "candidate CLI",
+      "host_pixels": null,
+      "native_lines": [
+        "Now Loading...",
+        "BEGIN_SPRITECREATED_EXISTING_229",
+        "EXISTS229=1",
+        "STATE229 RESULT=701 RESULTS=[sentinel229]",
+        "DONE_SPRITECREATED_EXISTING_229"
+      ],
+      "joined_gui_wraps": 0,
+      "inputs": [
+        {
+          "path": "evidence/remaining-cli-comparison-originals-20261113-17/SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113/fixture/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "original_config_files",
+          "source": "verified_archived_case",
+          "preservation": "frozen_7z",
+          "preserved_member": "command-coverage-20261111/evidence/spritecreated-existing-20261113/native-01/emuera.config"
+        },
+        {
+          "path": "evidence/remaining-cli-comparison-originals-20261113-17/SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113/fixture/ERB/SEARCHBOUND01.ERB",
+          "sha256": "0acfd59cbed17878d3e02900069b2fba11f64ca4514ba956cfa14c279f27f6b3",
+          "role": "original_fixtures",
+          "source": "verified_archived_case",
+          "preservation": "frozen_7z",
+          "preserved_member": "command-coverage-20261111/evidence/spritecreated-existing-20261113/native-01/ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/remaining-cli-comparison-originals-20261113-17/SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113/fixture/resources/PIX221.BMP",
+          "sha256": "38ed6e6bf1c90a869cffed28a65fcf7b14c8eb6f0ae95762219f073e05ca5210",
+          "role": "original_data_files",
+          "source": "verified_archived_case",
+          "preservation": "frozen_7z",
+          "preserved_member": "command-coverage-20261111/evidence/spritecreated-existing-20261113/native-01/resources/PIX221.BMP"
+        },
+        {
+          "path": "evidence/remaining-cli-comparison-originals-20261113-17/SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113/fixture/resources/SPRITE229.csv",
+          "sha256": "c45d4c56da40c85ac5306df93be15a0dbf87eb31251f4f15444bca1c7866f2c7",
+          "role": "original_data_files",
+          "source": "verified_archived_case",
+          "preservation": "frozen_7z",
+          "preserved_member": "command-coverage-20261111/evidence/spritecreated-existing-20261113/native-01/resources/SPRITE229.csv"
+        }
+      ],
+      "native_ref": {
+        "path": "evidence/remaining-cli-comparison-originals-20261113-17/SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113/native.log",
+        "sha256": "73aae6cee78826e50d06bb8b81c56e7830dbdc49038e005af4babc4a646db9e9",
+        "role": "native_history_from_two_identical_runs",
+        "source": "verified_archived_case",
+        "preservation": "frozen_7z",
+        "preserved_member": "command-coverage-20261111/evidence/spritecreated-existing-20261113/native-01/emuera.log"
+      },
+      "historical_streams": [
+        {
+          "path": "evidence/remaining-cli-comparison-originals-20261113-17/SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113/public.stdout.bin",
+          "sha256": "663f9d029bf796ddc7726dde9fac987de6e051ec2b38899a0f34c316e8e24ef7",
+          "role": "historical_pyemuera_stdout",
+          "source": "verified_archived_case",
+          "preservation": "frozen_7z",
+          "preserved_member": "command-coverage-20261111/evidence/spritecreated-existing-20261113/py/verified.stdout.bin"
+        },
+        {
+          "path": "evidence/remaining-cli-comparison-originals-20261113-17/SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113/public.stderr.bin",
+          "sha256": "50faf64edd1abbfab25b229e35ae0472207a9ccbed21b5f115a92c5543e07482",
+          "role": "historical_pyemuera_stderr",
+          "source": "verified_archived_case",
+          "preservation": "frozen_7z",
+          "preserved_member": "command-coverage-20261111/evidence/spritecreated-existing-20261113/py/verified.stderr.bin"
+        }
+      ],
+      "historical_cli": {
+        "historical_pyemuera_stdout": [
+          "Now Loading...",
+          "BEGIN_SPRITECREATED_EXISTING_229"
+        ],
+        "historical_pyemuera_stderr": [
+          "resources\\SPRITE229.csv:1: E_UNSUPPORTED: SPRITECREATED with active resource declarations requires an image resource backend",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:5"
+        ]
+      },
+      "candidate_history_sha256": "73aae6cee78826e50d06bb8b81c56e7830dbdc49038e005af4babc4a646db9e9"
+    },
+    "SETFONT250_expression": {
+      "requirement_axes": [
+        "REQ0704"
+      ],
+      "observed_scope": "candidate CLI",
+      "host_pixels": null,
+      "native_lines": [
+        "Now Loading...",
+        "BEGIN250_expression",
+        "C250 expression I=0 V=[1122867] R0=725000 R1=825000 S=[ZZ250_SENT_ex",
+        "pression_0]",
+        "C250 expression I=1 V=[263430] R0=725001 R1=825001 S=[ZZ250_SENT_exp",
+        "ression_1]",
+        "C250 expression I=2 V=[460809] R0=725002 R1=825002 S=[ZZ250_SENT_exp",
+        "ression_2]",
+        "C250 expression I=3 V=[4] R0=725003 R1=825003 S=[ZZ250_SENT_expressi",
+        "on_3]",
+        "C250 expression I=4 V=[8] R0=725004 R1=825004 S=[ZZ250_SENT_expressi",
+        "on_4]",
+        "C250 expression I=5 V=[0] R0=725005 R1=825005 S=[ZZ250_SENT_expressi",
+        "on_5]",
+        "C250 expression I=6 V=[Courier New] R0=725006 R1=825006 S=[ZZ250_SEN",
+        "T_expression_6]",
+        "C250 expression I=7 V=[Arial] R0=725007 R1=825007 S=[ZZ250_SENT_expr",
+        "ession_7]",
+        "C250 expression I=8 V=[Courier New] R0=725008 R1=825008 S=[ZZ250_SEN",
+        "T_expression_8]",
+        "C250 expression I=9 V=[CENTER] R0=725009 R1=825009 S=[ZZ250_SENT_exp",
+        "ression_9]",
+        "DONE250_expression"
+      ],
+      "joined_gui_wraps": 10,
+      "inputs": [
+        {
+          "path": "evidence/input-font-shape-originals-20261113-15/SETFONT250_expression/fixture/ERB/SEARCHBOUND01.ERB",
+          "sha256": "26e23da17f6021b4973f65950d8fe09f34b9656a1fd654757c6819e52bb83c73",
+          "role": "original_fixture",
+          "source": "verified_archived_case",
+          "archive_member": "command-coverage-20261111/evidence/getter-missing-branches-20261113-250/runs/expression/native-01/ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/input-font-shape-originals-20261113-15/SETFONT250_expression/fixture/emuera.config",
+          "sha256": "eac0acc37b8c717bc1bb7d4592e2cfa3a0615f864ddfccaad5306fbea41d5d20",
+          "role": "original_configuration",
+          "source": "verified_archived_case",
+          "archive_member": "command-coverage-20261111/evidence/getter-missing-branches-20261113-250/runs/expression/native-01/emuera.config"
+        }
+      ],
+      "native_ref": {
+        "path": "evidence/input-font-shape-originals-20261113-15/SETFONT250_expression/native.log",
+        "sha256": "12bde5c48e830aff16a7fbb805ec2cc103c876f56877640088bda21abb5354bc",
+        "role": "native_history_from_two_identical_runs",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/getter-missing-branches-20261113-250/runs/expression/native-01/emuera.log"
+      },
+      "historical_streams": [
+        {
+          "path": "evidence/input-font-shape-originals-20261113-15/SETFONT250_expression/public.stdout.bin",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "role": "historical_pyemuera_stdout",
+          "source": "verified_archived_case",
+          "archive_member": "command-coverage-20261111/evidence/getter-missing-branches-20261113-250/runs/expression/public-01/verified.stdout.bin"
+        },
+        {
+          "path": "evidence/input-font-shape-originals-20261113-15/SETFONT250_expression/public.stderr.bin",
+          "sha256": "aaf3784ed4080c0c30d20eabfd3c4bca2a8da6eca988e047c829c0eb91395d37",
+          "role": "historical_pyemuera_stderr",
+          "source": "verified_archived_case",
+          "archive_member": "command-coverage-20261111/evidence/getter-missing-branches-20261113-250/runs/expression/public-01/verified.stderr.bin"
+        }
+      ],
+      "historical_cli": {
+        "historical_pyemuera_stdout": [
+          "Now Loading..."
+        ],
+        "historical_pyemuera_stderr": [
+          "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.",
+          "ERB/SEARCHBOUND01.ERB:69: E_ARGUMENT: SETFONT命令:引数が足りません",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:69"
+        ]
+      },
+      "candidate_history_sha256": "02018eeaa162ea480abce3b7d7fd4cf7a1841e1942d1a13d96ab3568dded6b11"
+    },
+    "SETFONT250_method": {
+      "requirement_axes": [
+        "REQ0704"
+      ],
+      "observed_scope": "candidate CLI",
+      "host_pixels": null,
+      "native_lines": [
+        "Now Loading...",
+        "BEGIN250_method",
+        "C250 method I=0 V=[1122867] R0=1122867 R1=825000 S=[ZZ250_SENT_metho",
+        "d_0]",
+        "C250 method I=1 V=[263430] R0=263430 R1=825001 S=[ZZ250_SENT_method_",
+        "1]",
+        "C250 method I=2 V=[460809] R0=460809 R1=825002 S=[ZZ250_SENT_method_",
+        "2]",
+        "C250 method I=3 V=[4] R0=4 R1=825003 S=[ZZ250_SENT_method_3]",
+        "C250 method I=4 V=[8] R0=8 R1=825004 S=[ZZ250_SENT_method_4]",
+        "C250 method I=5 V=[0] R0=0 R1=825005 S=[ZZ250_SENT_method_5]",
+        "C250 method I=6 V=[Courier New] R0=725006 R1=825006 S=[Courier New]",
+        "C250 method I=7 V=[Arial] R0=725007 R1=825007 S=[Arial]",
+        "C250 method I=8 V=[Courier New] R0=725008 R1=825008 S=[Courier New]",
+        "C250 method I=9 V=[CENTER] R0=725009 R1=825009 S=[CENTER]",
+        "C250 method I=10 V=[1] R0=1 R1=825010 S=[ZZ250_SENT_method_10]",
+        "C250 method I=11 V=[0] R0=0 R1=825011 S=[ZZ250_SENT_method_11]",
+        "C250 method I=12 V=[25] R0=25 R1=825012 S=[ZZ250_SENT_method_12]",
+        "C250 method I=13 V=[11259375] R0=11259375 R1=825013 S=[ZZ250_SENT_me",
+        "thod_13]",
+        "C250 method I=14 V=[4478310] R0=4478310 R1=825014 S=[ZZ250_SENT_meth",
+        "od_14]",
+        "C250 method I=15 V=[0] R0=0 R1=825015 S=[ZZ250_SENT_method_15]",
+        "C250 method I=16 V=[1] R0=1 R1=825016 S=[ZZ250_SENT_method_16]",
+        "DONE250_method"
+      ],
+      "joined_gui_wraps": 5,
+      "inputs": [
+        {
+          "path": "evidence/input-font-shape-originals-20261113-15/SETFONT250_method/fixture/ERB/SEARCHBOUND01.ERB",
+          "sha256": "621b906fdf2904856003b634f1f76d83f0ed5d20bcbfe08716edb95e25cd46a3",
+          "role": "original_fixture",
+          "source": "verified_archived_case",
+          "archive_member": "command-coverage-20261111/evidence/getter-missing-branches-20261113-250/runs/method/native-01/ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/input-font-shape-originals-20261113-15/SETFONT250_method/fixture/emuera.config",
+          "sha256": "eac0acc37b8c717bc1bb7d4592e2cfa3a0615f864ddfccaad5306fbea41d5d20",
+          "role": "original_configuration",
+          "source": "verified_archived_case",
+          "archive_member": "command-coverage-20261111/evidence/getter-missing-branches-20261113-250/runs/method/native-01/emuera.config"
+        }
+      ],
+      "native_ref": {
+        "path": "evidence/input-font-shape-originals-20261113-15/SETFONT250_method/native.log",
+        "sha256": "38cb375864e9c4afdb6b0fab198592cc76211995bf012399f529811a91c63221",
+        "role": "native_history_from_two_identical_runs",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/getter-missing-branches-20261113-250/runs/method/native-01/emuera.log"
+      },
+      "historical_streams": [
+        {
+          "path": "evidence/input-font-shape-originals-20261113-15/SETFONT250_method/public.stdout.bin",
+          "sha256": "349ce4891601bef407c5852e88135a16b75a3d1fd5afbd41173c8bf7ed956265",
+          "role": "historical_pyemuera_stdout",
+          "source": "verified_archived_case",
+          "archive_member": "command-coverage-20261111/evidence/getter-missing-branches-20261113-250/runs/method/public-01/verified.stdout.bin"
+        },
+        {
+          "path": "evidence/input-font-shape-originals-20261113-15/SETFONT250_method/public.stderr.bin",
+          "sha256": "b046189fbf87300274d71f77e80d3f7785698d073498453d923502e5236c29a4",
+          "role": "historical_pyemuera_stderr",
+          "source": "verified_archived_case",
+          "archive_member": "command-coverage-20261111/evidence/getter-missing-branches-20261113-250/runs/method/public-01/verified.stderr.bin"
+        }
+      ],
+      "historical_cli": {
+        "historical_pyemuera_stdout": [
+          "Now Loading..."
+        ],
+        "historical_pyemuera_stderr": [
+          "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.",
+          "ERB/SEARCHBOUND01.ERB:77: E_ARGUMENT: SETFONT命令:引数が足りません",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:77"
+        ]
+      },
+      "candidate_history_sha256": "84f3da574e99654fb41a9fc7f8d8fe6a11f9c380d8247002028f99e0b1470f6a"
+    },
+    "SETFONT_NONINSTALLED_FONT_FALLBACK_20261115": {
+      "requirement_axes": [
+        "REQ0704"
+      ],
+      "observed_scope": "candidate CLI",
+      "host_pixels": null,
+      "native_lines": [
+        "Now Loading...",
+        "BEFORE",
+        "STORED=[zz_missing_font]",
+        "TEXT_RENDER_PROBE",
+        "AFTER"
+      ],
+      "joined_gui_wraps": 0,
+      "inputs": [
+        {
+          "path": "evidence/input-font-shape-originals-20261113-15/SETFONT_NONINSTALLED_FONT_FALLBACK_20261115/fixture/ERB/SEARCHBOUND01.ERB",
+          "sha256": "1532c1819220fba07751d558c0905c43802a8355b9a6095eaf5e114697e91a8a",
+          "role": "original_fixture",
+          "source": "verified_archived_case",
+          "archive_member": "command-coverage-20261111/evidence/setfont-noninstalled-20261115/native-01/ERB/SEARCHBOUND01.ERB"
+        },
+        {
+          "path": "evidence/input-font-shape-originals-20261113-15/SETFONT_NONINSTALLED_FONT_FALLBACK_20261115/fixture/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "original_configuration",
+          "source": "verified_archived_case",
+          "archive_member": "command-coverage-20261111/evidence/setfont-noninstalled-20261115/native-01/emuera.config"
+        }
+      ],
+      "native_ref": {
+        "path": "evidence/input-font-shape-originals-20261113-15/SETFONT_NONINSTALLED_FONT_FALLBACK_20261115/native.log",
+        "sha256": "afdae2d968096e36f88336f08840344685555df57a5e6172b4cbc18e4c097eda",
+        "role": "native_history_from_two_identical_runs",
+        "source": "verified_archived_case",
+        "archive_member": "command-coverage-20261111/evidence/setfont-noninstalled-20261115/native-01/emuera.log"
+      },
+      "historical_streams": [
+        {
+          "path": "evidence/input-font-shape-originals-20261113-15/SETFONT_NONINSTALLED_FONT_FALLBACK_20261115/public.stdout.bin",
+          "sha256": "21f10eff856277eb09f3ddea246e2550ed8420431b8f651954ee755ed129c787",
+          "role": "historical_pyemuera_stdout",
+          "source": "verified_archived_case",
+          "archive_member": "command-coverage-20261111/evidence/setfont-noninstalled-20261115/py/verified.stdout.bin"
+        },
+        {
+          "path": "evidence/input-font-shape-originals-20261113-15/SETFONT_NONINSTALLED_FONT_FALLBACK_20261115/public.stderr.bin",
+          "sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee",
+          "role": "historical_pyemuera_stderr",
+          "source": "verified_archived_case",
+          "archive_member": "command-coverage-20261111/evidence/setfont-noninstalled-20261115/py/verified.stderr.bin"
+        },
+        {
+          "path": "evidence/input-font-shape-originals-20261113-15/SETFONT_NONINSTALLED_FONT_FALLBACK_20261115/public.log",
+          "sha256": "afdae2d968096e36f88336f08840344685555df57a5e6172b4cbc18e4c097eda",
+          "role": "historical_pyemuera_history",
+          "source": "verified_archived_case",
+          "archive_member": "command-coverage-20261111/evidence/setfont-noninstalled-20261115/py/.pyemuera/logs/emuera.log"
+        }
+      ],
+      "historical_cli": {
+        "historical_pyemuera_stdout": [
+          "Now Loading...",
+          "BEFORE",
+          "STORED=[zz_missing_font]",
+          "TEXT_RENDER_PROBE",
+          "AFTER",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+        ],
+        "historical_pyemuera_stderr": [
+          "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.",
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ],
+        "historical_pyemuera_history": [
+          "Now Loading...",
+          "BEFORE",
+          "STORED=[zz_missing_font]",
+          "TEXT_RENDER_PROBE",
+          "AFTER"
+        ]
+      },
+      "candidate_history_sha256": "afdae2d968096e36f88336f08840344685555df57a5e6172b4cbc18e4c097eda"
+    },
+    "FONTSTYLE_NEG1": {
+      "requirement_axes": [
+        "REQ0679"
+      ],
+      "native_lines": [
+        "Now Loading...",
+        "BASEGETCOLOR INT=12632256 STR=[SENTINEL]",
+        "BASEGETDEFCOLOR INT=12632256 STR=[SENTINEL]",
+        "BASEGETFOCUSCOLOR INT=16776960 STR=[SENTINEL]",
+        "BASEGETBGCOLOR INT=0 STR=[SENTINEL]",
+        "BASEGETDEFBGCOLOR INT=0 STR=[SENTINEL]",
+        "BASEGETSTYLE INT=0 STR=[SENTINEL]",
+        "BASEGETFONT INT=777 STR=[ＭＳ ゴシック]",
+        "BASECURRENTALIGN INT=777 STR=[LEFT]",
+        "BASECURRENTREDRAW INT=1 STR=[SENTINEL]",
+        "BASELINEISEMPTY INT=1 STR=[SENTINEL]",
+        "SETGETCOLOR INT=1122867 STR=[SENTINEL]",
+        "SETGETDEFCOLOR INT=12632256 STR=[SENTINEL]",
+        "SETGETFOCUSCOLOR INT=16776960 STR=[SENTINEL]",
+        "SETGETBGCOLOR INT=4478310 STR=[SENTINEL]",
+        "SETGETDEFBGCOLOR INT=0 STR=[SENTINEL]",
+        "SETGETSTYLE INT=15 STR=[SENTINEL]",
+        "SETGETFONT INT=777 STR=[ＭＳ ゴシック]",
+        "SETCURRENTALIGN INT=777 STR=[RIGHT]",
+        "SETCURRENTREDRAW INT=0 STR=[SENTINEL]",
+        "SETLINEISEMPTY INT=1 STR=[SENTINEL]",
+        "DONE"
+      ],
+      "inputs": [
+        {
+          "path": "evidence/priority-display-array-run-inputs-170/shared/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "path": "evidence/priority-display-array-run-inputs-170/FONTSTYLE_NEG1/ERB/SEARCHBOUND01.ERB",
+          "sha256": "d5fcec9eb757d464bcb6ae1f4e1208348b63a698a8af1a81887827b5256a4c41"
+        }
+      ],
+      "native_ref": {
+        "path": "evidence/priority-182-readback-20261120/original-outputs/O0046.log",
+        "sha256": "e2ada41bac19fe77d69a906170a40f1e668bdf8bc8c0636000b48cbcbbdcae0c"
+      },
+      "historical_streams": [
+        {
+          "path": "evidence/priority-display-array-run-inputs-170/FONTSTYLE_NEG1/stdout.bin",
+          "sha256": "0e87723ec837da839e41e308c9a8b3fb4f5395dddffa4be22494122a157b1e99"
+        },
+        {
+          "path": "evidence/priority-display-array-run-inputs-170/FONTSTYLE_NEG1/stderr.bin",
+          "sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+        }
+      ],
+      "historical_cli": [
+        [
+          "Now Loading...",
+          "BASEGETCOLOR INT=12632256 STR=[SENTINEL]",
+          "BASEGETDEFCOLOR INT=12632256 STR=[SENTINEL]",
+          "BASEGETFOCUSCOLOR INT=16776960 STR=[SENTINEL]",
+          "BASEGETBGCOLOR INT=0 STR=[SENTINEL]",
+          "BASEGETDEFBGCOLOR INT=0 STR=[SENTINEL]",
+          "BASEGETSTYLE INT=0 STR=[SENTINEL]",
+          "BASEGETFONT INT=777 STR=[ＭＳ ゴシック]",
+          "BASECURRENTALIGN INT=777 STR=[LEFT]",
+          "BASECURRENTREDRAW INT=1 STR=[SENTINEL]",
+          "BASELINEISEMPTY INT=1 STR=[SENTINEL]",
+          "                                                              SETGETCOLOR INT=1122867 STR=[SENTINEL]",
+          "                                                          SETGETDEFCOLOR INT=12632256 STR=[SENTINEL]",
+          "                                                        SETGETFOCUSCOLOR INT=16776960 STR=[SENTINEL]",
+          "                                                            SETGETBGCOLOR INT=4478310 STR=[SENTINEL]",
+          "                                                               SETGETDEFBGCOLOR INT=0 STR=[SENTINEL]",
+          "                                                                   SETGETSTYLE INT=-1 STR=[SENTINEL]",
+          "                                                              SETGETFONT INT=777 STR=[ＭＳ ゴシック]",
+          "                                                                 SETCURRENTALIGN INT=777 STR=[RIGHT]",
+          "                                                               SETCURRENTREDRAW INT=0 STR=[SENTINEL]",
+          "                                                                 SETLINEISEMPTY INT=1 STR=[SENTINEL]",
+          "DONE",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+        ],
+        [
+          "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.",
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ]
+      ],
+      "candidate_history_sha256": "e2ada41bac19fe77d69a906170a40f1e668bdf8bc8c0636000b48cbcbbdcae0c"
+    },
+    "FONTSTYLE_16": {
+      "requirement_axes": [
+        "REQ0679"
+      ],
+      "native_lines": [
+        "Now Loading...",
+        "BASEGETCOLOR INT=12632256 STR=[SENTINEL]",
+        "BASEGETDEFCOLOR INT=12632256 STR=[SENTINEL]",
+        "BASEGETFOCUSCOLOR INT=16776960 STR=[SENTINEL]",
+        "BASEGETBGCOLOR INT=0 STR=[SENTINEL]",
+        "BASEGETDEFBGCOLOR INT=0 STR=[SENTINEL]",
+        "BASEGETSTYLE INT=0 STR=[SENTINEL]",
+        "BASEGETFONT INT=777 STR=[ＭＳ ゴシック]",
+        "BASECURRENTALIGN INT=777 STR=[LEFT]",
+        "BASECURRENTREDRAW INT=1 STR=[SENTINEL]",
+        "BASELINEISEMPTY INT=1 STR=[SENTINEL]",
+        "SETGETCOLOR INT=1122867 STR=[SENTINEL]",
+        "SETGETDEFCOLOR INT=12632256 STR=[SENTINEL]",
+        "SETGETFOCUSCOLOR INT=16776960 STR=[SENTINEL]",
+        "SETGETBGCOLOR INT=4478310 STR=[SENTINEL]",
+        "SETGETDEFBGCOLOR INT=0 STR=[SENTINEL]",
+        "SETGETSTYLE INT=0 STR=[SENTINEL]",
+        "SETGETFONT INT=777 STR=[ＭＳ ゴシック]",
+        "SETCURRENTALIGN INT=777 STR=[RIGHT]",
+        "SETCURRENTREDRAW INT=0 STR=[SENTINEL]",
+        "SETLINEISEMPTY INT=1 STR=[SENTINEL]",
+        "DONE"
+      ],
+      "inputs": [
+        {
+          "path": "evidence/priority-display-array-run-inputs-170/shared/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        },
+        {
+          "path": "evidence/priority-display-array-run-inputs-170/FONTSTYLE_16/ERB/SEARCHBOUND01.ERB",
+          "sha256": "74fd1825c9aa05c0b6227f27561d58ebf9657743300ba68121ca574c86079c08"
+        }
+      ],
+      "native_ref": {
+        "path": "evidence/priority-182-readback-20261120/original-outputs/O0044.log",
+        "sha256": "af55636a268be4262737dbe1aa48aaeda04efb9313d33d35ba8821e5076ba8dc"
+      },
+      "historical_streams": [
+        {
+          "path": "evidence/priority-display-array-run-inputs-170/FONTSTYLE_16/stdout.bin",
+          "sha256": "38fd5ab36afb4e6686790ebcd21322916a7dbe625103dd0a4f5e65a2ff08abb1"
+        },
+        {
+          "path": "evidence/priority-display-array-run-inputs-170/FONTSTYLE_16/stderr.bin",
+          "sha256": "6364bc30d3a39c423d8f13d2eee49b594877a7d32d01d38a227983bb3df6c8ee"
+        }
+      ],
+      "historical_cli": [
+        [
+          "Now Loading...",
+          "BASEGETCOLOR INT=12632256 STR=[SENTINEL]",
+          "BASEGETDEFCOLOR INT=12632256 STR=[SENTINEL]",
+          "BASEGETFOCUSCOLOR INT=16776960 STR=[SENTINEL]",
+          "BASEGETBGCOLOR INT=0 STR=[SENTINEL]",
+          "BASEGETDEFBGCOLOR INT=0 STR=[SENTINEL]",
+          "BASEGETSTYLE INT=0 STR=[SENTINEL]",
+          "BASEGETFONT INT=777 STR=[ＭＳ ゴシック]",
+          "BASECURRENTALIGN INT=777 STR=[LEFT]",
+          "BASECURRENTREDRAW INT=1 STR=[SENTINEL]",
+          "BASELINEISEMPTY INT=1 STR=[SENTINEL]",
+          "                                                              SETGETCOLOR INT=1122867 STR=[SENTINEL]",
+          "                                                          SETGETDEFCOLOR INT=12632256 STR=[SENTINEL]",
+          "                                                        SETGETFOCUSCOLOR INT=16776960 STR=[SENTINEL]",
+          "                                                            SETGETBGCOLOR INT=4478310 STR=[SENTINEL]",
+          "                                                               SETGETDEFBGCOLOR INT=0 STR=[SENTINEL]",
+          "                                                                   SETGETSTYLE INT=16 STR=[SENTINEL]",
+          "                                                              SETGETFONT INT=777 STR=[ＭＳ ゴシック]",
+          "                                                                 SETCURRENTALIGN INT=777 STR=[RIGHT]",
+          "                                                               SETCURRENTREDRAW INT=0 STR=[SENTINEL]",
+          "                                                                 SETLINEISEMPTY INT=1 STR=[SENTINEL]",
+          "DONE",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+        ],
+        [
+          "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.",
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing."
+        ]
+      ],
+      "candidate_history_sha256": "af55636a268be4262737dbe1aa48aaeda04efb9313d33d35ba8821e5076ba8dc"
+    },
+    "FONTSTYLE_OMITTED_CURRENT_20261115": {
+      "requirement_axes": [
+        "REQ0677"
+      ],
+      "native_lines": [
+        "Now Loading...",
+        "FS_BEFORE STYLE=15 C=0 R=777 S=[SENTINEL]",
+        "※※※ログファイルをemuera.logに出力しました※※※",
+        "FS_AFTER STYLE=0 C=0 R=777 S=[SENTINEL]",
+        "FS_DONE"
+      ],
+      "inputs": [
+        {
+          "path": "evidence/fontstyle-required-observations-20261115/omitted/SEARCHBOUND01.ERB",
+          "sha256": "cc2bf9207f4e3f96057d7f308cb61f96fdcddb9220e1883864abfc142c654e04"
+        },
+        {
+          "path": "evidence/priority-display-array-run-inputs-170/shared/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+        }
+      ],
+      "native_ref": {
+        "path": "evidence/fontstyle-required-observations-20261115/omitted/native.log",
+        "sha256": "da2c7745c3d7763be5b9a4958b2a6d69c3ce8e267032e6b1929cbc040e0807c6"
+      },
+      "historical_streams": [
+        {
+          "path": "evidence/fontstyle-required-observations-20261115/omitted/pyemuera-3.0.0.stdout.bin",
+          "sha256": "620782223ee064e4f2b19e5f93d29c6c00e00650358934ff63dd23dae4a69f16"
+        },
+        {
+          "path": "evidence/fontstyle-required-observations-20261115/omitted/pyemuera-3.0.0.stderr.bin",
+          "sha256": "3c7f94039ae065a1caf3513450a1a8230e645e67a136526730a88d233bd72553"
+        },
+        {
+          "path": "evidence/fontstyle-required-observations-20261115/omitted/pyemuera-3.0.0.log",
+          "sha256": "c233a3924f0215f3c5983147ac6533c242b46ffa55403927ea2119e61de0814e"
+        }
+      ],
+      "historical_cli": [
+        [
+          "Now Loading...",
+          "FS_BEFORE STYLE=15 C=0 R=777 S=[SENTINEL]",
+          "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ "
+        ],
+        [
+          "[PyEmuera warning] Text layout uses a logical cell grid; fonts and pixel positioning are not reproduced.",
+          "[PyEmuera warning] OUTPUTLOG writes the bounded text history under .pyemuera/logs; review it before sharing.",
+          "ERB/SEARCHBOUND01.ERB:9: E_ARGUMENT: FONTSTYLE命令:引数が足りません",
+          "  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:9"
+        ],
+        [
+          "Now Loading...",
+          "FS_BEFORE STYLE=15 C=0 R=777 S=[SENTINEL]"
+        ]
+      ],
+      "candidate_history_sha256": "da2c7745c3d7763be5b9a4958b2a6d69c3ce8e267032e6b1929cbc040e0807c6"
+    }
+  }
+}

@@ -1,0 +1,570 @@
+{
+  "scope": "Methods, selected markers and first stop; post-fault state and Native natural exits unobserved.",
+  "survey_sha256": "9a9497c5cff98477e17d068d10e06a97f29f0dd2306650d8bd64b3041c943124",
+  "product_pyz_sha256": "806a53a8ef6fccc469e13b481e044e48c2ad1e79a003ced07a7fd42d92aa469b",
+  "survey_index_sha256": "b2b3ca422b97e96993e17e15c3e53340875308938bb53cca39208df270629b8f",
+  "fixture_manifest_sha256": "266459b1c136fcc716aedda4321550dfc7c225339cc27213240a933410723e83",
+  "outcomes": {
+    "return": 4,
+    "stop": 7
+  },
+  "cases": {
+    "STRING_METHOD_NEXT_20261116_STRCOUNT_EMPTY": {
+      "requirement_scope": "REQ2559",
+      "invocation": [
+        11,
+        "STRCOUNT ZZSM0X1(),ZZSM0X2()"
+      ],
+      "historical_scope": "evidence/string-method-boundaries-original-historical",
+      "historical_outputs": {
+        "Emuera": [
+          {
+            "file": "STRING_METHOD_NEXT_20261116_STRCOUNT_EMPTY/native-01/emuera.log",
+            "sha256": "ab19179373e3992127e86f0955ce2b33fa91f47c8a59fa98e8a28be0865adc4e",
+            "role": "original Emuera recorded output"
+          },
+          {
+            "file": "STRING_METHOD_NEXT_20261116_STRCOUNT_EMPTY/native-02/emuera.log",
+            "sha256": "ab19179373e3992127e86f0955ce2b33fa91f47c8a59fa98e8a28be0865adc4e",
+            "role": "original Emuera recorded output"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "STRING_METHOD_NEXT_20261116_STRCOUNT_EMPTY/public-01/stdout.bin",
+            "sha256": "377bd81c59799828e5c5500276c3fc22cf4fbbbbedc841a926d1e8ecccbc0a32",
+            "role": "original PyEmuera recorded output"
+          }
+        ]
+      },
+      "native_candidate_markers": [
+        "BEFORE STRCOUNT_EMPTY R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE STRCOUNT_EMPTY ARG=2 COUNT=1 ORDER=2 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRCOUNT_EMPTY ARG=1 COUNT=2 ORDER=21 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "AFTER STRCOUNT_EMPTY R0=5 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=2 ORDER=21"
+      ],
+      "historical_3_0_0_markers": [
+        "BEFORE STRCOUNT_EMPTY R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE STRCOUNT_EMPTY ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRCOUNT_EMPTY ARG=2 COUNT=2 ORDER=12 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "AFTER STRCOUNT_EMPTY R0=5 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=2 ORDER=12"
+      ],
+      "native_diagnostic": null,
+      "helper_order": [
+        2,
+        1
+      ],
+      "candidate_returncode": 0,
+      "candidate_stdout_sha256": "3674c62575410d9f2ddc66ada6b20cb2f6da6b03386e3e688bca6111e3b978e2",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "STRING_METHOD_NEXT_20261116_STRCOUNT_NO_MATCH": {
+      "requirement_scope": "REQ2559",
+      "invocation": [
+        22,
+        "STRCOUNT ZZSM1X1(),ZZSM1X2()"
+      ],
+      "historical_scope": "evidence/string-method-boundaries-original-historical",
+      "historical_outputs": {
+        "Emuera": [
+          {
+            "file": "STRING_METHOD_NEXT_20261116_STRCOUNT_NO_MATCH/native-01/emuera.log",
+            "sha256": "ab19179373e3992127e86f0955ce2b33fa91f47c8a59fa98e8a28be0865adc4e",
+            "role": "original Emuera recorded output"
+          },
+          {
+            "file": "STRING_METHOD_NEXT_20261116_STRCOUNT_NO_MATCH/native-02/emuera.log",
+            "sha256": "ab19179373e3992127e86f0955ce2b33fa91f47c8a59fa98e8a28be0865adc4e",
+            "role": "original Emuera recorded output"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "STRING_METHOD_NEXT_20261116_STRCOUNT_NO_MATCH/public-01/stdout.bin",
+            "sha256": "377bd81c59799828e5c5500276c3fc22cf4fbbbbedc841a926d1e8ecccbc0a32",
+            "role": "original PyEmuera recorded output"
+          }
+        ]
+      },
+      "native_candidate_markers": [
+        "BEFORE STRCOUNT_NO_MATCH R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE STRCOUNT_NO_MATCH ARG=2 COUNT=1 ORDER=2 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRCOUNT_NO_MATCH ARG=1 COUNT=2 ORDER=21 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "AFTER STRCOUNT_NO_MATCH R0=0 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=2 ORDER=21"
+      ],
+      "historical_3_0_0_markers": [
+        "BEFORE STRCOUNT_NO_MATCH R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE STRCOUNT_NO_MATCH ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRCOUNT_NO_MATCH ARG=2 COUNT=2 ORDER=12 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "AFTER STRCOUNT_NO_MATCH R0=0 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=2 ORDER=12"
+      ],
+      "native_diagnostic": null,
+      "helper_order": [
+        2,
+        1
+      ],
+      "candidate_returncode": 0,
+      "candidate_stdout_sha256": "3674c62575410d9f2ddc66ada6b20cb2f6da6b03386e3e688bca6111e3b978e2",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "STRING_METHOD_NEXT_20261116_STRCOUNT_REPEATED": {
+      "requirement_scope": "REQ2559",
+      "invocation": [
+        33,
+        "STRCOUNT ZZSM2X1(),ZZSM2X2()"
+      ],
+      "historical_scope": "evidence/string-method-boundaries-original-historical",
+      "historical_outputs": {
+        "Emuera": [
+          {
+            "file": "STRING_METHOD_NEXT_20261116_STRCOUNT_REPEATED/native-01/emuera.log",
+            "sha256": "ab19179373e3992127e86f0955ce2b33fa91f47c8a59fa98e8a28be0865adc4e",
+            "role": "original Emuera recorded output"
+          },
+          {
+            "file": "STRING_METHOD_NEXT_20261116_STRCOUNT_REPEATED/native-02/emuera.log",
+            "sha256": "ab19179373e3992127e86f0955ce2b33fa91f47c8a59fa98e8a28be0865adc4e",
+            "role": "original Emuera recorded output"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "STRING_METHOD_NEXT_20261116_STRCOUNT_REPEATED/public-01/stdout.bin",
+            "sha256": "377bd81c59799828e5c5500276c3fc22cf4fbbbbedc841a926d1e8ecccbc0a32",
+            "role": "original PyEmuera recorded output"
+          }
+        ]
+      },
+      "native_candidate_markers": [
+        "BEFORE STRCOUNT_REPEATED R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE STRCOUNT_REPEATED ARG=2 COUNT=1 ORDER=2 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRCOUNT_REPEATED ARG=1 COUNT=2 ORDER=21 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "AFTER STRCOUNT_REPEATED R0=2 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=2 ORDER=21"
+      ],
+      "historical_3_0_0_markers": [
+        "BEFORE STRCOUNT_REPEATED R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE STRCOUNT_REPEATED ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRCOUNT_REPEATED ARG=2 COUNT=2 ORDER=12 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "AFTER STRCOUNT_REPEATED R0=2 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=2 ORDER=12"
+      ],
+      "native_diagnostic": null,
+      "helper_order": [
+        2,
+        1
+      ],
+      "candidate_returncode": 0,
+      "candidate_stdout_sha256": "3674c62575410d9f2ddc66ada6b20cb2f6da6b03386e3e688bca6111e3b978e2",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "STRING_METHOD_NEXT_20261116_TOINT_EXPONENT": {
+      "requirement_scope": "REQ2569",
+      "invocation": [
+        55,
+        "TOINT ZZSM4X1()"
+      ],
+      "historical_scope": "evidence/toint-method-normal-historical",
+      "historical_outputs": {
+        "Emuera": [
+          {
+            "file": "shared/output/native-01/emuera.log",
+            "sha256": "4f28d5313dafe39f10f26329b6956539c8d7fb6a93cd29ff2b2146568d484649",
+            "role": "original Native OUTPUTLOG",
+            "registered_paths": [
+              "evidence/string-method-next-execution-20261116/runs/TOINT_normal/native-01/emuera.log"
+            ]
+          },
+          {
+            "file": "shared/output/native-02/emuera.log",
+            "sha256": "4f28d5313dafe39f10f26329b6956539c8d7fb6a93cd29ff2b2146568d484649",
+            "role": "original Native OUTPUTLOG",
+            "registered_paths": [
+              "evidence/string-method-next-execution-20261116/runs/TOINT_normal/native-02/emuera.log"
+            ]
+          },
+          {
+            "file": "shared/output/native-01/stderr.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "role": "original Native stderr",
+            "registered_paths": [
+              "evidence/string-method-next-execution-20261116/runs/TOINT_normal/native-01/stderr.bin"
+            ]
+          },
+          {
+            "file": "shared/output/native-02/stderr.bin",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "role": "original Native stderr",
+            "registered_paths": [
+              "evidence/string-method-next-execution-20261116/runs/TOINT_normal/native-02/stderr.bin"
+            ]
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "shared/output/public-01/stdout.bin",
+            "sha256": "ca85adfbbba434defb5b2efa64e0d1bc9e3c442e09fa9b9dfd824b03e3df75bf",
+            "role": "original public stdout",
+            "registered_paths": [
+              "evidence/string-method-next-execution-20261116/runs/TOINT_normal/public-01/stdout.bin"
+            ]
+          },
+          {
+            "file": "shared/output/public-01/stderr.bin",
+            "sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc",
+            "role": "original public stderr",
+            "registered_paths": [
+              "evidence/string-method-next-execution-20261116/runs/TOINT_normal/public-01/stderr.bin"
+            ]
+          }
+        ]
+      },
+      "native_candidate_markers": [
+        "BEFORE TOINT_EXPONENT R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE TOINT_EXPONENT ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "AFTER TOINT_EXPONENT R0=100 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=1 ORDER=1"
+      ],
+      "historical_3_0_0_markers": [
+        "BEFORE TOINT_EXPONENT R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE TOINT_EXPONENT ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "AFTER TOINT_EXPONENT R0=0 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=1 ORDER=1"
+      ],
+      "native_diagnostic": null,
+      "helper_order": [
+        1
+      ],
+      "candidate_returncode": 0,
+      "candidate_stdout_sha256": "a79ab1ac533ba6f16ba9b54717a528fa25d7e1403ff75a017351c9796815d1ea",
+      "candidate_stderr_sha256": "59d6c462575c37a6dd0adadc1d7ed441479e05d3a15bc54055bc33bf8b68a3dc"
+    },
+    "STRING_METHOD_NEXT_20261116_TOINT_I64_OVERFLOW": {
+      "requirement_scope": "REQ2569",
+      "invocation": [
+        11,
+        "TOINT ZZSM0X1()"
+      ],
+      "historical_scope": "evidence/string-method-boundaries-original-historical",
+      "historical_outputs": {
+        "Emuera": [
+          {
+            "file": "STRING_METHOD_NEXT_20261116_TOINT_I64_OVERFLOW/native-01/emuera.log",
+            "sha256": "3ed5303c5ffbd33d509f8e6aa459eee238e1cd5ca406acc7791654ea7454bc54",
+            "role": "original Emuera recorded output"
+          },
+          {
+            "file": "STRING_METHOD_NEXT_20261116_TOINT_I64_OVERFLOW/native-02/emuera.log",
+            "sha256": "3ed5303c5ffbd33d509f8e6aa459eee238e1cd5ca406acc7791654ea7454bc54",
+            "role": "original Emuera recorded output"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "STRING_METHOD_NEXT_20261116_TOINT_I64_OVERFLOW/public-01/stdout.bin",
+            "sha256": "d68bfa0b883ad8d8c0d54ad50fb877a3366aa5ddf91545f0ff8cafe6cf72d9c7",
+            "role": "original PyEmuera recorded output"
+          }
+        ]
+      },
+      "native_candidate_markers": [
+        "BEFORE TOINT_I64_OVERFLOW R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE TOINT_I64_OVERFLOW ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]"
+      ],
+      "historical_3_0_0_markers": [
+        "BEFORE TOINT_I64_OVERFLOW R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE TOINT_I64_OVERFLOW ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]"
+      ],
+      "native_diagnostic": "\"9223372036854775808\"は64ビット符号付き整数の範囲を超えています",
+      "helper_order": [
+        1
+      ],
+      "candidate_returncode": 1,
+      "candidate_stdout_sha256": "ad57be5011a0c75e931ec8407948ea49056ce3bb0562cd884cd74e46dce09c20",
+      "candidate_stderr_sha256": "b9f23aa70f412959d1329592f7cacc05f7931d04131a692b5c11dd576bd40692"
+    },
+    "STRING_METHOD_NEXT_20261116_ISNUMERIC_I64_OVERFLOW": {
+      "requirement_scope": "REQ2619",
+      "invocation": [
+        11,
+        "ISNUMERIC ZZSM0X1()"
+      ],
+      "historical_scope": "evidence/string-method-boundaries-original-historical",
+      "historical_outputs": {
+        "Emuera": [
+          {
+            "file": "STRING_METHOD_NEXT_20261116_ISNUMERIC_I64_OVERFLOW/native-01/emuera.log",
+            "sha256": "3cc7578bb20e1468f2252a3debf7a4bc97d270b9a9945463872a3431dcfac1d9",
+            "role": "original Emuera recorded output"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "STRING_METHOD_NEXT_20261116_ISNUMERIC_I64_OVERFLOW/public-01/stdout.bin",
+            "sha256": "5e8b03fe6dcf7f5df3b19946c20ac51adb12199131830e57ab7156afddc1a7d4",
+            "role": "original PyEmuera recorded output"
+          }
+        ]
+      },
+      "native_candidate_markers": [
+        "BEFORE ISNUMERIC_I64_OVERFLOW R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE ISNUMERIC_I64_OVERFLOW ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]"
+      ],
+      "historical_3_0_0_markers": [
+        "BEFORE ISNUMERIC_I64_OVERFLOW R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE ISNUMERIC_I64_OVERFLOW ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]"
+      ],
+      "native_diagnostic": "\"9223372036854775808\"は64ビット符号付き整数の範囲を超えています",
+      "helper_order": [
+        1
+      ],
+      "candidate_returncode": 1,
+      "candidate_stdout_sha256": "9d0edfeff5d5495e6dc2de973efc09671487cd0a154f5824c37b903d14af9b97",
+      "candidate_stderr_sha256": "b9f23aa70f412959d1329592f7cacc05f7931d04131a692b5c11dd576bd40692"
+    },
+    "STRING_METHOD_NEXT_20261116_REPLACE_BAD_REGEX_REPL_FAULT": {
+      "requirement_scope": "REQ2599",
+      "invocation": [
+        11,
+        "REPLACE ZZSM0X1(),ZZSM0X2(),ZZSM0X3()"
+      ],
+      "historical_scope": "evidence/string-method-boundaries-original-historical",
+      "historical_outputs": {
+        "Emuera": [
+          {
+            "file": "STRING_METHOD_NEXT_20261116_REPLACE_BAD_REGEX_REPL_FAULT/native-01/emuera.log",
+            "sha256": "2a7d58ff39f4b13898c38afd0ac425e726d6aa1efbacbf4a4f5a979940588a9a",
+            "role": "original Emuera recorded output"
+          },
+          {
+            "file": "STRING_METHOD_NEXT_20261116_REPLACE_BAD_REGEX_REPL_FAULT/native-02/emuera.log",
+            "sha256": "2a7d58ff39f4b13898c38afd0ac425e726d6aa1efbacbf4a4f5a979940588a9a",
+            "role": "original Emuera recorded output"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "STRING_METHOD_NEXT_20261116_REPLACE_BAD_REGEX_REPL_FAULT/public-01/stdout.bin",
+            "sha256": "597c9297531949357be3ad1ca377669a6e3ea25eeeee90b3b179918585c6ce00",
+            "role": "original PyEmuera recorded output"
+          }
+        ]
+      },
+      "native_candidate_markers": [
+        "BEFORE REPLACE_BAD_REGEX_REPL_FAULT R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE REPLACE_BAD_REGEX_REPL_FAULT ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE REPLACE_BAD_REGEX_REPL_FAULT ARG=2 COUNT=2 ORDER=12 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]"
+      ],
+      "historical_3_0_0_markers": [
+        "BEFORE REPLACE_BAD_REGEX_REPL_FAULT R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE REPLACE_BAD_REGEX_REPL_FAULT ARG=1 COUNT=1 ORDER=1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE REPLACE_BAD_REGEX_REPL_FAULT ARG=2 COUNT=2 ORDER=12 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE REPLACE_BAD_REGEX_REPL_FAULT ARG=3 COUNT=3 ORDER=123 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]"
+      ],
+      "native_diagnostic": "第２引数が正規表現として不正です：解析中 \"[\" - 未終了の [] セットです。",
+      "helper_order": [
+        1,
+        2
+      ],
+      "candidate_returncode": 1,
+      "candidate_stdout_sha256": "14a9a6eb905ccf9fe57b90010a2b472f271b0da70a0df62d5044435f0cfce9bf",
+      "candidate_stderr_sha256": "e5ed790671db1b88a1447697873f4b423ef02d3181095f4296e7b02533eb7004"
+    },
+    "STRING_METHOD_NEXT_20261116_STRJOIN_NEGATIVE_COUNT": {
+      "requirement_scope": "REQ2644",
+      "invocation": [
+        14,
+        "STRJOIN JJ,ZZSM0X2(),ZZSM0X3(),ZZSM0X4()"
+      ],
+      "historical_scope": "evidence/string-method-boundaries-original-historical",
+      "historical_outputs": {
+        "Emuera": [
+          {
+            "file": "STRING_METHOD_NEXT_20261116_STRJOIN_NEGATIVE_COUNT/native-01/emuera.log",
+            "sha256": "d68508e669a65fc653782b97665b7f397a70eebae9f79b8a8828624131051fcb",
+            "role": "original Emuera recorded output"
+          },
+          {
+            "file": "STRING_METHOD_NEXT_20261116_STRJOIN_NEGATIVE_COUNT/native-02/emuera.log",
+            "sha256": "d68508e669a65fc653782b97665b7f397a70eebae9f79b8a8828624131051fcb",
+            "role": "original Emuera recorded output"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "STRING_METHOD_NEXT_20261116_STRJOIN_NEGATIVE_COUNT/public-01/stdout.bin",
+            "sha256": "203ef5f09aa3657e166bfefe590793d670035a8e0254afd19984d7fc79c1dd6d",
+            "role": "original PyEmuera recorded output"
+          }
+        ]
+      },
+      "native_candidate_markers": [
+        "BEFORE STRJOIN_NEGATIVE_COUNT R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE STRJOIN_NEGATIVE_COUNT ARG=2 COUNT=1 ORDER=2 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRJOIN_NEGATIVE_COUNT ARG=3 COUNT=2 ORDER=23 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRJOIN_NEGATIVE_COUNT ARG=4 COUNT=3 ORDER=234 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]"
+      ],
+      "historical_3_0_0_markers": [
+        "BEFORE STRJOIN_NEGATIVE_COUNT R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE STRJOIN_NEGATIVE_COUNT ARG=2 COUNT=1 ORDER=2 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRJOIN_NEGATIVE_COUNT ARG=3 COUNT=2 ORDER=23 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRJOIN_NEGATIVE_COUNT ARG=4 COUNT=3 ORDER=234 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]"
+      ],
+      "native_diagnostic": "STRJOINの第4引数(-1)が負の値になっています",
+      "helper_order": [
+        2,
+        3,
+        4
+      ],
+      "candidate_returncode": 1,
+      "candidate_stdout_sha256": "ef8a6cf514a95bdf0e76f257591f2a56d7e1fa19ac43593f37cd9b7d82ab9262",
+      "candidate_stderr_sha256": "7be72dd1b54f050f616faedacc78895176d871bca111e8a86d9a6559ab7abf12"
+    },
+    "STRING_METHOD_NEXT_20261116_STRJOIN_NEGATIVE_START": {
+      "requirement_scope": "REQ2644",
+      "invocation": [
+        14,
+        "STRJOIN JJ,ZZSM0X2(),ZZSM0X3(),ZZSM0X4()"
+      ],
+      "historical_scope": "evidence/string-method-boundaries-original-historical",
+      "historical_outputs": {
+        "Emuera": [
+          {
+            "file": "STRING_METHOD_NEXT_20261116_STRJOIN_NEGATIVE_START/native-01/emuera.log",
+            "sha256": "716868dc4419ebc51a9133a9190093dcf41de19f4fb43f43801fbd31e94b6a56",
+            "role": "original Emuera recorded output"
+          },
+          {
+            "file": "STRING_METHOD_NEXT_20261116_STRJOIN_NEGATIVE_START/native-02/emuera.log",
+            "sha256": "716868dc4419ebc51a9133a9190093dcf41de19f4fb43f43801fbd31e94b6a56",
+            "role": "original Emuera recorded output"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "STRING_METHOD_NEXT_20261116_STRJOIN_NEGATIVE_START/public-01/stdout.bin",
+            "sha256": "ca802bfc11a462f8069a8a2b360b146dc48c75568602ea8844e6061d840288cc",
+            "role": "original PyEmuera recorded output"
+          }
+        ]
+      },
+      "native_candidate_markers": [
+        "BEFORE STRJOIN_NEGATIVE_START R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE STRJOIN_NEGATIVE_START ARG=2 COUNT=1 ORDER=2 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRJOIN_NEGATIVE_START ARG=3 COUNT=2 ORDER=23 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRJOIN_NEGATIVE_START ARG=4 COUNT=3 ORDER=234 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]"
+      ],
+      "historical_3_0_0_markers": [
+        "BEFORE STRJOIN_NEGATIVE_START R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE STRJOIN_NEGATIVE_START ARG=2 COUNT=1 ORDER=2 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRJOIN_NEGATIVE_START ARG=3 COUNT=2 ORDER=23 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRJOIN_NEGATIVE_START ARG=4 COUNT=3 ORDER=234 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]"
+      ],
+      "native_diagnostic": "STRJOIN命令の第2引数(-1)は配列JJの範囲外です",
+      "helper_order": [
+        2,
+        3,
+        4
+      ],
+      "candidate_returncode": 1,
+      "candidate_stdout_sha256": "f0b1d2f1553d33a843e1c5cbb8b526ccbbaff0b1fd03ef88491a1556cd5277be",
+      "candidate_stderr_sha256": "82992bccae02ea2fabf3dd404de43f4ebd419f4d80c45b089482786101e39e28"
+    },
+    "STRING_METHOD_NEXT_20261116_STRJOIN_START_SIZE_PLUS1": {
+      "requirement_scope": "REQ2644",
+      "invocation": [
+        14,
+        "STRJOIN JJ,ZZSM0X2(),ZZSM0X3(),ZZSM0X4()"
+      ],
+      "historical_scope": "evidence/string-method-boundaries-original-historical",
+      "historical_outputs": {
+        "Emuera": [
+          {
+            "file": "STRING_METHOD_NEXT_20261116_STRJOIN_START_SIZE_PLUS1/native-01/emuera.log",
+            "sha256": "607f4e0dda383b3956a940e6c5fccbc5647f915220050dcce97c450c33c4ccaf",
+            "role": "original Emuera recorded output"
+          },
+          {
+            "file": "STRING_METHOD_NEXT_20261116_STRJOIN_START_SIZE_PLUS1/native-02/emuera.log",
+            "sha256": "607f4e0dda383b3956a940e6c5fccbc5647f915220050dcce97c450c33c4ccaf",
+            "role": "original Emuera recorded output"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "STRING_METHOD_NEXT_20261116_STRJOIN_START_SIZE_PLUS1/public-01/stdout.bin",
+            "sha256": "53273b37afdf85d5f8277a95a67c94cd789edccf86308db0e4de7dd50fbb2f34",
+            "role": "original PyEmuera recorded output"
+          }
+        ]
+      },
+      "native_candidate_markers": [
+        "BEFORE STRJOIN_START_SIZE_PLUS1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE STRJOIN_START_SIZE_PLUS1 ARG=2 COUNT=1 ORDER=2 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRJOIN_START_SIZE_PLUS1 ARG=3 COUNT=2 ORDER=23 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRJOIN_START_SIZE_PLUS1 ARG=4 COUNT=3 ORDER=234 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]"
+      ],
+      "historical_3_0_0_markers": [
+        "BEFORE STRJOIN_START_SIZE_PLUS1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE STRJOIN_START_SIZE_PLUS1 ARG=2 COUNT=1 ORDER=2 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRJOIN_START_SIZE_PLUS1 ARG=3 COUNT=2 ORDER=23 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRJOIN_START_SIZE_PLUS1 ARG=4 COUNT=3 ORDER=234 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]"
+      ],
+      "native_diagnostic": "STRJOIN命令の第2引数(5)は配列JJの範囲外です",
+      "helper_order": [
+        2,
+        3,
+        4
+      ],
+      "candidate_returncode": 1,
+      "candidate_stdout_sha256": "b20ec3f8371dfdef1a6d6f163244d69e0a725ef6f822919a31fd89e8f9965b88",
+      "candidate_stderr_sha256": "88bda5c7a54a1e09945f8f314c104a9573c64f7316807432c8fb1e42e9d24c84"
+    },
+    "STRING_METHOD_NEXT_20261116_STRJOIN_END_SIZE_PLUS1": {
+      "requirement_scope": "REQ2644",
+      "invocation": [
+        14,
+        "STRJOIN JJ,ZZSM0X2(),ZZSM0X3(),ZZSM0X4()"
+      ],
+      "historical_scope": "evidence/string-method-boundaries-original-historical",
+      "historical_outputs": {
+        "Emuera": [
+          {
+            "file": "STRING_METHOD_NEXT_20261116_STRJOIN_END_SIZE_PLUS1/native-01/emuera.log",
+            "sha256": "5ec5c25d6283d081ac5a35aab9ce9314d96a7b87bc1081d7851e05331148cdd1",
+            "role": "original Emuera recorded output"
+          },
+          {
+            "file": "STRING_METHOD_NEXT_20261116_STRJOIN_END_SIZE_PLUS1/native-02/emuera.log",
+            "sha256": "5ec5c25d6283d081ac5a35aab9ce9314d96a7b87bc1081d7851e05331148cdd1",
+            "role": "original Emuera recorded output"
+          }
+        ],
+        "PyEmuera": [
+          {
+            "file": "STRING_METHOD_NEXT_20261116_STRJOIN_END_SIZE_PLUS1/public-01/stdout.bin",
+            "sha256": "8c569ed668d449790ddebc55bfd3db22dcb220b5ac8877ff6819f99d2b043a5a",
+            "role": "original PyEmuera recorded output"
+          }
+        ]
+      },
+      "native_candidate_markers": [
+        "BEFORE STRJOIN_END_SIZE_PLUS1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE STRJOIN_END_SIZE_PLUS1 ARG=2 COUNT=1 ORDER=2 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRJOIN_END_SIZE_PLUS1 ARG=3 COUNT=2 ORDER=23 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRJOIN_END_SIZE_PLUS1 ARG=4 COUNT=3 ORDER=234 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]"
+      ],
+      "historical_3_0_0_markers": [
+        "BEFORE STRJOIN_END_SIZE_PLUS1 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED] COUNT=0 ORDER=0",
+        "TRACE STRJOIN_END_SIZE_PLUS1 ARG=2 COUNT=1 ORDER=2 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRJOIN_END_SIZE_PLUS1 ARG=3 COUNT=2 ORDER=23 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]",
+        "TRACE STRJOIN_END_SIZE_PLUS1 ARG=4 COUNT=3 ORDER=234 R0=761116 R1=861116 S=[STRING_METHOD_UNUSED]"
+      ],
+      "native_diagnostic": "STRJOIN命令の第3引数(5)は配列JJの範囲外です",
+      "helper_order": [
+        2,
+        3,
+        4
+      ],
+      "candidate_returncode": 1,
+      "candidate_stdout_sha256": "8c2a7945649c44f495b8306c50e43e19ee3cfaa30038dda14ae9530a34d45d92",
+      "candidate_stderr_sha256": "08b75894b4cde060e6a754ddb710ce276e77bad5c6f055c35e829f0f207701d3"
+    }
+  }
+}

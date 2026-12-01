@@ -6,7 +6,7 @@ The caller passes its live datetime module so existing clock seams are retained;
 dispatch does not sample a clock or merge successive reads.
 """
 
-from .expr import integer
+from .expr import i64, integer, truncdiv
 from .errors import EraError, Unsupported
 
 NAMES = frozenset(
@@ -64,33 +64,46 @@ def function(vm, name, a, clock_module):
         v = integer(a[0])
         maxlevel = integer(a[1])
         table = vm.data.variables['PALAMLV' if name == 'GETPALAMLV' else 'EXPLV']
-        return max(
-            (
-                i
-                for i in range(min(maxlevel + 1, table.dims[0]))
-                if v >= table.get((i,))
-            ),
-            default=0,
-        )
+        # VariableEvaluator casts only the loop bound to Int32. The fallback
+        # result is the original Int64, including when the loop never runs.
+        limit = ((maxlevel + (1 << 31)) % (1 << 32)) - (1 << 31)
+        for level in range(limit):
+            try:
+                threshold = table.get((level + 1,))
+            except EraError as error:
+                if error.code == 'E_INDEX':
+                    # v24 indexes the level table directly in VariableEvaluator.
+                    error.diagnostic_message = 'System.IndexOutOfRangeException:インデックスが配列の境界外です。'
+                raise
+            if v < threshold:
+                return level
+        return maxlevel
     if name == 'GETTIME':
         return numeric_time(clock_module)
     if name in ('GETMILLISECOND', 'GETSECOND'):
         delta = clock_module.datetime.now() - clock_module.datetime(1, 1, 1)
-        return int(delta.total_seconds() * (1000 if name == 'GETMILLISECOND' else 1))
+        # Emuera divides DateTime.Now.Ticks as an integer, truncating the fraction.
+        seconds = delta.days * 86400 + delta.seconds
+        if name == 'GETMILLISECOND':
+            return seconds * 1000 + delta.microseconds // 1000
+        return seconds
     if name in ('GETCOLOR', 'GETBGCOLOR', 'GETDEFCOLOR', 'GETDEFBGCOLOR'):
         return (
             vm.ui['bgcolor' if 'BG' in name else 'color']
             if 'DEF' not in name
-            else (0 if 'BG' in name else 0xC0C0C0)
+            else (vm.default_background if 'BG' in name else vm.default_color)
         )
     if name == 'GETFONT':
         return vm.ui['font']
     if name == 'CURRENTALIGN':
         return {'LEFT': 0, 'CENTER': 1, 'RIGHT': 2}.get(vm.ui['alignment'], 0)
     if name == 'CURRENTREDRAW':
-        return vm.ui['redraw']
+        # Native reports whether automatic redraw is enabled (bit 0).
+        return vm.ui['redraw'] & 1
     if name == 'LINEISEMPTY':
-        return int(not vm.console.current)
+        # A pending shape can occupy the Native buffer even at zero width.
+        con = vm.console
+        return int(not (con.current or getattr(con, 'log_current', '')))
     if name == 'GETLINESTR':
         return vm.console.last_line(integer(a[0]) if a else 0)
     if name == 'MONEYSTR':
@@ -105,7 +118,10 @@ def function(vm, name, a, clock_module):
             raise EraError('BARの長さが正の値ではありません', code='E_ARGUMENT')
         if length >= 100:
             raise EraError('BARが長すぎます', code='E_ARGUMENT')
-        filled = max(0, min(length, val * length // maximum))
+        # CreateBar multiplies as unchecked Int64, divides, then casts to Int32.
+        count = truncdiv(i64(val * length), maximum)
+        count = ((count + (1 << 31)) % (1 << 32)) - (1 << 31)
+        filled = max(0, min(length, count))
         return (
             '['
             + vm.data.settings.bar_full * filled

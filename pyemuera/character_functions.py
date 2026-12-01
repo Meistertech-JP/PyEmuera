@@ -41,7 +41,9 @@ def _template_value(data, field: str, values: list) -> int | str:
     rows = data.template(number, special)
     if rows is None:
         raise EraError(
-            f'No Chara CSV for ID {number} (SP={int(special)})', code='E_CSV'
+            f'No Chara CSV for ID {number} (SP={int(special)})',
+            code='E_CSV',
+            diagnostic_message='定義していないキャラクタを参照しようとしました',
         )
     if field == 'CALLNAME':
         return data.template_callname(number, special)

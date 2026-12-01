@@ -1,0 +1,180 @@
+{
+  "case_count": 2,
+  "cases": [
+    {
+      "after_in_native_original_log": false,
+      "after_marker": "AFTER",
+      "candidate_engine_log": {
+        "member": "candidate/KANALOG01/emuera.log",
+        "sha256": "0bcb67219e8180d29f347f3f2602c4e26b6d1a3cfc944bf61b69634b7716eee9",
+        "source_member": "candidate/KANALOG01/.pyemuera/logs/emuera.log"
+      },
+      "case_id": "KANALOG01",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "fixture": {
+        "member": "ERB/KANALOG01.ERB",
+        "sha256": "3056ab9e9d763647a3e7ffd9928fef208b5061c8a90ad6ae33c5be11b4ffd631",
+        "source_member": "command-coverage-20261111/pilot/variants/KANALOG01/ERB/KANALOG01.ERB"
+      },
+      "independent_replay_log": {
+        "member": "independent/KANALOG01/emuera.log",
+        "sha256": "819abc8ca1db0cd34c60537ff17d5792f7c7784ed39b470cf9ad91e58dc4c9f1",
+        "source_member": "command-coverage-20261111/runs/kanalog-python-7c053302/game/.pyemuera/logs/emuera.log"
+      },
+      "native_log_sha256": "0bcb67219e8180d29f347f3f2602c4e26b6d1a3cfc944bf61b69634b7716eee9",
+      "native_runs": [
+        {
+          "member": "native/KANALOG01/native.log",
+          "run_id": "isolated-native-0e566c4aecfc42ef929615e03dbd0837",
+          "sha256": "0bcb67219e8180d29f347f3f2602c4e26b6d1a3cfc944bf61b69634b7716eee9",
+          "source_member": "command-coverage-20261111/runs/isolated-native-0e566c4aecfc42ef929615e03dbd0837/emuera.log"
+        }
+      ],
+      "outputlog": {
+        "after_in_snapshot": false,
+        "erb_line": 15,
+        "footer_line": "※※※ログファイルをemuera.logに出力しました※※※"
+      },
+      "pre_outputlog_logical_lines": [
+        "Now Loading...",
+        "BEGIN",
+        "MODE0",
+        "[あアｱ A]",
+        "MODE1",
+        "[アアｱ A]",
+        "MODE2",
+        "[ああｱ A]",
+        "MODE3",
+        "［あああ　Ａ］"
+      ],
+      "public_engine_log": {
+        "member": "public/KANALOG01/emuera.log",
+        "sha256": "819abc8ca1db0cd34c60537ff17d5792f7c7784ed39b470cf9ad91e58dc4c9f1",
+        "source_member": "public/KANALOG01/.pyemuera/logs/emuera.log"
+      }
+    },
+    {
+      "after_in_native_original_log": false,
+      "after_marker": "AFTER",
+      "candidate_engine_log": {
+        "member": "candidate/KANALOG02/emuera.log",
+        "sha256": "81f6a29681f2a1794afe833deb5ea8260e197b6c932ba51541b093d1b886aee3",
+        "source_member": "candidate/KANALOG02/.pyemuera/logs/emuera.log"
+      },
+      "case_id": "KANALOG02",
+      "config_sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "fixture": {
+        "member": "ERB/KANALOG02.ERB",
+        "sha256": "ab5052153327ca3577dab899bd13780fe01bc7dfa1f14c4fe9b623809c4c35d5",
+        "source_member": "command-coverage-20261111/pilot/variants/KANALOG02/ERB/KANALOG02.ERB"
+      },
+      "independent_replay_log": {
+        "member": "independent/KANALOG02/emuera.log",
+        "sha256": "16704927b4bb7babf62046b0bc0e775493b0525d252cb9ac0fb68b8afb1bdcf1",
+        "source_member": "command-coverage-20261111/runs/kanalog02-python-304b7ec2/game/.pyemuera/logs/emuera.log"
+      },
+      "native_log_sha256": "81f6a29681f2a1794afe833deb5ea8260e197b6c932ba51541b093d1b886aee3",
+      "native_runs": [
+        {
+          "member": "native/KANALOG02/native.log",
+          "run_id": "isolated-native-dd4852e9900d4ad997f8162fd53d728a",
+          "sha256": "81f6a29681f2a1794afe833deb5ea8260e197b6c932ba51541b093d1b886aee3",
+          "source_member": "command-coverage-20261111/runs/isolated-native-dd4852e9900d4ad997f8162fd53d728a/emuera.log"
+        }
+      ],
+      "outputlog": {
+        "after_in_snapshot": false,
+        "erb_line": 5,
+        "footer_line": "※※※ログファイルをemuera.logに出力しました※※※"
+      },
+      "pre_outputlog_logical_lines": [
+        "Now Loading...",
+        "BEFORE",
+        "ｱ"
+      ],
+      "public_engine_log": {
+        "member": "public/KANALOG02/emuera.log",
+        "sha256": "16704927b4bb7babf62046b0bc0e775493b0525d252cb9ac0fb68b8afb1bdcf1",
+        "source_member": "public/KANALOG02/.pyemuera/logs/emuera.log"
+      }
+    }
+  ],
+  "config": {
+    "member": "emuera.config",
+    "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+  },
+  "files": {
+    "ERB/KANALOG01.ERB": {
+      "sha256": "3056ab9e9d763647a3e7ffd9928fef208b5061c8a90ad6ae33c5be11b4ffd631",
+      "size": 267
+    },
+    "ERB/KANALOG02.ERB": {
+      "sha256": "ab5052153327ca3577dab899bd13780fe01bc7dfa1f14c4fe9b623809c4c35d5",
+      "size": 92
+    },
+    "candidate/KANALOG01/emuera.log": {
+      "sha256": "0bcb67219e8180d29f347f3f2602c4e26b6d1a3cfc944bf61b69634b7716eee9",
+      "size": 176
+    },
+    "candidate/KANALOG02/emuera.log": {
+      "sha256": "81f6a29681f2a1794afe833deb5ea8260e197b6c932ba51541b093d1b886aee3",
+      "size": 56
+    },
+    "emuera.config": {
+      "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+      "size": 2164
+    },
+    "independent/KANALOG01/emuera.log": {
+      "sha256": "819abc8ca1db0cd34c60537ff17d5792f7c7784ed39b470cf9ad91e58dc4c9f1",
+      "size": 176
+    },
+    "independent/KANALOG02/emuera.log": {
+      "sha256": "16704927b4bb7babf62046b0bc0e775493b0525d252cb9ac0fb68b8afb1bdcf1",
+      "size": 56
+    },
+    "native/KANALOG01/native.log": {
+      "sha256": "0bcb67219e8180d29f347f3f2602c4e26b6d1a3cfc944bf61b69634b7716eee9",
+      "size": 176
+    },
+    "native/KANALOG02/native.log": {
+      "sha256": "81f6a29681f2a1794afe833deb5ea8260e197b6c932ba51541b093d1b886aee3",
+      "size": 56
+    },
+    "paired.json": {
+      "sha256": "b2df535e39f23c154a5c0ca2abce3b14592e4ae04ebaf42eb2f3fd31f67532da",
+      "size": 3281
+    },
+    "public/KANALOG01/emuera.log": {
+      "sha256": "819abc8ca1db0cd34c60537ff17d5792f7c7784ed39b470cf9ad91e58dc4c9f1",
+      "size": 176
+    },
+    "public/KANALOG02/emuera.log": {
+      "sha256": "16704927b4bb7babf62046b0bc0e775493b0525d252cb9ac0fb68b8afb1bdcf1",
+      "size": 56
+    }
+  },
+  "paired_evidence": {
+    "member": "paired.json",
+    "sha256": "b2df535e39f23c154a5c0ca2abce3b14592e4ae04ebaf42eb2f3fd31f67532da"
+  },
+  "provenance": {
+    "native_runs_source": "command-coverage-20261111/runs",
+    "paired_candidate_and_public_results": true,
+    "paired_evidence_source": "paired.json",
+    "source_bundle": "kanalog-b34d7d0-01"
+  },
+  "replay": {
+    "cli_arguments": [
+      ".",
+      "--no-wait"
+    ],
+    "comparison": "byte-for-byte against the preserved Native original log",
+    "game_log": ".pyemuera/logs/emuera.log",
+    "outputlog_snapshot": "Exactly one output-*.txt file must contain all pre-OUTPUTLOG logical lines followed by the recorded footer.",
+    "process": "isolated Python subprocess using -I -X utf8 -B",
+    "runner_resolution": "Use the imported pyemuera zipapp archive when present, otherwise ROOT/PyEmuera.pyz",
+    "stdin": "0\n",
+    "test_id": "test_survey_kanalog.KanalogSurvey.test_kanalog01_02_match_native_pre_outputlog_logs"
+  },
+  "schema": "pyemuera-survey-kanalog-v1"
+}

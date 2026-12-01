@@ -292,6 +292,7 @@ class ClosureHelperOrder(unittest.TestCase):
                         events.append('ref')
                         return ref
                     expr.integer = integer_a
+                    vm.data.variables['A'] = runtime.Variable('A', (1,))
                     vm.ref_node = resolve
                     return ('inc', var('A'), 1, postfix), vm, None
                 self.pair(setup, 4 if postfix else 5,

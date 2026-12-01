@@ -1,7 +1,7 @@
 {
   "engine_version": "3.0.0a10.dev4+r45",
   "reference": "Emuera 1.8.2.4 source (src1824.zip)",
-  "language_specs_sha256": "4447382779799b7be08fdd30192018eb011e561bbb791a0295203d2c5d3a6d41",
+  "language_specs_sha256": "a49ff5fcbb451e9fe292e569e98cb4f7f3073bcb53319f460b3de911339a7f3e",
   "method": "All active registrations catalogued with source class/builder/validator evidence. This is NOT proof all overloads are implemented. No unknown status is converted to exact.",
   "full_compatibility": false,
   "source_hashes": {

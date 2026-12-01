@@ -22,6 +22,12 @@ def safe_overlay(root: Path, folder: str, name: str) -> Path:
 
 
 def original_path(vm, slot):
+    name = 'global.sav' if slot == 'global' else f'save{int(slot):02d}.sav'
+    return original_save_file(vm, name)
+
+
+def original_save_file(vm, name):
+    """Find an original Native save artifact in the configured root or sav folder."""
     root = vm.data.root
     use_folder = (
         vm.data.config.get('セーブデータをsavフォルダ内に作成する', 'NO').upper()
@@ -33,7 +39,6 @@ def original_path(vm, slot):
             (p for p in root.iterdir() if p.name.casefold() == 'sav' and p.is_dir()),
             root / 'sav',
         )
-    name = 'global.sav' if slot == 'global' else f'save{int(slot):02d}.sav'
     path = (
         next(
             (
@@ -69,6 +74,18 @@ def validate_identity(vm, meta, slot):
         raise EraError('Native normal/global save mismatch', code='E_SAVE_FORMAT')
 
 
+def check_error(exc):
+    if exc.code == 'E_SAVE_CHECK_TEXT':
+        return 4, exc.message
+    if exc.code == 'E_SAVE_GAME':
+        return 2, '異なるゲームのセーブデータです'
+    if exc.code == 'E_SAVE_VERSION':
+        return 3, 'セーブデータのバーションが異なります'
+    if exc.message == '読み取るべき数値がありません':
+        return 4, exc.message
+    return 4, '読み込み中にエラーが発生しました'
+
+
 def check_file(vm, path, slot):
     """CHKDATA reads the header only, in source validation order.
 
@@ -87,7 +104,8 @@ def check_file(vm, path, slot):
         if version != 1808 or count > 1024:
             return 4, '読み込み中にエラーが発生しました'
         reader.read(count * 4)
-        if reader.byte() != int(slot == 'global'):
+        expected_type = 3 if slot == 'character' else int(slot == 'global')
+        if reader.byte() != expected_type:
             return 4, 'セーブデータが壊れています'
         number, string = lambda: reader.unpack('q'), reader.string
     else:
@@ -129,7 +147,18 @@ def check_file(vm, path, slot):
 def load_file(vm, path, slot):
     if path.stat().st_size > codec.MAX_BYTES:
         raise EraError('Native save too large', code='E_LIMIT')
-    state = codec.decode(path.read_bytes(), slot == 'global')
+    try:
+        state = codec.decode(path.read_bytes(), slot == 'global')
+    except EraError as exc:
+        partial = getattr(exc, 'partial_native_save', None)
+        if (
+            slot == 'global'
+            and partial is not None
+            and partial.wire == 'text'
+            and partial.global_save
+        ):
+            _commit_partial_global(vm, partial)
+        raise
     validate_identity(vm, state.metadata(), slot)
     # Build a detached transaction. Preserve live globals on normal load.
     isglobal = slot == 'global'
@@ -287,11 +316,6 @@ def load_file(vm, path, slot):
         vm.set('LASTLOAD_TEXT', state.description)
         if next_rng is not None:
             vm.rng = next_rng
-        elif vm.saves.native_rng == 'source':
-            vm.console.warning(
-                'native-rng',
-                'Native variables loaded; src1824 leaves the active RNG unchanged. ERB INITRAND or --native-rng restore applies RANDDATA.',
-            )
     report = {
         'format': state.metadata()['format'],
         'source': str(path.relative_to(vm.data.root)),
@@ -372,6 +396,46 @@ def snapshot(vm, slot, description=''):
             codec.validate_record(name, rec)
             (save.characters[c] if c is not None else save.variables)[name] = rec
     return save
+
+
+def _commit_partial_global(vm, state):
+    """Commit GLOBAL/GLOBALS already parsed before a text-global failure.
+
+    Native writes those arrays before parsing the 1808 section and returns
+    false from the surrounding catch. Only this observed prefix is committed;
+    user globals and every normal LOADDATA path stay unchanged.
+    """
+    for name in ('GLOBAL', 'GLOBALS'):
+        record = state.variables.get(name)
+        var = vm.data.variables.get(name)
+        if (
+            record is None
+            or var is None
+            or var.readonly
+            or var.forbidden
+            or var.string != record.string
+            or len(var.dims) != len(record.dims)
+        ):
+            continue
+        values = {}
+        for key, value in record.values.items():
+            if any(k >= n for k, n in zip(key, var.dims)):
+                continue
+            var.validate(key)
+            if value != var.default:
+                values[key] = value
+        if getattr(record, 'partial', False):
+            # ReadInt64Array only zeroes the unread tail after FINISHER.
+            # A failed element leaves every later live value in place.
+            merged = dict(var.values)
+            limit = record.dims[0] if record.dims else 0
+            for key in list(merged):
+                if key and key[0] < limit:
+                    merged.pop(key, None)
+            merged.update(values)
+            var.values = merged
+        else:
+            var.values = values
 
 
 def export_randdata(python_state):

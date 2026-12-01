@@ -1,0 +1,212 @@
+{
+  "product_commit": "36cea32ae1d983e3bad63dd14b5eb85817c7b773",
+  "survey_commit": "01ac3aeb52388dc6f332232ed3c22b4489a5f985",
+  "independent_review_sha256": "728196552d5032865be8e547e0fc823058acc94d1691b990e80ddb77fbe6148c",
+  "comparison_sha256": "f2f7b6855691a1f51e3f5214ad4bb044255d884dc7924883884322374d79217c",
+  "engines": {
+    "public": "8a7b3697b97155c4dc994c8349c6756bb0401000d3bbccd8e85ff046e3774b35",
+    "candidate": "24a2b5a10a060e9044e6c7033f27454477b46e709bfc7dc5f9e092fa1b775ec8"
+  },
+  "scope": "The seven historical command/expression forms query native keyboard, pointer or window state. The archived fixture, settings and saved logs were verified. Both PyEmuera CLI versions reject the same form with the same streams. Native pointer coordinates varied between runs. No numeric equivalence is claimed.",
+  "cases": {
+    "UIQUERY237_getkey_method_normal": {
+      "scope": "native_input_state",
+      "survey_pointer": "/main_scenarios/1218",
+      "fixture_sha256": {
+        "ERB/SEARCHBOUND01.ERB": "cc677a54d272aeaedd91a30ea61a5d5ca4c62c226d4f2d4fb053d4a1235bcedc",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": [
+        "df5b2fa5fc395c4707b1e5592dd6b23bca793043f1e9f6273ae87a5230b81f4b",
+        "df5b2fa5fc395c4707b1e5592dd6b23bca793043f1e9f6273ae87a5230b81f4b"
+      ],
+      "source_archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+      "public_and_candidate_exit": 1,
+      "cli_stdout_sha256": "a89bf447a973ab18134f99f1a23c042ea0ab120a110547d67165e5171f2b3a1b",
+      "cli_stderr_sha256": "04464f2b5a072bcde3471dc157e80a4b4cff2dc9ea45c8a287c9e72ee7dbbaa7",
+      "cli_diagnostic": "ERB/SEARCHBOUND01.ERB:8: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "mode_flags": [
+        "--debug"
+      ],
+      "native_result_samples": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "diagnostic_code": "E_LOAD"
+    },
+    "UIQUERY237_getkeytriggered_method_normal": {
+      "scope": "native_input_state",
+      "survey_pointer": "/main_scenarios/1220",
+      "fixture_sha256": {
+        "ERB/SEARCHBOUND01.ERB": "c670acc2410ebeadc8ce410c3535abec591ccee6974e4387b85f03a6a6ac9f67",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": [
+        "a083b9cff97d907a3a99e2a2c59dc4c5dc06db7d254db49ec8dd7206af18b35c",
+        "a083b9cff97d907a3a99e2a2c59dc4c5dc06db7d254db49ec8dd7206af18b35c"
+      ],
+      "source_archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+      "public_and_candidate_exit": 1,
+      "cli_stdout_sha256": "33b5504986cd8f3dcd399dc0fa8e1a8361329bb71794571cd211ae8b21ea16a1",
+      "cli_stderr_sha256": "04464f2b5a072bcde3471dc157e80a4b4cff2dc9ea45c8a287c9e72ee7dbbaa7",
+      "cli_diagnostic": "ERB/SEARCHBOUND01.ERB:8: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "mode_flags": [
+        "--debug"
+      ],
+      "native_result_samples": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "diagnostic_code": "E_LOAD"
+    },
+    "UIQUERY237_mousex_expr_normal": {
+      "scope": "native_pointer_state",
+      "survey_pointer": "/main_scenarios/1221",
+      "fixture_sha256": {
+        "ERB/SEARCHBOUND01.ERB": "64f2d7b926313fcd717fce253f5709a1f2957dd6f696b29991ca5a4fa36a3de6",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": [
+        "c2f476859522543488bf7d1e34c7c36c24a9a17dbbc998e93183e997cdf268a4",
+        "fcb7b21507eb5410536c64985f11cbaa1b7e8c12802b80a49e06dad5ae9361b5"
+      ],
+      "source_archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+      "public_and_candidate_exit": 1,
+      "cli_stdout_sha256": "5c890de036909e0209c623aaf841f5b255bf6d31b79e70d34741ff3907b3eeb0",
+      "cli_stderr_sha256": "e7aaa360ba918dbc2fa00219b1472f8ef5f636304c0add868f3ded65ce5fc978",
+      "cli_diagnostic": "ERB/SEARCHBOUND01.ERB:8: E_FUNCTION: Unknown function @MOUSEX",
+      "mode_flags": [
+        "--debug"
+      ],
+      "native_result_samples": null,
+      "diagnostic_code": "E_FUNCTION"
+    },
+    "UIQUERY237_mousex_method_normal": {
+      "scope": "native_pointer_state",
+      "survey_pointer": "/main_scenarios/1222",
+      "fixture_sha256": {
+        "ERB/SEARCHBOUND01.ERB": "50a032710a8717bf05f1555f3a04d7f6bc448882940fdd9b5a7b51df2efbd00a",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": [
+        "eba46b3a9477e3389083faf0d1bdd772e722b86e4a3fc61c1b825991fb4ae6fc",
+        "735fc844cd65e63a98708562db572d5be6def2466b8dd275c578aab14dec5b37"
+      ],
+      "source_archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+      "public_and_candidate_exit": 1,
+      "cli_stdout_sha256": "6ccddd8faec5228b2d65ede12a7e6b8e6fa3cc1d211cf8ae9304a4cf0f48ac12",
+      "cli_stderr_sha256": "04464f2b5a072bcde3471dc157e80a4b4cff2dc9ea45c8a287c9e72ee7dbbaa7",
+      "cli_diagnostic": "ERB/SEARCHBOUND01.ERB:8: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "mode_flags": [
+        "--debug"
+      ],
+      "native_result_samples": [
+        [
+          -164,
+          -164
+        ],
+        [
+          -242,
+          -242
+        ]
+      ],
+      "diagnostic_code": "E_LOAD"
+    },
+    "UIQUERY237_mousey_expr_normal": {
+      "scope": "native_pointer_state",
+      "survey_pointer": "/main_scenarios/1223",
+      "fixture_sha256": {
+        "ERB/SEARCHBOUND01.ERB": "4d27ecd6bacaa2e532d4a107595e15b9acbc6722ea8bd2322d1c91ef505ed04e",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": [
+        "70945315d5cc8aa759e12ef10524a6b6c7e064f2f8f1c16ec9aea15163babe03",
+        "796cc5f112facae16aa4119554c2388f7a84844fa30f8c005b5105d9c33a4516"
+      ],
+      "source_archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+      "public_and_candidate_exit": 1,
+      "cli_stdout_sha256": "e735b3011253a7950a93eec74a6193e6802c8e2cf420473e99a0bb567e145477",
+      "cli_stderr_sha256": "be6db6c7982c2f28770f13e48b06d1c1cd6e6d661cc3ecefc101e2287e9d5d93",
+      "cli_diagnostic": "ERB/SEARCHBOUND01.ERB:8: E_FUNCTION: Unknown function @MOUSEY",
+      "mode_flags": [
+        "--debug"
+      ],
+      "native_result_samples": null,
+      "diagnostic_code": "E_FUNCTION"
+    },
+    "UIQUERY237_mousey_method_normal": {
+      "scope": "native_pointer_state",
+      "survey_pointer": "/main_scenarios/1224",
+      "fixture_sha256": {
+        "ERB/SEARCHBOUND01.ERB": "bec9e126f6883bae758dd1b42a1fdd162a1369a973bbbd7e4e722667ddd6cff0",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": [
+        "79a0bae7a9764e2eaf7f62c735beff458229807c5fade7087df63e9b56548837",
+        "74730ea49877fa842087a91a37793d809b70ca5d46231aadff1cb6fce688f41a"
+      ],
+      "source_archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+      "public_and_candidate_exit": 1,
+      "cli_stdout_sha256": "b9fd5eb262e29f389dc0a277b4324c7c2a1b273a02b2aa227f716fb7caf7ca0a",
+      "cli_stderr_sha256": "04464f2b5a072bcde3471dc157e80a4b4cff2dc9ea45c8a287c9e72ee7dbbaa7",
+      "cli_diagnostic": "ERB/SEARCHBOUND01.ERB:8: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "mode_flags": [
+        "--debug"
+      ],
+      "native_result_samples": [
+        [
+          -620,
+          -620
+        ],
+        [
+          -672,
+          -672
+        ]
+      ],
+      "diagnostic_code": "E_LOAD"
+    },
+    "UIQUERY237_isactive_method_normal": {
+      "scope": "native_window_state",
+      "survey_pointer": "/main_scenarios/1226",
+      "fixture_sha256": {
+        "ERB/SEARCHBOUND01.ERB": "3bfee4842ec6f4cb60668e41fa9a306135f90535a12912c966b4ebeda4395b31",
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc"
+      },
+      "native_log_sha256": [
+        "4c5a06f0694d5d1c1528dfcb059d3d58dc5f7e5e8bf9df1ba2261848ea3b0d34",
+        "4c5a06f0694d5d1c1528dfcb059d3d58dc5f7e5e8bf9df1ba2261848ea3b0d34"
+      ],
+      "source_archive_sha256": "b59b39787b2214c4edac89dfb4921f7e02f657fb8c9cd121aa1b21f8395997c5",
+      "public_and_candidate_exit": 1,
+      "cli_stdout_sha256": "63309b8af7dcd5731117bf6e7790857c4774fcf107dfedcb32f4972f63cb62ee",
+      "cli_stderr_sha256": "04464f2b5a072bcde3471dc157e80a4b4cff2dc9ea45c8a287c9e72ee7dbbaa7",
+      "cli_diagnostic": "ERB/SEARCHBOUND01.ERB:8: E_LOAD: ERBコードに解釈不可能な行があるためEmueraを終了します",
+      "mode_flags": [
+        "--debug"
+      ],
+      "native_result_samples": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "diagnostic_code": "E_LOAD"
+    }
+  }
+}

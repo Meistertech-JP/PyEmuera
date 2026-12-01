@@ -1,0 +1,439 @@
+{
+  "scenario_register_sha256": "32f008d1e6ebf6a373a080484b8a493d173bcff6b911249d8b6bf6e894295195",
+  "survey_case_audit_sha256": "a40a61af36d638acfbbbf2c33b8f8079f272ee16521c2e0944f3e3dc02d4c176",
+  "cases": {
+    "GRAPHICSSCOPE_GCREATEEXPR": {
+      "files": {
+        "native.log": {
+          "path": "evidence/graphics-scope-originals-20261125/GRAPHICSSCOPE_GCREATEEXPR/native.log",
+          "role": "two_identical_native_logs",
+          "sha256": "fe0892589d6661d6b5152e244097ae9ece853bc23d26b1fa5056975c44f9438b",
+          "source": "graphics-invocation-scope-20261113-153"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/graphics-scope-originals-20261125/GRAPHICSSCOPE_GCREATEEXPR/SEARCHBOUND01.ERB",
+          "role": "case_fixture",
+          "sha256": "6f2ebbfcb1ffa261fd0edfb5618903ad65ac40ad090cd623d83f9abc38b20052",
+          "source": "graphics-invocation-scope-20261113-153"
+        },
+        "emuera.config": {
+          "path": "evidence/compound-assignment-10-20261117/assets/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "shared_game_configuration",
+          "source": "shared_game_configuration_from_native_and_public_runs"
+        }
+      },
+      "line": 2,
+      "first_call": "B=GCREATE(0,16,16)",
+      "preparatory": false,
+      "native_observations": [
+        "AFTER=1"
+      ],
+      "done": "DONE"
+    },
+    "GRAPHICSSCOPE_GCREATECMD": {
+      "files": {
+        "native.log": {
+          "path": "evidence/graphics-scope-originals-20261125/GRAPHICSSCOPE_GCREATECMD/native.log",
+          "role": "two_identical_native_logs",
+          "sha256": "fe0892589d6661d6b5152e244097ae9ece853bc23d26b1fa5056975c44f9438b",
+          "source": "graphics-invocation-scope-20261113-153"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/graphics-scope-originals-20261125/GRAPHICSSCOPE_GCREATECMD/SEARCHBOUND01.ERB",
+          "role": "case_fixture",
+          "sha256": "286e06ec37f9b21b2f68b2cbeb5043c2f333651c8692c424562a8ea64eebfff5",
+          "source": "graphics-invocation-scope-20261113-153"
+        },
+        "emuera.config": {
+          "path": "evidence/compound-assignment-10-20261117/assets/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "shared_game_configuration",
+          "source": "shared_game_configuration_from_native_and_public_runs"
+        }
+      },
+      "line": 2,
+      "first_call": "GCREATE 0,16,16",
+      "preparatory": false,
+      "native_observations": [
+        "AFTER=1"
+      ],
+      "done": "DONE"
+    },
+    "GRAPHICSSCOPE_GCREATEDEXPR": {
+      "files": {
+        "native.log": {
+          "path": "evidence/multi-group-101-20261117/assets/34a3d88ac0fa08af7991acc3686300639cb4e5c1b424bd32aea17831305ee1d7.bin",
+          "sha256": "34a3d88ac0fa08af7991acc3686300639cb4e5c1b424bd32aea17831305ee1d7",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/graphics-scope-originals-20261125/GRAPHICSSCOPE_GCREATEDEXPR/SEARCHBOUND01.ERB",
+          "role": "case_fixture",
+          "sha256": "2125e9a32de0e388d97706b2d9d91400c53998c0fbfb9a6f5f4f517d22001a09",
+          "source": "graphics-invocation-scope-20261113-153"
+        },
+        "emuera.config": {
+          "path": "evidence/compound-assignment-10-20261117/assets/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "shared_game_configuration",
+          "source": "shared_game_configuration_from_native_and_public_runs"
+        }
+      },
+      "line": 2,
+      "first_call": "B=GCREATED(0)",
+      "preparatory": false,
+      "native_observations": [
+        "AFTER=0"
+      ],
+      "done": "DONE"
+    },
+    "GRAPHICSSCOPE_GCREATEDCMD": {
+      "files": {
+        "native.log": {
+          "path": "evidence/multi-group-101-20261117/assets/34a3d88ac0fa08af7991acc3686300639cb4e5c1b424bd32aea17831305ee1d7.bin",
+          "sha256": "34a3d88ac0fa08af7991acc3686300639cb4e5c1b424bd32aea17831305ee1d7",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/graphics-scope-originals-20261125/GRAPHICSSCOPE_GCREATEDCMD/SEARCHBOUND01.ERB",
+          "role": "case_fixture",
+          "sha256": "b37ec9d0da6c2b743ac47946d41a5fe1424f66be1f6418559a7caee3e2597c41",
+          "source": "graphics-invocation-scope-20261113-153"
+        },
+        "emuera.config": {
+          "path": "evidence/compound-assignment-10-20261117/assets/native-01/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "shared_game_configuration",
+          "source": "shared_game_configuration_from_native_and_public_runs"
+        }
+      },
+      "line": 2,
+      "first_call": "GCREATED 0",
+      "preparatory": false,
+      "native_observations": [
+        "AFTER=0"
+      ],
+      "done": "DONE"
+    },
+    "GRAPHICS232_gcreatefromfile-expression-positive": {
+      "files": {
+        "native.log": {
+          "path": "evidence/graphics-native-saved-20261117/assets/FILE/raw/native-01.bin",
+          "sha256": "a5bbdd0cf8f82f7fe4400cff4268f65239359005259fa5e81af80a228564ac01",
+          "role": "indexed_output",
+          "source": "core_run_output_index"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gcreatefromfile-expression-positive/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "3a21ce02db678cec9b47619ac1325d53df0fb34412c63013fa262dc6aed0ed4f",
+          "role": "exact ERB fixture",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "emuera.config": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gcreatefromfile-expression-positive/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "resources/PIX232.BMP": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gcreatefromfile-expression-positive/inputs/resources/PIX232.BMP",
+          "sha256": "38ed6e6bf1c90a869cffed28a65fcf7b14c8eb6f0ae95762219f073e05ca5210",
+          "role": "exact authored BMP fixture copied from case221 donor",
+          "source": "archived_graphics232_observed_historical"
+        }
+      },
+      "line": 9,
+      "first_call": "B=GCREATEFROMFILE(ZZ232ID(232),ZZ232FILE(\"PIX232.BMP\"))",
+      "preparatory": false,
+      "native_observations": [
+        "OBS_BMP",
+        "RET=1",
+        "R=701",
+        "EVAL=12",
+        "EXISTS=1",
+        "OBS_EXISTING",
+        "RET=0",
+        "R=701",
+        "EVAL=1",
+        "EXISTS=1",
+        "OBS_OWNPNG",
+        "RET=1",
+        "R=701",
+        "EVAL=12",
+        "EXISTS=1"
+      ],
+      "done": "DONE232"
+    },
+    "GRAPHICS232_gcreatefromfile-method-positive": {
+      "files": {
+        "native.log": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gcreatefromfile-method-positive/outputs/Emuera/native-01/emuera.log",
+          "sha256": "5015eb4021c7978c05dd23383a7243c98626f3f44b6e1020b4241ce2a98ed1c6",
+          "role": "original Native OUTPUTLOG",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gcreatefromfile-method-positive/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "220ae9b2aba8b7afab9431e21ee5299a4a31f006fd61d5afe3e5d68cf8e08e59",
+          "role": "exact ERB fixture",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "emuera.config": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gcreatefromfile-method-positive/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "resources/PIX232.BMP": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gcreatefromfile-method-positive/inputs/resources/PIX232.BMP",
+          "sha256": "38ed6e6bf1c90a869cffed28a65fcf7b14c8eb6f0ae95762219f073e05ca5210",
+          "role": "exact authored BMP fixture copied from case221 donor",
+          "source": "archived_graphics232_observed_historical"
+        }
+      },
+      "line": 9,
+      "first_call": "GCREATEFROMFILE ZZ232ID(232),ZZ232FILE(\"PIX232.BMP\")",
+      "preparatory": false,
+      "native_observations": [
+        "OBS_BMP",
+        "RET=1",
+        "R=1",
+        "EVAL=12",
+        "EXISTS=1",
+        "OBS_EXISTING",
+        "RET=0",
+        "R=0",
+        "EVAL=1",
+        "EXISTS=1",
+        "OBS_OWNPNG",
+        "RET=1",
+        "R=1",
+        "EVAL=12",
+        "EXISTS=1"
+      ],
+      "done": "DONE232"
+    },
+    "GRAPHICS232_gsave-method-positive": {
+      "files": {
+        "native.log": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gsave-method-positive/outputs/Emuera/native-01/emuera.log",
+          "sha256": "e4ece5f960261a44c2526106d81e531cb91cb9a67c087007b8301904e6c68792",
+          "role": "original Native OUTPUTLOG",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gsave-method-positive/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "bda331fcaf2c32f223f97fbcc7343dc602ef934da60debd874c0e67592e984db",
+          "role": "exact ERB fixture",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "emuera.config": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gsave-method-positive/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "resources/PIX232.BMP": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gsave-method-positive/inputs/resources/PIX232.BMP",
+          "sha256": "38ed6e6bf1c90a869cffed28a65fcf7b14c8eb6f0ae95762219f073e05ca5210",
+          "role": "exact authored BMP fixture copied from case221 donor",
+          "source": "archived_graphics232_observed_historical"
+        }
+      },
+      "line": 8,
+      "first_call": "B=GCREATEFROMFILE(232,\"PIX232.BMP\")",
+      "preparatory": true,
+      "native_observations": [
+        "OBS_SAVE",
+        "RET=1",
+        "R=1",
+        "EVAL=12",
+        "EXISTS=1",
+        "OBS_NEGATIVE_SLOT",
+        "RET=0",
+        "R=0",
+        "EVAL=12",
+        "EXISTS=1",
+        "OBS_OVER_SLOT",
+        "RET=0",
+        "R=0",
+        "EVAL=12",
+        "EXISTS=1"
+      ],
+      "done": "DONE232"
+    },
+    "GRAPHICS232_gload-method-positive": {
+      "files": {
+        "native.log": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gload-method-positive/outputs/Emuera/native-01/emuera.log",
+          "sha256": "61591a673b93e128f53158e05f5b544763db47215d6b81132580f473eb3e3df9",
+          "role": "original Native OUTPUTLOG",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gload-method-positive/inputs/ERB/SEARCHBOUND01.ERB",
+          "sha256": "241d4d130f4062f11e398a4f4259504da30cf20b68ea916d74457d33802345fa",
+          "role": "exact ERB fixture",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "emuera.config": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gload-method-positive/inputs/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "exact runtime config",
+          "source": "archived_graphics232_observed_historical"
+        },
+        "resources/PIX232.BMP": {
+          "path": "evidence/graphics232-observed-historical/GRAPHICS232_gload-method-positive/inputs/resources/PIX232.BMP",
+          "sha256": "38ed6e6bf1c90a869cffed28a65fcf7b14c8eb6f0ae95762219f073e05ca5210",
+          "role": "exact authored BMP fixture copied from case221 donor",
+          "source": "archived_graphics232_observed_historical"
+        }
+      },
+      "line": 8,
+      "first_call": "B=GCREATEFROMFILE(232,\"PIX232.BMP\")",
+      "preparatory": true,
+      "native_observations": [
+        "OBS_LOAD",
+        "RET=1",
+        "R=1",
+        "EVAL=12",
+        "EXISTS=1",
+        "OBS_EXISTING",
+        "RET=0",
+        "R=0",
+        "EVAL=1",
+        "EXISTS=1",
+        "OBS_NEGATIVE_SLOT",
+        "RET=0",
+        "R=0",
+        "EVAL=12",
+        "EXISTS=0",
+        "OBS_OVER_SLOT",
+        "RET=0",
+        "R=0",
+        "EVAL=12",
+        "EXISTS=0"
+      ],
+      "done": "DONE232"
+    },
+    "RECEIPT252_expression_function_GCREATED": {
+      "files": {
+        "native.log": {
+          "path": "evidence/permission-and-availability-original-historical/RECEIPT252_expression_function_GCREATED/native.log",
+          "sha256": "34a3d88ac0fa08af7991acc3686300639cb4e5c1b424bd32aea17831305ee1d7",
+          "role": "native_transcript",
+          "source": "permission_availability_verified_original_hashes"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/permission-and-availability-original-historical/inputs/2125e9a32de0e388d97706b2d9d91400c53998c0fbfb9a6f5f4f517d22001a09/SEARCHBOUND01.ERB",
+          "sha256": "2125e9a32de0e388d97706b2d9d91400c53998c0fbfb9a6f5f4f517d22001a09",
+          "role": "historical_input",
+          "source": "permission_availability_verified_original_hashes"
+        },
+        "emuera.config": {
+          "path": "evidence/permission-and-availability-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "historical_input",
+          "source": "permission_availability_verified_original_hashes"
+        }
+      },
+      "line": 2,
+      "first_call": "B=GCREATED(0)",
+      "preparatory": false,
+      "native_observations": [
+        "AFTER=0"
+      ],
+      "done": "DONE"
+    },
+    "RECEIPT252_expression_function_GCREATE": {
+      "files": {
+        "native.log": {
+          "path": "evidence/permission-and-availability-original-historical/RECEIPT252_expression_function_GCREATE/native.log",
+          "sha256": "fe0892589d6661d6b5152e244097ae9ece853bc23d26b1fa5056975c44f9438b",
+          "role": "native_transcript",
+          "source": "permission_availability_verified_original_hashes"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/permission-and-availability-original-historical/inputs/6f2ebbfcb1ffa261fd0edfb5618903ad65ac40ad090cd623d83f9abc38b20052/SEARCHBOUND01.ERB",
+          "sha256": "6f2ebbfcb1ffa261fd0edfb5618903ad65ac40ad090cd623d83f9abc38b20052",
+          "role": "historical_input",
+          "source": "permission_availability_verified_original_hashes"
+        },
+        "emuera.config": {
+          "path": "evidence/permission-and-availability-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "historical_input",
+          "source": "permission_availability_verified_original_hashes"
+        }
+      },
+      "line": 2,
+      "first_call": "B=GCREATE(0,16,16)",
+      "preparatory": false,
+      "native_observations": [
+        "AFTER=1"
+      ],
+      "done": "DONE"
+    },
+    "RECEIPT252_method_as_command_GCREATED": {
+      "files": {
+        "native.log": {
+          "path": "evidence/permission-and-availability-original-historical/RECEIPT252_method_as_command_GCREATED/native.log",
+          "sha256": "34a3d88ac0fa08af7991acc3686300639cb4e5c1b424bd32aea17831305ee1d7",
+          "role": "native_transcript",
+          "source": "permission_availability_verified_original_hashes"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/permission-and-availability-original-historical/inputs/b37ec9d0da6c2b743ac47946d41a5fe1424f66be1f6418559a7caee3e2597c41/SEARCHBOUND01.ERB",
+          "sha256": "b37ec9d0da6c2b743ac47946d41a5fe1424f66be1f6418559a7caee3e2597c41",
+          "role": "historical_input",
+          "source": "permission_availability_verified_original_hashes"
+        },
+        "emuera.config": {
+          "path": "evidence/permission-and-availability-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "historical_input",
+          "source": "permission_availability_verified_original_hashes"
+        }
+      },
+      "line": 2,
+      "first_call": "GCREATED 0",
+      "preparatory": false,
+      "native_observations": [
+        "AFTER=0"
+      ],
+      "done": "DONE"
+    },
+    "RECEIPT252_method_as_command_GCREATE": {
+      "files": {
+        "native.log": {
+          "path": "evidence/permission-and-availability-original-historical/RECEIPT252_method_as_command_GCREATE/native.log",
+          "sha256": "fe0892589d6661d6b5152e244097ae9ece853bc23d26b1fa5056975c44f9438b",
+          "role": "native_transcript",
+          "source": "permission_availability_verified_original_hashes"
+        },
+        "ERB/SEARCHBOUND01.ERB": {
+          "path": "evidence/permission-and-availability-original-historical/inputs/286e06ec37f9b21b2f68b2cbeb5043c2f333651c8692c424562a8ea64eebfff5/SEARCHBOUND01.ERB",
+          "sha256": "286e06ec37f9b21b2f68b2cbeb5043c2f333651c8692c424562a8ea64eebfff5",
+          "role": "historical_input",
+          "source": "permission_availability_verified_original_hashes"
+        },
+        "emuera.config": {
+          "path": "evidence/permission-and-availability-original-historical/inputs/f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc/emuera.config",
+          "sha256": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+          "role": "historical_input",
+          "source": "permission_availability_verified_original_hashes"
+        }
+      },
+      "line": 2,
+      "first_call": "GCREATE 0,16,16",
+      "preparatory": false,
+      "native_observations": [
+        "AFTER=1"
+      ],
+      "done": "DONE"
+    }
+  }
+}

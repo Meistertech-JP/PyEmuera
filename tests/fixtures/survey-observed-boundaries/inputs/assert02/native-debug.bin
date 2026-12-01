@@ -1,0 +1,6 @@
+TRACE_BEFORE_ASSERT
+ASSERT02.ERBの3行目でエラーが発生しました:Emuera1824+v24
+ASSERT 0
+エラー内容：ASSERT文の引数が0です
+現在の関数：@SYSTEM_TITLE（ASSERT02.ERBの1行目）
+関数呼び出しスタック：

@@ -7,7 +7,6 @@ flags and prior variable writes are not rolled back on a later failure.
 
 from .expr import integer
 from .argument_counts import expect
-from .errors import EraError, Unsupported
 from .text import split_args
 
 NAMES = frozenset(
@@ -30,7 +29,7 @@ def execute(vm, op, arg, console, clock_module):
 
     SKIPDISP writes flags before RESULT; GETTIME reads each component separately
     then writes RESULT before sampling RESULTS. VOID arguments are discarded.
-    NOSKIP stores the previous flag in the active frame; ENDNOSKIP restores it.
+    Native Process.ScriptProc shares one saved skip flag across calls.
     The helper does not own VM frame unwinding or runtime argument diagnostics.
     """
     if op == 'RESET_STAIN':
@@ -45,18 +44,27 @@ def execute(vm, op, arg, console, clock_module):
         # Reference source sets RESULT to the flag; some older prose documents say 0.
         vm.set('RESULT', int(console.skip_print))
         return True
-    if op in {'NOSKIP', 'ENDNOSKIP'}:
-        marks = vm.frames[-1].skip_marks
-        if op == 'NOSKIP':
-            marks.append(console.skip_print)
-            console.skip_print = False
-        else:
-            if not marks:
-                raise EraError('ENDNOSKIP reached without active NOSKIP', code='E_FLOW')
-            console.skip_print = marks.pop()
+    if op == 'NOSKIP':
+        vm.saved_skip_print = console.skip_print
+        console.skip_print = False
+        return True
+    if op == 'ENDNOSKIP':
+        if vm.saved_skip_print:
+            console.skip_print = True
         return True
     if op in {'RESETDATA', 'RESETGLOBAL'}:
         vm.reset(op == 'RESETGLOBAL')
+        if op == 'RESETDATA':
+            # Native RESETDATA also calls Console.ResetStyle(), which restores
+            # the default color, font style, font and LEFT alignment. RESETGLOBAL
+            # leaves the display state untouched.
+            vm.ui.update(
+                color=vm.default_color,
+                style=0,
+                alignment='LEFT',
+                font=vm.data.config.get('フォント名', 'ＭＳ ゴシック'),
+            )
+            vm.console.reset_style()
         return True
     if op == 'GETTIME':
         from .runtime_queries import numeric_time

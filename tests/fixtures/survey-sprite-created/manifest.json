@@ -1,0 +1,38 @@
+{
+  "native_repetitions_identical": 2,
+  "cases": {
+    "SHAPEIMG229_image_presence_control": {
+      "files": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "emuera.log": "d45b6bd4ecc6e6dd7e5e9e83448cb88a18df18e2c45d24873799e1ed084da233",
+        "ERB/SEARCHBOUND01.ERB": "b865e7649e3cdf45b5ae0ba7752f151b1e6a3db66bfd32fa92489e3ab692b210",
+        "resources/PIX221.BMP": "38ed6e6bf1c90a869cffed28a65fcf7b14c8eb6f0ae95762219f073e05ca5210",
+        "resources/SPRITE229.csv": "c45d4c56da40c85ac5306df93be15a0dbf87eb31251f4f15444bca1c7866f2c7"
+      },
+      "gui_fold": true,
+      "archive_collection": "print-shapes-images-20261113-229/image_presence_control"
+    },
+    "SPRITECREATED_EXISTING_RESOURCE_DIRECT_20261113": {
+      "files": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "emuera.log": "73aae6cee78826e50d06bb8b81c56e7830dbdc49038e005af4babc4a646db9e9",
+        "ERB/SEARCHBOUND01.ERB": "0acfd59cbed17878d3e02900069b2fba11f64ca4514ba956cfa14c279f27f6b3",
+        "resources/PIX221.BMP": "38ed6e6bf1c90a869cffed28a65fcf7b14c8eb6f0ae95762219f073e05ca5210",
+        "resources/SPRITE229.csv": "c45d4c56da40c85ac5306df93be15a0dbf87eb31251f4f15444bca1c7866f2c7"
+      },
+      "gui_fold": false,
+      "archive_collection": "spritecreated-existing-20261113"
+    },
+    "SPRITECREATEDCMD_ACTIVE_RESOURCE_20261115": {
+      "files": {
+        "emuera.config": "f08f478f133fa2b1b0887d3a48934138860f3b13be623ecbba453ed85e9a11cc",
+        "emuera.log": "add5ee98a4085455b43baf5bf73d8f2fa4a7eab6e949b5f7d68c5985db1527bb",
+        "ERB/SEARCHBOUND01.ERB": "cb4b3e7c14780c181d4a25ee9f30ee76be65fe3b6a822f701d7afb3271d4bf8e",
+        "resources/PIX221.BMP": "38ed6e6bf1c90a869cffed28a65fcf7b14c8eb6f0ae95762219f073e05ca5210",
+        "resources/SPRITE229.csv": "c45d4c56da40c85ac5306df93be15a0dbf87eb31251f4f15444bca1c7866f2c7"
+      },
+      "gui_fold": false,
+      "archive_collection": "spritecreated-command-positive-20261115"
+    }
+  }
+}
