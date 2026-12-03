@@ -3721,6 +3721,8 @@ tests/test_graphics_v2_window.py
 tests/test_gui_bundled_route.py
 tests/test_gui_distribution.py
 tests/test_gui_tooltip.py
+tests/test_gui_translation_credentials.py
+tests/test_gui_translation_setup.py
 tests/test_input_html_a8.py
 tests/test_instruction_policy.py
 tests/test_jsonl_api.py
@@ -3959,6 +3961,7 @@ tools/reference_gui/__init__.py
 tools/reference_gui/__main__.py
 tools/reference_gui/chunks.py
 tools/reference_gui/client.py
+tools/reference_gui/credentials.py
 tools/reference_gui/dialogs.py
 tools/reference_gui/macros.py
 tools/reference_gui/menus.py

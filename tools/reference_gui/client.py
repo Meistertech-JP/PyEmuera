@@ -13,7 +13,7 @@ from .tk_host import TkHost
 from .chunks import fetch
 from .pictures import Pictures, key
 from .tooltip import Tooltip
-from .wire import PROTOCOL
+from .wire import BUNDLED_PROFILES, PROTOCOL, ROOT, Pipe, default_engine, engine_command, translation_settings
 
 
 @dataclass(eq=False)
@@ -27,8 +27,10 @@ class TranslatedUnit:
 
 
 class Client:
-    def __init__(self, root, runtime, translation=None):
+    def __init__(self, root, runtime, translation=None, *, engine=None):
         self.root, self.runtime, self.translation = root, runtime, translation
+        self.engine = Path(engine) if engine is not None else default_engine(ROOT)
+        self.translation_credential_names = set()
         self.session = self.epoch = self.input = None
         self.next_id = 0
         self.frame = {}
@@ -65,28 +67,22 @@ class Client:
         self.tooltip_settings = {}
         self.canvas.bind("<Leave>", self.leave)
         self.transcript = tk.StringVar(root)
-        self.transcript_trace = None
-        if translation:
-            overlay = ttk.Frame(root)
-            overlay.grid(row=1, column=0, sticky="ew")
-            translated_text = tk.Text(overlay, height=3, width=1, wrap="word", state="disabled",
-                                      font="TkDefaultFont", borderwidth=0)
-            overlay_scroll = ttk.Scrollbar(overlay, command=translated_text.yview)
-            translated_text.configure(yscrollcommand=overlay_scroll.set)
-            overlay_scroll.pack(side="right", fill="y")
-            translated_text.pack(side="left", fill="both", expand=True)
-            def update_text(*args):
-                translated_text.configure(state="normal")
-                translated_text.delete("1.0", "end")
-                translated_text.insert("1.0", self.transcript.get())
-                translated_text.configure(state="disabled")
-            self.transcript_trace = self.transcript.trace_add("write", update_text)
-            menu = tk.Menu(root)
-            options = tk.Menu(menu, tearoff=False)
-            options.add_command(label="Choose translation profile…", command=self.switch_profile)
-            options.add_command(label="Toggle translation", command=self.toggle_translation)
-            menu.add_cascade(label="Translation", menu=options)
-            root.configure(menu=menu)
+        self.translation_pane = ttk.Frame(root)
+        self.translation_pane.grid(row=1, column=0, sticky="ew")
+        translated_text = tk.Text(self.translation_pane, height=3, width=1, wrap="word", state="disabled",
+                                  font="TkDefaultFont", borderwidth=0)
+        overlay_scroll = ttk.Scrollbar(self.translation_pane, command=translated_text.yview)
+        translated_text.configure(yscrollcommand=overlay_scroll.set)
+        overlay_scroll.pack(side="right", fill="y")
+        translated_text.pack(side="left", fill="both", expand=True)
+        def update_text(*args):
+            translated_text.configure(state="normal")
+            translated_text.delete("1.0", "end")
+            translated_text.insert("1.0", self.transcript.get())
+            translated_text.configure(state="disabled")
+        self.transcript_trace = self.transcript.trace_add("write", update_text)
+        self.add_translation_menu()
+        self.update_translation_pane()
         self.input_history = [None] * 100
         self.history_index = self.last_history_index = len(self.input_history)
         self.one_prefix = ""
@@ -129,6 +125,7 @@ class Client:
         if event.widget != self.root:
             return
         self.closed = True
+        self.stop_translation()
         self.entry_text.trace_remove("write", self.entry_trace)
         self.tooltip.clear()
         self.release_pictures()
@@ -406,6 +403,8 @@ class Client:
             return "break"
 
     def translate(self, method, params):
+        if method == "configure":
+            raise ValueError("Select a translation profile to start a new worker")
         if not self.translation:
             return None
         self.next_id += 1
@@ -416,34 +415,84 @@ class Client:
             return None
         return str(self.next_id)
 
-    def translation_failed(self, error):
-        self.translation = None
+    def add_translation_menu(self):
+        menu = tk.Menu(self.root)
+        self.translation_menu = tk.Menu(menu, tearoff=False)
+        for label, filename in (("DeepL Free", "deepl-free.json"), ("OpenAI", "openai.json")):
+            self.translation_menu.add_command(label=label,
+                                              command=lambda f=filename: self.switch_profile(BUNDLED_PROFILES / f))
+        self.translation_menu.add_command(label="Choose translation profile…", command=self.switch_profile)
+        self.translation_menu.add_command(label="Toggle translation", command=self.toggle_translation)
+        menu.add_cascade(label="Translation", menu=self.translation_menu)
+        self.root.configure(menu=menu)
+
+    def update_translation_pane(self):
+        self.translation_menu.entryconfigure("Toggle translation", state="normal" if self.translation else "disabled")
+        if self.translation_enabled:
+            self.translation_pane.grid()
+        else:
+            self.translation_pane.grid_remove()
+
+    def stop_translation(self):
+        peer, self.translation = self.translation, None
+        self.change_profile_id = self.translation_generation = None
         self.translation_enabled = False
-        self.translated.clear()
-        self.transcript.set("")
+        if peer is not None and peer is not self.runtime:
+            try:
+                peer.send({"id":"shutdown", "method":"shutdown", "params":{}})
+            except (ValueError, BufferError, OSError):
+                pass
+            finally:
+                peer.close()
+        if not self.closed:
+            self.translated.clear()
+            self.transcript.set("")
+            self.update_hover()
+            self.update_translation_pane()
+
+    def translation_failed(self, error):
+        self.stop_translation()
         self.status.set(f"Translation disconnected: {error}")
 
-    def switch_profile(self):
-        path = filedialog.askopenfilename(parent=self.root, filetypes=[("JSON profile", "*.json")])
-        if path:
-            try:
-                profile = json.loads(Path(path).read_text(encoding="utf-8-sig"))
-                self.change_profile_id = self.translate("configure", {"profile": profile})
-                self.translation_generation = None
-                self.translated.clear()
-                self.transcript.set("")
-            except (ValueError, OSError) as exc:
-                self.status.set(str(exc))
+    def switch_profile(self, path=None):
+        if path is None:
+            path = filedialog.askopenfilename(parent=self.root, filetypes=[("JSON profile", "*.json")])
+        if not path:
+            return False
+        try:
+            settings = translation_settings(self.root, path, self.translation_credential_names)
+        except (ValueError, OSError) as exc:
+            self.status.set(str(exc))
+            return False
+        if settings is None or self.closed:
+            return False
+        profile, environment = settings
+        if profile.get("api_key_env"):
+            self.translation_credential_names.add(profile["api_key_env"].upper())
+        self.stop_translation()
+        try:
+            self.translation = Pipe(engine_command(self.engine) + ["--translation-jsonl"], env=environment)
+            # Configure once, using the validated snapshot (the file can change while the dialog is open).
+            self.change_profile_id = "setup"
+            self.translation.send({"id":"setup", "method":"configure", "params":{"profile":profile}})
+        except (ValueError, BufferError, OSError) as exc:
+            self.translation_failed(exc)
+            return False
+        self.translation_enabled = True
+        self.update_translation_pane()
+        return True
 
     def toggle_translation(self):
         if self.translation is None:
             return
         self.translation_enabled = not self.translation_enabled
+        self.update_translation_pane()
         if self.translation_enabled:
             self.observe_translation()
         else:
-            self.translate("observe", {"session": self.session, "epoch": self.epoch,
-                                      "deleted": list(self.nodes), "visible": [], "stable": False})
+            if self.session and self.change_profile_id is None:
+                self.translate("observe", {"session": self.session, "epoch": self.epoch,
+                                          "deleted": list(self.nodes), "visible": [], "stable": False})
             self.translated.clear()
             self.transcript.set("")
             self.update_hover()
@@ -456,7 +505,7 @@ class Client:
                            "node_id": node["node_id"], "node_revision": node["node_revision"]}})
 
     def observe_translation(self, deleted=()):
-        if self.translation and self.translation_enabled and self.session and self.frame:
+        if self.translation and self.translation_enabled and self.change_profile_id is None and self.session and self.frame:
             self.translate("observe", {"session": self.session, "epoch": self.epoch, "nodes": list(self.nodes.values()),
                            "visible": self.visible, "stable": bool(self.input), "deleted": list(deleted)})
 
@@ -476,17 +525,21 @@ class Client:
         self.update_hover()
 
     def on_translation(self, msg):
-        if msg.get("type") == "hello":
+        if msg.get("type") == "hello" and self.change_profile_id is None:
             self.translation_generation = msg["profile_generation"]
         if self.change_profile_id is not None and msg.get("id") == self.change_profile_id:
             self.change_profile_id = None
             if msg.get("ok"):
-                self.translation_enabled = True
                 self.translation_generation = msg["result"]["profile_generation"]
                 self.observe_translation()
+            else:
+                self.translation_failed(msg.get("error", "Invalid translation profile"))
+            return
         if msg.get("ok") is False or msg.get("event") == "translation.failed":
             self.status.set(str(msg.get("error", "Translation failed")))
         if msg.get("event") != "translation.result" or not self.translation_enabled:
+            return
+        if self.translation_generation is None:
             return
         target = msg["target"]
         if (target["session"] != self.session or target["epoch"] != self.epoch
@@ -707,15 +760,20 @@ class Client:
                 continue
             try:
                 for _ in range(16):
+                    if peer is not self.runtime and peer is not self.translation:
+                        break
                     try:
                         msg = peer.incoming.get_nowait()
                     except queue.Empty:
                         break
                     callback(msg)
-                if peer.error is not None and peer.incoming.empty():
+                    if self.closed:
+                        return
+                if (peer is self.runtime or peer is self.translation) and peer.error is not None and peer.incoming.empty():
                     raise peer.error
             except (KeyError, ValueError, BufferError, OSError, EOFError, tk.TclError) as exc:
                 if peer is self.runtime:
+                    self.stop_translation()
                     if not isinstance(exc, EOFError):
                         self.status.set(f"Runtime error: {exc}")
                     return
@@ -729,8 +787,6 @@ class Client:
         try:
             if self.session and self.runtime.error is None:
                 self.request("shutdown")
-            if self.translation and self.translation.error is None:
-                self.translate("shutdown", {})
         finally:
             self.root.destroy()
 

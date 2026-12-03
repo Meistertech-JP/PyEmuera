@@ -12,13 +12,17 @@ python -m tools.reference_gui "バリアントフォルダー" --engine PyEmuera
 
 ## 表示文を翻訳する
 
+通常どおりゲームを起動し、**Translation（翻訳）** メニューで **DeepL Free** または **OpenAI** を選びます。初めて使うときは、選んだサービスのAPIキーを入力してください。翻訳対象の表示文がそのサービスへ送られます。
+
+既存のキーが見つかると、現在のキーを使うか、別のキーを入力するかを選べます。「今回だけ」を選ぶと、ゲームを終了した後も元の設定を使えます。Windowsではユーザー環境変数への保存も選べます。この場合、同じユーザーで動く他のアプリからもキーを読み取れます。保存済みのキーを変更する場合は、上書きの確認が表示されます。
+
 参照 GUI は指定されたプロファイルで翻訳サービスを別プロセスとして起動します。たとえば LM Studio で同梱プロファイルのモデルを用意し、ローカルサーバーを起動してから次を実行します。
 
 ```sh
 python -m tools.reference_gui "バリアントフォルダー" --engine PyEmuera.pyz --translation-profile examples/translation/local-plamo3.json
 ```
 
-同梱設定は `examples/translation/` にあります。DeepL Free は `deepl-free.json` と環境変数 `DEEPL_AUTH_KEY`、OpenAI は `openai.json` と `OPENAI_API_KEY` を使います。外部サービスを選ぶと、翻訳対象の表示文をそのサービスに送ります。設定ファイルの `api_key_env` には環境変数の**名前**を指定してください。
+同梱プロファイルは `examples/translation/` にあります。CLIや自動試験では `DEEPL_AUTH_KEY` と `OPENAI_API_KEY` も使用できます。
 
 自分の接続先を使う場合は、プロファイルをコピーし、`base_url`、`model`、`source_lang`、`target_lang` を設定します。チャット形式は `openai_chat`、PLaMo Translate の raw completions は `openai_completions` です。モデルによってプロンプト形式が異なるため、PLaMo 2 と 3 には個別の設定例があります。翻訳サービスだけを起動して別のクライアントから制御することもできます。
 

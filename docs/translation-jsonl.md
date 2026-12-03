@@ -164,6 +164,8 @@ Read `lms_available` and, when present, `lms_server_running` and `lms_server_por
 
 Set `api_key_env` to the **name** of an environment variable inherited by the child, such as `DEEPL_AUTH_KEY` or `OPENAI_API_KEY`. The adapter reads the value for the HTTP request and sends it in the Authorization header. The profile fingerprint omits the credential variable name and value. Authenticated non-loopback endpoints require HTTPS; redirects are rejected and loopback requests bypass proxies.
 
+The reference GUI lets players select a service and enter its key in a masked field. A custom GUI can likewise supply that value in the environment of the translation child for the selected endpoint. Default to keeping any existing key and ask before changing persistent settings.
+
 The selected provider receives the protected display text and any supplied context. `protected_terms` masks literal matches in the display text; separately supplied context goes to providers that accept it. Request traces and `translation.result` can contain the original and translated text. For diagnostics, record job IDs and error codes when the text itself is unnecessary.
 
 ## Fixed runtime examples

@@ -4,13 +4,70 @@ from __future__ import annotations
 import json
 import os
 import queue
+import re
 import subprocess
+import sys
 import threading
 import time
 from pathlib import Path
+from urllib.parse import urlsplit
 
 MAX_LINE = 1024 * 1024
 PROTOCOL = "pyemuera.jsonl.2"
+CLOUD_KEYS = {"DEEPL_AUTH_KEY", "OPENAI_API_KEY"}
+ROOT = Path(__file__).resolve().parents[2]
+BUNDLED_PROFILES = ROOT / "examples" / "translation"
+
+
+def child_environment(*exclude):
+    private = CLOUD_KEYS.union(name.upper() for name in exclude)
+    return {name: os.environ[name] for name in os.environ if name.upper() not in private}
+
+
+def default_engine(root):
+    source = root / "run_pyemuera.py"
+    return source if source.is_file() else root / "PyEmuera.pyz"
+
+
+def engine_command(engine):
+    return [sys.executable, "-B", *(["-S"] if sys.flags.no_site else []), "-u", str(engine.resolve())]
+
+
+def translation_settings(parent, path, previous_credentials=()):
+    """Return the checked profile snapshot and a private child environment."""
+    profile = json.loads(Path(path).read_text(encoding="utf-8-sig"))
+    if not isinstance(profile, dict) or not isinstance(profile.get("base_url"), str):
+        raise ValueError("Translation profile requires a base_url")
+    env_name = profile.get("api_key_env")
+    if env_name is not None and (not isinstance(env_name, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", env_name)):
+        raise ValueError("Invalid api_key_env")
+    url = urlsplit(profile["base_url"])
+    providers = {
+        "api-free.deepl.com": ("DeepL Free", "DEEPL_AUTH_KEY", ("deepl",)),
+        "api.deepl.com": ("DeepL Pro", "DEEPL_AUTH_KEY", ("deepl",)),
+        "api.openai.com": ("OpenAI", "OPENAI_API_KEY", ("openai_chat", "openai_completions")),
+    }
+    provider = providers.get(url.hostname)
+    reserved = (env_name or "").upper() in CLOUD_KEYS
+    if provider is None:
+        if reserved:
+            raise ValueError("This credential requires its official HTTPS provider")
+        unused = set(previous_credentials) - {(env_name or "").upper()}
+        return profile, child_environment(*unused)
+    label, key_name, transports = provider
+    if (url.scheme != "https" or url.port not in (None, 443) or url.username is not None
+            or url.password is not None or url.query or url.fragment
+            or profile.get("transport") not in transports or (reserved and env_name.upper() != key_name)):
+        raise ValueError("Invalid official translation endpoint or credential")
+    from .credentials import choose_key
+    key_name = env_name or key_name
+    key = choose_key(parent, label, key_name)
+    if key is None:
+        return None
+    profile["api_key_env"] = key_name
+    environment = child_environment(key_name, *previous_credentials)
+    environment[key_name] = key
+    return profile, environment
 
 
 def encode(message):
@@ -30,15 +87,16 @@ def read_record(stream, limit):
 
 
 class Pipe:
-    def __init__(self, command, trace=None):
+    def __init__(self, command, trace=None, *, env=None):
         self.incoming = queue.Queue(8)
         self.outgoing = queue.Queue(8)
         self.stopped = threading.Event()
         self.error = None
         self.trace = trace
         self.trace_lock = threading.Lock()
+        environment = child_environment() if env is None else env
         self.proc = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                     env=dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1"))
+                                     env=dict(environment, PYTHONIOENCODING="utf-8", PYTHONUTF8="1"))
         self.threads = [threading.Thread(target=fn, daemon=True) for fn in (self._read, self._write)]
         for thread in self.threads:
             thread.start()

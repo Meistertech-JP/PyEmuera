@@ -16,7 +16,7 @@ ACTIONS = {"reboot": "再起動", "output_log": "ログを保存", "title": "タ
 
 
 class GameClient(Client):
-    def __init__(self, root, runtime, translation=None, *, game):
+    def __init__(self, root, runtime, translation=None, *, game, engine=None):
         self.game = Path(game)
         self.errbacks = {}
         self.debug_window = self.settings_window = self.menubar = None
@@ -26,7 +26,7 @@ class GameClient(Client):
         self.macros = Macros(self.game)
         self.allow_macros = True
         self.context = None
-        super().__init__(root, runtime, translation)
+        super().__init__(root, runtime, translation, engine=engine)
 
     def rpc(self, method, params=None, callback=None, error=None):
         self.request(method, params, callback)

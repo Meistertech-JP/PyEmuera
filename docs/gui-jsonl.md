@@ -12,13 +12,17 @@ In a source checkout, omit `--engine` to use the local Python sources. To play i
 
 ## Translate displayed text
 
+Start the game as usual and select **DeepL Free** or **OpenAI** from the **Translation** menu. On first use, enter the API key for the service you selected. That service receives the display text you choose to translate.
+
+If a key already exists, you can keep it or enter a different one. Choose the session-only option to keep your previous settings for the next launch. On Windows you can also save the key as a user environment variable, where other programs running under your account can read it. Replacing a saved key requires confirmation.
+
 The client starts a separate translation process when you supply a profile. For example, load the model named in the LM Studio profile, start its local server, and run:
 
 ```sh
 python -m tools.reference_gui "variant-folder" --engine PyEmuera.pyz --translation-profile examples/translation/local-plamo3.json
 ```
 
-The profiles live in `examples/translation/`. Use `deepl-free.json` with the `DEEPL_AUTH_KEY` environment variable for DeepL Free, or `openai.json` with `OPENAI_API_KEY` for OpenAI. Selecting a remote service sends the text selected for translation to that service. Store the **name** of the environment variable in `api_key_env`.
+Bundled profiles are in `examples/translation/`. The CLI and automated tests can also use `DEEPL_AUTH_KEY` and `OPENAI_API_KEY`.
 
 For your own endpoint, copy a profile and set `base_url`, `model`, `source_lang` and `target_lang`. Select `openai_chat` for chat completions or `openai_completions` for PLaMo Translate raw completions. PLaMo 2 and 3 have separate profiles for their model-specific prompts. You can also run the translation service independently:
 

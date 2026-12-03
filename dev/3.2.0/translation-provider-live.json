@@ -23,54 +23,7 @@
       "<|plamo:bos|>"
     ]
   },
-  "source_of_records": "Decoded JSON stdout from the three fixed live-runner invocations. The source hashes above identify the observed run. Later changes to optional PLaMo 2 language names and HTTP response reading were verified offline.",
-  "results": [
-    {
-      "route": "deepl-free",
-      "model": null,
-      "max_attempts": 1,
-      "samples": [],
-      "status": "BLOCKED_EXTERNAL",
-      "missing_environment_variable": "DEEPL_AUTH_KEY"
-    },
-    {
-      "route": "local-plamo3",
-      "model": "plamo-3-translate-2b",
-      "max_attempts": 1,
-      "samples": [
-        {
-          "source": "青い箱には42個の石があります。",
-          "target_lang": "en",
-          "translation": "There are 42 stones in the blue box.",
-          "accepted": true
-        },
-        {
-          "source": "The red box contains 17 keys.",
-          "target_lang": "ja",
-          "translation": "赤い箱には17本の鍵が入っている。",
-          "accepted": true
-        }
-      ],
-      "readiness": {
-        "lms_available": true,
-        "lms_server_running": true,
-        "lms_server_port": 1234,
-        "http_ready": true,
-        "model_available": true
-      },
-      "status": "PASS"
-    },
-    {
-      "route": "openai",
-      "model": "gpt-4.1-mini",
-      "max_attempts": 1,
-      "samples": [],
-      "status": "BLOCKED_EXTERNAL",
-      "missing_environment_variable": "OPENAI_API_KEY"
-    }
-  ],
   "offline_command": "python -B -S -m unittest discover -s tests -p test_translation*.py -v",
-  "retry_blocked": "Set DEEPL_AUTH_KEY or OPENAI_API_KEY in the local process environment, then run python -B -S tests/translation_provider_live.py deepl-free or python -B -S tests/translation_provider_live.py openai from the source root.",
   "packaged_live_check": {
     "engine_sha256": "e821a0802ecaaac207c1a0e0c5f52e010808556dd7903c5cacbb5a087db82117",
     "source_sha256": {
@@ -78,33 +31,137 @@
       "pyemuera/translation/providers.py": "a529922b4a695d57cfaa6d509ccec47edfbe146ed68946e571132d5e0d694974"
     },
     "runner_sha256": "29349a1686769137e020cdb49b3372653b2678e7e273988b72a07a0748f70d02",
-    "how": "Set PYEMUERA_TEST_PYZ to the fixed distribution and run python -B -S tests/translation_provider_live.py local-plamo3",
-    "result": {
-      "route": "local-plamo3",
-      "model": "plamo-3-translate-2b",
-      "max_attempts": 1,
-      "samples": [
-        {
-          "source": "青い箱には42個の石があります。",
-          "target_lang": "en",
-          "translation": "There are 42 stones in the blue box.",
-          "accepted": true
-        },
-        {
-          "source": "The red box contains 17 keys.",
-          "target_lang": "ja",
-          "translation": "赤い箱には17本の鍵が入っている。",
-          "accepted": true
+    "how": "Set PYEMUERA_TEST_PYZ to the distribution pyz and run python -B -S tests/translation_provider_live.py with deepl-free, local-plamo3 or openai. Each route checks one synthetic sentence in each direction.",
+    "checks": {
+      "deepl-free": {
+        "profile_sha256": "5d65907c7789a5893ccf60df38db849ee8322b4fa67b34cf5af0e02d1168be9f",
+        "result": {
+          "route": "deepl-free",
+          "model": null,
+          "max_attempts": 1,
+          "samples": [
+            {
+              "source": "青い箱には42個の石があります。",
+              "target_lang": "en-US",
+              "translation": "There are 42 stones in the blue box.",
+              "accepted": true
+            },
+            {
+              "source": "The red box contains 17 keys.",
+              "target_lang": "ja",
+              "translation": "赤い箱には17個の鍵が入っています。",
+              "accepted": true
+            }
+          ],
+          "language_pair_available": true,
+          "status": "PASS"
         }
-      ],
-      "readiness": {
-        "lms_available": true,
-        "lms_server_running": true,
-        "lms_server_port": 1234,
-        "http_ready": true,
-        "model_available": true
       },
-      "status": "PASS"
+      "local-plamo3": {
+        "profile_sha256": "96c4d945d50e1c9a3498a4ea5ac393b79a6c5c4cb9b43a82f5a69e330bc5a693",
+        "result": {
+          "route": "local-plamo3",
+          "model": "plamo-3-translate-2b",
+          "max_attempts": 1,
+          "samples": [
+            {
+              "source": "青い箱には42個の石があります。",
+              "target_lang": "en",
+              "translation": "There are 42 stones in the blue box.",
+              "accepted": true
+            },
+            {
+              "source": "The red box contains 17 keys.",
+              "target_lang": "ja",
+              "translation": "赤い箱には17本の鍵が入っている。",
+              "accepted": true
+            }
+          ],
+          "readiness": {
+            "lms_available": true,
+            "lms_server_running": true,
+            "lms_server_port": 1234,
+            "http_ready": true,
+            "model_available": true
+          },
+          "status": "PASS"
+        }
+      },
+      "openai": {
+        "profile_sha256": "0e95bcf398157437087fd08a072067646768212966f6ae50573e28c59adfa7e6",
+        "result": {
+          "route": "openai",
+          "model": "gpt-4.1-mini",
+          "max_attempts": 1,
+          "samples": [
+            {
+              "source": "青い箱には42個の石があります。",
+              "target_lang": "en",
+              "translation": "There are 42 stones in the blue box.",
+              "accepted": true
+            },
+            {
+              "source": "The red box contains 17 keys.",
+              "target_lang": "ja",
+              "translation": "赤い箱には17本の鍵が入っています。",
+              "accepted": true
+            }
+          ],
+          "readiness": {
+            "http_ready": true,
+            "model_available": true
+          },
+          "status": "PASS"
+        }
+      }
     }
+  },
+  "development_checks": {
+    "description": "Decoded JSON stdout from the three fixed live-runner invocations. The source hashes above identify the observed run. Later changes to optional PLaMo 2 language names and HTTP response reading were verified offline.",
+    "results": [
+      {
+        "route": "deepl-free",
+        "model": null,
+        "max_attempts": 1,
+        "samples": [],
+        "status": "BLOCKED_EXTERNAL",
+        "missing_environment_variable": "DEEPL_AUTH_KEY"
+      },
+      {
+        "route": "local-plamo3",
+        "model": "plamo-3-translate-2b",
+        "max_attempts": 1,
+        "samples": [
+          {
+            "source": "青い箱には42個の石があります。",
+            "target_lang": "en",
+            "translation": "There are 42 stones in the blue box.",
+            "accepted": true
+          },
+          {
+            "source": "The red box contains 17 keys.",
+            "target_lang": "ja",
+            "translation": "赤い箱には17本の鍵が入っている。",
+            "accepted": true
+          }
+        ],
+        "readiness": {
+          "lms_available": true,
+          "lms_server_running": true,
+          "lms_server_port": 1234,
+          "http_ready": true,
+          "model_available": true
+        },
+        "status": "PASS"
+      },
+      {
+        "route": "openai",
+        "model": "gpt-4.1-mini",
+        "max_attempts": 1,
+        "samples": [],
+        "status": "BLOCKED_EXTERNAL",
+        "missing_environment_variable": "OPENAI_API_KEY"
+      }
+    ]
   }
 }
