@@ -1,20 +1,24 @@
 # PyEmuera (Pamyura)
 
-PyEmuera 3.1.0 · [日本語](README_ja.md)
+PyEmuera 3.2.0 · [日本語](README_ja.md)
 
 PyEmuera is an independent Python implementation for running Emuera variants (ERB, ERH and CSV) in a terminal. Use it to play games, develop variants, replay inputs for testing, or connect an external tool. It uses Emuera1824+v24 as its compatibility reference.
 
 ## Run a variant
 
-Download and extract `PyEmuera-3.1.0-runtime.zip` from [Releases](https://github.com/Meistertech-JP/PyEmuera/releases). You need Python 3.10 or later. On Windows, drag the variant folder containing `ERB` and `CSV` onto `Start_PyEmuera.bat`. From a terminal, run:
+Extract `PyEmuera-3.2.0-runtime.zip`. You need Python 3.10 or later. On Windows, drag the variant folder containing `ERB` and `CSV` onto `Start_PyEmuera.bat`. From a terminal, run:
 
 ```sh
 python PyEmuera.pyz "variant-folder"
 ```
 
-Use `python3` if that is the command on your system. The standalone `PyEmuera.pyz` can run variants you already have. For source and tests, download `PyEmuera-3.1.0-source.zip`.
+Use `python3` if that is the command on your system. The standalone `PyEmuera.pyz` can run variants you already have. For source and tests, download `PyEmuera-3.2.0-source.zip`.
 
 ![Gameplay in a terminal](docs/images/gameplay-demo.webp)
+
+## Graphical display and translation
+
+Use the Tk reference client to run a variant in a window. It connects over JSONL v2 and can translate displayed text through a separate translation service. [GUI and translation guide](docs/gui-jsonl.md)
 
 ## Changes in 3.1.0
 
@@ -23,8 +27,6 @@ Use `python3` if that is the command on your system. The standalone `PyEmuera.py
 - The JSONL API exposes session state, choices and variables and accepts player input.
 - Reduced work during initialization, expression evaluation, and repeated operations. The effect varies by variant and input sequence.
 - In fixed-route benchmarks, processing time fell by up to 25.9% compared with the previous release.
-
-PyEmuera 3.1.0 is a CLI engine. It can manipulate certain bitmaps and sprites internally and displays text in the terminal. Image support in the JSONL API and a graphical front end are future development work. [Feature overview](docs/features.md)
 
 ![Real-time wireframe rendering in ERB](docs/images/wireframe-demo.webp)
 

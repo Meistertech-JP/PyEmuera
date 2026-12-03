@@ -1042,8 +1042,11 @@ class VM:
             self.journal.enter(frame)
         return frame
 
+    def _function_group(self, name, caller=None, op=None):
+        return self.program.functions.get(name)
+
     def function(self, name):
-        fs = self.program.functions.get(name.upper())
+        fs = self._function_group(name.upper())
         if not fs:
             raise EraError(f'Unknown function @{name}', code='E_FUNCTION')
         return fs[0]
@@ -1294,7 +1297,8 @@ class VM:
                 for term in parts[1:]
             ]
         isgoto = 'GOTO' in op
-        exists = name in (frame.function.labels if isgoto else self.program.functions)
+        targets = None if isgoto else self._function_group(name, frame.function, op)
+        exists = name in frame.function.labels if isgoto else bool(targets)
         if not exists:
             if op.startswith('TRY'):
                 # GOTO_Instruction returns at an unresolved constant label.
@@ -1332,7 +1336,7 @@ class VM:
             frame.pc = frame.function.labels[name]
             return True
         iscallf = op.endswith('F')
-        f = self.function(name)
+        f = targets[0]
         ismethod = bool(f.attributes & {'FUNCTION', 'FUNCTIONS'})
         if iscallf:
             if not ismethod:

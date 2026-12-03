@@ -84,12 +84,18 @@ def function(vm, name, nodes):
     if name == 'CBGREMOVERANGE':
         from .expression_arguments import restructure_runtime
 
-        for node in restructure_runtime(vm, nodes, name):
-            integer(evaluate(node, vm))
+        lo, hi = (integer(evaluate(node, vm)) for node in restructure_runtime(vm, nodes, name))
+        if getattr(vm, 'graphics_enabled', False):
+            from .graphics_scene import scene
+            lo, hi = ((v + 2**31) % 2**32 - 2**31 for v in (lo, hi))
+            layers = scene(vm).layers
+            layers[:] = [layer for layer in layers if not lo <= layer.depth <= hi]
         # Native CBG_ClearRange only removes layers that already exist.
         # The CLI has no background layers, so the call returns 1 after evaluation.
         return 1
     if name in ('MOUSEX', 'MOUSEY'):
+        if getattr(vm, 'graphics_enabled', False):
+            return integer(vm.host_adapter.mouse_position()[0 if name == 'MOUSEX' else 1])
         raise Unsupported(f'{name} requires the Emuera GUI viewport')
     h = host(vm)
     if name == 'ISACTIVE':
@@ -103,9 +109,12 @@ def function(vm, name, nodes):
     if not 0 <= key <= 255:
         return 0
     value = h.key_state(key)
-    previous = getattr(vm, 'key_toggles', {}).get(key, 0)
     if not hasattr(vm, 'key_toggles'):
         vm.key_toggles = {}
+    # src1824 GetKeyStateMethod updates this shared history on *both* reads,
+    # including key-up reads. A host focus transition clears sampled states
+    # independently of this ERB-visible latch.
+    previous = vm.key_toggles.get(key, 0)
     current = (value & 1) + 1
     vm.key_toggles[key] = current
     return int(value < 0 and (name == 'GETKEY' or previous != current))
@@ -223,6 +232,16 @@ def _bitmap_pixel(vm, name, nodes, bitmaps, image_id):
 
 
 def graphics_boundary(vm, name, nodes):
+    graphical = getattr(vm, 'graphics_enabled', False)
+    if graphical and name in ('CBGCLEAR', 'CBGCLEARBUTTON', 'CBGREMOVEBMAP'):
+        from .graphics_scene import scene
+        state = scene(vm)
+        state.button_map = None
+        if name == 'CBGCLEAR':
+            state.layers.clear()
+        if name == 'CBGCLEARBUTTON':
+            state.layers[:] = [layer for layer in state.layers if layer.button is None]
+        return 1
     if name in _SPRITE_EMPTY_NAME:
         _check_drawing_interface(vm, name)
         sprite_name = evaluate(nodes[0], vm)
@@ -232,13 +251,16 @@ def graphics_boundary(vm, name, nodes):
 
         if name == 'SPRITEANIMEADDFRAME':
             validate_animation_target(vm, sprite_name)
-            _read_graphics_id(vm, name, nodes[1])
+            gid = _read_graphics_id(vm, name, nodes[1])
         elif sprite_exists(vm, sprite_name):
             return 0
         elif name == 'SPRITEANIMECREATE':
             return _register_animation(vm, name, nodes, sprite_name)
         else:
-            _read_graphics_id(vm, name, nodes[1])
+            gid = _read_graphics_id(vm, name, nodes[1])
+        if graphical:
+            from .graphics_draw import sprite_create
+            return sprite_create(vm, name, nodes, sprite_name, gid)
         return 0
     elif name in _GRAPHICS_DESTINATION_FIRST:
         from .graphics_memory import Bitmap, bitmap_slots
@@ -262,6 +284,10 @@ def graphics_boundary(vm, name, nodes):
         bitmap = bitmaps.get(image_id)
         if bitmap is None and name in _UNCREATED_BITMAP_ZERO:
             return 0
+        if graphical and name in ('GDRAWG', 'GDRAWGWITHMASK', 'GDRAWSPRITE', 'GSETBRUSH',
+                                  'GFILLRECTANGLE', 'GSETFONT', 'GSETPEN', 'CBGSETBMAPG', 'CBGSETG'):
+            from .graphics_draw import draw_bitmap
+            return draw_bitmap(vm, name, nodes, image_id, bitmap)
         if name in ('GGETCOLOR', 'GSETCOLOR'):
             if bitmap is None:
                 return -1
@@ -300,15 +326,21 @@ def graphics_boundary(vm, name, nodes):
             return 1
     elif name == 'CBGSETBUTTONSPRITE':
         _check_drawing_interface(vm, name)
-        if not 0 <= integer(evaluate(nodes[0], vm)) <= 0xFFFFFF:
+        button = integer(evaluate(nodes[0], vm))
+        if not 0 <= button <= 0xFFFFFF:
             return 0
         # The sprite lookups do not gate any remaining operand, including
         # when either sprite is absent.
-        evaluate(nodes[1], vm)
-        evaluate(nodes[2], vm)
-        read_graphics_position(vm, name, nodes, 3, depth=True)
-        if len(nodes) == 7:
-            evaluate(nodes[6], vm)
+        normal = evaluate(nodes[1], vm)
+        selected = evaluate(nodes[2], vm)
+        x, y = read_graphics_position(vm, name, nodes, 3)
+        depth = _read_coordinate(vm, name, nodes, 5, nonzero=True)
+        tip = evaluate(nodes[6], vm) if len(nodes) == 7 else ''
+        if graphical:
+            from .graphics_scene import add_layer
+            from .resources1824 import _lookup
+            return add_layer(vm, x=x, y=y, depth=depth, button=button, normal=_lookup(vm, normal),
+                             selected=_lookup(vm, selected), tooltip=tip)
         # Native always accepts the layer, even when both sprite lookups miss.
         # The resulting layer is used by the GUI for painting and hit testing.
         return 1
@@ -321,6 +353,9 @@ def graphics_boundary(vm, name, nodes):
                 f'{name}関数:第1引数に不適切な値({interval})が指定されました',
                 code='E_ARGUMENT',
             )
+        if graphical:
+            from .graphics_scene import scene
+            scene(vm).timer_ms = max(10, interval) if interval > 0 else 0
         # The Native timer only refreshes the window during an untimed input wait.
         return 1
     raise Unsupported(f'{name} requires the Emuera graphics host')
@@ -375,6 +410,8 @@ def execute(vm, spec, arg):
         vm.console.input_buffer = ''
         if hasattr(vm, 'host_adapter'):
             vm.host_adapter.clear_input()
+            if getattr(vm, 'graphics_enabled', False):
+                return True
         elif os.name == 'nt' and vm.console.is_terminal():
             host(vm).clear_input()
         elif vm.console.is_terminal():

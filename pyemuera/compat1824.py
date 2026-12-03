@@ -67,6 +67,9 @@ def rule_string(vm, pattern):
     pattern = string(pattern)
     if not pattern or display_width(pattern) <= 0:
         raise error('GETLINESTR関数の引数が空文字列です')
+    measure_rule = getattr(vm.console, 'gui_rule_string', None)
+    if measure_rule is not None:
+        return measure_rule(pattern)
     width = getattr(vm.console, 'columns', 100)
     return legacy_substring(
         pattern * (width // max(1, display_width(pattern)) + 1), 0, width

@@ -1,0 +1,110 @@
+{
+  "date_local": "2026-12-03",
+  "branch": "dev/3.2.0",
+  "base_commit": "182e9de",
+  "runner": "tests/translation_provider_live.py",
+  "profiles_directory": "examples/translation",
+  "live_runner_sha256": "c16338dae79158b52af3a770b0b9da6e54fc5a92a0a523303c46c1a74f264703",
+  "live_local_profile_sha256": "96c4d945d50e1c9a3498a4ea5ac393b79a6c5c4cb9b43a82f5a69e330bc5a693",
+  "live_source_sha256": {
+    "pyemuera/translation/profiles.py": "9d1891b97e9348177c3ab8bb87f81efe6c33407d77f4846b97239ea4c7442271",
+    "pyemuera/translation/providers.py": "dee568c7bef7ffbc3bbe42d8aadcb3cef07a0e5975fbe79511bfa79170b34e03"
+  },
+  "lm_studio": {
+    "endpoint": "http://127.0.0.1:1234/v1/completions",
+    "lms_cli_commit": "43d4b26",
+    "model": "plamo-3-translate-2b",
+    "quantization": "Q4_K_M",
+    "prompt_profile": "plamo3_translate",
+    "temperature": 0,
+    "max_tokens": 192,
+    "stop": [
+      "<|plamo:tag|>",
+      "<|plamo:bos|>"
+    ]
+  },
+  "source_of_records": "Decoded JSON stdout from the three fixed live-runner invocations. The source hashes above identify the observed run. Later changes to optional PLaMo 2 language names and HTTP response reading were verified offline.",
+  "results": [
+    {
+      "route": "deepl-free",
+      "model": null,
+      "max_attempts": 1,
+      "samples": [],
+      "status": "BLOCKED_EXTERNAL",
+      "missing_environment_variable": "DEEPL_AUTH_KEY"
+    },
+    {
+      "route": "local-plamo3",
+      "model": "plamo-3-translate-2b",
+      "max_attempts": 1,
+      "samples": [
+        {
+          "source": "青い箱には42個の石があります。",
+          "target_lang": "en",
+          "translation": "There are 42 stones in the blue box.",
+          "accepted": true
+        },
+        {
+          "source": "The red box contains 17 keys.",
+          "target_lang": "ja",
+          "translation": "赤い箱には17本の鍵が入っている。",
+          "accepted": true
+        }
+      ],
+      "readiness": {
+        "lms_available": true,
+        "lms_server_running": true,
+        "lms_server_port": 1234,
+        "http_ready": true,
+        "model_available": true
+      },
+      "status": "PASS"
+    },
+    {
+      "route": "openai",
+      "model": "gpt-4.1-mini",
+      "max_attempts": 1,
+      "samples": [],
+      "status": "BLOCKED_EXTERNAL",
+      "missing_environment_variable": "OPENAI_API_KEY"
+    }
+  ],
+  "offline_command": "python -B -S -m unittest discover -s tests -p test_translation*.py -v",
+  "retry_blocked": "Set DEEPL_AUTH_KEY or OPENAI_API_KEY in the local process environment, then run python -B -S tests/translation_provider_live.py deepl-free or python -B -S tests/translation_provider_live.py openai from the source root.",
+  "packaged_live_check": {
+    "engine_sha256": "e821a0802ecaaac207c1a0e0c5f52e010808556dd7903c5cacbb5a087db82117",
+    "source_sha256": {
+      "pyemuera/translation/profiles.py": "7adab846545e868dc1ac8b61a6b1e3aae7e6d72af58448e3a19a7b372be80ee0",
+      "pyemuera/translation/providers.py": "a529922b4a695d57cfaa6d509ccec47edfbe146ed68946e571132d5e0d694974"
+    },
+    "runner_sha256": "29349a1686769137e020cdb49b3372653b2678e7e273988b72a07a0748f70d02",
+    "how": "Set PYEMUERA_TEST_PYZ to the fixed distribution and run python -B -S tests/translation_provider_live.py local-plamo3",
+    "result": {
+      "route": "local-plamo3",
+      "model": "plamo-3-translate-2b",
+      "max_attempts": 1,
+      "samples": [
+        {
+          "source": "青い箱には42個の石があります。",
+          "target_lang": "en",
+          "translation": "There are 42 stones in the blue box.",
+          "accepted": true
+        },
+        {
+          "source": "The red box contains 17 keys.",
+          "target_lang": "ja",
+          "translation": "赤い箱には17本の鍵が入っている。",
+          "accepted": true
+        }
+      ],
+      "readiness": {
+        "lms_available": true,
+        "lms_server_running": true,
+        "lms_server_port": 1234,
+        "http_ready": true,
+        "model_available": true
+      },
+      "status": "PASS"
+    }
+  }
+}

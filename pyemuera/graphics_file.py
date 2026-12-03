@@ -115,11 +115,38 @@ def _copy_png_for_native(bitmap):
     return bitmap
 
 
-def read_bitmap(path):
+def decode_pixels(raw):
+    """Decode straight RGBA for v2 sprites; bitmap imports apply native rounding."""
+    import os
+    if os.name == 'nt':
+        from .raster_windows import decode
+        bitmap = decode(raw)
+    elif raw.startswith(PNG_SIGNATURE):
+        from .raster_stdlib import decode_png
+        image = decode_png(raw)
+        bitmap = Bitmap(*image.size, rgba=bytearray(image.rgba_bytes()))
+    elif raw.startswith(b'BM'):
+        bitmap = _bitmap_bmp(raw)
+    else:
+        raise Unsupported('No system decoder is available for this image format')
+    if bitmap is None:
+        raise EraError('Image exceeds the graphics budget', code='E_RESOURCE')
+    for signature, fmt in ((PNG_SIGNATURE, 'png'), (b'BM', 'bmp'), (b'GIF8', 'gif'),
+                           (b'\xff\xd8\xff', 'jpeg'), (b'II*\x00', 'tiff'), (b'MM\x00*', 'tiff'),
+                           (b'\x00\x00\x01\x00', 'ico')):
+        if raw.startswith(signature):
+            bitmap.source_format = fmt
+            break
+    return bitmap
+
+
+def read_bitmap(path, *, extended=False):
     if path is None:
         return None
     try:
         raw = path.read_bytes()
+        if extended:
+            return _copy_png_for_native(decode_pixels(raw))
         if raw.startswith(b'BM'):
             return _bitmap_bmp(raw)
         if raw.startswith(PNG_SIGNATURE):
@@ -170,7 +197,8 @@ def save_bitmap(vm, slot, bitmap):
 def load_slot(vm, slot):
     name = f'img{slot:04d}.png'
     overlay = _output_path(vm, name)
-    return read_bitmap(overlay if overlay.is_file() else original_save_file(vm, name))
+    return read_bitmap(overlay if overlay.is_file() else original_save_file(vm, name),
+                       extended=getattr(vm, "graphics_enabled", False))
 
 
 def load_resource(vm, filename):
@@ -183,4 +211,4 @@ def load_resource(vm, filename):
                 overlay = _output_path(vm, name)
                 if overlay.is_file():
                     path = overlay
-    return read_bitmap(path)
+    return read_bitmap(path, extended=getattr(vm, "graphics_enabled", False))

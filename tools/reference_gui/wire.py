@@ -1,0 +1,183 @@
+"""Bounded UTF-8 JSONL pipes for child processes owned by this client."""
+from __future__ import annotations
+
+import json
+import os
+import queue
+import subprocess
+import threading
+import time
+from pathlib import Path
+
+MAX_LINE = 1024 * 1024
+PROTOCOL = "pyemuera.jsonl.2"
+
+
+def encode(message):
+    return (json.dumps(message, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n").encode("utf-8")
+
+
+def read_record(stream, limit):
+    line = stream.readline(limit + 1)
+    if not line:
+        raise EOFError("JSONL stream closed")
+    if len(line) > limit or not line.endswith(b"\n"):
+        raise ValueError("Oversize or unterminated JSON line")
+    value = json.loads(line.decode("utf-8"))
+    if not isinstance(value, dict):
+        raise ValueError("Expected a JSON object")
+    return value
+
+
+class Pipe:
+    def __init__(self, command, trace=None):
+        self.incoming = queue.Queue(8)
+        self.outgoing = queue.Queue(8)
+        self.stopped = threading.Event()
+        self.error = None
+        self.trace = trace
+        self.trace_lock = threading.Lock()
+        self.proc = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                     env=dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1"))
+        self.threads = [threading.Thread(target=fn, daemon=True) for fn in (self._read, self._write)]
+        for thread in self.threads:
+            thread.start()
+
+    def _log(self, direction, message):
+        if self.trace is not None:
+            with self.trace_lock:
+                self.trace.write(encode({"direction": direction, "message": message}))
+                self.trace.flush()
+
+    def _read(self):
+        try:
+            while not self.stopped.is_set():
+                message = read_record(self.proc.stdout, MAX_LINE)
+                self._log("received", message)
+                while not self.stopped.is_set():
+                    try:
+                        self.incoming.put(message, timeout=0.05)
+                        break
+                    except queue.Full:
+                        pass
+        except (ValueError, OSError, EOFError) as exc:
+            self.error = exc
+
+    def _write(self):
+        try:
+            while not self.stopped.is_set():
+                try:
+                    item = self.outgoing.get(timeout=0.05)
+                except queue.Empty:
+                    continue
+                if item is None:
+                    self._log("eof", {})
+                    self.proc.stdin.close()
+                    return
+                message, data = item
+                self._log("sent", message)
+                self.proc.stdin.write(data)
+                self.proc.stdin.flush()
+        except (OSError, ValueError) as exc:
+            self.error = exc
+
+    def send(self, message):
+        data = encode(message)
+        if len(data) > MAX_LINE:
+            raise ValueError("Outgoing JSON line exceeds 1 MiB")
+        if self.stopped.is_set() or self.error is not None:
+            raise ConnectionError(str(self.error or "Session closed"))
+        try:
+            self.outgoing.put_nowait((message, data))
+        except queue.Full as exc:
+            raise BufferError("Outbound JSONL queue full") from exc
+
+    def receive(self, timeout):
+        deadline = time.monotonic() + timeout
+        while True:
+            try:
+                return self.incoming.get(timeout=min(0.05, max(0, deadline - time.monotonic())))
+            except queue.Empty:
+                if self.error is not None:
+                    raise self.error
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("No JSONL message before deadline")
+
+    def finish_input(self):
+        while not self.stopped.is_set() and self.error is None:
+            try:
+                self.outgoing.put(None, timeout=0.05)
+                return
+            except queue.Full:
+                pass
+
+    def close(self, grace=1):
+        """Drain stdout while allowing a previously queued shutdown to finish."""
+        until = time.monotonic() + grace
+        while self.proc.poll() is None and time.monotonic() < until:
+            try:
+                self.incoming.get(timeout=0.02)
+            except queue.Empty:
+                pass
+        self.stopped.set()
+        if self.proc.poll() is None:
+            self.proc.kill()
+        self.proc.wait(timeout=2)
+        for thread in self.threads:
+            thread.join(timeout=0.3)
+        self.proc.stdout.close()
+        self.proc.stdin.close()
+
+
+def bind_session(value, old, new):
+    if isinstance(value, list):
+        return [bind_session(item, old, new) for item in value]
+    if isinstance(value, dict):
+        return {k: new if k == "session" and v == old else bind_session(v, old, new)
+                for k, v in value.items()}
+    return value
+
+
+def replay(command, path: Path, timeout=5):
+    """Replay requests including recorded host replies; verify each runtime message."""
+    peer = Pipe(command)
+    old_session = new_session = None
+    counts = {"sent": 0, "received": 0, "eof": 0}
+    try:
+        with path.open("rb") as f:
+            while f.peek(1):
+                entry = read_record(f, MAX_LINE + 128)
+                direction, expected = entry["direction"], entry["message"].copy()
+                if direction == "received":
+                    actual = peer.receive(timeout).copy()
+                    if actual.get("type") == "hello":
+                        if new_session is not None or not actual.get("session"):
+                            raise ValueError("Invalid replay hello")
+                        old_session, new_session = expected["session"], actual["session"]
+                    expected = bind_session(expected, old_session, new_session)
+                    if expected != actual:
+                        raise ValueError(f"Replay diverged at received message {counts['received'] + 1}: "
+                                         f"expected {expected!r}, received {actual!r}")
+                elif direction == "sent":
+                    if new_session is None or expected.get("session") != old_session:
+                        raise ValueError("Outgoing request does not belong to this trace")
+                    peer.send(bind_session(expected, old_session, new_session))
+                elif direction == "eof":
+                    peer.finish_input()
+                else:
+                    raise ValueError(f"Invalid trace direction {direction!r}")
+                counts[direction] += 1
+        if new_session is None or not counts["sent"]:
+            raise ValueError("Incomplete replay")
+        # A prefix matching a live session is not a complete recording.
+        try:
+            unexpected = peer.receive(timeout)
+        except EOFError:
+            pass
+        else:
+            raise ValueError(f"Unexpected trailing runtime message: {unexpected!r}")
+        if peer.proc.wait(timeout=timeout) != 0:
+            raise ValueError("Replayed runtime exited with an error")
+        return counts
+    finally:
+        peer.close(grace=0)

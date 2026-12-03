@@ -1,4 +1,4 @@
-# PyEmuera 3.1.0 command-line reference
+# PyEmuera 3.2.0 command-line reference
 
 [日本語](cli_ja.md)
 
@@ -100,3 +100,7 @@ Both path modifiers require `--analysis`. Omit the positional `game` argument, `
 ## JSON Lines API
 
 `--jsonl-api` starts the external API over standard input and output, one JSON object per line. It is off by default. Supply `game` as usual and use a protocol client for input. For example, run `python PyEmuera.pyz "variant-folder" --jsonl-api`. The API uses its own output and input handling. See the protocol, supported settings, and client examples in the [JSON Lines API reference](jsonl-api.md).
+
+## GUI and translation service
+
+Use `--jsonl-api --jsonl-version 2` for the GUI protocol. The default version is 1. Use `--translation-jsonl` to start the independent translation service and `--profile PATH` to select its profile file. [Startup and profiles](gui-jsonl.md)

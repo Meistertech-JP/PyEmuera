@@ -12,7 +12,28 @@ class Bitmap:
     pixels: dict = field(default_factory=dict)
     rgba: bytearray | None = None
 
+    revision: int = field(default=1, compare=False)
+    source_format: str = field(default='bitmap', compare=False)
+    brush: int | None = None
+    font: tuple | None = None
+    changed_pixel: tuple | None = field(default=None, compare=False)
+
+    def bytes_rgba(self):
+        if self.rgba is not None:
+            return bytes(self.rgba)
+        return b''.join(self.rgba_row(y) for y in range(self.height))
+
+    def replace_rgba(self, data):
+        if len(data) != self.width * self.height * 4:
+            raise ValueError('RGBA8 byte count differs from bitmap dimensions')
+        self.changed_pixel = None
+        self.rgba = bytearray(data)
+        self.pixels.clear()
+        self.revision += 1
+
     def clear(self, color):
+        self.changed_pixel = None
+        self.revision += 1
         alpha = color >> 24
         if alpha == 255:
             self.background = color
@@ -31,6 +52,8 @@ class Bitmap:
         return self.pixels.get(y, {}).get(x, self.background)
 
     def set_color(self, x, y, color):
+        self.changed_pixel = (x, y)
+        self.revision += 1
         if self.rgba is not None:
             i = (y * self.width + x) * 4
             self.rgba[i:i + 4] = _as_rgba(color)

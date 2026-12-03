@@ -1,4 +1,4 @@
-# PyEmuera 3.1.0 コマンドラインリファレンス
+# PyEmuera 3.2.0 コマンドラインリファレンス
 
 [English](cli.md)
 
@@ -100,3 +100,7 @@ python PyEmuera.pyz --analysis "対象A.ERB" "対象B.ERB" --analysis-root "バ�
 ## JSON Lines API
 
 `--jsonl-api` を指定すると、標準入力・標準出力で1行につき1つの JSON オブジェクトをやり取りする外部 API を起動します。既定では無効です。通常どおり `game` を指定し、入力にはプロトコル対応クライアントを使います。起動例は `python PyEmuera.pyz "バリアントフォルダー" --jsonl-api` です。入出力は API 専用の経路で処理します。プロトコル、設定、クライアント例は [JSON Lines API リファレンス](jsonl-api_ja.md) を参照してください。
+
+## GUI と翻訳サービス
+
+`--jsonl-api --jsonl-version 2` で GUI 用のランタイムを起動します。バージョンの既定値は 1 です。`--translation-jsonl` は独立した翻訳サービスを起動し、`--profile PATH` はその設定ファイルを指定します。[起動手順とプロファイル](gui-jsonl_ja.md)

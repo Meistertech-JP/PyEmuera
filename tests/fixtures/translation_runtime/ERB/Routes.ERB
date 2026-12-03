@@ -1,0 +1,39 @@
+﻿@STRUCTURES
+A = 17
+STR = Mira
+PRINT Open
+IF A == 17
+    SETCOLOR 255, 0, 0
+    PRINTFORM /%STR%/
+ENDIF
+RESETCOLOR
+PRINTFORML {A}
+PRINTBUTTON "Open", 7
+PRINTBUTTON "Room", "7"
+PRINTL
+PRINTL [1] Room
+HTML_PRINT "<nonbutton>[2] Room</nonbutton>"
+PRINTL Score  12/30 ■■□□
+HTML_PRINT "<p align='center'><b>Room heading</b></p>"
+HTML_PRINT "<nonbutton title='Open Room'>┌──7──┐</nonbutton>"
+STR '= HTML_GETPRINTEDSTR(0)
+PRINTL Command?
+INPUTS
+STR:1 '= RESULTS
+HTML_PRINT STR
+STR:3 '= HTML_GETPRINTEDSTR(0)
+PRINTL Name?
+INPUTS
+STR:2 '= RESULTS
+PRINTL Confirm?
+INPUTS
+RETURN
+
+@PAGES
+PRINTW Slow page
+PRINTW Open next page
+CLEARLINE 2
+PRINTL Open timed page
+TINPUT 350, 17, 0
+A = RESULT
+RETURN

@@ -36,7 +36,9 @@ def await_delay(vm, spec, arg):
     # or no-wait. Flush output without adding a logical newline.
     console.flush(force=True)
     console.output.flush()
-    if not console.no_wait and ms > 0:
+    if hasattr(console, 'gui_await'):
+        console.gui_await(max(0, ms))
+    elif not console.no_wait and ms > 0:
         time.sleep(ms / 1000)
     return True
 

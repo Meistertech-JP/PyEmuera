@@ -1,6 +1,8 @@
-# PyEmuera 3.1.0 JSONL API
+# PyEmuera 3.2.0 JSONL API v1
 
 [English](jsonl-api.md)
+
+画像やマウス入力を扱うフロントエンドには [GUI プロトコル v2](gui-protocol_ja.md) を使用します。表示テキストの翻訳には[翻訳サービス](translation-jsonl_ja.md)を利用できます。
 
 ## 起動と通信
 

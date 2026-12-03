@@ -268,12 +268,16 @@ def parser():
         action='store_true',
         help='Show Python tracebacks for engine debugging',
     )
-    p.add_argument('--jsonl-api', action='store_true', help='Serve the JSON Lines external API on stdin/stdout')
+    services = p.add_mutually_exclusive_group()
+    services.add_argument('--jsonl-api', action='store_true', help='Serve the JSON Lines external API on stdin/stdout')
+    services.add_argument('--translation-jsonl', action='store_true', help='Serve the independent translation JSONL service')
+    p.add_argument('--jsonl-version', type=int, choices=(1, 2), help='Runtime JSONL protocol version (default 1)')
+    p.add_argument('--profile', type=Path, help='JSON profile for --translation-jsonl')
     return p
 
 
 def _jsonl_requested(argv):
-    return '--jsonl-api' in (sys.argv[1:] if argv is None else argv)
+    return any(arg in ('--jsonl-api', '--translation-jsonl') for arg in (sys.argv[1:] if argv is None else argv))
 
 
 def normalize_error(exc):
@@ -320,8 +324,18 @@ def _print_host_notice(text):
 
 def main(argv=None, *, interrupts=None):
     options = parser().parse_args(argv)
+    if options.jsonl_version is not None and not options.jsonl_api:
+        parser().error('--jsonl-version requires --jsonl-api')
+    if options.profile is not None and not options.translation_jsonl:
+        parser().error('--profile requires --translation-jsonl')
+    if options.translation_jsonl:
+        from .translation import run_translation_jsonl
+        return run_translation_jsonl(options.profile)
     if options.jsonl_api:
-        from .jsonl_api import serve
+        if options.jsonl_version == 2:
+            from .jsonl_v2 import serve
+        else:
+            from .jsonl_api import serve
         return serve(options, interrupts=interrupts)
     if options.describe:
         from .registry import describe

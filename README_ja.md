@@ -1,20 +1,24 @@
 # PyEmuera（ぱみゅーら）
 
-PyEmuera 3.1.0 · [English](README_en.md)
+PyEmuera 3.2.0 · [English](README_en.md)
 
 PyEmuera は、Emuera 用のバリアント（ERB・ERH・CSV）を Python で実行する独立した互換実装です。端末でゲームを遊ぶほか、バリアント開発、入力の再生による動作検証、外部ツールとの連携に使えます。Emuera 専用バリアントが動く高機能な eramaker のような感じです。互換性の参照対象は Emuera1824+v24 です。
 
 ## 起動
 
-[Releases](https://github.com/Meistertech-JP/PyEmuera/releases) から `PyEmuera-3.1.0-runtime.zip` を取得して展開します。Python 3.10 以上が必要です。Windows では、`ERB` と `CSV` を含むバリアントフォルダーを `Start_PyEmuera.bat` にドラッグ＆ドロップして起動できます。端末では次のコマンドを使います。
+`PyEmuera-3.2.0-runtime.zip` を展開します。Python 3.10 以上が必要です。Windows では、`ERB` と `CSV` を含むバリアントフォルダーを `Start_PyEmuera.bat` にドラッグ＆ドロップして起動できます。端末では次のコマンドを使います。
 
 ```sh
 python PyEmuera.pyz "variant-folder"
 ```
 
-環境に応じて `python3` を使ってください。単体の `PyEmuera.pyz` でも手持ちのバリアントを起動できます。ソースとテストは `PyEmuera-3.1.0-source.zip` に収録しています。
+環境に応じて `python3` を使ってください。単体の `PyEmuera.pyz` でも手持ちのバリアントを起動できます。ソースとテストは `PyEmuera-3.2.0-source.zip` に収録しています。
 
 ![端末でのゲームプレイ](docs/images/gameplay-demo.webp)
+
+## GUI 表示と翻訳
+
+ウィンドウで遊ぶには、JSONL v2 で接続する Tk 参照クライアントを使います。プロファイルを選ぶと、画面の文章を独立したサービスで翻訳できます。[GUI・翻訳の起動手順](docs/gui-jsonl_ja.md)
 
 ## 3.1.0 の変更
 
@@ -23,8 +27,6 @@ python PyEmuera.pyz "variant-folder"
 - JSONL API で実行状態、選択肢、変数の取得と入力操作ができます。
 - 初期化、式評価、反復処理、入力応答に関わる処理を見直しました。効果はバリアントと実行経路によって異なります。
 - 固定経路の計測では、前版と比べて処理時間を最大25.9%短縮しました。
-
-3.1.0 は CLI エンジンです。一部の命令でビットマップやスプライトを内部操作でき、端末には文字を表示します。画像を転送する JSONL API と GUI フロントエンドは今後の開発対象です。[対応機能](docs/features_ja.md)
 
 ![ERBによるリアルタイムのワイヤーフレーム描画](docs/images/wireframe-demo.webp)
 

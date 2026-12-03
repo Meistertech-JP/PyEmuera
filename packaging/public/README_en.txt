@@ -1,4 +1,4 @@
-PyEmuera 3.1.0 (Pamyura)
+PyEmuera 3.2.0 (Pamyura)
 ==============================================================
 
 PyEmuera runs Emuera variants (ERB, ERH and CSV) in a text terminal.
@@ -7,7 +7,7 @@ Use it to play games, develop variants, replay inputs and connect tools.
 
 QUICK START
 
-  Install Python 3.10 or later and extract PyEmuera-3.1.0-runtime.zip.
+  Install Python 3.10 or later and extract PyEmuera-3.2.0-runtime.zip.
   On Windows, drag a variant folder containing ERB and CSV onto
   Start_PyEmuera.bat. To start from a terminal, run:
 
@@ -30,7 +30,7 @@ BUNDLED GAMES
   Upstream release: https://github.com/Meistertech-JP/ZORKERB/releases/tag/r30
 
   The guides under zorkerb/ describe the standalone r30 release.
-  Use the commands above for PyEmuera 3.1.0. The checksum file
+  Use the commands above for PyEmuera 3.2.0. The checksum file
   zorkerb/SHA256SUMS.txt describes the original r30 bundle, including
   its PyEmuera-3.0.0.pyz and its original launchers. To verify this
   runtime ZIP's contents, use SHA256SUMS.txt at the extracted root.
@@ -52,6 +52,12 @@ SMARTPHONE TERMINALS
   Run the python or python3 command under Quick Start. The app needs
   access to the variant files and permission to write saves.
 
+GUI AND TRANSLATION
+
+  python -m tools.reference_gui "variant-folder" --engine PyEmuera.pyz
+
+  See docs/gui-jsonl.md for startup and translation profiles.
+
 CHANGES IN 3.1.0
 
   This release includes compatibility fixes for saving and loading,
@@ -66,7 +72,7 @@ CHANGES IN 3.1.0
   Diagnose_PyEmuera.bat starts it with diagnostic logging. For details
   see HOW_TO_USE_ja.txt and KNOWN_ISSUES_ja.txt (Japanese).
 
-  Source and tests are distributed in PyEmuera-3.1.0-source.zip.
+  Source and tests are distributed in PyEmuera-3.2.0-source.zip.
   https://github.com/Meistertech-JP/PyEmuera
 
   PyEmuera is licensed under the MIT License (LICENSE.txt).

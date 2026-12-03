@@ -118,6 +118,17 @@ def write_display_element(console, text, tag):
         write_element(text, tag)
 
 
+def button_tags(button):
+    value, title, pos = button
+    tag = 'button' if value is not None else 'nonbutton'
+    attrs = (" value='" + escape(str(value)) + "'") if value is not None else ''
+    if title:
+        attrs += " title='" + escape(title) + "'"
+    if pos is not None:
+        attrs += " pos='" + str(pos) + "'"
+    return '<' + tag + attrs + '>', '</' + tag + '>'
+
+
 def serialize(runs, alignment=None, default_color=0xC0C0C0, default_font='monospace'):
     out = []
     if alignment is not None:
@@ -126,15 +137,9 @@ def serialize(runs, alignment=None, default_color=0xC0C0C0, default_font='monosp
         begin = []
         end = []
         if style.button is not None:
-            value, title, pos = style.button
-            tag = 'button' if value is not None else 'nonbutton'
-            attrs = (" value='" + escape(str(value)) + "'") if value is not None else ''
-            if title:
-                attrs += " title='" + escape(title) + "'"
-            if pos is not None:
-                attrs += " pos='" + str(pos) + "'"
-            begin.append('<' + tag + attrs + '>')
-            end.insert(0, '</' + tag + '>')
+            opening, closing = button_tags(style.button)
+            begin.append(opening)
+            end.append(closing)
         if style.element is not None:
             out.append(''.join(begin) + style.element + ''.join(end))
             continue
@@ -162,7 +167,7 @@ _ATTR = re.compile(r"\s+([A-Za-z][A-Za-z0-9_]*)\s*=\s*(['\"])(.*?)\2", re.S)
 _TOKEN = re.compile(r"<!--.*?-->|<(?:[^>'\"]|'[^']*'|\"[^\"]*\")*>|[^<]+", re.S)
 
 
-def parse_html(text, default_color=0xC0C0C0, default_font='monospace'):
+def parse_html(text, default_color=0xC0C0C0, default_font='monospace', *, gui=False):
     """Parse fully before display; no partial rendering on bad markup."""
     if not isinstance(text, str):
         raise EraError('HTML_PRINT needs a string', code='E_TYPE')
@@ -180,9 +185,9 @@ def parse_html(text, default_color=0xC0C0C0, default_font='monospace'):
     seen_text = False
     position = 0
 
-    def emit(value):
+    def emit(value, element=None):
         nonlocal seen_text
-        if not value:
+        if not value and element is None:
             return
         f = fonts[-1] if fonts else {}
         st = MarkupStyle(
@@ -191,6 +196,7 @@ def parse_html(text, default_color=0xC0C0C0, default_font='monospace'):
             f.get('face', default_font),
             f.get('bcolor', 0xFFFF00),
             button,
+            element,
         )
         runs.append((value, st))
         seen_text = True
@@ -231,7 +237,13 @@ def parse_html(text, default_color=0xC0C0C0, default_font='monospace'):
         if closing and attrs:
             raise error('Closing tags have no attributes')
         if tag in ('img', 'shape'):
-            raise Unsupported('HTML ' + tag + ' graphics are excluded')
+            if not gui:
+                raise Unsupported('HTML ' + tag + ' graphics are excluded')
+            if closing:
+                raise error('Unexpected closing ' + tag)
+            from .v2_elements import html_element
+            emit('', html_element(tag, attrs, default_color))
+            continue
         if tag in ('b', 'i', 'u', 's'):
             if attrs:
                 raise error('Style tags have no attributes')
@@ -281,13 +293,20 @@ def parse_html(text, default_color=0xC0C0C0, default_font='monospace'):
                     {'title', 'pos', 'value'} if tag == 'button' else {'title', 'pos'}
                 ):
                     raise error('Unsupported button attribute')
-                if 'pos' in attrs:
+                pos = None
+                if 'pos' in attrs and not gui:
                     raise Unsupported('HTML pos requires pixel-positioned rendering')
+                if 'pos' in attrs:
+                    from .v2_elements import number
+                    pos = number(attrs['pos'])
                 button = (
                     attrs.get('value') if tag == 'button' else None,
                     attrs.get('title'),
-                    None,
+                    pos,
                 )
+                if gui:
+                    from .v2_buttons import DisplayButton
+                    button = DisplayButton(button)
                 active_button = tag
         elif tag == 'br':
             if closing or attrs:
@@ -326,6 +345,9 @@ def parse_html(text, default_color=0xC0C0C0, default_font='monospace'):
         raise error('Unclosed HTML tag')
     if bits or fonts or button is not None:
         raise error('Unclosed style/font/button tag')
+    if gui and (not nobr or alignment != 'LEFT'):
+        if any(mark.button and mark.button[2] is not None for _, mark in runs):
+            raise error("Button pos requires a left-aligned nobr line")
     return runs, alignment, nobr
 
 
@@ -377,7 +399,8 @@ def execute(vm, spec, arg):
         # Native PrintHtml returns before flushing pending output for empty input.
         if html == '':
             return True
-        runs, alignment, nobr = parse_html(html, vm.default_color, vm.ui['font'])
+        gui = getattr(con, 'gui_html', False)
+        runs, alignment, nobr = parse_html(html, vm.default_color, vm.ui['font'], gui=gui)
         if con.markup_current:
             con.write('', True)
         old = dict(vm.ui)
@@ -388,7 +411,10 @@ def execute(vm, spec, arg):
         try:
             # Emuera marks only the first display row from HTML_PRINT as a
             # logical line. Explicit breaks still reach the terminal and log.
-            if any('\n' in text for text, _ in runs):
+            if gui:
+                from .v2_display import HtmlLineGroup
+                con._display_group = HtmlLineGroup(nobr)
+            elif any('\n' in text for text, _ in runs):
                 con._display_group = object()
             vm.ui['alignment'] = alignment
             for text, st in runs:
@@ -396,7 +422,10 @@ def execute(vm, spec, arg):
                 vm.ui['font'] = st.font
                 con.html_focus = st.focus
                 con.button_context = st.button
-                con.write(text)
+                if st.element is None:
+                    con.write(text)
+                else:
+                    con.write_display_element(text, st.element)
             if con.markup_current or not runs:
                 con.write('', True)
         finally:
@@ -421,17 +450,25 @@ def function(vm, name, nodes):
             raise EraError(
                 '引数を0未満にできません', code='E_ARGUMENT'
             )
-        rows = vm.console.markup_display_lines(index)
-        if not rows:
-            return ''
+        read_gui = getattr(vm.console, 'gui_printed_html', None)
+        if read_gui is None:
+            rows = vm.console.markup_display_lines(index)
+            if not rows:
+                return ''
         options = {
             'default_color': vm.default_color,
             'default_font': vm.data.config.get('フォント名', 'ＭＳ ゴシック'),
         }
+        if read_gui is not None:
+            return read_gui(index, **options)
         alignment = rows[0][1].lower()
         body = '<br>'.join(serialize(runs, **options) for runs, _ in rows)
         return f"<p align='{alignment}'><nobr>{body}</nobr></p>"
     if name == 'HTML_POPPRINTINGSTR':
+        pop_gui = getattr(vm.console, 'gui_pop_printing_html', None)
+        if pop_gui is not None:
+            return pop_gui(default_color=vm.default_color,
+                           default_font=vm.data.config.get('フォント名', 'ＭＳ ゴシック'))
         result = serialize(
             vm.console.markup_current,
             None,

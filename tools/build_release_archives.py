@@ -15,7 +15,7 @@ import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '3.1.0'
+VERSION = '3.2.0'
 STAMP = (2026, 10, 28, 0, 0, 0)
 
 
@@ -44,7 +44,7 @@ def path_inventory():
     return entries
 
 
-def verify_zipapp(pyz_data):
+def verify_zipapp(pyz_data, source):
     sys.path.insert(0, str(ROOT / 'tools'))
     import build_pyz
     expected = build_pyz.source_members(ROOT)
@@ -57,6 +57,10 @@ def verify_zipapp(pyz_data):
     if actual != expected:
         delta = sorted(k for k in set(actual) | set(expected) if actual.get(k) != expected.get(k))
         raise ValueError('pyz/source mismatch: ' + str(delta[:10]))
+    for name, raw in actual.items():
+        path = 'tools/zipapp_inputs/__main__.py' if name == '__main__.py' else name
+        if source.get(path) != raw:
+            raise ValueError('Rebuild input missing or different in the public source set: ' + path)
     if f'__version__ = "{VERSION}"' not in actual['pyemuera/__init__.py'].decode():
         raise ValueError('Wrong version in pyz')
 
@@ -107,6 +111,12 @@ def runtime_files(source):
     for name, raw in source.items():
         if name.startswith('licenses/'):
             out[name] = raw
+        elif (name.startswith('tools/reference_gui/') or name.startswith('examples/translation/')
+              or name == 'tools/__init__.py'
+              or name in ('docs/gui-jsonl.md', 'docs/gui-jsonl_ja.md',
+                          'docs/gui-protocol.md', 'docs/gui-protocol_ja.md',
+                          'docs/translation-jsonl.md', 'docs/translation-jsonl_ja.md')):
+            out[name] = raw
         elif name.startswith('examples/smoke/') and name != 'examples/smoke/README_ja.txt':
             out['sample/' + name[len('examples/smoke/'):]] = raw
         elif name.startswith('examples/zorkerb/'):
@@ -125,8 +135,8 @@ def main():
     parser.add_argument('--out', required=True, type=Path)
     args = parser.parse_args()
     out = args.out.resolve()
-    if ROOT == out or ROOT in out.parents or out.exists():
-        raise ValueError('Output must be a new directory outside the source tree')
+    if out.exists() or (ROOT in out.parents and ROOT / 'dist' not in out.parents):
+        raise ValueError('Use a new output directory outside the source tree or under dist/')
     inputs = path_inventory()
     groups = json.loads(inputs['dev/SURVEY_REGRESSION_IMPORT.json'])['groups']
     for group in groups.values():
@@ -136,7 +146,7 @@ def main():
     pyz_data = inputs.get('PyEmuera.pyz')
     if pyz_data is None:
         raise FileNotFoundError('Build PyEmuera.pyz before packaging')
-    verify_zipapp(pyz_data)
+    verify_zipapp(pyz_data, inputs)
     out.mkdir(parents=True)
     candidates = {
         f'PyEmuera-{VERSION}-runtime.zip': add_manifest(runtime_files(inputs)),

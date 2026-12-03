@@ -17,6 +17,22 @@ def first_unit(text):
     )
 
 
+def timed_reader(console, show, fallback_warning):
+    if show:
+        if hasattr(console, 'countdown_input'):
+            return console.countdown_input
+        console.warning('countdown', fallback_warning)
+    return console.input
+
+
+def write_timeout(console, message):
+    if console.last_timeout and message:
+        if hasattr(console, 'gui_write_single'):
+            console.gui_write_single(message)
+        else:
+            console.write(message, True)
+
+
 def execute(vm, spec, arg):
     name = spec['name']
     con = vm.console
@@ -51,6 +67,13 @@ def execute(vm, spec, arg):
         # The Native instruction casts positive Int64 values to signed Int32.
         if interval > 0:
             interval = ((interval + (1 << 31)) & 0xFFFFFFFF) - (1 << 31)
+        if getattr(vm, 'graphics_enabled', False):
+            if interval > 86400000:
+                raise EraError('Timed input budget (24 hours)', code='E_LIMIT')
+            kind, detail, x, y, button = con.gui_mousekey(interval)
+            for index, value in enumerate((kind, detail, x, y, button)):
+                vm.set(f'RESULT:{index}', integer(value))
+            return True
         if interval <= 0:
             raise Unsupported('INPUTMOUSEKEY primitive mouse/key input requires the native GUI')
         if interval > 86400000:
@@ -120,17 +143,13 @@ def execute(vm, spec, arg):
         )
         if not isinstance(message, str):
             raise EraError('Timeout message must be a string', code='E_TYPE')
-        if display and ms > 0:
-            con.warning(
-                'countdown',
-                'Timed input uses a deadline; graphical countdown updates are not reproduced.',
-            )
+        read = timed_reader(con, display and ms > 0,
+                            'Timed input uses a deadline; graphical countdown updates are not reproduced.')
         kind = 'timed_' + ('one_' if one else '') + ('string' if string else 'integer')
-        value = con.input(
+        value = read(
             string, default, kind=kind, timeout_ms=ms if ms > 0 else None, one=one
         )
-        if con.last_timeout and message:
-            con.write(message, True)
+        write_timeout(con, message)
     else:
         if not string:
             default = integer(a[0]) if a else None
@@ -185,19 +204,14 @@ def execute_direct(vm, op, arg, console):
         message = a[3] if len(a) > 3 else '時間切れ'
         if not isinstance(message, str):
             raise EraError('Timeout message must be a string', code='E_TYPE')
-        if display:
-            console.warning(
-                'countdown',
-                'TINPUT enforces its deadline without a graphical countdown.',
-            )
-        value = console.input(
+        read = timed_reader(console, display, 'TINPUT enforces its deadline without a graphical countdown.')
+        value = read(
             string,
             default,
             kind='timed_string' if string else 'timed_integer',
             timeout_ms=ms,
         )
-        if console.last_timeout and message:
-            console.write(message, True)
+        write_timeout(console, message)
         vm.set('RESULTS' if string else 'RESULT', value)
         return True
     if op in {'WAIT', 'WAITANYKEY', 'FORCEWAIT'}:

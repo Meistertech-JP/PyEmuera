@@ -1223,7 +1223,7 @@ class Console:
         if self.is_terminal() and self.vt_enabled:
             self._write_host('\r\x1b[2K' + ('\x1b[1A\x1b[2K' * physical) + '\r')
             self._flush_host()
-        elif count:
+        elif count and not getattr(self, 'gui_html', False):
             self.warning(
                 'rewrite',
                 'Redirected output is append-only; CLEARLINE updates VM history without emitting fake game text.',
@@ -1264,7 +1264,7 @@ class Console:
             pass
         elif self.is_terminal() and self.vt_enabled:
             self._write_host('\r\x1b[2K')
-        else:
+        elif not getattr(self, 'gui_html', False):
             self.warning(
                 'reuse',
                 'Redirected output cannot erase earlier bytes; REUSELASTLINE replaces only pending VM text.',

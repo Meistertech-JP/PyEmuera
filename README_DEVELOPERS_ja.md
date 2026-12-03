@@ -71,7 +71,7 @@ python -X utf8 -B tools/run_final_tests_r47.py --pyz PyEmuera.pyz --suite releas
 
 - `--pyz` で指定した pyz からエンジンを読み込んでテストします（ソースの `pyemuera/` は使いません）。ソースを変更した場合は、先に pyz をビルドし（次の章）、そのファイルを `--pyz` に指定してください。なお `test_r35_diagnostics` は、このフォルダーの `PyEmuera.pyz` を直接実行します。ソースを変更したときは、原本を保管した別の開発用コピーで、直下の `PyEmuera.pyz` と `--pyz` の両方を変更後の pyz に揃えてテストしてください。
 - テストIDの一覧とscopeは、ソース内の `tests/fixtures/public_suite/` から読みます。`--baseline-ids` を省略すると同梱の初期3,384 IDsを使い、IDの削除・改名があれば実行前に停止します。明示的な別一覧も指定できます。
-- 全3,860 IDsを保持し、release 3,838件とcharacterization 22件を重複なく分けます。releaseには、新規状態の `NEXTCOM`・`PREVCOM` が0である検証と、40件のCSVNUM native-contract回帰を含みます。`BEGIN TRAIN` で-1になる条件とは別です。
+- 3.1.0 の 3,947 件（release 3,925 件、characterization 22 件）を基準に、3.2.0 の追加試験を `tests/fixtures/public_suite/release-3.2.0-additions.json` に収録しています。runner は両方の一覧と検出した全 ID を照合してから実行します。
 - 結果は `--out` の JSON（全テストID・成否・スキップ理由・失敗の詳細）と、同名の `.log`（詳細なログ）に保存されます。`--out` はこのフォルダーの外を指定することをおすすめします。
 - 画面の最後に要約が表示され、`"successful": true` で終了コード 0 なら、選択したsuiteで失敗・エラーはありません。失敗・エラーが1件でもあれば終了コードは 1 です。SKIPの有無と理由は結果JSONで別に確認してください。
 - テストはテストデータを UTF-8 として読みます。runner はUTF-8モードでの実行を確保し、子プロセスにも `PYTHONUTF8=1` を引き継ぎます。既に `-X utf8` などでUTF-8モードになっている場合は再起動せず、そのまま実行します。
@@ -86,7 +86,7 @@ python -X utf8 -B tools/run_final_tests_r47.py --pyz PyEmuera.pyz --suite charac
 
 この22件はPython内部のメソッド置き換え・呼び出し回数など、NativeのERB互換契約外の条件を記録します。元のテストID・本文を残して実行し、FAIL・ERRORはそのまま出力して終了コード1を返します。スキップ・xfailによって成功扱いにはしません。releaseの成否と混ぜず、元の失敗ログも保存してください。新規状態のsentinelを0とする検証はreleaseに含み、この22件には含めません。
 
-必要なら `--suite all` で全3,860 IDsを選択できます。その場合もcharacterizationの失敗は失敗のままなので、全体を無条件にPASSと解釈しないでください。標準runnerは、指定したpyzをテストとソースより先に読み込みます。通常の `unittest` discoveryでは展開したソース内の実装を使用します。
+全 ID を実行するときは `--suite all` を指定します。この集計には characterization の失敗も含まれます。標準 runner は指定した pyz をテストとソースより先に読み込みます。通常の `unittest` discovery では展開したソース内の実装を使用します。
 
 ### 一部のテストだけを実行する
 
@@ -177,7 +177,7 @@ python -m build --outdir ../dist
 `../dist` に `.whl`（wheel）と `.tar.gz`（sdist）ができます。
 
 ```console
-python -m pip install ../dist/pyemuera_experimental-3.0.0-py3-none-any.whl
+python -m pip install ../dist/pyemuera_experimental-3.2.0-py3-none-any.whl
 ```
 
 インストールした PyEmuera で、文字列の並べ替えが本家の記録と一致するかを確認できます（インストールした仮想環境の Python で実行します。ソースの `pyemuera/` ではなく、インストールされたものを使って確認します）。
@@ -188,13 +188,14 @@ python tools/verify_arraysort_native.py --installed --out ../arraysort-installed
 
 ## 配布物について
 
-実行用 ZIP とソース用 ZIP は別の配布物です。公開用の `PyEmuera.pyz` をソースから生成した後、次のコマンドで2種類のZIPとSHA-256一覧を生成できます。出力先はソースの外側に指定してください。
+実行用 ZIP とソース用 ZIP は別の配布物です。次のコマンドでソースから `PyEmuera.pyz` を作り、2種類の ZIP と SHA-256 一覧を生成できます。ZIP の出力先には、ソース外または `dist/` 配下の新しいディレクトリを指定します。
 
 ```console
+python tools/build_pyz.py --out PyEmuera.pyz
 python tools/build_release_archives.py --out ../release3-dist
 ```
 
-生成物は `PyEmuera-3.1.0-runtime.zip`、`PyEmuera-3.1.0-source.zip`、単独配布用の `PyEmuera.pyz` と `SHA256SUMS.txt` です。公開用の分割ZIPは `packaging/public/source-files.txt` に列挙されたソースだけを含み、作業ディレクトリの未登録ファイルは取り込みません。
+生成物は `PyEmuera-3.2.0-runtime.zip`、`PyEmuera-3.2.0-source.zip`、単独配布用の `PyEmuera.pyz` と `SHA256SUMS.txt` です。公開用の分割 ZIP に含めるファイルは `packaging/public/source-files.txt` で指定します。
 
 `tools/assemble_public.py` と `packaging/public/selection.json` は、旧来の一体型ZIPを作る互換ツールです。現在の正式な分割配布物には使用しません。
 

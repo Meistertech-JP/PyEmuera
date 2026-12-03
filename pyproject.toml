@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyemuera-experimental"
-version = "3.1.0"
-description = "Text-only independent Python implementation for Emuera1824+v24 game variants"
+version = "3.2.0"
+description = "Independent Python runtime for Emuera1824+v24 variants with terminal and JSONL interfaces"
 readme = "README_ja.md"
 requires-python = ">=3.10"
 license = "MIT"

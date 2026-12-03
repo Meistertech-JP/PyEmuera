@@ -1,0 +1,13 @@
+{
+  "source_lang": "ja",
+  "target_lang": "en",
+  "max_attempts": 1,
+  "id": "local-plamo3",
+  "transport": "openai_completions",
+  "base_url": "http://127.0.0.1:1234/v1",
+  "model": "plamo-3-translate-2b",
+  "prompt_profile": "plamo3_translate",
+  "max_tokens": 192,
+  "request_timeout_seconds": 90,
+  "max_job_seconds": 120
+}

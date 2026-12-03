@@ -219,6 +219,7 @@ class Program:
         analysis_mode=False,
         *,
         analysis_files=None,
+        source_snapshot=None,
     ):
         self.root = root.resolve()
         self.encoding = encoding
@@ -276,6 +277,9 @@ class Program:
             from .analysis_mode import directory_files
 
             erh = list(directory_files(folder, self.config, '.erh')) if folder else []
+        elif source_snapshot is not None:
+            erb = [p for p in source_snapshot if p.suffix.upper() == '.ERB']
+            erh = [p for p in source_snapshot if p.suffix.upper() == '.ERH']
         elif single_file:
             erb = [single_file.resolve()]
             erh = sorted(
@@ -297,6 +301,7 @@ class Program:
             raise EraError(f'ERB directory not found in {self.root}', code='E_NO_ERB')
         if not erb:
             raise EraError('No .ERB files found', code='E_NO_ERB')
+        self._reload_sources = source_snapshot
         headers = []
         for path in erh:
             try:
@@ -492,17 +497,20 @@ class Program:
     def _lines(self, path):
         if not self.analysis_driver and not path.resolve().is_relative_to(self.root):
             raise EraError(f'Source leaves root: {path}', code='E_PATH')
-        text, encoding = read_text(path, self.encoding)
         source_file = (
             str(path.resolve())
             if self.analysis_driver
             else path.relative_to(self.root).as_posix()
         )
-        physical_lines = source_lines(text)
+        saved = self._reload_sources.get(path) if self._reload_sources is not None else None
+        if saved is None:
+            text, encoding = read_text(path, self.encoding)
+            physical_lines = source_lines(text)
+            metadata = {'file': source_file, 'encoding': encoding, 'bytes': path.stat().st_size}
+        else:
+            physical_lines, metadata = saved
         self.original_source[source_file] = physical_lines
-        self.files.append(
-            {'file': source_file, 'encoding': encoding, 'bytes': path.stat().st_size}
-        )
+        self.files.append(metadata)
         conditions = []
         skipping = 0
         continued = []
