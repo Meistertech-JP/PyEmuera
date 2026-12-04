@@ -442,7 +442,10 @@ class Program:
                     f'Duplicate non-event function @{name}; using first definition at {funcs[0].location}; later definitions retained for diagnostics.'
                 )
             for func in funcs:
-                compiler = Compiler(func, self.warnings, self.definition_diagnostics)
+                compiler = Compiler(
+                    func, self.warnings, self.definition_diagnostics,
+                    original_source=self.original_source,
+                )
                 try:
                     compiler.compile()
                 except EraError as e:
@@ -694,15 +697,17 @@ class Program:
 
 
 class Compiler:
-    def __init__(self, func, warnings=None, definition_diagnostics=None):
+    def __init__(self, func, warnings=None, definition_diagnostics=None, *, original_source=None):
         self.warnings = warnings if warnings is not None else []
         self.definition_diagnostics = definition_diagnostics if definition_diagnostics is not None else []
+        self.original_source = original_source if original_source is not None else {}
         self.func = func
         self.lines = func.lines
         self.i = 0
         self.code = func.code
         self.loops = []
         self.location = func.location
+        self.label_locations: dict[str, Location] | None = None
 
     def emit(self, op, arg, loc, jump=-1, data=None):
         n = len(self.code)
@@ -959,6 +964,51 @@ class Compiler:
                 d.location,
             ))
 
+    def _compile_goto_label(self, line):
+        def warn(level, category, message):
+            physical_lines = self.original_source.get(line.location.path)
+            source = line.text if physical_lines is None else physical_lines[line.location.line - 1]
+            self.definition_diagnostics.append(LoadDiagnostic(
+                level, category, line.location, source, message,
+                len(self.definition_diagnostics), phase='lexical-registration',
+            ))
+
+        # LogicalLineParser.ParseLabelLine in src1824+v24, lines 288–319.
+        label = line.text[1:].strip()
+        match = IDENT.match(label)
+        if match and match.end() < len(label):
+            from .expr import tokenize
+            from .load_registration import header_delimiters
+
+            tail = label[match.end():]
+            try:
+                header_delimiters(tail)
+                tokenize(tail)
+            except EraError:
+                # Keep the existing handling of malformed suffixes until the
+                # full dollar-label lexical error path is supported.
+                pass
+            else:
+                warn(1, 'goto_label_arguments', '$で始まるラベルに引数が設定されています')
+                label = match[0]
+
+        label = label.upper()
+        if label in self.func.labels:
+            # ErbLoader.cs:391–398 warns. LabelDictionary.cs:211–220
+            # keeps the first definition in the current function.
+            first = self.label_locations.get(label) if self.label_locations else None
+            if first is None or not IDENT.fullmatch(label):
+                raise EraError(f'Duplicate label ${label}', line.location, 'E_DUPLICATE')
+            warn(
+                2, 'duplicate_goto_label',
+                f'ラベル名${label}は既に同じ関数内({Path(first.path).name}の{first.line}行目)で使用されています',
+            )
+            return
+        self.func.labels[label] = len(self.code)
+        if self.label_locations is None:
+            self.label_locations = {}
+        self.label_locations[label] = line.location
+
     def block(self, stops):
         """Consume source lines until an unconsumed stop marker or EOF.
 
@@ -974,12 +1024,7 @@ class Compiler:
                 return op
             self.i += 1
             if line.text.startswith('$'):
-                label = line.text[1:].strip().upper()
-                if label in self.func.labels:
-                    raise EraError(
-                        f'Duplicate label ${label}', line.location, 'E_DUPLICATE'
-                    )
-                self.func.labels[label] = len(self.code)
+                self._compile_goto_label(line)
                 continue
             construct = SYNTAX_SPECS.get(op)
             kind = construct['kind'] if construct else None

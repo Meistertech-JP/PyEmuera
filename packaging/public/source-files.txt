@@ -3838,6 +3838,7 @@ tests/test_scalar_dispatch.py
 tests/test_source_functions_a7.py
 tests/test_string_color_dest.py
 tests/test_string_conversions.py
+tests/test_supplemental_dollar_labels.py
 tests/test_survey_addchara_errors.py
 tests/test_survey_addcopychara_argbound245.py
 tests/test_survey_addcopychara_boundary241_244.py
