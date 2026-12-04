@@ -7,6 +7,10 @@ from tkinter import StringVar, messagebox, simpledialog, ttk
 _PERSISTED_NAMES = {"DEEPL_AUTH_KEY", "OPENAI_API_KEY"}
 
 
+def can_persist(name):
+    return name.upper() in _PERSISTED_NAMES or re.fullmatch(r"PYEMUERA_TRANSLATION_[0-9A-F]{32}", name) is not None
+
+
 def _usable_key(value):
     # Official providers accept a single printable ASCII HTTP credential.
     return isinstance(value, str) and re.fullmatch(r"[!-~]+", value) is not None
@@ -44,7 +48,7 @@ class _WindowsEnvironment:
     def replace(self, name, expected, new):
         import winreg
 
-        if name.upper() not in _PERSISTED_NAMES:
+        if not can_persist(name):
             raise ValueError("この環境変数には保存できません。")
         access = winreg.KEY_QUERY_VALUE | winreg.KEY_SET_VALUE
         with winreg.CreateKeyEx(winreg.HKEY_CURRENT_USER, "Environment", 0, access) as handle:
@@ -71,7 +75,7 @@ class _Keys:
             self.unreadable = True
             existing = get_process(name)
         self.has_usable_key = _usable_key(existing)
-        self.can_save = self.store is not None and name.upper() in _PERSISTED_NAMES
+        self.can_save = self.store is not None and can_persist(name)
 
     def current(self):
         user = self.store.read(self.name) if self.store is not None else None

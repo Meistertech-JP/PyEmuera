@@ -87,12 +87,12 @@ def serve(profile=None, *, stdin=None, stdout=None):
         else:
             send({"type":"result", "id":req_id, "ok":True, "result":result})
 
-    def inspect(req_id, selected, generation):
+    def inspect(req_id, selected, generation, include_models):
         try:
             if not http_slot.acquire(blocking=False):
                 raise ProviderError("provider_busy")
             try:
-                result = providers.probe(selected)
+                result = providers.probe(selected, include_models=include_models)
             finally:
                 http_slot.release()
             error = None
@@ -151,12 +151,16 @@ def serve(profile=None, *, stdin=None, stdout=None):
                                     probe=last_probe.copy() if last_probe.get("generation")==str(service.generation) else None)
                 elif method=="probe":
                     with gate:
+                        include_models = params.get("include_models", False)
+                        if type(include_models) is not bool:
+                            raise ProviderError("invalid_params")
                         if not service.profile:
                             raise ProviderError("not_configured")
                         if probing:
                             raise ProviderError("probe_busy")
                         probing["id"]=req_id
-                        threading.Thread(target=inspect,args=(req_id,service.profile,service.generation),daemon=True).start()
+                        threading.Thread(target=inspect,args=(req_id,service.profile,service.generation,include_models),
+                                         daemon=True).start()
                     continue
                 elif method in ("configure","observe","submit","cancel"):
                     result=getattr(service,method)(params)

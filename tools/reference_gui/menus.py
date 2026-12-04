@@ -1,5 +1,6 @@
 """Native-style application menus for the reference Tk client."""
 import json
+import sys
 from pathlib import Path
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
@@ -7,12 +8,33 @@ from tkinter import filedialog, messagebox, ttk
 from .chunks import fetch
 from .client import Client
 from .macros import Macros
-from .dialogs import DebugDialog, SettingsDialog
+from .dialogs import DebugDialog, SettingsDialog, show_copyable_text, show_exit_confirmation
+from .i18n import text
 
 
-ACTIONS = {"reboot": "再起動", "output_log": "ログを保存", "title": "タイトル画面へ戻る",
-           "reload_all": "全コードを読み直す", "reload_folder": "フォルダを読み直す",
-           "reload_files": "ファイルを読み直す", "exit": "終了"}
+ACTIONS = {key: text("ja", "native." + key) for key in (
+    "reboot", "output_log", "title", "reload_all", "reload_folder", "reload_files", "exit"
+)}
+
+
+def confirm_exit(parent, title, message, cancel_label):
+    if sys.platform != "win32":
+        return show_exit_confirmation(parent, title, message, cancel_label)
+
+    import ctypes
+    from ctypes import wintypes
+
+    user32 = ctypes.WinDLL("user32")
+    ancestor = user32.GetAncestor
+    ancestor.argtypes = (wintypes.HWND, wintypes.UINT)
+    ancestor.restype = wintypes.HWND
+    show = user32.MessageBoxW
+    show.argtypes = (wintypes.HWND, wintypes.LPCWSTR, wintypes.LPCWSTR, wintypes.UINT)
+    show.restype = ctypes.c_int
+
+    # Match Emuera's OK/Cancel dialog with OK as the default and no icon.
+    owner = ancestor(parent.winfo_id(), 2)  # GA_ROOT
+    return show(owner, message, title, 0x0001) == 1  # MB_OKCANCEL, IDOK
 
 
 class GameClient(Client):
@@ -20,13 +42,23 @@ class GameClient(Client):
         self.game = Path(game)
         self.errbacks = {}
         self.debug_window = self.settings_window = self.menubar = None
+        self.menu_row = None
         self.boot_epoch = None
         self.state_info = {}
+        self.available_actions = {}
         self.exiting = False
         self.macros = Macros(self.game)
         self.allow_macros = True
         self.context = None
         super().__init__(root, runtime, translation, engine=engine)
+        self.entry.bind("<Button-3>", self.edit_menu)
+        for i in range(12):
+            self.root.bind(f"<F{i+1}>", lambda e,n=i:self.macro(n,False))
+            self.root.bind(f"<Shift-F{i+1}>", lambda e,n=i:self.macro(n,True))
+        self.root.bind("<F10>", self.focus_menu, add=True)
+        for i in range(10):
+            self.root.bind(f"<Control-Key-{i}>",lambda e,n=i:self.macro_group(n))
+        self.root.protocol("WM_DELETE_WINDOW", self.close)
 
     def rpc(self, method, params=None, callback=None, error=None):
         self.request(method, params, callback)
@@ -35,34 +67,80 @@ class GameClient(Client):
 
     def add_runtime_menu(self):
         super().add_runtime_menu()
-        bar = self.root.nametowidget(self.root.cget("menu"))
-        self.menubar = bar
-        self.file_menu = tk.Menu(bar, tearoff=False)
-        bar.insert_cascade(0, label="ファイル", menu=self.file_menu)
-        for action, label in ACTIONS.items():
-            self.file_menu.add_command(label=label, command=lambda a=action:self.action(a))
-        self.file_menu.insert_command(2, label="ログをクリップボードにコピー", command=self.copy_log)
-        self.debug_menu = tk.Menu(bar, tearoff=False)
-        self.debug_menu.add_command(label="デバッグウインドウを開く", command=self.open_debug)
-        self.debug_menu.add_command(label="デバッグ情報の更新", command=self.refresh_debug)
-        bar.insert_cascade(1, label="デバッグ", menu=self.debug_menu)
-        self.help_menu = tk.Menu(bar, tearoff=False)
-        self.help_menu.add_command(label="設定", command=self.settings)
-        self.help_menu.add_command(label="PyEmuera", state="disabled")
-        bar.insert_cascade(2, label="ヘルプ", menu=self.help_menu)
         self.update_menu()
-        self.entry.bind("<Button-3>", self.edit_menu)
-        for i in range(12):
-            self.root.bind(f"<F{i+1}>", lambda e,n=i:self.macro(n,False))
-            self.root.bind(f"<Shift-F{i+1}>", lambda e,n=i:self.macro(n,True))
-        for i in range(10):
-            self.root.bind(f"<Control-Key-{i}>",lambda e,n=i:self.macro_group(n))
-        self.root.protocol("WM_DELETE_WINDOW", lambda:self.action("exit") if self.input else self.close())
+
+    def install_menubar(self, bar):
+        if self.menu_row is None:
+            self.menu_row = ttk.Frame(self.root)
+            self.menu_row.grid(row=0, column=0, sticky="ew")
+            self.version_label = ttk.Label(self.menu_row, anchor="e", padding=(4, 0))
+            self.version_label.pack(side="right", anchor="n")
+            self.menu_buttons = ttk.Frame(self.menu_row)
+            self.menu_buttons.pack(side="left", fill="x", expand=True)
+            if sys.platform != "win32":
+                self.menu_buttons.bind("<Configure>", self.reflow_menu_buttons)
+        self.refresh_menu_buttons(bar)
+
+    def refresh_menu_buttons(self, bar):
+        for child in self.menu_buttons.winfo_children():
+            child.destroy()
+        buttons = []
+        for index in range(bar.index("end") + 1):
+            button = ttk.Menubutton(self.menu_buttons, text=bar.entrycget(index, "label"),
+                                    menu=bar.entrycget(index, "menu"), direction="below", takefocus=True)
+            if sys.platform == "win32":
+                button.pack(side="left")
+            button.bind("<Return>", lambda e: e.widget.event_generate("<<Invoke>>"))
+            button.bind("<Down>", lambda e: e.widget.event_generate("<<Invoke>>"))
+            button.bind("<Escape>", lambda e: self.entry.focus_set())
+            buttons.append(button)
+        for index, button in enumerate(buttons):
+            button.bind("<Left>", lambda e, other=buttons[index - 1]: other.focus_set())
+            button.bind("<Right>", lambda e, other=buttons[(index + 1) % len(buttons)]: other.focus_set())
+        if sys.platform != "win32":
+            self.reflow_menu_buttons()
+
+    def reflow_menu_buttons(self, _event=None):
+        """Keep every menu reachable when the host theme requests wider buttons."""
+        available = max(1, self.menu_buttons.winfo_width())
+        row = column = used = 0
+        for button in self.menu_buttons.winfo_children():
+            needed = button.winfo_reqwidth()
+            if used and used + needed > available:
+                row += 1
+                column = used = 0
+            current = button.grid_info()
+            if (current.get("row"), current.get("column")) != (row, column):
+                button.grid(row=row, column=column, sticky="w")
+            column += 1
+            used += needed
+
+    def focus_menu(self, event):
+        # Preserve F10 as an in-game macro key. The menu buttons are in the Tab order.
+        if not self.allow_macros and self.menu_row.winfo_ismapped():
+            self.menu_buttons.winfo_children()[0].focus_set()
+            return "break"
+
+    def add_compatible_menus(self, bar):
+        self.file_menu = tk.Menu(bar, tearoff=False)
+        bar.add_cascade(label=self.ui_text("file"), menu=self.file_menu)
+        for action in ACTIONS:
+            label = self.ui_text("native." + action)
+            self.file_menu.add_command(label=label, command=lambda a=action:self.action(a))
+        self.file_menu.insert_command(2, label=self.ui_text("native.clipboard"), command=self.copy_log)
+        self.debug_menu = tk.Menu(bar, tearoff=False)
+        self.debug_menu.add_command(label=self.ui_text("native.debug_open"), command=self.open_debug)
+        self.debug_menu.add_command(label=self.ui_text("native.debug_refresh"), command=self.refresh_debug)
+        self.debug_visible = False
+        self.help_menu = tk.Menu(bar, tearoff=False)
+        self.help_menu.add_command(label=self.ui_text("native.settings"), command=self.settings)
+        bar.add_cascade(label=self.ui_text("help"), menu=self.help_menu)
 
     def handle(self, msg):
         new_epoch = self.epoch is not None and int(msg.get("epoch", self.epoch)) > int(self.epoch)
         if new_epoch:
             self.errbacks.clear()
+            self.available_actions.clear()
             if msg.get("reason") == "reboot":
                 if self.allow_macros:
                     self.macros.save()
@@ -86,6 +164,7 @@ class GameClient(Client):
                 if msg["debug"]:
                     self.rpc("debug.describe", {}, lambda s:self.show_debug(s) if s["open"] else None)
         elif event in ("input.requested","input.accepted","input.expired","session.ended"):
+            self.available_actions.clear()
             self.update_menu()
             if event == "input.requested":
                 self.rpc("app.actions", {}, self.enable_actions)
@@ -111,35 +190,52 @@ class GameClient(Client):
         if not self.menubar:
             return
         info = self.state_info
-        self.root.configure(menu=self.menubar if info.get("menu_visible",True) else "")
-        self.menubar.entryconfigure("デバッグ", state="normal" if info.get("debug") else "disabled")
-        self.help_menu.entryconfigure(1,label=f"{info.get('engine','PyEmuera')} {info.get('version','')}")
-        for key in ("title","reload_all","reload_folder","reload_files"):
-            self.file_menu.entryconfigure(ACTIONS[key], state="normal" if self.input else "disabled")
+        if info.get("menu_visible", True):
+            self.menu_row.grid()
+        else:
+            self.menu_row.grid_remove()
+        debug = bool(info.get("debug"))
+        if debug != self.debug_visible:
+            if debug:
+                self.menubar.insert_cascade(1, label=self.ui_text("debug"), menu=self.debug_menu)
+            else:
+                self.menubar.delete(1)
+            self.debug_visible = debug
+            self.refresh_menu_buttons(self.menubar)
+        self.version_label.configure(text=f"{info.get('engine', 'PyEmuera')} {info.get('version', '')}".strip())
+        for action in ACTIONS:
+            default = bool(self.input) or action not in ("title","reload_all","reload_folder","reload_files")
+            enabled = self.available_actions.get(action, default)
+            self.file_menu.entryconfigure(self.ui_text("native." + action), state="normal" if enabled else "disabled")
 
     def enable_actions(self, result):
-        if self.menubar:
-            for item in result["actions"]:
-                if item["action"] in ACTIONS:
-                    self.file_menu.entryconfigure(ACTIONS[item["action"]], state="normal" if item["enabled"] else "disabled")
+        self.available_actions = {item["action"]: item["enabled"] for item in result["actions"]}
+        self.update_menu()
 
     def apply_geometry(self, result):
         cfg = {i["key"]: i["active"] for i in result["items"]}
         self.allow_macros = cfg["UseKeyMacro"]
-        self.canvas.configure(width=cfg["WindowX"],height=max(1,cfg["WindowY"]-cfg["LineHeight"]))
+        self.set_display_size(cfg["WindowX"], max(1, cfg["WindowY"]-cfg["LineHeight"]))
         self.root.resizable(False,cfg["SizableWindow"])
         self.root.geometry("")
         if cfg["SetWindowPos"]:
             self.root.geometry(f"+{cfg['WindowPosX']}+{cfg['WindowPosY']}")
         if cfg["WindowMaximixed"]:
-            self.root.state("zoomed")
+            if self.root.tk.call("tk", "windowingsystem") == "x11":
+                self.root.attributes("-zoomed", True)
+            else:
+                self.root.state("zoomed")
 
     def action(self, action):
         if not self.attached:
             return
         params = {"action":action}
-        if action in ("exit","reboot","title","reload_all"):
-            if not messagebox.askokcancel(ACTIONS[action], ACTIONS[action]+"しますか？", parent=self.root):
+        if action == "exit":
+            if not confirm_exit(self.root, self.ui_text("native.exit"), self.ui_text("native.confirm.exit"),
+                                self.ui_text("native.cancel")):
+                return
+        elif action in ("reboot","title","reload_all"):
+            if not messagebox.askokcancel(self.ui_text("native." + action), self.ui_text("native.confirm." + action), parent=self.root):
                 return
         elif action == "reload_files":
             paths = filedialog.askopenfilenames(parent=self.root, initialdir=self.game/"ERB",
@@ -171,19 +267,7 @@ class GameClient(Client):
             if page["has_more"]:
                 self.rpc("display.history", {"snapshot_id":page["snapshot_id"],"cursor":page["next_cursor"]}, receive)
                 return
-            window = tk.Toplevel(self.root)
-            window.title("ログをクリップボードにコピー")
-            box = tk.Text(window,width=72,height=17)
-            box.pack(fill="both",expand=True)
-            box.insert("end","\n".join(lines))
-            box.tag_add("sel","1.0","end-1c")
-            def copy():
-                selected = box.tag_ranges("sel")
-                if selected:
-                    self.root.clipboard_clear()
-                    self.root.clipboard_append(box.get(*selected))
-                window.destroy()
-            ttk.Button(window,text="コピー",command=copy).pack()
+            show_copyable_text(self.root, self.ui_text("native.clipboard"), "\n".join(lines), self.ui_text("native.copy"))
         self.rpc("display.history", {}, receive)
 
     def edit_menu(self,event):

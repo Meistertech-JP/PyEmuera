@@ -23,8 +23,11 @@ class TooltipTest(unittest.TestCase):
             (game / "ERB/MAIN.ERB").write_text(
                 '@MAIN\nTOOLTIP_SETDELAY 90\nTOOLTIP_SETDURATION 220\n'
                 'TOOLTIP_SETCOLOR 0x123456,0xffedba\n'
-                'A=GCREATE(1,8,8)\nA=GCLEAR(1,0xff000007)\nA=CBGSETBMAPG(1)\n'
+                'A=GCREATE(1,8,8)\nA=GCLEAR(1,0xff000007)\n'
+                'A=GSETCOLOR(1,0xff000000,2,6)\nA=GSETCOLOR(1,0x7f000007,3,6)\n'
+                'A=GSETCOLOR(1,0xff000008,4,6)\nA=CBGSETBMAPG(1)\n'
                 'A=CBGSETBUTTONSPRITE(7,"absent","absent",0,0,-1,"Map details")\n'
+                'A=CBGSETBUTTONSPRITE(0,"absent","absent",0,0,-1,"Zero details")\n'
                 'HTML_PRINT "<button value=\'7\' title=\'Seven details\'>Seven</button>"\n'
                 'INPUT\nQUIT\n', encoding="utf-8-sig")
             pipe = Pipe([sys.executable, "-B", "-S", str(backend_path()), str(game),
@@ -71,10 +74,28 @@ class TooltipTest(unittest.TestCase):
             self.assertIsNotNone(app.tooltip.target)
             app.canvas.event_generate("<Leave>")
             self.assertIsNone(app.tooltip.target)
-            app.canvas.event_generate("<Motion>", x=1, y=app.canvas.winfo_height()-2)
+            map_y = app.canvas.winfo_height() - 2
+            self.assertLessEqual(hit["y"], app.canvas.canvasy(map_y))
+            self.assertLess(app.canvas.canvasy(map_y), hit["y"] + hit["height"])
+            self.assertLessEqual(hit["x"], 1)
+            self.assertLess(4, hit["x"] + hit["width"])
+            app.canvas.event_generate("<Motion>", x=1, y=map_y)
             wait(lambda: app.tooltip.window and app.tooltip.window.winfo_ismapped())
             label, = app.tooltip.window.winfo_children()
             self.assertEqual(label.cget("text"), "Map details")
+            app.canvas.event_generate("<Motion>", x=2, y=map_y)
+            self.assertEqual(app.pictures.hovered, 0)
+            self.assertIsNone(app.tooltip.target)
+            self.assertIsNone(app.tooltip.window)
+            app.canvas.event_generate("<Motion>", x=3, y=map_y)
+            self.assertIsNone(app.pictures.hovered)
+            wait(lambda: app.tooltip.window and app.tooltip.window.winfo_ismapped())
+            label, = app.tooltip.window.winfo_children()
+            self.assertEqual(label.cget("text"), "Seven details")
+            app.canvas.event_generate("<Motion>", x=4, y=map_y)
+            self.assertEqual(app.pictures.hovered, 8)
+            self.assertIsNone(app.tooltip.target)
+            self.assertIsNone(app.tooltip.job)
             app.submit(value={"type":"integer", "value":"7"})
             wait(lambda: app.status.get() == "exited")
             app.request("shutdown")

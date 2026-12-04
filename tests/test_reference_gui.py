@@ -1,5 +1,6 @@
 """Fixed reference GUI checks. Run from the source root with unittest discover."""
 import ast
+import base64
 import io
 import json
 import os
@@ -45,6 +46,103 @@ class WireTest(unittest.TestCase):
         for line in (b"[]\n", b"12345678\n", b"{}"):
             with self.assertRaises(ValueError):
                 read_record(io.BytesIO(line), 8)
+
+    def test_asset_pipeline_reassembles_by_offset_and_bounds_outstanding_requests(self):
+        from tools.reference_gui.chunks import CHUNK, fetch
+
+        pixels = b"".join(bytes((i,)) * CHUNK for i in range(5)) + b"tail"
+        identity = {"asset_id": "fixture", "asset_revision": "7"}
+        queue, ready = [], []
+        def request(method, params, callback, on_error=None):
+            self.assertEqual(method, "asset.read")
+            queue.append((params, callback))
+            self.assertLessEqual(len(queue), 4)
+        def reply(params, callback, **invalid):
+            start = params["offset"]
+            part = pixels[start:start + params["length"]]
+            answer = dict(params, total_bytes=len(pixels), data=base64.b64encode(part).decode("ascii"))
+            callback(dict(answer, **invalid))
+
+        fetch(request, "asset.read", identity, len(pixels), ready.append, size=len(pixels))
+        self.assertEqual(len(queue), 4)
+        while queue:
+            params, callback = queue.pop()
+            self.assertEqual(ready, [])
+            reply(params, callback)
+        self.assertEqual(ready, [pixels])
+        for invalid in ({"offset": 1}, {"length": CHUNK - 1}, {"asset_revision": "8"},
+                        {"data": "!"}, {"total_bytes": len(pixels) + 1}):
+            ready.clear()
+            fetch(request, "asset.read", identity, len(pixels), ready.append, size=len(pixels))
+            with self.assertRaises(ValueError):
+                reply(*queue[0], **invalid)
+            self.assertEqual(ready, [])
+            queue.clear()
+        fetch(request, "asset.read", identity, len(pixels), ready.append, size=len(pixels))
+        params, callback = queue.pop()
+        reply(params, callback)
+        with self.assertRaises(ValueError):
+            reply(params, callback)
+        self.assertEqual(ready, [])
+
+    def test_asset_chunk_failure_is_terminal_and_ignores_late_replies(self):
+        from tools.reference_gui.chunks import CHUNK, fetch
+
+        size = CHUNK * 5
+        identity = {"asset_id": "broken", "asset_revision": "2"}
+        queued, completed, failed = [], [], []
+
+        def request(method, params, callback, on_error=None):
+            queued.append((params, callback, on_error))
+
+        fetch(request, "asset.read", identity, size, completed.append, size=size,
+              failed=failed.append)
+        self.assertEqual(len(queued), 4)
+        _, _, on_error = queued[1]
+        on_error(RuntimeError("remote read failed"))
+        self.assertEqual([str(error) for error in failed], ["remote read failed"])
+        self.assertEqual(completed, [])
+        # Remaining callbacks must not publish partial data or enqueue more reads.
+        for params, callback, _ in queued:
+            callback(dict(params, total_bytes=size,
+                          data=base64.b64encode(bytes(params["length"])).decode("ascii")))
+        self.assertEqual(len(queued), 4)
+        self.assertEqual(completed, [])
+        self.assertEqual(len(failed), 1)
+
+    def test_failed_asset_request_routes_to_fetch_failure_callback(self):
+        from tools.reference_gui.client import Client
+
+        errors = []
+        model = SimpleNamespace(
+            epoch="3", session="session", diagnostics=SimpleNamespace(editor_request=None),
+            pending={"17": ("3", lambda result: self.fail("failed request succeeded"), errors.append)},
+            status=SimpleNamespace(set=lambda value: self.fail("error callback was bypassed")),
+        )
+        Client.handle(model, {"protocol": PROTOCOL, "session": "session", "epoch": "3",
+                              "type": "result", "id": "17", "ok": False,
+                              "error": {"code": "asset_unavailable"}})
+        self.assertEqual(len(errors), 1)
+        self.assertIn("asset_unavailable", str(errors[0]))
+
+    def test_view_patch_needs_matching_base_and_recovers_from_invalid_order(self):
+        from tools.reference_gui.client import Client
+
+        model = SimpleNamespace(snapshot={"frame_id": "1", "nodes": [{"node_id": "x"}], "rows": [],
+                                          "scene": {"assets": []}})
+        frame = dict(frame_id="2", snapshot_id="2", document_revision="9", layout_revision="5", scroll_y=1)
+        node = {"node_id": "y"}
+        diffs = dict(nodes=dict(remove=["x"], upsert=[node], order=["y"]),
+                     rows=dict(remove=[], upsert=[], order=None))
+        view = dict(frame, width=40, height=40, content_height=41, background="#000",
+                    hit_regions=[], tooltip={})
+        patch = dict(frame, **diffs, view=view, operation="patch", base_frame_id="1")
+        restored = Client.apply_patch(model, frame, patch)
+        self.assertEqual(restored, dict(view, nodes=[node], rows=[], scene={"assets": []}))
+        self.assertEqual(model.snapshot["nodes"], [{"node_id": "x"}])
+        for invalid in (None, dict(patch, operation="snapshot"), dict(patch, base_frame_id="0"),
+                        dict(patch, nodes=dict(diffs["nodes"], order=["x"]))):
+            self.assertIsNone(Client.apply_patch(model, frame, invalid))
 
     def test_trace_requires_matching_complete_live_exchange(self):
         WORK.mkdir(parents=True, exist_ok=True)
@@ -95,20 +193,23 @@ class TkTest(unittest.TestCase):
         def fragment(start, end, x, y):
             return {"node_id":"n","start":start,"end":end,"x":x,"y":y,"width":60,"height":27}
         frame = {"frame_id":"2", "layout_revision":"7"}
-        view = {"nodes":[node],"rows":[{"fragments":[fragment(0,2,9,7),fragment(2,4,41,38)]}],
+        view = {"nodes":[node],"rows":[{"row_id":"1","fragments":[fragment(0,2,9,7),fragment(2,4,41,38)]}],
                 "background":"#eedddd", "content_height":1400, "width":600}
         app.render(frame, view)
         items = app.canvas.find_withtag("displayed")
         self.assertEqual([app.canvas.itemcget(i,"text") for i in items], ["日本","Wi"])
         self.assertEqual([app.canvas.coords(i) for i in items], [[9.,7.],[41.,38.]])
         self.assertEqual(self.sent[-1]["method"],"frame.ack")
+        app.render(dict(frame, frame_id="3"), view)
+        self.assertEqual(app.canvas.find_withtag("displayed"), items)
+        self.assertEqual([m["params"]["frame_id"] for m in self.sent[-2:]], ["2", "3"])
         app.canvas.yview_moveto(.35)
         app.input = {"input_id":"i","kind":"integer"}
         app.pointer(SimpleNamespace(x=10,y=3))
         params = self.sent[-1]["params"]
         self.assertEqual((params["x"],params["y"],params["scroll_y"]),(10,3,round(app.canvas.canvasy(0))))
         self.assertGreater(params["scroll_y"], 0)
-        self.assertEqual((params["frame_id"],params["layout_revision"]),("2","7"))
+        self.assertEqual((params["frame_id"],params["layout_revision"]),("3","7"))
         app.submit()
         self.assertEqual(self.sent[-1]["params"]["value"], {"type":"integer","value":""})
         self.assertEqual(app.host.perform("input.edit", {"text":"冬"}), {"text":"冬"})
@@ -156,6 +257,68 @@ class TkTest(unittest.TestCase):
             self.assertEqual(m["params"]["keydata"] & 0xffff, 13)
             self.assertEqual(m["params"]["state"], state)
             self.assertNotIn("input_id", m["params"])
+
+    def test_x11_keys_and_wheel_use_emuera_input_codes(self):
+        if self.root.tk.call("tk", "windowingsystem") != "x11":
+            self.skipTest("X11 Tk input requires an X11 display")
+        app = self.app
+        app.attached = True
+        app.entry.focus_force()
+        self.root.update()
+        app.input = {"kind": "mousekey", "input_id": "wait"}
+        app.frame = {"frame_id": "3", "layout_revision": "17"}
+        self.sent.clear()
+        app.entry.event_generate("<KeyPress-a>")
+        self.assertEqual(app.host.perform("key.state", {"keycode": 65}), {"state": -32768})
+        app.entry.event_generate("<KeyRelease-a>")
+        self.assertEqual(app.host.perform("key.state", {"keycode": 65}), {"state": 0})
+        app.canvas.event_generate("<ButtonPress-4>", x=7, y=9)
+        app.canvas.event_generate("<ButtonPress-5>", x=7, y=9)
+        keys = [message["params"] for message in self.sent if message["method"] == "input.key"]
+        wheels = [message["params"] for message in self.sent if message["method"] == "input.pointer"]
+        self.assertEqual(keys, [{"keycode": 65, "keydata": 65, "down": True, "input_id": "wait"},
+                                {"keycode": 65, "keydata": 65, "down": False}])
+        self.assertEqual([(m["action"], m["delta"], m["input_id"]) for m in wheels],
+                         [("wheel", 120, "wait"), ("wheel", -120, "wait")])
+
+    def test_file_reentry_reuses_raw_pixels_and_tk_picture_across_wire_revisions(self):
+        app = self.app
+
+        def present(number, revision=None, digest=None):
+            ref = {"asset_id": "resource:resources/pixel.png", "asset_revision": revision}
+            meta = dict(ref, source_sha256=digest, width=1, height=1, stride=4,
+                        total_bytes=4, format="RGBA8", alpha="straight")
+            scene = {"assets": [meta], "layers": [{"normal": ref, "x": 0, "y": -1, "depth": 1}]}
+            app.frames.append({"frame_id": str(number), "document_revision": "1",
+                               "layout_revision": "1", "nodes": [], "rows": [], "width": 500,
+                               "height": 100, "content_height": 100, "background": "#000000",
+                               "scene": scene if revision else {}})
+            app.next_frame()
+
+        def send_pixel(pixel):
+            request = self.sent[-1]
+            self.assertEqual(request["method"], "asset.read")
+            app.handle({"protocol": PROTOCOL, "session": app.session, "epoch": app.epoch,
+                        "type": "result", "id": request["id"], "ok": True,
+                        "result": dict(request["params"], total_bytes=4,
+                                       data=base64.b64encode(pixel).decode("ascii"))})
+
+        present(1, "7", "7" * 64)
+        send_pixel(b"\xff\x00\x00\xff")
+        original, = app.pictures.images.values()
+        present(2)
+        self.assertFalse(app.assets)
+        present(3, "9", "7" * 64)
+        self.assertEqual(self.sent[-1]["method"], "frame.ack")
+        reused, = app.pictures.images.values()
+        self.assertIs(original, reused)
+        self.assertIn(("resource:resources/pixel.png", "9"), app.assets)
+        present(4, "10", "8" * 64)
+        send_pixel(b"\x00\x00\xff\xff")
+        changed, = app.pictures.images.values()
+        self.assertIsNot(original, changed)
+        self.assertEqual(changed.get(0, 0), (0, 0, 255))
+        self.assertEqual([msg["method"] for msg in self.sent].count("asset.read"), 2)
 
     def test_waiting_animation_and_hover_use_published_rgba(self):
         app = self.app

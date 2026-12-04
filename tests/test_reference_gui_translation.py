@@ -31,7 +31,7 @@ class TranslationDisplayTest(unittest.TestCase):
             fragments.append({"node_id": node["node_id"], "start": 0, "end": len(node["text"]),
                               "x": 40 * i, "y": 0, "width": 40, "height": 16})
         self.app.render({"frame_id": frame, "layout_revision": frame},
-                        {"nodes": nodes, "rows": [{"fragments": fragments}], "width": 160,
+                        {"nodes": nodes, "rows": [{"row_id": "1", "fragments": fragments}], "width": 160,
                          "height": 50, "background": "#000000", "content_height": 50})
 
     def result(self, *fields):

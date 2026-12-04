@@ -8,17 +8,25 @@ import tkinter as tk
 import tkinter.font as tkfont
 import zlib
 
+from .virtual_keys import VirtualKeys
+
 
 def rgba_image(widget, width, height, data):
-    """Pass lossless RGBA8 through Tk's built-in PNG decoder, retaining alpha."""
+    """Pass exact RGB through PPM when opaque, otherwise preserve RGBA via PNG."""
     stride = width * 4
     if not (width > 0 and height > 0 and len(data) == height * stride):
         raise ValueError("RGBA dimensions and byte count differ")
+    count = width * height
+    if data[3::4].count(255) == count:
+        rgb = bytearray(count * 3)
+        rgb[::3], rgb[1::3], rgb[2::3] = data[::4], data[1::4], data[2::4]
+        ppm = f"P6\n{width} {height}\n255\n".encode("ascii") + rgb
+        return tk.PhotoImage(master=widget, data=ppm, format="ppm")
     def chunk(kind, payload):
         return struct.pack(">I", len(payload)) + kind + payload + struct.pack(">I", zlib.crc32(kind + payload))
     header = struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0)
     scanlines = b"".join(b"\0" + data[y:y + stride] for y in range(0, len(data), stride))
-    png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"IDAT", zlib.compress(scanlines)) + chunk(b"IEND", b"")
+    png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"IDAT", zlib.compress(scanlines, 1)) + chunk(b"IEND", b"")
     return tk.PhotoImage(master=widget, data=png, format="png")
 
 
@@ -29,11 +37,23 @@ class TkHost:
         self.default_font = tkfont.nametofont("TkDefaultFont", root=root)
         self.fonts = {}
         self.get_key_state = None
+        self.virtual_keys = None
         if sys.platform == "win32":
             import ctypes
             self.get_key_state = ctypes.WinDLL("user32").GetKeyState
             self.get_key_state.restype = ctypes.c_short
             self.get_key_state.argtypes = [ctypes.c_int]
+        elif root.tk.call("tk", "windowingsystem") == "x11":
+            self.virtual_keys = VirtualKeys()
+            root.bind("<FocusOut>", lambda event: root.after_idle(self.release_unfocused_keys), add=True)
+
+    def focused(self):
+        widget = self.root.focus_displayof()
+        return widget is not None and widget.winfo_toplevel() == self.root
+
+    def release_unfocused_keys(self):
+        if not self.focused():
+            self.virtual_keys.pressed.clear()
 
     def bind_windows_extra_buttons(self):
         """Tk 8.6 does not translate WM_XBUTTONDOWN for a Canvas on Windows."""
@@ -68,7 +88,7 @@ class TkHost:
     @property
     def capabilities(self):
         names = ["viewport", "font.measure", "input.edit", "pointer.position"]
-        if self.get_key_state is not None:
+        if self.get_key_state is not None or self.virtual_keys is not None:
             names.append("key.state")
         return names
 
@@ -88,8 +108,7 @@ class TkHost:
     def viewport(self):
         return {"width": self.canvas.winfo_width(), "height": self.canvas.winfo_height(),
                 "dpi": self.canvas.winfo_fpixels("1i"),
-                "focused": self.root.focus_displayof() is not None and
-                           self.root.focus_displayof().winfo_toplevel() == self.root}
+                "focused": self.focused()}
 
     def perform(self, operation, args):
         if threading.get_ident() != self.owner:
@@ -103,11 +122,12 @@ class TkHost:
         if operation == "pointer.position":
             x, y = self.canvas.winfo_pointerxy()
             return {"x": x - self.canvas.winfo_rootx(), "y": y - self.canvas.winfo_rooty()}
-        if operation == "key.state" and self.get_key_state is not None:
+        if operation == "key.state" and (self.get_key_state is not None or self.virtual_keys is not None):
             vk = args["keycode"]
             if type(vk) is not int or not 0 <= vk <= 255:
                 raise ValueError("Invalid virtual key")
-            return {"state": self.get_key_state(vk)}
+            state = self.get_key_state if self.get_key_state is not None else self.virtual_keys.state
+            return {"state": state(vk)}
         if operation == "input.edit":
             self.entry.delete(0, tk.END)
             self.entry.insert(0, args["text"])

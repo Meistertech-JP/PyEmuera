@@ -1,6 +1,6 @@
-# PyEmuera 3.0.0 開発者向けガイド
+# PyEmuera 3.2.0 開発者向けガイド
 
-このソース用 ZIP には PyEmuera `3.0.0` のソースコード、単体テスト、テスト用データ、ビルド用スクリプトが入っています。実行用 ZIP は別です。
+このソース用 ZIP には PyEmuera `3.2.0` のソースコード、単体テスト、テスト用データ、ビルド用スクリプトが入っています。実行用 ZIP は別です。
 
 バリアントを遊ぶ場合は、実行用 ZIP の `PyEmuera.pyz` と起動用バッチを使います。使い方は実行用 ZIP の `README_ja.txt` と `HOW_TO_USE_ja.txt` を参照してください。
 
@@ -17,7 +17,7 @@
 - バリアントの実行と単体テストには、Python 標準ライブラリ以外のパッケージは使いません。
 - 単体テストと一部のスクリプトは `hashlib.file_digest`（3.11 以上）を使います。Python 3.10 で全テストを実行すると、配布用スクリプトのテストがエラーになり、`tomllib` を使うテストはスキップされます。これはテスト用の要件で、バリアントの実行には 3.10 で問題ありません。
 - Python 3.15 以降は確認していません。
-- 表の環境例と過去版の試験記録は、現行3.0.0の各環境での合格を示すものではありません。現行版の結果は、実行した版・環境が記録された結果JSONで確認してください。
+- 過去版の環境例はその測定時点の記録です。3.2.0 で確認した環境は [受入記録](dev/3.2.0/acceptance.jsonl) の各項目に記載しています。
 
 ## ディレクトリ構成
 
@@ -33,7 +33,7 @@
 │  └─ b1/r51_test_ids.json   r51の3,296テストID（削除・改名の検出用）
 ├─ tools/                 ビルド・テスト・検証用スクリプト（下記）
 ├─ examples/smoke/        サンプルバリアント（テストでも使用）
-├─ examples/zorkerb/      ZORKERB r29（Zork I の ERB 移植、同梱ライセンスあり）
+├─ examples/zorkerb/      ZORKERB r30（Zork I・II の ERB 移植、同梱ライセンスあり）
 ├─ packaging/public/      公開ZIPの利用者向け文書・起動用バッチの原稿と、収録ファイルの選定規則
 ├─ licenses/              第三者のライセンス文書
 ├─ PyEmuera.pyz           テスト用 pyz（一部のテストが直接実行します）
@@ -44,7 +44,11 @@
 └─ *.md / SOURCE_AUDIT_*.json  pyz に同梱される文書（下記）
 ```
 
-主なモジュールの役割は `ARCHITECTURE_ja.md` に説明があります。
+主なモジュールの役割は [アーキテクチャ](ARCHITECTURE_ja.md) を参照してください。`tools/reference_gui/` は Tk を使用する外部クライアントです。ソースまたは実行用 ZIP の展開先で `python -m tools.reference_gui "バリアントフォルダー" --engine PyEmuera.pyz` として起動できます。CLI、JSONL v1、JSONL v2 のランタイムは単独で起動できます。
+
+GUI から設定を保存すると、ランタイムがバリアント内の `emuera.config` または `debug/debug.config` を更新します。ウォッチ一覧やデバッグコンソールを保存すると `debug/watchlist.csv` や `debug/console.log` が書き込まれます。参照 GUI は変更したマクロを `macro.txt` に保存します。書き込みを試すときは、バリアントの作業用コピーを使用してください。
+
+通常のローカルプレイはオフラインで動作します。翻訳を有効にすると独立サービスが選択された表示文をプロファイルの接続先へ送信します。DeepL・OpenAI の公式接続先用のキーは GUI で既存値を使うか、今回だけ入力できます。Windows では明示的に選んだ場合に `DEEPL_AUTH_KEY` または `OPENAI_API_KEY` をユーザー環境変数へ保存し、既存の別の値を置き換える際には確認します。[GUI の使い方](docs/gui-jsonl_ja.md)・[翻訳サービス仕様](docs/translation-jsonl_ja.md)
 
 ## ソースから直接実行する
 
@@ -126,6 +130,12 @@ python -X utf8 tools/replay_survey_save_load.py --all --run --pyz PyEmuera.pyz -
 
 36ケースを38回実行します。破損したグローバルセーブの2ケースは、本家テキスト形式をEmuera1824+v24の保存観測、JSON形式をPyEmuera 3.0.0の保存観測と照合します。ケースごとの照合範囲は `tests/fixtures/survey-save-load/inputs/manifest.json` の `replay` にあります。各実行の `result.json` には使用したエンジン、入力のSHA-256、終了コード、比較項目ごとの結果が残ります。個別に再実行するときは `--all` を `--case ケースID` に置き換えてください。
 
+## GUI調査台帳と受入記録
+
+[GUI 調査台帳](dev/3.2.0/gui-inventory.jsonl) は、本家 v24 のソース箇所、責務、想定した操作と検証条件を対応付けた計画時の資料です。40 件の契約にある `product_acceptance: "PLANNED"` は計画を固定した時点の値です。提案した操作名と実際の公開メソッド名が異なる場合があります。
+
+実装の確認には [v2 の公開仕様](docs/gui-protocol_ja.md) を、観測した結果には [3.2.0 の受入記録](dev/3.2.0/acceptance.jsonl) を参照してください。受入 ID ごとに試験・環境・制限を記録しています。個別の GUI 操作については、その操作と結果が記載された範囲を参照してください。たとえば A07 は入力・描画領域、A08 は設定保存・デバッグ・メニュー操作を検証しています。台帳の `host.diagnostic` と `host.editor` の操作・通知と公開APIとの対応は [互換性資料](COMPATIBILITY_ja.md#参照-gui-の診断と外部エディター) にまとめました。
+
 ## pyz をビルドする
 
 ```console
@@ -164,7 +174,7 @@ pyemuera --version
 pyemuera "バリアントフォルダー"
 ```
 
-- `pip install .` は、ビルド用に setuptools 77 以上を自動で取得するため、インターネット接続が必要です。
+- `pip install .` は、ビルドに setuptools 77 以上を使います。pip がこれを外部から取得する場合はインターネット接続が必要です。
 - インストールされるのはエンジン（`pyemuera` パッケージ）と `pyemuera` コマンドです。命令定義（`specs/`）と照合データ（`resources/`）も含まれます。
 
 wheel と sdist を作る場合は、ビルド用ツール `build` を使います。
@@ -231,16 +241,24 @@ python tools/replay_new_framework_r49.py --out ../collation-replay.json
 
 ## 互換性の検証方針
 
+- 開発では Emuera1824+v24 の意味論を優先します。ERB から読み取る戻り値・変数・描画状態、診断の順序、利用者の操作結果を対象とし、保存した本家の観測と照合します。
+- 新機能を含め、対応プラットフォームと標準ライブラリで動く構成を維持します。OS 固有の高速経路を追加する場合は、他の対応環境に必要な代替経路を設け、利用者が同じ機能を使えることを確かめます。
 - 参照対象は Emuera1824+v24 です。期待値は、本家ソースの読み取り、本家 Emuera の実行結果、.NET Framework の実測から作り、種類を区別して扱います（`COMPATIBILITY_ja.md`）。
 - 期待値をエンジンの出力から作り直すことはしません。互換性の修正では、本家の実測と推定モデルを区別し、根拠となる資料を `SOURCES.md` に記録します。
 - 本家と異なる挙動を意図的に選んだ箇所や、未対応の機能は、成功を装わずにエラーとして扱います。
 - テストの成功は、すべてのバリアントでの互換性を意味しません。
 
+## リリース受入
+
+- 同じ候補を Windows と Linux で実行し、両方に適用できる正式回帰、CLI、JSONL、GUI の操作を環境ごとに判定します。GUI は実際の Tk ウィンドウを使い、描画、入力、画面遷移を観測します。各環境のエンジン・実行環境・入力・原票を記録します。
+- 実装の確認、実行、目的の結果の観測を区別します。未実装・未実行・観測不足は未達として記録し、SKIP には適用外となる具体的な理由を付けます。画素や戻り値の差を許容する場合は、根拠と影響を示して利用者側の承認を得ます。
+- 検証範囲を固定し、同じ条件で確認済みの原票を再利用します。変更や異なる実行環境のために必要な受入は対象に含めます。意味論・対応環境・受入基準を変更する場合は、所有者の明示承認を得ます。
+
 ## 既知の制限
 
-- 文字列の照合は、Windows では OS の NLS API（`CompareStringEx`）を、それ以外では互換実装（`pyemuera/collation_portable.py`、`collation_jamo.py`）を使います。固定した Windows 10、ja-JP、NLS 0x60305 の Jamo 比較 36,864 方向では、互換実装と保存された .NET Framework の測定結果が 36,864/36,864 で一致しました。この測定範囲外や他の Windows・NLS 環境での完全互換は保証しません。比較の一致は全ての並べ替え結果の一致を意味しません。
+- 文字列の照合は、Windows では OS の NLS API（`CompareStringEx`）を、それ以外では互換実装（`pyemuera/collation_portable.py`、`collation_jamo.py`）を使います。3.1.0 以前に測定した Windows 10、ja-JP、NLS 0x60305 の Jamo 比較 36,864 方向では、互換実装と保存された .NET Framework の測定結果が 36,864/36,864 で一致しました。この測定範囲外や他の Windows・NLS 環境での完全互換は保証しません。比較の一致は全ての並べ替え結果の一致を意味しません。
 - 利用者が照合方式を切り替える設定はありません。
-- Windows環境で、IMEを使った日本語入力、およびWindows Terminal（ConPTY）上での入力・中断が正常に動作することを確認しています。すべてのIME製品・バージョン・設定の組み合わせを網羅したものではありません。
+- 過去版の Windows 手動確認では、IMEを使った日本語入力、およびWindows Terminal（ConPTY）上での入力・中断が正常に動作することを確認しています。すべてのIME製品・バージョン・設定の組み合わせを網羅したものではありません。
 - macOSでの動作は確認していません。
 - 時刻取得処理は固定時計、日付・秒境界、結果書き込み順序を試験しています。`test_r40_flow_commands.R40FlowCommands.test_gettime_component_boundary_and_write_order` と `test_gettime_result_write_failure_prevents_eighth_sample` が対応する試験です。`GETTIMES()`の書式は `test_source_functions_a7.SourceFunctionsA7.test_gettimes_shape` で確認します。本家とPyEmueraの実時計を同期させたすべての境界での厳密な値比較を確認したものではありません（`COMPATIBILITY_ja.md`）。
 

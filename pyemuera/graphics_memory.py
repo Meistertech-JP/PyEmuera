@@ -17,17 +17,38 @@ class Bitmap:
     brush: int | None = None
     font: tuple | None = None
     changed_pixel: tuple | None = field(default=None, compare=False)
+    _bgra: bytearray | None = field(default=None, init=False, repr=False, compare=False)
 
     def bytes_rgba(self):
         if self.rgba is not None:
             return bytes(self.rgba)
+        if self._bgra is not None:
+            return bytes(exchange_rb(self._bgra))
         return b''.join(self.rgba_row(y) for y in range(self.height))
 
+    def native_pixels(self):
+        """Return the current straight BGRA surface for GDI+ source reads."""
+        if self._bgra is None:
+            if self.rgba is None and not self.pixels:
+                self._bgra = bytearray(_as_bgra(self.background) * (self.width * self.height))
+            else:
+                self._bgra = exchange_rb(self.bytes_rgba())
+            self.rgba = None
+            self.pixels.clear()
+        return self._bgra
+
+    def replace_native_pixels(self, data):
+        self._replace_pixels(data)
+        self.rgba, self._bgra = None, data
+
     def replace_rgba(self, data):
+        self._replace_pixels(data)
+        self.rgba, self._bgra = bytearray(data), None
+
+    def _replace_pixels(self, data):
         if len(data) != self.width * self.height * 4:
             raise ValueError('RGBA8 byte count differs from bitmap dimensions')
         self.changed_pixel = None
-        self.rgba = bytearray(data)
         self.pixels.clear()
         self.revision += 1
 
@@ -42,9 +63,13 @@ class Bitmap:
             self.background = ((alpha << 24) | (channels[(color >> 16) & 255] << 16)
                                | (channels[(color >> 8) & 255] << 8) | channels[color & 255])
         self.pixels.clear()
-        self.rgba = None
+        self.rgba = self._bgra = None
 
     def color(self, x, y):
+        if self._bgra is not None:
+            i = (y * self.width + x) * 4
+            blue, green, red, alpha = self._bgra[i:i + 4]
+            return (alpha << 24) | (red << 16) | (green << 8) | blue
         if self.rgba is not None:
             i = (y * self.width + x) * 4
             red, green, blue, alpha = self.rgba[i:i + 4]
@@ -57,6 +82,9 @@ class Bitmap:
         if self.rgba is not None:
             i = (y * self.width + x) * 4
             self.rgba[i:i + 4] = _as_rgba(color)
+        elif self._bgra is not None:
+            i = (y * self.width + x) * 4
+            self._bgra[i:i + 4] = _as_bgra(color)
         elif color == self.background:
             row = self.pixels.get(y)
             if row is not None:
@@ -70,14 +98,26 @@ class Bitmap:
         width = self.width * 4
         if self.rgba is not None:
             return self.rgba[y * width:(y + 1) * width]
+        if self._bgra is not None:
+            return exchange_rb(self._bgra[y * width:(y + 1) * width])
         row = bytearray(_as_rgba(self.background) * self.width)
         for x, color in self.pixels.get(y, {}).items():
             row[4 * x:4 * (x + 1)] = _as_rgba(color)
         return row
 
 
+def exchange_rb(data):
+    result = bytearray(data)
+    result[::4], result[2::4] = data[2::4], data[::4]
+    return result
+
+
 def _as_rgba(color):
     return bytes(((color >> 16) & 255, (color >> 8) & 255, color & 255, color >> 24))
+
+
+def _as_bgra(color):
+    return color.to_bytes(4, "little")
 
 
 @cache

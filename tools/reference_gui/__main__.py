@@ -43,6 +43,8 @@ def main(argv=None):
     parser.add_argument("game", type=Path)
     parser.add_argument("--engine", type=Path, default=default_engine(ROOT))
     parser.add_argument("--entry")
+    parser.add_argument("--analysis", nargs="+", type=Path, metavar="ERB_OR_FOLDER",
+                        help="Analyze these sources with the game's configuration and write Analysis.log")
     parser.add_argument("--debug", action="store_true", help="Enable the ERB debug window")
     io = parser.add_mutually_exclusive_group()
     io.add_argument("--record", type=Path)
@@ -50,8 +52,12 @@ def main(argv=None):
     parser.add_argument("--stdio", action="store_true", help="Relay public JSONL on stdin/stdout without Tk")
     parser.add_argument("--translation-profile", type=Path)
     args = parser.parse_args(argv)
+    if args.analysis and args.entry:
+        parser.error("--analysis and --entry are mutually exclusive")
     base = engine_command(args.engine)
     cmd = base + [str(args.game.resolve()), "--jsonl-api", "--jsonl-version", "2"]
+    if args.analysis:
+        cmd.extend(["--analysis", *(str(p.resolve()) for p in args.analysis)])
     if args.debug:
         cmd.append("--debug")
     if args.entry:

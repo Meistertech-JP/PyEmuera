@@ -23,7 +23,8 @@ class SetupCase(unittest.TestCase):
         self.engine = Path(os.environ.get("PYEMUERA_TEST_PYZ") or wire.default_engine(wire.ROOT)).resolve()
         # Do not inspect machine credentials. Only keep what the test Python needs to start.
         self.environment = {k: os.environ[k] for k in ("SystemRoot", "PATH", "TEMP", "TMP", "TMPDIR") if k in os.environ}
-        self.environment.update(deepl_AUTH_key="fake-inherited-deepl", OpenAi_Api_Key="fake-inherited-openai",
+        self.environment.update(PYEMUERA_CONFIG_HOME=str(self.folder / "prefs"),
+                                deepl_AUTH_key="fake-inherited-deepl", OpenAi_Api_Key="fake-inherited-openai",
                                 LOCAL_TEST_KEY="fake-local", HTTP_PROXY="http://127.0.0.1:9", NO_PROXY="127.0.0.1")
         env_patch = patch.object(os, "environ", self.environment)
         env_patch.start()
@@ -113,7 +114,7 @@ class MenuSetupTest(SetupCase):
         app.root = Mock()
         app.runtime = Mock()
         app.engine = self.engine
-        app.closed = app.translation_enabled = False
+        app.closed = app.runtime_failed = app.translation_enabled = False
         app.translation_credential_names = set()
         app.translation = app.change_profile_id = app.translation_generation = None
         app.next_id = 0
@@ -122,6 +123,7 @@ class MenuSetupTest(SetupCase):
         app.update_hover = Mock()
         app.session, app.epoch = "game", "1"
         app.input, app.frame = {"input_id":"1"}, {"frame_id":"1"}
+        app.frames = []
         app.nodes = {"n":{"node_id":"n", "node_revision":"1", "type":"text", "text":"Open"}}
         app.visible = ["n"]
         self.addCleanup(app.stop_translation)
@@ -133,9 +135,12 @@ class MenuSetupTest(SetupCase):
         root.winfo_children.return_value = []
         with patch.object(self.client, "tk") as widgets, patch.object(self.client, "ttk"), \
                 patch.object(self.client, "TkHost"), patch.object(self.client, "Tooltip"), \
+                patch.object(self.client, "DiagnosticPanel"), \
+                patch.object(GameClient, "install_menubar") as install, \
                 patch.object(self.client, "Pipe") as pipe:
             app = GameClient(root, Mock(), game=self.folder)
-        widgets.Menu.return_value.add_cascade.assert_called_once_with(label="Translation", menu=app.translation_menu)
+        widgets.Menu.return_value.add_cascade.assert_called_once_with(label="翻訳", menu=app.translation_menu)
+        install.assert_called_once_with(widgets.Menu.return_value)
         app.translation_pane.grid_remove.assert_called_once()
         pipe.assert_not_called()
 
@@ -144,9 +149,9 @@ class MenuSetupTest(SetupCase):
         bar, submenu = Mock(), Mock()
         with patch.object(self.client.tk, "Menu", side_effect=[bar, submenu]):
             app.add_translation_menu()
-        bar.add_cascade.assert_called_once_with(label="Translation", menu=submenu)
+        bar.add_cascade.assert_called_once_with(label="翻訳", menu=submenu)
         actions = {c.kwargs["label"]: c.kwargs["command"] for c in submenu.add_command.call_args_list}
-        self.assertEqual(list(actions), ["DeepL Free", "OpenAI", "Choose translation profile…", "Toggle translation"])
+        self.assertEqual(list(actions), ["翻訳設定…", "翻訳を有効にする"])
         workers = []
         def launch(command, *, env):
             if workers:
@@ -159,7 +164,8 @@ class MenuSetupTest(SetupCase):
             return peer
         with patch.object(self.client, "Pipe", side_effect=launch):
             for label, env_name in (("DeepL Free","DEEPL_AUTH_KEY"), ("OpenAI","OPENAI_API_KEY")):
-                self.assertTrue(actions[label]())
+                filename = "deepl-free.json" if label == "DeepL Free" else "openai.json"
+                self.assertTrue(app.switch_profile(wire.BUNDLED_PROFILES / filename))
                 self.choose.assert_called_with(app.root, label, env_name)
                 self.assertFalse(app.translated)
                 self.assertIsNone(app.translation_generation)
@@ -172,10 +178,10 @@ class MenuSetupTest(SetupCase):
                 self.assertEqual((observe["method"], observe["params"]["nodes"]), ("observe", list(app.nodes.values())))
                 app.translated["old"] = object()
             pane = app.translation_pane
-            actions["Toggle translation"]()
+            actions["翻訳を有効にする"]()
             pane.grid_remove.assert_called()
             self.assertFalse(app.translated)
-            actions["Toggle translation"]()
+            actions["翻訳を有効にする"]()
             self.assertIs(app.translation, workers[-1])
             self.assertIs(app.translation_pane, pane)
             pane.grid.assert_called()

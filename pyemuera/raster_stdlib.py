@@ -3,7 +3,7 @@
 This is purpose-built code for the experimental GUI, not a Pillow substitute.
 PNG: non-interlaced 8-bit grey/RGB/grey-alpha/RGBA and 1/2/4/8-bit palettes.
 All five PNG filters, palette transparency and RGB/grey tRNS are supported.
-16-bit, Adam7, APNG animation and colour-management transforms are unsupported.
+Additional legal PNG sample sizes and Adam7 use png_extra. APNG animation and colour-management transforms are unsupported.
 Reference: https://www.w3.org/TR/png-3/ (no third-party codec code is included).
 """
 from __future__ import annotations
@@ -153,8 +153,12 @@ def decode_png(blob):
         raise ValueError('Incomplete PNG image')
     width, height, depth, color, compression, filtering, interlace = header
     width, height = _dimensions(width, height)
-    if compression or filtering or interlace:
-        raise ValueError('PNG must use non-interlaced standard compression/filtering')
+    if compression or filtering:
+        raise ValueError('Unsupported PNG compression or filter method')
+    if interlace or depth == 16 or (color == 0 and depth in (1, 2, 4)):
+        from .png_extra import decode_png_extra
+        rgba = decode_png_extra(width, height, depth, color, interlace, palette, transparency, compressed)
+        return _from_rgba(width, height, rgba)
     channels = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}.get(color)
     if channels is None or (color == 3 and depth not in (1, 2, 4, 8)) or (color != 3 and depth != 8):
         raise ValueError('Unsupported PNG colour type or bit depth')

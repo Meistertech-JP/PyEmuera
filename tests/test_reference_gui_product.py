@@ -142,7 +142,7 @@ class ProductTest(unittest.TestCase):
             (game/"CSV").mkdir()
             (game/"CSV/GameBase.csv").write_text("コード,12345\n",encoding="utf-8-sig")
             (game/"ERB/Main.ERB").write_text(
-                '@MAIN\nA = GCREATE(19, 5, 5)\nA = GCLEAR(19, 0xFF14B852)\n'
+                '@MAIN\nREDRAW 0\nA = GCREATE(19, 5, 5)\nA = GCLEAR(19, 0xFF14B852)\n'
                 'A = CBGSETG(19, 220, -4, 1)\nPRINTL History opening\n' + 'PRINTL\n' * 10 +
                 'SETCOLOR 255, 0, 0\nPRINTBUTTON "Choose seven", 7\nPRINTL\n'
                 'INPUT\nSETCOLOR 0, 200, 255\nPRINTFORML Selected {RESULT}\nQUIT\n', encoding="utf-8-sig")

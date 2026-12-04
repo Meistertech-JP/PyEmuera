@@ -37,6 +37,7 @@ from .program import Program
 from .runtime import VM
 from .v2_controls import CONTROL_METHODS, Controls
 from .v2_debug import DebugVMMixin
+from .v2_diagnostics import Diagnostics
 
 PROTOCOL = "pyemuera.jsonl.2"
 REQUIRED_HOST = {"font.measure", "viewport"}
@@ -44,7 +45,7 @@ HOST_TIMEOUT = 5.0
 METHODS = ("client.attach", "get_state", "shutdown", "get_variable", "get_range",
            "input.submit", "input.pointer", "input.key", "input.edit", "host.update", "host.reply",
            "display.snapshot", "display.history", "display.subscribe", "frame.ack",
-           "asset.describe", "asset.read") + CONTROL_METHODS
+           "asset.describe", "asset.read", "diagnostic.editor") + CONTROL_METHODS
 
 
 class Transition(BaseException):
@@ -113,6 +114,7 @@ class GuiConsole(DisplayHistoryConsole):
         return (4,0,0,0,0) if expired else result
 
     def gui_await(self, milliseconds):
+        self.owner.diagnostics.reset_loop(self.owner.vm.steps)
         self.owner.present()
         until = time.monotonic() + (0 if self.no_wait else milliseconds / 1000)
         while time.monotonic() < until:
@@ -137,6 +139,10 @@ class GuiVM(DebugVMMixin, VM):
 
     def tick(self):
         super().tick()
+        if not hasattr(self, "gui_session"):
+            return
+        if self.gui_session.diagnostics.loop_ms > 0:
+            self.gui_session.diagnostics.check_loop(self)
         if not self.steps % 32:
             self.gui_session.pump(0)
 
@@ -165,10 +171,13 @@ class Session:
         self.host_pending = self.delivery = None
         self.viewport = {}
         self.host_caps = set()
+        self.asset_scope = "all"
+        self.patch_view = False
         self.attached = self.rendering = self.resize_pending = False
         self.transition = None
         self.reload_modal = False
         self.timer_after_paint = self.deadline = None
+        self.diagnostics = Diagnostics(self)
 
     def envelope(self, message_type, **fields):
         return dict(protocol=PROTOCOL, session=self.session, epoch=self.epoch, type=message_type, **fields)
@@ -239,12 +248,22 @@ class Session:
             missing = sorted((REQUIRED_HOST - caps) | (needed - set(self.methods())))
             if missing:
                 raise ProtocolError("missing_capability", ", ".join(missing))
+            scope = p.get("asset_scope", "all")
+            if scope not in ("all", "viewport"):
+                raise ProtocolError("invalid_params", "asset_scope must be all or viewport")
+            patch_view = p.get("display_patch_view", False)
+            if type(patch_view) is not bool:
+                raise ProtocolError("invalid_params", "display_patch_view must be a boolean")
+            self.asset_scope = scope
+            self.patch_view = patch_view
             self.host_caps = caps
             self.attached = True
             self.phase = "starting"
             return self.state()
         if not self.attached:
             raise ProtocolError("not_attached", "Attach before using game operations")
+        if method == "diagnostic.editor":
+            return self.diagnostics.editor(p)
         if method == "host.update":
             self.set_viewport(p)
             return self.viewport.copy()
@@ -254,6 +273,10 @@ class Session:
                 raise ProtocolError("stale_host_request", "Unknown or consumed host request")
             if sum(key in p for key in ("upload","result","error")) != 1:
                 raise ProtocolError("invalid_params", "Return exactly one host reply payload")
+            if h["operation"] == "confirm" and "error" not in p:
+                answer = p.get("result")
+                if not isinstance(answer, dict) or answer.get("answer") not in ("yes", "no"):
+                    raise ProtocolError("invalid_params", "Confirm requires an answer of yes or no")
             if "upload" in p:
                 return self.upload_reply(h, p["upload"])
             if "revision" in h and "result" in p:
@@ -379,13 +402,16 @@ class Session:
         if self.host_pending:
             raise ProtocolError("host_busy", "Another host request is outstanding")
         self.host_number += 1
-        h = self.host_pending = {"id":str(self.host_number)}
+        h = self.host_pending = {"id":str(self.host_number), "operation":operation}
         if revision is not None:
             h.update(revision=revision, declaration=params["upload"])
         try:
             end = time.monotonic() + (HOST_TIMEOUT if revision is None else 30)
             self.event("host.request", request_id=h["id"], operation=operation, params=params)
             while "reply" not in h:
+                if operation == "confirm":
+                    self.pump(0.05)
+                    continue
                 left = end-time.monotonic()
                 if left <= 0:
                     raise EraError("Host did not reply: "+operation, code="E_HOST_TIMEOUT")
@@ -462,6 +488,7 @@ class Session:
                 self.event("input.expired", input_id=self.wait["input_id"])
                 self.wait = None
                 self.phase = "running"
+                self.diagnostics.reset_loop(self.vm.steps)
                 return "", True
             delay = 0.05 if deadline is None else min(0.05, max(0, deadline-time.monotonic()))
             if show_countdown and timeout_ms and deadline is not None and next_update is None:
@@ -487,6 +514,7 @@ class Session:
                 countdown_paint = self.auto_redraw()
             if self.resize_pending or countdown_paint or (animate and now - self.last_present >= interval/1000):
                 self.present()
+        self.diagnostics.reset_loop(self.vm.steps)
         return self.delivery, False
 
     def input_event(self, method, p):
@@ -522,7 +550,15 @@ class Session:
             value = hit.get("value")
             if value is None:
                 return {"accepted":False}
-            value = {"type":hit["value_type"], "value":value}
+            value_type = hit["value_type"]
+            if kind.endswith("integer") and value_type != "integer":
+                # Only HTML can have a string spelling as well as an Int64.
+                if "integer_value" not in hit:
+                    return {"accepted":False}
+                value, value_type = hit["integer_value"], "integer"
+            if kind.endswith("string"):
+                value_type = "string"
+            value = {"type": value_type, "value": value}
         elif method == "input.key":
             vk = host.key(p)
             if not p["down"]:
@@ -563,13 +599,18 @@ class Session:
         root, single = resolve_game(opt.game)
         if not any(p.is_dir() and p.name.upper() == "CSV" for p in root.iterdir()):
             raise EraError("csv folder was not found",code="E_NO_CSV")
+        self.diagnostics.initialize(root, opt.encoding)
         program = Program(root,opt.encoding,opt.debug,single)
         program.strict_uncalled_guard = opt.entry is None
         data = GameData(root,opt.encoding)
         console = GuiConsole(self)
+        # GETLINESTR can be folded while GuiVM is still loading arguments.
+        document = self.measurement_document()
+        console.rule_text_width = document.text_width
         kwargs = {} if opt.expression_backend is None else {"expression_backend":opt.expression_backend}
         self.vm = GuiVM(program,data,console,opt.seed,opt.max_steps,opt.max_frames,**kwargs)
         self.vm.gui_session = self
+        self.diagnostics.loop_ms = int(data.config.get("InfiniteLoopAlertTime", 5000)) if "confirm" in self.host_caps else 0
         self.vm.host_adapter = HostInput(self)
         self.vm.graphics_enabled = True
         console.ui = self.vm.ui
@@ -577,16 +618,23 @@ class Session:
         self.vm.saves.native_rng = opt.native_rng or "source"
         self.vm.saves.allow_rng_reseed = opt.allow_rng_reseed
         self.controls = Controls(self)
-        self.init_frames()
+        self.init_frames(document)
 
-    def init_frames(self):
-        from .v2_assets import AssetStore
+    def measurement_document(self):
         from .v2_display import DisplayDocument
 
-        self.assets = AssetStore()
-        document = DisplayDocument(lambda text,style:self.host_request("font.measure", {"text":text,"style":style}),
-                                   functools.partial(self.assets.resolve_element,self.vm))
+        return DisplayDocument(lambda text,style:self.host_request("font.measure", {"text":text,"style":style}))
+
+    def init_frames(self, document=None):
+        from .v2_assets import AssetStore
+
+        self.assets = AssetStore(viewport_only=self.asset_scope == "viewport")
+        if document is None:
+            document = self.measurement_document()
+        document.resolve_element = functools.partial(self.assets.resolve_element,self.vm)
+        self.vm.console.rule_text_width = document.text_width
         self.frames = Frames(self,self.assets,document)
+        self.frames.patch_view = self.patch_view
         self.vm.console.configure_history(int(self.vm.data.config.get("履歴ログの行数", 5000)))
         self.last_present = time.monotonic()
         self.last_line = self.vm.console.log_lines.generation
@@ -636,6 +684,10 @@ class Session:
             return "app_exit"
         if action == "reboot":
             self.vm = None
+            if self.options.analysis:
+                self.diagnostics.analyze(self.options)
+                self.phase = "exited"
+                return "analysis_complete"
             self.init_vm()
         else:
             from .graphics_memory import bitmap_slots
@@ -647,6 +699,7 @@ class Session:
             self.vm.console.ui = self.vm.ui
             self.init_frames()
         self.phase = "running"
+        self.diagnostics.reset_loop(self.vm.steps)
         self.event("state.changed", phase=self.phase)
         self.vm.run(self.options.entry if action == "reboot" else None)
         self.present()
@@ -666,7 +719,8 @@ class Session:
                         self.phase = "error"
                         self.error = exc.as_dict() if isinstance(exc, EraError) else {
                             "code":getattr(exc,"code","E_INTERNAL"), "message":str(exc)}
-                        self.event("diagnostic", **self.error)
+                        sound = None if self.error["code"] == "E_INITIALIZATION_STOPPED" else "hand"
+                        self.event("diagnostic", severity="error", sound=sound, **self.error)
                         reason = "game_error"
                     self.event("session.ended", phase=self.phase, reason=reason, error=self.error)
                     while True:

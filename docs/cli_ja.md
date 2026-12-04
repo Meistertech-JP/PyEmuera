@@ -103,4 +103,4 @@ python PyEmuera.pyz --analysis "対象A.ERB" "対象B.ERB" --analysis-root "バ�
 
 ## GUI と翻訳サービス
 
-`--jsonl-api --jsonl-version 2` で GUI 用のランタイムを起動します。バージョンの既定値は 1 です。`--translation-jsonl` は独立した翻訳サービスを起動し、`--profile PATH` はその設定ファイルを指定します。[起動手順とプロファイル](gui-jsonl_ja.md)
+ゲームの標準入出力を GUI に接続するには `python PyEmuera.pyz "バリアントフォルダー" --jsonl-api --jsonl-version 2` を使います。`--jsonl-api` のみの起動は v1 です。翻訳は別プロセスで、たとえば `python PyEmuera.pyz --translation-jsonl --profile examples/translation/local-plamo3.json` として起動します。手動選択の `submit` と接続確認の `probe` はこのプロセスの標準入力に送る JSONL 要求です。参照 Tk GUI でプロファイルを選んで起動するオプションは `python -m tools.reference_gui` の `--translation-profile PATH` です。[GUI の操作](gui-jsonl_ja.md)・[翻訳要求と応答](translation-jsonl_ja.md)

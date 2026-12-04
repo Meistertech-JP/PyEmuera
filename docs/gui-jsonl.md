@@ -12,25 +12,36 @@ In a source checkout, omit `--engine` to use the local Python sources. To play i
 
 ## Translate displayed text
 
-Start the game as usual and select **DeepL Free** or **OpenAI** from the **Translation** menu. On first use, enter the API key for the service you selected. That service receives the display text you choose to translate.
+On first launch, choose **PyEmuera → 表示言語 → English**. Open **Translation → Translation settings…** and choose the engine and the source and target languages. Ordinary play works offline. Once translation is enabled, eligible visible text is sent to the selected service, including text queued automatically during input waits. A name entered by the player may be part of that text.
 
-If a key already exists, you can keep it or enter a different one. Choose the session-only option to keep your previous settings for the next launch. On Windows you can also save the key as a user environment variable, where other programs running under your account can read it. Replacing a saved key requires confirmation.
+| Translation engine | Initial setup |
+| --- | --- |
+| DeepL Free / Pro | Choose the endpoint for your plan and supply your DeepL key. |
+| OpenAI | Select an accessible model and supply your API key. |
+| LM Studio (PLaMo Translate) | Prepare a PLaMo Translate model in LM Studio, then follow the steps below. |
+| LM Studio (other LLMs) | Choose your local server URL and model. For chat models you can customize the translation prompt. |
+| Other OpenAI-compatible API | Enter the provider's URL, request format and model ID. If authentication is required, use a key for this endpoint. |
 
-The client starts a separate translation process when you supply a profile. For example, load the model named in the LM Studio profile, start its local server, and run:
+### Use PLaMo Translate with LM Studio
 
-```sh
-python -m tools.reference_gui "variant-folder" --engine PyEmuera.pyz --translation-profile examples/translation/local-plamo3.json
-```
+1. Prepare the model in LM Studio and select **LM Studio (PLaMo Translate)** in the translation dialog.
+2. Enter the server URL and choose **PLaMo 2 Translate** or **PLaMo 3 Translate** to match the model. The preset supplies the raw prompt format and stop sequence.
+3. Select the source and target languages and click **Test connection / list models**. Choose a listed model or enter the ID advertised by the server. If the server is offline, start it in LM Studio or select the option to start it with `lms` when testing the connection.
+4. Choose **Enable translation**. Use **Save settings** to keep this setup for next time. **Import JSON…** opens an existing profile and **Export JSON…** writes a portable copy.
 
-Bundled profiles are in `examples/translation/`. The CLI and automated tests can also use `DEEPL_AUTH_KEY` and `OPENAI_API_KEY`.
+### Credentials and preferences
 
-For your own endpoint, copy a profile and set `base_url`, `model`, `source_lang` and `target_lang`. Select `openai_chat` for chat completions or `openai_completions` for PLaMo Translate raw completions. PLaMo 2 and 3 have separate profiles for their model-specific prompts. You can also run the translation service independently:
+Under **API key**, select **Use existing key** or **Use temporarily**. The second option opens the masked field for a session key. To save a key on Windows, select **Store key when saving settings** and then **Save settings**. This stores the key in the current user's environment. The GUI asks before replacing an existing value. Other processes running as that Windows user can read it. Saved settings and exported profiles omit the secret value.
+
+The display language applies to menus and controls. The variant controls its own language. The translation dialog sets the languages used by the translation service. On Windows the GUI saves its language in `%APPDATA%/PyEmuera/gui.json` and the translation setup in `translation.json` alongside it. Other systems use `$XDG_CONFIG_HOME/PyEmuera`, defaulting to `~/.config/PyEmuera`. Set `PYEMUERA_CONFIG_HOME` to override that directory. The variant keeps its Emuera-compatible settings in `emuera.config`, macros in `macro.txt`, and debug settings under `debug/`.
+
+Translation runs in a separate process. To start the translation service on its own with an existing profile:
 
 ```sh
 python PyEmuera.pyz --translation-jsonl --profile examples/translation/local-plamo3.json
 ```
 
-Translations belong to the displayed source text. The game keeps its original button values, typed input, saves and ERB history.
+**To translate a sentence manually, enable translation and right-click its text or button label on the game canvas.** For example, clicking the number in a score label can select the sentence that contains it. A click on empty space sends no translation request. During an `INPUTMOUSEKEY` wait the game receives the right button. The translation pane shows the result while the original game buttons retain their values. The client discards stale translations after a page or profile change. Use **Stop translation** to stop sending new requests.
 
 ## Connect a frontend
 
@@ -43,6 +54,10 @@ Use one UTF-8 JSON object per line on standard input and output. Read the sessio
 The host measures its own fonts and viewport. Draw at the coordinates supplied by the runtime and include the displayed frame and layout revisions in pointer requests. Identify an image by its ID and revision. Retrieve its pixels in chunks using `asset.read`, present the complete frame and then send `frame.ack`. Font and DPI differences can change line breaks.
 
 For message formats and working examples, see the [GUI protocol](gui-protocol.md) and the [translation protocol](translation-jsonl.md).
+
+For example, editing the window dimensions and choosing **保存** (Save) in the reference settings dialog sends `config.set` to the game child with `{"WindowX":800,"WindowY":600}` in `params.values`. An ordinary save takes effect on the next game startup. **保存して再起動** (Save and reboot) advances to a new epoch after saving. The frontend owns unsaved dialog edits, file selection, the clipboard and translation profile/key selection. The game runtime writes the configuration file and owns ERB input waits, history and saves. A right-click translation `submit` goes to the translation child.
+
+The **PyEmuera → Developer tools → Runtime (JSONL API)** menu includes `get_state`. Choose **Help → Settings** for Emuera-compatible settings.
 
 ## Record and replay
 
@@ -63,4 +78,6 @@ Three host differences matter when comparing a recording across machines.
 | H02 · Host windows | Tk and WinForms use different window decorations, dialogs and default tooltip styling. | Compare the selected value, focus and applied setting. Use a screenshot when the appearance matters. |
 | H03 · Clocks | Timer granularity and the time it takes to display a frame can change wall-clock intervals. | Compare the first presentation acknowledgement, input ID and expiry event. |
 
-On Windows the runtime uses GDI+ to decode images. The portable path supports BMP and a subset of PNG, including non-interlaced 8-bit RGBA and indexed PNGs. The portable PNG reader does not decode 16-bit or Adam7 images.
+On Windows the runtime decodes images with GDI+. The standard-library path decodes PNG including 16-bit and Adam7 images, BMP, GIF, 8-bit Huffman JPEG, a subset of strip-based TIFF including unsigned Gray16 and RGB16 without horizontal differencing, and a subset of PNG- or DIB-backed ICO. It loads the first frame of GIF images. The reference GUI requires Tcl/Tk on the host.
+
+JPEG rounding and color conversion can yield different pixel values from Emuera, including color differences in CMYK JPEGs. The portable path lacks WMF, EMF, and some TIFF and ICO variants that Emuera can decode.

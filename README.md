@@ -12,13 +12,21 @@ PyEmuera は Emuera 用のバリアント（ERB・ERH・CSV）を Python 環境�
 python PyEmuera.pyz "variant-folder"
 ```
 
-環境に応じて `python3` を使ってください。単体の `PyEmuera.pyz` でも手持ちのバリアントを起動できます。ソースとテストは `PyEmuera-3.2.0-source.zip` に収録しています。
+コマンドは展開先で実行し、`variant-folder` には手持ちのバリアントフォルダーのパスを指定してください。環境に応じて `python3` を使えます。端末で遊ぶには単体の `PyEmuera.pyz` も使えます。ソースとテストは `PyEmuera-3.2.0-source.zip` に収録しています。
 
 ![端末でのゲームプレイ](docs/images/gameplay-demo.webp)
 
-## GUI 表示と翻訳
+## 3.2.0 の GUI 表示と翻訳
 
-ウィンドウで遊ぶには、JSONL v2 で接続する Tk 参照クライアントを使います。プロファイルを選ぶと、画面の文章を独立したサービスで翻訳できます。[GUI・翻訳の起動手順](docs/gui-jsonl_ja.md)
+端末で遊ぶのに Tk は不要です。端末プレイと、翻訳を使わない GUI はオフラインで動作します。ウィンドウで遊ぶには、Tcl/Tk と画面を使える環境で、実行用 ZIP の展開先から次を実行します。参照 GUI は JSONL v2 でゲームに接続して画像やボタンを表示します。3.2.0 の描画とクリックは Windows 10、CPython 3.12.10、Tk 8.6.15 で確認しました。
+
+```sh
+python -m tools.reference_gui "variant-folder" --engine PyEmuera.pyz
+```
+
+**翻訳 → 翻訳設定…** で DeepL Free／Pro、OpenAI、LM Studio（PLaMo Translate など）、その他のOpenAI互換サービスを設定できます。翻訳を有効にすると対象の画面テキストが選んだ接続先に送られ、訳文は別欄に表示されます。ゲームは元の入力とボタン値で進みます。APIキーは既存のものを使うか、今回だけ入力できます。Windowsで保存する場合は上書き前に確認されます。[翻訳の設定とPLaMoの初回接続](docs/gui-jsonl_ja.md)
+
+外部ツールからは、`--jsonl-api` で状態・選択肢・入力を扱う v1 に、`--jsonl-api --jsonl-version 2` で画面と入力を扱う v2 に接続します。どちらもローカルの標準入出力を使います。翻訳サービスだけを起動する入口は `--translation-jsonl` です。
 
 ## 3.1.0 の変更
 
@@ -26,7 +34,7 @@ python PyEmuera.pyz "variant-folder"
 - 実行用 ZIP に ZORKERB I・II を収録しました。
 - JSONL API で実行状態、選択肢、変数の取得と入力操作ができます。
 - 初期化、式評価、反復処理、入力応答に関わる処理を見直しました。効果はバリアントと実行経路によって異なります。
-- 固定経路の計測では、前版と比べて処理時間を最大25.9%短縮しました。
+- 3.1.0 の固定経路の計測では、3.0.0 に比べて処理時間が最大 25.9% 短縮されました。
 
 ![ERBによるリアルタイムのワイヤーフレーム描画](docs/images/wireframe-demo.webp)
 
@@ -46,7 +54,7 @@ python PyEmuera.pyz sample --inputs sample/replay.txt --no-wait
 
 ## PyPy
 
-対応する Python バージョンの PyPy でも実行できます。計算や反復の多い ERB では JIT による高速化が期待でき、効果はプログラムと環境に依存します。
+端末での実行には、対応する Python バージョンの PyPy も使えます。計算や反復の多い ERB では JIT による高速化が期待でき、効果はプログラムと環境に依存します。
 
 ```sh
 pypy3 PyEmuera.pyz "variant-folder"
@@ -64,5 +72,5 @@ PyEmuera 3.1.0 で時間同期モードを全編再生したときの平均は�
 
 - [起動オプション一覧](docs/cli_ja.md) · [セーブの使い方](README_ja.md#セーブ)
 - [対応機能](docs/features_ja.md) · [互換性と検証範囲](COMPATIBILITY_ja.md)
-- [JSONL API](docs/jsonl-api_ja.md) · [変更履歴](CHANGELOG_ja.md)
+- [JSONL API v1](docs/jsonl-api_ja.md) · [変更履歴](CHANGELOG_ja.md)
 - [ライセンス](LICENSE) · [第三者の権利表示](THIRD_PARTY_NOTICES.md)

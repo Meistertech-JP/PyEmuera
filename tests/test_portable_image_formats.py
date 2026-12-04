@@ -1,0 +1,38 @@
+"""Exercise portable image codecs without a Windows decoder or GUI dependency."""
+from hashlib import sha256
+import json
+from pathlib import Path
+import unittest
+from zipfile import ZipFile
+
+from pyemuera.graphics_file import _copy_png_for_native, decode_portable
+
+FIXTURE = Path(__file__).parent / "fixtures/graphics_portable_formats.zip"
+
+
+class PortableImageFormats(unittest.TestCase):
+    def test_portable_exact_pixels_for_observed_native_raster_formats(self):
+        with ZipFile(FIXTURE) as archive:
+            expected = json.loads(archive.read("native-rgba-sha256.json"))
+            for name, pixel_digest in expected.items():
+                with self.subTest(name=name):
+                    image = _copy_png_for_native(decode_portable(archive.read(name)))
+                    self.assertEqual((image.width, image.height), (16, 16))
+                    self.assertEqual(sha256(image.rgba).hexdigest(), pixel_digest)
+
+    def test_jpeg_progressive_and_baseline_decode_the_same_coefficients(self):
+        with ZipFile(FIXTURE) as archive:
+            baseline = decode_portable(archive.read("base420.jpg"))
+            progressive = decode_portable(archive.read("progress.jpg"))
+            oriented = decode_portable(archive.read("oriented.jpg"))
+            grayscale = decode_portable(archive.read("grayscale.jpg"))
+            self.assertEqual((baseline.width, baseline.height), (16, 16))
+            self.assertEqual(baseline.rgba, progressive.rgba)
+            self.assertEqual(baseline.rgba, oriented.rgba)
+            self.assertEqual(grayscale.rgba[0::4], grayscale.rgba[1::4])
+            self.assertEqual(grayscale.rgba[0::4], grayscale.rgba[2::4])
+            self.assertEqual(grayscale.rgba[3::4], b"\xff" * 256)
+
+    def test_corrupt_jpeg_is_rejected(self):
+        with ZipFile(FIXTURE) as archive, self.assertRaises(ValueError):
+            decode_portable(archive.read("broken.jpg"))

@@ -4,12 +4,19 @@ from .errors import EraError
 
 
 class PartialArrayIndices(EraError):
-    """A multidimensional reference with some required indices absent."""
+    """A parsed reference with some required indices absent."""
 
 
-def check_multidimensional_indices(name, rank, character, count):
+def check_multidimensional_indices(name, rank, character, count, *, require_character_index=False):
     # VariableParser accepts a bare name as a descriptor. A partially
     # indexed multidimensional term fails even in a descriptor argument.
+    if rank == 1:
+        if character and count == 1 and require_character_index:
+            raise PartialArrayIndices(
+                f'キャラクタ配列変数{name}の引数は省略できません(コンフィグにより禁止が選択されています)',
+                code='E_INDEX',
+            )
+        return
     if 0 < count < rank + character:
         kind = 'キャラクタ二次元' if character else ('二次元' if rank == 2 else '三次元')
         raise PartialArrayIndices(f'{kind}配列変数{name}の引数は省略できません', code='E_INDEX')

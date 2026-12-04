@@ -26,6 +26,19 @@ class DisplayButton(tuple):
     def __ne__(self, other):
         return self is not other
 
+    @classmethod
+    def from_html(cls, parts):
+        button = cls(parts)
+        spelling = parts[0]
+        if spelling is not None:
+            # HtmlManager retains both the attribute and its Int64.TryParse result.
+            match = re.fullmatch(r"([+-]?)0*([0-9]{1,19})", spelling.rstrip("\0").strip(" \t\r\n\v\f"))
+            if match:
+                number = int(match[1] + match[2])
+                if -(1 << 63) <= number < (1 << 63):
+                    button.integer_value = number
+        return button
+
 
 def button_ranges(text):
     """Return the end offset and optional Int64 input of each native button."""

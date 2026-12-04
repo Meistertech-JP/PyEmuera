@@ -26,12 +26,17 @@ class LogHistory(deque):
         self.generation += 1
 
 
-def viewport(screen, requested_top):
-    top = max(0,screen["content_height"]-screen["height"])
+def visible_rows(rows, height, content_height, requested_top):
+    top = max(0,content_height-height)
     if requested_top is not None:
         top = min(requested_top,top)
+    bottom = top+height
+    return top, [r for r in rows if r["y"] < bottom and r["y"]+r["height"] > top]
+
+
+def viewport(screen, requested_top):
+    top, rows = visible_rows(screen["rows"], screen["height"], screen["content_height"], requested_top)
     bottom = top+screen["height"]
-    rows = [r for r in screen["rows"] if r["y"] < bottom and r["y"]+r["height"] > top]
     ids = {f["node_id"] for row in rows for f in row["fragments"]}
     return dict(screen, scroll_y=top, rows=rows, nodes=[n for n in screen["nodes"] if n["node_id"] in ids],
                 hit_regions=[h for h in screen["hit_regions"] if h["y"] < bottom and h["y"]+h["height"] > top])
@@ -73,6 +78,7 @@ class Frames:
         self.current = None
         self.number = 0
         self.subscribed = True
+        self.patch_view = False
         self.scroll_y = None
 
     def layout_options(self):
@@ -83,13 +89,36 @@ class Frames:
 
     def build(self):
         owner = self.owner
+        scene = None
+        def prepare_view(nodes, rows, content_height):
+            nonlocal scene
+            _, visible = visible_rows(rows, owner.viewport["height"], content_height, self.scroll_y)
+            ids = {part["node_id"] for row in visible for part in row["fragments"]}
+            images = [nodes[key] for key in ids if nodes[key]["type"] == "image"]
+            names = {node[field] for node in images for field in ("src", "srcb") if node[field]}
+            scene = self.assets.capture(owner.vm, names)
+            for node in images:
+                sprite = scene["sprites"][node["src"]]
+                if sprite is None:
+                    # Font measurement may pump host requests during layout.
+                    # Rebuild with AltText geometry if a source disappeared.
+                    owner.resize_pending = True
+                    continue
+                # The inline node has its own button position; the crop's
+                # offset belongs to the sprite.
+                node.update((k, v) for k, v in sprite.items() if k != "position")
+                node["sprite_position"] = sprite["position"]
+                if node["srcb"]:
+                    node["selected"] = scene["sprites"][node["srcb"]]
+
         screen = self.document.update(owner.vm.console, owner.viewport["width"], owner.viewport["height"],
+                                      prepare_view=prepare_view if self.assets.viewport_only else None,
                                       **self.layout_options())
         view = viewport(screen,self.scroll_y)
         # TOOLTIP_SET* applies to the current view, including previously printed buttons.
         view["tooltip"] = dict(owner.vm.ui.get("tooltip", {}))
         view["frame_id"] = view["snapshot_id"] = str(self.number+1)
-        view["scene"] = self.assets.capture(owner.vm)
+        view["scene"] = scene if scene is not None else self.assets.capture(owner.vm)
         raw = encode(view)
         if len(raw) > SNAPSHOT_BYTES:
             raise ProtocolError("snapshot_limit", "Visible frame exceeds the published snapshot budget")
@@ -150,6 +179,10 @@ class Frames:
             patch = dict(header, base_frame_id=old.get("frame_id"), operation="patch",
                          nodes=diff(old.get("nodes",[]),view["nodes"],"node_id"),
                          rows=diff(old.get("rows",[]),view["rows"],"row_id"))
+            if self.patch_view:
+                patch["view"] = {k: v for k, v in view.items() if k not in ("nodes", "rows", "scene")}
+                if view["scene"] != old.get("scene"):
+                    patch["view"]["scene"] = view["scene"]
             if len(encode(patch)) >= LINE - 1024:
                 patch = dict(header,operation="snapshot", base_frame_id=old.get("frame_id"))
             owner.event("display.patch",**patch)

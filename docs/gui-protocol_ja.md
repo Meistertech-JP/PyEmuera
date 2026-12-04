@@ -54,7 +54,7 @@ python PyEmuera.pyz "variant-folder" --jsonl-api --jsonl-version 2
 
 ## フレームを提示する
 
-ポインター位置のボタンには、ノードの `title` を表示します。文字列のボタンがない位置では、ボタンマップの不透明な画素が示す正の番号を使い、対応する背景レイヤーの `tooltip` を表示できます。スナップショットの `tooltip` オブジェクトには、ERB が指定した表示遅延 `delay`・表示時間 `duration`（ミリ秒）と、文字色 `foreground`・背景色 `background`（24 ビット RGB 整数）が入ります。省略された項目にはホストの既定値を使います。表示時間 0 は通常のツールチップと同じ長さです。ポインターが離れたときや対象が消えたときは、表示待ちのヒントも取り消します。
+ポインター位置にボタンマップの不透明な画素（α = 255）があれば、重なった HTML ボタンよりマップを優先します。画素の値が正なら、対応する背景レイヤーの `tooltip` を表示します。値が 0 の場合や対応する説明がない場合は、何も表示しません。画素が部分透明または完全に透明（α < 255）の場合やマップの範囲外では、ポインター位置のノードに `title` があれば表示します。スナップショットの `tooltip` オブジェクトには、ERB が指定した表示遅延 `delay`・表示時間 `duration`（ミリ秒）と、文字色 `foreground`・背景色 `background`（24 ビット RGB 整数）が入ります。省略された項目にはホストの既定値を使います。表示時間 0 は通常のツールチップと同じ長さです。ポインターが離れたときや対象が消えたときは、表示待ちのヒントも取り消します。
 
 1. `asset.created`、`asset.changed`、`asset.deleted`、`display.patch` を受け取ったら変更を一時保持し、`frame.present` を提示の境界にします。通常実行中、自動・強制再描画、`AWAIT 0`、入力待ち、正常終了の各時点で提示が起こり得ます。`REDRAW 0` の間でも、最初のフレームより先に viewport やフォント測定の要求が届きます。
 2. `frame.present` の `frame_id,snapshot_id,document_revision,layout_revision` を記録します。小さい初回フレームでは画面全体がイベントに入ることがあります。短い形式では参照 ID が届き、`scene` が付く場合もあります。最初の実装では、毎回その `snapshot_id` で `display.snapshot` を取得すると、両方の形式を扱えます。取得中もホスト問い合わせに応答します。
@@ -63,11 +63,17 @@ python PyEmuera.pyz "variant-folder" --jsonl-api --jsonl-version 2
 
 `display.subscribe` は `enabled`（真偽値、初期値 true）と任意の `scroll_y`（非負整数の px、null で末尾追従）を受け、`{enabled}` を返します。差分配信を無効にしても、フレーム提示イベントは届きます。`operation:"patch"` は `base_frame_id`（初回は null）を基準とします。`nodes` と `rows` のそれぞれについて、`remove` の ID を削除し、`upsert` のオブジェクトを挿入・置換し、`order` が null 以外ならその ID 順に並べます。更新された行にはその行のフラグメント一式が入ります。`operation:"snapshot"` は画面の再取得を指示します。差分で更新するのはノードと行です。描画領域、scene、当たり判定の全情報は確定したスナップショットから取得できます。
 
+`client.attach.params.display_patch_view` が true の場合、差分の `view` に描画領域、当たり判定、ツールチップ設定、フレーム識別子が入ります。scene は変更時に入り、省略時は基準フレームから引き継ぎます。基準と確定イベントの識別子を照合してください。差分の欠落・不一致や再取得の指示がある場合は、確定済みのスナップショットを取得します。既定のイベント形式は従来どおりです。
+
 スナップショットには確定時の識別子と `width,height,content_height,scroll_y,background,history_first,nodes,rows,hit_regions,scene` が入ります。`rows` は描画領域と交差する表示行です。行と当たり判定領域の座標は文書内の px なので、画面に描く際に Y から `scroll_y` を引きます。行の `row_id,logical_line_id,y,height,alignment,pending,fragments` を使い、各フラグメントの `node_id,start,end,x,y,width,height` に従って配置します。テキストの `start` と `end` は Unicode コードポイント単位で、終端は含みません。JavaScript では UTF-16 のサロゲートペアに注意してください。折返しと測定はランタイムで確定しています。
 
 ノードは `node_id,node_revision,logical_line_id,type,text,style` を持ちます。style にはフォント名、サイズ（px）、文字色、選択色、装飾が入ります。画像などの表示要素にも、ボタンの `button_id,value_type,value,title` が付く場合があります。文字、ボタン、画像、図形は同じ行に混在します。画像では通常・選択時の参照（`src,srcb,selected`）、切出し、符号付き寸法を扱います。`scene` は画像記述子、名前付きスプライト、表示順のレイヤー、ボタンマップ、`animation_timer_ms` を含みます。各レイヤーの位置、深度、通常・選択画像、ボタン値、ツールチップを扱い、下端基準の位置指定を適用します。アニメーションは確定した `current_frame` が指す `frames` の要素を使います。各要素は画像参照、切出し、位置、`duration_ms` を持ち、`current_frame` が null の場合は表示するコマがありません。タイマーによる追加提示はランタイムが期限なし入力待ちで発行します。通常実行中や期限付き入力中に、GUI側だけでコマを進めると画面が食い違います。
 
 ## スナップショット・履歴・画像の取得
+
+`client.attach.params.asset_scope` で、そのセッションの `scene.assets` に列挙する画像を選ぶ。指定は再読み込み後も有効。既定の `"all"` は生存する全グラフィックススロットを列挙する。参照GUIが指定する `"viewport"` は背景レイヤー、ボタンマップ、表示行の画像を対象とし、選択時のスプライトとアニメーションの各コマも含む。スクロールや画面切替で対象を外れた画像は、再表示時に再び公開される。ゲームは画面外のビットマップも読み取り・描画できる。`image.draw` を引き受けたホストには、描画元と描画先の両方を読める記述子が渡る。
+
+どちらの指定でもRGBA8の上限は134,217,728バイト。同じ画像の同じ世代を複数箇所で参照した場合は一度だけ計上する。未応答フレームが参照する世代は描画後の `frame.ack` まで保持する。必要な世代だけで上限を超えると、提示は `E_ASSET_LIMIT` になる。新しいepochでは画像とフレームのキャッシュを作り直す。
 
 | メソッド | 要求パラメーター | 結果 |
 | --- | --- | --- |
@@ -114,7 +120,7 @@ python PyEmuera.pyz "variant-folder" --jsonl-api --jsonl-version 2
 | `input.submit` | `{"input_id":"1","value":{"type":"integer","value":"7"}}`。整数は符号付き Int64 の**十進文字列**。文字列入力やキー待ちは `type:"string"` で原文を送る。空 Enter は待機が要求する型の `""`。既定値のない整数待ちでは拒否される。主な kind は `integer,string,one_integer,one_string`、それらの `timed_` 付き、`wait,key_wait,timed_wait,mousekey`。`mousekey` はキー・ポインターイベントを使う。 |
 | `input.edit` | `{input_id,text}`。ホストを介して入力欄の内容を変更し、入力待ちは継続する。 |
 | `input.key` | `{keycode,down,state?,keydata?,input_id?}`。`keycode` は仮想キー 0～255、`down` は真偽値。任意の `state` は符号付き16ビット値、`keydata` は修飾ビットを含む WinForms の非負のキーコード。`input_id` を省略すると状態だけを更新する。現行待機でキーを離した場合も状態更新のみ。押下時はキー待ち・生マウスキー待ちを解除できる。 |
-| `input.pointer` | `{input_id,frame_id,layout_revision,x,y,action,button?,delta?,scroll_y?}`。**提示済み**のフレームとレイアウト世代、描画領域左上基準の px 座標を送る。`down` のボタン番号1～5は左・中央・右・X1・X2。`wheel` は符号付き `delta` を使う。通常入力でテキストボタンを左押下すると、そのボタンの型付き値を送る。画像マップへのクリックだけでは通常入力は進まない。 |
+| `input.pointer` | `{input_id,frame_id,layout_revision,x,y,action,button?,delta?,scroll_y?}`。**提示済み**のフレームとレイアウト世代、描画領域左上基準の px 座標を送る。`down` のボタン番号1～5は左・中央・右・X1・X2。`wheel` は符号付き `delta` を使う。通常の文字列入力待ちで数字ボタンを左クリックすると、その数値の十進文字列が ERB に渡る（例：`[ 34]` → `RESULTS == "34"`）。文字列ボタンは元の文字列を渡す。整数入力待ちでは数字ボタンの整数値が渡る。画像マップへのクリックだけでは通常入力は進まない。 |
 
 submit/key/pointer の応答では `result.accepted` を確認します。状態更新だけなら false が返り得ます。`INPUTMOUSEKEY` では `RESULT:0..4` に、ボタン押下は `(1,buttonFlag,x,y-height,mapID)`、ホイールは `(2,delta,x,y-height,0)`、キー押下は `(3,VK,KeyData,0,0)`、期限切れは `(4,0,0,0,0)` が入ります。マップに該当がなければ ID は −1 です。ホストから送る前に Y を変換する必要はありません。
 
@@ -125,7 +131,7 @@ submit/key/pointer の応答では `result.accepted` を確認します。状態
 | メソッド | パラメーターと結果 |
 | --- | --- |
 | `config.describe` / `config.get` | `scope` の既定は `main`。`debug` はデバッグ起動時に使用できる。キーを省略した describe は `{scope,items}` を返す。`key` を指定すると `key,label,type,default,active,persisted,fixed,scope,file,apply,inventory_id` と、該当する `choices` または `min,max` が返る。 |
-| `config.set` | `{key,value,scope?,save_mode?}`。記述子に応じた真偽値、整数、RGB配列、文字列、列挙値を送る。既定の `save` は保存のみ。`active` が現在値、`persisted` が保存値。main の `save_reboot`（別名 `reboot`）は `transition.next_epoch` も返す。`config.changed` の `setting` に設定記述子が入る。 |
+| `config.set` | 単項目は `key,value`、一括保存は `values` オブジェクトを送る。`scope,save_mode` は省略可。要求例、型、エラーの扱いは後述。 |
 | `app.state` / `app.actions` | `{}` → アプリ情報（`title,caption,engine,version,debug,menu_visible`）または `{actions}`。各操作は `action,enabled,params,inventory_id` を持つ。タイトルが変わると `app.state` が届く。 |
 | `app.invoke` | `{action,...}`。`reboot,title,exit,reload_all`、`paths`（ERB 1～256件）を取る `reload_files`、`directory` を取る `reload_folder`、任意の `path`（既定 `emuera.log`）を取る `output_log`、`command` を取る `system_command`。後者には現行の `input_id` も添える。パスはゲームルートからの相対指定。任意の `confirmed:false` で取消。実行時の `app.result` は `action,result` を返す。 |
 | `debug.describe` | `{}` → デバッグ状態と `operations`。操作ごとに実行可否とパラメーター名が入る。 |
@@ -133,6 +139,41 @@ submit/key/pointer の応答では `result.accepted` を確認します。状態
 | `debug.invoke` | `open,close,clear,watch_load,watch_save` は `action` のみ。`watch_set` は `expressions`、`topmost` は真偽値 `value`、デバッグウィンドウを開いた入力待ちで使う `command` は `erb_text` を取る。ERB の式・代入のほか、`VARSET` などデバッガーで許可された命令を実行できる。命令が成功すると `{"executed":"VARSET"}` のように命令名が返る。入力待ち、フロー制御など本家 v24 のデバッガーが禁止する命令は引数評価の前に拒否する。状態と結果は `debug.state`、`debug.output` で確認できる。 |
 
 メニューを開く際に操作の実行可否を照会します。再起動・タイトル復帰は旧 epoch で応答を返した後、新 epoch の `state.changed` を送ります。旧待機、フレーム、画像、差分キャッシュ、ホスト応答のコールバックを破棄します。再読込成功時は新 epoch で一時的な `key_wait` を経て、新しい `input_id` で元の入力待ちに戻ります。再読込の事前検証が失敗した場合は元の入力待ちが有効です。`app.invoke exit` はゲーム実行を終了します。これらの遷移はソース版の `tests/host_probe_controls_process.py` で確認できます。
+
+WindowsとLinuxの参照GUIでは、ファイルメニューの「終了」で「ゲームを終了します」と表示し、OKで終了します。キャンセルは同じ入力待ちに戻ります。ウィンドウ右上の閉じるボタンでは確認なしで閉じます。
+
+### 画面の操作と要求の送り先
+
+| プレイヤーの操作 | フロントエンドの処理 | 送信する要求 |
+| --- | --- | --- |
+| ログの一部をコピー | 取得した行を表示し、選択範囲を OS のクリップボードに書き込む。 | ゲーム側の `display.history` で順にページを取得する。ゲームログをファイルへ保存する場合は `app.invoke` に `action:"output_log"` を指定する。 |
+| フォント・色・プリセットを選択 | ダイアログ内で変更を保持し、キャンセル時に破棄する。保存時に変更キーをまとめる。 | `config.describe` で一覧を読み、保存時に `config.set` を送る。 |
+| 表示中の文を翻訳 | クリック位置から現行ノードを特定し、原文の版と一致した訳文を描画する。 | `observe` と `submit` は翻訳子プロセスへ送る。ゲーム入力は元の型付きの値と現行の入力 ID を使い、ゲーム側へ送る。 |
+
+### 設定ダイアログから保存する
+
+`config.describe` で対象スコープの設定一覧を取得し、変更した項目だけを送ります。画面には `label` を表示し、通信には大文字・小文字も含めて記述子の `key`（例 `useLanguage`）を使います。参照 GUI は設定名をキーとする空でない JSON オブジェクトを一括送信します。次の各行は独立した要求です。`SESSION` と `epoch` は接続中の値に置き換えてください。
+
+```jsonl
+{"protocol":"pyemuera.jsonl.2","session":"SESSION","epoch":"1","id":"settings","method":"config.describe","params":{"scope":"main"}}
+{"protocol":"pyemuera.jsonl.2","session":"SESSION","epoch":"1","id":"save-size","method":"config.set","params":{"scope":"main","values":{"WindowX":800,"WindowY":600},"save_mode":"save"}}
+```
+
+既定のウィンドウサイズから保存した場合、`result.items` の `WindowX` は `active:760, saved:800, persisted:800`、`WindowY` は `active:480, saved:600, persisted:600` になります。`values` を使うと1項目でも結果は `{scope,items}` です。単項目形式では、たとえば `params` に `{"key":"FontSize","value":20}` を渡すと、その記述子が直接返ります。`config.changed` イベントの `setting` にも保存結果が同じ形式で入ります。一括保存ではファイルを書き替える前に全項目を検証します。
+
+一つの要求で扱うスコープは一つです。たとえばデバッグ起動時の `params` は `{"scope":"debug","values":{"DebugWindowTopMost":false},"save_mode":"save"}` です。`values` があればそのオブジェクトを使います。`SkipFrame` のようなファイル専用キーはダイアログの公開キーに含まれません。変更がないときの参照ダイアログは「保存」で閉じ、「保存して再起動」では `app.invoke` に `{"action":"reboot"}` を送ります。
+
+| 記述子の型 | `config.set` に渡す JSON 値 |
+| --- | --- |
+| `bool` | `true` または `false`。例は `"UseMouse":true`。 |
+| `int` | 記述子の `min` 以上 `max` 以下の JSON 整数。既定設定の `WindowX` では 128～5000。 |
+| `Color` | R、G、B 順の整数3個の配列。各値は 0～255。例は `"BackColor":[16,32,48]`。 |
+| 列挙型（例 `TextDrawingMode`） | `choices` にある文字列と完全一致する値。例は `"TextDrawingMode":"GRAPHICS"`。 |
+| `string` | 4096文字以内で NUL・CR・LF を含まない文字列。原則として空文字と前後の空白は不可。`EditorArgument` はこれらも許容。`:` を含められるのは `TextEditor` のみで、最初の `:` の直後にはバックスラッシュが必要。JSON の例は `"TextEditor":"C:\\Tools\\editor.exe"`。 |
+
+既定の `scope:"main"` の保存先はゲームの `emuera.config` です。`save` 後の `active` は現在の VM の値、`persisted` は書き込み後に読み戻した値です。main の `save_mode:"save_reboot"`（別名 `"reboot"`）は保存後に再起動も要求します。`result.transition.next_epoch` を読み、`state.changed` 後に記述子を取り直してください。`scope:"debug"` は `--debug` 起動時に利用でき、保存先は `debug/debug.config`、指定可能なモードは `save` です。記述子の `apply:"next_config_load"` は次の設定読み込み時に反映することを示します。現在のデバッグ窓を直ちに最前面にする操作は `debug.invoke` の `topmost` です。
+
+失敗時は `error.code` を確認します。`unknown_config_key` はスコープに存在しないキー、空の `values`、オブジェクト以外の `values` で返ります。未知のスコープは `invalid_scope`、通常起動時の debug 設定は `debug_disabled`、固定設定は `config_fixed` です。型・範囲・選択肢の違反は `invalid_config_value` です。上例の `WindowY` に `false` を入れると両項目とも保存されません。非対応の保存モードは `invalid_params` です。`action_unavailable` の場合は再起動の可否を確認し、`config_encoding` または `control_io` の場合はファイルの文字コードまたはアクセス権を確認して設定を読み戻してください。
 
 ## エラー回復と終了
 
@@ -148,6 +189,35 @@ submit/key/pointer の応答では `result.accepted` を確認します。状態
 | `snapshot_limit,history_line_limit,E_ASSET_LIMIT` | hello の上限を確認し、提示済みフレームを解放する。単一の画面・行が上限を超えるとゲーム実行が終了する場合がある。 |
 
 `session.ended` は、正常終了で `reason:"normal"`、アプリ終了操作で `"app_exit"`（いずれも phase は `exited`）を通知します。ゲームエラーでは `diagnostic` の後に `reason:"game_error"`、phase `error` となります。子プロセスはこの後も照会や ack を受けます。プロセスを閉じるには `shutdown` に `{}` を送り、`{phase:"closed",reason:"shutdown"}` の応答を受けます。標準出力を EOF まで読み、子の終了を回収してください。標準入力を閉じても終了要求になります。ゲーム実行中の通信終了では、可能なら phase `closed` の `session.ended` に `shutdown,eof,interrupt,disconnect,request_queue_full` のいずれかが入ります。パイプが閉じた場合や読み手が停止した場合は、最終通知が届かないことがあります。ゲーム終了済みなら2度目の終了イベントは省略されます。終了コードは通常0、ゲームエラーが残っている場合や要求キューあふれは1、中断は130です。変更要求の成否が確定しない場合は、現在状態を照会してから次の操作を判断します。
+
+## 診断の確認応答・通知音・外部エディター
+
+`client.attach.params.host_capabilities` に `"confirm"` を加えると、対話が必要な警告が届きます。`host.request` の `operation:"confirm"` は、本家の原文を保持した `caption,message`、`choices:["yes","no"]`、警告の種類 `kind` を伝えます。質問を表示している間も受信を続け、同じセッション・epoch・要求 ID で回答します。例えば epoch が `1`、要求 ID が `7` の警告で続行を選んだ場合は次を送ります。
+
+```jsonl
+{"protocol":"pyemuera.jsonl.2","session":"SESSION","epoch":"1","id":"answer-7","method":"host.reply","params":{"request_id":"7","result":{"answer":"no"}}}
+```
+
+| `kind` | 追加情報 | `yes` | `no` |
+| --- | --- | --- | --- |
+| `config`、`replace` | `details` に読み込み順の警告 | `E_INITIALIZATION_STOPPED` で初期化終了 | 読み込み済みの値で続行 |
+| `infinite_loop` | `file,line,lines,elapsed_ms` | 現在行で `E_INFINITE_LOOP` 終了 | 行数と経過時間をリセットして続行 |
+
+利用者の回答には時間制限がありません。不正な回答には `invalid_params` が返り、回答し直せます。回答済みの ID には `stale_host_request` が返ります。確認中でも `shutdown` や切断で終了できます。`confirm` を宣言しないホストでは従来どおり対話を挟まず実行します。`InfiniteLoopAlertTime` が正の場合、VM 命令 10,000 回ごとに経過時間を確認します。明示した `--max-steps` の上限も適用します。
+
+実行エラーは `severity:"error"` の `diagnostic` に続いて `session.ended` の `game_error` で通知します。表示には原文の `diagnostic_message` を使い、省略時は `message` を使います。`file,line` があれば併記します。`sound:"hand"` は OS のエラー音です。利用者が初期化終了を選んだ場合は `sound:null` です。実行中に予告なく EOF になった場合は、フロントエンド自身が接続断を通知します。
+
+利用者が現在の診断箇所を選んだら、hello に `diagnostic.editor` があることを確認して次の要求を送ります。
+
+```jsonl
+{"protocol":"pyemuera.jsonl.2","session":"SESSION","epoch":"1","id":"source","method":"diagnostic.editor","params":{}}
+```
+
+結果にはローカルの絶対パス `file`、1 始まりの `line`、本家設定の有効値 `TextEditor,EditorType,EditorArgument` が入ります。位置がない場合やファイルが見つからない場合は `no_source` です。エディターはフロントエンドが起動します。例えば 73 行目なら、SAKURA は `-Y=73`、TERAPAD は `/jl=73`、EMEDITOR は `/l` と `73` の 2 引数です。USER_SETTING は指定の引数文字列に行番号を連結してから引数に分解します。末尾の空白も有効です。空指定ならファイルだけを渡します。全方式でファイルパスは末尾の 1 引数として渡します。参照 GUI は実行ファイルと引数を表示し、利用者の確認後に起動します。起動に失敗した場合はエラー音と本家のメッセージ「エディタを開くことができませんでした」を表示します。
+
+解析には `python PyEmuera.pyz --jsonl-api --jsonl-version 2 --analysis-root GAME --analysis GAME/ERB` で子を起動し、通常どおり attach します。`GAME/Analysis.log` の出力後に `code:"I_ANALYSIS_COMPLETE",severity:"info",sound:"asterisk"` の `diagnostic`、続いて `phase:"exited",reason:"analysis_complete"` の `session.ended` が届きます。ホストは OS の情報音を鳴らし、原文を表示します。参照 GUI からは `python -m tools.reference_gui GAME --analysis GAME/ERB` で利用できます。
+
+呼び出し元を開く場合は、エラーイベントの `stack` で選んだ行の `file,line` を `diagnostic.editor` に渡します。例えば `{"file":"ERB/MAIN.ERB","line":2}` です。解析で位置のある警告が発生した場合は、完了通知の前に `severity:"warning"` の `diagnostic` が届きます。利用者が選んだ警告の `file,line` を同じ方法で渡せます。ゲームフォルダー外で明示的に解析した ERB も対象です。通知されていない位置には `no_source` が返ります。epoch が変わったときは保持していた位置を破棄します。
 
 ## ソース版の参照先
 

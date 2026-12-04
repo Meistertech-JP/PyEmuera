@@ -103,4 +103,4 @@ Both path modifiers require `--analysis`. Omit the positional `game` argument, `
 
 ## GUI and translation service
 
-Use `--jsonl-api --jsonl-version 2` for the GUI protocol. The default version is 1. Use `--translation-jsonl` to start the independent translation service and `--profile PATH` to select its profile file. [Startup and profiles](gui-jsonl.md)
+Start the game pipe with `python PyEmuera.pyz "variant-folder" --jsonl-api --jsonl-version 2`. Using `--jsonl-api` alone selects v1. Start translation in a separate process, for example `python PyEmuera.pyz --translation-jsonl --profile examples/translation/local-plamo3.json`. Send manual selection (`submit`) and readiness checks (`probe`) as JSONL requests on that child's stdin. To select a profile at startup in the reference Tk GUI, pass `--translation-profile PATH` to `python -m tools.reference_gui`. [GUI controls](gui-jsonl.md) · [Translation requests and replies](translation-jsonl.md)

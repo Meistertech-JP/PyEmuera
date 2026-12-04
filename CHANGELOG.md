@@ -4,6 +4,7 @@
 
 ## 3.2.0
 
+- Set up translation endpoints, models, languages and credentials in the Japanese or English reference GUI. PLaMo Translate presets select the model-specific prompt format.
 - Added JSONL v2 and a Tk client that receives frames, displays images and buttons, and sends input to the running game.
 - The client can translate displayed text while preserving the original button values, player input and text read by ERB. [GUI and translation setup](docs/gui-jsonl.md)
 

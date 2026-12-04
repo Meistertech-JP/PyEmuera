@@ -121,14 +121,11 @@ def decode_pixels(raw):
     if os.name == 'nt':
         from .raster_windows import decode
         bitmap = decode(raw)
-    elif raw.startswith(PNG_SIGNATURE):
-        from .raster_stdlib import decode_png
-        image = decode_png(raw)
-        bitmap = Bitmap(*image.size, rgba=bytearray(image.rgba_bytes()))
-    elif raw.startswith(b'BM'):
-        bitmap = _bitmap_bmp(raw)
     else:
-        raise Unsupported('No system decoder is available for this image format')
+        try:
+            bitmap = decode_portable(raw)
+        except (ValueError, zlib.error) as exc:
+            raise EraError(str(exc), code='E_RESOURCE') from exc
     if bitmap is None:
         raise EraError('Image exceeds the graphics budget', code='E_RESOURCE')
     for signature, fmt in ((PNG_SIGNATURE, 'png'), (b'BM', 'bmp'), (b'GIF8', 'gif'),
@@ -138,6 +135,32 @@ def decode_pixels(raw):
             bitmap.source_format = fmt
             break
     return bitmap
+
+
+def decode_portable(raw):
+    """Decode an image without calling an OS library or external command."""
+    if raw.startswith(PNG_SIGNATURE):
+        from .raster_stdlib import decode_png
+        image = decode_png(raw)
+        return Bitmap(*image.size, rgba=bytearray(image.rgba_bytes()))
+    if raw.startswith(b'BM'):
+        from .image_bmp import decode_bmp
+        width, height, rgba = decode_bmp(raw)
+    elif raw.startswith((b'GIF87a', b'GIF89a')):
+        from .image_gif import decode_gif
+        width, height, rgba = decode_gif(raw)
+    elif raw.startswith(b'\xff\xd8\xff'):
+        from .jpeg_stdlib import decode_jpeg
+        width, height, rgba = decode_jpeg(raw)
+    elif raw.startswith((b'II*\x00', b'MM\x00*')):
+        from .image_tiff import decode_tiff
+        width, height, rgba = decode_tiff(raw)
+    elif raw.startswith(b'\x00\x00\x01\x00'):
+        from .image_ico import decode_ico
+        width, height, rgba = decode_ico(raw)
+    else:
+        raise Unsupported('No portable decoder is available for this image format')
+    return Bitmap(width, height, rgba=rgba)
 
 
 def read_bitmap(path, *, extended=False):

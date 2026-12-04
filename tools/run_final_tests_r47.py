@@ -1,5 +1,6 @@
 """Test the exact zipapp, preserving every ID, outcome and skip reason."""
 import argparse
+import gc
 import hashlib
 import json
 import os
@@ -84,6 +85,14 @@ rows = {}
 
 class Recorded(unittest.TextTestResult):
 
+    def startTest(self, test):
+        # Tk values can be part of cycles after a window is destroyed.
+        # Collect on the owner thread between tests rather than in a pipe worker.
+        if self.testsRun % 64 == 0 or test.id().startswith(('test_gui_', 'test_reference_gui',
+                                                           'test_translation_dialog')):
+            gc.collect()
+        super().startTest(test)
+
     def addSuccess(self, test):
         super().addSuccess(test)
         rows[test.id()] = {'outcome': 'PASS'}
@@ -117,7 +126,14 @@ sys.stdin = open(os.devnull, encoding='utf-8')
 started = time.monotonic()
 args.out.parent.mkdir(parents=True, exist_ok=True)
 with args.out.with_suffix('.log').open('w', encoding='utf-8') as log:
-    result = unittest.TextTestRunner(stream=log, verbosity=2, resultclass=Recorded).run(suite)
+    automatic_gc = gc.isenabled()
+    gc.disable()
+    try:
+        result = unittest.TextTestRunner(stream=log, verbosity=2, resultclass=Recorded).run(suite)
+    finally:
+        gc.collect()
+        if automatic_gc:
+            gc.enable()
 # unittest counts failing subtest events separately; these totals count final IDs.
 outcome_counts = {
     outcome: sum(row['outcome'] == outcome for row in rows.values())

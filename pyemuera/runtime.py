@@ -13,7 +13,7 @@ import random
 import re
 import os
 from . import builtins
-from .config1824 import packed_color
+from .config1824 import boolean, packed_color
 from .console import Console
 from .data import GameData, Variable, Ref
 from .array_diagnostics import (
@@ -158,6 +158,8 @@ class VM:
         from .random1824 import EngineRandom
 
         self.rng = EngineRandom(seed)
+        self._compat_rand = boolean(data.config.get('CompatiRAND', 'NO'))
+        self.require_character_index = boolean(data.config.get('SystemNoTarget', 'NO'))
         self.frames: list[Frame] = []
         self.steps = 0
         self.max_steps = max_steps
@@ -284,13 +286,14 @@ class VM:
         if not arities:
             for name, variable in self.data.variables.items():
                 rank = len(variable.dims)
-                if rank > 1:
+                if rank > 1 or (rank == 1 and variable.character and self.require_character_index):
                     arities[name] = rank + variable.character
             for declarations in self.declarations.values():
                 for declaration in declarations:
                     rank = len(declaration.dims)
-                    if rank > 1:
-                        count = rank + ('CHARADATA' in declaration.flags)
+                    character = 'CHARADATA' in declaration.flags
+                    if rank > 1 or (rank == 1 and character and self.require_character_index):
+                        count = rank + character
                         arities[declaration.name] = max(arities.get(declaration.name, 0), count)
         # A cached AST may be shared by several functions. Cache it only
         # when the index counts are sufficient in every declaring scope.
@@ -315,8 +318,10 @@ class VM:
             if var is None or var.forbidden:
                 continue
             rank = len(var.dims)
-            if rank > 1:
-                check_multidimensional_indices(name, rank, var.character, count)
+            check_multidimensional_indices(
+                name, rank, var.character, count,
+                require_character_index=self.require_character_index,
+            )
 
     def eval_get_value(self, text):
         """GetValue preserves a root method's actual RETURNF payload."""
@@ -414,6 +419,11 @@ class VM:
             if any(alias.key):
                 raise Unsupported('REF with a nonzero base index')
         rank = len(var.dims)
+        no_target = var.character and self.require_character_index
+        if no_target and rank < 2:
+            if not indices and (not allow_whole_array or allow_character_descriptor):
+                raise MissingElementIndices(name)
+            check_multidimensional_indices(name, rank, True, len(indices), require_character_index=True)
         # Ordinary scalar/literal references have no evaluated operands. Keep
         # lookup and REF-base checks above this shortcut: bindings, forbidden
         # variables and shape metadata remain live on every access. Character
@@ -499,7 +509,7 @@ class VM:
             values = []
             if implicit:
                 descriptor = allow_character_descriptor or (
-                    allow_whole_array and rank > 1 and not indices
+                    allow_whole_array and not indices and (rank > 1 or no_target)
                 )
                 values.append(
                     0 if descriptor else self.lookup('TARGET').get((0,))
@@ -564,6 +574,9 @@ class VM:
         indices = node[2]
         if name == 'RAND':
             a = [integer(self.eval_node(x)) for x in indices]
+            if self._compat_rand and len(a) <= 1:
+                bound = abs(a[0]) if a else 0
+                return self.rng.randrange(32768) % bound if bound else 0
             if len(a) != 1 or a[0] <= 0:
                 raise EraError('RAND:n requires n > 0', code='E_ARGUMENT')
             return self.rng.randrange(a[0])

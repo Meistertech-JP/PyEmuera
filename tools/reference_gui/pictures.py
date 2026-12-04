@@ -1,9 +1,47 @@
 """Render RGBA8 views of immutable wire assets, including sprite crops."""
+from collections import OrderedDict
 from .tk_host import rgba_image
+
+
+class ByteCache:
+    """LRU for immutable data. The displayed frame owns its references separately."""
+    def __init__(self, limit):
+        self.limit = limit
+        self.bytes = 0
+        self.items = OrderedDict()
+
+    def get(self, key):
+        if key in self.items:
+            self.items.move_to_end(key)
+            return self.items[key][0]
+        return None
+
+    def put(self, key, value, cost):
+        old = self.items.pop(key, None)
+        if old:
+            self.bytes -= old[1]
+        if cost <= self.limit:
+            while self.bytes + cost > self.limit:
+                _, (_, removed) = self.items.popitem(last=False)
+                self.bytes -= removed
+            self.items[key] = value, cost
+            self.bytes += cost
+
+    def clear(self):
+        self.items.clear()
+        self.bytes = 0
 
 
 def key(ref):
     return ref["asset_id"], ref["asset_revision"]
+
+
+def file_cache_key(meta):
+    digest = meta.get("source_sha256")
+    asset_id = meta.get("asset_id", "")
+    if digest and asset_id.startswith("resource:"):
+        return asset_id, digest, meta["width"], meta["height"]
+    return None
 
 
 def frame_source(sprite):
@@ -33,6 +71,10 @@ def crop_pixels(asset, source, width, height):
     for y in range(h):
         sy = top + ((y if height > 0 else h-1-y) * abs(ch) // h) * (1 if ch > 0 else -1)
         if 0 <= sy < sh:
+            if width > 0 and cw == w and 0 <= left <= sw - w:
+                i, j = y * w * 4, (sy * sw + left) * 4
+                out[i:i + w * 4] = pixels[j:j + w * 4]
+                continue
             for x, sx in enumerate(xs):
                 if 0 <= sx < sw:
                     i, j = (y*w+x)*4, (sy*sw+sx)*4
@@ -41,9 +83,11 @@ def crop_pixels(asset, source, width, height):
 
 
 class Pictures:
-    def __init__(self, canvas, raw):
+    def __init__(self, canvas, raw, photo_cache=None, previous_images=None):
         self.canvas = canvas
         self.raw = raw
+        self.photo_cache = photo_cache
+        self.previous_images = previous_images
         self.images = {}
         self.layers = []
         self.map = None
@@ -60,9 +104,16 @@ class Pictures:
         h = abs(crop[3]) if height is None else height
         if not w or not h:
             return None
-        cache_key = key(source), tuple(crop), w, h
+        cache_key = file_cache_key(asset[0]) or key(source), tuple(crop), w, h
         if cache_key not in self.images:
-            self.images[cache_key] = rgba_image(self.canvas, abs(w), abs(h), crop_pixels(asset,source,w,h))
+            photo = self.previous_images.get(cache_key) if self.previous_images is not None else None
+            if photo is None and self.photo_cache is not None:
+                photo = self.photo_cache.get(cache_key)
+            if photo is None:
+                photo = rgba_image(self.canvas, abs(w), abs(h), crop_pixels(asset, source, w, h))
+                if self.photo_cache is not None:
+                    self.photo_cache.put(cache_key, photo, abs(w * h) * 4)
+            self.images[cache_key] = photo
         return self.images[cache_key]
 
     def inline(self, node, x, y, width, height):
@@ -88,6 +139,7 @@ class Pictures:
                                    self.scroll + view_height + layer["y"] + dy - photo.height())
         self.layers.append(draw)
         draw()
+        return item
 
     def hover(self, x, y, height):
         button = None
@@ -104,6 +156,8 @@ class Pictures:
                 draw()
 
     def reposition(self, scroll):
+        if scroll == self.scroll:
+            return
         self.scroll = scroll
         for draw in self.layers:
             draw()

@@ -137,6 +137,34 @@ class SessionProcess(unittest.TestCase):
         seq = [int(m["seq"]) for m in p.seen if m["type"]=="event"]
         self.assertEqual(seq,list(range(1,len(seq)+1)))
 
+    def test_click_numeric_buttons_during_string_wait(self):
+        # Match the variant's implicit numbered menu, followed by an explicit
+        # integer button. An INPUTS command receives text in both cases.
+        game = ('PRINTFORML [{34,3}] Select\nINPUTS\nSTR:0 = %RESULTS%\n'
+                'PRINTBUTTON "Confirm", 999\nPRINTL\nINPUTS\nSTR:1 = %RESULTS%\n'
+                'PRINTBUTTON "Keep spelling", "0034"\nPRINTL\nINPUTS\nQUIT')
+        p = Peer(self, game)
+        self.assertTrue(p.attach()["ok"])
+        for text, button_type in (("34", "integer"), ("999", "integer"), ("0034", "string")):
+            wait = p.event("input.requested")
+            self.assertEqual(wait["kind"], "string")
+            frame = next(m for m in reversed(p.seen) if m.get("event") == "frame.present")
+            snap = p.call("display.snapshot", {"snapshot_id": frame["snapshot_id"]})["result"]
+            hit = next(h for h in snap["hit_regions"] if h["value"] == text)
+            self.assertEqual(hit["value_type"], button_type)
+            if text == "34":
+                invalid = p.call("input.submit", {"input_id": wait["input_id"],
+                                 "value": {"type": "integer", "value": text}})
+                self.assertEqual(invalid["error"]["code"], "invalid_input")
+            click = p.call("input.pointer", {"input_id": wait["input_id"], "frame_id": frame["frame_id"],
+                           "layout_revision": frame["layout_revision"], "x": hit["x"],
+                           "y": hit["y"] - frame["scroll_y"], "action": "down", "button": 1})
+            self.assertTrue(click.get("result", {}).get("accepted"), click)
+        self.assertEqual(p.event("session.ended")["reason"], "normal")
+        for name, expected in (("STR:0", "34"), ("STR:1", "999"), ("RESULTS", "0034")):
+            got = p.call("get_variable", {"name": name})
+            self.assertEqual(got["result"]["variable"]["value"], expected)
+
     def test_running_query_and_full_frame_window_shutdown(self):
         p = Peer(self,'A = 44\nPRINTL alpha\nAWAIT 250\nPRINTL beta\nAWAIT 0\nPRINTL gamma\nAWAIT 0\nQUIT',ack=False)
         p.attach()

@@ -42,12 +42,15 @@ class PixelDisplay(unittest.TestCase):
         self.assertEqual([n["text"] for n in screen["nodes"]], ["ii", "WW"])
         self.assertEqual([[(f["x"], f["width"]) for f in r["fragments"]]
                           for r in screen["rows"]], [[(0, 6), (6, 12)], [(0, 12)]])
-        self.assertEqual(self.doc.hit_test(7, 1)["value"], "89")
-        self.assertIsNone(self.doc.hit_test(18, 1))
-        self.assertEqual(self.doc.hit_test(0, 0, scroll_y=12)["value_type"], "integer")
+        self.assertEqual([r["y"] for r in screen["rows"]], [36, 48])
+        self.assertIsNone(self.doc.hit_test(7, 1))
+        self.assertEqual(self.doc.hit_test(7, 37)["value"], "89")
+        self.assertIsNone(self.doc.hit_test(18, 37))
+        self.assertEqual(self.doc.hit_test(0, 36, scroll_y=12)["value_type"], "integer")
         self.assertTrue(self.calls)
         wide = self.screen(60)
         self.assertEqual(len(wide["rows"]), 1)
+        self.assertEqual(wide["rows"][0]["y"], 48)
         self.assertEqual(wide["document_revision"], screen["document_revision"])
         self.assertNotEqual(wide["layout_revision"], screen["layout_revision"])
         self.assertEqual(self.screen(60), wide)
@@ -84,8 +87,8 @@ class PixelDisplay(unittest.TestCase):
         self.assertEqual([r["logical_line_id"] for r in screen["rows"]], ["1", "1"])
         box = screen["rows"][0]["fragments"][0]
         self.assertEqual((box["x"], box["width"]), (10, 24))
-        self.assertEqual(self.doc.hit_test(10, 0)["title"], "t")
-        self.assertIsNone(self.doc.hit_test(21, 0))
+        self.assertEqual(self.doc.hit_test(10, 36)["title"], "t")
+        self.assertIsNone(self.doc.hit_test(21, 36))
         self.assertTrue(screen["nodes"][0]["style"]["bold"])
         self.assertEqual(screen["nodes"][1]["geometry"], [5, -1, 10, 8])
         readback = "<br>".join(serialize(r) for r, _ in self.console.markup_display_lines(0))
@@ -145,7 +148,7 @@ class PixelDisplay(unittest.TestCase):
                                  button_wrap=True)
         self.assertEqual([len(r["fragments"]) for r in screen["rows"]], [1, 2])
         self.assertEqual(len({n["button_id"] for n in screen["nodes"] if "value" in n}), 1)
-        self.assertEqual(self.doc.hit_test(1, 13)["value"], "x")
+        self.assertEqual(self.doc.hit_test(1, 19)["value"], "x")
 
     def readback(self, index=0, width=20):
         return self.doc.printed_html(self.console, index, width, font_size=10, line_height=12,

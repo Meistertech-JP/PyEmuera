@@ -4,6 +4,7 @@ from contextlib import ExitStack, contextmanager
 from functools import lru_cache
 
 from .errors import EraError
+from .graphics_memory import Bitmap, exchange_rb
 
 P = C.c_void_p
 I = C.c_int
@@ -69,15 +70,8 @@ def can_create_font(name, size):
         api.GdipDeleteFontFamily(family)
 
 
-def exchange_rb(data):
-    result = bytearray(data)
-    result[::4], result[2::4] = data[2::4], data[::4]
-    return result
-
-
 @contextmanager
-def surface(bitmap):
-    data = exchange_rb(bitmap.bytes_rgba())
+def surface(bitmap, data):
     buffer = (C.c_ubyte * len(data)).from_buffer(data)
     handle = P()
     api = library()
@@ -91,9 +85,12 @@ def surface(bitmap):
 
 def draw(dest, source, target, crop, matrix):
     api = library()
+    # Keep a private destination until GDI+ succeeds. This also preserves the
+    # source pixels when a draw overlaps its own input.
+    pixels = dest.native_pixels().copy()
     with ExitStack() as stack:
-        dst, pixels = stack.enter_context(surface(dest))
-        src, _ = stack.enter_context(surface(source))
+        dst, _ = stack.enter_context(surface(dest, pixels))
+        src, _ = stack.enter_context(surface(source, source.native_pixels()))
         graphics, attrs = P(), P()
         status(api.GdipGetImageGraphicsContext(dst, C.byref(graphics)))
         stack.callback(api.GdipDeleteGraphics, graphics)
@@ -103,12 +100,11 @@ def draw(dest, source, target, crop, matrix):
             coeff = (C.c_float * 25)(*(v / 256 for row in matrix for v in row))
             status(api.GdipSetImageAttributesColorMatrix(attrs, 1, 1, coeff, None, 0))
         status(api.GdipDrawImageRectRectI(graphics, src, *target, *crop, 2, attrs, None, None))
-    dest.replace_rgba(exchange_rb(pixels))
+    dest.replace_native_pixels(pixels)
 
 
 def decode(raw):
     """Decode the exact bytes supplied; GDI+ retains the stream until disposal."""
-    from .graphics_memory import Bitmap
     api = library()
     create = C.WinDLL('shlwapi').SHCreateMemStream
     create.argtypes, create.restype = [C.c_char_p, U], P

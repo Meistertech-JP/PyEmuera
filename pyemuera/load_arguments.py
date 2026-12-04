@@ -133,8 +133,12 @@ class StaticContext:
         if dims is None:
             return None
         character = getattr(descriptor, 'character', False)
-        if len(dims) > 1:
-            check_multidimensional_indices(name, len(dims), character, len(indices))
+        require_character_index = self.vm.require_character_index
+        if len(dims) > 1 or (character and require_character_index):
+            check_multidimensional_indices(
+                name, len(dims), character, len(indices),
+                require_character_index=require_character_index,
+            )
             if not indices:
                 return None
         declaration = next(
@@ -317,9 +321,12 @@ class StaticContext:
             if indices:
                 descriptor = self.descriptor(name)
                 dims = getattr(descriptor, 'dims', ())
-                if len(dims) > 1:
+                character = getattr(descriptor, 'character', False)
+                require_character_index = self.vm.require_character_index
+                if len(dims) > 1 or (character and require_character_index):
                     check_multidimensional_indices(
-                        name, len(dims), descriptor.character, len(indices)
+                        name, len(dims), character, len(indices),
+                        require_character_index=require_character_index,
                     )
             for index in indices:
                 if index[0] == 'var' and not index[2] and index[1] not in self.types:

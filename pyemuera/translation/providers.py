@@ -289,7 +289,7 @@ def _lms(exe, args, deadline):
         return -1, b""
 
 
-def probe(profile: Profile) -> dict:
+def probe(profile: Profile, *, include_models=False) -> dict:
     """Inspect the selected endpoint. Model visibility does not prove inference."""
     deadline = time.monotonic()+profile.max_job_seconds
     if profile.transport=="deepl":
@@ -330,4 +330,16 @@ def probe(profile: Profile) -> dict:
     rows = models.get("data") if isinstance(models,dict) else None
     if not isinstance(rows,list) or not all(isinstance(r,dict) and isinstance(r.get("id"),str) for r in rows):
         raise ProviderError("invalid_response")
-    return {**management,"http_ready":True,"model_available":any(row["id"]==profile.model for row in rows)}
+    result = {**management,"http_ready":True,"model_available":any(row["id"]==profile.model for row in rows)}
+    if include_models:
+        # Keep the optional list within the JSONL response budget, even when ASCII-escaped.
+        ids = (row["id"] for row in rows if 0 < len(row["id"]) <= 256 and row["id"].isprintable())
+        models = []
+        size = 0
+        for model in ids:
+            size += len(json.dumps(model)) + 1
+            if size > 128 * 1024:
+                break
+            models.append(model)
+        result["models"] = models
+    return result

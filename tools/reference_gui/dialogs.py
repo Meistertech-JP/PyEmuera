@@ -3,6 +3,54 @@ import tkinter as tk
 from tkinter import colorchooser, filedialog, font, ttk
 
 
+def show_copyable_text(root, title, content, copy_label):
+    window = tk.Toplevel(root)
+    window.title(title)
+    box = tk.Text(window, width=72, height=17, wrap="char")
+    scroll = ttk.Scrollbar(window, command=box.yview)
+    box.configure(yscrollcommand=scroll.set)
+    def copy():
+        selected = box.tag_ranges("sel")
+        if selected:
+            root.clipboard_clear()
+            root.clipboard_append(box.get(*selected))
+        window.destroy()
+    ttk.Button(window, text=copy_label, command=copy).pack(side="bottom")
+    scroll.pack(side="right", fill="y")
+    box.pack(fill="both", expand=True)
+    box.insert("end", content)
+    box.tag_add("sel", "1.0", "end-1c")
+
+
+def show_exit_confirmation(parent, title, message, cancel_label):
+    dialog = tk.Toplevel(parent, name="exit_confirmation")
+    dialog.title(title)
+    dialog.transient(parent)
+    dialog.resizable(False, False)
+    accepted = False
+
+    def finish(answer=False):
+        nonlocal accepted
+        accepted = answer
+        dialog.destroy()
+
+    ttk.Label(dialog, text=message, padding=(16, 14)).pack(anchor="w")
+    actions = ttk.Frame(dialog, padding=(12, 0, 12, 12))
+    actions.pack(anchor="e")
+    ok = ttk.Button(actions, name="ok", text="OK", default="active", command=lambda: finish(True))
+    cancel = ttk.Button(actions, name="cancel", text=cancel_label, command=finish)
+    ok.pack(side="left", padx=(0, 6))
+    cancel.pack(side="left")
+    dialog.protocol("WM_DELETE_WINDOW", finish)
+    dialog.bind("<Escape>", lambda event: finish())
+    dialog.bind("<Return>", lambda event: finish(dialog.focus_get() is not cancel))
+    dialog.wait_visibility()
+    dialog.grab_set()
+    ok.focus_set()
+    parent.wait_window(dialog)
+    return accepted
+
+
 def display(value):
     if isinstance(value, bool):
         return "YES" if value else "NO"

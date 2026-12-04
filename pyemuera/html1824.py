@@ -306,7 +306,7 @@ def parse_html(text, default_color=0xC0C0C0, default_font='monospace', *, gui=Fa
                 )
                 if gui:
                     from .v2_buttons import DisplayButton
-                    button = DisplayButton(button)
+                    button = DisplayButton.from_html(button)
                 active_button = tag
         elif tag == 'br':
             if closing or attrs:

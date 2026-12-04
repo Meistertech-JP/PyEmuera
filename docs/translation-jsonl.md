@@ -2,7 +2,7 @@
 
 [日本語](translation-jsonl_ja.md)
 
-A GUI uses two child processes. The game publishes original display nodes and accepts input through the [runtime GUI API](gui-jsonl.md). The translation service accepts selected nodes and returns text overlays asynchronously. Draw and acknowledge the game frame immediately. A player can advance a page or answer a timed prompt while translation is still running.
+A frontend that enables translation uses a game pipe and a separate translation pipe. The game publishes original display nodes and accepts player input. The frontend observes selected nodes on the translation pipe and receives text overlays asynchronously. Draw and acknowledge each game frame without waiting for translation, including at timed prompts. [Runtime GUI protocol](gui-protocol.md)
 
 ## Start the service
 
@@ -56,8 +56,10 @@ def send(child, request_id, method, params):
 In this example, start **without** a profile. Send this line, using the model ID actually served by LM Studio. Wait for the response to request 1 and keep its `result.profile_generation`.
 
 ```jsonl
-{"protocol":"pyemuera.translation.1","id":1,"method":"configure","params":{"profile":{"id":"local-plamo3","transport":"openai_completions","base_url":"http://127.0.0.1:1234/v1","model":"plamo-3-translate-2b","prompt_profile":"plamo3_translate","source_lang":"ja","target_lang":"en","max_tokens":192}}}
+{"protocol":"pyemuera.translation.1","id":1,"method":"configure","params":{"profile":{"id":"local-plamo3","transport":"openai_completions","base_url":"http://127.0.0.1:1234/v1","model":"plamo-3-translate-2b","prompt_profile":"plamo3_translate","source_lang":"ja","target_lang":"en","max_tokens":1024}}}
 ```
+
+The bundled PLaMo 3 profile allows 1,024 output tokens. When the GUI loads saved PLaMo 3 settings with the default endpoint, default model and the previous limit of 192, it updates the limit in memory. Manually imported JSON profiles keep their specified limits. If a response hits the output limit, the service reports an error and discards the partial translation.
 
 The GUI has received a score label and its value in two styled nodes on the same logical line. Send their public IDs and revisions in display order. `demo` and the counters below stand for values received from the runtime.
 
@@ -95,7 +97,11 @@ def overlay_for(event, session, epoch, generation, current_nodes):
         node = current_nodes.get(ref["node_id"])
         if node is None or node["node_revision"] != ref["node_revision"]:
             return None
-    return {(p["node_id"], p["field"]): p["text"] for p in event["overlays"]}
+    refs = {(r["node_id"], r["node_revision"]) for r in event["source_refs"]}
+    parts = event["overlays"]
+    if not parts or any((p["node_id"], p["node_revision"]) not in refs for p in parts):
+        return None
+    return {(p["node_id"], p["field"]): p["text"] for p in parts}
 ```
 
 Paint the returned fields in a separate pane or as a presentation overlay. Use the original nodes for style, positions, hit testing and typed button values. A field is a path into a display node, such as `text`, `title`, `label` or `spans.0.text`. Keep these paths in the overlay map. The runtime continues to receive the player's original input and owns ERB variables, saves, HTML readback and OUTPUTLOG.
@@ -114,15 +120,28 @@ Paint the returned fields in a separate pane or as a presentation overlay. Use t
 
 Use strings for `session` and `node_id` (1–256 characters). Use unsigned decimal **strings** for `epoch` and `node_revision` (up to 32 digits, no leading zeros except `"0"`). Keep the returned `profile_generation` as a string. An observation accepts at most 4096 nodes and deletions combined. The retained document has a limit of 4096 nodes and 1,048,576 extracted text characters. Each job allows 65,536 source characters and 1024 parts.
 
-For example, the explicit selection below identifies the score sentence through its second node. The following cancellation can return an empty list if the cache already supplied the answer.
+### Right-click and manual submission
+
+With translation enabled, the reference GUI handles a right-click on a displayed canvas node by sending its `target` to the translation child. During an `INPUTMOUSEKEY` wait the game receives the right button. A custom frontend can bind the same translation request to a menu or shortcut. For manual-only translation, set `"auto":false` in the service's `configure` params and continue to `observe` displayed nodes.
+
+The first line selects the numeric contributor to the score sentence above. Subsequent lines illustrate cancellation, page removal, status and shutdown.
 
 ```jsonl
-{"id":3,"method":"submit","params":{"target":{"session":"demo","epoch":"1","node_id":"8.1","node_revision":"2"},"source_text":"得点 12"}}
+{"id":3,"method":"submit","params":{"target":{"session":"demo","epoch":"1","node_id":"8.1","node_revision":"2"}}}
 {"id":4,"method":"cancel","params":{"target":{"session":"demo","epoch":"1","node_id":"8.1","node_revision":"2"}}}
 {"id":5,"method":"observe","params":{"session":"demo","epoch":"1","deleted":["8.0","8.1"],"visible":[],"stable":"page"}}
 {"id":6,"method":"get_status","params":{}}
 {"id":7,"method":"shutdown","params":{}}
 ```
+
+The first reply below is possible when request 3 reuses the still-running `job-1` for the same sentence. Match the request by `id` and its events by `job_id`. The translated fields arrive in `translation.result.overlays`, as shown above. The event's `target` is the first contributor and may differ from the clicked node. Cancelling a finished job returns an empty `result.cancelled` list. The second reply illustrates resubmitting the old target with `id:"late-click"` after page removal.
+
+```jsonl
+{"protocol":"pyemuera.translation.1","type":"result","id":3,"ok":true,"result":{"job_id":"job-1"}}
+{"protocol":"pyemuera.translation.1","type":"error","id":"late-click","ok":false,"error":{"code":"stale_target"}}
+```
+
+An accepted job can become stale before its text arrives. Paint it only while translation is enabled, the session, epoch and profile generation match, and every contributing revision is current. Remove an already displayed translation for the entire sentence when any contributor changes.
 
 Each accepted job emits `translation.queued`, optionally `translation.started`, and one terminal event: `translation.result`, `translation.failed` with `error.code`, or `translation.cancelled` with `reason` (`requested`, `display_changed`, `profile_changed`, or `shutdown`). All carry `job_id`, `seq`, `target`, `source_refs` and `profile_generation`. A rejected request uses `type:"error"`, `ok:false`, `id` and `error.code`; malformed requests can have `id:null`. Typical request errors include `invalid_profile`, `not_configured`, `stale_target`, `stale_revision`, `stale_epoch` and `queue_full`.
 
@@ -150,7 +169,7 @@ For chat or raw completions, `temperature` accepts 0–2 and `stop` accepts up t
 
 ### LM Studio readiness
 
-Load the translation model in LM Studio and select its served model ID in the profile. Start the local server, then send:
+Set the profile to the model ID served by LM Studio. To check the server and model list before submitting text, send this request to a configured translation service. For the bundled profiles, start the server yourself.
 
 ```jsonl
 {"id":"check","method":"probe","params":{}}
@@ -160,11 +179,19 @@ For a loopback raw-completions endpoint, the service searches PATH for `lms.exe`
 
 Read `lms_available` and, when present, `lms_server_running` and `lms_server_port` separately from `http_ready` and `model_available`. A loopback probe can return `ok:true` with `http_ready:false`, `model_available:null` and an `error` code. A model listing establishes visibility; use one short neutral `submit` to confirm inference. `probe_busy` or `provider_busy` means another probe or HTTP operation holds capacity.
 
+For example, this reply means the server returned a model list but the configured model ID was absent.
+
+```jsonl
+{"protocol":"pyemuera.translation.1","type":"result","id":"check","ok":true,"result":{"lms_available":true,"lms_server_running":true,"lms_server_port":1234,"http_ready":true,"model_available":false}}
+```
+
+The reference GUI sends `probe` when the user chooses **Test connection / list models**. Clients can supply `{"include_models":true}` in the probe parameters to also receive `models`, a list of printable model IDs from a successful OpenAI-compatible listing. IDs are limited to 256 characters each and 128 KiB for the encoded list. Direct model entry remains available. DeepL returns its source and target language lists. Enabling translation starts observation of the game. Put `lms_start` in the profile. The bundled PLaMo profiles use the default false. The CLI branch recognizes `localhost` and loopback IP literals and only runs for raw completions. Unknown CLI status skips startup. The model query uses the configured URL even if the CLI reports a different port. When the CLI is absent, the result includes `lms_available:false` and omits the CLI server status and port.
+
 ### Credentials and text leaving the GUI
 
 Set `api_key_env` to the **name** of an environment variable inherited by the child, such as `DEEPL_AUTH_KEY` or `OPENAI_API_KEY`. The adapter reads the value for the HTTP request and sends it in the Authorization header. The profile fingerprint omits the credential variable name and value. Authenticated non-loopback endpoints require HTTPS; redirects are rejected and loopback requests bypass proxies.
 
-The reference GUI lets players select a service and enter its key in a masked field. A custom GUI can likewise supply that value in the environment of the translation child for the selected endpoint. Default to keeping any existing key and ask before changing persistent settings.
+The reference GUI can use an existing key or a masked temporary entry. On Windows, **Store key when saving settings** and then **Save settings** writes to `HKEY_CURRENT_USER\Environment`. Other programs running as that user can read the value. Official presets use `DEEPL_AUTH_KEY` or `OPENAI_API_KEY`; custom endpoints get a name derived from the endpoint and transport. A different existing value requires confirmation before replacement. Imported profiles can use their own named environment variable. The standalone translation service reads its process environment. The GUI saves the engine choice and profile to `translation.json` in the PyEmuera settings directory. JSON exports contain the profile and can be imported again.
 
 The selected provider receives the protected display text and any supplied context. `protected_terms` masks literal matches in the display text; separately supplied context goes to providers that accept it. Request traces and `translation.result` can contain the original and translated text. For diagnostics, record job IDs and error codes when the text itself is unnecessary.
 

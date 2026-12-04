@@ -17,8 +17,9 @@ CHUNK_BYTES = 192 * 1024
 
 
 class AssetStore:
-    def __init__(self, limit_bytes=128 * 1024 * 1024):
+    def __init__(self, limit_bytes=128 * 1024 * 1024, *, viewport_only=False):
         self.limit_bytes = limit_bytes
+        self.viewport_only = viewport_only
         self._lock = RLock()
         self._sequence = 0
         self._versions = {}
@@ -38,7 +39,7 @@ class AssetStore:
         if source is None:
             return {}
         dynamic = isinstance(source, int)
-        aid = f'g:{source}' if dynamic else 'resource:' + source[0]
+        aid = self._asset_id(source)
         old = self._latest.get(aid)
         if not dynamic and old and old[2]['source_sha256'] == source[1]:
             # Eviction from the VM decoder cache does not change file contents.
@@ -96,6 +97,18 @@ class AssetStore:
             self._collect()  # revisions referenced by an unacknowledged frame survive
         return bool(stale)
 
+    @staticmethod
+    def _asset_id(source):
+        return f'g:{source}' if isinstance(source, int) else 'resource:' + source[0]
+
+    def _retain_only(self, ids):
+        stale = self._latest.keys() - ids
+        for aid in stale:
+            del self._latest[aid]
+        if stale:
+            self._collect()
+        return bool(stale)
+
     def draw_descriptors(self, vm, destination, source, pump):
         """Publish both host operands, pumping controls only for recoverable pin pressure."""
         slots = bitmap_slots(vm)
@@ -111,6 +124,8 @@ class AssetStore:
                     # Minimum resident bytes with all frames acknowledged: each
                     # operand at its new size once, plus other published assets.
                     operands = {f'g:{gid}': slots.get(gid) for gid in (destination, source)}
+                    if self.viewport_only and self._retain_only(operands.keys()):
+                        continue
                     if any(bmp is None for bmp in operands.values()):
                         raise EraError('Drawing bitmap no longer exists', code='E_STALE_ASSET') from None
                     required = sum(bmp.width * bmp.height * 4 for bmp in operands.values())
@@ -147,14 +162,25 @@ class AssetStore:
             return {}
         with self._lock:
             name = attrs.get('src', '')
-            meta = self._sprite(vm, _lookup(vm, name), {})
-            if not meta:
+            sprite = _lookup(vm, name)
+            if sprite is None or sprite.disposed:
                 return {}
-            self._pending_sprites.add(name)
-            selected = attrs.get('srcb')
-            if selected:
-                self._pending_sprites.add(selected)
-                meta['selected'] = self._sprite(vm, _lookup(vm, selected), {})
+            if self.viewport_only:
+                # Layout also measures buffered and off-screen rows. Only their
+                # intrinsic dimensions are needed before viewport clipping.
+                if sprite.frames is None and sprite.gid is None and sprite.image is None:
+                    return {}
+                meta = dict(width=abs(sprite.crop[2]), height=abs(sprite.crop[3]))
+            else:
+                meta = self._sprite(vm, sprite, {})
+                if not meta:
+                    return {}
+                self._pending_sprites.add(name)
+                selected = attrs.get('srcb')
+                if selected:
+                    self._pending_sprites.add(selected)
+                    meta['selected'] = self._sprite(vm, _lookup(vm, selected), {})
+                meta['sprite_position'] = meta.pop('position')
             # ConsoleImagePart measures percentages against Config.FontSize.
             font = int(vm.data.config.get('フォントサイズ', (style or {}).get('size_px', 18)))
             h = int(font * int(attrs.get('height', 0)) / 100) if int(attrs.get('height', 0)) else font
@@ -162,7 +188,6 @@ class AssetStore:
                      else meta['width'] * h / meta['height'])
             w = int(width)
             y = int(font * int(attrs.get('ypos', 0)) / 100)
-            meta['sprite_position'] = meta.pop('position')
             return dict(meta, sprite=name, visual_width=abs(w), visual_height=abs(h),
                         advance=abs(w), x_subpixel=width-w,
                         geometry=[max(0, -w), y+max(0, -h), w, h])
@@ -172,11 +197,26 @@ class AssetStore:
             assets = {}
             slots = bitmap_slots(vm)
             self._discard_replaced_slots(slots)
-            for gid in slots:
-                self._source(vm, gid, assets)
             state = scene(vm)
-            sprites = {name: self._sprite(vm, _lookup(vm, name), assets)
-                       for name in sorted(self._pending_sprites.union(sprite_names))}
+            named = {name: _lookup(vm, name) for name in sorted(self._pending_sprites.union(sprite_names))}
+            if self.viewport_only:
+                # Drop assets that left the view before testing the next
+                # allocation. Old frames keep their immutable generations.
+                sources = [state.button_map]
+                for item in [*named.values(), *(part for layer in state.layers
+                                                for part in (layer.normal, layer.selected))]:
+                    if isinstance(item, int):
+                        sources.append(item)
+                    elif item is not None and not item.disposed:
+                        if item.frames is None:
+                            sources.append(item.gid if item.gid is not None else item.image)
+                        else:
+                            sources.extend(frame[0] for frame in item.frames)
+                self._retain_only({self._asset_id(src) for src in sources if src is not None})
+            else:
+                for gid in slots:
+                    self._source(vm, gid, assets)
+            sprites = {name: self._sprite(vm, sprite, assets) for name, sprite in named.items()}
             layers = []
             for item in state.layers:
                 normal = (self._source(vm, item.normal, assets) if isinstance(item.normal, int)

@@ -244,11 +244,12 @@ class Controls:
         self.debug = Debugger(session, self.settings.debug_active)
         self.root = self.settings.root
         vm = session.vm
-        if "WINDOW_TITLE" not in vm.data.gamebase and not vm.steps and not vm.get("WINDOW_TITLE"):
-            game = vm.get("GAMEBASE_TITLE")
-            vm.set("WINDOW_TITLE", game + " " + version_text(vm.get("GAMEBASE_VERSION")) if game else "Emuera")
-
         title_var = vm.data.variables["WINDOW_TITLE"]
+        base = vm.data.gamebase
+        if "WINDOW_TITLE" not in base and not vm.steps and not title_var.get((0,)):
+            game = base.get("TITLE")
+            version = int(base.get("VERSION", 0))
+            title_var.set((0,), game + " " + version_text(version) if game else "Emuera")
         previous = title_var.write_observer
 
         def on_title(var, key, old, new):
@@ -289,7 +290,7 @@ class Controls:
 
     def app_state(self):
         vm = self.session.vm
-        title = vm.get("WINDOW_TITLE")
+        title = vm.data.variables["WINDOW_TITLE"].get((0,))
         return {"title": title, "caption": title + (" (Debug Mode)" if vm.program.debug else ""),
                 "engine": "PyEmuera", "version": __version__, "debug": vm.program.debug,
                 "menu_visible": config1824.boolean(vm.data.config.get("UseMenu", "YES"))}

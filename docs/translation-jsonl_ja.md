@@ -2,7 +2,7 @@
 
 [English](translation-jsonl.md)
 
-GUIから二つの子プロセスに接続します。ゲームの原文表示と入力は[ランタイムのGUI API](gui-jsonl_ja.md)を使います。翻訳サービスには選んだ表示ノードを渡し、非同期で返る訳文を原文に対応付けます。ゲームのフレームは到着時に描画して受領を返します。翻訳中もプレイヤーはページを送ったり、期限付き入力に回答したりできます。
+翻訳を有効にするフロントエンドは、ゲームと翻訳の二つの子プロセスに接続します。ゲーム側から原文の表示ノードを受け取り、プレイヤーの入力をゲーム側へ返します。翻訳側には選んだノードを通知し、非同期で返る訳文を原文に対応付けます。期限付き入力でも翻訳を待たずにゲームフレームを描画し、提示確認を返してください。[ゲーム側の GUI プロトコル](gui-protocol_ja.md)
 
 ## 起動
 
@@ -56,8 +56,10 @@ def send(child, request_id, method, params):
 次の例では**profileを省略して起動**します。LM Studioが公開している実際のモデルIDを指定して次の1行を送り、要求1の成功応答から `result.profile_generation` を保持します。
 
 ```jsonl
-{"protocol":"pyemuera.translation.1","id":1,"method":"configure","params":{"profile":{"id":"local-plamo3","transport":"openai_completions","base_url":"http://127.0.0.1:1234/v1","model":"plamo-3-translate-2b","prompt_profile":"plamo3_translate","source_lang":"ja","target_lang":"en","max_tokens":192}}}
+{"protocol":"pyemuera.translation.1","id":1,"method":"configure","params":{"profile":{"id":"local-plamo3","transport":"openai_completions","base_url":"http://127.0.0.1:1234/v1","model":"plamo-3-translate-2b","prompt_profile":"plamo3_translate","source_lang":"ja","target_lang":"en","max_tokens":1024}}}
 ```
+
+PLaMo 3 の同梱プロファイルの出力上限は 1,024 トークンです。GUI で保存済みの既定接続先・既定モデルの PLaMo 3 設定は、上限が旧既定値の 192 の場合、読み込み時に更新します。JSON から手動で読み込むプロファイルの上限は指定どおりです。応答が上限に達した場合は、途中までの訳文を表示せずエラーを報告します。
 
 ゲームから、同じ論理行の得点ラベルと数値が二つの装飾付きノードとして届いたとします。GUIはノードを表示順に並べ、公開APIのIDと改訂番号を渡します。例の `demo` や各番号には、実際にはランタイムから受け取った値を使います。
 
@@ -95,7 +97,11 @@ def overlay_for(event, session, epoch, generation, current_nodes):
         node = current_nodes.get(ref["node_id"])
         if node is None or node["node_revision"] != ref["node_revision"]:
             return None
-    return {(p["node_id"], p["field"]): p["text"] for p in event["overlays"]}
+    refs = {(r["node_id"], r["node_revision"]) for r in event["source_refs"]}
+    parts = event["overlays"]
+    if not parts or any((p["node_id"], p["node_revision"]) not in refs for p in parts):
+        return None
+    return {(p["node_id"], p["field"]): p["text"] for p in parts}
 ```
 
 返されたフィールドを別の訳文欄や表示用のオーバーレイに描きます。装飾、位置、クリック判定、型付きボタン値には元のノードを使います。`field` は `text`、`title`、`label`、`spans.0.text` などの表示ノード内のパスです。このパスは訳文の辞書のキーとして使えます。入力文字列はそのままゲームへ返します。ERB変数、セーブ、HTMLの読み戻し、OUTPUTLOGはランタイムが管理します。
@@ -114,15 +120,28 @@ def overlay_for(event, session, epoch, generation, current_nodes):
 
 `session` と `node_id` は1〜256文字の文字列です。`epoch` と `node_revision` は符号のない10進**文字列**です（32桁以内、`"0"` 以外は先頭ゼロ不可）。`profile_generation` も返された文字列のまま扱います。`observe` 1回につき追加・更新ノードと削除IDは合計4096件までです。保持する表示文書は4096ノード、抽出した本文の合計は1,048,576文字までです。1 jobの上限は原文65,536文字、1024部分です。
 
-次の手動選択では、得点の数値側のノードを指定してラベルを含む文全体を選びます。キャッシュから既に返答した場合は、直後の取消結果が空配列になることがあります。
+### 右クリックと手動要求の応答
+
+翻訳を有効にしてキャンバス上の表示ノードを右クリックすると、参照 GUI はそのノードの `target` を翻訳子プロセスへ送ります。`INPUTMOUSEKEY` 待ちではゲーム側が右ボタンを受け取ります。独自 GUI では同じ要求をメニューやショートカットに割り当てられます。手動要求だけを使う場合は翻訳サービスの `configure` の `params` に `"auto":false` を指定し、表示ノードは引き続き `observe` で渡します。
+
+上例の数値側のノードを選ぶ要求が1行目です。2行目以降は取消、ページ削除の通知、状態照会、終了の各要求です。
 
 ```jsonl
-{"id":3,"method":"submit","params":{"target":{"session":"demo","epoch":"1","node_id":"8.1","node_revision":"2"},"source_text":"得点 12"}}
+{"id":3,"method":"submit","params":{"target":{"session":"demo","epoch":"1","node_id":"8.1","node_revision":"2"}}}
 {"id":4,"method":"cancel","params":{"target":{"session":"demo","epoch":"1","node_id":"8.1","node_revision":"2"}}}
 {"id":5,"method":"observe","params":{"session":"demo","epoch":"1","deleted":["8.0","8.1"],"visible":[],"stable":"page"}}
 {"id":6,"method":"get_status","params":{}}
 {"id":7,"method":"shutdown","params":{}}
 ```
+
+次の1行目は要求 3 が同じ文について処理中の `job-1` を再利用した場合の応答です。`id` で要求を、`job_id` で翻訳イベントを識別します。訳文は前節の `translation.result.overlays` に入ります。文の最初のノードがイベントの `target` になるので、クリックしたノードとは異なる場合があります。完了済みの job を取り消すと `result.cancelled` は空配列です。2行目はページ削除後に同じ対象を `id:"late-click"` で再送した場合の応答です。
+
+```jsonl
+{"protocol":"pyemuera.translation.1","type":"result","id":3,"ok":true,"result":{"job_id":"job-1"}}
+{"protocol":"pyemuera.translation.1","type":"error","id":"late-click","ok":false,"error":{"code":"stale_target"}}
+```
+
+翻訳が有効で、セッション・epoch・プロファイル世代が一致し、全 `source_refs` が現在のノードの版を指す場合だけ描画します。構成ノードの一つが変わったら、その文の表示済みの訳もまとめて取り下げます。
 
 受理したjobは `translation.queued`、開始した場合は `translation.started` を送り、最後に `translation.result`、`error.code` 付きの `translation.failed`、または `reason` 付きの `translation.cancelled` を1回送ります。取消理由は `requested`、`display_changed`、`profile_changed`、`shutdown` です。各イベントには `job_id`、`seq`、`target`、`source_refs`、`profile_generation` が付きます。要求の拒否は `type:"error"`、`ok:false`、`id`、`error.code` で返り、要求を識別できないときは `id:null` です。代表的な要求エラーは `invalid_profile`、`not_configured`、`stale_target`、`stale_revision`、`stale_epoch`、`queue_full` です。
 
@@ -150,7 +169,7 @@ chatとrawでは `temperature` は0〜2、`stop` は空でない文字列を最�
 
 ### LM Studioとlmsによる接続確認
 
-LM Studioで翻訳モデルをロードし、公開されているモデルIDをprofileに設定します。ローカルサーバーを起動して次の要求を送ります。
+LM Studio が公開するモデル ID をプロファイルに指定します。文章を送る前にサーバーとモデル一覧を確認するには、設定済みの翻訳サービスに次の要求を送ります。同梱プロファイルをそのまま使う場合はサーバーを手動で起動してください。
 
 ```jsonl
 {"id":"check","method":"probe","params":{}}
@@ -160,11 +179,19 @@ LM Studioで翻訳モデルをロードし、公開されているモデルIDを
 
 `lms_available` と、取得できた場合の `lms_server_running`・`lms_server_port` は、HTTPの `http_ready`・`model_available` とは別の観測値です。ローカルの `probe` は `ok:true` でも、結果の中に `http_ready:false`、`model_available:null`、`error` コードを返すことがあります。モデル一覧に目的のIDがあれば、短い中立文を一つ `submit` すると推論まで確認できます。`probe_busy` または `provider_busy` は別のprobeまたはHTTP処理が実行枠を使用中であることを示します。
 
+次の応答ではサーバーからモデル一覧を取得できていますが、プロファイルに指定したモデル ID は一覧にありません。
+
+```jsonl
+{"protocol":"pyemuera.translation.1","type":"result","id":"check","ok":true,"result":{"lms_available":true,"lms_server_running":true,"lms_server_port":1234,"http_ready":true,"model_available":false}}
+```
+
+参照 GUI は「接続確認・モデル取得」を押すと `probe` を送ります。パラメーターに `{"include_models":true}` を指定すると、OpenAI互換の一覧取得に成功した場合に `models` も返ります。表示可能なモデルIDを各256文字、一覧のJSON表現を約128 KiBまで返します。モデルIDは直接入力もできます。DeepLは対応する翻訳元・翻訳先言語の一覧を返します。「翻訳を有効にする」を押すとゲームの表示ノードの通知が始まります。`lms_start` の指定場所はプロファイル内です。付属の PLaMo プロファイルでは既定の `false` が使われます。CLI を調べるのは raw completions でホストが `localhost` またはループバック IP リテラルのときです。状態が不明なら開始命令を省きます。CLI が別のポートを報告しても、モデル一覧はプロファイルの URL に問い合わせます。`lms` が見つからない場合は `lms_available:false` となり、CLI のサーバー状態・ポートのフィールドは省略されます。
+
 ### 認証情報と送信される本文
 
 `api_key_env` には `DEEPL_AUTH_KEY` や `OPENAI_API_KEY` のように、子プロセスが継承する**環境変数名**を書きます。アダプターはHTTP要求時にその値を読み、Authorizationヘッダーに入れます。キャッシュ用のprofile識別値には環境変数名も鍵の値も入りません。認証付きの非ループバック接続にはHTTPSが必要です。リダイレクトは拒否し、ループバックへの要求はプロキシを経由しません。
 
-参照GUIでは利用者がサービスを選び、キーを伏せ字の入力欄に入力できます。独自のGUIでも、利用者が選んだ接続先に対応する翻訳子プロセスの環境にだけその値を渡せます。既存値がある場合は保持を既定とし、永続的な変更には利用者の確認を求めてください。
+参照 GUI では既存のキーを利用するか、マスクされた入力欄に一時キーを入力できます。Windows で「設定保存時にキーも保存」を選んで「設定を保存」を押すと `HKEY_CURRENT_USER\Environment` に保存します。同じユーザーで動く他のプログラムも読み取れます。公式設定では `DEEPL_AUTH_KEY` または `OPENAI_API_KEY`、独自接続先では接続先と通信形式から決まる環境変数名を使います。既存値を変更するときは確認を求めます。既存プロファイルで指定した独自の環境変数名も利用できます。単体起動の翻訳サービスは起動時の環境を参照します。GUIは選択したエンジンとプロファイルをPyEmuera独自設定フォルダーの `translation.json` に保存します。書き出したJSONは再度読み込みできます。
 
 選択したproviderには、保護処理後の表示本文と指定した文脈が送られます。`protected_terms` は表示本文内の一致箇所に効きます。別途指定した `context` は、文脈対応のproviderにそのまま渡ります。通信記録や `translation.result` には原文と訳文が含まれます。本文の確認が不要な診断ではjob IDとエラーコードで追跡できます。
 

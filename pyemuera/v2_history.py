@@ -22,8 +22,7 @@ def native_drawable_width(config):
 
 
 class DisplayHistoryConsole(Console):
-    def _font_metrics_style(self, *, current=False):
-        config = self.owner.vm.data.config
+    def _font_metrics_style(self, config, *, current=False):
         family = config.get("フォント名", "ＭＳ ゴシック")
         bits = self.ui.get("style", 0) if current else 0
         return {"family": self.ui.get("font", family) if current else family,
@@ -31,12 +30,11 @@ class DisplayHistoryConsole(Console):
                 "bold": bool(bits & 1), "italic": bool(bits & 2),
                 "underline": bool(bits & 4), "overstrike": bool(bits & 8)}
 
-    def gui_rule_string(self, pattern):
+    def gui_rule_string(self, pattern, config):
         # EmueraConsole.getStBar uses Config.Font and Config.DrawableWidth.
-        config = self.owner.vm.data.config
-        style = self._font_metrics_style()
+        style = self._font_metrics_style(config)
         target = native_drawable_width(config)
-        measure = self.owner.frames.document.text_width
+        measure = self.rule_text_width
         advance = measure(pattern, style)
         if advance == 0:
             raise EraError("区切り線の描画幅が0です", code="E_ARGUMENT")
@@ -65,8 +63,9 @@ class DisplayHistoryConsole(Console):
         if padding <= 0:
             return text
         measure = self.owner.frames.document.text_width
-        target = measure(" " * count, self._font_metrics_style())
-        style = self._font_metrics_style(current=True)
+        config = self.owner.vm.data.config
+        target = measure(" " * count, self._font_metrics_style(config))
+        style = self._font_metrics_style(config, current=True)
         text = " " * padding + text if right else text + " " * padding
         while measure(text, style) > target:
             if right and text.startswith(" "):

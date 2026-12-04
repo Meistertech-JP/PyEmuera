@@ -8,21 +8,26 @@ from test_jsonl_v2_process import CAPS, Peer
 class GraphicsWire(unittest.TestCase):
     def test_rgba_reuse_html_layout_and_frame_ack(self):
         program = """
+REDRAW 0
 A=GCREATE(7,2,1)
 A=GCLEAR(7,0xffff0000)
 A=SPRITECREATE("icon",7,0,0,1,1)
 HTML_PRINT "<img src='icon' height='100'>"
-AWAIT 0
+INPUT
 A=GDISPOSE(7)
 A=GCREATE(7,2,1)
 A=GCLEAR(7,0xff0000ff)
-AWAIT 0
 INPUT
 QUIT"""
         p = Peer(self, program, ack=False)
         self.assertTrue(p.attach()['ok'])
-        first = p.event('frame.present')
-        second = p.event('frame.present')
+        first_input = p.event('input.requested')
+        first = [event for event in p.seen if event.get('event') == 'frame.present'][-1]
+        submitted = p.call('input.submit', {'input_id': first_input['input_id'],
+                                            'value': {'type': 'integer', 'value': '1'}})
+        self.assertTrue(submitted['result']['accepted'])
+        p.event('input.requested')
+        second = [event for event in p.seen if event.get('event') == 'frame.present'][-1]
         first = p.call('display.snapshot', {'snapshot_id':first['snapshot_id']})['result']
         second = p.call('display.snapshot', {'snapshot_id':second['snapshot_id']})['result']
         a = next(v for v in first['scene']['assets'] if v['asset_id']=='g:7')

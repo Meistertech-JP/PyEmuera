@@ -125,12 +125,18 @@ class DisplayDocument:
             if value is not None:
                 node.update(type="button", value=str(value),
                             value_type="integer" if type(value) is int else "string")
+                integer_value = getattr(mark.button, "integer_value", None)
+                if integer_value is not None:
+                    node["integer_value"] = str(integer_value)
         if mark.element is not None:
             from .v2_elements import element_node
 
             node.update(element_node(mark.element, node["style"], self.resolve_element))
         if rule and node["type"] == "text":
             node["role"] = "separator"
+        return node
+
+    def _revision(self, node):
         previous = self._previous_nodes.get(node["node_id"])
         if previous:
             node["node_revision"] = previous["node_revision"]
@@ -313,7 +319,7 @@ class DisplayDocument:
         return rows
 
     def update(self, console, width, height, *, font_size=18, line_height=19,
-               button_wrap=False):
+               button_wrap=False, prepare_view=None):
         if min(width, height, font_size, line_height) < 1:
             raise ValueError("viewport and font dimensions must be positive")
         install_row_ids(console)
@@ -339,6 +345,18 @@ class DisplayDocument:
             for i, row in enumerate(display_rows):
                 row.update(row_id=f"{row_id}:{i}", pending=pending, alignment=alignment)
             rows.extend(display_rows)
+        # EmueraConsole.OnPaint places the last physical line at client height
+        # minus LineHeight, even when the history does not fill the viewport.
+        text_height = len(rows) * line_height
+        top_padding = max(0, height - text_height)
+        if top_padding:
+            for row in rows:
+                row["y"] += top_padding
+                for fragment in row["fragments"]:
+                    fragment["y"] += top_padding
+        if prepare_view is not None:
+            prepare_view(nodes, rows, max(height, text_height))
+        nodes = {key: self._revision(node) for key, node in nodes.items()}
         background = f"#{ui.get('bgcolor', 0):06x}"
         screen = self._screen
         if (not screen or nodes != self._previous_nodes or logical_rows != self._logical_rows
@@ -349,12 +367,13 @@ class DisplayDocument:
             self.layout_revision += 1
         self._logical_rows = logical_rows
         self._previous_nodes = nodes
-        hits = [dict(f, value=n.get("value"), value_type=n.get("value_type"), title=n.get("title"))
+        hits = [dict(f, value=n.get("value"), value_type=n.get("value_type"), title=n.get("title"),
+                     **({"integer_value": n["integer_value"]} if "integer_value" in n else {}))
                 for row in rows for f in row["fragments"] for n in (nodes[f["node_id"]],)
                 if "value" in n or n.get("title")]
         self._screen = {
             "nodes": list(nodes.values()), "rows": rows, "hit_regions": hits,
-            "width": width, "height": height, "content_height": len(rows) * line_height,
+            "width": width, "height": height, "content_height": max(height, text_height),
             "background": background, "document_revision": str(self.document_revision),
             "layout_revision": str(self.layout_revision),
             "history_first": str(history.ids[0] if history.ids else history.next_id),
