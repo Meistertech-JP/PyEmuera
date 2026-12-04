@@ -47,6 +47,8 @@ class DialogTest(unittest.TestCase):
         self.patch(patch.dict(os.environ, env, clear=True))
         self.store = MemoryKeys()
         self.patch(patch.object(credentials, "_WindowsEnvironment", return_value=self.store))
+        if os.name == "posix":
+            self.store = credentials.credential_store()
         self.game = self.folder / "game"
         for name in ("ERB", "CSV", "debug"):
             (self.game/name).mkdir(parents=True)
@@ -244,26 +246,27 @@ class DialogTest(unittest.TestCase):
         self.snap("compatible-en")
         self.assertTrue(self.app.input)
 
-    @unittest.skipUnless(os.name == "nt", "Windows user credential persistence")
+    @unittest.skipUnless(os.name in {"nt", "posix"}, "User credential persistence")
     def test_scoped_credentials_and_overwrite_confirmation(self):
         self.engine("compatible")
         self.d.fields["url"].set(self.url)
         self.select("model", "chat-local")
         name = self.d.key_var
-        self.store.entries[name] = self.require_key = "synthetic-existing"
+        self.require_key = "synthetic-existing"
+        self.store.replace(name, None, self.require_key)
         self.select("auth", self.d.t("keep"))
         self.assertEqual(self.run_action("probe"), self.d.t("connected"))
         self.select("auth", self.d.t("once"))
         self.require_key = "synthetic-temporary"
         self.d.password.insert(0, self.require_key)
         self.assertEqual(self.run_action("probe"), self.d.t("connected"))
-        self.assertTrue(self.store.entries[name] != self.require_key)
+        self.assertEqual(self.store.read(name), "synthetic-existing")
         self.select("auth", self.d.t("store"))
         self.confirm_save(False)
         self.assertFalse(self.d.path.exists())
-        self.assertTrue(self.store.entries[name] != self.require_key)
+        self.assertEqual(self.store.read(name), "synthetic-existing")
         self.confirm_save(True)
-        self.assertTrue(self.store.entries[name] == self.require_key)
+        self.assertEqual(self.store.read(name), self.require_key)
         self.assertFalse(self.require_key.encode() in self.d.path.read_bytes())
         self.d.fields["url"].set(self.url + "/other")
         self.assertTrue(self.d.key_var != name)

@@ -1,6 +1,10 @@
 """Choose the API key for one official provider launch in the reference GUI."""
+from contextlib import contextmanager
 import os
+from pathlib import Path
 import re
+import stat
+from tempfile import NamedTemporaryFile
 from tkinter import StringVar, messagebox, simpledialog, ttk
 
 
@@ -57,7 +61,91 @@ class _WindowsEnvironment:
             winreg.SetValueEx(handle, name, 0, winreg.REG_SZ, new)
 
 
-_CHANGED = "環境変数が変更されました。設定を確認してからもう一度選択してください。"
+class _PosixCredentialFiles:
+    """Store each GUI key in a private file owned by the current user."""
+
+    MAX_BYTES = 64 * 1024
+
+    def __init__(self, directory):
+        self.directory = directory
+
+    @staticmethod
+    def _check_owner(info):
+        if info.st_uid != os.getuid() or info.st_mode & 0o077:
+            raise PermissionError("Translation key storage must be private to the current user")
+
+    def _directory(self, create=False):
+        if create:
+            self.directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+        info = self.directory.lstat()
+        if not stat.S_ISDIR(info.st_mode):
+            raise OSError("Translation key storage is not a directory")
+        self._check_owner(info)
+
+    @contextmanager
+    def _open(self, path, flags):
+        descriptor = os.open(path, flags | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
+        try:
+            info = os.fstat(descriptor)
+            if not stat.S_ISREG(info.st_mode):
+                raise OSError("A translation key entry is not a regular file")
+            self._check_owner(info)
+            yield descriptor
+        finally:
+            os.close(descriptor)
+
+    def read(self, name):
+        if not can_persist(name):
+            return None
+        try:
+            self._directory()
+            with self._open(self.directory / name, os.O_RDONLY) as descriptor:
+                raw = os.read(descriptor, self.MAX_BYTES + 1)
+        except FileNotFoundError:
+            return None
+        if len(raw) > self.MAX_BYTES:
+            raise OSError("Stored translation key is too large")
+        try:
+            return _key(raw.decode("ascii"))
+        except ValueError as exc:
+            raise OSError("Stored translation key has an invalid format") from exc
+
+    def replace(self, name, expected, new):
+        import fcntl
+
+        if not can_persist(name):
+            raise ValueError("この名前ではキーを保存できません。")
+        raw = _key(new).encode("ascii")
+        if len(raw) > self.MAX_BYTES:
+            raise ValueError("APIキーが長すぎます。")
+        self._directory(create=True)
+        with self._open(self.directory / ".lock", os.O_WRONLY | os.O_CREAT) as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            if self.read(name) != expected:
+                raise ValueError(_CHANGED)
+            staged = None
+            try:
+                with NamedTemporaryFile(dir=self.directory, delete=False) as temporary:
+                    staged = Path(temporary.name)
+                    temporary.write(raw)
+                    temporary.flush()
+                    os.fsync(temporary.fileno())
+                staged.replace(self.directory / name)
+            finally:
+                if staged is not None:
+                    staged.unlink(missing_ok=True)
+
+
+def credential_store():
+    if os.name == "nt":
+        return _WindowsEnvironment()
+    if os.name == "posix":
+        from .ui_settings import settings_directory
+        return _PosixCredentialFiles(settings_directory() / "translation-keys")
+    return None
+
+
+_CHANGED = "保存済みのキーまたは環境変数が変更されました。設定を確認してからもう一度選択してください。"
 
 
 class _Keys:
@@ -88,7 +176,7 @@ class _Keys:
         if mode == "once":
             return new
         if mode != "save" or not self.can_save:
-            raise ValueError("ユーザー環境変数に保存できません。")
+            raise ValueError("このAPIキーは保存できません。")
         user, effective = self.current()
         if user == new:
             return new
@@ -117,7 +205,8 @@ class _KeyDialog(simpledialog.Dialog):
         keep = option("keep", "既存のキーを使用する") if self.keys.has_usable_key else None
         option("once", "入力したキーを今回だけ使用する")
         if self.keys.can_save:
-            option("save", "入力したキーをWindowsのユーザー環境変数に保存して使用する")
+            where = "Windowsのユーザー環境変数" if os.name == "nt" else "PyEmueraのユーザー専用ファイル"
+            option("save", f"入力したキーを{where}に保存して使用する")
         self.entry = ttk.Entry(frame, show="*", width=42)
         self.entry.pack(fill="x", pady=4)
         self.enable_entry()
@@ -128,7 +217,7 @@ class _KeyDialog(simpledialog.Dialog):
 
     def confirm(self):
         return messagebox.askyesno("APIキーの上書き",
-                                   f"環境変数 {self.keys.name} の現在の値を上書きしますか？",
+                                   f"{self.keys.name} として使用するキーを置き換えますか？",
                                    default=messagebox.NO, parent=self)
 
     def validate(self):
@@ -145,6 +234,5 @@ class _KeyDialog(simpledialog.Dialog):
 
 def choose_key(parent, provider_label, env_name) -> str | None:
     """Return the selected key for the caller's child process, or None on cancel."""
-    store = _WindowsEnvironment() if os.name == "nt" else None
-    keys = _Keys(env_name, os.environ.get, store)
+    keys = _Keys(env_name, os.environ.get, credential_store())
     return _KeyDialog(parent, provider_label, keys).result

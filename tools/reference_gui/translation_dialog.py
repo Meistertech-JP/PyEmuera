@@ -192,7 +192,7 @@ class TranslationDialog(tk.Toplevel):
             self.key_var = None
         required = bool(official or profile["transport"] == "deepl")
         modes = ([] if required else ["none"]) + ["keep", "once"]
-        if os.name == "nt" and self.key_var and credentials.can_persist(self.key_var):
+        if self.key_var and credentials.can_persist(self.key_var) and credentials.credential_store() is not None:
             modes.append("store")
         self.modes = modes
         self.rows["auth"][1].configure(values=[self.t(k) for k in modes])
@@ -240,10 +240,10 @@ class TranslationDialog(tk.Toplevel):
         mode = self.mode()
         if mode == "none":
             return None
-        store = credentials._WindowsEnvironment() if os.name == "nt" else None
-        keys = credentials._Keys(key_name(profile), os.environ.get, store)
+        keys = credentials._Keys(key_name(profile), os.environ.get, credentials.credential_store())
         if mode == "store" and save and keys.current()[1] is None:
-            if not messagebox.askyesno(self.t("auth"), self.t("first_store"), parent=self, default=messagebox.NO):
+            message = "first_store_windows" if os.name == "nt" else "first_store_file"
+            if not messagebox.askyesno(self.t("auth"), self.t(message), parent=self, default=messagebox.NO):
                 return None
         if mode == "store":
             mode = "save" if save else "once"

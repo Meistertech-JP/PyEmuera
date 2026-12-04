@@ -24,7 +24,7 @@ Terminal play requires no Tk installation. Both terminal play and the GUI work o
 python -m tools.reference_gui "variant-folder" --engine PyEmuera.pyz
 ```
 
-On first launch, choose **PyEmuera → 表示言語 → English**. Then choose **Translation → Translation settings…** to set up DeepL Free or Pro, OpenAI, LM Studio (including PLaMo Translate), or your own OpenAI-compatible endpoint. Enabling translation sends eligible screen text to the selected service. Translations appear in a separate pane and the game receives the original input and button values. Use an existing API key or enter one for this session. On Windows, confirming a replacement lets you save a key in the user environment. [Translation setup and first connection to PLaMo](docs/gui-jsonl.md)
+On first launch, choose **PyEmuera → 表示言語 → English**. Then choose **Translation → Translation settings…** to set up DeepL Free or Pro, OpenAI, LM Studio (including PLaMo Translate), or your own OpenAI-compatible endpoint. Enabling translation sends eligible screen text to the selected service. Translations appear in a separate pane and the game receives the original input and button values. Use an existing API key or enter one for this session. On Windows and Linux, you can also save a key. The GUI asks before replacing an existing value. [Translation setup and first connection to PLaMo](docs/gui-jsonl.md)
 
 External tools use `--jsonl-api` for the v1 state, choices and input API, or `--jsonl-api --jsonl-version 2` for graphical frames and input. Both communicate over local standard input and output. Start the translation service independently with `--translation-jsonl`.
 

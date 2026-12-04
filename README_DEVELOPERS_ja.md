@@ -48,7 +48,7 @@
 
 GUI から設定を保存すると、ランタイムがバリアント内の `emuera.config` または `debug/debug.config` を更新します。ウォッチ一覧やデバッグコンソールを保存すると `debug/watchlist.csv` や `debug/console.log` が書き込まれます。参照 GUI は変更したマクロを `macro.txt` に保存します。書き込みを試すときは、バリアントの作業用コピーを使用してください。
 
-通常のローカルプレイはオフラインで動作します。翻訳を有効にすると独立サービスが選択された表示文をプロファイルの接続先へ送信します。DeepL・OpenAI の公式接続先用のキーは GUI で既存値を使うか、今回だけ入力できます。Windows では明示的に選んだ場合に `DEEPL_AUTH_KEY` または `OPENAI_API_KEY` をユーザー環境変数へ保存し、既存の別の値を置き換える際には確認します。[GUI の使い方](docs/gui-jsonl_ja.md)・[翻訳サービス仕様](docs/translation-jsonl_ja.md)
+通常のローカルプレイはオフラインで動作します。翻訳を有効にすると独立サービスが選択された表示文をプロファイルの接続先へ送信します。DeepL・OpenAI の公式接続先用のキーは GUI で既存値を使うか、今回だけ入力できます。明示的に保存したキーは、Windows ではユーザー環境変数、Linux では PyEmuera 設定フォルダー内の `translation-keys/` に保存します。既存値を置き換える前に確認します。[GUI の使い方](docs/gui-jsonl_ja.md)・[翻訳サービス仕様](docs/translation-jsonl_ja.md)
 
 ## ソースから直接実行する
 

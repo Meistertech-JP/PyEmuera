@@ -24,7 +24,7 @@ python PyEmuera.pyz "variant-folder"
 python -m tools.reference_gui "variant-folder" --engine PyEmuera.pyz
 ```
 
-**翻訳 → 翻訳設定…** で DeepL Free／Pro、OpenAI、LM Studio（PLaMo Translate など）、その他のOpenAI互換サービスを設定できます。翻訳を有効にすると対象の画面テキストが選んだ接続先に送られ、訳文は別欄に表示されます。ゲームは元の入力とボタン値で進みます。APIキーは既存のものを使うか、今回だけ入力できます。Windowsで保存する場合は上書き前に確認されます。[翻訳の設定とPLaMoの初回接続](docs/gui-jsonl_ja.md)
+**翻訳 → 翻訳設定…** で DeepL Free／Pro、OpenAI、LM Studio（PLaMo Translate など）、その他のOpenAI互換サービスを設定できます。翻訳を有効にすると対象の画面テキストが選んだ接続先に送られ、訳文は別欄に表示されます。ゲームは元の入力とボタン値で進みます。APIキーは既存のものを使うか、今回だけ入力できます。WindowsとLinuxではキーを保存でき、既存値を置き換える前に確認されます。[翻訳の設定とPLaMoの初回接続](docs/gui-jsonl_ja.md)
 
 外部ツールからは、`--jsonl-api` で状態・選択肢・入力を扱う v1 に、`--jsonl-api --jsonl-version 2` で画面と入力を扱う v2 に接続します。どちらもローカルの標準入出力を使います。翻訳サービスだけを起動する入口は `--translation-jsonl` です。
 

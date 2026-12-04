@@ -1,5 +1,9 @@
-"""Headless credential selection tests with synthetic values and an in-memory store."""
+"""Headless credential selection and storage tests with synthetic values."""
+import os
+from pathlib import Path
+import stat
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 from types import SimpleNamespace
 from unittest.mock import MagicMock, Mock, patch
@@ -209,7 +213,7 @@ class KeyChoiceTest(unittest.TestCase):
 
     def test_public_cancel_is_read_only_and_process_only_mode_is_available(self):
         env = {NAME: "example-process"}
-        for platform in ("nt", "posix"):
+        for platform in ("nt", "other"):
             with self.subTest(platform=platform):
                 with patch.object(ui, "os", SimpleNamespace(name=platform, environ=env)), \
                      patch.object(ui, "_WindowsEnvironment", return_value=self.store) as windows, \
@@ -251,6 +255,43 @@ class KeyChoiceTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             keys.select("save", "example-new", self.confirm)
         self.store.replace.assert_not_called()
+
+
+@unittest.skipUnless(os.name == "posix", "POSIX user credential storage")
+class PosixKeyStoreTest(unittest.TestCase):
+    def setUp(self):
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.path = Path(directory.name) / "translation-keys"
+        self.store = ui._PosixCredentialFiles(self.path)
+
+    def test_store_permissions_and_stale_confirmation(self):
+        self.assertIsNone(self.store.read(NAME))
+        self.assertFalse(self.path.exists())
+        self.store.replace(NAME, None, "example-first")
+        self.assertEqual(stat.S_IMODE(self.path.stat().st_mode), 0o700)
+        self.assertEqual(stat.S_IMODE((self.path / NAME).stat().st_mode), 0o600)
+        second_store = ui._PosixCredentialFiles(self.path)
+        second_store.replace(NAME, "example-first", "example-second")
+        with self.assertRaises(ValueError):
+            self.store.replace(NAME, "example-first", "example-stale")
+        self.assertEqual(self.store.read(NAME), "example-second")
+
+    def test_rejects_readable_file_and_symlink(self):
+        self.store.replace(NAME, None, "example-key")
+        key_path = self.path / NAME
+        key_path.chmod(0o644)
+        with self.assertRaises(PermissionError):
+            self.store.read(NAME)
+        key_path.chmod(0o600)
+        second_path = self.path / "other"
+        key_path.replace(second_path)
+        key_path.symlink_to(second_path)
+        with self.assertRaises(OSError):
+            self.store.read(NAME)
+        with self.assertRaises(OSError):
+            self.store.replace(NAME, None, "example-other")
+        self.assertEqual(second_path.read_text(), "example-key")
 
 
 if __name__ == "__main__":

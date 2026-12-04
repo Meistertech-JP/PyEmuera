@@ -14,8 +14,8 @@ PyEmuera 3.2.0
     保存先は HOW_TO_USE_ja.txt の7章にあります。
   ・翻訳設定で DeepL Free／Pro、OpenAI、LM Studio（PLaMo Translate など）、
     その他の OpenAI 互換 API を選択できます。
-  ・キーは今回だけ使用するか、Windows のユーザー環境変数に
-    保存するかを選べます。GUI の起動方法は docs/gui-jsonl_ja.md、
+  ・キーは今回だけ使うか、Windows と Linux で保存するかを選べます。
+    GUI の起動方法は docs/gui-jsonl_ja.md、
     翻訳先とキーの扱いは HOW_TO_USE_ja.txt の12章にあります。
 
 

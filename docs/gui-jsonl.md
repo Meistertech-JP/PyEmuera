@@ -31,7 +31,7 @@ On first launch, choose **PyEmuera → 表示言語 → English**. Open **Transl
 
 ### Credentials and preferences
 
-Under **API key**, select **Use existing key** or **Use temporarily**. The second option opens the masked field for a session key. To save a key on Windows, select **Store key when saving settings** and then **Save settings**. This stores the key in the current user's environment. The GUI asks before replacing an existing value. Other processes running as that Windows user can read it. Saved settings and exported profiles omit the secret value.
+Under **API key**, select **Use existing key** or **Use temporarily**. The second option opens the masked field for a session key. To save a key, select **Store key when saving settings** and then **Save settings**. Windows stores the key in the current user's environment. Linux stores it as plain text in the `translation-keys/` subdirectory of the PyEmuera settings directory, with access restricted to the owner. Other programs running as the same user can read saved keys. The GUI asks before replacing an existing value. Saved settings and exported profiles omit the secret value.
 
 The display language applies to menus and controls. The variant controls its own language. The translation dialog sets the languages used by the translation service. On Windows the GUI saves its language in `%APPDATA%/PyEmuera/gui.json` and the translation setup in `translation.json` alongside it. Other systems use `$XDG_CONFIG_HOME/PyEmuera`, defaulting to `~/.config/PyEmuera`. Set `PYEMUERA_CONFIG_HOME` to override that directory. The variant keeps its Emuera-compatible settings in `emuera.config`, macros in `macro.txt`, and debug settings under `debug/`.
 
