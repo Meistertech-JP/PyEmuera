@@ -61,12 +61,18 @@ def _codes(entries):
 _RUN_CODES = (_codes(_WHITE), _codes(_BLACK))
 _PASS = "pass"
 _HORIZONTAL = "horizontal"
+_EXTENSION = "extension"
 _MODES = _codes((
     (0b1, 1, 0), (0b011, 3, 1), (0b010, 3, -1),
     (0b000011, 6, 2), (0b000010, 6, -2), (0b0000011, 7, 3), (0b0000010, 7, -3),
     (0b0001, 4, _PASS), (0b001, 3, _HORIZONTAL),
+    (0b0000001, 7, _EXTENSION),
 ))
 _REVERSE_BITS = bytes(int(f"{value:08b}"[::-1], 2) for value in range(256))
+
+
+class _DamagedRow(ValueError):
+    """The segment stopped before a complete ordinary T.6 row was decoded."""
 
 
 class _Bits:
@@ -78,7 +84,7 @@ class _Bits:
     def read_bit(self):
         position = self.index
         if position == self.limit:
-            raise ValueError("Truncated CCITT Group 4 data")
+            raise _DamagedRow("Truncated CCITT Group 4 data")
         self.index = position + 1
         return (self.data[position // 8] >> (7 - position % 8)) & 1
 
@@ -89,7 +95,7 @@ class _Bits:
             value = table.get(code)
             if value is not None:
                 return value
-        raise ValueError("Invalid or unsupported CCITT Group 4 code")
+        raise _DamagedRow("Invalid CCITT Group 4 code")
 
 
 def _run(bits, black, remaining):
@@ -98,7 +104,7 @@ def _run(bits, black, remaining):
         run = bits.read_code(_RUN_CODES[black], 13)
         total += run
         if total > remaining:
-            raise ValueError("CCITT Group 4 run exceeds its row")
+            raise _DamagedRow("CCITT Group 4 run exceeds its row")
         if run < 64:
             return total
 
@@ -112,11 +118,13 @@ def _row_changes(bits, width, reference):
     while a0 < width:
         start = max(a0, 0)
         mode = bits.read_code(_MODES, 7)
+        if mode == _EXTENSION:
+            raise ValueError("Unsupported CCITT Group 4 extension mode")
         if mode == _HORIZONTAL:
             a1 = start + _run(bits, black, width - start)
             a2 = a1 + _run(bits, not black, width - a1)
             if (a1 == a0 or a1 == a2) and a1 != width:
-                raise ValueError("Invalid CCITT Group 4 zero-length run")
+                raise _DamagedRow("Invalid CCITT Group 4 zero-length run")
             if a2 < width:
                 changes.extend((a1, a2))
             elif a1 < width:
@@ -133,12 +141,12 @@ def _row_changes(bits, width, reference):
         if mode == _PASS:
             b2 = reference[index + 1] if index + 1 < len(reference) else width
             if b2 == width:
-                raise ValueError("CCITT Group 4 pass reaches the row edge")
+                raise _DamagedRow("CCITT Group 4 pass reaches the row edge")
             a0 = b2
         else:
-            a1 = b1 + mode
-            if not (a0 < a1 <= width and a1 >= 0):
-                raise ValueError("CCITT Group 4 vertical change is outside its run")
+            a1 = min(b1 + mode, width)
+            if a1 <= a0 or a1 < 0:
+                raise _DamagedRow("CCITT Group 4 vertical change is outside its run")
             if a1 < width:
                 changes.append(a1)
             black = not black
@@ -174,8 +182,14 @@ def decode_group4(data, width, height, *, fill_order=1):
     bits = _Bits(data)
     reference = []
     output = bytearray()
-    for _ in range(height):
-        reference = _row_changes(bits, width, reference)
+    for row in range(height):
+        try:
+            reference = _row_changes(bits, width, reference)
+        except _DamagedRow:
+            # Emuera retains completed rows and leaves the rest of this segment
+            # at TIFF sample 1. The next strip or tile starts independently.
+            output.extend(b"\xff" * (((width + 7) // 8) * (height - row)))
+            break
         output.extend(_pack_row(reference, width))
     # Emuera reads the declared rows even when the end marker is missing, truncated,
     # or followed by nonzero bits. The reader still bounds every row to this segment.

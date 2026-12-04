@@ -218,15 +218,13 @@ class PortableTiffIcoTests(unittest.TestCase):
         self.assertEqual(decode_tiff(data)[2][::4], expected)
 
     def test_group4_rejects_damaged_data_and_unsupported_options(self):
-        for label, codes in (
-            ("premature marker", _EOFB),
-            ("right edge overrun", "011 " + _EOFB),
-            ("makeup exceeds width", "001 11011 " + _EOFB),
-            ("zero-length horizontal pair", "001 00110101 0000110111 " + _EOFB),
-        ):
-            with self.subTest(label=label), self.assertRaises(ValueError):
-                decode_tiff(_tiff(13, 1, 1, b"", depth=1, compression=4, photometric=0,
-                                  stored=(_fax_bytes(codes),)))
+        image = _tiff(13, 1, 1, b"", depth=1, compression=4, photometric=0,
+                      stored=(_fax_bytes("1 " + _EOFB),))
+        with self.assertRaises(ValueError):
+            decode_tiff(image[:-1])
+        with self.assertRaisesRegex(ValueError, "extension mode"):
+            decode_tiff(_tiff(13, 1, 1, b"", depth=1, compression=4, photometric=0,
+                              stored=(_fax_bytes("0000001 000"),)))
         for options in ({"fill_order": 3}, {"t6_options": 2}, {"t6_options": 4}, {"predictor": 2}):
             with self.subTest(options=options), self.assertRaises(ValueError):
                 decode_tiff(_tiff(13, 1, 1, b"", depth=1, compression=4, photometric=0,
@@ -238,6 +236,24 @@ class PortableTiffIcoTests(unittest.TestCase):
                 image = _tiff(13, 1, 1, b"", depth=1, compression=4, photometric=0,
                               stored=(_fax_bytes("1 " + tail),))
                 self.assertEqual(decode_tiff(image), (13, 1, b"\xff" * (13 * 4)))
+
+    def test_group4_preserves_completed_rows_and_recovers_at_the_next_strip(self):
+        completed = "001 00110101 011 001 1011 11 1 "
+        bad_rows = ("", "001 11011 ", "001 00110101 0000110111 ", "001 00110101 011 ")
+        for photometric in (0, 1):
+            for bad in bad_rows:
+                with self.subTest(photometric=photometric, bad=bad):
+                    stored = (_fax_bytes(completed + bad + _EOFB), _fax_bytes("1 " + _EOFB))
+                    image = _tiff(13, 4, 1, b"", depth=1, compression=4, photometric=photometric,
+                                  rows_per_strip=3, stored=stored)
+                    values = decode_tiff(image)[2][::4]
+                    bits = "1111000011000" + "1" * 26 + "0" * 13
+                    self.assertEqual(values, bytes(255 * (int(bit) == photometric) for bit in bits))
+        for code, bits in (("011", "0" * 13), ("001 00110101 011 011", "1111" + "0" * 9)):
+            with self.subTest(code=code):
+                image = _tiff(13, 1, 1, b"", depth=1, compression=4, photometric=0,
+                              stored=(_fax_bytes(code + " " + _EOFB),))
+                self.assertEqual(decode_tiff(image)[2][::4], bytes(255 * (bit == "0") for bit in bits))
 
     def test_tiff_deflate_rejects_decoded_strip_length_mismatch(self):
         image = bytearray(_tiff(2, 1, 1, bytes((10, 30)), photometric=1, compression=8))
