@@ -44,6 +44,19 @@ def wmf_box(kind, left, top, right, bottom):
     return wmf_record(kind, '4h', bottom, right, top, left)
 
 
+def emf_polygon(points, *, short=False):
+    xs, ys = zip(*points)
+    coordinates = [value for point in points for value in point]
+    kind, point_layout = (86, '2h') if short else (3, '2i')
+    return emf_record(kind, '4iI' + point_layout * len(points),
+                      min(xs), min(ys), max(xs), max(ys), len(points), *coordinates)
+
+
+def wmf_polygon(points):
+    coordinates = [value for point in points for value in point]
+    return wmf_record(0x0324, 'h' + '2h' * len(points), len(points), *coordinates)
+
+
 HOLDOUTS = {
     'emf-overlap-clip': emf([
         emf_record(39, 'IIII', 1, 0, 0x00A040, 0),
@@ -95,6 +108,60 @@ GDI_PLUS_CANVASES = {
 }
 
 
+def vector_canvases():
+    """Straight RGBA hashes from full Native Emuera GGETCOLOR readbacks."""
+    triangle = [(1, 1), (9, 4), (4, 8)]
+    concave = [(1, 1), (9, 1), (9, 8), (6, 8), (6, 4), (4, 5), (4, 8), (1, 8)]
+    for kind in ('emf', 'wmf'):
+        if kind == 'emf':
+            move = lambda x, y: emf_record(27, '2i', x, y)
+            line = lambda x, y: emf_record(54, '2i', x, y)
+            pen = [emf_record(38, 'IIiiI', 1, 0, 1, 0, 0xFF7000), emf_record(37, 'I', 1)]
+            null_pen = [emf_record(38, 'IIiiI', 1, 5, 1, 0, 0), emf_record(37, 'I', 1)]
+            zero_pen = [emf_record(38, 'IIiiI', 2, 0, 0, 0, 0xFF7000), emf_record(37, 'I', 2)]
+            brush = [emf_record(39, 'IIII', 2, 0, 0x42AC18, 0), emf_record(37, 'I', 2)]
+            clip = emf_record(30, '4i', 2, 1, 8, 8)
+            polygon = emf_polygon
+            image = lambda records: emf(records, frame=(100, 90), bounds=(0, 0, 10, 9))
+        else:
+            move = lambda x, y: wmf_record(0x0214, '2h', y, x)
+            line = lambda x, y: wmf_record(0x0213, '2h', y, x)
+            pen = [wmf_record(0x02FA, 'HhhI', 0, 1, 0, 0xFF7000), wmf_record(0x012D, 'H', 0)]
+            null_pen = [wmf_record(0x02FA, 'HhhI', 5, 1, 0, 0), wmf_record(0x012D, 'H', 0)]
+            zero_pen = [wmf_record(0x02FA, 'HhhI', 0, 0, 0, 0xFF7000), wmf_record(0x012D, 'H', 1)]
+            brush = [wmf_record(0x02FC, 'HIH', 0, 0x42AC18, 0), wmf_record(0x012D, 'H', 1)]
+            clip = wmf_box(0x0416, 2, 1, 8, 8)
+            polygon = wmf_polygon
+            image = lambda records: wmf(records, bounds=(0, 0, 11, 10))
+        cases = {
+            'default-position': ([line(8, 0), line(8, 3), line(8, 3), line(4, 3)],
+                                 'e5bab0bdfd018e65265f4bddea85aacc0a22043464b5c4b0ae96692ab1856faf'),
+            'null-position': ([*null_pen, move(1, 1), line(6, 5), *zero_pen, line(6, 9)],
+                              '76c45d8dd71a9319d995cb66ab1a93a981e2f360db07b3d05f1abd48fcb443ec'),
+            'shallow-ties': ([*pen, move(1, 1), line(5, 3), move(9, 1), line(5, 3),
+                              move(1, 8), line(5, 6), move(9, 8), line(5, 6)],
+                             'aabd93b63400cef44623440f380313a9b40136d53b9dd44609ccdb9ced407364'),
+            'steep-ties': ([*pen, move(1, 1), line(3, 5), move(9, 1), line(7, 5),
+                            move(1, 8), line(3, 4), move(9, 8), line(7, 4)],
+                           '759e1583e9a5137a0e8be1ee2c3d02bca6fc057c73890eef1b7c95eebf69ff49'),
+            'concave-fill': ([*null_pen, *brush, polygon(concave)],
+                             'e42ff5a3caa3921e933105c44e65507b28a54d154c3ffe4eae432bdf4b5c40c2'),
+            'clipped-polygon-position': ([*pen, *brush, clip, move(1, 0), polygon(concave), line(8, 8)],
+                                         '24574e8a9a5ccb372d91dbbf02aa09e5956adedae771b05d604f2a6a637f550f'),
+            'explicitly-closed': ([*pen, *brush, polygon([*triangle, triangle[0]])],
+                                  '31dfc9e864b061f45dd4216489202deb5b585fbc817f9d2da2bd7b6c33c838b7'),
+            'crossed-polygon': ([*pen, *brush, polygon([(2, 1), (8, 8), (2, 8), (9, 1)])],
+                                '6e16a8addce080f98f53c99ff1ad255005f448a936eed34e15de039b61734085'),
+            'collinear-polygon': ([*pen, *brush, polygon([(1, 1), (4, 1), (9, 1)])],
+                                  '11b4ffd477db0fd5a3692310c55146781a2a3a9e00248e85f8366e1db72132a5'),
+        }
+        if kind == 'emf':
+            cases['polygon16'] = ([*pen, *brush, emf_polygon(triangle[::-1], short=True)],
+                                  '31dfc9e864b061f45dd4216489202deb5b585fbc817f9d2da2bd7b6c33c838b7')
+        for name, (records, digest) in cases.items():
+            yield f'{kind}-{name}', image(records), digest
+
+
 class MetafileTests(unittest.TestCase):
     def test_held_out_canvases(self):
         for name, raw in HOLDOUTS.items():
@@ -103,6 +170,62 @@ class MetafileTests(unittest.TestCase):
                 self.assertEqual(bitmap.source_format, name[:3])
                 self.assertEqual((bitmap.width, bitmap.height, sha256(bitmap.bytes_rgba()).hexdigest()),
                                  GDI_PLUS_CANVASES[name])
+
+    def test_vector_canvases_from_native_readback(self):
+        for name, raw, digest in vector_canvases():
+            with self.subTest(name=name):
+                path = Mock()
+                path.read_bytes.return_value = raw
+                with patch.object(os, 'name', 'posix'):
+                    bitmap = read_bitmap(path, extended=True)
+                self.assertEqual(bitmap.source_format, name[:3])
+                self.assertEqual((bitmap.width, bitmap.height), (11, 10))
+                self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), digest)
+
+    def test_wmf_vectors_with_unit_anisotropic_mapping(self):
+        raw = wmf([
+            wmf_record(0x0103, 'h', 8), wmf_record(0x020B, '2h', -2, 3), wmf_record(0x020C, '2h', 10, 11),
+            wmf_record(0x0213, '2h', 1, 12),
+            wmf_record(0x02FA, 'HhhI', 0, 1, 0, 0xFF7000), wmf_record(0x012D, 'H', 0),
+            wmf_record(0x02FC, 'HIH', 0, 0x42AC18, 0), wmf_record(0x012D, 'H', 1),
+            wmf_polygon([(4, -1), (12, 2), (7, 6)]),
+        ], bounds=(3, -2, 14, 8))
+        self.assertEqual(sha256(decode_metafile(raw).bytes_rgba()).hexdigest(),
+                         'ab8342c24327d4b59554c66553967070125f33448acf58e3cf3dd6fcdf14c182')
+
+    def test_unsupported_vector_scope(self):
+        cases = [
+            (wmf([wmf_polygon([(1, 1), (4, 1)])]), 'point count'),
+            (emf([emf_polygon([(i, i) for i in range(16385)], short=True)]), 'point count'),
+            (emf([emf_record(54, '2i', 32769, 0)]), 'coordinate range'),
+            (emf([emf_record(54, '2i', 4, 5)], frame=(98, 80)), 'Fractional EMF frame'),
+            (wmf([wmf_record(0x0103, 'h', 8), wmf_record(0x020C, '2h', 16, 20),
+                  wmf_record(0x0213, '2h', 2, 2)]), 'unit window scale'),
+        ]
+        for raw, message in cases:
+            with self.subTest(message=message), self.assertRaisesRegex(Unsupported, message):
+                decode_metafile(raw)
+
+    def test_malformed_vector_records(self):
+        cases = [
+            emf([emf_record(27, 'i', 1)]),
+            emf([emf_record(3, '4i', 0, 0, 5, 5)]),
+            emf([emf_record(86, '4iI4h', 0, 0, 5, 5, 3, 1, 2, 3, 4)]),
+            wmf([wmf_record(0x0324, 'h', -1)]),
+            wmf([wmf_record(0x0324, 'h6h', 2, 1, 2, 3, 4, 5, 6)]),
+        ]
+        for raw in cases:
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                decode_metafile(raw)
+
+    def test_vector_work_budget(self):
+        line = emf_record(54, '2i', 5, 0)
+        polygon = emf_polygon([(0, 0), (9, 1), (1, 7)])
+        with patch('pyemuera.image_metafile._MAX_VECTOR_WORK', 10):
+            with self.assertRaisesRegex(ValueError, 'vector work budget'):
+                decode_metafile(emf([line, emf_record(27, '2i', 0, 0), line, line, emf_record(54, '2i', 0, 0)]))
+            with self.assertRaisesRegex(ValueError, 'vector work budget'):
+                decode_metafile(emf([polygon]))
 
     def test_extended_resource_import_uses_portable_dispatch(self):
         path = Mock()

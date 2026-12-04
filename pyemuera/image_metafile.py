@@ -1,13 +1,15 @@
 """Bounded, standard-library playback into the straight ARGB import canvas.
 
-The allowlists cover axis-aligned rectangles, rectangular intersection clips,
-solid and null pens/brushes, and their object table operations. WMF playback
+The allowlists cover axis-aligned rectangles, lines with cosmetic or null pens,
+polygons with the default fill mode, rectangular intersection clips,
+and object table operations for solid and null pens and brushes. WMF playback
 uses 96-unit placeable headers and text or bounded anisotropic mapping. EMF
-playback uses a zero-origin frame with a device-pixel grid. Fractional EMF
-playback is limited to the default-pen rectangle case described below.
+playback uses a zero-origin frame with a device-pixel grid. Lines and polygons
+require unit scale. Fractional EMF playback is limited to the default-pen
+rectangle case described below.
 
-Remaining families require separate playback rules: lines, polylines, curves,
-polygons, paths, text and fonts, regions and other clipping operations, bitmaps
+Remaining families require separate playback rules: polylines, curves, compound
+polygons, paths, text and fonts, other clipping, bitmaps
 and raster ops, palettes and color profiles, saved DC state, other mapping
 modes and world transforms, patterned brushes and noncosmetic pens, EMF+
 and other comments, driver escapes, OpenGL and unknown records. An allowlist
@@ -31,6 +33,8 @@ _MAX_OBJECTS = 1024
 _MAX_DIMENSION = 8192
 _MAX_PIXELS = 4 * 1024 * 1024
 _MAX_PAINT = 16 * 1024 * 1024
+_MAX_VECTOR_WORK = 4 * 1024 * 1024
+_MAX_POLYGON_POINTS = 16384
 
 _WHITE = b'\xff\xff\xff\xff'
 _BLACK = b'\x00\x00\x00\xff'
@@ -44,13 +48,17 @@ _EMF_STOCK = {
 }
 
 _EMF_RECORDS = {
+    3: ('polygon', None),
     14: ('eof', 'III'),
+    27: ('move_to', '2i'),
     30: ('clip', '4i'),
     37: ('select', 'I'),
     38: ('create_pen', 'IIiiI'),
     39: ('create_brush', 'IIII'),
     40: ('delete', 'I'),
     43: ('rectangle', '4i'),
+    54: ('line_to', '2i'),
+    86: ('polygon', None),
 }
 _WMF_RECORDS = {
     0: ('eof', ''),
@@ -59,13 +67,17 @@ _WMF_RECORDS = {
     0x01F0: ('delete', 'H'),
     0x020B: ('window_org', 'hh'),
     0x020C: ('window_ext', 'hh'),
+    0x0213: ('line_to', '2h'),
+    0x0214: ('move_to', '2h'),
     0x02FA: ('create_pen', 'HhhI'),
     0x02FC: ('create_brush', 'HIH'),
+    0x0324: ('polygon', None),
     0x0416: ('clip', '4h'),
     0x041B: ('rectangle', '4h'),
     0x0626: ('escape', None),
 }
 _WMF_MAPPING_ORDER = {'map_mode': 1, 'window_org': 2, 'window_ext': 3}
+_VECTOR_OPS = ('move_to', 'line_to', 'polygon')
 
 
 def metafile_format(raw):
@@ -118,7 +130,9 @@ def _records(raw, offset, *, emf):
             raise ValueError(f'Trailing data after {fmt} EOF')
         payload = memoryview(raw)[offset + header_size:end]
         values = payload
-        if layout is not None:
+        if operation == 'polygon':
+            values = _polygon_points(payload, emf=emf, wide=emf and kind == 3)
+        elif layout is not None:
             layout = '<' + layout
             if len(payload) != calcsize(layout):
                 raise ValueError(f'Invalid {fmt} {operation} record length')
@@ -128,6 +142,22 @@ def _records(raw, offset, *, emf):
             return
         offset = end
     raise ValueError(f'{fmt} exceeds the record budget')
+
+
+def _polygon_points(payload, *, emf, wide):
+    # MS-EMF precedes the count with a bounds rectangle. MS-WMF starts with a
+    # signed count. Both formats store polygon vertices in x, y order.
+    offset, count_layout = (16, '<I') if emf else (0, '<h')
+    points_offset = offset + calcsize(count_layout)
+    if len(payload) < points_offset:
+        raise ValueError('Truncated metafile polygon count')
+    count, = unpack_from(count_layout, payload, offset)
+    point_layout = '<2i' if wide else '<2h'
+    if count < 2 or len(payload) != points_offset + count * calcsize(point_layout):
+        raise ValueError('Invalid metafile polygon point count or record length')
+    if not 3 <= count <= _MAX_POLYGON_POINTS:
+        raise Unsupported('Metafile polygon is outside the supported point count')
+    return list(iter_unpack(point_layout, payload[points_offset:]))
 
 
 def _round_coordinate(numerator, denominator):
@@ -168,6 +198,8 @@ class _Canvas:
         self.clip = (0, 0, width, height)
         self.pixels = bytearray(width * height * 4) if paint else None
         self.remaining_paint = _MAX_PAINT
+        self.remaining_vector_work = _MAX_VECTOR_WORK
+        self.position = (0, 0)
         self.emf = emf
         self.objects = [None] * handles
         self.selection = {'pen': None, 'brush': None}
@@ -240,6 +272,83 @@ class _Canvas:
         self.fill(pen, left, bottom - 1, right, bottom)
         self.fill(pen, left, top + 1, left + 1, bottom - 1)
         self.fill(pen, right - 1, top + 1, right, bottom - 1)
+
+    def charge_vector_work(self, units):
+        self.remaining_vector_work -= units
+        if self.remaining_vector_work < 0:
+            raise ValueError('Metafile exceeds the vector work budget')
+
+    def vector(self, op, points, *, origin=(0, 0)):
+        ox, oy = origin
+        if op == 'polygon':
+            if any(max(map(abs, point)) > 32768 for point in points):
+                raise Unsupported('Metafile vector exceeds the coordinate range')
+            self.polygon([(x - ox, y - oy) for x, y in points])
+            return
+        x, y = points
+        if max(abs(x), abs(y)) > 32768:
+            raise Unsupported('Metafile vector exceeds the coordinate range')
+        old_x, old_y = self.position
+        self.position = (x, y)
+        if op == 'line_to':
+            self.stroke((old_x - ox, old_y - oy), (x - ox, y - oy))
+
+    def stroke(self, start, end):
+        pen = self.colors['pen']
+        if pen is None or start == end:
+            return
+        x0, y0 = start
+        x1, y1 = end
+        dx, dy = x1 - x0, y1 - y0
+        steep = abs(dy) > abs(dx)
+        left, top, right, bottom = self.clip
+        if right <= left or bottom <= top:
+            return
+        major, minor = (dy, dx) if steep else (dx, dy)
+        first, base = (y0, x0) if steep else (x0, y0)
+        low, high = (top, bottom) if steep else (left, right)
+        length = abs(major)
+        step = 1 if major > 0 else -1
+        if step > 0:
+            begin, stop = max(0, low - first), min(length, high - first)
+        else:
+            begin, stop = max(0, first - high + 1), min(length, first - low + 1)
+        if begin >= stop:
+            return
+        self.charge_vector_work(stop - begin)
+        # The native playback excludes the final point and rounds the minor
+        # axis to the nearest pixel, towards the smaller coordinate at ties.
+        # Clip the iteration range without restarting the slope at the clip.
+        for offset in range(begin, stop):
+            major_pixel = first + step * offset
+            minor_pixel = base + (2 * offset * minor + length - 1) // (2 * length)
+            x, y = (minor_pixel, major_pixel) if steep else (major_pixel, minor_pixel)
+            self.fill(pen, x, y, x + 1, y + 1)
+
+    def polygon(self, points):
+        self.charge_vector_work(len(points))
+        edges = list(zip(points, points[1:] + points[:1]))
+        brush = self.colors['brush']
+        if brush is not None:
+            top = max(self.clip[1], min(y for _, y in points))
+            bottom = min(self.clip[3], max(y for _, y in points))
+            self.charge_vector_work(max(0, bottom - top) * len(edges))
+            slopes = []
+            for (x0, y0), (x1, y1) in edges:
+                if y0 > y1:
+                    x0, y0, x1, y1 = x1, y1, x0, y0
+                if y0 < y1:
+                    slopes.append((x0, y0, y1, x1 - x0))
+            for y in range(top, bottom):
+                # GDI's default alternate fill includes the top of each edge
+                # and rounds each crossing up to a device column. The right
+                # crossing is the exclusive end of its span.
+                cuts = sorted(x - (y0 - y) * dx // (y1 - y0)
+                              for x, y0, y1, dx in slopes if y0 <= y < y1)
+                for left, right in zip(cuts[::2], cuts[1::2]):
+                    self.fill(brush, left, y, right, y + 1)
+        for start, end in edges:
+            self.stroke(start, end)
 
 
 def _check_box(box):
@@ -314,6 +423,8 @@ def _play_emf(raw, *, paint):
         elif op == 'clip':
             _check_box(p)
             canvas.intersect(p)
+        elif op in _VECTOR_OPS:
+            canvas.vector(op, p)
         elif op == 'create_pen':
             canvas.create(_pen(*p[1:]), p[0])
         elif op == 'create_brush':
@@ -434,6 +545,10 @@ def _play_wmf(raw):
                 if x1 - x0 < 2 or y1 - y0 < 2:
                     raise Unsupported('WMF rectangle is thinner than two device pixels')
                 canvas.rectangle(box)
+        elif op in _VECTOR_OPS:
+            if mode == 8 and extent != dimensions:
+                raise Unsupported('WMF vectors require unit window scale')
+            canvas.vector(op, p if op == 'polygon' else p[::-1], origin=origin)
         elif op == 'create_pen':
             canvas.create(_pen(*p))
         elif op == 'create_brush':
