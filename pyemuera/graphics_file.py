@@ -169,6 +169,16 @@ def read_bitmap(path, *, extended=False):
     try:
         raw = path.read_bytes()
         if extended:
+            if raw.startswith(b'\x00\x00\x01\x00'):
+                import os
+                if os.name == 'nt':
+                    from .raster_windows import decode
+                    bitmap = decode(raw, canvas=True)
+                    bitmap.source_format = 'ico'
+                    return bitmap
+                from .image_ico import decode_ico
+                width, height, rgba = decode_ico(raw, canvas=True)
+                return _copy_png_for_native(Bitmap(width, height, rgba=rgba, source_format='ico'))
             if raw.startswith((b'II*\x00', b'MM\x00*')):
                 import os
                 if os.name == 'nt':

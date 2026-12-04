@@ -5,12 +5,22 @@ import zlib
 from pathlib import Path
 from zipfile import ZipFile
 
-from pyemuera.graphics_file import decode_portable
+from pyemuera.graphics_file import decode_portable, encode_png
+from pyemuera.graphics_memory import Bitmap
 from pyemuera.image_ico import decode_ico
 from pyemuera.image_tiff import decode_tiff
 
 
 FIXTURE = Path(__file__).parent / 'fixtures/graphics_portable_formats.zip'
+
+
+def _ico(*entries):
+    offset = 6 + 16 * len(entries)
+    directory = bytearray(struct.pack("<HHH", 0, 1, len(entries)))
+    for width, height, bits, payload in entries:
+        directory.extend(struct.pack("<BBBBHHII", width, height, 0, 0, 1, bits, len(payload), offset))
+        offset += len(payload)
+    return bytes(directory) + b"".join(entry[3] for entry in entries)
 
 
 def _tiff(width, height, samples, pixels, *, order="<", compression=1, photometric=2,
@@ -294,6 +304,41 @@ class PortableTiffIcoTests(unittest.TestCase):
                      b"\x00\x00\x01\x00\x01\x00" + bytes(16)):
             with self.assertRaises(ValueError):
                 decode_ico(blob)
+
+    def test_ico_uses_last_image_and_actual_png_width(self):
+        with ZipFile(FIXTURE) as archive:
+            original = archive.read("png.ico")[22:]
+        red = bytes.fromhex("aa3322ff")
+        wide = encode_png(Bitmap(32, 1, 0xFFAA3322))
+        entries = (16, 16, 32, original), (8, 1, 32, wide)
+        width, height, pixels = decode_ico(_ico(*entries))
+        self.assertEqual((width, height, pixels), (32, 1, red * 32))
+        with self.assertRaisesRegex(ValueError, "narrower"):
+            decode_ico(_ico(*reversed(entries)))
+
+    def test_ico_canvas_draws_the_first_entry_with_the_selected_dimensions(self):
+        blue = encode_png(Bitmap(2, 3, 0xFF1122AA))
+        red = encode_png(Bitmap(2, 3, 0xFFAA2211))
+        blob = _ico((2, 3, 32, blue), (2, 3, 32, red))
+        self.assertEqual(decode_ico(blob), (2, 3, bytes.fromhex("aa2211ff") * 6))
+        self.assertEqual(decode_ico(blob, canvas=True), (2, 3, bytes.fromhex("1122aaff") * 6))
+
+    def test_ico_dib_height_with_and_without_a_second_mask_height(self):
+        source = bytes.fromhex("090807ff")
+        # The payload has two rows of four pixels. Both encodings are accepted.
+        for height in (2, 4):
+            with self.subTest(height=height):
+                header = struct.pack("<IiiHHIIiiII", 40, 4, height, 1, 32, 0, 32, 0, 0, 0, 0)
+                packed = header + bytes.fromhex("070809ff") * 8
+                self.assertEqual(decode_ico(_ico((4, 2, 32, packed))), (4, 2, source * 8))
+
+    def test_ico_palette_mask_can_overlap_xor_bytes(self):
+        header = struct.pack("<IiiHHIIiiII", 40, 8, 2, 1, 8, 0, 8, 0, 0, 256, 0)
+        palette = bytes(4) * 256
+        # The last four XOR bytes start with 0x40. In the AND mask that clears x=1.
+        dib = header + palette + bytes.fromhex("0000000040000000")
+        _, _, pixels = decode_ico(_ico((8, 1, 32, dib)))
+        self.assertEqual(pixels[3::4], bytes((255, 0, 255, 255, 255, 255, 255, 255)))
 
 
 if __name__ == "__main__":
