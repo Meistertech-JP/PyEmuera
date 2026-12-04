@@ -1,18 +1,17 @@
 """Decode a practical subset of baseline and common TIFF layouts.
 
 Supported layouts are classic TIFF (not BigTIFF), little- or big-endian, with
-uncompressed, PackBits, LZW, or zlib/deflate strips or tiles. Photometric
-interpretations are bilevel, grayscale, palette, RGB, and separated CMYK.
-Samples may be 1, 2, 4, or 8 bits, chunky or planar, with one strip or
-tile set. Horizontal differencing and an unassociated extra alpha sample are
-applied. Unsigned Gray16 and RGB16 without a predictor use the
-observed Native quantization. The first image is returned. JPEG-in-TIFF,
-CCITT, YCbCr, CIELab, LogLuv, associated alpha, and floating-point samples
-are rejected.
+uncompressed, PackBits, LZW, CCITT Group 4, or zlib/deflate strips or tiles.
+Group 4 supports basic T.6 bilevel coding. Other supported sample layouts
+include grayscale, palette, RGB and RGBA, with horizontal differencing
+and separate planes where applicable. Unsigned Gray16 and RGB16 without
+a predictor use the observed Emuera quantization. The first image is returned.
 """
 from bisect import bisect_right
 import struct
 import zlib
+
+from .image_tiff_ccitt import decode_group4
 
 MAX_SIDE = 8192
 MAX_PIXELS = 32 * 1024 * 1024
@@ -394,6 +393,13 @@ def decode_tiff(raw, *, canvas=False):
     if any(value not in (0, 1, 2) for value in extras):
         raise ValueError("Unsupported TIFF extra sample")
     depth = bits[0]
+    if compression == 4:
+        if (depth != 1 or samples != 1 or photometric not in (0, 1)
+                or predictor != 1 or extras or _tag(raw, order, tags, 339, (1,)) != (1,)):
+            raise ValueError("Unsupported CCITT Group 4 TIFF sample layout")
+        fill_order = _scalar(_tag(raw, order, tags, 266, (1,)), "fill order")
+        if _tag(raw, order, tags, 293, (0,)) != (0,):
+            raise ValueError("Unsupported TIFF T6Options")
     associated = photometric == 2 and samples == 4 and depth == 8 and extras == (1,)
     if canvas and not associated:
         from .graphics_memory import native_color_table
@@ -469,7 +475,10 @@ def decode_tiff(raw, *, canvas=False):
         if expected > MAX_EXPANDED:
             raise ValueError("TIFF image exceeds the memory budget")
         source = planar_bytes[index] if planar_bytes is not None else raw[offset:offset + count]
-        decoded = _decode_bytes((source,), compression, expected)
+        if compression == 4:
+            decoded = decode_group4(source, stored_columns, stored_rows, fill_order=fill_order)
+        else:
+            decoded = _decode_bytes((source,), compression, expected)
         if predictor == 2:
             mutable = bytearray(decoded)
             for plane in range(planes):

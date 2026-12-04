@@ -5,6 +5,7 @@ import zlib
 from pathlib import Path
 from zipfile import ZipFile
 
+from pyemuera.graphics_file import decode_portable
 from pyemuera.image_ico import decode_ico
 from pyemuera.image_tiff import decode_tiff
 
@@ -13,27 +14,39 @@ FIXTURE = Path(__file__).parent / 'fixtures/graphics_portable_formats.zip'
 
 
 def _tiff(width, height, samples, pixels, *, order="<", compression=1, photometric=2,
-          predictor=1, extra=(), rows_per_strip=None, planar=1, depth=8, color_map=()):
+          predictor=1, extra=(), rows_per_strip=None, planar=1, depth=8, color_map=(),
+          stored=None, fill_order=None, t6_options=None, tile_size=None):
     rows_per_strip = height if rows_per_strip is None else rows_per_strip
     kind = {3: "H", 4: "I"}
 
     def pack(value_type, values):
         return struct.pack(order + kind[value_type] * len(values), *values)
 
-    strips = []
-    row_bytes = (width * samples * (depth or 1) + 7) // 8
-    for start in range(0, height, rows_per_strip):
-        count = min(rows_per_strip, height - start)
-        strips.append(pixels[start * row_bytes:(start + count) * row_bytes])
-    stored = [zlib.compress(strip) if compression in (8, 32946) else strip for strip in strips]
+    if stored is None:
+        strips = []
+        row_bytes = (width * samples * (depth or 1) + 7) // 8
+        for start in range(0, height, rows_per_strip):
+            count = min(rows_per_strip, height - start)
+            strips.append(pixels[start * row_bytes:(start + count) * row_bytes])
+        stored = [zlib.compress(strip) if compression in (8, 32946) else strip for strip in strips]
+    offsets_tag, counts_tag = (273, 279) if tile_size is None else (324, 325)
     tags = [
         (256, 4, pack(4, (width,))), (257, 4, pack(4, (height,))),
         (259, 3, pack(3, (compression,))),
-        (262, 3, pack(3, (photometric,))), (273, 4, b""),
-        (277, 3, pack(3, (samples,))), (278, 4, pack(4, (rows_per_strip,))),
-        (279, 4, pack(4, tuple(len(strip) for strip in stored))),
+        (262, 3, pack(3, (photometric,))), (offsets_tag, 4, b""),
+        (277, 3, pack(3, (samples,))),
+        (counts_tag, 4, pack(4, tuple(len(strip) for strip in stored))),
         (284, 3, pack(3, (planar,))),
     ]
+    if tile_size is None:
+        tags.append((278, 4, pack(4, (rows_per_strip,))))
+    else:
+        tile_width, tile_height = tile_size
+        tags.extend(((322, 4, pack(4, (tile_width,))), (323, 4, pack(4, (tile_height,)))))
+    if fill_order is not None:
+        tags.append((266, 3, pack(3, (fill_order,))))
+    if t6_options is not None:
+        tags.append((293, 4, pack(4, (t6_options,))))
     if depth is not None:
         tags.append((258, 3, pack(3, (depth,) * samples)))
     if color_map:
@@ -49,7 +62,7 @@ def _tiff(width, height, samples, pixels, *, order="<", compression=1, photometr
     strip_slot = None
     for tag, value_type, payload in tags:
         count = len(payload) // struct.calcsize(kind[value_type])
-        if tag == 273:
+        if tag == offsets_tag:
             strip_slot = len(body) + 8
             body += struct.pack(order + "HHI", tag, value_type, len(stored)) + b"\0\0\0\0"
             continue
@@ -76,6 +89,16 @@ def _tiff(width, height, samples, pixels, *, order="<", compression=1, photometr
         image = pack(4, tuple(offsets)) + b"\0" * (len(stored) * 4 % 2) + b"".join(stored)
     mark = b"II" if order == "<" else b"MM"
     return mark + struct.pack(order + "HI", 42, 8) + body + overflow + image
+
+
+_EOFB = "000000000001000000000001"
+
+
+def _fax_bytes(codes, fill_order=1):
+    bits = "".join(codes.split())
+    bits += "0" * (-len(bits) % 8)
+    chunks = (bits[index:index + 8] for index in range(0, len(bits), 8))
+    return bytes(int(chunk if fill_order == 1 else chunk[::-1], 2) for chunk in chunks)
 
 
 class PortableTiffIcoTests(unittest.TestCase):
@@ -149,6 +172,72 @@ class PortableTiffIcoTests(unittest.TestCase):
             255, 0, 0, 255, 0, 0, 255, 255, 255, 255, 0, 255,
             255, 255, 0, 255, 0, 0, 255, 255, 255, 0, 0, 255,
         )))
+
+    def test_group4_two_dimensional_rows_and_independent_strips(self):
+        rows = ("1111000011000", "0111100001100", "0000000111100",
+                "0000000000000", "0000000000111")
+        first_strip = (
+            "001 00110101 011 001 1011 11 1 "  # H(W0,B4), H(W4,B2), V0
+            "011 011 011 011 1 "               # four VR1, V0
+            "0001 000010 1 1 "                 # pass, VL2, V0, V0
+        )
+        second_strip = "1 0000010 1 "  # V0, then VL3 and V0 on the last row
+        for order in ("<", ">"):
+            for fill_order in (1, 2):
+                strips = tuple(_fax_bytes(segment + _EOFB, fill_order)
+                               for segment in (first_strip, second_strip))
+                for photometric in (0, 1):
+                    with self.subTest(order=order, fill_order=fill_order, photometric=photometric):
+                        data = _tiff(13, 5, 1, b"", order=order, depth=None, compression=4,
+                                     photometric=photometric, rows_per_strip=3, stored=strips,
+                                     fill_order=fill_order if fill_order == 2 else None)
+                        expected = b"".join(bytes((level, level, level, 255)) for level in (
+                            255 * (int(bit) == photometric) for row in rows for bit in row
+                        ))
+                        image = decode_portable(data)
+                        self.assertEqual((image.width, image.height, image.rgba), (13, 5, expected))
+                        self.assertEqual(decode_tiff(data, canvas=True), (13, 5, expected))
+
+    def test_group4_tiles_use_stored_dimensions_and_fresh_reference_rows(self):
+        white_tile = _fax_bytes("1" * 16 + _EOFB)
+        # H(W0,B16) followed by two V0 codes for every subsequent row.
+        black_tile = _fax_bytes("001 00110101 0000010111 " + "11" * 15 + _EOFB)
+        data = _tiff(17, 3, 1, b"", depth=1, compression=4, photometric=0,
+                     tile_size=(16, 16), stored=(black_tile, white_tile))
+        expected = (b"\x00\x00\x00\xff" * 16 + b"\xff\xff\xff\xff") * 3
+        self.assertEqual(decode_tiff(data), (17, 3, expected))
+
+    def test_group4_repeated_makeup_and_zero_terminating_run(self):
+        # H(W5120,B5), then H(W0,B5125). Both colours use the shared 2560 code.
+        makeup = "000000011111 "
+        rows = ("001 " + makeup * 2 + "00110101 0011 "
+                "001 00110101 " + makeup * 2 + "0011 ")
+        data = _tiff(5125, 2, 1, b"", depth=1, compression=4, photometric=0,
+                     stored=(_fax_bytes(rows + _EOFB),))
+        expected = b"\xff" * 5120 + b"\x00" * 5130
+        self.assertEqual(decode_tiff(data)[2][::4], expected)
+
+    def test_group4_rejects_damaged_data_and_unsupported_options(self):
+        for label, codes in (
+            ("premature marker", _EOFB),
+            ("right edge overrun", "011 " + _EOFB),
+            ("makeup exceeds width", "001 11011 " + _EOFB),
+            ("zero-length horizontal pair", "001 00110101 0000110111 " + _EOFB),
+        ):
+            with self.subTest(label=label), self.assertRaises(ValueError):
+                decode_tiff(_tiff(13, 1, 1, b"", depth=1, compression=4, photometric=0,
+                                  stored=(_fax_bytes(codes),)))
+        for options in ({"fill_order": 3}, {"t6_options": 2}, {"t6_options": 4}, {"predictor": 2}):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                decode_tiff(_tiff(13, 1, 1, b"", depth=1, compression=4, photometric=0,
+                                  stored=(_fax_bytes("1 " + _EOFB),), **options))
+
+    def test_group4_reads_complete_rows_with_optional_trailing_data(self):
+        for tail in ("", _EOFB, _EOFB[:-8], _EOFB + "1"):
+            with self.subTest(tail=tail):
+                image = _tiff(13, 1, 1, b"", depth=1, compression=4, photometric=0,
+                              stored=(_fax_bytes("1 " + tail),))
+                self.assertEqual(decode_tiff(image), (13, 1, b"\xff" * (13 * 4)))
 
     def test_tiff_deflate_rejects_decoded_strip_length_mismatch(self):
         image = bytearray(_tiff(2, 1, 1, bytes((10, 30)), photometric=1, compression=8))
