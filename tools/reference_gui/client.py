@@ -13,7 +13,7 @@ from .tk_host import TkHost
 from .diagnostics import DiagnosticPanel
 from .dialogs import show_copyable_text
 from .chunks import fetch
-from .pictures import ByteCache, Pictures, file_cache_key, key
+from .pictures import ByteCache, PhotoCache, Pictures, file_cache_key, key
 from .tooltip import Tooltip
 from .translation_labels import error_text, label as translation_label
 from .i18n import text
@@ -55,7 +55,7 @@ class Client:
         self.snapshot = None
         self.assets = {}
         self.asset_cache = ByteCache(128 * 1024 * 1024)
-        self.photo_cache = ByteCache(64 * 1024 * 1024)
+        self.photo_cache = PhotoCache(64 * 1024 * 1024)
         self.pictures = None
         self.pending = {}
         self.nodes = {}
@@ -753,6 +753,7 @@ class Client:
         except Exception:
             self.canvas.delete(tag)
             pictures.release()
+            self.photo_cache.release_unused(previous_images.values() if previous_images else ())
             raise
         if order != self.display_order:
             obsolete = set(self.display_order) - set(order)
@@ -777,6 +778,7 @@ class Client:
         self.release_pictures()
         pictures.previous_images = None
         self.pictures = pictures
+        self.photo_cache.release_unused(pictures.images.values())
         self.assets = pictures.raw
         self.frame_rows = snapshot["rows"]
         self.nodes = by_id

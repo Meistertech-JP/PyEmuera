@@ -283,6 +283,7 @@ class TkTest(unittest.TestCase):
 
     def test_file_reentry_reuses_raw_pixels_and_tk_picture_across_wire_revisions(self):
         app = self.app
+        app.photo_cache.limit = 4
 
         def present(number, revision=None, digest=None):
             ref = {"asset_id": "resource:resources/pixel.png", "asset_revision": revision}
@@ -306,6 +307,7 @@ class TkTest(unittest.TestCase):
         present(1, "7", "7" * 64)
         send_pixel(b"\xff\x00\x00\xff")
         original, = app.pictures.images.values()
+        original_name = str(original)
         present(2)
         self.assertFalse(app.assets)
         present(3, "9", "7" * 64)
@@ -318,6 +320,8 @@ class TkTest(unittest.TestCase):
         changed, = app.pictures.images.values()
         self.assertIsNot(original, changed)
         self.assertEqual(changed.get(0, 0), (0, 0, 255))
+        self.assertNotIn(original_name, self.root.tk.call("image", "names"))
+        self.assertIsNone(original.name)
         self.assertEqual([msg["method"] for msg in self.sent].count("asset.read"), 2)
 
     def test_waiting_animation_and_hover_use_published_rgba(self):

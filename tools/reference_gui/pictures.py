@@ -1,5 +1,6 @@
 """Render RGBA8 views of immutable wire assets, including sprite crops."""
 from collections import OrderedDict
+from tkinter import TclError
 from .tk_host import rgba_image
 
 
@@ -30,6 +31,37 @@ class ByteCache:
     def clear(self):
         self.items.clear()
         self.bytes = 0
+
+
+class PhotoCache(ByteCache):
+    """Own Tk photos until both the LRU and the displayed frame release them."""
+
+    def __init__(self, limit):
+        super().__init__(limit)
+        self.owned = set()
+
+    def put(self, key, photo, cost):
+        self.owned.add(photo)
+        super().put(key, photo, cost)
+
+    def release_unused(self, displayed=()):
+        if len(self.owned) == len(self.items):
+            return  # Each cached entry has its own photo.
+        unused = self.owned.difference(displayed)
+        unused.difference_update(photo for photo, _ in self.items.values())
+        for photo in unused:
+            try:
+                photo.tk.call("image", "delete", photo.name)
+            except TclError:
+                # Tk may already be tearing down the window.
+                pass
+            # PyPy can finalize Python objects on a pipe worker thread.
+            photo.name = None
+        self.owned.difference_update(unused)
+
+    def clear(self):
+        super().clear()
+        self.release_unused()
 
 
 def key(ref):
