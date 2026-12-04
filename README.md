@@ -28,6 +28,8 @@ python -m tools.reference_gui "variant-folder" --engine PyEmuera.pyz
 
 外部ツールからは、`--jsonl-api` で状態・選択肢・入力を扱う v1 に、`--jsonl-api --jsonl-version 2` で画面と入力を扱う v2 に接続します。どちらもローカルの標準入出力を使います。翻訳サービスだけを起動する入口は `--translation-jsonl` です。
 
+標準ライブラリ版の CMYK・YCCK JPEG は、Windows の公開 API で独立測定した各軸16節点の較正データを使用します。4次元単体補間と最後の8ビット化を整数演算で行います。[ICC プロファイル仕様](https://www.color.org/icc-1_specification/) · [Windows の色変換 API](https://learn.microsoft.com/en-us/windows/win32/api/icm/nf-icm-translatecolors)
+
 ## 3.1.0 の変更
 
 - Emuera の実測に基づき、式、配列、制御構文、入力、SAVE/LOAD などの動作を改善しました。

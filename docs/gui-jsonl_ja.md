@@ -80,4 +80,4 @@ python -m tools.reference_gui "バリアントフォルダー" --engine PyEmuera
 
 Windows では GDI+ で画像を復号します。標準ライブラリ版は、16 ビットと Adam7 を含む PNG、RLE4・RLE8 を含む BMP、GIF の最初のフレーム、8 ビット Huffman JPEG、一部の TIFF・ICO・WMF・EMF を読み込みます。TIFF はストリップ形式のグレースケール・RGB や CCITT Group 4 のモノクロ画像の一部に対応します。WMF・EMF は単色のペンやブラシを使った矩形と、等倍での直線・既定の塗り規則による多角形などを描画できます。参照 GUI の利用には Tcl/Tk が必要です。
 
-ポータブル経路で CMYK JPEG を読み込むと、本家と画素値が異なる場合があります。一部の TIFF・ICO や、WMF・EMF の文字描画や複雑な座標変換などは未対応です。
+ポータブル経路では、CMYK・YCCK JPEG の表示色を同梱の独立較正データで変換します。保持済みの CMYK 原票と独立した3画像の ERB 画素を本家と照合しました。一部の TIFF・ICO や、WMF・EMF の文字描画や複雑な座標変換などは未対応です。

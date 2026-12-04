@@ -431,10 +431,10 @@ def _rgba(decoder):
         rgba[3::4] = b'\xff' * (width * height)
         return width, height, rgba
     if len(planes) == 4:
+        from .jpeg_cmyk import cmyk_to_srgb
+
         for i, color in enumerate(zip(*planes)):
-            cyan, magenta, yellow, black = _cmyk_components(decoder.adobe, *color)
-            rgb = tuple(((255 - ink) * (255 - black) + 127) // 255
-                        for ink in (cyan, magenta, yellow))
+            rgb = cmyk_to_srgb(*_cmyk_components(decoder.adobe, *color))
             rgba[4 * i:4 * i + 4] = bytes((*rgb, 255))
         return width, height, rgba
     identifiers = tuple(decoder.components)

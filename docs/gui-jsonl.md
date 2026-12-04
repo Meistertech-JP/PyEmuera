@@ -80,4 +80,4 @@ Three host differences matter when comparing a recording across machines.
 
 On Windows the runtime decodes images with GDI+. The standard-library path decodes PNG including 16-bit and Adam7 images, BMP including RLE4 and RLE8, the first frame of GIF images, 8-bit Huffman JPEG, and selected TIFF, ICO, WMF and EMF files. Supported TIFF inputs include some strip-based grayscale and RGB images and CCITT Group 4 bilevel images. The portable metafile path includes rectangles with solid pens and brushes, as well as unit-scale lines and polygons using the default fill mode. The reference GUI requires Tcl/Tk on the host.
 
-CMYK JPEGs can return different pixel values from Emuera on the portable path. Some TIFF and ICO variants and metafile operations such as text and advanced transforms also remain unsupported.
+The portable decoder uses the bundled independent calibration to convert CMYK and YCCK JPEG display colors. Verification compared ERB pixel readbacks with Emuera for the retained CMYK fixture and three independent images. Some TIFF and ICO variants and metafile operations such as text and advanced transforms remain unsupported.

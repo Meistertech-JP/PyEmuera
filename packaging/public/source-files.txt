@@ -331,6 +331,7 @@ pyemuera/image_tiff_ccitt.py
 pyemuera/input_commands.py
 pyemuera/internal_state.py
 pyemuera/journal.py
+pyemuera/jpeg_cmyk.py
 pyemuera/jpeg_idct.py
 pyemuera/jpeg_stdlib.py
 pyemuera/jsonl_api.py
@@ -367,6 +368,7 @@ pyemuera/reference_functions.py
 pyemuera/regex1824.py
 pyemuera/registry.py
 pyemuera/resources/MS_OPEN_SPECIFICATIONS_NOTICE.txt
+pyemuera/resources/cmyk-optical-rgb16be.bin
 pyemuera/resources/nls_ja_windows10.bin.zlib
 pyemuera/resources/nls_ja_windows10.json
 pyemuera/resources1824.py

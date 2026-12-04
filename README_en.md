@@ -28,6 +28,8 @@ On first launch, choose **PyEmuera → 表示言語 → English**. Then choose *
 
 External tools use `--jsonl-api` for the v1 state, choices and input API, or `--jsonl-api --jsonl-version 2` for graphical frames and input. Both communicate over local standard input and output. Start the translation service independently with `--translation-jsonl`.
 
+The portable JPEG decoder converts CMYK and YCCK using a 16-point-per-axis calibration measured independently through the Windows color translation API. It uses integer arithmetic for four-dimensional simplex interpolation and the final 8-bit conversion. [ICC profile specification](https://www.color.org/icc-1_specification/) · [Windows color translation API](https://learn.microsoft.com/en-us/windows/win32/api/icm/nf-icm-translatecolors)
+
 ## Changes in 3.1.0
 
 - Compatibility fixes based on observed Emuera behavior cover expressions, arrays, control flow, input, and saving and loading.

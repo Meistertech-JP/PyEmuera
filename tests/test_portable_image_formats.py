@@ -3,17 +3,36 @@ from base64 import b64decode
 from hashlib import sha256
 import json
 from pathlib import Path
+from struct import pack_into
 import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
 
-from pyemuera import jpeg_stdlib
+from pyemuera import jpeg_cmyk, jpeg_stdlib
 from pyemuera.graphics_file import _copy_png_for_native, decode_portable
 
 FIXTURE = Path(__file__).parent / "fixtures/graphics_portable_formats.zip"
 
 
 class PortableImageFormats(unittest.TestCase):
+    def test_cmyk_display_calibration_integer_boundaries(self):
+        grid = bytearray(16 ** 4 * 6)
+        for vertex, rgb in (
+            (0, (255, 256, 65535)), (54128, (321, 501, 65535)),
+            (54384, (65535, 769, 1000)), (54400, (1024, 65024, 2048)),
+            (58496, (65430, 34330, 29324)), (65535, (65535, 1, 256)),
+        ):
+            pack_into('>3H', grid, vertex * 6, *rgb)
+
+        for inks, expected in (
+            ((0, 0, 0, 0), (0, 1, 255)),
+            ((224, 64, 128, 0), (97, 113, 82)),
+            ((225, 64, 128, 0), (112, 105, 88)),
+            ((255, 255, 255, 255), (255, 0, 1)),
+        ):
+            with self.subTest(inks=inks):
+                self.assertEqual(jpeg_cmyk._interpolate(grid, inks), expected)
+
     def test_bmp_compression_and_packed_colors_match_native(self):
         fixture = FIXTURE.with_name("bmp-native-boundaries.zip")
         with ZipFile(fixture) as archive:
