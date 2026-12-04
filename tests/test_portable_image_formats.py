@@ -4,8 +4,10 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
+from pyemuera import jpeg_stdlib
 from pyemuera.graphics_file import _copy_png_for_native, decode_portable
 
 FIXTURE = Path(__file__).parent / "fixtures/graphics_portable_formats.zip"
@@ -50,6 +52,39 @@ class PortableImageFormats(unittest.TestCase):
         with ZipFile(FIXTURE) as archive, self.assertRaisesRegex(
                 ValueError, "^Invalid JPEG segment length$"):
             decode_portable(archive.read("broken.jpg"))
+
+    def test_jpeg_cmyk_and_ycck_ink_samples(self):
+        adobe = b64decode(
+            "/9j/7gAOQWRvYmUAZAAAAAAA/9sAQwABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB"
+            "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB/8AAFAgAAQABBEMRAE0RAFkRAEsRAP/EABUAAQEAAAAAAAAAAAAA"
+            "AAAAAAkK/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAA4EQwBNAFkASwAAPwCoAiAh1ED/2Q=="
+        )
+        # Locked CMYK values from GDI+ before conversion to display RGB.
+        def read_inks(raw):
+            inks = bytearray()
+            decode_inks = jpeg_stdlib._cmyk_components
+
+            def record(*args):
+                pixel = decode_inks(*args)
+                inks.extend(pixel)
+                return pixel
+
+            with patch.object(jpeg_stdlib, "_cmyk_components", record):
+                image = decode_portable(raw)
+            self.assertEqual(len(inks), image.width * image.height * 4)
+            return inks
+
+        for transform in (None, 0, 1, 2, 3):
+            with self.subTest(transform=transform):
+                raw = (adobe[:2] + adobe[18:] if transform is None else
+                       adobe[:17] + bytes((transform,)) + adobe[18:])
+                expected = (47, 93, 174, 59) if transform in (None, 0) else (142, 230, 255, 59)
+                self.assertEqual(read_inks(raw), bytes(expected))
+
+        # Odd-sized, nonconstant YCCK 4:2:2 input, verified against Windows WIC.
+        raw = FIXTURE.with_name("jpeg-cmyk-ycck-422.jpg").read_bytes()
+        self.assertEqual(sha256(read_inks(raw)).hexdigest(),
+                         "2c084dd068ac0ef1cbc49b700bdeab777a43f47c36b825579cddc233d30daebe")
 
     def test_jpeg_fixed_point_rounding_matches_gdiplus(self):
         # Synthetic JFIF header with unit quantization and small Huffman tables.

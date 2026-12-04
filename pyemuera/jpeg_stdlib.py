@@ -336,11 +336,11 @@ def _wide_idct(block, cols, rows):
                  for y in range(rows) for x in range(cols))
 
 
-def _spatial(comp, *, fixed_point=True):
+def _spatial(comp):
     width, height = comp.width, comp.height
     result = bytearray(width * height)
     data, quantum = comp.coefficients, comp.qtable
-    fixed_point = fixed_point and max(quantum) <= 255
+    fixed_point = max(quantum) <= 255
     for by in range(_ceil(height, 8)):
         rows = min(height - 8 * by, 8)
         for bx in range(_ceil(width, 8)):
@@ -362,8 +362,7 @@ def _spatial(comp, *, fixed_point=True):
 
 
 def _channel_plane(decoder, comp):
-    # Preserve the four-component CMYK and YCCK decoding behavior.
-    samples = _spatial(comp, fixed_point=False) if len(decoder.components) == 4 else _spatial(comp)
+    samples = _spatial(comp)
     width, height = decoder.width, decoder.height
     if width == comp.width and height == comp.height:
         return samples
@@ -404,6 +403,25 @@ def _upsample(samples, source_width, source_height, width, height, horizontal, v
     return output
 
 
+def _ycbcr_to_rgb(y, cb, cr):
+    # Fixed-point color conversion calibrated with constant JFIF samples over
+    # the entire eight-bit chroma domain.
+    cb -= 128
+    cr -= 128
+    return (_clip(y + ((22970 * cr + 8192) >> 14)),
+            _clip(y + ((-5638 * cb - 11700 * cr + 8192) >> 14)),
+            _clip(y + ((29032 * cb + 8192) >> 14)))
+
+
+def _cmyk_components(adobe, x, y, z, k):
+    if adobe not in (None, 0):
+        # WIC handles a nonzero Adobe transform in a four-component image
+        # as YCCK. Its first three inks come from YCbCr and K is complemented.
+        return (*_ycbcr_to_rgb(x, y, z), 255 - k)
+    # WIC uses complemented samples even if APP14 is absent.
+    return (255 - x, 255 - y, 255 - z, 255 - k)
+
+
 def _rgba(decoder):
     width, height = decoder.width, decoder.height
     planes = [_channel_plane(decoder, comp) for comp in decoder.components.values()]
@@ -412,36 +430,18 @@ def _rgba(decoder):
         rgba[0::4] = rgba[1::4] = rgba[2::4] = planes[0]
         rgba[3::4] = b'\xff' * (width * height)
         return width, height, rgba
+    if len(planes) == 4:
+        for i, color in enumerate(zip(*planes)):
+            cyan, magenta, yellow, black = _cmyk_components(decoder.adobe, *color)
+            rgb = tuple(((255 - ink) * (255 - black) + 127) // 255
+                        for ink in (cyan, magenta, yellow))
+            rgba[4 * i:4 * i + 4] = bytes((*rgb, 255))
+        return width, height, rgba
     identifiers = tuple(decoder.components)
     direct = decoder.adobe == 0 or (not decoder.jfif and identifiers == (82, 71, 66))
-    ycbcr = not direct and len(planes) == 3
-    ycck = not direct and len(planes) == 4 and decoder.adobe == 2
     for i, color in enumerate(zip(*planes)):
-        y, cb, cr = color[:3]
-        if ycbcr:
-            cb -= 128
-            cr -= 128
-            # Fixed-point color conversion calibrated with constant JFIF
-            # samples over the entire eight-bit chroma domain.
-            r = _clip(y + ((22970 * cr + 8192) >> 14))
-            g = _clip(y + ((-5638 * cb - 11700 * cr + 8192) >> 14))
-            b = _clip(y + ((29032 * cb + 8192) >> 14))
-        elif ycck:
-            cb -= 128
-            cr -= 128
-            r = _clip(y + ((91881 * cr + 32768) >> 16))
-            g = _clip(y - ((22554 * cb + 46802 * cr + 32767) >> 16))
-            b = _clip(y + ((116130 * cb + 32768) >> 16))
-        else:
-            r, g, b = y, cb, cr
-        if len(color) == 4:
-            k = color[3]
-            if decoder.adobe == 2:
-                r, g, b = 255 - r, 255 - g, 255 - b
-            elif decoder.adobe != 0:
-                r, g, b, k = 255 - r, 255 - g, 255 - b, 255 - k
-            r, g, b = ((value * k + 127) // 255 for value in (r, g, b))
-        rgba[4 * i:4 * i + 4] = bytes((r, g, b, 255))
+        rgb = color if direct else _ycbcr_to_rgb(*color)
+        rgba[4 * i:4 * i + 4] = bytes((*rgb, 255))
     return width, height, rgba
 
 
