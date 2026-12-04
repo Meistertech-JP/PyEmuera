@@ -1,7 +1,9 @@
 """A05/A06 graphical VM fixtures and pinned v24 ColorMatrix observations."""
 import base64
+from hashlib import sha256
 import json
 from pathlib import Path
+import struct
 
 from pyemuera.errors import EraError
 from pyemuera.graphics_file import encode_png
@@ -17,6 +19,31 @@ class GraphicsV2(Harness):
         vm.graphics_enabled = True
         vm.call('MAIN')
         return vm
+
+    def test_native_bicubic_exact_step(self):
+        from pyemuera.graphics_draw import draw, draw_portable
+
+        # These hashes cover row-major uint32 values read by GGETCOLOR in
+        # Emuera 1.824+v24, including the unchanged clipped destination pixel.
+        cases = (
+            (15, 16, 0, '6285236438259f6c8179045400d9ff645ea886b6760d61a005517a53ed1d625f'),
+            (15, 16, -1, '892eab2c5b49cf2893d488cee53c2fd84de37473edf01c8bd4febae7b4d13fc3'),
+            (13, 2, 0, 'aee21da75ff8c9059dc0b866fe9e4bdec76c1057d9baad2960504d542ec7e709'),
+        )
+        for operation in (draw, draw_portable):
+            for sw, dw, dx, expected in cases:
+                with self.subTest(backend=operation.__name__, src=sw, dest=dw, offset=dx):
+                    source = Bitmap(sw, 2)
+                    for y in range(2):
+                        for x in range(sw):
+                            r = (x * 67 + y * 13 + 7) % 256
+                            g = (x * 13 + y * 121 + 8) % 256
+                            b = (x * 91 + y * 15 + 64) % 256
+                            source.set_color(x, y, 0xff000000 | (r << 16) | (g << 8) | b)
+                    dest = Bitmap(dw, 2, background=0xff643314)
+                    operation(dest, source, (dx, 0, dw, 2), (0, 0, sw, 2))
+                    pixels = [dest.color(x, y) for y in range(2) for x in range(dw)]
+                    self.assertEqual(sha256(struct.pack(f'<{len(pixels)}I', *pixels)).hexdigest(), expected)
 
     def test_native_bicubic_half_gdraw_pixels(self):
         from pyemuera.graphics_draw import draw, draw_portable

@@ -52,10 +52,17 @@ def _axis(source_start, source_size, draw_start, draw_size, visible_start, count
         # The measured horizontal path accumulates a 16.16 increment from
         # the left edge of its visible span. GDI+ seed precision at some
         # translations is still unresolved.
-        scale = _FLOAT.unpack(_FLOAT.pack(rendered / length))[0]
-        rate = _FLOAT.unpack(_FLOAT.pack(1 / scale))[0]
-        seed = floor(((first + .5) * rate - .5) * 65536)
-        step = round(rate * 65536)
+        step, remainder = divmod(length << 16, rendered)
+        if remainder:
+            scale = _FLOAT.unpack(_FLOAT.pack(rendered / length))[0]
+            rate = _FLOAT.unpack(_FLOAT.pack(1 / scale))[0]
+            seed = floor(((first + .5) * rate - .5) * 65536)
+            step = round(rate * 65536)
+        else:
+            # Preserve an exact increment through the half-pixel transform.
+            # The floating reciprocal can move phase-boundary pixels to the
+            # preceding phase even when the ratio is exactly representable.
+            seed = (2 * first + 1) * step // 2 - 32768
         if reverse:
             seed = ((length - 1) << 16) - seed
             step = -step
