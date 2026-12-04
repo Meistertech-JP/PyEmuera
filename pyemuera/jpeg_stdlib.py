@@ -388,8 +388,9 @@ def _upsample(samples, source_width, source_height, width, height, horizontal, v
                 output[dest + x] = (3 * samples[near + col] + samples[near + other] +
                                     (2 if x % 2 else 1)) >> 2
             else:
+                # Break half-sample ties by column, as in the horizontal-only path.
                 output[dest + x] = (3 * samples[near + col] + samples[far + col] +
-                                    (2 if y % 2 else 1)) >> 2
+                                    (2 if x % 2 else 1)) >> 2
     return output
 
 

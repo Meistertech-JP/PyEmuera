@@ -78,6 +78,7 @@
   "test_jsonl_v2_timing.TimedPresentation.test_later_slow_countdown_paint_cannot_block_expiry",
   "test_portable_image_formats.PortableImageFormats.test_corrupt_jpeg_is_rejected",
   "test_portable_image_formats.PortableImageFormats.test_jpeg_progressive_and_baseline_decode_the_same_coefficients",
+  "test_portable_image_formats.PortableImageFormats.test_jpeg_vertical_subsampling_matches_native_pixels",
   "test_portable_image_formats.PortableImageFormats.test_portable_exact_pixels_for_observed_native_raster_formats",
   "test_r37_title_autosave.Title.test_builtin_title_uses_gamebase_even_if_an_erb_macro_has_its_name",
   "test_reference_gui.TkTest.test_extra_mouse_buttons_arrive_from_canvas_hwnd",

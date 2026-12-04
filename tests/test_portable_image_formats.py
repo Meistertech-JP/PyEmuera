@@ -36,3 +36,11 @@ class PortableImageFormats(unittest.TestCase):
     def test_corrupt_jpeg_is_rejected(self):
         with ZipFile(FIXTURE) as archive, self.assertRaises(ValueError):
             decode_portable(archive.read("broken.jpg"))
+
+    def test_jpeg_vertical_subsampling_matches_native_pixels(self):
+        marker = FIXTURE.with_name("jpeg-vertical-subsampling.jpg")
+        image = decode_portable(marker.read_bytes())
+        self.assertEqual((image.width, image.height), (65, 37))
+        # Emuera 1.824+v24 GCREATEFROMFILE and GGETCOLOR, in row-major RGBA order.
+        self.assertEqual(sha256(image.rgba).hexdigest(),
+                         "6eee479df146d44ec8d37266f268ef2cdb139d20773ba47e06242e63e7ada8b4")
