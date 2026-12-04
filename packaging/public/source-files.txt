@@ -432,6 +432,7 @@ tests/bounded_terminal_suffix_fixture.py
 tests/construction_fixture.py
 tests/fixtures/b4_assignment_identity/frozen/assignment1824.py
 tests/fixtures/b4_assignment_identity/frozen/runtime.py
+tests/fixtures/bmp-native-boundaries.zip
 tests/fixtures/cli_inputmousekey/manifest.json
 tests/fixtures/cli_inputmousekey/original/ERB/SEARCHBOUND01.ERB
 tests/fixtures/cli_inputmousekey/original/emuera.config

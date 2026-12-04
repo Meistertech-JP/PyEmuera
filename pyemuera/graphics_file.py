@@ -134,6 +134,9 @@ def decode_pixels(raw):
         if raw.startswith(signature):
             bitmap.source_format = fmt
             break
+    else:
+        from .image_metafile import metafile_format
+        bitmap.source_format = metafile_format(raw) or bitmap.source_format
     return bitmap
 
 

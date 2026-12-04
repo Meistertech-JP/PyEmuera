@@ -12,6 +12,18 @@ FIXTURE = Path(__file__).parent / "fixtures/graphics_portable_formats.zip"
 
 
 class PortableImageFormats(unittest.TestCase):
+    def test_bmp_compression_and_packed_colors_match_native(self):
+        fixture = FIXTURE.with_name("bmp-native-boundaries.zip")
+        with ZipFile(fixture) as archive:
+            manifest = json.loads(archive.read("native.json"))
+            for name, expected in manifest["cases"].items():
+                with self.subTest(name=name):
+                    raw = archive.read(name)
+                    self.assertEqual(sha256(raw).hexdigest(), expected["input_sha256"])
+                    bitmap = decode_portable(raw)
+                    self.assertEqual([bitmap.width, bitmap.height], expected["size"])
+                    self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), expected["rgba_sha256"])
+
     def test_portable_exact_pixels_for_observed_native_raster_formats(self):
         with ZipFile(FIXTURE) as archive:
             expected = json.loads(archive.read("native-rgba-sha256.json"))

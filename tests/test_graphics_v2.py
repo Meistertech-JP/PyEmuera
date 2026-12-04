@@ -171,6 +171,31 @@ class GraphicsV2(Harness):
             rgba = store.read(desc['asset_id'], desc['asset_revision'], 0, 4)
             self.assertEqual(base64.b64decode(rgba['data']), bytes.fromhex('ff0000ff'))
 
+    def test_metafile_assets_preserve_source_format_and_pixels(self):
+        from hashlib import sha256
+        from test_image_metafile import GDI_PLUS_CANVASES, HOLDOUTS
+
+        for name in ('emf-overlap-clip', 'wmf-object-reuse'):
+            with self.subTest(name=name):
+                fmt = name[:3]
+                vm = self.game()
+                root = vm.root / 'resources'
+                root.mkdir()
+                path = root / f'pic.{fmt}'
+                path.write_bytes(HOLDOUTS[name])
+                (root / 'art.csv').write_text(f'pic,{path.name}', encoding='utf-8-sig')
+                self.assertEqual(vm.eval(f'GCREATEFROMFILE(8,"{path.name}")'), 1)
+                store = AssetStore()
+                assets = store.capture(vm, ['pic'])['assets']
+                self.assertEqual(len(assets), 2)
+                width, height, digest = GDI_PLUS_CANVASES[name]
+                for asset in assets:
+                    self.assertEqual(asset['source_format'], fmt)
+                    self.assertEqual((asset['width'], asset['height'], asset['format']),
+                                     (width, height, 'RGBA8'))
+                    data = store.read(asset['asset_id'], asset['asset_revision'], 0, asset['total_bytes'])
+                    self.assertEqual(sha256(base64.b64decode(data['data'])).hexdigest(), digest)
+
     def test_reused_slot_stays_readable_until_both_old_frames_are_acked(self):
         vm = self.game()
         store = AssetStore(limit_bytes=8)
