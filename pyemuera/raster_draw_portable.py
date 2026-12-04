@@ -84,9 +84,9 @@ def _axis(source_start, source_size, draw_start, draw_size, visible_start, count
     return output
 
 
-def _read_pixels(bitmap):
+def _read_pixels(rgba):
     data = array("I")
-    data.frombytes(bitmap.bytes_rgba())
+    data.frombytes(rgba)
     if byteorder != "little":
         data.byteswap()
     return data
@@ -166,6 +166,29 @@ def _rows(source, source_width, columns, x_taps, y_taps, transform):
                for (a, b, c, d), wx in x_taps)
 
 
+def _copy_opaque(dest, source, backdrop, rgba, window, source_start):
+    """Copy the visible rectangle only when every source alpha is 255."""
+    left, top, right, bottom = window
+    x, y = source_start
+    width, height = right - left, bottom - top
+    if x < 0 or y < 0 or x + width > source.width or y + height > source.height:
+        return False
+    source_stride = source.width * 4
+    row_bytes = width * 4
+    source_row = y * source_stride + x * 4
+    rows = range(source_row, source_row + height * source_stride, source_stride)
+    if any(rgba[start + 3:start + row_bytes:4].count(255) != width for start in rows):
+        return False
+    out = bytearray(backdrop)
+    target_stride = dest.width * 4
+    target_row = top * target_stride + left * 4
+    for start in rows:
+        out[target_row:target_row + row_bytes] = rgba[start:start + row_bytes]
+        target_row += target_stride
+    dest.replace_rgba(out)
+    return True
+
+
 def draw(dest, source, target, crop, matrix=None):
     """Draw into a separate surface so overlapping self-blits read old pixels."""
     x, y, sw, sh = crop
@@ -175,12 +198,21 @@ def draw(dest, source, target, crop, matrix=None):
     if (max(abs(sw), abs(sh), abs(dw), abs(dh)) > MAX_SIDE or
             max(abs(sw*sh), abs(dw*dh), source.width*source.height, dest.width*dest.height) > MAX_PIXELS):
         raise EraError("Raster transformation exceeds the canvas limit", code="E_LIMIT")
-    output = _read_pixels(dest)
     left, top = max(0, min(dx, dx+dw)), max(0, min(dy, dy+dh))
     right, bottom = min(dest.width, max(dx, dx+dw)), min(dest.height, max(dy, dy+dh))
-    if sw and sh and left < right and top < bottom:
+    visible = sw and sh and left < right and top < bottom
+    pixels = source.bytes_rgba() if visible else None
+    backdrop = pixels if visible and source is dest else dest.bytes_rgba()
+    # At a phase-zero tap the source is copied exactly when its alpha is
+    # opaque. Use the original byte snapshot also for overlapping self-blits.
+    if visible and matrix is None and sw == dw > 0 and sh == dh > 0:
+        if _copy_opaque(dest, source, backdrop, pixels, (left, top, right, bottom),
+                        (x + left - dx, y + top - dy)):
+            return
+    output = _read_pixels(backdrop)
+    if visible:
         transform = tuple(tuple(col[:4]) + (255*col[4],) for col in zip(*matrix))[:4] if matrix is not None else ()
-        pixels = _read_pixels(source)
+        original = _read_pixels(pixels)
         xs = _axis(x, sw, dx, dw, left, right-left, source.width, horizontal=True)
         ys = _axis(y, sh, dy, dh, top, bottom-top, source.height, horizontal=False)
         # The axis transform is exact at equal integer extents, which also
@@ -188,7 +220,7 @@ def draw(dest, source, target, crop, matrix=None):
         columns = sorted({sx for indices, w in xs for sx, weight in zip(indices, w) if sx >= 0 and weight})
         compact = {value: index for index, value in enumerate(columns)}
         xtaps = [(tuple(compact.get(i, -1) for i in indices), weights) for indices, weights in xs]
-        for output_y, row in enumerate(_rows(pixels, source.width, columns, xtaps, ys, transform), top):
+        for output_y, row in enumerate(_rows(original, source.width, columns, xtaps, ys, transform), top):
             start = output_y * dest.width + left
             for index, pixel in enumerate(row, start):
                 output[index] = _source_over(pixel, output[index])

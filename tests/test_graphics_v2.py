@@ -96,6 +96,21 @@ class GraphicsV2(Harness):
         with patch('pyemuera.graphics_draw.draw', draw_portable):
             self.test_native_matrix_fixtures()
 
+    def test_portable_opaque_copy_uses_the_original_overlapping_pixels(self):
+        from pyemuera.graphics_draw import draw, draw_portable
+
+        for operation in (draw, draw_portable):
+            with self.subTest(backend=operation.__name__):
+                bitmap = Bitmap(4, 3, background=0xff000000)
+                for y in range(3):
+                    for x in range(4):
+                        bitmap.set_color(x, y, 0xff000000 | (y * 4 + x))
+                revision = bitmap.revision
+                operation(bitmap, bitmap, (-1, 1, 4, 2), (0, 0, 4, 2))
+                self.assertEqual(bitmap.revision, revision + 1)
+                self.assertEqual([bitmap.color(x, y) & 255 for y in range(3) for x in range(4)],
+                                 [0, 1, 2, 3, 1, 2, 3, 7, 5, 6, 7, 11])
+
     def test_creation_crop_alpha_mask_and_slot_reuse(self):
         vm = self.game()
         for expr in ['GCREATE(1,2,1)', 'GCREATE(2,2,1)', 'GCREATE(3,2,1)',

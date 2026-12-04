@@ -30,6 +30,7 @@
   "test_graphics_v2.GraphicsV2.test_native_matrix_fixtures",
   "test_graphics_v2.GraphicsV2.test_portable_crop_alpha_and_png_without_windows_codecs",
   "test_graphics_v2.GraphicsV2.test_portable_matrix_against_the_same_native_oracle",
+  "test_graphics_v2.GraphicsV2.test_portable_opaque_copy_uses_the_original_overlapping_pixels",
   "test_graphics_v2.GraphicsV2.test_primitive_input_and_coordinates_reach_the_real_commands",
   "test_graphics_v2.GraphicsV2.test_resource_png_html_and_shared_pixels",
   "test_graphics_v2.GraphicsV2.test_reused_slot_stays_readable_until_both_old_frames_are_acked",
