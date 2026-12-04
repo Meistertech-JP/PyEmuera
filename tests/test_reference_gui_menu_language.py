@@ -129,14 +129,14 @@ class MenuLanguageTest(unittest.TestCase):
     def test_exit_confirmation_text_cancel_and_accept(self):
         self.start()
         token = self.app.input["input_id"]
-        for language, title, message in (
-            ("ja", "終了", "ゲームを終了します"),
-            ("en", "Exit", "Exit the game."),
+        for language, title, message, cancel in (
+            ("ja", "終了", "ゲームを終了します", "キャンセル"),
+            ("en", "Exit", "Exit the game.", "Cancel"),
         ):
             self.app.set_ui_language(language)
             with patch("tools.reference_gui.menus.confirm_exit", return_value=False) as confirm:
                 self.app.file_menu.invoke(title)
-                confirm.assert_called_once_with(self.root, title, message)
+                confirm.assert_called_once_with(self.root, title, message, cancel)
             self.root.update()
             self.assertEqual(self.app.input["input_id"], token)
             self.assertFalse(self.app.closed)
