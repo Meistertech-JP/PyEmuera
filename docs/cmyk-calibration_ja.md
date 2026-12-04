@@ -1,5 +1,7 @@
 # Windows の CMYK 較正を再生成する
 
+[English](cmyk-calibration.md)
+
 リポジトリ直下で、Windows 版 Python 3.10 以降を使う。`$output` に作成先の未使用のパスを指定する。Python の追加パッケージは不要。
 
 ```powershell

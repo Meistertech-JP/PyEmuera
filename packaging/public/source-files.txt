@@ -82,6 +82,8 @@ dev/survey-regression-receipts/ucunit-requirement-witnesses-16.json
 docs/cli-inputmousekey.md
 docs/cli.md
 docs/cli_ja.md
+docs/cmyk-calibration.md
+docs/cmyk-calibration_ja.md
 docs/features.md
 docs/features_ja.md
 docs/gui-jsonl.md
@@ -3959,6 +3961,7 @@ tools/build_pyz.py
 tools/build_release_archives.py
 tools/build_release_status.py
 tools/build_status.py
+tools/calibrate_cmyk_windows.py
 tools/capture_process_r8.py
 tools/framework_arraysort_r50.cs
 tools/framework_oracle_r49.cs

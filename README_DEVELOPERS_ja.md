@@ -290,5 +290,6 @@ python -m pyemuera バリアントフォルダー --expression-backend closures
 - PyEmuera 本体は MIT License（`LICENSE`）です。
 - 第三者の権利表示はソースの `THIRD_PARTY_NOTICES.md` と実行用 ZIP の `THIRD_PARTY_NOTICES.txt` にあります。
 - `tests/fixtures/r44_native_diagnostics/` には、テストで原文と照合するため、Emuera のソースファイル 5 点を改変せずに収録しています。これらは PyEmuera の MIT License ではなく、Emuera のライセンス（`licenses/Emuera1824.txt`）に従います。
-- 照合データ（`pyemuera/resources/`）は Microsoft の公開データを元にしています（`THIRD_PARTY_MS_NLS_NOTICE_ja.md`）。生成に使ったスクリプトはこの配布物に含まれていないため、配布物だけから照合データを作り直すことはできません。
+- 文字列の照合順序に使うデータは Microsoft の公開データを元にしています（`THIRD_PARTY_MS_NLS_NOTICE_ja.md`）。この文字列照合データの生成スクリプトは配布物に含まれていません。
+- CMYK・YCCK JPEG の表示色には、Windows の色変換 API の入出力を独立に測定した較正データを使います。ソース ZIP に同梱したツールで再生成できます。[較正の再現手順](docs/cmyk-calibration_ja.md)
 - 参照した資料は `SOURCES.md` にあります。テストデータにバリアント本体やバリアントの文章は含まれていません。
