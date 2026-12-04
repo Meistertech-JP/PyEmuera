@@ -1,0 +1,444 @@
+"""Bounded, standard-library playback into the straight ARGB import canvas.
+
+The allowlists cover axis-aligned rectangles, rectangular intersection clips,
+solid and null pens/brushes, and their object table operations. WMF playback
+uses 96-unit placeable headers and text or bounded anisotropic mapping. EMF
+playback uses a zero-origin frame with a device-pixel grid. Fractional EMF
+playback is limited to the default-pen rectangle case described below.
+
+Remaining families require separate playback rules: lines, polylines, curves,
+polygons, paths, text and fonts, regions and other clipping operations, bitmaps
+and raster ops, palettes and color profiles, saved DC state, other mapping
+modes and world transforms, patterned brushes and noncosmetic pens, EMF+
+and other comments, driver escapes, OpenGL and unknown records. An allowlist
+miss raises Unsupported. A broken header, record or object reference raises
+ValueError. The caller receives a Bitmap only after the whole stream passes.
+"""
+
+from functools import reduce
+from operator import xor
+from struct import calcsize, iter_unpack, unpack_from
+
+from .errors import Unsupported
+from .graphics_memory import Bitmap
+
+
+_PLACEABLE = b'\xd7\xcd\xc6\x9a'
+_EMF_SIGNATURE = b' EMF'
+_MAX_BYTES = 4 * 1024 * 1024
+_MAX_RECORDS = 16384
+_MAX_OBJECTS = 1024
+_MAX_DIMENSION = 8192
+_MAX_PIXELS = 4 * 1024 * 1024
+_MAX_PAINT = 16 * 1024 * 1024
+
+_WHITE = b'\xff\xff\xff\xff'
+_BLACK = b'\x00\x00\x00\xff'
+_EMF_STOCK = {
+    0x80000000: ('brush', _WHITE),
+    0x80000004: ('brush', _BLACK),
+    0x80000005: ('brush', None),
+    0x80000006: ('pen', _WHITE),
+    0x80000007: ('pen', _BLACK),
+    0x80000008: ('pen', None),
+}
+
+_EMF_RECORDS = {
+    14: ('eof', 'III'),
+    30: ('clip', '4i'),
+    37: ('select', 'I'),
+    38: ('create_pen', 'IIiiI'),
+    39: ('create_brush', 'IIII'),
+    40: ('delete', 'I'),
+    43: ('rectangle', '4i'),
+}
+_WMF_RECORDS = {
+    0: ('eof', ''),
+    0x0103: ('map_mode', 'h'),
+    0x012D: ('select', 'H'),
+    0x01F0: ('delete', 'H'),
+    0x020B: ('window_org', 'hh'),
+    0x020C: ('window_ext', 'hh'),
+    0x02FA: ('create_pen', 'HhhI'),
+    0x02FC: ('create_brush', 'HIH'),
+    0x0416: ('clip', '4h'),
+    0x041B: ('rectangle', '4h'),
+    0x0626: ('escape', None),
+}
+_WMF_MAPPING_ORDER = {'map_mode': 1, 'window_org': 2, 'window_ext': 3}
+
+
+def metafile_format(raw):
+    """Recognize EMF and both WMF headers by signature, independent of filename."""
+    if raw.startswith(_PLACEABLE):
+        return 'wmf'
+    if raw[:4] == b'\x01\x00\x00\x00' and raw[40:44] == _EMF_SIGNATURE:
+        return 'emf'
+    if raw[:4] in (b'\x01\x00\x09\x00', b'\x02\x00\x09\x00'):
+        return 'wmf'
+    return None
+
+
+def decode_metafile(raw):
+    """Return the Bitmap equivalent of drawing the metafile onto a clean canvas."""
+    fmt = metafile_format(raw)
+    if fmt is None:
+        raise Unsupported('Unrecognized WMF or EMF header')
+    if len(raw) > _MAX_BYTES:
+        raise ValueError('Metafile exceeds the input budget')
+    if fmt == 'emf':
+        canvas = _play_emf(raw, paint=True)
+    elif raw.startswith(_PLACEABLE):
+        canvas = _play_wmf(raw)
+    else:
+        raise Unsupported('Portable WMF requires a placeable header')
+    return Bitmap(canvas.width, canvas.height, rgba=canvas.pixels, source_format=fmt)
+
+
+def _records(raw, offset, *, emf):
+    """Validate record framing and yield (operation, payload, start, end)."""
+    header_size, specs, fmt = (8, _EMF_RECORDS, 'EMF') if emf else (6, _WMF_RECORDS, 'WMF')
+    for _ in range(_MAX_RECORDS):
+        if offset + header_size > len(raw):
+            raise ValueError(f'Missing {fmt} EOF or truncated record header')
+        if emf:
+            kind, size = unpack_from('<II', raw, offset)
+        else:
+            words, kind = unpack_from('<IH', raw, offset)
+            size = words * 2
+        end = offset + size
+        if size < header_size or end > len(raw) or (emf and size % 4):
+            raise ValueError(f'Invalid {fmt} record length at offset {offset}')
+        if kind not in specs:
+            if emf and kind == 1:
+                raise ValueError('Duplicate EMF header')
+            raise Unsupported(f'Unsupported {fmt} record 0x{kind:04X} at offset {offset}')
+        operation, layout = specs[kind]
+        if operation == 'eof' and end != len(raw):
+            raise ValueError(f'Trailing data after {fmt} EOF')
+        payload = memoryview(raw)[offset + header_size:end]
+        values = payload
+        if layout is not None:
+            layout = '<' + layout
+            if len(payload) != calcsize(layout):
+                raise ValueError(f'Invalid {fmt} {operation} record length')
+            values = unpack_from(layout, payload)
+        yield operation, values, offset, end
+        if operation == 'eof':
+            return
+        offset = end
+    raise ValueError(f'{fmt} exceeds the record budget')
+
+
+def _round_coordinate(numerator, denominator):
+    # The supported WMF half-scale rounds device coordinates toward +∞ at ties.
+    return (2 * numerator + denominator) // (2 * denominator)
+
+
+def _color(color):
+    if color >> 24:
+        raise Unsupported('Metafile palette-indexed or tagged COLORREF')
+    return color.to_bytes(3, 'little') + b'\xff'
+
+
+def _brush(style, color, hatch):
+    if style == 1:
+        return 'brush', None
+    if style != 0 or hatch:
+        raise Unsupported('Metafile brush must be solid or null')
+    return 'brush', _color(color)
+
+
+def _pen(style, width, height, color):
+    if style == 5:
+        return 'pen', None
+    if style != 0 or width not in (0, 1) or height:
+        raise Unsupported('Metafile pen must be cosmetic solid or null')
+    return 'pen', _color(color)
+
+
+class _Canvas:
+    def __init__(self, width, height, handles, *, emf, paint=True):
+        if not (0 < width <= _MAX_DIMENSION and 0 < height <= _MAX_DIMENSION
+                and width * height <= _MAX_PIXELS):
+            raise ValueError('Metafile dimensions exceed the canvas budget')
+        if handles > _MAX_OBJECTS:
+            raise ValueError('Metafile exceeds the object budget')
+        self.width, self.height = width, height
+        self.clip = (0, 0, width, height)
+        self.pixels = bytearray(width * height * 4) if paint else None
+        self.remaining_paint = _MAX_PAINT
+        self.emf = emf
+        self.objects = [None] * handles
+        self.selection = {'pen': None, 'brush': None}
+        self.colors = {'pen': _BLACK, 'brush': _WHITE}
+
+    def create(self, obj, handle=None):
+        if handle is None:
+            try:
+                handle = self.objects.index(None)
+            except ValueError as exc:
+                raise ValueError('WMF object table is full') from exc
+        if (self.emf and handle == 0) or handle >= len(self.objects) or self.objects[handle] is not None:
+            raise ValueError('Invalid or duplicate metafile object handle')
+        self.objects[handle] = obj
+
+    def object_at(self, handle):
+        if handle >= len(self.objects) or self.objects[handle] is None:
+            raise ValueError('Undefined metafile object handle')
+        return self.objects[handle]
+
+    def select(self, handle):
+        if self.emf and handle & 0x80000000:
+            if handle not in _EMF_STOCK:
+                raise Unsupported(f'Unsupported EMF stock object 0x{handle:08X}')
+            kind, color = _EMF_STOCK[handle]
+        else:
+            kind, color = self.object_at(handle)
+        self.colors[kind] = color
+        self.selection[kind] = handle
+
+    def delete(self, handle):
+        kind, _ = self.object_at(handle)
+        if self.selection[kind] == handle:
+            raise ValueError('Cannot delete the selected metafile object')
+        self.objects[handle] = None
+
+    def intersect(self, box):
+        left, top, right, bottom = self.clip
+        x0, y0, x1, y1 = box
+        self.clip = max(left, x0), max(top, y0), min(right, x1), min(bottom, y1)
+
+    def fill(self, color, left, top, right, bottom):
+        if color is None:
+            return
+        x0, y0, x1, y1 = self.clip
+        left, top = max(left, x0), max(top, y0)
+        right, bottom = min(right, x1), min(bottom, y1)
+        if left >= right or top >= bottom:
+            return
+        self.remaining_paint -= (right - left) * (bottom - top)
+        if self.remaining_paint < 0:
+            raise ValueError('Metafile exceeds the paint budget')
+        if self.pixels is not None:
+            row = color * (right - left)
+            for y in range(top, bottom):
+                start = (y * self.width + left) * 4
+                self.pixels[start:start + len(row)] = row
+
+    def rectangle(self, box):
+        left, top, right, bottom = box
+        brush, pen = self.colors['brush'], self.colors['pen']
+        if left >= right or top >= bottom:
+            return
+        if pen is None:
+            # Drop the far pixel on each axis for a null pen.
+            self.fill(brush, left, top, right - 1, bottom - 1)
+            return
+        self.fill(brush, left + 1, top + 1, right - 1, bottom - 1)
+        self.fill(pen, left, top, right, top + 1)
+        self.fill(pen, left, bottom - 1, right, bottom)
+        self.fill(pen, left, top + 1, left + 1, bottom - 1)
+        self.fill(pen, right - 1, top + 1, right, bottom - 1)
+
+
+def _check_box(box):
+    left, top, right, bottom = box
+    if left > right or top > bottom:
+        raise Unsupported('Inverted metafile rectangle or clip')
+    if max(map(abs, box)) > 32768:
+        raise Unsupported('Metafile rectangle or clip exceeds the coordinate range')
+
+
+def _play_emf(raw, *, paint):
+    if len(raw) < 88 or raw[40:44] != _EMF_SIGNATURE:
+        raise ValueError('Missing or truncated EMF header')
+    kind, header_size = unpack_from('<II', raw)
+    version, size, count, handles, reserved, desc, desc_offset, palette = unpack_from('<IIIHHIII', raw, 44)
+    if (kind != 1 or header_size < 88 or header_size > len(raw) or header_size % 4
+            or size != len(raw) or not 2 <= count <= _MAX_RECORDS + 1 or not handles or reserved):
+        raise ValueError('Invalid EMF header length, count or handle table')
+    if version != 0x10000 or header_size not in (88, 100, 108) or desc or desc_offset or palette:
+        raise Unsupported('Unsupported EMF header version, description or palette')
+    if header_size >= 100 and any(unpack_from('<III', raw, 88)):
+        raise Unsupported('EMF pixel formats and OpenGL data are unsupported')
+    if header_size == 108 and min(unpack_from('<2i', raw, 100)) < 0:
+        raise ValueError('Invalid EMF reference device size in micrometers')
+
+    left, top, right, bottom = unpack_from('<4i', raw, 24)
+    px, py, mm_x, mm_y = unpack_from('<4i', raw, 72)
+    if not (min(px, py, mm_x, mm_y) > 0 and right > left and bottom > top):
+        raise ValueError('Invalid EMF physical frame or reference device')
+    if left or top:
+        raise Unsupported('Portable EMF requires a zero-origin physical frame')
+    if max(px, py, mm_x, mm_y, right, bottom) >= 1 << 24:
+        raise Unsupported('EMF reference device or frame exceeds the coordinate range')
+    x_num, y_num = right * px, bottom * py
+    x_den, y_den = mm_x * 100, mm_y * 100
+    x_fraction, y_fraction = x_num % x_den, y_num % y_den
+    if 2 * x_fraction == x_den or 2 * y_fraction == y_den:
+        raise Unsupported('EMF frame extent falls on a half-pixel boundary')
+    # GDI+ uses the physical frame and the reference device resolution. The
+    # inclusive frame extent adds one more canvas pixel.
+    x_extent = _round_coordinate(x_num, x_den)
+    y_extent = _round_coordinate(y_num, y_den)
+    fractional = bool(x_fraction or y_fraction)
+    canvas = _Canvas(x_extent + 1, y_extent + 1, handles, emf=True, paint=paint)
+
+    for index, (op, p, _, _) in enumerate(_records(raw, header_size, emf=True), 2):
+        if index > count:
+            raise ValueError('EMF record count disagrees with header')
+        if op == 'eof':
+            entries, palette_offset, last_size = p
+            if entries:
+                raise Unsupported('EMF EOF palettes are unsupported')
+            if palette_offset not in (0, 16) or last_size != 20 or index != count:
+                raise ValueError('Invalid EMF EOF or record count')
+            return canvas
+        if fractional:
+            # Fractional frame scaling can move individual edges and pen
+            # corners. The Native fixture is a single origin-aligned default
+            # rectangle. Accept that geometry when both far edges expand by
+            # less than half a pixel and fit inside the destination.
+            if op != 'rectangle' or index != 2 or count != 3:
+                raise Unsupported('Fractional EMF frame requires one default rectangle')
+            x0, y0, x1, y1 = p
+            if (x0 or y0 or not 2 <= x1 < x_extent or not 2 <= y1 < y_extent
+                    or not 0 <= 2 * x1 * (x_extent * x_den - x_num) < x_num
+                    or not 0 <= 2 * y1 * (y_extent * y_den - y_num) < y_num):
+                raise Unsupported('Fractional EMF frame would move rectangle edges')
+        if op == 'rectangle':
+            _check_box(p)
+            x0, y0, x1, y1 = p
+            canvas.rectangle((x0, y0, x1 + 1, y1 + 1))
+        elif op == 'clip':
+            _check_box(p)
+            canvas.intersect(p)
+        elif op == 'create_pen':
+            canvas.create(_pen(*p[1:]), p[0])
+        elif op == 'create_brush':
+            canvas.create(_brush(*p[1:]), p[0])
+        elif op == 'select':
+            canvas.select(p[0])
+        elif op == 'delete':
+            canvas.delete(p[0])
+
+
+def _wmf_embedded_emf(raw, data):
+    if len(data) < 4:
+        raise ValueError('Truncated WMF escape')
+    escape, byte_count = unpack_from('<HH', data)
+    if len(data) != 4 + byte_count + (byte_count % 2):
+        raise ValueError('Invalid WMF escape byte count')
+    if escape != 15:
+        raise Unsupported(f'Unsupported WMF escape {escape}')
+    if byte_count < 34:
+        raise ValueError('Truncated WMF embedded EMF comment')
+    signature, kind, version, checksum, flags, chunks, size, remaining, total = unpack_from('<IIIHIIIII', data, 4)
+    if signature != 0x43464D57 or kind != 1 or flags or not chunks:
+        raise ValueError('Invalid WMF embedded EMF comment header')
+    if version != 0x10000 or chunks != 1:
+        raise Unsupported('Unsupported WMF embedded EMF version or continuation')
+    if remaining or byte_count != size + 34 or size != total or size % 4 or not 88 <= size <= 8192:
+        raise ValueError('Invalid WMF embedded EMF length')
+    embedded = data[38:]
+    specified = reduce(xor, (word for (word,) in iter_unpack('<H', embedded)), 0xFFFF)
+    # GetWinMetaFileBits writes a zero-sum checksum over the WMF words.
+    if checksum != specified and sum(word for (word,) in iter_unpack('<H', memoryview(raw)[22:])) & 0xFFFF:
+        raise ValueError('Invalid WMF embedded EMF checksum')
+    # GDI+ plays the WMF records for the placeable image. Validate the alternate
+    # stream as well, without allocating a second canvas or replaying it over WMF.
+    _play_emf(embedded, paint=False)
+
+
+def _play_wmf(raw):
+    if len(raw) < 40 or len(raw) % 2:
+        raise ValueError('Truncated placeable WMF header or word')
+    _, handle, left, top, right, bottom, inch, reserved, checksum = unpack_from('<IH4hHIH', raw)
+    if reduce(xor, unpack_from('<10H', raw)) != checksum or handle or reserved:
+        raise ValueError('Invalid placeable WMF header or checksum')
+    if not (inch and right > left and bottom > top):
+        raise ValueError('Invalid placeable WMF bounding box or units')
+    if inch != 96:
+        raise Unsupported('Portable WMF requires 96 logical units per inch')
+    kind, header_words, version, words, handles, largest, members = unpack_from('<HHHIHIH', raw, 22)
+    if kind not in (1, 2) or header_words != 9 or words * 2 != len(raw) - 22 or members or largest < 3:
+        raise ValueError('Invalid WMF standard header')
+    if version not in (0x100, 0x300):
+        raise Unsupported('Unsupported WMF version')
+    canvas = _Canvas(right - left, bottom - top, handles, emf=False)
+    mode, origin, extent = 1, (left, top), None
+    dimensions = canvas.width, canvas.height
+    mapping_step = 0
+    playback = fit_frame = False
+    max_words = 0
+    for op, p, offset, end in _records(raw, 40, emf=False):
+        max_words = max(max_words, (end - offset) // 2)
+        if max_words > largest or (op == 'eof' and max_words != largest):
+            raise ValueError('WMF maximum record length disagrees with header')
+        if op == 'eof':
+            if mode == 8 and extent is None:
+                raise Unsupported('WMF anisotropic playback requires an explicit window extent')
+            if fit_frame and not playback:
+                raise Unsupported('WMF frame-fit mapping requires one default rectangle')
+            return canvas
+        if op in _WMF_MAPPING_ORDER:
+            if playback or _WMF_MAPPING_ORDER[op] <= mapping_step:
+                raise Unsupported('WMF mapping must be defined once before playback')
+            mapping_step = _WMF_MAPPING_ORDER[op]
+        elif op != 'escape':
+            if fit_frame and (playback or op != 'rectangle'):
+                raise Unsupported('WMF frame-fit mapping requires one default rectangle')
+            playback = True
+        if op == 'escape':
+            if offset != 40:
+                raise Unsupported('WMF embedded EMF must precede playback records')
+            _wmf_embedded_emf(raw, p)
+        elif op == 'map_mode':
+            mode = p[0]
+            if mode not in (1, 8):
+                raise Unsupported(f'Unsupported WMF mapping mode {mode}')
+            if mode == 8:
+                origin = (0, 0)
+        elif op == 'window_org':
+            origin = p[::-1]
+        elif op == 'window_ext':
+            if mode != 8 or min(p) <= 0:
+                raise Unsupported('WMF window extent requires positive anisotropic mapping')
+            extent = p[::-1]
+            ex, ey = extent
+            width, height = dimensions
+            fit_frame = (extent == (width + 1, height + 1)
+                         and origin == (0, 0) and (left, top) == (0, 0))
+            if not fit_frame and (ex not in (width, 2 * width) or ey not in (height, 2 * height)):
+                raise Unsupported('WMF window scale must be one or one-half on each axis')
+        elif op in ('rectangle', 'clip'):
+            y1, x1, y0, x0 = p
+            _check_box((x0, y0, x1, y1))
+            ox, oy = origin
+            x0, y0, x1, y1 = x0 - ox, y0 - oy, x1 - ox, y1 - oy
+            if mode == 8:
+                if extent is None:
+                    raise Unsupported('WMF anisotropic playback requires an explicit window extent')
+                # The observed GetWinMetaFileBits mapping shrinks a default
+                # full-placeable rectangle by one pixel on each axis.
+                if fit_frame and (x0, y0, x1, y1) != (0, 0, *dimensions):
+                    raise Unsupported('WMF frame-fit rectangle must match the placeable bounds')
+                ex, ey = extent
+                x0, x1 = (_round_coordinate(x * canvas.width, ex) for x in (x0, x1))
+                y0, y1 = (_round_coordinate(y * canvas.height, ey) for y in (y0, y1))
+            box = x0, y0, x1, y1
+            if op == 'clip':
+                canvas.intersect(box)
+            else:
+                if x1 - x0 < 2 or y1 - y0 < 2:
+                    raise Unsupported('WMF rectangle is thinner than two device pixels')
+                canvas.rectangle(box)
+        elif op == 'create_pen':
+            canvas.create(_pen(*p))
+        elif op == 'create_brush':
+            canvas.create(_brush(*p))
+        elif op == 'select':
+            canvas.select(p[0])
+        elif op == 'delete':
+            canvas.delete(p[0])

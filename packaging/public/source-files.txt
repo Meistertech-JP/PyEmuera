@@ -325,10 +325,12 @@ pyemuera/html1824.py
 pyemuera/image_bmp.py
 pyemuera/image_gif.py
 pyemuera/image_ico.py
+pyemuera/image_metafile.py
 pyemuera/image_tiff.py
 pyemuera/input_commands.py
 pyemuera/internal_state.py
 pyemuera/journal.py
+pyemuera/jpeg_idct.py
 pyemuera/jpeg_stdlib.py
 pyemuera/jsonl_api.py
 pyemuera/jsonl_v2.py
@@ -3732,6 +3734,7 @@ tests/test_gui_distribution.py
 tests/test_gui_tooltip.py
 tests/test_gui_translation_credentials.py
 tests/test_gui_translation_setup.py
+tests/test_image_metafile.py
 tests/test_image_tiff_ico.py
 tests/test_input_html_a8.py
 tests/test_instruction_policy.py

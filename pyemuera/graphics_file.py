@@ -159,6 +159,9 @@ def decode_portable(raw):
         from .image_ico import decode_ico
         width, height, rgba = decode_ico(raw)
     else:
+        from .image_metafile import decode_metafile, metafile_format
+        if metafile_format(raw):
+            return decode_metafile(raw)
         raise Unsupported('No portable decoder is available for this image format')
     return Bitmap(width, height, rgba=rgba)
 
