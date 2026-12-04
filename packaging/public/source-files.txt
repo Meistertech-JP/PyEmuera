@@ -327,6 +327,7 @@ pyemuera/image_gif.py
 pyemuera/image_ico.py
 pyemuera/image_metafile.py
 pyemuera/image_tiff.py
+pyemuera/image_tiff_ccitt.py
 pyemuera/input_commands.py
 pyemuera/internal_state.py
 pyemuera/journal.py
@@ -662,6 +663,7 @@ tests/fixtures/framework_inline_candidate_regressions.json
 tests/fixtures/framework_separator_regression_controls.json
 tests/fixtures/graphics_portable_formats.zip
 tests/fixtures/graphics_v2_matrix.json
+tests/fixtures/jpeg-vertical-subsampling.jpg
 tests/fixtures/match-cmatch-order/CMATCHORDER01.ERB
 tests/fixtures/match-cmatch-order/MATCHORDER01.ERB
 tests/fixtures/match-cmatch-order/MATCHORDER02.ERB
