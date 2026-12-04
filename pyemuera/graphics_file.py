@@ -169,6 +169,16 @@ def read_bitmap(path, *, extended=False):
     try:
         raw = path.read_bytes()
         if extended:
+            if raw.startswith((b'II*\x00', b'MM\x00*')):
+                import os
+                if os.name == 'nt':
+                    from .raster_windows import decode
+                    bitmap = decode(raw, canvas=True)
+                    bitmap.source_format = 'tiff'
+                    return bitmap
+                from .image_tiff import decode_tiff
+                width, height, rgba = decode_tiff(raw, canvas=True)
+                return Bitmap(width, height, rgba=rgba, source_format='tiff')
             return _copy_png_for_native(decode_pixels(raw))
         if raw.startswith(b'BM'):
             return _bitmap_bmp(raw)

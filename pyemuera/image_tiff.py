@@ -364,8 +364,8 @@ def _rgb(samples, palette, photometric, extras):
     return bytes((channels[0], channels[1], channels[2], alpha))
 
 
-def decode_tiff(raw):
-    """Return width, height, and tightly packed straight RGBA bytes."""
+def decode_tiff(raw, *, canvas=False):
+    """Return straight RGBA, optionally as copied into an Emuera graphics bitmap."""
     if not isinstance(raw, (bytes, bytearray, memoryview)):
         raise ValueError("TIFF input must be bytes")
     raw = memoryview(raw).tobytes()
@@ -394,6 +394,9 @@ def decode_tiff(raw):
     if any(value not in (0, 1, 2) for value in extras):
         raise ValueError("Unsupported TIFF extra sample")
     depth = bits[0]
+    associated = photometric == 2 and samples == 4 and depth == 8 and extras == (1,)
+    if canvas and not associated:
+        from .graphics_memory import native_color_table
     if depth == 16 and (
         photometric not in (0, 1, 2) or samples != (3 if photometric == 2 else 1)
         or predictor != 1 or extras
@@ -485,6 +488,21 @@ def decode_tiff(raw):
             target = ((tile_y + y) * width + tile_x) * 4
             for x in range(columns):
                 start = ((y * stored_columns + x) * samples)
-                pixel = _rgb(values[start:start + samples], palette, photometric, extras)
+                components = values[start:start + samples]
+                if associated:
+                    red, green, blue, alpha = components
+                    if alpha:
+                        # The source is already premultiplied. Copy its channels once.
+                        reciprocal = (255 << 16) // alpha
+                        pixel = bytes((min(255, red * reciprocal >> 16),
+                                       min(255, green * reciprocal >> 16),
+                                       min(255, blue * reciprocal >> 16), alpha))
+                    else:
+                        pixel = bytes(4) if canvas else components
+                else:
+                    pixel = _rgb(components, palette, photometric, extras)
+                    if canvas and pixel[3] != 255:
+                        colors = native_color_table(pixel[3])
+                        pixel = bytes((colors[pixel[0]], colors[pixel[1]], colors[pixel[2]], pixel[3]))
                 rgba[target + x * 4:target + x * 4 + 4] = pixel
     return width, height, rgba

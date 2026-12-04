@@ -43,6 +43,7 @@ def library():
         'GdipCreateImageAttributes': [P], 'GdipDisposeImageAttributes': [P],
         'GdipSetImageAttributesColorMatrix': [P, I, I, P, P, I],
         'GdipDrawImageRectRectI': [P, P] + [I] * 9 + [P, P, P],
+        'GdipDrawImageRectI': [P, P, I, I, I, I],
         'GdipCreateBitmapFromStream': [P, P], 'GdipGetImageWidth': [P, P],
         'GdipGetImageHeight': [P, P], 'GdipBitmapLockBits': [P, P, U, I, P],
         'GdipBitmapUnlockBits': [P, P],
@@ -103,7 +104,7 @@ def draw(dest, source, target, crop, matrix):
     dest.replace_native_pixels(pixels)
 
 
-def decode(raw):
+def decode(raw, *, canvas=False):
     """Decode the exact bytes supplied; GDI+ retains the stream until disposal."""
     api = library()
     create = C.WinDLL('shlwapi').SHCreateMemStream
@@ -124,6 +125,18 @@ def decode(raw):
         w, h = w.value, h.value
         if not (0 < w <= 8192 and 0 < h <= 8192):
             raise EraError('Image dimensions outside the graphics budget', code='E_RESOURCE')
+        if canvas:
+            # GraphicsImage.GCreateFromF draws the decoded image into a fresh
+            # ARGB bitmap. Locking as straight ARGB before drawing loses
+            # precision when the source is already premultiplied.
+            bitmap = Bitmap(w, h)
+            pixels = bitmap.native_pixels()
+            dest, _ = stack.enter_context(surface(bitmap, pixels))
+            graphics = P()
+            status(api.GdipGetImageGraphicsContext(dest, C.byref(graphics)))
+            stack.callback(api.GdipDeleteGraphics, graphics)
+            status(api.GdipDrawImageRectI(graphics, handle, 0, 0, w, h))
+            return bitmap
         bits = BitmapData()
         status(api.GdipBitmapLockBits(handle, C.byref(Rect(0, 0, w, h)), 1, PIXEL_FORMAT, C.byref(bits)))
         stack.callback(api.GdipBitmapUnlockBits, handle, C.byref(bits))

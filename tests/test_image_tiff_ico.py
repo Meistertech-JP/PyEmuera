@@ -98,6 +98,13 @@ class PortableTiffIcoTests(unittest.TestCase):
         _width, _height, rgba = decode_tiff(_tiff(2, 1, 1, gray, photometric=1))
         self.assertEqual(bytes(rgba), bytes((0, 0, 0, 255, 255, 255, 255, 255)))
 
+    def test_associated_tiff_alpha_is_copied_without_round_tripping(self):
+        # Native GGETCOLOR for an already premultiplied TIFF. The 16.16
+        # reciprocal makes the fully scaled green 254 instead of 255 at alpha 7.
+        data = _tiff(2, 1, 4, bytes((3, 7, 9, 7, 0, 0, 255, 0)), extra=(1,))
+        self.assertEqual(decode_tiff(data), (2, 1, bytes((109, 254, 255, 7, 0, 0, 255, 0))))
+        self.assertEqual(decode_tiff(data, canvas=True), (2, 1, bytes((109, 254, 255, 7, 0, 0, 0, 0))))
+
     def test_gray16_emulates_native_quantization_boundaries(self):
         samples = (0, 124, 125, 126, 127, 128, 379, 32758, 32759, 32776, 32777, 65535)
         cases = (
