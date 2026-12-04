@@ -38,6 +38,7 @@ def library():
         'GdiplusStartup': [P, P, P], 'GdiplusShutdown': [C.c_size_t],
         'GdipCreateBitmapFromScan0': [I, I, I, I, P, P], 'GdipDisposeImage': [P],
         'GdipGetImageGraphicsContext': [P, P], 'GdipDeleteGraphics': [P],
+        'GdipSetPixelOffsetMode': [P, I], 'GdipSetInterpolationMode': [P, I],
         'GdipCreateFontFamilyFromName': [C.c_wchar_p, P, P], 'GdipGetGenericFontFamilySansSerif': [P],
         'GdipCreateFont': [P, C.c_float, I, I, P], 'GdipDeleteFont': [P], 'GdipDeleteFontFamily': [P],
         'GdipCreateImageAttributes': [P], 'GdipDisposeImageAttributes': [P],
@@ -95,6 +96,10 @@ def draw(dest, source, target, crop, matrix):
         graphics, attrs = P(), P()
         status(api.GdipGetImageGraphicsContext(dst, C.byref(graphics)))
         stack.callback(api.GdipDeleteGraphics, graphics)
+        # GraphicsImage.GCreate configures subsequent draws this way. Its
+        # GCreateFromF initial copy happens before these modes are set.
+        status(api.GdipSetPixelOffsetMode(graphics, 4))  # PixelOffsetMode.Half
+        status(api.GdipSetInterpolationMode(graphics, 4))  # InterpolationMode.Bicubic
         if matrix is not None:
             status(api.GdipCreateImageAttributes(C.byref(attrs)))
             stack.callback(api.GdipDisposeImageAttributes, attrs)
