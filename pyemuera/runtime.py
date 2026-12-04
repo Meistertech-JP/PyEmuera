@@ -163,7 +163,8 @@ class VM:
 
         self.rng = EngineRandom(seed)
         self._compat_rand = boolean(data.config.get('CompatiRAND', 'NO'))
-        self.allow_full_space = boolean(program.config.get('SystemAllowFullSpace', 'YES'))
+        program_config = getattr(program, 'config', {})
+        self.allow_full_space = boolean(program_config.get('SystemAllowFullSpace', 'YES'))
         self.require_character_index = boolean(data.config.get('SystemNoTarget', 'NO'))
         self.frames: list[Frame] = []
         self.steps = 0
