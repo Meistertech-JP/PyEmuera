@@ -54,6 +54,7 @@ class Function:
     locals_size: str = ''
     uid: int = 0
     entry_error: EraError | None = None
+    parameter_error: str | None = None
     structure_diagnostics: list = field(default_factory=list)
 
 
@@ -134,16 +135,35 @@ def command(text: str) -> tuple[str, str]:
     return first.upper(), rest
 
 
+class FunctionSubnameError(EraError):
+    def __init__(self, name, cause):
+        super().__init__(cause.message, code=cause.code)
+        self.name = name
+
+
 def parse_signature(text: str):
     # ParseLabelLine removes one @, then LexicalAnalyzer skips ERB whitespace.
     text = text.strip(' \t\u3000')
     if text.startswith('@'):
         text = text[1:].lstrip(' \t\u3000')
-    m = re.match(r'([^\s,(]+)\s*(.*)$', text)
+    m = re.match(r'([^\s,(\[]+)\s*(.*)$', text)
     if not m:
         raise EraError('Invalid function header', code='E_SYNTAX')
     name, tail = m.group(1).upper(), m.group(2).strip()
     if not IDENT.fullmatch(name) or '@' in name:
+        raise EraError('Invalid function header', code='E_SYNTAX',
+                       diagnostic_message='関数名が不正であるか存在しません')
+    if tail.startswith('['):
+        # ErbLoader.cs:453–474 and 513–527. The label survives lexing and
+        # the argument pass marks it as failed when a subname terminator fails.
+        from .call_syntax import SubnameTerminatorError, parse_call
+
+        try:
+            parse_call(name + tail)
+        except SubnameTerminatorError as error:
+            raise FunctionSubnameError(name, error) from error
+        except EraError:
+            pass
         raise EraError('Invalid function header', code='E_SYNTAX',
                        diagnostic_message='関数名が不正であるか存在しません')
     if tail.startswith('('):
@@ -333,11 +353,21 @@ class Program:
                     if not raw.text.startswith('#'):
                         self.enabled_line_count += 1
                     if raw.text.startswith('@'):
+                        parameter_error = None
                         try:
                             from .load_registration import header_delimiters
 
                             header_delimiters(self.expand(raw.text))
                             name, params = parse_signature(self.expand(raw.text))
+                        except FunctionSubnameError as error:
+                            name, params = error.name, []
+                            parameter_error = error.message
+                            source = self.original_source[raw.location.path][raw.location.line - 1]
+                            self.definition_diagnostics.append(LoadDiagnostic(
+                                2, 'function_arguments', raw.location, source,
+                                f'関数@{name} の引数のエラー:{parameter_error}',
+                                len(self.definition_diagnostics), phase='load-time',
+                            ))
                         except EraError as e:
                             from .load_registration import register
 
@@ -377,7 +407,8 @@ class Program:
                                     phase='lexical-registration',
                                 )
                             )
-                        current = Function(name, params, raw.location, uid=uid)
+                        current = Function(name, params, raw.location, uid=uid,
+                                           parameter_error=parameter_error)
                         batch.append(current)
                         uid += 1
                         self.functions.setdefault(name, []).append(current)

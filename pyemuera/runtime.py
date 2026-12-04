@@ -1029,6 +1029,8 @@ class VM:
         Frame-limit checks stay after actual evaluation and scope allocation.
         Binding failure pops this frame while keeping prior storage effects.
         """
+        if f.parameter_error is not None:
+            raise EraError('ロード時に解析に失敗した関数が呼び出されました', code='E_FUNCTION')
         actuals = actuals or []
         if len(actuals) > len(f.parameters):
             raise EraError(f'@{f.name}: too many arguments', code='E_ARGUMENT')

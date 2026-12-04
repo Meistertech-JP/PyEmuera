@@ -18,6 +18,10 @@ from .text import (
 )
 
 
+class SubnameTerminatorError(EraError):
+    """The lexer accepted the subname but its argument parser did not."""
+
+
 @dataclass(frozen=True)
 class CallSyntax:
     target: str
@@ -121,7 +125,7 @@ def parse_call(text, form=False, validate_subname=None):
                 # or evaluation. Never execute ++, functions, or RNG here.
                 validate_subname(node)
             separator = ',' if len(split_args(inner)) > 1 else ']'
-            raise EraError(
+            raise SubnameTerminatorError(
                 "構文解釈中に予期しない記号'" + separator + "'を発見しました",
                 code='E_SYNTAX',
             )

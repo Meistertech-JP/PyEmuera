@@ -118,6 +118,7 @@
   "test_jsonl_v2_timing.TimedPresentation.test_empty_timed_integer_keeps_its_id_row_and_deadline",
   "test_jsonl_v2_timing.TimedPresentation.test_full_interval_after_a_slow_first_paint",
   "test_jsonl_v2_timing.TimedPresentation.test_later_slow_countdown_paint_cannot_block_expiry",
+  "test_load_syntax_contracts.LoadSyntaxContracts.test_subname_error_is_reported_at_call_after_registration",
   "test_portable_image_formats.PortableImageFormats.test_bmp_compression_and_packed_colors_match_native",
   "test_portable_image_formats.PortableImageFormats.test_corrupt_jpeg_is_rejected",
   "test_portable_image_formats.PortableImageFormats.test_jpeg_fixed_point_rounding_matches_gdiplus",

@@ -5,6 +5,19 @@ from pyemuera.errors import EraError
 from pyemuera.program import parse_signature
 
 class LoadSyntaxContracts(Harness):
+    def test_subname_error_is_reported_at_call_after_registration(self):
+        vm = self.make(
+            '@SYSTEM_TITLE\nPRINTL before\nCALL WORK\nPRINTL after\nQUIT\n'
+            '@WORK[1]\nPRINTL body\nRETURN',
+        )
+        self.assertFalse(vm.program.lexical_diagnostics)
+        self.assertEqual(vm.program.definition_diagnostics[0].location.line, 6)
+        with self.assertRaises(EraError) as error:
+            vm.run()
+        self.assertEqual(error.exception.location.line, 3)
+        self.assertEqual(error.exception.message, 'ロード時に解析に失敗した関数が呼び出されました')
+        self.assertTrue(self.output.getvalue().endswith('before\n'))
+
     def test_header_ascii_space(self):
         vm=self.make('@ MAIN(ARG:0)\nA=ARG:0\nRETURN');vm.call('MAIN',[7]);self.assertEqual(vm.get('A'),7)
 
