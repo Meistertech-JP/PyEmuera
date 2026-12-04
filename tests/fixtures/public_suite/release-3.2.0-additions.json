@@ -25,6 +25,7 @@
   "test_graphics_v2.GraphicsV2.test_gdi_decoder_shares_gif_pixels_with_file_and_sprite_readers",
   "test_graphics_v2.GraphicsV2.test_lower_left_map_layer_order_selection_and_animation",
   "test_graphics_v2.GraphicsV2.test_metafile_assets_preserve_source_format_and_pixels",
+  "test_graphics_v2.GraphicsV2.test_native_bicubic_half_gdraw_pixels",
   "test_graphics_v2.GraphicsV2.test_native_matrix_fixtures",
   "test_graphics_v2.GraphicsV2.test_portable_crop_alpha_and_png_without_windows_codecs",
   "test_graphics_v2.GraphicsV2.test_portable_matrix_against_the_same_native_oracle",
