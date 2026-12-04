@@ -44,26 +44,8 @@ def draw(dest, src, target, crop, matrix=None):
 
 
 def draw_portable(dest, src, target, crop, matrix=None):
-    from . import raster_stdlib as raster
-    x, y, w, h = crop
-    dx, dy, dw, dh = target
-    if (max(abs(w), abs(h), abs(dw), abs(dh)) > raster.MAX_SIDE or
-            max(abs(w*h), abs(dw*dh), src.width*src.height, dest.width*dest.height) > raster.MAX_PIXELS):
-        raise EraError('Raster transformation exceeds the canvas limit', code='E_LIMIT')
-    image = raster.frombytes('RGBA', (src.width, src.height), src.bytes_rgba())
-    patch = image.crop((min(x, x+w), min(y, y+h), max(x, x+w), max(y, y+h)))
-    if (w < 0) != (dw < 0):
-        patch = patch.transpose(raster.Transpose.FLIP_LEFT_RIGHT)
-    if (h < 0) != (dh < 0):
-        patch = patch.transpose(raster.Transpose.FLIP_TOP_BOTTOM)
-    if patch.size != (abs(dw), abs(dh)):
-        patch = patch.resize((abs(dw), abs(dh)), raster.Resampling.BILINEAR)
-    if matrix is not None:
-        patch.putdata([tuple(max(0, min(255, (sum(p[i]*matrix[i][j] for i in range(4))
-                       + 255*matrix[4][j]) // 256)) for j in range(4)) for p in patch.getdata()])
-    output = raster.frombytes('RGBA', (dest.width, dest.height), dest.bytes_rgba())
-    output.alpha_composite(patch, (min(dx, dx+dw), min(dy, dy+dh)))
-    dest.replace_rgba(output.rgba_bytes())
+    from .raster_draw_portable import draw as portable_draw
+    portable_draw(dest, src, target, crop, matrix)
 
 
 def draw_mask(dest, src, mask, x, y):

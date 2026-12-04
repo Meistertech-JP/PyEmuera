@@ -364,6 +364,7 @@ pyemuera/png_extra.py
 pyemuera/printing.py
 pyemuera/program.py
 pyemuera/random1824.py
+pyemuera/raster_draw_portable.py
 pyemuera/raster_stdlib.py
 pyemuera/raster_windows.py
 pyemuera/reference_functions.py

@@ -19,32 +19,31 @@ class GraphicsV2(Harness):
         return vm
 
     def test_native_bicubic_half_gdraw_pixels(self):
-        import os
-        if os.name != 'nt':
-            self.skipTest('Windows GDI+ draw path')
-        from pyemuera.graphics_draw import draw
+        from pyemuera.graphics_draw import draw, draw_portable
 
-        source = Bitmap(2, 2)
-        source.set_color(0, 0, 0xff000064)
-        source.set_color(1, 0, 0xff460064)
-        source.set_color(0, 1, 0xff007864)
-        source.set_color(1, 1, 0xff467864)
-        expanded = Bitmap(4, 2, background=0xff643314)
-        draw(expanded, source, (0, 0, 4, 2), (0, 0, 2, 2))
-        self.assertEqual([expanded.color(x, y) for y in range(2) for x in range(4)], [
-            0xff140a53, 0xff0f006d, 0xff3c006d, 0xff500a53,
-            0xff146953, 0xff0f836d, 0xff3c836d, 0xff506953,
-        ])
+        for operation in (draw, draw_portable):
+            with self.subTest(backend=operation.__name__):
+                source = Bitmap(2, 2)
+                source.set_color(0, 0, 0xff000064)
+                source.set_color(1, 0, 0xff460064)
+                source.set_color(0, 1, 0xff007864)
+                source.set_color(1, 1, 0xff467864)
+                expanded = Bitmap(4, 2, background=0xff643314)
+                operation(expanded, source, (0, 0, 4, 2), (0, 0, 2, 2))
+                self.assertEqual([expanded.color(x, y) for y in range(2) for x in range(4)], [
+                    0xff140a53, 0xff0f006d, 0xff3c006d, 0xff500a53,
+                    0xff146953, 0xff0f836d, 0xff3c836d, 0xff506953,
+                ])
 
-        source = Bitmap(4, 2)
-        for y in range(2):
-            for x in range(4):
-                source.set_color(x, y, 0xff000064 | ((x * 70) << 16) | ((y * 120) << 8))
-        shrunk = Bitmap(2, 2, background=0xff643314)
-        draw(shrunk, source, (0, 0, 2, 2), (0, 0, 4, 2))
-        self.assertEqual([shrunk.color(x, y) for y in range(2) for x in range(2)], [
-            0xff1e006a, 0xffc0006a, 0xff1e7f6a, 0xffc07f6a,
-        ])
+                source = Bitmap(4, 2)
+                for y in range(2):
+                    for x in range(4):
+                        source.set_color(x, y, 0xff000064 | ((x * 70) << 16) | ((y * 120) << 8))
+                shrunk = Bitmap(2, 2, background=0xff643314)
+                operation(shrunk, source, (0, 0, 2, 2), (0, 0, 4, 2))
+                self.assertEqual([shrunk.color(x, y) for y in range(2) for x in range(2)], [
+                    0xff1e006a, 0xffc0006a, 0xff1e7f6a, 0xffc07f6a,
+                ])
 
     def test_native_matrix_fixtures(self):
         fixture = json.loads((Path(__file__).parent / 'fixtures/graphics_v2_matrix.json').read_bytes())
