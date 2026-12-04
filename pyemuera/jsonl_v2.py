@@ -25,6 +25,7 @@ import threading
 import time
 import uuid
 
+from .config1824 import boolean
 from .console import Console
 from .v2_history import DisplayHistoryConsole
 from .data import GameData
@@ -42,6 +43,7 @@ from .v2_diagnostics import Diagnostics
 PROTOCOL = "pyemuera.jsonl.2"
 REQUIRED_HOST = {"font.measure", "viewport"}
 HOST_TIMEOUT = 5.0
+KEY_WAITS = ("key", "key_wait", "wait", "timed_wait")
 METHODS = ("client.attach", "get_state", "shutdown", "get_variable", "get_range",
            "input.submit", "input.pointer", "input.key", "input.edit", "host.update", "host.reply",
            "display.snapshot", "display.history", "display.subscribe", "frame.ack",
@@ -74,6 +76,7 @@ class GuiConsole(DisplayHistoryConsole):
         self.log_lines = LogHistory(maxlen=self.log_lines.maxlen)
         self.columns = owner.options.columns
         self.wait_kind = self.wait_default = None
+        self.stop_message_skip = False
         self.configure_renderer("stream")
         self.refresh_requested = False
 
@@ -90,15 +93,28 @@ class GuiConsole(DisplayHistoryConsole):
     def countdown_input(self, string, default, **kwargs):
         return self.input(string, default, countdown=True, **kwargs)
 
-    def input(self, string=False, default=None, *, kind=None, countdown=False, **kwargs):
+    @property
+    def message_skip(self):
+        return self.no_wait or self.owner.message_skip
+
+    def input(self, string=False, default=None, *, kind=None, countdown=False, force=False, **kwargs):
         self.wait_default = default
         self.wait_kind = kind or ("string" if string else "integer")
         self.wait_timeout_ms = kwargs.get("timeout_ms")
         self.show_countdown = countdown
-        return super().input(string, default, kind=self.wait_kind, **kwargs)
+        self.stop_message_skip = force
+        return super().input(string, default, kind=self.wait_kind, force=force, **kwargs)
 
     def _read_input_entry(self, deadline, one, any_key, kind=None):
-        return self.owner.wait_input(self.wait_kind, self.wait_default, self.wait_timeout_ms, self.show_countdown)
+        return self.owner.wait_input(self.wait_kind, self.wait_default, self.wait_timeout_ms, self.show_countdown,
+                                     stop_message_skip=self.stop_message_skip)
+
+    def timed_wait(self, milliseconds, force=False, *, skippable=True):
+        if force and self.owner.message_skip:
+            self.flush(force=True)
+            self.wait_count += 1
+            return
+        super().timed_wait(milliseconds, force, skippable=skippable)
 
     def set_redraw(self, value):
         super().set_redraw(value)
@@ -177,6 +193,7 @@ class Session:
         self.transition = None
         self.reload_modal = False
         self.timer_after_paint = self.deadline = None
+        self.message_skip = False
         self.diagnostics = Diagnostics(self)
 
     def envelope(self, message_type, **fields):
@@ -474,8 +491,14 @@ class Session:
         self.phase = "input"
         self.event("input.requested", **self.wait)
 
-    def wait_input(self, kind, default, timeout_ms, show_countdown=False):
+    def wait_input(self, kind, default, timeout_ms, show_countdown=False, *, stop_message_skip=False):
         console = self.vm.console
+        if self.message_skip and kind in KEY_WAITS and not stop_message_skip:
+            self.present()
+            return "", False
+        # Native clears MesSkip when its automatic continuation reaches a
+        # value input or an explicit stop such as FORCEWAIT.
+        self.message_skip = False
         if show_countdown and timeout_ms:
             console.gui_write_single(f"残り {timeout_ms // 100 / 10:g}")
         self.publish_wait(kind, default, timeout_ms=timeout_ms)
@@ -532,6 +555,8 @@ class Session:
             frame = self.frames.current.view
             if self.rendering or self.resize_pending or (p.get("frame_id"), p.get("layout_revision")) != (frame["frame_id"],frame["layout_revision"]):
                 raise ProtocolError("stale_layout", "Pointer belongs to another layout")
+            if not boolean(self.vm.data.config.get("マウスを使用する", "YES")):
+                return {"accepted":False}
             x, y = host.coordinates(p)
             host.mouse = x,y
             from .graphics_scene import hit_test
@@ -541,10 +566,14 @@ class Session:
                 return self.accept(result) if result is not None else {"accepted":False}
             if mapped >= 0:
                 return {"accepted":False}
-            if p.get("action") != "down" or p.get("button") != 1:
+            if p.get("action") != "down" or p.get("button") not in (1, 3):
                 return {"accepted":False}
             scroll = integer(p.get("scroll_y",frame["scroll_y"]),"scroll_y",0,2**31-1)
             hit = self.frames.document.hit_test(x,y,scroll)
+            if p["button"] == 3:
+                if kind in KEY_WAITS and (not hit or hit.get("value") is None):
+                    return self.accept("", message_skip=True)
+                return {"accepted":False}
             if not hit:
                 return {"accepted":False}
             value = hit.get("value")
@@ -566,9 +595,9 @@ class Session:
             if kind == "mousekey":
                 keydata = integer(p.get("keydata",vk), "keydata", 0,2**31-1)
                 return self.accept((3,vk,keydata,0,0))
-            if kind not in ("key","key_wait","wait","timed_wait"):
+            if kind not in KEY_WAITS:
                 return {"accepted":False}
-            value = {"type":"string","value":""}
+            return self.accept("", message_skip=vk == 27)
         else:
             if kind == "mousekey":
                 raise ProtocolError("invalid_input","Use input.pointer or input.key for this wait")
@@ -583,8 +612,9 @@ class Session:
             return {"accepted":False}
         return self.accept(text)
 
-    def accept(self, value):
+    def accept(self, value, *, message_skip=False):
         wait = self.wait
+        self.message_skip = message_skip
         self.timer_after_paint = None
         self.delivery = value
         self.wait = None
@@ -656,6 +686,7 @@ class Session:
         self.phase = "starting"
         self.wait = self.delivery = self.host_pending = self.error = None
         self.timer_after_paint = self.deadline = None
+        self.message_skip = False
         self.reload_modal = self.resize_pending = False
         self.frames = None
         self.vm.host_adapter.keys.clear()

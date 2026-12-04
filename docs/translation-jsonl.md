@@ -122,7 +122,7 @@ Use strings for `session` and `node_id` (1–256 characters). Use unsigned decim
 
 ### Right-click and manual submission
 
-With translation enabled, the reference GUI handles a right-click on a displayed canvas node by sending its `target` to the translation child. During an `INPUTMOUSEKEY` wait the game receives the right button. A custom frontend can bind the same translation request to a menu or shortcut. For manual-only translation, set `"auto":false` in the service's `configure` params and continue to `observe` displayed nodes.
+With translation enabled, the reference GUI handles a right-click on a displayed canvas node by sending its `target` to the translation child. During a `WAIT`-style prompt, use Shift+right-click to send a translation request. An `INPUTMOUSEKEY` wait sends the right button to the game. A custom frontend can bind the same translation request to a menu or shortcut. For manual-only translation, set `"auto":false` in the service's `configure` params and continue to `observe` displayed nodes.
 
 The first line selects the numeric contributor to the score sentence above. Subsequent lines illustrate cancellation, page removal, status and shutdown.
 

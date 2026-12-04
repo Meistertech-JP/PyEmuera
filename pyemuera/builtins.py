@@ -59,7 +59,7 @@ def call(vm, name, nodes):
         if nodes:
             raise EraError(name + '関数の引数が多すぎます', code='E_ARGUMENT')
         return (
-            int(vm.console.skip_print) if name == 'ISSKIP' else int(vm.console.no_wait)
+            int(vm.console.skip_print) if name == 'ISSKIP' else int(vm.console.message_skip)
         )
     if name not in NAMES:
         raise Unsupported(f'Expression function {name}')

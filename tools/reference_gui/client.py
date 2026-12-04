@@ -26,6 +26,8 @@ RUNTIME_METHODS = (
     "config.describe", "config.get", "config.set", "debug.describe", "debug.inspect",
     "debug.invoke", "get_variable", "get_range",
 )
+KEY_WAITS = ("wait", "timed_wait", "key_wait", "key")
+SHIFT_MASK = 0x0001
 
 
 @dataclass(eq=False)
@@ -236,8 +238,15 @@ class Client:
     def right_click(self, event):
         if self.input and self.input["kind"] == "mousekey":
             self.pointer(event, 3)
+        elif (self.input and self.input["kind"] in KEY_WAITS
+              and not (self.translation_enabled and event.state & SHIFT_MASK)):
+            if self.canvas.yview()[1] < 1:
+                self.scroll("moveto", 1)
+            else:
+                self.pointer(event, 3)
         elif self.translation:
             self.manual_translation(event)
+        return "break"
 
     def wheel(self, event, delta=None):
         if delta is None:
@@ -448,7 +457,7 @@ class Client:
     def pointer(self, event, button=1, action="down", **extra):
         if not self.input or not self.frame:
             return
-        if action == "down" and button == 1 and self.input["kind"] in ("wait", "timed_wait", "key_wait", "key"):
+        if action == "down" and button == 1 and self.input["kind"] in KEY_WAITS:
             if self.canvas.yview()[1] < 1:
                 self.scroll("moveto", 1)
             else:
@@ -491,7 +500,7 @@ class Client:
         params["keydata"] = keydata
         kind = self.input["kind"] if self.input else None
         enter_key = event.keysym in ("Return", "KP_Enter", "Escape")
-        if down and (kind == "mousekey" or (enter_key and kind in ("key", "key_wait", "wait", "timed_wait"))):
+        if down and (kind == "mousekey" or (enter_key and kind in KEY_WAITS)):
             params["input_id"] = self.input["input_id"]
         self.request("input.key", params)
         if not down:

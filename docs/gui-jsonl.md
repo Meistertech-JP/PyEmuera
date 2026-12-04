@@ -41,7 +41,7 @@ Translation runs in a separate process. To start the translation service on its 
 python PyEmuera.pyz --translation-jsonl --profile examples/translation/local-plamo3.json
 ```
 
-**To translate a sentence manually, enable translation and right-click its text or button label on the game canvas.** For example, clicking the number in a score label can select the sentence that contains it. A click on empty space sends no translation request. During an `INPUTMOUSEKEY` wait the game receives the right button. The translation pane shows the result while the original game buttons retain their values. The client discards stale translations after a page or profile change. Use **Stop translation** to stop sending new requests.
+**To translate a sentence manually, enable translation and right-click its text or button label on the game canvas.** For example, clicking the number in a score label can select the sentence that contains it. A click on empty space sends no translation request. During a `WAIT`-style prompt, right-click advances the game and skips subsequent message waits up to a value input or `FORCEWAIT`. Use Shift+right-click to translate text at these prompts. An `INPUTMOUSEKEY` wait sends the right button to the game. The translation pane shows the result while the original game buttons retain their values. The client discards stale translations after a page or profile change. Use **Stop translation** to stop sending new requests.
 
 ## Connect a frontend
 
@@ -55,7 +55,7 @@ The host measures its own fonts and viewport. Draw at the coordinates supplied b
 
 For message formats and working examples, see the [GUI protocol](gui-protocol.md) and the [translation protocol](translation-jsonl.md).
 
-For example, editing the window dimensions and choosing **保存** (Save) in the reference settings dialog sends `config.set` to the game child with `{"WindowX":800,"WindowY":600}` in `params.values`. An ordinary save takes effect on the next game startup. **保存して再起動** (Save and reboot) advances to a new epoch after saving. The frontend owns unsaved dialog edits, file selection, the clipboard and translation profile/key selection. The game runtime writes the configuration file and owns ERB input waits, history and saves. A right-click translation `submit` goes to the translation child.
+For example, editing the window dimensions and choosing **保存** (Save) in the reference settings dialog sends `config.set` to the game child with `{"WindowX":800,"WindowY":600}` in `params.values`. An ordinary save takes effect on the next game startup. **保存して再起動** (Save and reboot) advances to a new epoch after saving. The frontend owns unsaved dialog edits, file selection, the clipboard and translation profile/key selection. The game runtime writes the configuration file and owns ERB input waits, history and saves. A manual translation `submit` goes to the translation child.
 
 The **PyEmuera → Developer tools → Runtime (JSONL API)** menu includes `get_state`. Choose **Help → Settings** for Emuera-compatible settings.
 

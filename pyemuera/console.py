@@ -915,6 +915,10 @@ class Console:
                 self._system_input_row = owner
                 echo_call.owner = owner
 
+    @property
+    def message_skip(self):
+        return self.no_wait
+
     def wait(self, force=False):
         self.flush(force=True)
         self.wait_count += 1

@@ -106,6 +106,14 @@ class Peer:
     def attach(self):
         return self.call("client.attach", {"host_capabilities":CAPS})
 
+    def right_click(self, wait):
+        frame = next(m for m in reversed(self.seen) if m.get("event") == "frame.present")
+        return self.call("input.pointer", {
+            "input_id": wait["input_id"], "frame_id": frame["frame_id"],
+            "layout_revision": frame["layout_revision"],
+            "x": 300, "y": 100, "action": "down", "button": 3,
+        })
+
 
 class SessionProcess(unittest.TestCase):
     def test_attach_two_screens_inputs_and_eof(self):
@@ -199,6 +207,44 @@ class SessionProcess(unittest.TestCase):
         self.assertTrue(p.call("input.submit",{"input_id":second["input_id"],"value":{"type":"string","value":value}})["ok"])
         p.event("session.ended")
         self.assertEqual(p.call("get_variable",{"name":"RESULTS"})["result"]["variable"]["value"],value)
+
+    def test_right_click_matches_native_message_skip_until_value_wait(self):
+        fixtures = ROOT / "tests/fixtures/survey-message-skip-host"
+        with tempfile.TemporaryDirectory() as tmp:
+            game = Path(tmp)
+            shutil.copytree(fixtures / "ERB", game / "ERB")
+            shutil.copytree(fixtures / "csv", game / "CSV")
+            peer = Peer(self, game, width=760)
+        shutil.copyfile(fixtures / "emuera.config", peer.game / "emuera.config")
+        self.assertTrue(peer.attach()["ok"])
+        first = peer.event("input.requested")
+        self.assertEqual(first["kind"], "wait")
+        self.assertTrue(peer.right_click(first)["result"]["accepted"])
+        timed = peer.event("input.requested")
+        self.assertEqual(timed["kind"], "timed_string")
+        self.assertFalse(peer.right_click(timed)["result"]["accepted"])
+        self.assertEqual(peer.event("input.expired")["input_id"], timed["input_id"])
+        self.assertEqual(peer.event("session.ended")["reason"], "normal")
+        expected = (fixtures / "native-right-click.log").read_bytes().decode("utf-16").splitlines()
+        actual = (peer.game / ".pyemuera/logs/emuera.log").read_bytes().decode("utf-16").splitlines()
+        self.assertEqual(actual, expected)
+
+    def test_escape_skips_wait_and_stops_at_forcewait(self):
+        peer = Peer(self, "WAIT\nA=MESSKIP()\nWAIT\nB=MESSKIP()\nFORCEWAIT\nC=MESSKIP()\nQUIT")
+        self.assertTrue(peer.attach()["ok"])
+        first = peer.event("input.requested")
+        response = peer.call("input.key", {"input_id": first["input_id"], "keycode": 27, "down": True})
+        self.assertTrue(response["result"]["accepted"])
+        forced = peer.event("input.requested")
+        for name in ("A", "B"):
+            observed = peer.call("get_variable", {"name": name})["result"]["variable"]["value"]
+            self.assertEqual(observed, "1")
+        release = peer.call("input.submit", {"input_id": forced["input_id"],
+                                             "value": {"type": "string", "value": ""}})
+        self.assertTrue(release["result"]["accepted"])
+        self.assertEqual(peer.event("session.ended")["reason"], "normal")
+        observed = peer.call("get_variable", {"name": "C"})["result"]["variable"]["value"]
+        self.assertEqual(observed, "0")
 
     def test_translation_entry_runs_without_game(self):
         proc = subprocess.run([*CLI,"--translation-jsonl"],input=b'{"id":"end","method":"shutdown","params":{}}\n',
