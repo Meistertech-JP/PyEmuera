@@ -92,12 +92,22 @@ def validate_types(text, vm):
     from .load_arguments import StaticContext
 
     context = StaticContext(vm, fn)
+    reducer = None
     for expression, expected, role in form_components(text):
-        actual = context.infer(vm.expression_node(expression))
+        node = vm.expression_node(expression)
+        actual = context.infer(node)
         if actual is not None and actual != expected:
             if role in ('{', '%'):
                 raise EraError(type_error(role), code='E_TYPE')
             context.require(actual, expected)
+        if role == 'condition' and reducer is None:
+            from .constant_ast import Reducer
+
+            # StrForm.cs:168–179 reduces both arms of FormatYenAt before
+            # GetStrValue selects one (FunctionMethodTerm.cs:33–50).
+            reducer = Reducer(vm.program.functions)
+        if reducer is not None:
+            reducer.reduce(node)
     if len(cache) >= 131072:
         cache.clear()
     cache.add(key)
