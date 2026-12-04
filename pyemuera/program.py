@@ -26,6 +26,7 @@ EVENT_LABELS_V24 = frozenset({
 class SourceLine:
     text: str
     location: Location
+    registration_error: EraError | None = None
 
 
 @dataclass
@@ -263,6 +264,7 @@ class Program:
         self.argument_coverage = []
         self.original_source = {}
         self.config = load_config(self.root, encoding, analysis_mode=analysis_mode)
+        self.allow_full_space = self.config.get('SystemAllowFullSpace', 'YES') != 'NO'
         self.renames = {}
         csv = next(
             (p for p in self.root.iterdir() if p.is_dir() and p.name.upper() == 'CSV'),
@@ -342,6 +344,8 @@ class Program:
                 self.load_errors.append(
                     Unsupported(f'ERH directive {line.text.split()[0]}', line.location)
                 )
+        from .load_registration import full_width_prefix_error, register
+
         uid = 0
         for path in erb:
             batch = []
@@ -352,6 +356,16 @@ class Program:
                 for raw in self._lines(path):
                     if not raw.text.startswith('#'):
                         self.enabled_line_count += 1
+                    if not self.allow_full_space:
+                        error = full_width_prefix_error(raw)
+                        if error is not None:
+                            if current is None:
+                                register(self, raw, error)
+                            else:
+                                # Compile an invalid line, never the instruction
+                                # whose name or leading space failed registration.
+                                current.lines.append(SourceLine('', raw.location, error))
+                            continue
                     if raw.text.startswith('@'):
                         parameter_error = None
                         try:
@@ -369,8 +383,6 @@ class Program:
                                 len(self.definition_diagnostics), phase='load-time',
                             ))
                         except EraError as e:
-                            from .load_registration import register
-
                             register(self, raw, e)
                             # InvalidLabelLine is retained for the native uncalled
                             # warning pass; it is never an executable function.
@@ -548,6 +560,8 @@ class Program:
             physical_lines, metadata = saved
         self.original_source[source_file] = physical_lines
         self.files.append(metadata)
+        full_indent = self.allow_full_space or path.suffix.lower() != '.erb'
+        indentation = ' \t\u3000' if full_indent else ' \t'
         conditions = []
         skipping = 0
         continued = []
@@ -562,9 +576,12 @@ class Program:
             # can intentionally use trailing or full-width spaces as display data.
             from .registry import command_spec
 
-            raw_line = raw.lstrip(' \t\u3000')
+            # Later continuation fragments are already inside the logical
+            # line. Preserve their existing body normalization.
+            line_indent = ' \t\u3000' if len(continued) > 1 else indentation
+            raw_line = raw.lstrip(line_indent)
             if raw_line.startswith(';!;'):
-                raw_line = raw_line[3:].lstrip(' \t\u3000')
+                raw_line = raw_line[3:].lstrip(line_indent)
             raw_match = re.match(r'[A-Za-z_][A-Za-z_0-9]*', raw_line)
             raw_op = raw_match[0].upper() if raw_match else ''
             raw_spec = command_spec(raw_op) or {}
@@ -627,7 +644,7 @@ class Program:
                 m = IDENT.match(rest)
                 if m and not rest[m.end() :].startswith('('):
                     self.macros[m.group().upper()] = rest[m.end() :].strip()
-            if not line.rstrip(' \t\u3000'):
+            if not line.rstrip(line_indent):
                 continue
             structural = line.rstrip(' \t\u3000')
             if structural == '{':
@@ -637,7 +654,9 @@ class Program:
                 continued = ['']
                 continue
             if structural == '}' and continued:
-                yield SourceLine(' '.join(continued).strip(), begin)
+                combined = ' '.join(continued)
+                combined = combined.strip() if full_indent else combined.lstrip(indentation).rstrip()
+                yield SourceLine(combined, begin)
                 continued = []
                 begin = None
                 continue
@@ -897,8 +916,10 @@ class Compiler:
         previous = None
         while self.i < len(self.lines):
             mark = self.lines[self.i]
-            case, val = command(mark.text)
             self.i += 1
+            if mark.registration_error is not None:
+                continue
+            case, val = command(mark.text)
             if case == 'ENDSELECT':
                 break
             if case not in ('CASE', 'CASEELSE'):
@@ -939,6 +960,8 @@ class Compiler:
         while self.i < len(self.lines):
             d = self.lines[self.i]
             self.i += 1
+            if d.registration_error is not None:
+                continue
             dop, darg = command(d.text)
             if dop == 'ENDDATA':
                 if nested is not None:
@@ -1168,6 +1191,8 @@ class Compiler:
                 while self.i < len(self.lines):
                     d = self.lines[self.i]
                     self.i += 1
+                    if d.registration_error is not None:
+                        continue
                     dop, darg = command(d.text)
                     if dop == 'ENDFUNC':
                         break
