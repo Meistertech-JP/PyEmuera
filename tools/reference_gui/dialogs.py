@@ -224,16 +224,28 @@ class SettingsDialog(tk.Toplevel):
         if changes:
             self.app.rpc("config.set", {"scope":self.scope, "values":changes,
                          "save_mode":"save_reboot" if reboot else "save"},
-                         lambda _:self.dismiss(), self.hint.set)
+                         lambda _:self.dismiss(), self.show_save_error)
         elif reboot:
-            self.app.rpc("app.invoke", {"action":"reboot"}, lambda _:self.dismiss(), self.hint.set)
+            self.app.rpc("app.invoke", {"action":"reboot"}, lambda _:self.dismiss(), self.show_save_error)
         else:
             self.dismiss()
+
+    def show_save_error(self, message):
+        if self.hint is not None:
+            self.hint.set(message)
 
     def dismiss(self):
         if self.winfo_exists():
             self.destroy()
             self.on_close()
+
+    def destroy(self):
+        # The Tcl variable trace keeps its bound Python callback alive.
+        if getattr(self, "trace", None) is not None:
+            self.value.trace_remove("write", self.trace)
+            self.trace = None
+        super().destroy()
+        self.hint = self.value = None
 
 
 class DebugDialog(tk.Toplevel):

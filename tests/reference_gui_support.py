@@ -1,8 +1,8 @@
 """Window setup shared by tests of the optional Tk client."""
 
 
-def create_tk_root(case):
-    """Open a real test window and register its cleanup."""
+def create_tk_root(case, *, cleanup=True):
+    """Open a real test window, with automatic cleanup by default."""
     try:
         import tkinter as tk
     except ModuleNotFoundError as exc:
@@ -18,5 +18,6 @@ def create_tk_root(case):
                 or reason.startswith(("couldn't connect to display ", "couldn't open display "))):
             case.skipTest(f"Tk cannot open a display: {reason}")
         raise
-    case.addCleanup(root.destroy)
+    if cleanup:
+        case.addCleanup(root.destroy)
     return root

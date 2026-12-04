@@ -1,4 +1,5 @@
 """Display language, JSONL operation routing, and the two configuration owners."""
+import gc
 import json
 import os
 from pathlib import Path
@@ -7,6 +8,7 @@ import tempfile
 import time
 import unittest
 from unittest.mock import patch
+from weakref import ref
 
 from reference_gui_support import create_tk_root
 from tools.reference_gui.i18n import MESSAGES
@@ -49,6 +51,8 @@ class MenuLanguageTest(unittest.TestCase):
         env = patch.dict(os.environ, {"PYEMUERA_CONFIG_HOME": str(self.preferences)})
         env.start()
         self.addCleanup(env.stop)
+        self.root = self.app = self.peer = None
+        self.addCleanup(self.stop)
         for folder in ("ERB", "CSV", "debug"):
             (self.game / folder).mkdir(parents=True)
         (self.game / "ERB/main.ERB").write_text(
@@ -60,16 +64,33 @@ class MenuLanguageTest(unittest.TestCase):
 
     def start(self, debug=False):
         from tools.reference_gui.menus import GameClient
-        self.root = create_tk_root(self)
+        self.stop()
+        self.root = create_tk_root(self, cleanup=False)
         engine = Path(os.environ.get("PYEMUERA_TEST_PYZ", ROOT / "run_pyemuera.py"))
         command = [sys.executable, "-B", "-S", str(engine), str(self.game),
                    "--jsonl-api", "--jsonl-version", "2", "--entry", "MAIN"]
         if debug:
             command.append("--debug")
-        peer = Pipe(command)
-        self.addCleanup(peer.close)
-        self.app = GameClient(self.root, peer, game=self.game, engine=engine)
+        self.peer = Pipe(command)
+        self.app = GameClient(self.root, self.peer, game=self.game, engine=engine)
         self.until(lambda: self.app.input and self.app.menubar and self.app.state_info)
+
+    def stop(self):
+        root, app, peer = self.root, self.app, self.peer
+        if root is None:
+            return
+        self.root = self.app = self.peer = None
+        try:
+            if app is None:
+                root.destroy()
+            else:
+                app.close()
+        finally:
+            if peer is not None:
+                peer.close()
+        del root, app, peer
+        # Finalize Tk-owned cycles before a later session starts a pipe thread.
+        gc.collect()
 
     def until(self, condition):
         end = time.monotonic() + 10
@@ -200,6 +221,48 @@ class MenuLanguageTest(unittest.TestCase):
         self.assertIn("ウィンドウ幅:800", native.read_text(encoding="cp932"))
         self.assertEqual(path.read_bytes(), gui_bytes)
         self.assertTrue(all(p.read_bytes() == data for p, data in original.items() if p != native))
+        del dialog, save
         self.start()
         self.assertEqual(self.app.ui_language, "en")
         self.assertEqual(labels(self.app.menubar)[:3], ["File", "Help", "PyEmuera"])
+
+    def test_settings_dialog_releases_after_cancel_save_and_reboot(self):
+        from tkinter import ttk
+
+        self.start()
+        config = self.game / "emuera.config"
+        original = config.read_bytes()
+        epoch = self.app.epoch
+        input_id = self.app.input["input_id"]
+        self.until(lambda: self.root.winfo_ismapped() and self.app.canvas.winfo_width() == 760)
+
+        def edit_and_close(width, action):
+            self.app.help_menu.invoke("設定")
+            dialog = self.until(lambda: self.app.settings_window)
+            reference = ref(dialog)
+            dialog.tree.selection_set("WindowX")
+            self.until(lambda: dialog.selected == "WindowX" and dialog.winfo_ismapped())
+            dialog.editor.set(str(width))
+            button = next(widget for frame in dialog.winfo_children() for widget in frame.winfo_children()
+                          if isinstance(widget, ttk.Button) and widget.cget("text") == action)
+            button.invoke()
+            self.until(lambda: self.app.settings_window is None)
+            return reference
+
+        cancelled = edit_and_close(810, "キャンセル")
+        self.assertEqual(config.read_bytes(), original)
+        self.assertEqual((self.app.epoch, self.app.input["input_id"]), (epoch, input_id))
+
+        saved = edit_and_close(820, "保存")
+        self.assertIn("ウィンドウ幅:820", config.read_text(encoding="cp932"))
+        self.assertEqual((self.app.epoch, self.app.input["input_id"]), (epoch, input_id))
+        self.assertEqual(self.app.canvas.winfo_width(), 760)
+
+        rebooted = edit_and_close(840, "保存して再起動")
+        self.until(lambda: self.app.epoch != epoch and self.app.input and self.app.canvas.winfo_width() == 840)
+        self.assertNotEqual(self.app.input["input_id"], input_id)
+        self.assertIn("ウィンドウ幅:840", config.read_text(encoding="cp932"))
+        self.assertTrue(self.root.winfo_ismapped())
+
+        gc.collect()
+        self.assertEqual([closed() for closed in (cancelled, saved, rebooted)], [None, None, None])
