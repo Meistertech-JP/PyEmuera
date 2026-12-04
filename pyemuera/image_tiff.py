@@ -357,9 +357,10 @@ def _rgb(samples, palette, photometric, extras):
         raise ValueError("Unsupported TIFF sample count")
     alpha = 255
     color_count = 4 if photometric == 5 else 3 if photometric == 2 else 1
-    if len(samples) > color_count and (not extras or extras[0] in (0, 1, 2)):
-        if not extras or extras[0] == 2:
-            alpha = samples[color_count]
+    # GDI+ treats a fourth RGB sample marked as unspecified as straight alpha.
+    if len(samples) > color_count and (not extras or extras[0] == 2
+                                       or (photometric == 2 and extras[0] == 0)):
+        alpha = samples[color_count]
     return bytes((channels[0], channels[1], channels[2], alpha))
 
 

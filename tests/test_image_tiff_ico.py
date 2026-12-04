@@ -90,8 +90,10 @@ class PortableTiffIcoTests(unittest.TestCase):
         width, height, rgba = decode_tiff(_tiff(2, 1, 3, encoded, predictor=2))
         self.assertEqual(bytes(rgba), bytes((10, 20, 30, 255, 40, 50, 60, 255)))
         alpha = bytes((1, 2, 3, 4, 5, 6, 7, 128))
-        _width, _height, rgba = decode_tiff(_tiff(2, 1, 4, alpha, extra=(2,)))
-        self.assertEqual(bytes(rgba), alpha)
+        for extra in ((), (0,), (2,)):
+            with self.subTest(extra=extra):
+                _width, _height, rgba = decode_tiff(_tiff(2, 1, 4, alpha, extra=extra))
+                self.assertEqual(bytes(rgba), alpha)
         gray = bytes((0, 255))
         _width, _height, rgba = decode_tiff(_tiff(2, 1, 1, gray, photometric=1))
         self.assertEqual(bytes(rgba), bytes((0, 0, 0, 255, 255, 255, 255, 255)))
