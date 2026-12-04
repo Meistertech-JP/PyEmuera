@@ -163,6 +163,21 @@ class PortableTiffIcoTests(unittest.TestCase):
             with self.subTest(order=order):
                 raw = _tiff(3, 1, 3, struct.pack(order + "9H", *samples), order=order, depth=16)
                 self.assertEqual(decode_tiff(raw), (3, 1, expected))
+                pixels = struct.pack(order + "3H", 65535, 32768, 16384) * 6
+                black = bytes((0, 0, 0, 255)) * 6
+                color = bytes((255, 128, 64, 255)) * 6
+                for strips, rgba in (([pixels], black * 2),
+                                     ([pixels[:18], pixels], black + color),
+                                     ([pixels, pixels[:18]], color + black)):
+                    raw = _tiff(3, 4, 3, b"", order=order, depth=16, stored=strips,
+                                rows_per_strip=4 if len(strips) == 1 else 2)
+                    self.assertEqual(decode_tiff(raw, canvas=True), (3, 4, rgba))
+                empty = _tiff(3, 4, 3, b"", order=order, depth=16, stored=[b""])
+                with self.assertRaisesRegex(ValueError, "Incomplete TIFF image data"):
+                    decode_tiff(empty)
+                # The declared count is still zero, but the full raster
+                # now follows the strip offset. Native reads these pixels.
+                self.assertEqual(decode_tiff(empty + pixels * 2), (3, 4, color * 2))
 
     def test_packed_tiff_rows_and_palette_indices(self):
         # BitsPerSample defaults to 1. Each three-pixel scanline has five pad bits.

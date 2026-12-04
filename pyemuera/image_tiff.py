@@ -413,6 +413,7 @@ def decode_tiff(raw, *, canvas=False):
     tile_width = _scalar(_tag(raw, order, tags, 322, (width,)), "tile width")
     tile_height = _scalar(_tag(raw, order, tags, 323, (height,)), "tile length")
     tiled = 322 in tags or 323 in tags
+    rgb16_strips = not tiled and depth == 16 and photometric == 2 and compression == 1 and planar == 1
     if tiled:
         offsets = _tag(raw, order, tags, 324)
         counts = _tag(raw, order, tags, 325)
@@ -437,7 +438,11 @@ def decode_tiff(raw, *, canvas=False):
             rows_per_strip = height
         if counts is not None and len(counts) != len(offsets) and compression == 1 and len(offsets) == 1:
             counts = counts[:1]
-        if counts is None and compression == 1 and len(offsets) == 1:
+        if rgb16_strips and len(offsets) == 1:
+            # With one uncompressed RGB16 strip, Native reads the raster
+            # from StripOffsets even if StripByteCounts understates its size.
+            counts = (min(width * height * 6, len(raw) - offsets[0]),)
+        elif counts is None and compression == 1 and len(offsets) == 1:
             row_bytes = _row_bytes(width, samples, depth) if planar == 1 else samples * _row_bytes(width, 1, depth)
             counts = (row_bytes * height,)
         elif counts is None:
@@ -474,6 +479,12 @@ def decode_tiff(raw, *, canvas=False):
         expected = row_bytes * stored_rows * planes
         if expected > MAX_EXPANDED:
             raise ValueError("TIFF image exceeds the memory budget")
+        if rgb16_strips and 0 < count < expected:
+            # GGETCOLOR returns opaque black for every row of a short
+            # strip, including its complete prefix. Other strips still draw.
+            start = tile_y * width * 4
+            rgba[start + 3:start + rows * width * 4:4] = b"\xff" * (rows * width)
+            continue
         source = planar_bytes[index] if planar_bytes is not None else raw[offset:offset + count]
         if compression == 4:
             decoded = decode_group4(source, stored_columns, stored_rows, fill_order=fill_order)
