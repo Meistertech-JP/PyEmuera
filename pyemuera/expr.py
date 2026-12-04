@@ -8,7 +8,7 @@ import math
 from typing import Any
 from .errors import EraError
 from .ast_nodes import IncrementNode
-from .text import quoted_end, conditional_end
+from .text import quoted_end, conditional_end, strip_except_full_space
 
 MASK = (1 << 64) - 1
 INT, STR = 'Int64', 'string'
@@ -154,11 +154,22 @@ class Token:
     pos: int
 
 
-def tokenize(text: str) -> list[Token]:
+class UnexpectedFullWidthSpace(EraError):
+    def __init__(self):
+        message = (
+            '字句解析中に予期しない全角スペースを発見しました'
+            '(この警告はシステムオプション「全角スペースをホワイトスペースに含める」により無視できます)'
+        )
+        super().__init__(message, code='E_SYNTAX', diagnostic_message=message)
+
+
+def tokenize(text: str, *, allow_full_space=True) -> list[Token]:
     out, i = [], 0
     while i < len(text):
         c = text[i]
         if c.isspace():
+            if c == '\u3000' and not allow_full_space:
+                raise UnexpectedFullWidthSpace()
             i += 1
             continue
         if text.startswith('\\@', i):
@@ -221,8 +232,9 @@ def tokenize(text: str) -> list[Token]:
 
 # AST nodes are immutable tuples to make expression caching safe across runtimes.
 class Parser:
-    def __init__(self, text: str):
-        self.tokens, self.i, self.text = tokenize(text), 0, text
+    def __init__(self, text: str, *, allow_full_space=True):
+        self.tokens = tokenize(text, allow_full_space=allow_full_space)
+        self.i, self.text = 0, text
 
     @property
     def tok(self):
@@ -327,8 +339,9 @@ class Parser:
 
 
 @lru_cache(maxsize=131072)
-def parse(text: str):
-    p = Parser(text.strip())
+def parse(text: str, *, allow_full_space=True):
+    source = text.strip() if allow_full_space else strip_except_full_space(text)
+    p = Parser(source, allow_full_space=allow_full_space)
     ast = p.expression()
     if p.tok.kind == '#':
         raise EraError("対応する'?'のない'#'です", code='E_SYNTAX')

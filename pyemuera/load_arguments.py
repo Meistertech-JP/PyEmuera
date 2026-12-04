@@ -13,7 +13,10 @@ from types import SimpleNamespace
 import re
 from .errors import EraError, LoadDiagnostic
 from .array_diagnostics import check_multidimensional_indices
-from .expr import parse, BP, parse_case_condition, check_increment_target, binary_result_type, INT, STR
+from .expr import (
+    parse, BP, parse_case_condition, check_increment_target, binary_result_type,
+    INT, STR, UnexpectedFullWidthSpace,
+)
 from .program import command
 from .registry import FUNCTION_SPECS, command_spec
 from .text import split_args, split_assignment_values, split_printv, find_assignment, split_case_args
@@ -90,7 +93,12 @@ class StaticContext:
         for text, node in self.plans:
             # Folding may hide a reference that has a different declaration
             # in another function. Check the original syntax before sharing.
-            original = parse(text) if text else node
+            try:
+                original = parse(text, allow_full_space=self.vm.allow_full_space) if text else node
+            except UnexpectedFullWidthSpace:
+                # A legacy builder may have used the default lexer. Leave the
+                # operand uncached so lazy evaluation applies the VM's rule.
+                continue
             if not self.vm.partial_index_terms(original):
                 self.vm._expression_cache[text] = node
 
@@ -268,7 +276,7 @@ class StaticContext:
     def expression(self, text, expected=None):
         expanded = self.vm.program.expand(text)
         try:
-            node = parse(expanded)
+            node = parse(expanded, allow_full_space=self.vm.allow_full_space)
         except EraError as exc:
             if exc.code == 'E_SYNTAX' and exc.diagnostic_message is None:
                 raise EraError('式が異常です', code='E_SYNTAX') from exc
@@ -471,7 +479,7 @@ class StaticContext:
                 check_increment_target(descriptor, None, False, statement=True)
             self.expression(target.strip(), INT)
             return
-        found = find_assignment(text, legacy=True)
+        found = find_assignment(text, legacy=True, preserve_rhs=not self.vm.allow_full_space)
         if not found:
             raise EraError('代入文が不正です', code='E_SYNTAX')
         lhs, op, rhs = found
@@ -479,7 +487,7 @@ class StaticContext:
         if target == STR and op in ('=', '=='):
             self.form(rhs)
             return
-        for value in split_assignment_values(rhs):
+        for value in split_assignment_values(rhs, allow_full_space=self.vm.allow_full_space):
             actual = self.expression(value)
             if op in ('=', '==', "'="):
                 self.require(actual, target)

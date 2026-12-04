@@ -18,6 +18,11 @@ _end = placeholder_end
 
 _FORM_PARTS_MAX_TEXT = 4096
 _FORM_PARTS_CACHE_SIZE = 1024
+_TARGET_NAME = ('var', 'NAME', (('var', 'TARGET', ()),))
+
+
+def target_name_expands(config):
+    return config is None or config.get('SystemIgnoreTripleSymbol', 'NO') != 'YES'
 
 
 def _parse_placeholder_parts(text, start, close):
@@ -40,7 +45,7 @@ def _placeholder_parts(text, start, close):
     return _parse_placeholder_parts(text, start, close)
 
 
-def form_components(text, level=0):
+def form_components(text, level=0, *, include_target_name=False):
     """Non-executing FORM walk; uses the same delimiters as render()."""
     if level > 32:
         raise EraError('FORM nesting limit', code='E_LIMIT')
@@ -49,8 +54,8 @@ def form_components(text, level=0):
         if text.startswith('\\@', i):
             end, condition, yes, no, _ = _conditional_lexical_parts(text, i)
             yield condition, 'Int64', 'condition'
-            yield from form_components(yes, level + 1)
-            yield from form_components(no, level + 1)
+            yield from form_components(yes, level + 1, include_target_name=include_target_name)
+            yield from form_components(no, level + 1, include_target_name=include_target_name)
             i = end + 2
             continue
         c = text[i]
@@ -63,6 +68,10 @@ def form_components(text, level=0):
             if len(parts) > 1 and parts[1]:
                 yield parts[1], 'Int64', 'width'
             i = end + 1
+            continue
+        if include_target_name and c == '*' and text.startswith('***', i):
+            yield 'NAME:TARGET', 'string', 'target-name'
+            i += 3
             continue
         i += 1
 
@@ -264,6 +273,16 @@ def render(text: str, vm, level=0, trim_edges=False) -> str:
             out.append(val)
             i = end + 1
             continue
+        if c == '*' and text.startswith('***', i):
+            config = getattr(getattr(vm, 'program', None), 'config', None)
+            if config is not None and target_name_expands(config):
+                # StrForm binds the system tokens directly, outside macro
+                # expansion. The character reference is evaluated on each use.
+                value = vm.read_node(_TARGET_NAME)
+                flush()
+                out.append(value)
+                i += 3
+                continue
         literal.append(c)
         i += 1
     flush(final=True)

@@ -34,6 +34,7 @@ from .errors import (
 )
 from .expr import (
     parse,
+    UnexpectedFullWidthSpace,
     indexed_variable_terms,
     parse_case_condition,
     check_increment_target,
@@ -46,7 +47,10 @@ from .expr import (
 )
 from .formatting import render
 from .program import Program, Function, Instruction
-from .text import split_args, split_assignment_values, split_form_args, split_dynamic_call, find_assignment
+from .text import (
+    split_args, split_assignment_values, split_form_args, split_dynamic_call,
+    find_assignment, strip_except_full_space,
+)
 from .persistence import Saves
 
 from .registry import COMMAND_SPECS, SYNTAX_SPECS
@@ -159,6 +163,7 @@ class VM:
 
         self.rng = EngineRandom(seed)
         self._compat_rand = boolean(data.config.get('CompatiRAND', 'NO'))
+        self.allow_full_space = boolean(program.config.get('SystemAllowFullSpace', 'YES'))
         self.require_character_index = boolean(data.config.get('SystemNoTarget', 'NO'))
         self.frames: list[Frame] = []
         self.steps = 0
@@ -250,7 +255,7 @@ class VM:
     def expression_node(self, text):
         node = self._expression_cache.get(text)
         if node is None:
-            node = parse(self.program.expand(text))
+            node = parse(self.program.expand(text), allow_full_space=self.allow_full_space)
             terms = self.partial_index_terms(node)
             if terms:
                 self._validate_index_terms(terms)
@@ -1326,6 +1331,7 @@ class VM:
                         parts[0], self.program.functions,
                         constant_resolver(self.program, frame.function),
                         getattr(self.program, 'load_form_methods', None),
+                        config=self.program.config,
                     ) is not None:
                         return False
                 if jump >= 0:
@@ -1394,13 +1400,20 @@ class VM:
                     None,
                 ]
             else:
-                found = find_assignment(raw)
+                if self.allow_full_space:
+                    found = find_assignment(raw)
+                else:
+                    # Keep U+3000 in the original RHS, including at its edges.
+                    found = find_assignment(text, preserve_rhs=True)
                 if not found:
                     raise EraError('Invalid assignment', code='E_SYNTAX')
                 lhs, op, rhs = found
                 # ReduceArguments accepts a final separator after the compound operand.
-                if op not in ('=', "'=") and rhs.endswith(','):
-                    rhs = rhs[:-1].rstrip()
+                if op not in ('=', "'="):
+                    if not self.allow_full_space:
+                        rhs = strip_except_full_space(rhs)
+                    if rhs.endswith(','):
+                        rhs = rhs[:-1].rstrip() if self.allow_full_space else strip_except_full_space(rhs[:-1])
                 plan = [op, self.expression_node(lhs), rhs, None]
             # Keep a shared plan only if the left side also parses in every
             # scope. In particular a matching name can be 1D in one function
@@ -1434,7 +1447,7 @@ class VM:
             return
         if op in ('=', "'="):
             if nodes is None:
-                nodes = tuple(split_assignment_values(rhs))
+                nodes = tuple(split_assignment_values(rhs, allow_full_space=self.allow_full_space))
                 plan[3] = nodes
             if len(nodes) == 1:
                 value = self.eval(nodes[0])
@@ -1453,7 +1466,7 @@ class VM:
             try:
                 for expression in nodes:
                     self.expression_node(expression)
-            except PartialArrayIndices:
+            except (PartialArrayIndices, UnexpectedFullWidthSpace):
                 raise
             except EraError:
                 pass

@@ -125,6 +125,7 @@ def constant_resolver(program, function):
                 resolve,
                 getattr(program, 'load_form_methods', None),
                 trim_edges=False,
+                config=program.config,
             )
             return ('lit', text) if text is not None else None
         if name not in {'STRJOIN', 'FINDELEMENT', 'FINDLASTELEMENT'} or not arguments:
@@ -209,6 +210,7 @@ def _function_references(program, function, method_uids):
                         program.functions,
                         constant_resolver(program, function),
                         getattr(program, 'load_form_methods', None),
+                        config=program.config,
                     )
                 except EraError:
                     expression_sources = []

@@ -133,12 +133,19 @@ def conditional_end(text: str, start: int, level=0) -> int:
 
 # Only commas can separate fields when the text contains no quoting or nesting.
 _ARGUMENT_SYNTAX = re.compile(r'["\\()\[\]{}]')
+_OTHER_WHITESPACE_EDGES = re.compile(r'\A[^\S\u3000]+|[^\S\u3000]+\Z')
 
 
-def split_args(text: str, sep: str = ',') -> list[str]:
+def strip_except_full_space(text: str) -> str:
+    """Leave U+3000 in strict expression operands so the lexer can reject it."""
+    return _OTHER_WHITESPACE_EDGES.sub('', text)
+
+
+def split_args(text: str, sep: str = ',', *, allow_full_space=True) -> list[str]:
     """Split expression arguments, retaining nested quoted FORM tokens."""
+    trim = str.strip if allow_full_space else strip_except_full_space
     if sep == ',' and not _ARGUMENT_SYNTAX.search(text):
-        return [field.strip() for field in text.split(',')]
+        return [trim(field) for field in text.split(',')]
     out = []
     start = 0
     depth = 0
@@ -161,18 +168,18 @@ def split_args(text: str, sep: str = ',') -> list[str]:
             if depth < 0:
                 raise EraError('Unbalanced delimiters: ' + text, code='E_SYNTAX')
         elif c == sep and depth == 0:
-            out.append(text[start:i].strip())
+            out.append(trim(text[start:i]))
             start = i + 1
         i += 1
     if depth:
         raise EraError('Unclosed delimiter: ' + text, code='E_SYNTAX')
-    out.append(text[start:].strip())
+    out.append(trim(text[start:]))
     return out
 
 
-def split_assignment_values(text: str) -> list[str]:
+def split_assignment_values(text: str, *, allow_full_space=True) -> list[str]:
     """Split SP_SET expression operands, allowing a final list terminator."""
-    values = split_args(text)
+    values = split_args(text, allow_full_space=allow_full_space)
     if len(values) > 1 and values[-1] == '':
         values.pop()
     return values

@@ -148,7 +148,7 @@ def parse_call(text, form=False, validate_subname=None):
 
 
 def constant_form_name(
-    target, user_methods=(), constant_resolver=None, methods=None, *, trim_edges=True
+    target, user_methods=(), constant_resolver=None, methods=None, *, trim_edges=True, config=None
 ):
     """Pure FORM restructure: operators/literals only, never live VM evaluation.
 
@@ -156,7 +156,7 @@ def constant_form_name(
     stay dynamic; user method overrides are not treated as pure builtins.
     """
     from .constant_ast import Reducer, FORM_METHODS
-    from .formatting import form_expression_sources, render
+    from .formatting import form_components, render, target_name_expands
     from .expr import parse
     from types import SimpleNamespace
 
@@ -166,7 +166,11 @@ def constant_form_name(
         methods=FORM_METHODS if methods is None else methods,
         constant_resolver=constant_resolver,
     )
-    for expression, expected in form_expression_sources(target):
+    for expression, expected, role in form_components(
+        target, include_target_name=target_name_expands(config)
+    ):
+        if role == 'target-name':
+            return None
         node = reducer.reduce(parse(expression))
         if node[0] != 'lit':
             return None

@@ -9,7 +9,7 @@ import math
 import re
 from pathlib import Path
 from .errors import EraError, Unsupported
-from .expr import _number_token, integer, evaluate, i64
+from .expr import NUMBER, _number_token, integer, evaluate, i64
 from .text import display_width, legacy_substring
 
 from .registry import FUNCTION_SPECS
@@ -82,6 +82,37 @@ def digit_overflow(token):
                     diagnostic_message=f'"{token}"は64ビット符号付き整数の範囲を超えています')
 
 
+def _reject_malformed_toint_number(text):
+    # ReadInt64 can fail before ToIntMethod checks for trailing text.
+    if not text.isascii():
+        return
+    start = int(text.startswith(('+', '-')))
+    if start and text[1:3].lower() in ('0x', '0b'):
+        return  # ReadInt64 checks for a radix prefix before consuming a sign.
+    match = NUMBER.match(text, start)
+    if match is None:
+        return
+
+    token = text[:match.end()]
+    radix = token[:2].lower()
+    scale = re.search('[pP]' if radix == '0x' else '[pPeE]', token)
+    significand = token[:scale.start()] if scale else token
+    if significand.lower() in ('0x', '0b'):
+        return  # A radix prefix by itself takes ReadInt64's retZero route.
+
+    missing_exponent = scale is not None and scale.end() == len(token)
+    invalid_binary = radix == '0b' and any(digit in '23456789' for digit in token[2:])
+    if missing_exponent or invalid_binary:
+        try:
+            _number_token(significand if missing_exponent else token)
+        except EraError as exc:
+            raise EraError(exc.message, code='E_ARITH',
+                           diagnostic_message=exc.diagnostic_message) from exc
+    if missing_exponent:
+        reason = '数値として認識できる文字が必要です'
+        raise EraError(reason, code='E_ARITH', diagnostic_message=reason)
+
+
 def int_text(text):
     # Fullwidth digits, whitespace and trailing junk are not accepted by 1824.
     text = string(text)
@@ -100,6 +131,7 @@ def int_text(text):
         re.fullmatch(r'[+-]?(?:0[xX][0-9a-fA-F]+|0[bB][01]+|[0-9]+)(?:\.[0-9]*)?', text)
         is None
     ):
+        _reject_malformed_toint_number(text)
         return None
     head = text.split('.', 1)[0]
     sign = -1 if head.startswith('-') else 1

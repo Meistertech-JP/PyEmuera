@@ -109,6 +109,7 @@ def call_terms(context, op, arg):
             context.vm.program.functions,
             constant_resolver(context.vm.program, context.function),
             getattr(context.vm.program, 'load_form_methods', None),
+            config=context.vm.program.config,
         )
         if form
         else syntax.target
