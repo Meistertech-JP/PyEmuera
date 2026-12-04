@@ -188,7 +188,13 @@ def _function_references(program, function, method_uids):
         if op in ('TRYCALLLIST', 'TRYJUMPLIST'):
             # ErbLoader sets useCallForm for lists that can enter another function.
             dynamic = True
-        expanded = program.expand(argument)
+        try:
+            expanded = program.expand(argument)
+        except EraError as error:
+            if error.code != 'E_MACRO':
+                raise
+            # Argument parsing owns the error and its source location.
+            continue
         expression_sources = [expanded]
         if spec.get('family') == 'call':
             from .call_syntax import parse_call, is_statement_call

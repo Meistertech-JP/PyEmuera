@@ -198,6 +198,25 @@ class Runtime(Harness):
         self.script('PRINTDATAL\nDATALIST\nDATA first\nDATAFORM {2+3}\nENDLIST\nENDDATA');self.assertEqual(self.output.getvalue(),'first\n5\n')
     def test_macro_precedence(self):
         vm=self.script('A=TOKEN*3',headers='#DEFINE TOKEN 1+2');self.assertEqual(vm.get('A'),7)
+    def test_macro_limit_counts_substitutions_in_one_expression(self):
+        for count in (100, 101):
+            with self.subTest(count=count):
+                expression = '+'.join(['UNIT'] * count)
+                vm = self.make(
+                    '@SYSTEM_TITLE\nPRINTL before\nPRINTFORML {' + expression
+                    + '}\nPRINTL after\nQUIT',
+                    headers='#DEFINE UNIT 1',
+                )
+                if count == 100:
+                    vm.run()
+                    self.assertIn('before\n100\nafter\n', self.output.getvalue())
+                else:
+                    with self.assertRaises(EraError) as error:
+                        vm.run()
+                    self.assertEqual(error.exception.code, 'E_MACRO')
+                    self.assertEqual(error.exception.location.line, 3)
+                    self.assertTrue(self.output.getvalue().endswith('before\n'))
+
     def test_preprocessor_macro(self):
         vm=self.make('@MAIN\n[IF EXIST]\nA=7\n[ELSE]\nA=8\n[ENDIF]\nRETURN',headers='#DEFINE EXIST 1');vm.call('MAIN');self.assertEqual(vm.get('A'),7)
     def test_preprocessor_skip(self):

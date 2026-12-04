@@ -12,6 +12,9 @@ from .expr import IDENT
 from .registry import command_spec, SYNTAX_SPECS
 
 
+_MACRO_LIMIT_MESSAGE = 'マクロの展開数が1文あたりの上限100を超えました(自己参照・循環参照のおそれ)'
+
+
 # IdentifierDictionary.IsEventLabelName in Emuera1824+v24.
 EVENT_LABELS_V24 = frozenset({
     'EVENTFIRST', 'EVENTTRAIN', 'EVENTSHOP', 'EVENTBUY', 'EVENTCOM',
@@ -624,14 +627,20 @@ class Program:
         """Object-like macros outside quoted strings; FORMs expand their expressions at runtime."""
         if not self.macros:
             return text
-        for _ in range(64):
+        # src1824+v24 LexicalAnalyzer.cs:1047–1078 counts expansions,
+        # including substitutions expanded again, for this token sequence.
+        expansion_count = 0
+        while True:
             if '"' not in text and '\\' not in text:
                 pieces = []
                 end = 0
                 for match in IDENT.finditer(text):
                     word = match.group()
-                    replacement = self.macros.get(word.upper(), word)
-                    if replacement != word:
+                    replacement = self.macros.get(word.upper())
+                    if replacement is not None:
+                        expansion_count += 1
+                        if expansion_count > 100:
+                            raise EraError(_MACRO_LIMIT_MESSAGE, code='E_MACRO')
                         pieces.extend((text[end:match.start()], replacement))
                         end = match.end()
                 if not pieces:
@@ -667,9 +676,15 @@ class Program:
                     m = IDENT.match(text, i)
                     if m:
                         word = m.group()
-                        replacement = self.macros.get(word.upper(), word)
-                        output.append(replacement)
-                        changed |= replacement != word
+                        replacement = self.macros.get(word.upper())
+                        if replacement is None:
+                            output.append(word)
+                        else:
+                            expansion_count += 1
+                            if expansion_count > 100:
+                                raise EraError(_MACRO_LIMIT_MESSAGE, code='E_MACRO')
+                            output.append(replacement)
+                            changed = True
                         i = m.end()
                         continue
                 output.append(c)
@@ -680,7 +695,6 @@ class Program:
             if len(result) > 1_000_000:
                 raise EraError('Macro expansion size limit', code='E_MACRO')
             text = result
-        raise EraError('Recursive macro expansion', code='E_MACRO')
 
     def event_groups(self, name):
         fs = self.functions.get(name.upper(), [])

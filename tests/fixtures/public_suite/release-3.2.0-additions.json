@@ -1,4 +1,5 @@
 [
+  "test_core.Runtime.test_macro_limit_counts_substitutions_in_one_expression",
   "test_graphics_v2.GraphicsV2.test_bounded_host_chunks_are_atomic_with_a_live_destination",
   "test_graphics_v2.GraphicsV2.test_brush_pen_font_and_updated_region",
   "test_graphics_v2.GraphicsV2.test_creation_crop_alpha_mask_and_slot_reuse",
