@@ -4,6 +4,8 @@ from array import array
 from dataclasses import dataclass
 from math import cos, floor, pi, sqrt
 
+from .jpeg_idct import inverse_dct
+
 ZIGZAG = (
     0, 1, 8, 16, 9, 2, 3, 10, 17, 24, 32, 25, 18, 11, 4, 5,
     12, 19, 26, 33, 40, 48, 41, 34, 27, 20, 13, 6, 7, 14, 21, 28,
@@ -321,39 +323,47 @@ def _ac_block(stream, table, coeffs, block, start, end, high, low, eob, progress
     return eob
 
 
-def _spatial(comp):
+def _wide_idct(block, cols, rows):
+    """Decode blocks outside the calibrated fixed-point input range."""
+    if not any(block[1:]):
+        return bytes((_clip((block[0] + 4) // 8 + 128),)) * (cols * rows)
+    partial = []
+    for row in range(8):
+        coefficients = block[row * 8:row * 8 + 8]
+        partial.append(tuple(sum(c * k for c, k in zip(coefficients, KERNEL[x]))
+                             for x in range(cols)) if any(coefficients) else (0,) * cols)
+    return bytes(_clip(floor(sum(partial[i][x] * KERNEL[y][i] for i in range(8)) + 128.5))
+                 for y in range(rows) for x in range(cols))
+
+
+def _spatial(comp, *, fixed_point=True):
     width, height = comp.width, comp.height
     result = bytearray(width * height)
     data, quantum = comp.coefficients, comp.qtable
+    fixed_point = fixed_point and max(quantum) <= 255
     for by in range(_ceil(height, 8)):
+        rows = min(height - 8 * by, 8)
         for bx in range(_ceil(width, 8)):
             base = 64 * (by * comp.stride + bx)
-            block = data[base:base + 64]
+            block = [co * q for co, q in zip(data[base:base + 64], quantum)]
             cols = min(width - 8 * bx, 8)
-            rows = min(height - 8 * by, 8)
-            if not any(block[1:]):
-                pixels = bytes((_clip((block[0] * quantum[0] + 4) // 8 + 128),)) * cols
-                for y in range(rows):
-                    dest = (by * 8 + y) * width + bx * 8
-                    result[dest:dest + cols] = pixels
-                continue
-            dequant = [co * q for co, q in zip(block, quantum)]
-            partial = []
-            for row in range(8):
-                coefficients = dequant[row * 8:row * 8 + 8]
-                partial.append(tuple(sum(c * k for c, k in zip(coefficients, KERNEL[x]))
-                                     for x in range(cols)) if any(coefficients) else (0,) * cols)
+            if fixed_point and min(block) >= -32768 and max(block) <= 32767:
+                pixels = inverse_dct(block)
+                stride = 8
+            else:
+                pixels = _wide_idct(block, cols, rows)
+                stride = cols
             for y in range(rows):
                 dest = (by * 8 + y) * width + bx * 8
-                for x in range(cols):
-                    v = sum(partial[i][x] * KERNEL[y][i] for i in range(8))
-                    result[dest + x] = _clip(floor(v + 128.5))
+                start = y * stride
+                result[dest:dest + cols] = pixels[start:start + cols]
     comp.coefficients = None
     return result
 
 
 def _channel_plane(decoder, comp):
-    samples = _spatial(comp)
+    # Preserve the four-component CMYK and YCCK decoding behavior.
+    samples = _spatial(comp, fixed_point=False) if len(decoder.components) == 4 else _spatial(comp)
     width, height = decoder.width, decoder.height
     if width == comp.width and height == comp.height:
         return samples
@@ -404,9 +414,19 @@ def _rgba(decoder):
         return width, height, rgba
     identifiers = tuple(decoder.components)
     direct = decoder.adobe == 0 or (not decoder.jfif and identifiers == (82, 71, 66))
+    ycbcr = not direct and len(planes) == 3
+    ycck = not direct and len(planes) == 4 and decoder.adobe == 2
     for i, color in enumerate(zip(*planes)):
         y, cb, cr = color[:3]
-        if not direct and (len(planes) == 3 or decoder.adobe == 2):
+        if ycbcr:
+            cb -= 128
+            cr -= 128
+            # Fixed-point color conversion calibrated with constant JFIF
+            # samples over the entire eight-bit chroma domain.
+            r = _clip(y + ((22970 * cr + 8192) >> 14))
+            g = _clip(y + ((-5638 * cb - 11700 * cr + 8192) >> 14))
+            b = _clip(y + ((29032 * cb + 8192) >> 14))
+        elif ycck:
             cb -= 128
             cr -= 128
             r = _clip(y + ((91881 * cr + 32768) >> 16))
