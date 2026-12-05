@@ -283,11 +283,15 @@ class Program:
                 if not rename.resolve().is_relative_to(self.root):
                     raise EraError('Rename leaves root', code='E_PATH')
                 for line in source_lines(read_text(rename, encoding)[0]):
-                    if not line.strip() or line.lstrip().startswith(';'):
+                    if not line or line.startswith(';'):
                         continue
-                    parts = line.split(',')
-                    if len(parts) >= 2:
-                        self.renames[parts[1].strip()] = parts[0].strip()
+                    # Emuera treats escaped commas as part of the replacement.
+                    # It splits the final fragment on ordinary commas.
+                    fragments = line.split(r'\,')
+                    columns = fragments[-1].split(',', 2)
+                    if len(columns) >= 2:
+                        fragments[-1] = columns[0]
+                        self.renames[columns[1].strip()] = ','.join(fragments).strip()
         self.load_errors: list[EraError] = []
         folder = next(
             (p for p in self.root.iterdir() if p.is_dir() and p.name.upper() == 'ERB'),
@@ -572,10 +576,10 @@ class Program:
         continued = []
         begin = None
         for no, raw in enumerate(physical_lines, 1):
-            if '[[' in raw and self.renames:
-                raw = re.sub(
-                    r'\[\[([^\]]+)\]\]', lambda m: self.renames.get(m[1], m[0]), raw
-                )
+            if self.renames and '[[' in raw and ']]' in raw:
+                # Apply each entry once in CSV order, on each physical line.
+                for key, replacement in self.renames.items():
+                    raw = raw.replace('[[' + key + ']]', replacement)
             # Reference Emuera skips leading whitespace but keeps the rest of
             # the physical line intact.  Do not `.strip()` here: PRINT/PRINTFORM
             # can intentionally use trailing or full-width spaces as display data.

@@ -130,6 +130,26 @@ class PhysicalSourceReaders(Harness):
         vm.call('MAIN')
         self.assertEqual(self.output.getvalue(), value + '\n')
 
+    def test_rename_csv_chains_in_row_order(self):
+        cases = [
+            ('[[B]],A\nSECOND,B\n', '<SECOND>\n'),
+            ('SECOND,B\n[[B]],A\n', '<[[B]]>\n'),
+        ]
+        for rows, expected in cases:
+            with self.subTest(rows=rows):
+                vm = self.make('@MAIN\nPRINTL <[[A]]>\nRETURN\n',
+                               csv={'_fixed.config': '_Rename.csvを利用する:YES',
+                                    '_Rename.csv': rows})
+                vm.call('MAIN')
+                self.assertEqual(self.output.getvalue(), expected)
+
+    def test_rename_csv_reads_escaped_comma_and_empty_key(self):
+        vm = self.make('@MAIN\nPRINTL <[[Probe]]>\nPRINTL <[[]]>\nRETURN\n',
+                       csv={'_fixed.config': '_Rename.csvを利用する:YES',
+                            '_Rename.csv': 'LEFT\\,RIGHT,Probe\nEMPTY_KEY,\n'})
+        vm.call('MAIN')
+        self.assertEqual(self.output.getvalue(), '<LEFT,RIGHT>\n<EMPTY_KEY>\n')
+
     def test_replace_csv_startup_and_settings_use_same_physical_value(self):
         value = 'A\u2028B\u2029C'
         vm = self.make(csv={'_Replace.csv': 'LoadLabel,' + value + '\r\nMoneyLabel,' + value + '\r\n'})
