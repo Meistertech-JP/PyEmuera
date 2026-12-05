@@ -80,4 +80,6 @@ Three host differences matter when comparing a recording across machines.
 
 On Windows the runtime decodes images with GDI+. The standard-library path decodes PNG including 16-bit and Adam7 images, BMP including RLE4 and RLE8, the first frame of GIF images, 8-bit Huffman JPEG, and selected TIFF, ICO, WMF and EMF files. Supported TIFF inputs include some strip-based grayscale and RGB images and CCITT Group 4 bilevel images. The portable metafile path draws solid rectangles, cosmetic lines, polygons using the default fill mode, and selected text records. It uses available system fonts for text. Font selection and rasterization can affect glyph shapes, advances and individual pixels. The reference GUI requires Tcl/Tk on the host.
 
+Placeable WMF rectangles and rectangular clips use the header's logical units to determine the image dimensions and support positive window scaling. On the portable path, WMF lines, polygons, and text support unit and half scale in frames with 96 logical units per inch.
+
 The portable decoder uses the bundled independent calibration to convert CMYK and YCCK JPEG display colors. Verification compared ERB pixel readbacks with Emuera for the retained CMYK fixture and three independent images. Some TIFF and ICO variants and advanced metafile operations remain unsupported, including arbitrary world transforms and glyph-indexed text.

@@ -109,6 +109,7 @@
   "test_image_metafile.MetafileTests.test_wmf_embedded_emf_is_validated_without_replacing_wmf_playback",
   "test_image_metafile.MetafileTests.test_wmf_explicit_anisotropic_mode_starts_at_logical_zero",
   "test_image_metafile.MetafileTests.test_wmf_lines_with_half_window_scale",
+  "test_image_metafile.MetafileTests.test_wmf_placeable_rectangle_boundaries",
   "test_image_metafile.MetafileTests.test_wmf_polygon_with_half_window_scale",
   "test_image_metafile.MetafileTests.test_wmf_text_origin_clip_and_drawing_order",
   "test_image_metafile.MetafileTests.test_wmf_vectors_with_unit_anisotropic_mapping",

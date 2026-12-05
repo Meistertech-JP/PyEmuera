@@ -422,11 +422,11 @@ class MetafileTests(unittest.TestCase):
             emf([emf_record(43, '4i', 1, 1, 8, 6)], frame=(98, 80)),
             emf([emf_record(43, '4i', 0, 0, 8, 6)], frame=(95, 80)),
             wmf([wmf_record(0x0103, 'h', 7)]),  # isotropic mapping
-            wmf([wmf_record(0x0103, 'h', 8), wmf_record(0x020C, 'hh', 13, 15)]),
-            wmf([wmf_box(0x041B, 0, 0, 1, 1)]),  # sub-two-pixel rectangle
+            wmf([wmf_record(0x0103, 'h', 8), wmf_record(0x020C, 'hh', 0, 15)]),
+            wmf([wmf_record(0x0103, 'h', 8), wmf_box(0x041B, 0, 0, 4, 4)]),
             wmf([wmf_record(0x0626, 'HH', 1, 0)]),  # unhandled escape
             wmf([wmf_record(0x02FC, 'HIH', 2, 0, 1)]),  # hatch brush
-            wmf([], inch=144),
+            wmf([wmf_record(0x0213, 'hh', 4, 4)], inch=144),
             wmf([])[22:],  # standard WMF without placeable header
         ]
         for raw in samples:
@@ -452,6 +452,7 @@ class MetafileTests(unittest.TestCase):
             emf([emf_record(43, '2i', 3, 3)]),
             emf([emf_record(37, 'I', 1)]),
             wmf([wmf_record(0x012D, 'H', 0)]),
+            wmf([], inch=0),
         ]
         for raw in samples:
             with self.subTest(raw=raw[:12]):
@@ -483,6 +484,47 @@ class MetafileTests(unittest.TestCase):
         self.assertEqual(bitmap.color(1, 1), 0xFF000000)
         self.assertEqual(bitmap.color(2, 2), 0xFFFFFFFF)
         self.assertEqual(bitmap.bytes_rgba(), decode_metafile(explicit).bytes_rgba())
+
+    def test_wmf_placeable_rectangle_boundaries(self):
+        # Canvas size and straight RGBA hashes come from GCREATEFROMFILE,
+        # GWIDTH/GHEIGHT and GGETCOLOR on Emuera 1.824+v24.
+        samples = (
+            (1440, (0, 0, 24, 20), (20, 24), (3, 2, 19, 15), (2, 1),
+             'd5953f0c4e8f8c1510a9c0b37278a3b3855b97c5cf8155f2f4efe96b63da630b'),
+            (192, (0, 0, 19, 23), (19, 23), (1, 1, 13, 16), (9, 11),
+             'e9a16b2548df8a6620dacac9646e40c0da4b44bcc892ef344c0570bb6d76aa25'),
+            (192, (0, 0, 21, 9), (21, 9), (1, 1, 13, 8), (11, 5),
+             '4ade7b54e61859c1c69c39cfd46ce26cdf5707cc92a5ca0b42e03cbfcf741389'),
+            (1039, (0, 0, 92, 24), (92, 24), (0, 0, 90, 23), (9, 2),
+             '88ca9c0b1c8dce71634dd7ed7fc799383afebb3868ef81ccf06ded706ace3d83'),
+            (96, (0, 0, 101, 8), (128, 8), (12, 1, 80, 6), (101, 8),
+             '90ce867fd6dd917cbbebf9d217eaf2d9efc394e736f414d0d2f14e7347f8938a'),
+            (96, (0, 0, 83, 8), (128, 8), (10, 1, 80, 6), (83, 8),
+             '84f6518d182dcdff9b1c21756c39fb8c46f9009ff91271da3d6696c5650ccbb4'),
+            (96, (0, 0, 8, 8), (8, 8), (2, 3, 3, 4), (8, 8),
+             '5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1'),
+        )
+        for inch, bounds, extent, box, dimensions, digest in samples:
+            with self.subTest(inch=inch, bounds=bounds, box=box):
+                records = [
+                    wmf_record(0x0103, 'h', 8),
+                    wmf_record(0x020B, 'hh', 0, 0),
+                    wmf_record(0x020C, 'hh', *extent[::-1]),
+                    wmf_record(0x02FC, 'HIH', 0, 0x2060C0, 0),
+                    wmf_record(0x012D, 'H', 0),
+                    wmf_box(0x041B, *box),
+                ]
+                bitmap = decode_portable(wmf(records, bounds=bounds, inch=inch))
+                self.assertEqual((bitmap.width, bitmap.height), dimensions)
+                self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), digest)
+
+        path = Mock()
+        path.read_bytes.return_value = wmf([
+            wmf_record(0x0103, 'h', 8), wmf_record(0x020C, 'hh', 8, 1),
+            wmf_box(0x041B, 0, 0, 1, 7),
+        ], bounds=(0, 0, 1, 8), inch=192)
+        with patch.object(os, 'name', 'posix'):
+            self.assertIsNone(read_bitmap(path, extended=True))
 
     def test_canvas_and_repeated_paint_budgets(self):
         with self.assertRaisesRegex(ValueError, 'canvas budget'):

@@ -2,9 +2,10 @@
 
 The allowlists cover axis-aligned rectangles, lines with cosmetic or null pens,
 polygons with the default fill mode, rectangular intersection clips,
-text and fonts, and object table operations for solid and null pens and brushes. WMF playback
-uses 96-unit placeable headers and MM_TEXT or bounded anisotropic mapping.
-WMF vector coordinates map to the device grid before painting.
+text and fonts, and object table operations for solid and null pens and brushes.
+Placeable WMF rectangles and rectangular clips support MM_TEXT and positive
+anisotropic mapping. WMF line, polygon and text playback currently covers
+96-unit frames at unit or half scale on each axis.
 EMF playback uses a zero-origin frame with a device-pixel grid.
 Fractional EMF playback is limited to a default-pen rectangle.
 
@@ -179,8 +180,22 @@ def _polygon_points(payload, *, emf, wide):
 
 
 def _round_coordinate(numerator, denominator):
-    # The supported WMF half-scale rounds device coordinates toward +∞ at ties.
     return (2 * numerator + denominator) // (2 * denominator)
+
+
+def _wmf_dimension(length, units_per_inch):
+    pixels, remainder = divmod(length * 96, units_per_inch)
+    twice = 2 * remainder
+    # At a half-pixel tie, the observed import rounds up when the corresponding
+    # length in inches is exactly representable in binary, and down otherwise.
+    return pixels + (twice > units_per_inch
+                     or (twice == units_per_inch and length * 64 % units_per_inch == 0))
+
+
+def _wmf_device_coordinate(offset, pixels, window_extent):
+    # WMF rectangle edges snap to a 1/16-pixel grid before rounding to pixels.
+    subpixel = _round_coordinate(offset * pixels * 16, window_extent)
+    return _round_coordinate(subpixel, 16)
 
 
 def _color(color):
@@ -282,6 +297,9 @@ class _Canvas:
         if pen is None:
             # Drop the far pixel on each axis for a null pen.
             self.fill(brush, left, top, right - 1, bottom - 1)
+            return
+        if right - left == 1 or bottom - top == 1:
+            self.fill(pen, left, top, right, bottom)
             return
         self.fill(brush, left + 1, top + 1, right - 1, bottom - 1)
         self.fill(pen, left, top, right, top + 1)
@@ -496,19 +514,20 @@ def _play_wmf(raw):
         raise ValueError('Invalid placeable WMF header or checksum')
     if not (inch and right > left and bottom > top):
         raise ValueError('Invalid placeable WMF bounding box or units')
-    if inch != 96:
-        raise Unsupported('Portable WMF requires 96 logical units per inch')
     kind, header_words, version, words, handles, largest, members = unpack_from('<HHHIHIH', raw, 22)
     if kind not in (1, 2) or header_words != 9 or words * 2 != len(raw) - 22 or members or largest < 3:
         raise ValueError('Invalid WMF standard header')
     if version not in (0x100, 0x300):
         raise Unsupported('Unsupported WMF version')
-    canvas = _Canvas(right - left, bottom - top, handles, emf=False)
+    logical_width, logical_height = right - left, bottom - top
+    width = _wmf_dimension(logical_width, inch)
+    height = _wmf_dimension(logical_height, inch)
+    canvas = _Canvas(width, height, handles, emf=False)
     text = TextPlayback(_color, _check_box)
     mode, origin, extent = 1, (left, top), None
-    dimensions = canvas.width, canvas.height
+    dimensions = width, height
     mapping_step = 0
-    playback = fit_frame = False
+    playback = False
     max_words = 0
     for op, p, offset, end in _records(raw, 40, emf=False):
         max_words = max(max_words, (end - offset) // 2)
@@ -517,16 +536,12 @@ def _play_wmf(raw):
         if op == 'eof':
             if mode == 8 and extent is None:
                 raise Unsupported('WMF anisotropic playback requires an explicit window extent')
-            if fit_frame and not playback:
-                raise Unsupported('WMF frame-fit mapping requires one default rectangle')
             return canvas
         if op in _WMF_MAPPING_ORDER:
             if playback or _WMF_MAPPING_ORDER[op] <= mapping_step:
                 raise Unsupported('WMF mapping must be defined once before playback')
             mapping_step = _WMF_MAPPING_ORDER[op]
         elif op != 'escape':
-            if fit_frame and (playback or op != 'rectangle'):
-                raise Unsupported('WMF frame-fit mapping requires one default rectangle')
             playback = True
         if op == 'escape':
             if offset != 40:
@@ -544,38 +559,24 @@ def _play_wmf(raw):
             if mode != 8 or min(p) <= 0:
                 raise Unsupported('WMF window extent requires positive anisotropic mapping')
             extent = p[::-1]
-            ex, ey = extent
-            width, height = dimensions
-            fit_frame = (extent == (width + 1, height + 1)
-                         and origin == (0, 0) and (left, top) == (0, 0))
-            if not fit_frame and (ex not in (width, 2 * width) or ey not in (height, 2 * height)):
-                raise Unsupported('WMF window scale must be one or one-half on each axis')
         elif op in ('rectangle', 'clip'):
             y1, x1, y0, x0 = p
             _check_box((x0, y0, x1, y1))
+            if mode == 8 and extent is None:
+                raise Unsupported('WMF anisotropic playback requires an explicit window extent')
+            ex, ey = extent or (logical_width, logical_height)
             ox, oy = origin
-            x0, y0, x1, y1 = x0 - ox, y0 - oy, x1 - ox, y1 - oy
-            if mode == 8:
-                if extent is None:
-                    raise Unsupported('WMF anisotropic playback requires an explicit window extent')
-                # The observed GetWinMetaFileBits mapping shrinks a default
-                # full-placeable rectangle by one pixel on each axis.
-                if fit_frame and (x0, y0, x1, y1) != (0, 0, *dimensions):
-                    raise Unsupported('WMF frame-fit rectangle must match the placeable bounds')
-                ex, ey = extent
-                x0, x1 = (_round_coordinate(x * canvas.width, ex) for x in (x0, x1))
-                y0, y1 = (_round_coordinate(y * canvas.height, ey) for y in (y0, y1))
+            x0, x1 = (_wmf_device_coordinate(x - ox, width, ex) for x in (x0, x1))
+            y0, y1 = (_wmf_device_coordinate(y - oy, height, ey) for y in (y0, y1))
             box = x0, y0, x1, y1
             if op == 'clip':
                 canvas.intersect(box)
-            else:
-                if x1 - x0 < 2 or y1 - y0 < 2:
-                    raise Unsupported('WMF rectangle is thinner than two device pixels')
+            elif (x1 - x0, y1 - y0) != (1, 1):
+                # A rectangle collapsed to one device pixel leaves it untouched.
                 canvas.rectangle(box)
         elif op in _VECTOR_OPS:
+            _require_wmf_vector_mapping(inch, dimensions, extent, mode)
             scaled = mode == 8 and extent != dimensions
-            if scaled and extent is None:
-                raise Unsupported('WMF anisotropic playback requires an explicit window extent')
             canvas.vector(op, p if op == 'polygon' else p[::-1], origin=origin,
                           extent=extent if scaled else None)
         elif op == 'create_pen':
@@ -587,6 +588,13 @@ def _play_wmf(raw):
         elif op == 'delete':
             canvas.delete(p[0])
         elif op in _TEXT_OPS:
-            if mode == 8 and extent is None:
-                raise Unsupported('WMF anisotropic playback requires an explicit window extent')
+            _require_wmf_vector_mapping(inch, dimensions, extent, mode)
             text.play(canvas, op, p, origin=origin, extent=extent)
+
+
+def _require_wmf_vector_mapping(inch, dimensions, extent, mode):
+    if mode == 8 and extent is None:
+        raise Unsupported('WMF anisotropic playback requires an explicit window extent')
+    if inch != 96 or (extent is not None and any(
+            units not in (pixels, 2 * pixels) for units, pixels in zip(extent, dimensions))):
+        raise Unsupported('WMF vector window scale must be one or one-half on a 96-unit frame')
