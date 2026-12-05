@@ -37,7 +37,10 @@ def resolve_expression_method(functions, name, builtins):
             )
     if rows:
         raise EraError('@' + name + ' is not #FUNCTION/#FUNCTIONS', code='E_FUNCTION')
-    raise EraError(f'Unknown function @{name}', code='E_FUNCTION')
+    raise EraError(
+        f'Unknown function @{name}', code='E_FUNCTION',
+        diagnostic_message=f'"{name}"は解釈できない識別子です',
+    )
 
 
 def parameter_type(vm, fn, node):

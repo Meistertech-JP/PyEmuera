@@ -394,7 +394,10 @@ class VM:
             v = self.frames[-1].scope.get(name, _LOOKUP_MISSING)
             if v is not _LOOKUP_MISSING:
                 if v is None:
-                    raise EraError(f'Unbound REF variable {name}', code='E_REFERENCE')
+                    raise EraError(
+                        f'Unbound REF variable {name}', code='E_REFERENCE',
+                        diagnostic_message=f'参照型変数{name}は何も参照していません',
+                    )
                 var = v.variable if isinstance(v, Ref) else v
                 if var.forbidden:
                     raise EraError(
@@ -938,7 +941,7 @@ class VM:
         Defaults are deliberately deferred until the callee scope is active.
         """
         captured = []
-        for p, node in zip(f.parameters, actuals):
+        for position, (p, node) in enumerate(zip(f.parameters, actuals), 1):
             ass = find_assignment(p)
             lhs = ass[0] if ass else p
             target = parse(lhs)
@@ -951,8 +954,13 @@ class VM:
                 var = self.lookup(node[1])
                 if var.character:
                     raise Unsupported('REF requires a complete non-character array')
-                if var.string != d.string or len(var.dims) != len(d.dims):
-                    raise EraError('REF type/rank mismatch', code='E_REFERENCE')
+                wrong_type = var.string != d.string
+                if wrong_type or len(var.dims) != len(d.dims):
+                    reason = '型' if wrong_type else '次元数'
+                    raise EraError(
+                        'REF type/rank mismatch', code='E_REFERENCE',
+                        diagnostic_message=f'"@{f.name}"の{position}番目の引数:{reason}が異なる変数は参照できません',
+                    )
                 if node[2] and self.frames:
                     from .load_arguments import StaticContext
 

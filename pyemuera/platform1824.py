@@ -377,7 +377,8 @@ def execute(vm, spec, arg):
             )
         if n > 0x7FFFFFFF:
             raise EraError(
-                'PRINT_SPACE argument outside Int32 range', code='E_ARGUMENT'
+                'PRINT_SPACE argument outside Int32 range', code='E_ARGUMENT',
+                diagnostic_message=f'PRINT_SPACEの第1引数の値({n})が大きすぎます',
             )
         if n > 50000000:
             raise EraError('PRINT_SPACE cell budget', code='E_LIMIT')
