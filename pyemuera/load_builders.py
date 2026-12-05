@@ -1,13 +1,13 @@
 """Closed declarative load builders: type checks and safe AST reduction only.
 
-No evaluate(), live reference or frame binding. Deferred subname/default/REF
-contracts are recorded as pending rather than resolved using game state.
+No evaluate(), live reference or frame binding. REF descriptors can be checked
+for statically resolved calls without resolving a live reference.
 """
 
 from .errors import EraError
 from .expr import parse
 from .registry import command_spec
-from .text import split_args, split_dynamic_call
+from .text import find_assignment, split_args, split_dynamic_call
 
 INT = 'Int64'
 
@@ -98,9 +98,7 @@ def call_terms(context, op, arg):
     syntax = parse_call(expanded, form, context.infer)
     if form:
         context.form(syntax.target)
-    for term in syntax.arguments:
-        if term:
-            context.expression(term)
+    actual_types = [context.expression(term) if term else None for term in syntax.arguments]
     from .load_reachability import constant_resolver
 
     target = (
@@ -138,11 +136,47 @@ def call_terms(context, op, arg):
             for term in syntax.arguments
         ]
         context.infer(('call', target.upper(), tuple(nodes)))
+    elif known:
+        function = context.vm.program.functions[target.upper()][0]
+        check_reference_arguments(context, function, syntax.arguments, actual_types)
     return (
         'call_terms_checked_static_target_bound'
         if target is not None
         else 'call_terms_checked_dynamic_target'
     )
+
+
+def check_reference_arguments(context, function, arguments, actual_types):
+    from .function_resolution import parameter_type, reference_argument_mismatch
+
+    declarations = {
+        d.name: d for d in context.vm.declarations.get(function.uid, ())
+        if 'REF' in d.flags
+    }
+    if not declarations or len(arguments) > len(function.parameters):
+        return
+    # ConvertArg checks argument positions in order. Leave errors from other
+    # binding rules to their existing path if a preceding slot is unresolved.
+    for position, (parameter, argument, actual_type) in enumerate(
+        zip(function.parameters, arguments, actual_types), 1
+    ):
+        assignment = find_assignment(parameter)
+        target = parse(assignment[0] if assignment else parameter)
+        expected = declarations.get(target[1]) if target[0] == 'var' else None
+        if expected is None:
+            if actual_type is None or parameter_type(context.vm, function, target) != actual_type:
+                return
+            continue
+        if not argument:
+            return
+        node = parse(context.vm.program.expand(argument), allow_full_space=context.vm.allow_full_space)
+        if node[0] != 'var':
+            return
+        supplied = context.descriptor(node[1])
+        if not getattr(supplied, 'dims', ()) or supplied.character:
+            return
+        if error := reference_argument_mismatch(function, position, supplied, expected):
+            raise error
 
 
 def character_terms(context, op, arg):

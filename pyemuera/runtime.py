@@ -954,13 +954,10 @@ class VM:
                 var = self.lookup(node[1])
                 if var.character:
                     raise Unsupported('REF requires a complete non-character array')
-                wrong_type = var.string != d.string
-                if wrong_type or len(var.dims) != len(d.dims):
-                    reason = '型' if wrong_type else '次元数'
-                    raise EraError(
-                        'REF type/rank mismatch', code='E_REFERENCE',
-                        diagnostic_message=f'"@{f.name}"の{position}番目の引数:{reason}が異なる変数は参照できません',
-                    )
+                from .function_resolution import reference_argument_mismatch
+
+                if error := reference_argument_mismatch(f, position, var, d):
+                    raise error
                 if node[2] and self.frames:
                     from .load_arguments import StaticContext
 
