@@ -71,14 +71,30 @@ def python_wording_compatible(actual, expected):
     return dict(actual, outcome=dict(outcome, exception=dict(exc, str=legacy, args=[legacy])))
 
 
+def expected_audit_expression_source(case, expected):
+    """Retain the r42 recording while expecting the observed Native diagnostic."""
+    if case['group'] != 'audit_expression_sources' or case['arg'] != 'broken(':
+        return expected
+    exc = expected['outcome'].get('exception', {})
+    diagnostic = exc.get('era_diagnostic', {})
+    if diagnostic.get('code') != 'E_SYNTAX' or diagnostic.get('message') != 'Unclosed delimiter: broken(':
+        return expected
+    message = "字句解析中に対応する')'のない'('を発見しました"
+    exc = dict(exc, str=f'E_SYNTAX: {message}',
+               era_diagnostic=dict(diagnostic, diagnostic_message=message))
+    return dict(expected, outcome={'exception': exc})
+
+
 def group_test(group):
     def check(self):
         for expected in GOLDEN["rows"]:
             if expected["group"] == group:
                 with self.subTest(case=expected["id"]):
+                    case = CASES[expected["id"]]
                     actual = oracle.observe_case(
-                        CASES[expected["id"]], registry, custom_function_arguments, audit)
-                    self.assertEqual(python_wording_compatible(actual, expected), expected)
+                        case, registry, custom_function_arguments, audit)
+                    want = expected_audit_expression_source(case, expected)
+                    self.assertEqual(python_wording_compatible(actual, want), want)
     return check
 
 

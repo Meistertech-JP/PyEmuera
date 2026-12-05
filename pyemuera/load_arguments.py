@@ -299,7 +299,7 @@ class StaticContext:
         expanded = self.vm.program.expand(text)
         try:
             node = parse(expanded, allow_full_space=self.vm.allow_full_space,
-                         rename_enabled=self.vm.program.rename_enabled)
+                         rename_enabled=getattr(self.vm.program, 'rename_enabled', None))
         except EraError as exc:
             if exc.code == 'E_SYNTAX' and exc.diagnostic_message is None:
                 raise EraError('式が異常です', code='E_SYNTAX') from exc
@@ -515,7 +515,8 @@ class StaticContext:
         if ';' in rhs:
             rhs = strip_comment(rhs, debug=self.vm.program.debug)
         for value in split_assignment_values(
-            rhs, allow_full_space=self.vm.allow_full_space, rename_enabled=self.vm.program.rename_enabled
+            rhs, allow_full_space=self.vm.allow_full_space,
+            rename_enabled=getattr(self.vm.program, 'rename_enabled', None),
         ):
             actual = self.expression(value)
             if op in ('=', '==', "'="):

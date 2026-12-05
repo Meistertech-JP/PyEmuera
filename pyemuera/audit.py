@@ -216,9 +216,10 @@ def _audit_expressions(
 
             validate_literals(op, nodes)
         else:
+            debug = getattr(program, 'debug', False)
             nodes = (
                 parse(program.expand(text))
-                for text in expression_sources(op, arg, numeric_names, debug=program.debug)
+                for text in expression_sources(op, arg, numeric_names, debug=debug)
             )
         for node in nodes:
             if data and spec and spec.get('argument_mode') in ('string', 'string_form'):

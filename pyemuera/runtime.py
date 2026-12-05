@@ -260,7 +260,7 @@ class VM:
         node = self._expression_cache.get(text)
         if node is None:
             node = parse(self.program.expand(text), allow_full_space=self.allow_full_space,
-                         rename_enabled=self.program.rename_enabled)
+                         rename_enabled=getattr(self.program, 'rename_enabled', None))
             terms = self.partial_index_terms(node)
             if terms:
                 self._validate_index_terms(terms)
@@ -1474,7 +1474,8 @@ class VM:
         if op in ('=', "'="):
             if nodes is None:
                 nodes = tuple(split_assignment_values(
-                    rhs, allow_full_space=self.allow_full_space, rename_enabled=self.program.rename_enabled
+                    rhs, allow_full_space=self.allow_full_space,
+                    rename_enabled=getattr(self.program, 'rename_enabled', None),
                 ))
                 plan[3] = nodes
             if len(nodes) == 1:
