@@ -148,7 +148,16 @@ def _warning(diagnostic, root):
     location = diagnostic.location
     path = Path(location.path)
     filename = str(path if path.is_absolute() else root / path)
-    return f'警告Lv{diagnostic.severity}:{filename}:{location.line}行目:{diagnostic.reference_message}'
+    line = f'{location.line}行目:' if location.line >= 0 else ''
+    return f'警告Lv{diagnostic.severity}:{filename}:{line}{diagnostic.reference_message}'
+
+
+def _warning_lines(diagnostic, root):
+    yield _warning(diagnostic, root)
+    for index, frame in enumerate(diagnostic.reference_stack):
+        if index:
+            yield ''
+        yield '   場所 ' + frame
 
 
 def _loading_lines(program, paths):
@@ -259,7 +268,7 @@ def analyze(targets, *, root=None, encoding='auto', debug=False, output=None):
     file_order = {str(path): i for i, path in enumerate(paths)}
     early = sorted(
         [*program.lexical_diagnostics, *program.definition_diagnostics],
-        key=lambda d: (file_order.get(d.location.path, -1), d.location.line),
+        key=lambda d: (file_order.get(d.location.path, -1), d.location.line < 0, d.location.line),
     )
     lines.extend(_warning(d, root) for d in early)
     for error in program.load_errors:
@@ -274,7 +283,8 @@ def analyze(targets, *, root=None, encoding='auto', debug=False, output=None):
             'CALLFORM系命令が使われたため、呼び出されない関数のチェックは行われません。'
         )
     lines.extend(summaries)
-    lines.extend(_warning(d, root) for d in warnings)
+    for diagnostic in warnings:
+        lines.extend(_warning_lines(diagnostic, root))
     if _flag(program.config, 'ロード時にレポートを表示する', False):
         function_count = sum(len(group) for group in program.functions.values())
         lines.append(

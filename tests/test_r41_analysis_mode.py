@@ -81,6 +81,51 @@ class LoaderBoundaries(unittest.TestCase):
     def analyze(self, paths=None):
         return analyze(paths or [self.root / 'ERB'], root=self.root)
 
+    def test_preprocessor_warnings_continue_to_file_end(self):
+        path = self.source(
+            '@SYSTEM_TITLE\n[ENDIF]\n[IF MISSING]\n[ELSE]\nPRINTL A\n'
+            '[ELSE]\n[ENDIF]\n[SKIPEND]\n[SKIPSTART]\nPRINTL B\n'
+        )
+        result = self.analyze()
+        self.assertEqual(
+            [line for line in result.lines if line.startswith('警告')],
+            [
+                f'警告Lv1:{path}:2行目:対応する[IF]のない[ENDIF]です',
+                f'警告Lv1:{path}:6行目:不適切な[ELSE]です',
+                f'警告Lv1:{path}:7行目:対応する[IF]のない[ENDIF]です',
+                f'警告Lv1:{path}:8行目:[SKIPSTART]と対応しない[SKIPEND]です',
+                f'警告Lv1:{path}:[SKIPEND]がありません',
+            ],
+        )
+        self.assertFalse(result.report['load_errors'])
+        self.assertEqual(result.vm.steps, 0)
+
+    def test_varsize_macro_warning_and_function_abort(self):
+        path = self.source('@SYSTEM_TITLE\nVARSIZE ALIAS\nPRINTL Later\nQUIT\n')
+        header = self.root / 'ERB/Header.ERH'
+        for replacement in ('TARGET_ARRAY', 'A+B', '17'):
+            with self.subTest(replacement=replacement):
+                header.write_text(f'#DEFINE ALIAS {replacement}\n#DIM TARGET_ARRAY, 2\n',
+                                  encoding='utf-8-sig')
+                result = self.analyze()
+                diagnostics = result.report['diagnostics']
+                self.assertEqual(len(diagnostics), 1)
+                diagnostic, = diagnostics
+                self.assertEqual(diagnostic['file'], str(path))
+                self.assertEqual(diagnostic['severity'], 2)
+                coverage = result.report['coverage']
+                later = any(row.get('command') == 'PRINTL' for row in coverage)
+                if replacement == 'TARGET_ARRAY':
+                    self.assertEqual(diagnostic['line'], 2)
+                    self.assertIn('マクロALIASはこの文脈では使用できません', diagnostic['reference_message'])
+                    self.assertTrue(later)
+                else:
+                    self.assertEqual(diagnostic['line'], 1)
+                    self.assertIn('System.NullReferenceException', diagnostic['reference_message'])
+                    self.assertEqual(len(diagnostic['reference_stack']), 5)
+                    self.assertFalse(later)
+                self.assertEqual(result.vm.steps, 0)
+
     def test_no_functions_forced_flush_is_ascii_space(self):
         path = self.source('; no function\n')
         result = self.analyze()

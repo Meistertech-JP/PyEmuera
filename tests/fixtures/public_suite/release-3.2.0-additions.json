@@ -136,6 +136,8 @@
   "test_portable_image_formats.PortableImageFormats.test_jpeg_vertical_subsampling_matches_native_pixels",
   "test_portable_image_formats.PortableImageFormats.test_portable_exact_pixels_for_observed_native_raster_formats",
   "test_r37_title_autosave.Title.test_builtin_title_uses_gamebase_even_if_an_erb_macro_has_its_name",
+  "test_r41_analysis_mode.LoaderBoundaries.test_preprocessor_warnings_continue_to_file_end",
+  "test_r41_analysis_mode.LoaderBoundaries.test_varsize_macro_warning_and_function_abort",
   "test_reference_gui.TkTest.test_extra_mouse_buttons_arrive_from_canvas_hwnd",
   "test_reference_gui.TkTest.test_file_reentry_reuses_raw_pixels_and_tk_picture_across_wire_revisions",
   "test_reference_gui.TkTest.test_measured_fragments_scroll_and_real_entry",

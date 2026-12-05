@@ -85,9 +85,10 @@ class LoadDiagnostic:
     display_order: int
     phase: str = 'load-time'
     internal_message: str | None = None
+    reference_stack: tuple[str, ...] = ()
 
     def as_dict(self):
-        return {
+        result = {
             'kind': 'warning',
             'severity': self.severity,
             'category': self.category,
@@ -99,6 +100,9 @@ class LoadDiagnostic:
             'display_order': self.display_order,
             'internal_message': self.internal_message,
         }
+        if self.reference_stack:
+            result['reference_stack'] = list(self.reference_stack)
+        return result
 
 
 class InternalError(EraError):

@@ -14,7 +14,7 @@ import re
 from .errors import EraError, LoadDiagnostic
 from .array_diagnostics import check_multidimensional_indices
 from .expr import (
-    parse, BP, parse_case_condition, check_increment_target, binary_result_type,
+    parse, BP, IDENT, parse_case_condition, check_increment_target, binary_result_type,
     INT, STR, UnexpectedFullWidthSpace,
 )
 from .program import command
@@ -26,6 +26,41 @@ TYPE_CONTRACTS = json.loads(
     .joinpath('specs/argument_types_v24.json')
     .read_text(encoding='utf-8')
 )['functions']
+
+
+class _VarSizeMacroAnalysisFault(Exception):
+    """The reference's non-identifier VARSIZE macro aborts this function check."""
+
+    reference_message = (
+        'System.NullReferenceException:'
+        'オブジェクト参照がオブジェクト インスタンスに設定されていません。'
+    )
+    reference_stack = (
+        'MinorShift.Emuera.Sub.LexicalAnalyzer.ReadSingleIdentifierWord(StringStream st)',
+        'MinorShift.Emuera.GameProc.Function.ArgumentParser.SP_VAR_ArgumentBuilder.CreateArgument(InstructionLine line, ExpressionMediator exm)',
+        'MinorShift.Emuera.GameProc.Function.ArgumentParser.SetArgumentTo(InstructionLine line)',
+        'MinorShift.Emuera.GameProc.ErbLoader.setArgument(FunctionLabelLine label)',
+        'MinorShift.Emuera.GameProc.ErbLoader.checkFunctionWithCatch(FunctionLabelLine label)',
+    )
+
+
+def _check_varsize_macro(program, arg):
+    # v24's ReadSingleIdentifierWord has an inverted IDWord test. The
+    # instruction argument builder uses that reader; the VARSIZE() expression
+    # does not. Preserve the observed error stage without throwing a host fault.
+    token = IDENT.match(arg.lstrip())
+    if token is None:
+        return
+    name = token[0].upper()
+    replacement = program.macros.get(name)
+    if replacement is None:
+        return
+    if IDENT.fullmatch(replacement):
+        raise EraError(
+            f'マクロ{name}はこの文脈では使用できません(1単語に置き換えるマクロのみが使用できます)',
+            code='E_MACRO',
+        )
+    raise _VarSizeMacroAnalysisFault
 
 
 class StaticContext:
@@ -724,6 +759,7 @@ def compile_arguments(vm):
                 _guard_uncalled_entry(program, fn)
             continue
         context = StaticContext(vm, fn)
+        analysis_fault = False
         instructions = {}
         for ins in fn.code:
             instructions.setdefault(ins.location, []).append(ins)
@@ -775,12 +811,29 @@ def compile_arguments(vm):
                 from .load_builders import dispatch
                 from .command_arguments import check
 
+                if program.analysis_driver and op == 'VARSIZE':
+                    _check_varsize_macro(program, arg)
                 checked = check(context, op, arg, contract)
                 row['status'] = checked or (
                     dispatch(context, op, arg, contract)
                     if contract.get('load_argument_contract')
                     else context.statement(op, arg)
                 )
+            except _VarSizeMacroAnalysisFault as fault:
+                origin = fn.location
+                source = program.original_source[origin.path][origin.line - 1]
+                message = f'@{fn.name} の解析中にエラー:{fault.reference_message}'
+                diagnostic = LoadDiagnostic(
+                    2, 'E_MACRO', origin, source, message,
+                    len(program.argument_diagnostics), phase='function-analysis',
+                    reference_stack=fault.reference_stack,
+                )
+                program.argument_diagnostics.append(diagnostic)
+                program.load_diagnostic_events.append(diagnostic)
+                row['status'] = 'function_analysis_error'
+                program.argument_coverage.append(row)
+                analysis_fault = True
+                break
             except EraError as exc:
                 if exc.code == 'E_UNSUPPORTED':
                     row.update(status='handler_contract_pending', reason=exc.message)
@@ -821,7 +874,7 @@ def compile_arguments(vm):
                 ins.argument_plan = plans
             program.argument_coverage.append(row)
         # The loader checks nesting and SIF destinations after argument binding.
-        for index, severity, message, *site in fn.structure_diagnostics:
+        for index, severity, message, *site in (() if analysis_fault else fn.structure_diagnostics):
             instruction = fn.code[index]
             if instruction.argument_error is not None:
                 continue

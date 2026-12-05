@@ -560,6 +560,11 @@ class Program:
             physical_lines, metadata = saved
         self.original_source[source_file] = physical_lines
         self.files.append(metadata)
+        analysis_preprocessor = None
+        if self.analysis_driver and path.suffix.lower() == '.erb':
+            from .analysis_preprocessor import AnalysisPreprocessor
+
+            analysis_preprocessor = AnalysisPreprocessor(self, source_file)
         full_indent = self.allow_full_space or path.suffix.lower() != '.erb'
         indentation = ' \t\u3000' if full_indent else ' \t'
         conditions = []
@@ -591,49 +596,55 @@ class Program:
                 else strip_comment(raw_line)
             )
             loc = Location(source_file, no)
-            up = line.rstrip(' \t\u3000').upper()
-            if up == '[SKIPSTART]':
-                skipping += 1
-                continue
-            if up == '[SKIPEND]':
-                if not skipping:
-                    raise EraError('Unmatched SKIPEND', loc, 'E_SYNTAX')
-                skipping -= 1
-                continue
-            if skipping:
-                continue
-            cond = re.fullmatch(r'\[IF\s+([^\]]+)\]', up)
-            if up in ('[IF_DEBUG]', '[IF_NDEBUG]') or cond:
-                active = (
-                    (cond[1].strip() in self.macros)
-                    if cond
-                    else self.debug if up == '[IF_DEBUG]' else not self.debug
-                )
-                conditions.append([active, active, False])
-                continue
-            elseif = re.fullmatch(r'\[ELSEIF\s+([^\]]+)\]', up)
-            if up == '[ELSE]' or elseif:
-                if not conditions:
-                    raise EraError(
-                        'Unmatched preprocessor ELSE/ELSEIF', loc, 'E_SYNTAX'
+            if analysis_preprocessor is not None:
+                if not continued and analysis_preprocessor.consume(
+                    line.rstrip(' \t\u3000'), no, physical_lines[no - 1],
+                ):
+                    continue
+            else:
+                up = line.rstrip(' \t\u3000').upper()
+                if up == '[SKIPSTART]':
+                    skipping += 1
+                    continue
+                if up == '[SKIPEND]':
+                    if not skipping:
+                        raise EraError('Unmatched SKIPEND', loc, 'E_SYNTAX')
+                    skipping -= 1
+                    continue
+                if skipping:
+                    continue
+                cond = re.fullmatch(r'\[IF\s+([^\]]+)\]', up)
+                if up in ('[IF_DEBUG]', '[IF_NDEBUG]') or cond:
+                    active = (
+                        (cond[1].strip() in self.macros)
+                        if cond
+                        else self.debug if up == '[IF_DEBUG]' else not self.debug
                     )
-                top = conditions[-1]
-                if top[2]:
-                    raise EraError('Duplicate preprocessor ELSE', loc, 'E_SYNTAX')
-                active = not top[1] and (
-                    True if not elseif else elseif[1].strip() in self.macros
-                )
-                top[0] = active
-                top[1] |= active
-                top[2] = not bool(elseif)
-                continue
-            if up == '[ENDIF]':
-                if not conditions:
-                    raise EraError('Unmatched preprocessor ENDIF', loc, 'E_SYNTAX')
-                conditions.pop()
-                continue
-            if not all(c[0] for c in conditions):
-                continue
+                    conditions.append([active, active, False])
+                    continue
+                elseif = re.fullmatch(r'\[ELSEIF\s+([^\]]+)\]', up)
+                if up == '[ELSE]' or elseif:
+                    if not conditions:
+                        raise EraError(
+                            'Unmatched preprocessor ELSE/ELSEIF', loc, 'E_SYNTAX'
+                        )
+                    top = conditions[-1]
+                    if top[2]:
+                        raise EraError('Duplicate preprocessor ELSE', loc, 'E_SYNTAX')
+                    active = not top[1] and (
+                        True if not elseif else elseif[1].strip() in self.macros
+                    )
+                    top[0] = active
+                    top[1] |= active
+                    top[2] = not bool(elseif)
+                    continue
+                if up == '[ENDIF]':
+                    if not conditions:
+                        raise EraError('Unmatched preprocessor ENDIF', loc, 'E_SYNTAX')
+                    conditions.pop()
+                    continue
+                if not all(c[0] for c in conditions):
+                    continue
             try:
                 line_op, line_arg = command(line)
             except EraError as e:
@@ -666,6 +677,8 @@ class Program:
             if structural.startswith('['):
                 raise Unsupported(f'Preprocessor {structural}', loc)
             yield SourceLine(line, loc)
+        if analysis_preprocessor is not None:
+            analysis_preprocessor.finish()
         if conditions or skipping or continued:
             raise EraError(
                 'Unclosed preprocessor/continuation block',
