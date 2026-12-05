@@ -70,6 +70,32 @@ class PhysicalSourceReaders(Harness):
                     self.assertEqual(vm.program.original_source['ERB/Main.ERB'],
                                      ['@MAIN', '', 'A=7', 'RETURN'])
 
+    def test_joined_body_keeps_physical_whitespace(self):
+        vm = self.make('@MAIN\n{\n}\n{\nPRINTL\n\n  \n{ \n{X}\n}\nPRINTL AFTER_BODY\nRETURN')
+        vm.call('MAIN')
+        self.assertEqual(self.output.getvalue(), '    {  {X} \nAFTER_BODY\n')
+
+    def test_joined_body_validates_braces_only_in_active_source(self):
+        vm = self.make('@MAIN\n[SKIPSTART]\n}\n{ ;tail\n[SKIPEND]\n{\nPRINTL\nAFTER_SKIP\n}\nRETURN')
+        vm.call('MAIN')
+        self.assertEqual(self.output.getvalue(), 'AFTER_SKIP \n')
+
+    def test_joined_body_diagnostics_use_native_physical_positions(self):
+        cases = [
+            ('}', 2, "予期しない行連結終端記号'}'が見つかりました"),
+            ('{ ;tail\nQUIT', 2, "行連結始端記号'{'の行に'{'以外の文字を含めることはできません"),
+            ('{\nPRINTL line\n} ;tail', 4, "行連結終端記号'}'の行に'}'以外の文字を含めることはできません"),
+            ('{\n{\n}', 3, "予期しない行連結始端記号'{'が見つかりました"),
+            ('{\nPRINTL line', 2, "行連結始端記号'{'が使われましたが終端記号'}'が見つかりません"),
+        ]
+        for body, line, message in cases:
+            with self.subTest(body=body):
+                with self.assertRaises(EraError) as caught:
+                    self.make('@MAIN\n' + body)
+                self.assertEqual(caught.exception.code, 'E_SYNTAX')
+                self.assertEqual(caught.exception.location.line, line)
+                self.assertEqual(caught.exception.message, message)
+
     def test_empty_erb_and_erh_have_no_synthetic_lines(self):
         vm = self.make('')
         self.assertEqual(vm.program.original_source['ERB/Main.ERB'], [])

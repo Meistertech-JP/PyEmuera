@@ -580,17 +580,32 @@ class Program:
                 # Apply each entry once in CSV order, on each physical line.
                 for key, replacement in self.renames.items():
                     raw = raw.replace('[[' + key + ']]', replacement)
+            loc = Location(source_file, no)
+            joined = begin is not None
+            if joined:
+                # EraStreamReader appends each body line verbatim, then one space.
+                boundary = raw.lstrip()
+                if boundary.startswith('}'):
+                    if boundary.rstrip() != '}':
+                        raise EraError(
+                            "行連結終端記号'}'の行に'}'以外の文字を含めることはできません",
+                            loc, 'E_SYNTAX',
+                        )
+                    raw = ' '.join(continued) + ' ' if continued else ''
+                    loc = begin
+                    continued.clear()
+                    begin = None
+                else:
+                    if boundary == '{':
+                        raise EraError("予期しない行連結始端記号'{'が見つかりました", loc, 'E_SYNTAX')
+                    continued.append(raw)
+                    continue
             # Reference Emuera skips leading whitespace but keeps the rest of
-            # the physical line intact.  Do not `.strip()` here: PRINT/PRINTFORM
+            # the logical line intact.  Do not `.strip()` here: PRINT/PRINTFORM
             # can intentionally use trailing or full-width spaces as display data.
-            from .registry import command_spec
-
-            # Later continuation fragments are already inside the logical
-            # line. Preserve their existing body normalization.
-            line_indent = ' \t\u3000' if len(continued) > 1 else indentation
-            raw_line = raw.lstrip(line_indent)
+            raw_line = raw.lstrip(indentation)
             if raw_line.startswith(';!;'):
-                raw_line = raw_line[3:].lstrip(line_indent)
+                raw_line = raw_line[3:].lstrip(indentation)
             raw_match = re.match(r'[A-Za-z_][A-Za-z_0-9]*', raw_line)
             raw_op = raw_match[0].upper() if raw_match else ''
             raw_spec = command_spec(raw_op) or {}
@@ -599,10 +614,9 @@ class Program:
                 if raw_spec.get('preserve_raw_semicolons')
                 else strip_comment(raw_line)
             )
-            loc = Location(source_file, no)
             if analysis_preprocessor is not None:
-                if not continued and analysis_preprocessor.consume(
-                    line.rstrip(' \t\u3000'), no, physical_lines[no - 1],
+                if analysis_preprocessor.consume(
+                    line.rstrip(' \t\u3000'), loc.line, physical_lines[loc.line - 1],
                 ):
                     continue
             else:
@@ -649,6 +663,16 @@ class Program:
                     continue
                 if not all(c[0] for c in conditions):
                     continue
+            if not joined and raw_line.startswith('}'):
+                raise EraError("予期しない行連結終端記号'}'が見つかりました", loc, 'E_SYNTAX')
+            if not joined and raw_line.startswith('{'):
+                if raw.strip() != '{':
+                    raise EraError(
+                        "行連結始端記号'{'の行に'{'以外の文字を含めることはできません",
+                        loc, 'E_SYNTAX',
+                    )
+                begin = loc
+                continue
             try:
                 line_op, line_arg = command(line)
             except EraError as e:
@@ -659,33 +683,21 @@ class Program:
                 m = IDENT.match(rest)
                 if m and not rest[m.end() :].startswith('('):
                     self.macros[m.group().upper()] = rest[m.end() :].strip()
-            if not line.rstrip(line_indent):
+            if not line.rstrip(indentation):
                 continue
             structural = line.rstrip(' \t\u3000')
-            if structural == '{':
-                if continued:
-                    raise EraError('Nested line-continuation block', loc, 'E_SYNTAX')
-                begin = loc
-                continued = ['']
-                continue
-            if structural == '}' and continued:
-                combined = ' '.join(continued)
-                combined = combined.strip() if full_indent else combined.lstrip(indentation).rstrip()
-                yield SourceLine(combined, begin)
-                continued = []
-                begin = None
-                continue
-            if continued:
-                continued.append(line)
-                continue
             if structural.startswith('['):
                 raise Unsupported(f'Preprocessor {structural}', loc)
             yield SourceLine(line, loc)
+        if begin is not None:
+            raise EraError(
+                "行連結始端記号'{'が使われましたが終端記号'}'が見つかりません", begin, 'E_SYNTAX',
+            )
         if analysis_preprocessor is not None:
             analysis_preprocessor.finish()
-        if conditions or skipping or continued:
+        if conditions or skipping:
             raise EraError(
-                'Unclosed preprocessor/continuation block',
+                'Unclosed preprocessor block',
                 Location(source_file, len(physical_lines)),
                 'E_SYNTAX',
             )
