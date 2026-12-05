@@ -10,6 +10,8 @@ from .text import (
     placeholder_end,
     conditional_end,
     quoted_end,
+    strip_comment,
+    unclosed_placeholder,
 )
 
 
@@ -25,9 +27,16 @@ def target_name_expands(config):
     return config is None or config.get('SystemIgnoreTripleSymbol', 'NO') != 'YES'
 
 
-def _parse_placeholder_parts(text, start, close):
+def _parse_placeholder_parts(text, start, close, debug=False):
     end = _end(text, start, close)
-    return end, tuple(split_args(text[start:end]))
+    source = text[start:end]
+    if ';' in source:
+        # A normal comment consumes the closing delimiter as well.
+        visible = strip_comment(source + close, debug=debug)
+        if not visible.endswith(close):
+            raise unclosed_placeholder(close)
+        source = visible[:-1]
+    return end, tuple(split_args(source))
 
 
 _cached_placeholder_parts = lru_cache(maxsize=_FORM_PARTS_CACHE_SIZE)(
@@ -35,17 +44,17 @@ _cached_placeholder_parts = lru_cache(maxsize=_FORM_PARTS_CACHE_SIZE)(
 )
 
 
-def _placeholder_parts(text, start, close):
+def _placeholder_parts(text, start, close, debug=False):
     # Cache only lexical work reached by the existing lazy walk, never an entire
     # FORM pre-scan: without frames, a later parse error must follow earlier
     # operand effects. Failed scans are not retained by lru_cache. The immutable
     # result contains source strings only, with no VM/value/validation state.
     if type(text) is str and len(text) <= _FORM_PARTS_MAX_TEXT:
-        return _cached_placeholder_parts(text, start, close)
-    return _parse_placeholder_parts(text, start, close)
+        return _cached_placeholder_parts(text, start, close, debug)
+    return _parse_placeholder_parts(text, start, close, debug)
 
 
-def form_components(text, level=0, *, include_target_name=False):
+def form_components(text, level=0, *, include_target_name=False, debug=False):
     """Non-executing FORM walk; uses the same delimiters as render()."""
     if level > 32:
         raise EraError('FORM nesting limit', code='E_LIMIT')
@@ -54,8 +63,12 @@ def form_components(text, level=0, *, include_target_name=False):
         if text.startswith('\\@', i):
             end, condition, yes, no, _ = _conditional_lexical_parts(text, i)
             yield condition, 'Int64', 'condition'
-            yield from form_components(yes, level + 1, include_target_name=include_target_name)
-            yield from form_components(no, level + 1, include_target_name=include_target_name)
+            yield from form_components(
+                yes, level + 1, include_target_name=include_target_name, debug=debug
+            )
+            yield from form_components(
+                no, level + 1, include_target_name=include_target_name, debug=debug
+            )
             i = end + 2
             continue
         c = text[i]
@@ -63,7 +76,7 @@ def form_components(text, level=0, *, include_target_name=False):
             i += 2
             continue
         if c in '{%':
-            end, parts = _placeholder_parts(text, i + 1, '}' if c == '{' else '%')
+            end, parts = _placeholder_parts(text, i + 1, '}' if c == '{' else '%', debug)
             yield parts[0], 'Int64' if c == '{' else 'string', c
             if len(parts) > 1 and parts[1]:
                 yield parts[1], 'Int64', 'width'
@@ -76,8 +89,8 @@ def form_components(text, level=0, *, include_target_name=False):
         i += 1
 
 
-def form_expression_sources(text, level=0):
-    for expression, expected, role in form_components(text, level):
+def form_expression_sources(text, level=0, *, debug=False):
+    for expression, expected, role in form_components(text, level, debug=debug):
         yield expression, expected
 
 
@@ -89,7 +102,7 @@ def type_error(role):
     )
 
 
-def validate_types(text, vm):
+def validate_types(text, vm, debug=False):
     """Parse/infer every FORM operand before any substitution side effect."""
     if not getattr(vm, 'frames', None):
         return
@@ -102,7 +115,7 @@ def validate_types(text, vm):
 
     context = StaticContext(vm, fn)
     reducer = None
-    for expression, expected, role in form_components(text):
+    for expression, expected, role in form_components(text, debug=debug):
         node = vm.expression_node(expression)
         actual = context.infer(node)
         if actual is not None and actual != expected:
@@ -213,7 +226,8 @@ def _conditional_lexical_parts(text, start, _render=False):
 def render(text: str, vm, level=0, trim_edges=False) -> str:
     if level > 32:
         raise EraError('FORM nesting limit', code='E_LIMIT')
-    validate_types(text, vm)
+    debug = getattr(getattr(vm, 'program', None), 'debug', False)
+    validate_types(text, vm, debug=debug)
     out = []
     literal = []
     i = 0
@@ -253,7 +267,7 @@ def render(text: str, vm, level=0, trim_edges=False) -> str:
             continue
         if c in '{%':
             close = '}' if c == '{' else '%'
-            end, parts = _placeholder_parts(text, i + 1, close)
+            end, parts = _placeholder_parts(text, i + 1, close, debug)
             val = vm.eval(parts[0])
             if (c == '{' and not isinstance(val, int)) or (
                 c == '%' and not isinstance(val, str)

@@ -152,7 +152,8 @@ def parse_call(text, form=False, validate_subname=None):
 
 
 def constant_form_name(
-    target, user_methods=(), constant_resolver=None, methods=None, *, trim_edges=True, config=None
+    target, user_methods=(), constant_resolver=None, methods=None, *,
+    trim_edges=True, config=None, debug=False
 ):
     """Pure FORM restructure: operators/literals only, never live VM evaluation.
 
@@ -171,7 +172,7 @@ def constant_form_name(
         constant_resolver=constant_resolver,
     )
     for expression, expected, role in form_components(
-        target, include_target_name=target_name_expands(config)
+        target, include_target_name=target_name_expands(config), debug=debug
     ):
         if role == 'target-name':
             return None
@@ -185,7 +186,8 @@ def constant_form_name(
     # render uses only this closed literal mapping; no variables, RNG, callbacks
     # or game state can be read by this deliberately minimal adapter.
     adapter = SimpleNamespace(
-        eval=values.__getitem__, console=SimpleNamespace(warning=lambda *args: None)
+        eval=values.__getitem__, console=SimpleNamespace(warning=lambda *args: None),
+        program=SimpleNamespace(debug=debug)
     )
     return render(target, adapter, trim_edges=trim_edges)
 

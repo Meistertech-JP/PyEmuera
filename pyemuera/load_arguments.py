@@ -12,14 +12,17 @@ from pathlib import Path
 from types import SimpleNamespace
 import re
 from .errors import EraError, LoadDiagnostic, VarSizeMacroReadError
-from .array_diagnostics import check_multidimensional_indices
+from .array_diagnostics import check_multidimensional_indices, too_many_indices_message
 from .expr import (
     parse, BP, IDENT, parse_case_condition, check_increment_target, binary_result_type,
     INT, STR, UnexpectedFullWidthSpace,
 )
 from .program import command
 from .registry import FUNCTION_SPECS, command_spec
-from .text import split_args, split_assignment_values, split_printv, find_assignment, split_case_args
+from .text import (
+    split_args, split_assignment_values, split_printv, find_assignment,
+    split_case_args, strip_comment,
+)
 
 TYPE_CONTRACTS = json.loads(
     files('pyemuera')
@@ -185,7 +188,13 @@ class StaticContext:
                 values.append(None)
         sizes = (None,) + tuple(dims) if character else tuple(dims)
         if len(values) > len(sizes):
-            raise EraError(f'{name}: too many array indices', code='E_INDEX')
+            raise EraError(
+                f'{name}: too many array indices',
+                code='E_INDEX',
+                diagnostic_message=too_many_indices_message(
+                    name, len(dims), character, len(indices)
+                ),
+            )
         values.extend((0,) * (len(sizes) - len(values)))
         for axis, (value, size) in enumerate(zip(values, sizes)):
             # Native deliberately excludes ARG/ARGS (resized by signatures)
@@ -466,7 +475,7 @@ class StaticContext:
     def form(self, text):
         from .formatting import form_components, type_error
 
-        for expression, expected, role in form_components(text):
+        for expression, expected, role in form_components(text, debug=self.vm.program.debug):
             actual = self.expression(expression)
             if actual is not None and actual != expected and role in ('{', '%'):
                 raise EraError(type_error(role), code='E_TYPE')
@@ -496,6 +505,8 @@ class StaticContext:
         if target == STR and op in ('=', '=='):
             self.form(rhs)
             return
+        if ';' in rhs:
+            rhs = strip_comment(rhs, debug=self.vm.program.debug)
         for value in split_assignment_values(rhs, allow_full_space=self.vm.allow_full_space):
             actual = self.expression(value)
             if op in ('=', '==', "'="):

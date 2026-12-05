@@ -3,6 +3,19 @@
 from .errors import EraError
 
 
+def too_many_indices_message(name, rank, character, count):
+    """VariableParser.ReduceVariable's excess-argument diagnostic text."""
+    if count > 3:
+        # The fourth colon reports the internal VariableCode rather than the name.
+        return None
+    if character:
+        return f'キャラクタ変数{name}の引数が多すぎます'
+    if rank == 0:
+        return f'配列でない変数{name}を引数付きで呼び出しています'
+    prefix = '一次元配列変数' if rank == 1 else '二次元配列'
+    return f'{prefix}{name}の引数が多すぎます'
+
+
 class PartialArrayIndices(EraError):
     """A parsed reference with some required indices absent."""
 

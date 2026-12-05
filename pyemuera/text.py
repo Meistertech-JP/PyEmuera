@@ -19,12 +19,20 @@ def read_text(path: Path, encoding: str = "auto") -> tuple[str, str]:
     return decode_source(data)
 
 
-def strip_comment(text: str) -> str:
-    """Semicolons outside quoted strings end a logical line; ;!; enables it."""
-    if text.lstrip().startswith(';!;'):
-        text = text[: len(text) - len(text.lstrip())] + text.lstrip()[3:]
+def active_comment_marker(text: str, offset=0, *, debug=False) -> bool:
+    return text.startswith(';!;', offset) or (debug and text.startswith(';#;', offset))
+
+
+def strip_comment(text: str, *, debug=False) -> str:
+    """Apply Emuera's comment rules outside quoted text."""
+    if ';' not in text:
+        return text
+    indentation = len(text) - len(text.lstrip())
+    pieces = []
+    i = start = 0
     quoted = escaped = False
-    for i, c in enumerate(text):
+    while i < len(text):
+        c = text[i]
         if escaped:
             escaped = False
         elif c == '\\':
@@ -32,8 +40,18 @@ def strip_comment(text: str) -> str:
         elif c == '"':
             quoted = not quoted
         elif c == ';' and not quoted:
-            return text[:i]
-    return text
+            if not active_comment_marker(text, i, debug=debug):
+                break
+            pieces.append(text[start:i])
+            # The marker separates tokens, even when it touches both of them.
+            if i != indentation:
+                pieces.append(' ')
+            i += 3
+            start = i
+            continue
+        i += 1
+    pieces.append(text[start:i])
+    return ''.join(pieces)
 
 
 def quoted_end(text: str, start: int, formatted=False, level=0) -> int:
@@ -86,14 +104,12 @@ def placeholder_end(text: str, start: int, close: str, level=0) -> int:
         elif c == close and depth == 0:
             return i
         i += 1
-    raise EraError(
-        "'"
-        + ('{' if close == '}' else '%')
-        + "'が使われましたが対応する'"
-        + close
-        + "'が見つかりません",
-        code='E_FORMAT',
-    )
+    raise unclosed_placeholder(close)
+
+
+def unclosed_placeholder(close):
+    opening = '{' if close == '}' else '%'
+    return EraError(f"'{opening}'が使われましたが対応する'{close}'が見つかりません", code='E_FORMAT')
 
 
 def conditional_end(text: str, start: int, level=0) -> int:

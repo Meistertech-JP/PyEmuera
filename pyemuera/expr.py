@@ -250,6 +250,9 @@ class Parser:
             raise EraError(
                 f"Expected {kind}, got {t.kind} at column {t.pos+1}: {self.text}",
                 code="E_SYNTAX",
+                diagnostic_message=(
+                    '式が異常です' if kind == 'EOF' and t.kind in ('NUM', '!') else None
+                ),
             )
         self.i += 1
         return t

@@ -20,6 +20,7 @@ from .array_diagnostics import (
     MissingElementIndices,
     PartialArrayIndices,
     check_multidimensional_indices,
+    too_many_indices_message,
 )
 from .errors import (
     EraError,
@@ -50,6 +51,7 @@ from .program import Program, Function, Instruction
 from .text import (
     split_args, split_assignment_values, split_form_args, split_dynamic_call,
     find_assignment, strip_except_full_space,
+    strip_comment,
 )
 from .persistence import Saves
 
@@ -514,7 +516,12 @@ class VM:
             total = rank + bool(var.character)
             implicit = bool(var.character and len(indices) <= rank)
             if len(indices) + implicit > total:
-                raise EraError(f'{name}: too many array indices', code='E_INDEX')
+                raise EraError(
+                    f'{name}: too many array indices', code='E_INDEX',
+                    diagnostic_message=too_many_indices_message(
+                        name, rank, var.character, len(indices)
+                    ),
+                )
             values = []
             if implicit:
                 descriptor = allow_character_descriptor or (
@@ -591,7 +598,10 @@ class VM:
             return self.rng.randrange(a[0])
         if name in _SPECIAL_NAMES:
             if indices:
-                raise EraError(f'{name} is scalar', code='E_INDEX')
+                raise EraError(
+                    f'{name} is scalar', code='E_INDEX',
+                    diagnostic_message=too_many_indices_message(name, 0, False, len(indices)),
+                )
             if name == 'CHARANUM':
                 return self.data.character_count
             if name == 'LINECOUNT':
@@ -1340,6 +1350,7 @@ class VM:
                         constant_resolver(self.program, frame.function),
                         getattr(self.program, 'load_form_methods', None),
                         config=self.program.config,
+                        debug=self.program.debug,
                     ) is not None:
                         return False
                 if jump >= 0:
@@ -1416,6 +1427,8 @@ class VM:
                 if not found:
                     raise EraError('Invalid assignment', code='E_SYNTAX')
                 lhs, op, rhs = found
+                if ';' in rhs:
+                    rhs = strip_comment(rhs, debug=self.program.debug)
                 # ReduceArguments accepts a final separator after the compound operand.
                 if op not in ('=', "'="):
                     if not self.allow_full_space:

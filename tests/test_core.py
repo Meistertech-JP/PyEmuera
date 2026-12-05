@@ -12,7 +12,7 @@ from pyemuera.text import read_text,split_args,find_assignment,strip_comment
 ROOT=Path(__file__).resolve().parents[1]
 
 class Harness(unittest.TestCase):
-    def make(self,source='@MAIN\nRETURN\n',headers='',csv=None,encoding='utf-8-sig',inputs=None,config=None,**kw):
+    def make(self,source='@MAIN\nRETURN\n',headers='',csv=None,encoding='utf-8-sig',inputs=None,config=None,debug=False,**kw):
         temp=tempfile.TemporaryDirectory();self.addCleanup(temp.cleanup);root=Path(temp.name)
         (root/'ERB').mkdir();(root/'CSV').mkdir()
         (root/'ERB'/'Main.ERB').write_text(source,encoding=encoding,newline='\n')
@@ -20,7 +20,7 @@ class Harness(unittest.TestCase):
         if config is not None:(root/'emuera.config').write_text(config,encoding=encoding,newline='\n')
         for name,content in (csv or {}).items():(root/'CSV'/name).write_text(content,encoding=encoding,newline='\n')
         self.output=io.StringIO();console=Console(inputs,self.output,no_wait=True)
-        vm=VM(Program(root),GameData(root),console,seed=123,**kw)
+        vm=VM(Program(root, debug=debug),GameData(root),console,seed=123,**kw)
         self.vm=vm;return vm
     def script(self,body,**kw):
         vm=self.make('@MAIN\n'+body+'\n',**kw);vm.call('MAIN');return vm

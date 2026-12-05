@@ -53,6 +53,48 @@ class PhysicalSourceReaders(Harness):
         vm.call('MAIN')
         self.assertEqual(vm.get('STR'), value)
 
+    def test_comment_markers_keep_expression_and_literal_boundaries(self):
+        source = (
+            'PRINTL LITERAL;!;bang;#;debug\n'
+            'PRINTFORML QUOTED=%"VALUE;!;bang;#;debug"%\n'
+            'STR:0 = X;!;Y;#;Z\nPRINTFORML RAW=[%STR:0%]\n'
+            'STR:0 = {1;!;+2}\nPRINTFORML RAW_FORM=[%STR:0%]\n'
+            'STR:0 = X;TAIL\nPRINTFORML RAW_ORDINARY=[%STR:0%]\n'
+            'A=1;!;+2\nPRINTFORML EXPR={A}\n'
+            'A=1;#;+2\nPRINTFORML DEBUG={A}\n'
+            ';#;;!;PRINTL LEADING_DEBUG_BANG\n'
+            ';!;;#;PRINTL LEADING_BANG_DEBUG\n'
+            'PRINTFORML FORM_BANG={1;!;+2}\n'
+            ';#;PRINTFORML FORM_DEBUG={1;#;+2}\nRETURN'
+        )
+        common = (
+            'LITERAL;!;bang;#;debug\nQUOTED=VALUE;!;bang;#;debug\n'
+            'RAW=[X;!;Y;#;Z]\nRAW_FORM=[3]\nRAW_ORDINARY=[X;TAIL]\nEXPR=3\n'
+        )
+        expected = {
+            False: common + 'DEBUG=1\nFORM_BANG=3\n',
+            True: common + 'DEBUG=3\nLEADING_DEBUG_BANG\nLEADING_BANG_DEBUG\nFORM_BANG=3\nFORM_DEBUG=3\n',
+        }
+        for debug, output in expected.items():
+            with self.subTest(debug=debug):
+                self.script(source, debug=debug)
+                self.assertEqual(self.output.getvalue(), output)
+
+    def test_comment_markers_preserve_diagnostic_stop(self):
+        cases = {
+            'PRINTFORML FORM_DEBUG={1;#;+2}': "'{'が使われましたが対応する'}'が見つかりません",
+            'A=1;!;2': '式が異常です',
+        }
+        for statement, reason in cases.items():
+            with self.subTest(statement=statement):
+                vm = self.make('@MAIN\nPRINTL START\n' + statement + '\nPRINTL UNREACHABLE')
+                with self.assertRaises(EraError) as caught:
+                    vm.call('MAIN')
+                error = caught.exception
+                self.assertEqual(error.diagnostic_message or error.message, reason)
+                self.assertEqual(error.location.line, 3)
+                self.assertEqual(self.output.getvalue(), 'START\n')
+
     def test_erb_diagnostic_uses_physical_line_after_unicode_data(self):
         vm = self.make('@MAIN\r\nPRINTL A\u2028B\u2029C\r\n\r\nTHROW failure\r\n')
         with self.assertRaises(EraError) as caught:

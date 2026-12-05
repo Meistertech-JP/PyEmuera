@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 from functools import lru_cache
 from .errors import EraError, HeaderDeclarationError, LoadDiagnostic, Location, Unsupported
-from .text import read_text, strip_comment, split_args, find_assignment, load_config
+from .text import active_comment_marker, read_text, strip_comment, split_args, find_assignment, load_config
 from .source_lines import source_lines
 from .expr import IDENT
 from .registry import command_spec, SYNTAX_SPECS
@@ -610,7 +610,7 @@ class Program:
             # the logical line intact.  Do not `.strip()` here: PRINT/PRINTFORM
             # can intentionally use trailing or full-width spaces as display data.
             raw_line = raw.lstrip(indentation)
-            if raw_line.startswith(';!;'):
+            while active_comment_marker(raw_line, debug=self.debug):
                 raw_line = raw_line[3:].lstrip(indentation)
             raw_match = re.match(r'[A-Za-z_][A-Za-z_0-9]*', raw_line)
             raw_op = raw_match[0].upper() if raw_match else ''
@@ -618,7 +618,7 @@ class Program:
             line = (
                 raw_line
                 if raw_spec.get('preserve_raw_semicolons')
-                else strip_comment(raw_line)
+                else strip_comment(raw_line, debug=self.debug)
             )
             if preprocessor is not None:
                 if preprocessor.consume(
@@ -640,6 +640,12 @@ class Program:
             except EraError as e:
                 e.location = e.location or loc
                 raise
+            if line_op == '_ASSIGN' and ';' in raw_line:
+                assignment = find_assignment(raw_line, legacy=True, preserve_rhs=True)
+                if assignment is not None and assignment[1] in ('=', '=='):
+                    # SP_SET selects an expression or raw FORM after resolving the lvalue.
+                    lhs, operator, rhs = assignment
+                    line = strip_comment(lhs, debug=self.debug).rstrip() + operator + rhs
             if line_op == '#DEFINE' and not header:
                 rest = line_arg.strip()
                 m = IDENT.match(rest)

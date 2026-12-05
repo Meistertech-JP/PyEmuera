@@ -258,7 +258,7 @@ def validate_declaration_constant(vm, node, evaluate_base):
                 from .formatting import form_expression_sources
 
                 text = evaluate_base(args[0])
-                for expression, _ in form_expression_sources(text):
+                for expression, _ in form_expression_sources(text, debug=vm.program.debug):
                     check(parse(expression))
             return
         if kind in {'unary', 'binary', 'ternary'}:
@@ -270,7 +270,7 @@ def validate_declaration_constant(vm, node, evaluate_base):
             from .expr import parse
             from .formatting import form_expression_sources
 
-            for expression, _ in form_expression_sources(node[1]):
+            for expression, _ in form_expression_sources(node[1], debug=vm.program.debug):
                 check(parse(expression))
             return
         raise EraError('配列の初期値には定数のみ指定できます', code='E_DECLARATION')

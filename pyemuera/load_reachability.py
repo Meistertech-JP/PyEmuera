@@ -14,7 +14,7 @@ from .errors import EraError
 from .expr import tokenize
 from .program import command
 from .registry import command_spec
-from .text import split_args
+from .text import split_args, strip_comment
 
 
 SYSTEM_ROOT_POLICY = json.loads(
@@ -126,6 +126,7 @@ def constant_resolver(program, function):
                 getattr(program, 'load_form_methods', None),
                 trim_edges=False,
                 config=program.config,
+                debug=program.debug,
             )
             return ('lit', text) if text is not None else None
         if name not in {'STRJOIN', 'FINDELEMENT', 'FINDLASTELEMENT'} or not arguments:
@@ -189,6 +190,8 @@ def _function_references(program, function, method_uids):
         if op in ('TRYCALLLIST', 'TRYJUMPLIST'):
             # ErbLoader sets useCallForm for lists that can enter another function.
             dynamic = True
+        if op == '_ASSIGN':
+            argument = strip_comment(argument, debug=program.debug)
         try:
             expanded = program.expand(argument)
         except EraError as error:
@@ -211,6 +214,7 @@ def _function_references(program, function, method_uids):
                         constant_resolver(program, function),
                         getattr(program, 'load_form_methods', None),
                         config=program.config,
+                        debug=program.debug,
                     )
                 except EraError:
                     expression_sources = []
@@ -245,7 +249,7 @@ def _function_references(program, function, method_uids):
             from .formatting import form_expression_sources
 
             try:
-                for expression, _ in form_expression_sources(expanded):
+                for expression, _ in form_expression_sources(expanded, debug=program.debug):
                     names.extend(
                         _expression_references(
                             program, expression, tolerate_error=False
