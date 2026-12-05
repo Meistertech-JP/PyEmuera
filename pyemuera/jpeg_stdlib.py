@@ -248,7 +248,7 @@ class _Decoder:
             if marker == 0xd9:
                 if not self.components or any(c.qtable is None for c in self.components.values()):
                     raise ValueError("JPEG contains no complete frame")
-                return _rgba(self)
+                return self
             size = _u16(self.data, pos)
             if size < 2 or pos + size > len(self.data):
                 raise ValueError("Invalid JPEG segment length")
@@ -445,10 +445,27 @@ def _rgba(decoder):
     return width, height, rgba
 
 
-def decode_jpeg(data):
+def _decode_frame(data):
     if not data.startswith(b"\xff\xd8"):
         raise ValueError("Invalid JPEG header")
+    return _Decoder(data).decode()
+
+
+def decode_jpeg(data):
     try:
-        return _Decoder(data).decode()
+        return _rgba(_decode_frame(data))
     except OverflowError:
         raise ValueError("JPEG coefficient exceeds the supported precision") from None
+
+
+def decode_jpeg_samples(data):
+    """Decode interleaved samples when a container defines the color model."""
+    try:
+        frame = _decode_frame(data)
+        channels = len(frame.components)
+        samples = bytearray(frame.width * frame.height * channels)
+        for index, component in enumerate(frame.components.values()):
+            samples[index::channels] = _channel_plane(frame, component)
+    except OverflowError:
+        raise ValueError("JPEG coefficient exceeds the supported precision") from None
+    return frame.width, frame.height, channels, samples

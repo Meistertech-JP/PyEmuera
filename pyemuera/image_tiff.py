@@ -1,9 +1,9 @@
 """Decode a practical subset of baseline and common TIFF layouts.
 
 Supported layouts are classic TIFF (not BigTIFF), little- or big-endian, with
-uncompressed, PackBits, LZW, CCITT Group 4, or zlib/deflate strips or tiles.
+uncompressed, PackBits, LZW, CCITT Group 4, JPEG, or zlib/deflate strips or tiles.
 Group 4 supports basic T.6 bilevel coding. Other supported sample layouts
-include grayscale, palette, RGB and RGBA, with horizontal differencing
+include grayscale, palette, RGB, RGBA and CMYK, with horizontal differencing
 and separate planes where applicable. Unsigned Gray16 and RGB16 without
 a predictor use the observed Emuera quantization. The first image is returned.
 """
@@ -16,7 +16,7 @@ from .image_tiff_ccitt import decode_group4
 MAX_SIDE = 8192
 MAX_PIXELS = 32 * 1024 * 1024
 MAX_EXPANDED = 64 * 1024 * 1024
-_TYPE_SIZE = {1: 1, 2: 1, 3: 2, 4: 4, 5: 8}
+_TYPE_SIZE = {1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1}
 _REQUIRED = object()
 
 # Quantization boundaries read from Emuera v24's Windows image path.
@@ -285,6 +285,19 @@ def _decode_bytes(chunks, compression, expected):
     raise ValueError("Unsupported TIFF compression")
 
 
+def _jpeg_samples(source, tables, width, rows, samples):
+    from .jpeg_stdlib import decode_jpeg_samples
+
+    if not source.startswith(b'\xff\xd8'):
+        raise ValueError('Invalid TIFF JPEG strip or tile header')
+    if tables:
+        source = tables[:-2] + source[2:]
+    decoded_width, decoded_rows, channels, decoded = decode_jpeg_samples(source)
+    if (decoded_width, decoded_rows, channels) != (width, rows, samples):
+        raise ValueError('TIFF JPEG frame does not match the image layout')
+    return decoded
+
+
 def _row_bytes(width, samples, bits):
     return (width * samples * bits + 7) // 8
 
@@ -343,19 +356,21 @@ def _rgb(samples, palette, photometric, extras):
             raise ValueError("TIFF palette index is outside the color map") from None
         alpha = samples[1] if extras[:1] == (2,) else 255
         return color + bytes((alpha,))
-    channels = list(samples[:3 if photometric in (2, 5) else 1])
-    if photometric in (0, 1) and len(channels) == 1:
-        value = 255 - channels[0] if photometric == 0 else channels[0]
-        channels = [value, value, value]
-    elif photometric == 5 and len(channels) >= 4:
-        cyan, magenta, yellow, black = (channel / 255 for channel in channels[:4])
-        channels = [round(255 * (1 - cyan) * (1 - black)),
-                    round(255 * (1 - magenta) * (1 - black)),
-                    round(255 * (1 - yellow) * (1 - black))]
-    if len(channels) < 3:
-        raise ValueError("Unsupported TIFF sample count")
+    if photometric in (0, 1):
+        value = 255 - samples[0] if photometric == 0 else samples[0]
+        channels = (value, value, value)
+    elif photometric == 5:
+        from .jpeg_cmyk import cmyk_to_srgb
+
+        channels = cmyk_to_srgb(*samples[:4])
+    elif photometric == 6:
+        from .jpeg_stdlib import _ycbcr_to_rgb
+
+        channels = _ycbcr_to_rgb(*samples[:3])
+    else:
+        channels = samples[:3]
     alpha = 255
-    color_count = 4 if photometric == 5 else 3 if photometric == 2 else 1
+    color_count = 4 if photometric == 5 else 3 if photometric in (2, 6) else 1
     # GDI+ treats a fourth RGB sample marked as unspecified as straight alpha.
     if len(samples) > color_count and (not extras or extras[0] == 2
                                        or (photometric == 2 and extras[0] == 0)):
@@ -386,13 +401,22 @@ def decode_tiff(raw, *, canvas=False):
         raise ValueError("Unsupported TIFF sample format")
     if len(set(bits)) != 1 or planar not in (1, 2) or predictor not in (1, 2):
         raise ValueError("Unsupported TIFF sample layout")
-    if photometric not in (0, 1, 2, 3, 5) or (photometric == 5 and samples < 4):
+    if (photometric not in (0, 1, 2, 3, 5, 6) or (photometric == 5 and samples < 4)
+            or (photometric in (2, 6) and samples < 3)):
         raise ValueError("Unsupported TIFF photometric interpretation")
+    if photometric == 6 and compression != 7:
+        raise ValueError('Unsupported uncompressed or lossless TIFF YCbCr layout')
     if photometric == 3 and (samples not in (1, 2) or bits[0] > 8):
         raise ValueError("Unsupported TIFF palette layout")
     if any(value not in (0, 1, 2) for value in extras):
         raise ValueError("Unsupported TIFF extra sample")
     depth = bits[0]
+    if compression == 7:
+        if (depth, planar, predictor) != (8, 1, 1) or photometric == 3:
+            raise ValueError('Unsupported TIFF JPEG sample layout')
+        jpeg_tables = bytes(_tag(raw, order, tags, 347, ()))
+        if jpeg_tables and not (jpeg_tables.startswith(b'\xff\xd8') and jpeg_tables.endswith(b'\xff\xd9')):
+            raise ValueError('Invalid TIFF JPEG tables')
     if compression == 4:
         if (depth != 1 or samples != 1 or photometric not in (0, 1)
                 or predictor != 1 or extras or _tag(raw, order, tags, 339, (1,)) != (1,)):
@@ -488,6 +512,8 @@ def decode_tiff(raw, *, canvas=False):
         source = planar_bytes[index] if planar_bytes is not None else raw[offset:offset + count]
         if compression == 4:
             decoded = decode_group4(source, stored_columns, stored_rows, fill_order=fill_order)
+        elif compression == 7:
+            decoded = _jpeg_samples(source, jpeg_tables, stored_columns, stored_rows, samples)
         else:
             decoded = _decode_bytes((source,), compression, expected)
         if predictor == 2:

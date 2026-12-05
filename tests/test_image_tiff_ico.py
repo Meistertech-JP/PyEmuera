@@ -1,4 +1,5 @@
 """Straight-RGBA coverage for the portable TIFF and ICO decoders."""
+from hashlib import sha256
 import struct
 import unittest
 import zlib
@@ -112,6 +113,21 @@ def _fax_bytes(codes, fill_order=1):
 
 
 class PortableTiffIcoTests(unittest.TestCase):
+    def test_native_jpeg_compressed_and_cmyk_tiffs(self):
+        cases = (
+            ('tiff-jpeg-rgba.tiff', '2056fc8483993187bcd6cea4def91aa1eb4ed918eade8fc7448f786659340cd4',
+             '8119780d0ee1cad92109572b331b004b7435f6bea5269021e0c30c416d66987c'),
+            ('tiff-cmyk-raw.tiff', 'b66c9a56b4bf19b41564234a1dbbd05cd2be4d77dd6beb9788e04765122ff305',
+             'eb0c80744bc63cb45d0ea09992dcf6c5be7481d6794d2a95c646542ae494026c'),
+        )
+        for name, input_sha, native_rgba_sha in cases:
+            with self.subTest(name=name):
+                raw = (FIXTURE.parent / name).read_bytes()
+                self.assertEqual(sha256(raw).hexdigest(), input_sha)
+                width, height, rgba = decode_tiff(raw, canvas=True)
+                self.assertEqual((width, height), (16, 16))
+                self.assertEqual(sha256(rgba).hexdigest(), native_rgba_sha)
+
     def test_tiff_layout_pixels(self):
         pixels = bytes((10, 20, 30, 40, 50, 60, 7, 8, 9, 1, 2, 3))
         for order in ("<", ">"):
