@@ -3,10 +3,10 @@
 The allowlists cover axis-aligned rectangles, lines with cosmetic or null pens,
 polygons with the default fill mode, rectangular intersection clips,
 and object table operations for solid and null pens and brushes. WMF playback
-uses 96-unit placeable headers and text or bounded anisotropic mapping. EMF
-playback uses a zero-origin frame with a device-pixel grid. Lines and polygons
-require unit scale. Fractional EMF playback is limited to the default-pen
-rectangle case described below.
+uses 96-unit placeable headers and MM_TEXT or bounded anisotropic mapping.
+WMF vector coordinates map to the device grid before painting.
+EMF playback uses a zero-origin frame with a device-pixel grid.
+Fractional EMF playback is limited to a default-pen rectangle.
 
 Remaining families require separate playback rules: polylines, curves, compound
 polygons, paths, text and fonts, other clipping, bitmaps
@@ -278,20 +278,28 @@ class _Canvas:
         if self.remaining_vector_work < 0:
             raise ValueError('Metafile exceeds the vector work budget')
 
-    def vector(self, op, points, *, origin=(0, 0)):
+    def vector(self, op, points, *, origin=(0, 0), extent=None):
         ox, oy = origin
+
+        def device(point):
+            x, y = point[0] - ox, point[1] - oy
+            if extent is None:
+                return x, y
+            return (_round_coordinate(x * self.width, extent[0]),
+                    _round_coordinate(y * self.height, extent[1]))
+
         if op == 'polygon':
             if any(max(map(abs, point)) > 32768 for point in points):
                 raise Unsupported('Metafile vector exceeds the coordinate range')
-            self.polygon([(x - ox, y - oy) for x, y in points])
+            self.polygon([device(point) for point in points])
             return
         x, y = points
         if max(abs(x), abs(y)) > 32768:
             raise Unsupported('Metafile vector exceeds the coordinate range')
-        old_x, old_y = self.position
+        old = self.position
         self.position = (x, y)
         if op == 'line_to':
-            self.stroke((old_x - ox, old_y - oy), (x - ox, y - oy))
+            self.stroke(device(old), device(points))
 
     def stroke(self, start, end):
         pen = self.colors['pen']
@@ -546,9 +554,11 @@ def _play_wmf(raw):
                     raise Unsupported('WMF rectangle is thinner than two device pixels')
                 canvas.rectangle(box)
         elif op in _VECTOR_OPS:
-            if mode == 8 and extent != dimensions:
-                raise Unsupported('WMF vectors require unit window scale')
-            canvas.vector(op, p if op == 'polygon' else p[::-1], origin=origin)
+            scaled = mode == 8 and extent != dimensions
+            if scaled and extent is None:
+                raise Unsupported('WMF anisotropic playback requires an explicit window extent')
+            canvas.vector(op, p if op == 'polygon' else p[::-1], origin=origin,
+                          extent=extent if scaled else None)
         elif op == 'create_pen':
             canvas.create(_pen(*p))
         elif op == 'create_brush':

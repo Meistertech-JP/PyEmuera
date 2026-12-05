@@ -199,12 +199,43 @@ class MetafileTests(unittest.TestCase):
             (emf([emf_polygon([(i, i) for i in range(16385)], short=True)]), 'point count'),
             (emf([emf_record(54, '2i', 32769, 0)]), 'coordinate range'),
             (emf([emf_record(54, '2i', 4, 5)], frame=(98, 80)), 'Fractional EMF frame'),
-            (wmf([wmf_record(0x0103, 'h', 8), wmf_record(0x020C, '2h', 16, 20),
-                  wmf_record(0x0213, '2h', 2, 2)]), 'unit window scale'),
+            (wmf([wmf_record(0x0103, 'h', 8), wmf_record(0x020C, '2h', 15, 20),
+                  wmf_polygon([(1, 1), (4, 1), (4, 4)])]), 'window scale must be'),
         ]
         for raw, message in cases:
             with self.subTest(message=message), self.assertRaisesRegex(Unsupported, message):
                 decode_metafile(raw)
+
+    def test_wmf_lines_with_half_window_scale(self):
+        records = [
+            wmf_record(0x0103, 'h', 8), wmf_record(0x020B, '2h', 0, 0),
+            wmf_record(0x020C, '2h', 10, 22),
+            wmf_record(0x02FA, 'HhhI', 0, 1, 0, 0xFF7000), wmf_record(0x012D, 'H', 0),
+        ]
+        for (x0, y0), (x1, y1) in [((1, 1), (10, 1)), ((5, 2), (5, 9)), ((1, 9), (9, 1))]:
+            records.extend((wmf_record(0x0214, '2h', y0, x0), wmf_record(0x0213, '2h', y1, x1)))
+        raw = wmf(records, bounds=(0, 0, 11, 10))
+        self.assertEqual(sha256(raw).hexdigest(),
+                         '584f669e29541b1af6adb2e655931c30566d7472274e8d90ffb26acee7e0b038')
+        bitmap = decode_metafile(raw)
+        self.assertEqual((bitmap.width, bitmap.height), (11, 10))
+        self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(),
+                         '95c31eb9c47668a56578626e97d2499e2235c47526d833e508e7beb4c69c4886')
+
+    def test_wmf_polygon_with_half_window_scale(self):
+        raw = wmf([
+            wmf_record(0x0103, 'h', 8), wmf_record(0x020B, '2h', 0, 0),
+            wmf_record(0x020C, '2h', 10, 22),
+            wmf_record(0x02FA, 'HhhI', 0, 1, 0, 0xFF7000), wmf_record(0x012D, 'H', 0),
+            wmf_record(0x02FC, 'HIH', 0, 0x42AC18, 0), wmf_record(0x012D, 'H', 1),
+            wmf_polygon([(1, 1), (10, 2), (15, 7), (3, 8)]),
+        ], bounds=(0, 0, 11, 10))
+        self.assertEqual(sha256(raw).hexdigest(),
+                         '8c89709a9a0df26e52af9492f626d9acbea9a0a93c1733cdefe2fbacfe8426a5')
+        bitmap = decode_metafile(raw)
+        self.assertEqual((bitmap.width, bitmap.height), (11, 10))
+        self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(),
+                         'e4c837b62368acd26654ddabcd3f346506d6250104dbc4f88c1f354f22ceb334')
 
     def test_malformed_vector_records(self):
         cases = [
