@@ -259,7 +259,7 @@ class ProductTest(unittest.TestCase):
 
 
 class KeyboardProductTest(unittest.TestCase):
-    def launch(self, script):
+    def launch(self, script, *, config=None, hidden=False):
         import gc
         # Finalize any Tk objects left by earlier test windows on the GUI
         # thread before starting a new pipe reader.
@@ -274,14 +274,19 @@ class KeyboardProductTest(unittest.TestCase):
         (game / "CSV").mkdir()
         (game / "ERB").mkdir()
         (game / "ERB/Main.ERB").write_text("@MAIN\n" + script + "\nQUIT\n", encoding="utf-8-sig")
+        if config is not None:
+            (game / "emuera.config").write_text(config, encoding="utf-8-sig")
+        if hidden:
+            self.window.withdraw()
         peer = Pipe([sys.executable, "-B", "-S", str(backend_path()), str(game),
                      "--entry", "MAIN", "--jsonl-api", "--jsonl-version", "2"])
         self.addCleanup(peer.close)
         self.app = GameClient(self.window, peer, game=game)
         self.until(lambda: self.app.input and self.app.frame and self.app.menubar)
         self.addCleanup(self.app.request, "shutdown")
-        self.app.entry.focus_force()
-        self.window.update()
+        if not hidden:
+            self.app.entry.focus_force()
+            self.window.update()
 
     def until(self, check):
         end = time.monotonic() + 5
@@ -306,6 +311,20 @@ class KeyboardProductTest(unittest.TestCase):
         canvas = self.app.canvas
         return any(canvas.type(item) == "text" and canvas.itemcget(item, "text") == text
                    for item in canvas.find_withtag("displayed"))
+
+    def test_hidden_start_uses_configured_viewport_for_first_erb_query(self):
+        config = "ウィンドウ幅:760\nウィンドウ高さ:480\n一行の高さ:19\n"
+        self.launch("A=CLIENTWIDTH()\nB=CLIENTHEIGHT()\nPRINTFORML {A}x{B}\nOUTPUTLOG\nINPUTS",
+                    config=config, hidden=True)
+        log = self.app.game / ".pyemuera/logs/emuera.log"
+        self.assertIn("760x461", log.read_text(encoding="utf-16").splitlines())
+        self.assertFalse(self.app.last_viewport["focused"])
+
+        self.window.deiconify()
+        self.until(lambda: self.app.canvas.winfo_viewable())
+        self.window.geometry("760x600")
+        self.until(lambda: self.app.last_viewport["height"] != 461)
+        self.assertEqual(self.app.last_viewport["height"], self.app.canvas.winfo_height())
 
     def test_printw_page_keys_and_backlog_click(self):
         self.launch("".join(f"PRINTL row {i}\n" for i in range(80)) + "PRINTW pause\nINPUTS")

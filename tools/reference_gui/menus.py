@@ -44,6 +44,8 @@ class GameClient(Client):
         self.debug_window = self.settings_window = self.menubar = None
         self.menu_row = None
         self.boot_epoch = None
+        self.geometry_pending = True
+        self.viewport_request = None
         self.state_info = {}
         self.available_actions = {}
         self.exiting = False
@@ -142,6 +144,8 @@ class GameClient(Client):
             self.errbacks.clear()
             self.available_actions.clear()
             if msg.get("reason") == "reboot":
+                self.geometry_pending = True
+                self.viewport_request = None
                 if self.allow_macros:
                     self.macros.save()
                 self.macros = Macros(self.game)
@@ -160,7 +164,7 @@ class GameClient(Client):
             self.update_menu()
             if self.boot_epoch != self.epoch:
                 self.boot_epoch = self.epoch
-                self.rpc("config.describe", {}, self.apply_geometry)
+                self.rpc("config.describe", {}, self.apply_geometry, self.geometry_unavailable)
                 if msg["debug"]:
                     self.rpc("debug.describe", {}, lambda s:self.show_debug(s) if s["open"] else None)
         elif event in ("input.requested","input.accepted","input.expired","session.ended"):
@@ -225,6 +229,32 @@ class GameClient(Client):
                 self.root.attributes("-zoomed", True)
             else:
                 self.root.state("zoomed")
+        self.finish_geometry()
+
+    def geometry_unavailable(self, message):
+        self.status.set(message)
+        self.finish_geometry()
+
+    def finish_geometry(self):
+        self.root.update_idletasks()
+        self.geometry_pending = False
+        if self.viewport_request is not None:
+            request, self.viewport_request = self.viewport_request, None
+            self.reply_host_request(request)
+        self.viewport_changed()
+
+    def send_viewport(self):
+        if self.geometry_pending:
+            # The temporary Tk layout can exist before config.describe completes.
+            self.viewport_job = None
+            return
+        super().send_viewport()
+
+    def reply_host_request(self, msg):
+        if msg["operation"] == "viewport" and self.geometry_pending:
+            self.viewport_request = msg
+            return
+        super().reply_host_request(msg)
 
     def action(self, action):
         if not self.attached:

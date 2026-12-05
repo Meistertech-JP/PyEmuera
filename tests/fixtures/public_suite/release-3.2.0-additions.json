@@ -155,6 +155,7 @@
   "test_reference_gui_menu_language.MenuLanguageTest.test_version_label_and_menu_share_a_row",
   "test_reference_gui_menu_language.PreferencesTest.test_default_preserves_unknown_fields_and_invalid_files",
   "test_reference_gui_product.KeyboardProductTest.test_clicked_input_value_is_available_in_history",
+  "test_reference_gui_product.KeyboardProductTest.test_hidden_start_uses_configured_viewport_for_first_erb_query",
   "test_reference_gui_product.KeyboardProductTest.test_oneinputs_commits_typed_character_without_return",
   "test_reference_gui_product.KeyboardProductTest.test_printw_blank_click_advances_once",
   "test_reference_gui_product.KeyboardProductTest.test_printw_page_keys_and_backlog_click",

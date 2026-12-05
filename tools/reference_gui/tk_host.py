@@ -34,6 +34,7 @@ class TkHost:
     def __init__(self, root, canvas, entry):
         self.root, self.canvas, self.entry = root, canvas, entry
         self.owner = threading.get_ident()
+        self.display_size = (canvas.winfo_width(), canvas.winfo_height())
         self.default_font = tkfont.nametofont("TkDefaultFont", root=root)
         self.fonts = {}
         self.get_key_state = None
@@ -106,9 +107,13 @@ class TkHost:
         return self.fonts[key]
 
     def viewport(self):
-        return {"width": self.canvas.winfo_width(), "height": self.canvas.winfo_height(),
+        viewable = bool(self.canvas.winfo_viewable()) and self.root.state() in ("normal", "zoomed")
+        if viewable:
+            self.display_size = self.canvas.winfo_width(), self.canvas.winfo_height()
+        width, height = self.display_size
+        return {"width": width, "height": height,
                 "dpi": self.canvas.winfo_fpixels("1i"),
-                "focused": self.focused()}
+                "focused": viewable and self.focused()}
 
     def perform(self, operation, args):
         if threading.get_ident() != self.owner:

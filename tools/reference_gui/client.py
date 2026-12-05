@@ -80,7 +80,6 @@ class Client:
         panel.rowconfigure(0, weight=1)
         panel.columnconfigure(0, weight=1)
         panel.grid_propagate(False)
-        self.set_display_size(720, 400)
         scroll.grid(row=0, column=1, sticky="ns")
         self.canvas.configure(yscrollcommand=scroll.set)
         self.canvas.grid(row=0, column=0, sticky="nsew")
@@ -129,6 +128,7 @@ class Client:
         self.status_label = ttk.Label(status_bar, textvariable=self.status, anchor="nw", justify="left")
         self.status_label.pack(side="left", expand=True, fill="both")
         self.host = TkHost(root, self.canvas, self.entry)
+        self.set_display_size(720, 400)
         self.diagnostics = DiagnosticPanel(self)
         self.entry.bind("<Return>", self.enter)
         self.canvas.bind("<ButtonPress-1>", self.pointer)
@@ -152,7 +152,8 @@ class Client:
             if widget not in (self.status_details, self.diagnostics.details):
                 widget.bindtags((key_tag, *widget.bindtags()))
             widgets.extend(widget.winfo_children())
-        for widget, event in ((self.canvas, "<Configure>"), (root, "<FocusIn>"), (root, "<FocusOut>")):
+        for widget, event in ((self.canvas, "<Configure>"), (root, "<FocusIn>"), (root, "<FocusOut>"),
+                              (self.canvas, "<Map>"), (self.canvas, "<Unmap>")):
             widget.bind(event, self.viewport_changed, add=True)
         self.viewport_job = None
         self.scroll_job = None
@@ -164,6 +165,7 @@ class Client:
 
     def set_display_size(self, width, height):
         # Visible diagnostics use part of the viewport, within the configured window size.
+        self.host.display_size = width, height
         self.display_area.configure(width=width + self.canvas_scroll.winfo_reqwidth(), height=height)
 
     def show_details(self, content):
@@ -983,15 +985,7 @@ class Client:
             return
         event = msg.get("event")
         if event == "host.request":
-            if msg["operation"] == "confirm":
-                self.diagnostics.confirm(msg)
-                return
-            try:
-                value = self.host.perform(msg["operation"], msg.get("params", {}))
-                reply = {"result": value}
-            except (KeyError, ValueError, tk.TclError) as exc:
-                reply = {"error": {"code": "host_error", "message": str(exc)}}
-            self.request("host.reply", dict(request_id=msg["request_id"], **reply))
+            self.reply_host_request(msg)
         elif event == "display.patch" and "view" in msg:
             if len(self.frame_patches) >= 2:
                 self.frame_patches.clear()
@@ -1017,6 +1011,17 @@ class Client:
         elif event in ("state.changed", "session.ended"):
             self.diagnostics.ended = event == "session.ended"
             self.status.set(str(msg["phase"]))
+
+    def reply_host_request(self, msg):
+        if msg["operation"] == "confirm":
+            self.diagnostics.confirm(msg)
+            return
+        try:
+            value = self.host.perform(msg["operation"], msg.get("params", {}))
+            reply = {"result": value}
+        except (KeyError, ValueError, tk.TclError) as exc:
+            reply = {"error": {"code": "host_error", "message": str(exc)}}
+        self.request("host.reply", dict(request_id=msg["request_id"], **reply))
 
     def poll(self):
         self.poll_job = None
