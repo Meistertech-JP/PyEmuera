@@ -143,7 +143,9 @@ class FullWidthSpaceSyntax(Harness):
         )
         self.assertEqual((vm.get('STR'), vm.get('STR:1')), ('\u3000raw\u3000', '\u3000quoted\u3000'))
         self.assertEqual(vm.eval('A\u00a0'), 3)
-        self.assertEqual(self.output.getvalue(), '\u3000text\u3000\n\u30003\u3000\nfirst second\n')
+        # Native retains the continuation body's U+3000 and appends one ASCII
+        # space after each physical body line, even in strict whitespace mode.
+        self.assertEqual(self.output.getvalue(), '\u3000text\u3000\n\u30003\u3000\nfirst \u3000second \n')
 
     def test_yes_consumes_one_full_width_command_separator(self):
         self.script('\u3000PRINTVL\u30001+2\nPRINTL\u3000\u3000text\u3000', config=f'{OPTION}:YES')
