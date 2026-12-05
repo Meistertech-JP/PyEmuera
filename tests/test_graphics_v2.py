@@ -45,6 +45,26 @@ class GraphicsV2(Harness):
                     pixels = [dest.color(x, y) for y in range(2) for x in range(dw)]
                     self.assertEqual(sha256(struct.pack(f'<{len(pixels)}I', *pixels)).hexdigest(), expected)
 
+    def test_native_bicubic_clip_and_prefilter(self):
+        from unittest.mock import patch
+        from pyemuera import graphics_draw
+
+        script = (Path(__file__).parent / 'fixtures/draw-bicubic-geometry.ERB').read_text('ascii')
+        # Original capture: 199 GGETCOLOR values and four return values from
+        # Emuera 1.824+v24. Keep the coordinates with the values in the digest.
+        expected = '01e8809cf0b0f95492238bf4f32ff6db1226194f9c4e2c5b8ba21d93da256b3a'
+        for operation in (graphics_draw.draw, graphics_draw.draw_portable):
+            with self.subTest(backend=operation.__name__):
+                vm = self.make(script)
+                vm.graphics_enabled = True
+                with patch('pyemuera.graphics_draw.draw', operation):
+                    vm.run('SYSTEM_TITLE')
+                lines = self.output.getvalue().splitlines()
+                self.assertIn('GEOMETRY_DONE', lines)
+                observed = [line for line in lines if line.startswith(('PX', 'DRAW'))]
+                self.assertEqual(len(observed), 203)
+                self.assertEqual(sha256(('\n'.join(observed) + '\n').encode()).hexdigest(), expected)
+
     def test_native_bicubic_half_gdraw_pixels(self):
         from pyemuera.graphics_draw import draw, draw_portable
 

@@ -1,15 +1,13 @@
 """Portable GDRAW scaling and SourceOver for Emuera bitmap surfaces."""
 
 from array import array
-from functools import cache
-from math import floor
-from struct import Struct
+from functools import cache, lru_cache
 from sys import byteorder
 
 from .errors import EraError
+from .raster_geometry import fixed_position, sampling_geometry
 from .raster_stdlib import MAX_PIXELS, MAX_SIDE
 
-_FLOAT = Struct("<f")
 # Lanes are spaced so adding the same bias to every signed filtered
 # component prevents carries and borrows between components. The four-tap
 # kernel has positive weight sum <= 73728, so even 255*73728 fits the bias.
@@ -17,6 +15,7 @@ _LANE = 26
 _BIAS = 1 << (_LANE - 1)
 _PACKED_BIAS = sum(_BIAS << (i * _LANE) for i in range(4))
 _MASK = (1 << _LANE) - 1
+_AREA_MASK = (1 << 32) - 1
 
 
 @cache
@@ -42,46 +41,9 @@ def _weights(phase):
 _WEIGHTS = tuple(_weights(phase) for phase in range(64))
 
 
-def _axis(source_start, source_size, draw_start, draw_size, visible_start, count, extent, horizontal):
-    """Locate four premultiplied taps in the full image for each visible pixel."""
-    reverse = (source_size < 0) != (draw_size < 0)
-    origin = min(source_start, source_start + source_size)
-    length, rendered = abs(source_size), abs(draw_size)
-    first = visible_start - min(draw_start, draw_start + draw_size)
-    if horizontal:
-        # The measured horizontal path accumulates a 16.16 increment from
-        # the left edge of its visible span. GDI+ seed precision at some
-        # translations is still unresolved.
-        step, remainder = divmod(length << 16, rendered)
-        if remainder:
-            scale = _FLOAT.unpack(_FLOAT.pack(rendered / length))[0]
-            rate = _FLOAT.unpack(_FLOAT.pack(1 / scale))[0]
-            seed = floor(((first + .5) * rate - .5) * 65536)
-            step = round(rate * 65536)
-        else:
-            # Preserve an exact increment through the half-pixel transform.
-            # The floating reciprocal can move phase-boundary pixels to the
-            # preceding phase even when the ratio is exactly representable.
-            seed = (2 * first + 1) * step // 2 - 32768
-        if reverse:
-            seed = ((length - 1) << 16) - seed
-            step = -step
-    output = []
-    for index in range(count):
-        if horizontal:
-            position = (seed + index * step) >> 10
-        else:
-            numerator = (2 * (first + index) + 1) * length * 32
-            if reverse:
-                numerator = length * 64 * rendered - numerator
-            position = numerator // rendered - 32
-        base, phase = divmod(position, 64)
-        indices = []
-        for local in range(base - 1, base + 3):
-            pixel = origin + local
-            indices.append(pixel if 0 <= pixel < extent else -1)
-        output.append((tuple(indices), _WEIGHTS[phase]))
-    return output
+def _taps(position, first, last):
+    base, phase = divmod(position, 64)
+    return tuple(i if first <= i < last else -1 for i in range(base - 1, base + 3)), _WEIGHTS[phase]
 
 
 def _read_pixels(rgba):
@@ -140,30 +102,121 @@ def _source_over(source, dest):
     return red | (green << 8) | (blue << 16) | (alpha << 24)
 
 
-def _rows(source, source_width, columns, x_taps, y_taps, transform):
-    # Keep up to four source rows, and only those columns used by visible
-    # output taps. This bounds the intermediate storage for clipped draws.
-    rows = {}
-    empty = (0,) * len(columns)
-    for indices, weights in y_taps:
-        previous, rows = rows, {-1: empty}
-        for y in indices:
-            if y not in rows:
-                values = previous.get(y)
-                if values is None:
-                    offset = y * source_width
-                    values = tuple(_premultiplied(source[offset + x], transform) for x in columns)
-                rows[y] = values
+def _area_taps(start, step, size):
+    end = start + step
+    return tuple((i, min(end, (i + 1) << 16) - max(start, i << 16))
+                 for i in range(start >> 16, min(size, ((end - 1) >> 16) + 1)))
+
+
+def _average(pixels, reciprocal):
+    blue = green = red = alpha = 0
+    for value, weight in pixels:
+        red += (value & 255) * weight
+        green += ((value >> _LANE) & 255) * weight
+        blue += ((value >> (2 * _LANE)) & 255) * weight
+        alpha += (value >> (3 * _LANE)) * weight
+    return sum(((channel * reciprocal + (1 << 31)) >> 32) << (i * _LANE)
+               for i, channel in enumerate((red, green, blue, alpha)))
+
+
+def _average_rows(rows, taps, width, reciprocal):
+    # The prefilter reduction is at most 255:1. The sum for each channel
+    # fits in a 32-bit lane, including the 16 fractional bits of the weight.
+    totals = [0] * width
+    for y, weight in taps:
+        for i, pixel in enumerate(rows(y)):
+            wide = ((pixel & 255) | (((pixel >> _LANE) & 255) << 32) |
+                    (((pixel >> (2 * _LANE)) & 255) << 64) | ((pixel >> (3 * _LANE)) << 96))
+            totals[i] += wide * weight
+    return tuple(sum(((((total >> (i * 32)) & _AREA_MASK) * reciprocal + (1 << 31)) >> 32) << (i * _LANE)
+                     for i in range(4)) for total in totals)
+
+
+def _pixel_rows(source, width, height, geometry, transform):
+    """Provide premultiplied rows, optionally downsampling the source first."""
+    @lru_cache(maxsize=8)
+    def row(y):
+        start = y * width
+        return tuple(_premultiplied(pixel, transform) for pixel in source[start:start + width])
+
+    if (width, height) == (geometry.width, geometry.height):
+        return row
+
+    x_step, x_reciprocal = (width << 16) // geometry.width, (geometry.width << 16) // width
+    x_taps = tuple(_area_taps(x * x_step, x_step, width) for x in range(geometry.width))
+
+    @lru_cache(maxsize=8)
+    def horizontal(y):
+        values = row(y)
+        if width == geometry.width:
+            return values
+        return tuple(_average(((values[x], w) for x, w in taps), x_reciprocal) for taps in x_taps)
+
+    if height == geometry.height:
+        return horizontal
+
+    y_step, y_reciprocal = (height << 16) // geometry.height, (geometry.height << 16) // height
+    # The fractional weight of the first locked row is computed from its
+    # absolute position. Later rows advance by the truncated 16.16 step.
+    source_y, remainder = divmod(geometry.first_row * height, geometry.height)
+    start = (source_y << 16) + fixed_position(remainder / geometry.height)
+
+    @lru_cache(maxsize=8)
+    def filtered(y):
+        taps = _area_taps(start + (y - geometry.first_row) * y_step, y_step, height)
+        return _average_rows(horizontal, taps, geometry.width, y_reciprocal)
+
+    return filtered
+
+
+def _render_rows(pixel_row, geometry, window):
+    left, top, right, bottom = window
+    empty = (0,) * geometry.width
+
+    @lru_cache(maxsize=8)
+    def horizontal_taps(seed, step):
+        taps = tuple(_taps((seed + col * step) >> 10, 0, geometry.width)
+                     for col in range(right - left))
+        used = {i for indices, weights in taps for i, w in zip(indices, weights) if i >= 0 and w}
+        return taps, tuple(sorted(used))
+
+    def vertical(position, used):
+        rows, weights = _taps(position, geometry.first_row, geometry.last_row)
         if weights == _WEIGHTS[0]:
-            vertical = rows[indices[1]]
+            return (empty if rows[1] < 0 else pixel_row(rows[1])) + (0,)
+        a, b, c, d = (pixel_row(row) if row >= 0 else empty for row in rows)
+        result = [0] * (geometry.width + 1)
+        for i in used:
+            result[i] = _filter(a[i], b[i], c[i], d[i], weights)
+        return result
+
+    def varying_row(taps, sy, dy):
+        last_phase = None
+        for col, (indices, weights) in enumerate(taps):
+            phase = (sy + col * dy) >> 10
+            if phase != last_phase:
+                rows, wy = _taps(phase, geometry.first_row, geometry.last_row)
+                lines = tuple(pixel_row(row) if row >= 0 else empty for row in rows)
+                values = {-1: 0}
+                last_phase = phase
+            if weights == _WEIGHTS[0]:
+                indices = (indices[1],)
+            for i in indices:
+                if i not in values:
+                    values[i] = lines[1][i] if wy == _WEIGHTS[0] else _filter(
+                        lines[0][i], lines[1][i], lines[2][i], lines[3][i], wy)
+            yield values[indices[0]] if weights == _WEIGHTS[0] else _filter(
+                *(values[i] for i in indices), weights)
+
+    for y in range(top, bottom):
+        x, sy, dx, dy = geometry.span(y, left, right)
+        taps, used = horizontal_taps(x, dx)
+        if dy:
+            yield varying_row(taps, sy, dy)
         else:
-            vertical = tuple(_filter(a, b, c, d, weights)
-                             for a, b, c, d in zip(*(rows[y] for y in indices)))
-        # Index -1 denotes a tap beyond the original image.
-        vertical += (0,)
-        yield (_filter(vertical[a], vertical[b], vertical[c], vertical[d], wx)
-               if wx != _WEIGHTS[0] else vertical[b]
-               for (a, b, c, d), wx in x_taps)
+            values = vertical(sy >> 10, used)
+            yield (_filter(values[a], values[b], values[c], values[d], w)
+                   if w != _WEIGHTS[0] else values[b] for (a, b, c, d), w in taps)
 
 
 def _copy_opaque(dest, source, backdrop, rgba, window, source_start):
@@ -209,21 +262,21 @@ def draw(dest, source, target, crop, matrix=None):
         if _copy_opaque(dest, source, backdrop, pixels, (left, top, right, bottom),
                         (x + left - dx, y + top - dy)):
             return
+    if not visible:
+        dest.replace_rgba(backdrop)
+        return
+    geometry = sampling_geometry(target, crop, (dest.width, dest.height), (source.width, source.height))
+    if geometry is None:
+        dest.replace_rgba(backdrop)
+        return
     output = _read_pixels(backdrop)
-    if visible:
-        transform = tuple(tuple(col[:4]) + (255*col[4],) for col in zip(*matrix))[:4] if matrix is not None else ()
-        original = _read_pixels(pixels)
-        xs = _axis(x, sw, dx, dw, left, right-left, source.width, horizontal=True)
-        ys = _axis(y, sh, dy, dh, top, bottom-top, source.height, horizontal=False)
-        # The axis transform is exact at equal integer extents, which also
-        # gives the direct pixel path through phase-zero taps.
-        columns = sorted({sx for indices, w in xs for sx, weight in zip(indices, w) if sx >= 0 and weight})
-        compact = {value: index for index, value in enumerate(columns)}
-        xtaps = [(tuple(compact.get(i, -1) for i in indices), weights) for indices, weights in xs]
-        for output_y, row in enumerate(_rows(original, source.width, columns, xtaps, ys, transform), top):
-            start = output_y * dest.width + left
-            for index, pixel in enumerate(row, start):
-                output[index] = _source_over(pixel, output[index])
+    transform = tuple(tuple(col[:4]) + (255*col[4],) for col in zip(*matrix))[:4] if matrix is not None else ()
+    rows = _pixel_rows(_read_pixels(pixels), source.width, source.height, geometry, transform)
+    window = left, top, right, bottom
+    for y, row in enumerate(_render_rows(rows, geometry, window), top):
+        start = y * dest.width + left
+        for index, pixel in enumerate(row, start):
+            output[index] = _source_over(pixel, output[index])
     if byteorder != "little":
         output.byteswap()
     dest.replace_rgba(output.tobytes())

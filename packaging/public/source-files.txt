@@ -365,6 +365,7 @@ pyemuera/printing.py
 pyemuera/program.py
 pyemuera/random1824.py
 pyemuera/raster_draw_portable.py
+pyemuera/raster_geometry.py
 pyemuera/raster_stdlib.py
 pyemuera/raster_windows.py
 pyemuera/reference_functions.py
@@ -662,6 +663,7 @@ tests/fixtures/csvnum-native-contract/cases/CSVNUM_RECORDED_CSVRELATION_EXPR_SIZ
 tests/fixtures/csvnum-native-contract/manifest.json
 tests/fixtures/csvnum-success-contract.json
 tests/fixtures/csvnum-success-contract.zip
+tests/fixtures/draw-bicubic-geometry.ERB
 tests/fixtures/framework_decisive_jamo_development.json
 tests/fixtures/framework_independent_development_comparisons.json
 tests/fixtures/framework_inline_candidate_regressions.json

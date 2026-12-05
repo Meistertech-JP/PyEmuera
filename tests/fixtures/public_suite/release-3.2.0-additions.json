@@ -25,6 +25,7 @@
   "test_graphics_v2.GraphicsV2.test_gdi_decoder_shares_gif_pixels_with_file_and_sprite_readers",
   "test_graphics_v2.GraphicsV2.test_lower_left_map_layer_order_selection_and_animation",
   "test_graphics_v2.GraphicsV2.test_metafile_assets_preserve_source_format_and_pixels",
+  "test_graphics_v2.GraphicsV2.test_native_bicubic_clip_and_prefilter",
   "test_graphics_v2.GraphicsV2.test_native_bicubic_exact_step",
   "test_graphics_v2.GraphicsV2.test_native_bicubic_half_gdraw_pixels",
   "test_graphics_v2.GraphicsV2.test_native_matrix_fixtures",
