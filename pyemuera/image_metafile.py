@@ -3,9 +3,10 @@
 The allowlists cover axis-aligned rectangles, lines with cosmetic or null pens,
 polygons with the default fill mode, rectangular intersection clips,
 text and fonts, and object table operations for solid and null pens and brushes.
-Placeable WMF rectangles and rectangular clips support MM_TEXT and positive
-anisotropic mapping. WMF line, polygon and text playback currently covers
-96-unit frames at unit or half scale on each axis.
+Placeable WMF rectangles, rectangular clips, and cosmetic lines and polygons
+support MM_TEXT and positive anisotropic mapping. Wide rectangle borders are
+supported at uniform scale or when both transformed pen widths are integral.
+WMF text playback covers 96-unit frames at unit or half scale on each axis.
 EMF playback uses a zero-origin frame with a device-pixel grid.
 Fractional EMF playback is limited to a default-pen rectangle.
 
@@ -193,7 +194,7 @@ def _wmf_dimension(length, units_per_inch):
 
 
 def _wmf_device_coordinate(offset, pixels, window_extent):
-    # WMF rectangle edges snap to a 1/16-pixel grid before rounding to pixels.
+    # WMF geometry snaps to a 1/16-pixel grid before rounding to pixels.
     subpixel = _round_coordinate(offset * pixels * 16, window_extent)
     return _round_coordinate(subpixel, 16)
 
@@ -220,6 +221,27 @@ def _pen(style, width, height, color):
     return 'pen', _color(color)
 
 
+def _wmf_pen(style, width, height, color):
+    if style == 5:
+        return 'pen', (None, 0)
+    if style != 0 or width < 0 or height:
+        raise Unsupported('WMF pen must be solid or null')
+    return 'pen', (_color(color), width)
+
+
+def _wmf_pen_pixels(logical_width, dimensions, extent):
+    # A zero-width pen is cosmetic at any scale. If the transformed
+    # horizontal width is one pixel or less, the stroke is also cosmetic.
+    width, height = dimensions
+    ex, ey = extent
+    px = _wmf_device_coordinate(logical_width, width, ex)
+    if px <= 1:
+        return 1, 1
+    if width * ey != height * ex and (logical_width * width % ex or logical_width * height % ey):
+        raise Unsupported('WMF pen width needs fractional anisotropic rasterization')
+    return px, max(1, _wmf_device_coordinate(logical_width, height, ey))
+
+
 class _Canvas:
     def __init__(self, width, height, handles, *, emf, paint=True):
         if not (0 < width <= _MAX_DIMENSION and 0 < height <= _MAX_DIMENSION
@@ -237,6 +259,7 @@ class _Canvas:
         self.objects = [None] * handles
         self.selection = {'pen': None, 'brush': None, 'font': None}
         self.colors = {'pen': _BLACK, 'brush': _WHITE, 'font': None}
+        self.wmf_pen_width = 0
 
     def create(self, obj, handle=None):
         if handle is None:
@@ -258,6 +281,8 @@ class _Canvas:
             kind, color = _EMF_STOCK[handle] if handle in _EMF_STOCK else stock_font(handle)
         else:
             kind, color = self.object_at(handle)
+        if kind == 'pen' and not self.emf:
+            color, self.wmf_pen_width = color
         self.colors[kind] = color
         self.selection[kind] = handle
 
@@ -307,6 +332,31 @@ class _Canvas:
         self.fill(pen, left, top + 1, left + 1, bottom - 1)
         self.fill(pen, right - 1, top + 1, right, bottom - 1)
 
+    def wmf_wide_rectangle(self, box, pen_width, pen_height):
+        left, top, right, bottom = box
+        width, height = right - left, bottom - top
+        if width <= 0 or height <= 0:
+            return
+        if width == 1 or height == 1:
+            raise Unsupported('WMF wide pen on a one-pixel rectangle edge')
+        # The last row and column belong to the preceding device coordinates.
+        # Offset even-width strokes one pixel toward the top or left.
+        left -= pen_width // 2
+        top -= pen_height // 2
+        right += (pen_width - 1) // 2
+        bottom += (pen_height - 1) // 2
+        inner_left, inner_top = left + pen_width, top + pen_height
+        inner_right, inner_bottom = right - pen_width, bottom - pen_height
+        pen = self.colors['pen']
+        if inner_right <= inner_left or inner_bottom <= inner_top:
+            self.fill(pen, left, top, right, bottom)
+            return
+        self.fill(pen, left, top, right, inner_top)
+        self.fill(pen, left, inner_bottom, right, bottom)
+        self.fill(pen, left, inner_top, inner_left, inner_bottom)
+        self.fill(pen, inner_right, inner_top, right, inner_bottom)
+        self.fill(self.colors['brush'], inner_left, inner_top, inner_right, inner_bottom)
+
     def charge_vector_work(self, units):
         self.remaining_vector_work -= units
         if self.remaining_vector_work < 0:
@@ -317,8 +367,8 @@ class _Canvas:
         x, y = point[0] - ox, point[1] - oy
         if extent is None:
             return x, y
-        return (_round_coordinate(x * self.width, extent[0]),
-                _round_coordinate(y * self.height, extent[1]))
+        return (_wmf_device_coordinate(x, self.width, extent[0]),
+                _wmf_device_coordinate(y, self.height, extent[1]))
 
     def vector(self, op, points, *, origin=(0, 0), extent=None):
         if op == 'polygon':
@@ -519,13 +569,11 @@ def _play_wmf(raw):
         raise ValueError('Invalid WMF standard header')
     if version not in (0x100, 0x300):
         raise Unsupported('Unsupported WMF version')
-    logical_width, logical_height = right - left, bottom - top
-    width = _wmf_dimension(logical_width, inch)
-    height = _wmf_dimension(logical_height, inch)
-    canvas = _Canvas(width, height, handles, emf=False)
+    frame_extent = right - left, bottom - top
+    dimensions = tuple(_wmf_dimension(length, inch) for length in frame_extent)
+    canvas = _Canvas(*dimensions, handles, emf=False)
     text = TextPlayback(_color, _check_box)
     mode, origin, extent = 1, (left, top), None
-    dimensions = width, height
     mapping_step = 0
     playback = False
     max_words = 0
@@ -562,25 +610,27 @@ def _play_wmf(raw):
         elif op in ('rectangle', 'clip'):
             y1, x1, y0, x0 = p
             _check_box((x0, y0, x1, y1))
-            if mode == 8 and extent is None:
-                raise Unsupported('WMF anisotropic playback requires an explicit window extent')
-            ex, ey = extent or (logical_width, logical_height)
-            ox, oy = origin
-            x0, x1 = (_wmf_device_coordinate(x - ox, width, ex) for x in (x0, x1))
-            y0, y1 = (_wmf_device_coordinate(y - oy, height, ey) for y in (y0, y1))
-            box = x0, y0, x1, y1
+            device_extent = _wmf_extent(mode, extent, frame_extent)
+            x0, y0 = canvas.device((x0, y0), origin, device_extent)
+            x1, y1 = canvas.device((x1, y1), origin, device_extent)
+            box = (x0, y0, x1, y1)
             if op == 'clip':
                 canvas.intersect(box)
-            elif (x1 - x0, y1 - y0) != (1, 1):
-                # A rectangle collapsed to one device pixel leaves it untouched.
-                canvas.rectangle(box)
+            else:
+                pen_pixels = _wmf_pen_pixels(canvas.wmf_pen_width, dimensions, device_extent)
+                if pen_pixels != (1, 1):
+                    canvas.wmf_wide_rectangle(box, *pen_pixels)
+                elif (x1 - x0, y1 - y0) != (1, 1):
+                    # A cosmetic rectangle collapsed to one device pixel leaves it untouched.
+                    canvas.rectangle(box)
         elif op in _VECTOR_OPS:
-            _require_wmf_vector_mapping(inch, dimensions, extent, mode)
-            scaled = mode == 8 and extent != dimensions
+            device_extent = _wmf_extent(mode, extent, frame_extent)
+            if op != 'move_to' and _wmf_pen_pixels(canvas.wmf_pen_width, dimensions, device_extent) != (1, 1):
+                raise Unsupported('WMF wide line or polygon needs geometric stroke playback')
             canvas.vector(op, p if op == 'polygon' else p[::-1], origin=origin,
-                          extent=extent if scaled else None)
+                          extent=device_extent)
         elif op == 'create_pen':
-            canvas.create(_pen(*p))
+            canvas.create(_wmf_pen(*p))
         elif op == 'create_brush':
             canvas.create(_brush(*p))
         elif op == 'select':
@@ -588,13 +638,14 @@ def _play_wmf(raw):
         elif op == 'delete':
             canvas.delete(p[0])
         elif op in _TEXT_OPS:
-            _require_wmf_vector_mapping(inch, dimensions, extent, mode)
+            _wmf_extent(mode, extent, frame_extent)
+            if inch != 96 or (extent is not None and any(
+                    units not in (pixels, 2 * pixels) for units, pixels in zip(extent, dimensions))):
+                raise Unsupported('WMF text window scale must be one or one-half on a 96-unit frame')
             text.play(canvas, op, p, origin=origin, extent=extent)
 
 
-def _require_wmf_vector_mapping(inch, dimensions, extent, mode):
+def _wmf_extent(mode, extent, frame_extent):
     if mode == 8 and extent is None:
         raise Unsupported('WMF anisotropic playback requires an explicit window extent')
-    if inch != 96 or (extent is not None and any(
-            units not in (pixels, 2 * pixels) for units, pixels in zip(extent, dimensions))):
-        raise Unsupported('WMF vector window scale must be one or one-half on a 96-unit frame')
+    return extent or frame_extent

@@ -324,8 +324,9 @@ class MetafileTests(unittest.TestCase):
             (emf([emf_polygon([(i, i) for i in range(16385)], short=True)]), 'point count'),
             (emf([emf_record(54, '2i', 32769, 0)]), 'coordinate range'),
             (emf([emf_record(54, '2i', 4, 5)], frame=(98, 80)), 'Fractional EMF frame'),
-            (wmf([wmf_record(0x0103, 'h', 8), wmf_record(0x020C, '2h', 15, 20),
-                  wmf_polygon([(1, 1), (4, 1), (4, 4)])]), 'window scale must be'),
+            (wmf([wmf_record(0x0103, 'h', 8), wmf_record(0x020C, 'hh', 8, 10),
+                  wmf_record(0x02FA, 'HhhI', 0, 1, 0, 0), wmf_record(0x012D, 'H', 0),
+                  wmf_polygon([(1, 1), (4, 1), (4, 4)])], inch=48), 'geometric stroke'),
         ]
         for raw, message in cases:
             with self.subTest(message=message), self.assertRaisesRegex(Unsupported, message):
@@ -426,7 +427,7 @@ class MetafileTests(unittest.TestCase):
             wmf([wmf_record(0x0103, 'h', 8), wmf_box(0x041B, 0, 0, 4, 4)]),
             wmf([wmf_record(0x0626, 'HH', 1, 0)]),  # unhandled escape
             wmf([wmf_record(0x02FC, 'HIH', 2, 0, 1)]),  # hatch brush
-            wmf([wmf_record(0x0213, 'hh', 4, 4)], inch=144),
+            wmf([wmf_record(0x02fa, 'HhhI', 1, 1, 0, 0)]),  # dashed pen
             wmf([])[22:],  # standard WMF without placeable header
         ]
         for raw in samples:
@@ -525,6 +526,31 @@ class MetafileTests(unittest.TestCase):
         ], bounds=(0, 0, 1, 8), inch=192)
         with patch.object(os, 'name', 'posix'):
             self.assertIsNone(read_bitmap(path, extended=True))
+
+    def test_wmf_scaled_cosmetic_vectors_and_rectangle_pen(self):
+        # Values read by ERB from the Emuera 1.824+v24 drawing canvas.
+        cases = [
+            (0, [wmf_record(0x0214, 'hh', 5, 2), wmf_record(0x0213, 'hh', 2, 10)],
+             '9f35bf3fad993e90a67e63869c15d813fc83114b7ee59712b388c4a6d5eab86f'),
+            (0, [wmf_polygon([(2, 2), (10, 5), (5, 8)])],
+             '1e8ccfda5f91c472a3ded208a8bfd1fbe9db01d0829080c76d03aadf01b0f4a0'),
+            (1, [wmf_box(0x041B, 2, 2, 10, 7)],
+             '1c1c8721fbe0e2f7c17b7dc9ba3b727e92e639eef0909d5f23ce4e3f7729a34a'),
+        ]
+        for width, shapes, digest in cases:
+            with self.subTest(width=width, operation=shapes[0][4:6].hex()):
+                records = [
+                    wmf_record(0x0103, 'h', 8),
+                    wmf_record(0x020C, 'hh', 10, 14),
+                    wmf_record(0x02FA, 'HhhI', 0, width, 0, 0x0080a0),
+                    wmf_record(0x012D, 'H', 0),
+                    wmf_record(0x02FC, 'HIH', 0, 0x2060c0, 0),
+                    wmf_record(0x012D, 'H', 1),
+                    *shapes,
+                ]
+                bitmap = decode_portable(wmf(records, bounds=(0, 0, 14, 10), inch=48))
+                self.assertEqual((bitmap.width, bitmap.height), (28, 20))
+                self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), digest)
 
     def test_canvas_and_repeated_paint_budgets(self):
         with self.assertRaisesRegex(ValueError, 'canvas budget'):
