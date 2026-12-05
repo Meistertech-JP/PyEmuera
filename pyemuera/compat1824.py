@@ -128,7 +128,7 @@ def int_text(text):
             raise EraError('Int64 text overflow', code='E_ARITH',
                            diagnostic_message=exc.diagnostic_message) from exc
     if (
-        re.fullmatch(r'[+-]?(?:0[xX][0-9a-fA-F]+|0[bB][01]+|[0-9]+)(?:\.[0-9]*)?', text)
+        re.fullmatch(r'(?:0[xX][0-9a-fA-F]+|0[bB][01]+|[+-]?[0-9]+)(?:\.[0-9]*)?', text)
         is None
     ):
         _reject_malformed_toint_number(text)

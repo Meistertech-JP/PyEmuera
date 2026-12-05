@@ -225,6 +225,10 @@ def tokenize(text: str, *, allow_full_space=True) -> list[Token]:
         raise EraError(
             f"Unexpected expression character {c!r} at column {i+1}: {text}",
             code="E_SYNTAX",
+            diagnostic_message=(
+                "予期しない代入演算子'='を発見しました(等価比較には'=='を使用してください)"
+                if c == '=' else None
+            ),
         )
     out.append(Token('EOF', '', len(text)))
     return out
