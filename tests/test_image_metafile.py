@@ -4,6 +4,7 @@ from functools import reduce
 from hashlib import sha256
 from operator import xor
 from struct import iter_unpack, pack, pack_into, unpack
+from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 from pyemuera.errors import EraError, Unsupported
@@ -163,6 +164,130 @@ def vector_canvases():
 
 
 class MetafileTests(unittest.TestCase):
+    def test_wmf_text_origin_clip_and_drawing_order(self):
+        font = SimpleNamespace(ascent=3, descent=1)
+        font.glyph = lambda _character: SimpleNamespace(left=0, top=3, width=4, height=3,
+                                                        coverage=b'\xff' * 12, advance=4)
+        style = pack('<5h8B', -10, 6, 0, 0, 700, 1, 0, 0, 0, 0, 0, 3, 0x31)
+        records = [
+            wmf_record(0x0103, 'h', 8), wmf_record(0x020B, '2h', 5, 10),
+            wmf_record(0x020C, '2h', 13, 28),
+            wmf_record(0x02FB, '38s', style + b'Monospace'), wmf_record(0x012D, 'H', 0),
+            wmf_record(0x0102, 'H', 1),
+            wmf_record(0x0209, 'I', 0x0000ff),
+            wmf_record(0x0a32, '3hH4h2s', 7, 14, 1, 4, 14, 8, 18, 10, b'A\0'),
+            wmf_record(0x0209, 'I', 0xff0000),
+            wmf_record(0x0521, 'h2s2h', 1, b'B\0', 8, 16),
+        ]
+        raw = wmf(records, bounds=(0, 0, 14, 13))
+        with patch('pyemuera.metafile_fonts.select_font', return_value=font) as find_font:
+            bitmap = decode_metafile(raw)
+        find_font.assert_called_with('Monospace', -10, width=6, weight=700, italic=True,
+                                     pitch=0x31, charset=0)
+        pixels = [tuple(pixel) for pixel in iter_unpack('4B', bitmap.bytes_rgba())]
+        observed = {(index % 14, index // 14): pixel for index, pixel in enumerate(pixels) if pixel[3]}
+        self.assertEqual(observed, {
+            (2, 3): (255, 0, 0, 255), (2, 4): (255, 0, 0, 255),
+            (3, 3): (0, 0, 255, 255), (3, 4): (0, 0, 255, 255), (3, 5): (0, 0, 255, 255),
+            (4, 3): (0, 0, 255, 255), (4, 4): (0, 0, 255, 255), (4, 5): (0, 0, 255, 255),
+        })
+
+    def test_emf_text_pdy_updates_position_and_keeps_clip_local(self):
+        font = SimpleNamespace(ascent=2, descent=1)
+        font.glyph = lambda _character: SimpleNamespace(left=0, top=2, width=2, height=2,
+                                                        coverage=b'\xff' * 4, advance=3)
+        record = emf_record(84, '4iI2f2i3I4iI4s4i',
+                            0, 0, 15, 13, 1, 1., 1., 10, 11, 2, 76, 0x2006,
+                            3, 4, 10, 8, 80, '漢字'.encode('utf-16le'), 3, 1, 2, 0)
+        raw = emf([emf_record(37, 'I', 0x80000011), emf_record(18, 'I', 1),
+                   emf_record(25, 'I', 0x00ff00), emf_record(22, 'I', 25),
+                   emf_record(27, '2i', 4, 6), record, emf_record(54, '2i', 12, 7)],
+                  frame=(140, 120), bounds=(0, 0, 15, 13))
+        with patch('pyemuera.metafile_fonts.select_font', return_value=font):
+            bitmap = decode_metafile(raw)
+        pixels = list(iter_unpack('4B', bitmap.bytes_rgba()))
+        self.assertEqual(pixels[3 + 4 * 15], (0, 255, 0, 255))
+        self.assertEqual(pixels[4 + 4 * 15], (0, 0, 0, 255))
+        self.assertEqual(pixels[8 + 6 * 15], (0, 0, 0, 255))
+        self.assertEqual(pixels[8 + 4 * 15], (0, 255, 0, 255))
+        self.assertEqual(pixels[10 + 7 * 15], (0, 0, 0, 255))
+        self.assertEqual(pixels[11 + 8 * 15], (0, 0, 0, 0))
+
+    def test_metafile_text_rejects_invalid_offsets_and_lengths(self):
+        with self.assertRaisesRegex(ValueError, 'WMF text exceeds the unit budget'):
+            decode_metafile(wmf([wmf_record(0x0521, 'h2h', -1, 0, 0)]))
+        with self.assertRaisesRegex(ValueError, 'Truncated EMF text record payload'):
+            decode_metafile(emf([emf_record(84, '40s', bytes(40))]))
+        with self.assertRaisesRegex(ValueError, 'Truncated EMF text string'):
+            decode_metafile(emf([emf_record(84, '4iI2f2i4I', 0, 0, 0, 0, 1, 1., 1.,
+                                                 0, 0, 1, 0xfffffffc, 0x100, 0)]))
+
+    def test_metafile_text_opaque_rectangle_with_empty_text(self):
+        # Native GGETCOLOR returns this exact rectangle for both formats, even
+        # with a transparent background mode and no text to rasterize.
+        background = 0xc03020
+        wmf_image = wmf([wmf_record(0x0102, 'H', 1), wmf_record(0x0201, 'I', background),
+                         wmf_record(0x0a32, '3hH4h', 4, 3, 0, 2, 2, 4, 18, 13)],
+                        bounds=(0, 0, 51, 35))
+        emf_image = emf([emf_record(18, 'I', 1), emf_record(25, 'I', background),
+                         emf_record(84, '4iI2f2i3I4iI', 0, 0, 0, 0, 1, 1., 1.,
+                                    3, 4, 0, 0, 2, 2, 4, 18, 13, 0)],
+                        frame=(500, 340), bounds=(0, 0, 50, 34))
+        expected = (bytes(51 * 4 * 4) + (bytes(2 * 4) + b'\x20\x30\xc0\xff' * 16
+                                         + bytes((51 - 18) * 4)) * 9 + bytes(51 * 22 * 4))
+        for raw in (wmf_image, emf_image):
+            with self.subTest(signature=raw[:4]):
+                bitmap = decode_metafile(raw)
+                self.assertEqual((bitmap.width, bitmap.height), (51, 35))
+                self.assertEqual(bitmap.bytes_rgba(), expected)
+
+    def test_portable_truetype_outline_without_system_rasterizer(self):
+        from pyemuera.metafile_fonts import _Face, _Font
+
+        head = bytearray(54)
+        pack_into('>H', head, 18, 1000)
+        hhea = bytearray(36)
+        pack_into('>2h', hhea, 4, 800, -200)
+        pack_into('>H', hhea, 34, 2)
+        glyph = pack('>5h2H4B8h', 1, 0, 0, 500, 700, 3, 0, 1, 1, 1, 1,
+                     0, 500, 0, -500, 0, 0, 700, 0)
+        name = 'Fixture Outline'.encode('utf-16be')
+        tables = {
+            b'head': head, b'hhea': hhea, b'maxp': pack('>IH', 0x00010000, 2),
+            b'loca': pack('>3H', 0, 0, len(glyph) // 2), b'glyf': glyph,
+            b'hmtx': pack('>4H', 500, 0, 600, 0),
+            b'name': pack('>9H', 0, 1, 18, 3, 1, 0x409, 1, len(name), 0) + name,
+            b'cmap': pack('>4HI2H6I', 0, 1, 3, 10, 12, 12, 0, 28, 0, 1, 65, 65, 1),
+        }
+        directory = bytearray(pack('>I4H', 0x00010000, len(tables), 0, 0, 0))
+        payload = bytearray()
+        for tag, raw in sorted(tables.items()):
+            offset = 12 + 16 * len(tables) + len(payload)
+            directory.extend(pack('>4sIII', tag, 0, offset, len(raw)))
+            payload.extend(raw + bytes(-len(raw) % 4))
+        face = _Face(bytes(directory + payload), 0)
+        font = _Font(face, -10, 0, 400, False)
+        self.assertEqual((font.family, font.ascent, font.descent), ('Fixture Outline', 8, 2))
+        self.assertTrue(font.covers('A'))
+        self.assertFalse(font.covers('B'))
+        self.assertEqual(tuple(font.glyph('A')), (0, 7, 5, 7, b'\xff' * 35, 6))
+
+    @unittest.skipUnless(os.name == 'nt', 'Windows GDI+ required')
+    def test_windows_metafile_text_import_uses_drawing_canvas(self):
+        from pyemuera.raster_windows import decode
+
+        style = pack('<5h8B', -12, 0, 0, 0, 400, 0, 0, 0, 0, 0, 0, 1, 0x22)
+        raw = wmf([wmf_record(0x0102, 'H', 1), wmf_record(0x02fb, '24s', style + b'Arial'),
+                   wmf_record(0x012d, 'H', 0), wmf_record(0x0209, 'I', 0x0000ff),
+                   wmf_record(0x0a32, '3hH2s', 2, 2, 2, 0, b'AB')], bounds=(0, 0, 24, 16))
+        path = Mock()
+        path.read_bytes.return_value = raw
+        observed = read_bitmap(path, extended=True)
+        native_canvas = decode(raw, canvas=True)
+        self.assertEqual(observed.source_format, 'wmf')
+        self.assertTrue(any(observed.bytes_rgba()[3::4]))
+        self.assertEqual(observed.bytes_rgba(), native_canvas.bytes_rgba())
+
     def test_held_out_canvases(self):
         for name, raw in HOLDOUTS.items():
             with self.subTest(name=name):

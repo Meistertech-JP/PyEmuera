@@ -2,14 +2,14 @@
 
 The allowlists cover axis-aligned rectangles, lines with cosmetic or null pens,
 polygons with the default fill mode, rectangular intersection clips,
-and object table operations for solid and null pens and brushes. WMF playback
+text and fonts, and object table operations for solid and null pens and brushes. WMF playback
 uses 96-unit placeable headers and MM_TEXT or bounded anisotropic mapping.
 WMF vector coordinates map to the device grid before painting.
 EMF playback uses a zero-origin frame with a device-pixel grid.
 Fractional EMF playback is limited to a default-pen rectangle.
 
 Remaining families require separate playback rules: polylines, curves, compound
-polygons, paths, text and fonts, other clipping, bitmaps
+polygons, paths, other clipping, bitmaps
 and raster ops, palettes and color profiles, saved DC state, other mapping
 modes and world transforms, patterned brushes and noncosmetic pens, EMF+
 and other comments, driver escapes, OpenGL and unknown records. An allowlist
@@ -23,6 +23,7 @@ from struct import calcsize, iter_unpack, unpack_from
 
 from .errors import Unsupported
 from .graphics_memory import Bitmap
+from .metafile_text import TextPlayback, stock_font
 
 
 _PLACEABLE = b'\xd7\xcd\xc6\x9a'
@@ -50,6 +51,10 @@ _EMF_STOCK = {
 _EMF_RECORDS = {
     3: ('polygon', None),
     14: ('eof', 'III'),
+    18: ('background_mode', 'I'),
+    22: ('text_align', 'I'),
+    24: ('text_color', 'I'),
+    25: ('background_color', 'I'),
     27: ('move_to', '2i'),
     30: ('clip', '4i'),
     37: ('select', 'I'),
@@ -58,26 +63,39 @@ _EMF_RECORDS = {
     40: ('delete', 'I'),
     43: ('rectangle', '4i'),
     54: ('line_to', '2i'),
+    82: ('create_font', None),
+    83: ('text_basic', None),
+    84: ('text_wide', None),
     86: ('polygon', None),
 }
 _WMF_RECORDS = {
     0: ('eof', ''),
+    0x0101: ('legacy_background', 'H'),
+    0x0102: ('background_mode', 'H'),
     0x0103: ('map_mode', 'h'),
     0x012D: ('select', 'H'),
+    0x012E: ('text_align', 'H'),
     0x01F0: ('delete', 'H'),
+    0x0201: ('background_color', 'I'),
+    0x0209: ('text_color', 'I'),
     0x020B: ('window_org', 'hh'),
     0x020C: ('window_ext', 'hh'),
     0x0213: ('line_to', '2h'),
     0x0214: ('move_to', '2h'),
     0x02FA: ('create_pen', 'HhhI'),
+    0x02FB: ('create_font', None),
     0x02FC: ('create_brush', 'HIH'),
     0x0324: ('polygon', None),
     0x0416: ('clip', '4h'),
     0x041B: ('rectangle', '4h'),
+    0x0521: ('text_basic', None),
     0x0626: ('escape', None),
+    0x0A32: ('text_extended', None),
 }
 _WMF_MAPPING_ORDER = {'map_mode': 1, 'window_org': 2, 'window_ext': 3}
 _VECTOR_OPS = ('move_to', 'line_to', 'polygon')
+_TEXT_OPS = ('create_font', 'legacy_background', 'background_mode', 'background_color',
+             'text_color', 'text_align', 'text_basic', 'text_extended', 'text_wide')
 
 
 def metafile_format(raw):
@@ -202,8 +220,8 @@ class _Canvas:
         self.position = (0, 0)
         self.emf = emf
         self.objects = [None] * handles
-        self.selection = {'pen': None, 'brush': None}
-        self.colors = {'pen': _BLACK, 'brush': _WHITE}
+        self.selection = {'pen': None, 'brush': None, 'font': None}
+        self.colors = {'pen': _BLACK, 'brush': _WHITE, 'font': None}
 
     def create(self, obj, handle=None):
         if handle is None:
@@ -222,9 +240,7 @@ class _Canvas:
 
     def select(self, handle):
         if self.emf and handle & 0x80000000:
-            if handle not in _EMF_STOCK:
-                raise Unsupported(f'Unsupported EMF stock object 0x{handle:08X}')
-            kind, color = _EMF_STOCK[handle]
+            kind, color = _EMF_STOCK[handle] if handle in _EMF_STOCK else stock_font(handle)
         else:
             kind, color = self.object_at(handle)
         self.colors[kind] = color
@@ -278,20 +294,19 @@ class _Canvas:
         if self.remaining_vector_work < 0:
             raise ValueError('Metafile exceeds the vector work budget')
 
-    def vector(self, op, points, *, origin=(0, 0), extent=None):
+    def device(self, point, origin, extent):
         ox, oy = origin
+        x, y = point[0] - ox, point[1] - oy
+        if extent is None:
+            return x, y
+        return (_round_coordinate(x * self.width, extent[0]),
+                _round_coordinate(y * self.height, extent[1]))
 
-        def device(point):
-            x, y = point[0] - ox, point[1] - oy
-            if extent is None:
-                return x, y
-            return (_round_coordinate(x * self.width, extent[0]),
-                    _round_coordinate(y * self.height, extent[1]))
-
+    def vector(self, op, points, *, origin=(0, 0), extent=None):
         if op == 'polygon':
             if any(max(map(abs, point)) > 32768 for point in points):
                 raise Unsupported('Metafile vector exceeds the coordinate range')
-            self.polygon([device(point) for point in points])
+            self.polygon([self.device(point, origin, extent) for point in points])
             return
         x, y = points
         if max(abs(x), abs(y)) > 32768:
@@ -299,7 +314,7 @@ class _Canvas:
         old = self.position
         self.position = (x, y)
         if op == 'line_to':
-            self.stroke(device(old), device(points))
+            self.stroke(self.device(old, origin, extent), self.device(points, origin, extent))
 
     def stroke(self, start, end):
         pen = self.colors['pen']
@@ -401,6 +416,7 @@ def _play_emf(raw, *, paint):
     y_extent = _round_coordinate(y_num, y_den)
     fractional = bool(x_fraction or y_fraction)
     canvas = _Canvas(x_extent + 1, y_extent + 1, handles, emf=True, paint=paint)
+    text = TextPlayback(_color, _check_box)
 
     for index, (op, p, _, _) in enumerate(_records(raw, header_size, emf=True), 2):
         if index > count:
@@ -441,6 +457,8 @@ def _play_emf(raw, *, paint):
             canvas.select(p[0])
         elif op == 'delete':
             canvas.delete(p[0])
+        elif op in _TEXT_OPS:
+            text.play(canvas, op, p)
 
 
 def _wmf_embedded_emf(raw, data):
@@ -486,6 +504,7 @@ def _play_wmf(raw):
     if version not in (0x100, 0x300):
         raise Unsupported('Unsupported WMF version')
     canvas = _Canvas(right - left, bottom - top, handles, emf=False)
+    text = TextPlayback(_color, _check_box)
     mode, origin, extent = 1, (left, top), None
     dimensions = canvas.width, canvas.height
     mapping_step = 0
@@ -567,3 +586,7 @@ def _play_wmf(raw):
             canvas.select(p[0])
         elif op == 'delete':
             canvas.delete(p[0])
+        elif op in _TEXT_OPS:
+            if mode == 8 and extent is None:
+                raise Unsupported('WMF anisotropic playback requires an explicit window extent')
+            text.play(canvas, op, p, origin=origin, extent=extent)

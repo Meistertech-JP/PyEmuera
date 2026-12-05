@@ -349,6 +349,10 @@ pyemuera/load_arguments.py
 pyemuera/load_builders.py
 pyemuera/load_reachability.py
 pyemuera/load_registration.py
+pyemuera/metafile_font_freetype.py
+pyemuera/metafile_fonts.py
+pyemuera/metafile_text.py
+pyemuera/metafile_text_records.py
 pyemuera/name_diagnostics.py
 pyemuera/named_colors.py
 pyemuera/native_save.py

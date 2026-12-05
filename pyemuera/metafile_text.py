@@ -1,0 +1,261 @@
+"""Text state and painting shared by the portable WMF and EMF players."""
+
+from math import ceil, cos, floor, radians, sin
+
+from .errors import Unsupported
+from .metafile_text_records import LogFont, decode_ansi, emf_font, emf_text, wmf_font, wmf_text
+
+
+_DEFAULT_FONT = LogFont('', -12, 0, 0, 0, 400, 0, 0, 0, 1, 0, 0)
+_STOCK_FONTS = {10: 0x31, 11: 0x31, 12: 0x22, 13: 0x22, 14: 0x31,
+                16: 0x31, 17: 0x22}
+_MAX_TEXT_LENGTH = 4096
+_MAX_FONT_SIZE = 256
+_ETO_OPAQUE = 0x0002
+_ETO_CLIPPED = 0x0004
+_ETO_NO_RECT = 0x0100
+_ETO_PDY = 0x2000
+
+
+def stock_font(handle):
+    pitch = _STOCK_FONTS.get(handle & 0x7fffffff)
+    if pitch is None:
+        raise Unsupported(f'Unsupported EMF stock object 0x{handle:08X}')
+    return 'font', LogFont('', -12, 0, 0, 0, 400, 0, 0, 0, 1, 0, pitch)
+
+
+def _rotate(angle):
+    angle = radians((angle % 3600) / 10)
+    return round(cos(angle), 14), round(sin(angle), 14)
+
+
+def _paint(canvas, color, origin, size, axes, coverage=None, *, aliased=False):
+    width, height = size
+    if width <= 0 or height <= 0:
+        return
+    x, y = origin
+    a, b, c, d = axes
+    if axes == (1, 0, 0, 1) and coverage is None:
+        left, top = floor(x + 0.5), floor(y + 0.5)
+        canvas.fill(color, left, top, left + width, top + height)
+        return
+    xs = (x, x + a * width, x + b * height, x + a * width + b * height)
+    ys = (y, y + c * width, y + d * height, y + c * width + d * height)
+    x0, y0, x1, y1 = canvas.clip
+    left, right = max(x0, floor(min(xs))), min(x1, ceil(max(xs)))
+    top, bottom = max(y0, floor(min(ys))), min(y1, ceil(max(ys)))
+    if right <= left or bottom <= top:
+        return
+    canvas.charge_vector_work((right - left) * (bottom - top))
+    if canvas.pixels is None:
+        return
+    inverse = 1 / (a * d - b * c)
+    rgb = color[:3]
+    opaque = coverage is None or aliased
+    for row in range(top, bottom):
+        dy = row + 0.5 - y
+        for column in range(left, right):
+            dx = column + 0.5 - x
+            u = floor((d * dx - b * dy) * inverse)
+            v = floor((a * dy - c * dx) * inverse)
+            if not (0 <= u < width and 0 <= v < height):
+                continue
+            alpha = 255 if coverage is None else coverage[u + v * width]
+            if opaque:
+                alpha = 255 if alpha >= 128 else 0
+            if not alpha:
+                continue
+            offset = (row * canvas.width + column) * 4
+            if alpha == 255:
+                canvas.pixels[offset:offset + 4] = color
+                continue
+            dest = canvas.pixels[offset:offset + 4]
+            dest_alpha = dest[3] * (255 - alpha)
+            source_alpha = alpha * 255
+            total_alpha = source_alpha + dest_alpha
+            canvas.pixels[offset:offset + 4] = bytes(
+                (source * source_alpha + previous * dest_alpha + total_alpha // 2) // total_alpha
+                for source, previous in zip(rgb, dest)
+            ) + bytes(((total_alpha + 127) // 255,))
+
+
+def _character_spacing(record, text, charset):
+    if record.spacing is None:
+        return None
+    if len(record.spacing) == len(text):
+        return record.spacing
+    if isinstance(record.text, bytes):
+        widths = []
+        offset = 0
+        for character in text:
+            width = 1
+            while (width < 4 and offset + width < len(record.text)
+                   and decode_ansi(record.text[offset:offset + width], charset) != character):
+                width += 1
+            widths.append(width)
+            offset += width
+    else:
+        widths = [1 + (ord(character) > 0xffff) for character in text]
+    if sum(widths) != len(record.spacing):
+        raise ValueError('Metafile spacing does not match the text units')
+    offset = 0
+    distances = []
+    for width in widths:
+        values = record.spacing[offset:offset + width]
+        distances.append((sum(x for x, _ in values), sum(y for _, y in values)))
+        offset += width
+    return distances
+
+
+def _load_font(style, characters):
+    from .metafile_fonts import select_font
+
+    height, width = style.height or -12, abs(style.width)
+    try:
+        font = select_font(style.face, height, width=width, weight=style.weight,
+                           italic=bool(style.italic), pitch=style.pitch, charset=style.charset)
+    except Unsupported:
+        font = None
+    covers = getattr(font, 'covers', None)
+    if font is not None and (covers is None or all(covers(character) for character in characters)):
+        return font
+
+    from .metafile_font_freetype import select_system_font
+
+    system = select_system_font(style.face, height, width, style.weight,
+                                bool(style.italic), style.pitch, style.charset, characters)
+    if system is not None:
+        return system
+    if font is not None:
+        try:
+            return select_font(style.face, height, width=width, weight=style.weight,
+                               italic=bool(style.italic), pitch=style.pitch, charset=style.charset,
+                               characters=characters)
+        except Unsupported:
+            return font
+    raise Unsupported('No suitable installed font for portable metafile text')
+
+
+class TextPlayback:
+    def __init__(self, color, check_box):
+        self.color = color
+        self.check_box = check_box
+        self.foreground = color(0)
+        self.background = color(0xffffff)
+        self.background_mode = 2
+        self.alignment = 0
+
+    def play(self, canvas, operation, payload, *, origin=(0, 0), extent=None):
+        if operation == 'create_font':
+            handle, font = emf_font(payload) if canvas.emf else (None, wmf_font(payload))
+            canvas.create(('font', font), handle)
+        elif operation == 'text_color':
+            self.foreground = self.color(payload[0])
+        elif operation == 'background_color':
+            self.background = self.color(payload[0])
+        elif operation == 'background_mode':
+            if payload[0] not in (1, 2):
+                raise Unsupported('Unsupported metafile background mode')
+            self.background_mode = payload[0]
+        elif operation == 'legacy_background':
+            if payload[0] not in (1, 2):
+                raise Unsupported('Unsupported reserved WMF background record')
+            # This historical record is ignored by GDI+. The actual setter is 0x0102.
+        elif operation == 'text_align':
+            value = payload[0]
+            if value & ~31 or value & 6 == 4 or value & 24 == 16:
+                raise Unsupported('Unsupported metafile text alignment')
+            self.alignment = value
+        else:
+            record = (emf_text(payload, operation == 'text_wide') if canvas.emf
+                      else wmf_text(payload, operation == 'text_extended'))
+            self.draw(canvas, record, origin, extent)
+
+    def draw(self, canvas, record, origin, extent):
+        if record.options & ~(_ETO_OPAQUE | _ETO_CLIPPED | _ETO_NO_RECT | _ETO_PDY):
+            raise Unsupported(f'Unsupported metafile text options 0x{record.options:04X}')
+        if record.scale is not None and record.scale != (1.0, 1.0):
+            raise Unsupported('Unsupported EMF compatible graphics text scale')
+        clip = canvas.clip
+        try:
+            if record.options & (_ETO_OPAQUE | _ETO_CLIPPED):
+                if record.rectangle is None:
+                    raise ValueError('Metafile text operation is missing its rectangle')
+                self.check_box(record.rectangle)
+                left, top, right, bottom = record.rectangle
+                box = (*canvas.device((left, top), origin, extent),
+                       *canvas.device((right, bottom), origin, extent))
+                if record.options & _ETO_OPAQUE:
+                    canvas.fill(self.background, *box)
+                if record.options & _ETO_CLIPPED:
+                    canvas.intersect(box)
+            if record.text:
+                self._draw_run(canvas, record, origin, extent)
+        finally:
+            canvas.clip = clip
+
+    def _draw_run(self, canvas, record, origin, extent):
+        style = canvas.colors['font'] or _DEFAULT_FONT
+        if (len(record.text) > _MAX_TEXT_LENGTH or abs(style.height) > _MAX_FONT_SIZE
+                or abs(style.width) > _MAX_FONT_SIZE):
+            raise Unsupported('Metafile text exceeds the supported font or run size')
+        text = (decode_ansi(record.text, style.charset) if isinstance(record.text, bytes)
+                else record.text)
+        explicit_spacing = _character_spacing(record, text, style.charset)
+        font = _load_font(style, ''.join(sorted(set(text))))
+        glyphs = []
+        rendered = {}
+        for character in text:
+            glyph = rendered.get(character)
+            if glyph is None:
+                glyph = font.glyph(character)
+                if glyph is None:
+                    raise Unsupported('The selected metafile font could not rasterize the text')
+                rendered[character] = glyph
+            canvas.charge_vector_work(1 + len(glyph.coverage))
+            glyphs.append(glyph)
+        advances = explicit_spacing if explicit_spacing is not None else [(glyph.advance, 0) for glyph in glyphs]
+        dx = sum(step[0] for step in advances)
+        dy = sum(step[1] for step in advances)
+        if sum(abs(x) + abs(y) for x, y in advances) > 32768:
+            raise Unsupported('Metafile text advances exceed the coordinate range')
+
+        point = canvas.position if self.alignment & 1 else record.point
+        if max(map(abs, point)) > 32768:
+            raise Unsupported('Metafile text origin exceeds the coordinate range')
+        x, y = canvas.device(point, origin, extent)
+        sx, sy = (canvas.width / extent[0], canvas.height / extent[1]) if extent else (1, 1)
+        cosine, sine = _rotate(style.escapement)
+        orientation = style.orientation if canvas.emf and record.scale is None else style.escapement
+        glyph_cos, glyph_sin = _rotate(orientation)
+        run_axes = (sx * cosine, sx * sine, -sy * sine, sy * cosine)
+        glyph_axes = (sx * glyph_cos, sx * glyph_sin, -sy * glyph_sin, sy * glyph_cos)
+
+        def run_point(u, v):
+            return x + run_axes[0] * u + run_axes[1] * v, y + run_axes[2] * u + run_axes[3] * v
+
+        horizontal = self.alignment & 6
+        vertical = self.alignment & 24
+        u = -dx if horizontal == 2 else -(dx // 2) if horizontal == 6 else 0
+        v = -font.descent if vertical == 8 else 0 if vertical == 24 else font.ascent
+        start_u, start_v = u, v
+        if self.background_mode == 2:
+            _paint(canvas, self.background, run_point(u + min(0, dx), v - font.ascent),
+                   (abs(dx), font.ascent + font.descent), run_axes)
+        for glyph, (next_x, next_y) in zip(glyphs, advances):
+            px, py = run_point(u, v)
+            glyph_origin = (px + glyph_axes[0] * glyph.left - glyph_axes[1] * glyph.top,
+                            py + glyph_axes[2] * glyph.left - glyph_axes[3] * glyph.top)
+            _paint(canvas, self.foreground, glyph_origin, (glyph.width, glyph.height),
+                   glyph_axes, glyph.coverage, aliased=style.quality == 3)
+            u += next_x
+            v += next_y
+        thickness = max(1, (font.ascent + font.descent) // 16)
+        for enabled, offset in ((style.underline, max(1, font.descent // 2)),
+                                (style.strikeout, -(font.ascent // 3))):
+            if enabled:
+                _paint(canvas, self.foreground, run_point(start_u + min(0, dx), start_v + offset),
+                       (abs(dx), thickness), run_axes)
+        if self.alignment & 1:
+            canvas.position = (point[0] + round(dx * cosine + dy * sine),
+                               point[1] + round(-dx * sine + dy * cosine))
