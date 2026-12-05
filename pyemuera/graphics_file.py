@@ -141,7 +141,7 @@ def decode_pixels(raw):
 
 
 def decode_portable(raw):
-    """Decode an image without calling an OS library or external command."""
+    """Decode an image through the portable playback backend."""
     if raw.startswith(PNG_SIGNATURE):
         from .raster_stdlib import decode_png
         image = decode_png(raw)
@@ -175,6 +175,17 @@ def read_bitmap(path, *, extended=False):
     try:
         raw = path.read_bytes()
         if extended:
+            from .image_metafile import decode_metafile, metafile_format
+
+            vector_format = metafile_format(raw)
+            if vector_format:
+                import os
+                if os.name == 'nt':
+                    from .raster_windows import decode
+                    bitmap = decode(raw, canvas=True)
+                    bitmap.source_format = vector_format
+                    return bitmap
+                return _copy_png_for_native(decode_metafile(raw))
             if raw.startswith(b'\x00\x00\x01\x00'):
                 import os
                 if os.name == 'nt':
