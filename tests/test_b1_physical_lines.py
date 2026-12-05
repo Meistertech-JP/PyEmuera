@@ -96,6 +96,20 @@ class PhysicalSourceReaders(Harness):
                 self.assertEqual(caught.exception.location.line, line)
                 self.assertEqual(caught.exception.message, message)
 
+    def test_erb_preprocessor_recovers_from_bracket_warnings_in_normal_play(self):
+        vm = self.make('@SYSTEM_TITLE\n[ENDIF]\n[IF_NDEBUG]\nPRINTL PLAYED\nQUIT')
+        vm.run()
+        output = self.output.getvalue()
+        self.assertIn('警告Lv1:Main.ERB:2行目:対応する[IF]のない[ENDIF]です\n[ENDIF]\n', output)
+        self.assertIn('警告Lv1:Main.ERB:[ENDIF]がありません\n', output)
+        self.assertTrue(output.endswith('PLAYED\n'))
+
+    def test_inner_erb_preprocessor_state_can_enable_an_inactive_outer_branch(self):
+        vm = self.make('@SYSTEM_TITLE\n[IF NO_MACRO]\n[IF_NDEBUG]\nPRINTL INNER\n'
+                       '[ENDIF]\n[ELSE]\nPRINTL OUTER\n[ENDIF]\nQUIT')
+        vm.run()
+        self.assertTrue(self.output.getvalue().endswith('INNER\nOUTER\n'))
+
     def test_empty_erb_and_erh_have_no_synthetic_lines(self):
         vm = self.make('')
         self.assertEqual(vm.program.original_source['ERB/Main.ERB'], [])

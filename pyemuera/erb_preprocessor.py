@@ -1,4 +1,4 @@
-"""The Emuera ERB preprocessor's warning and recovery rules in analysis mode."""
+"""The Emuera ERB preprocessor's warning and recovery rules."""
 
 import re
 
@@ -23,7 +23,7 @@ _MISMATCH = {
 }
 
 
-class AnalysisPreprocessor:
+class ErbPreprocessor:
     def __init__(self, program, source_file):
         self.program = program
         self.source_file = source_file

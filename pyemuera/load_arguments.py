@@ -975,8 +975,9 @@ def display_diagnostics(vm):
 
     def emit(diagnostic):
         loc = diagnostic.location
+        line = f'{loc.line}行目:' if loc.line >= 0 else ''
         vm.console.write(
-            f'警告Lv{diagnostic.severity}:{Path(loc.path).name}:{loc.line}行目:'
+            f'警告Lv{diagnostic.severity}:{Path(loc.path).name}:{line}'
             + diagnostic.reference_message,
             newline=True,
         )

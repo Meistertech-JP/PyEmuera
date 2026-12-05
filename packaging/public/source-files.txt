@@ -267,7 +267,6 @@ packaging/public/source-files.txt
 pyemuera/__init__.py
 pyemuera/__main__.py
 pyemuera/analysis_mode.py
-pyemuera/analysis_preprocessor.py
 pyemuera/argument_counts.py
 pyemuera/array_commands.py
 pyemuera/array_diagnostics.py
@@ -311,6 +310,7 @@ pyemuera/dispatcher.py
 pyemuera/display_commands.py
 pyemuera/display_contracts.py
 pyemuera/display_elements.py
+pyemuera/erb_preprocessor.py
 pyemuera/errors.py
 pyemuera/expr.py
 pyemuera/expression_arguments.py

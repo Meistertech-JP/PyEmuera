@@ -564,15 +564,13 @@ class Program:
             physical_lines, metadata = saved
         self.original_source[source_file] = physical_lines
         self.files.append(metadata)
-        analysis_preprocessor = None
-        if self.analysis_driver and path.suffix.lower() == '.erb':
-            from .analysis_preprocessor import AnalysisPreprocessor
+        header = path.suffix.lower() == '.erh'
+        preprocessor = None
+        if not header:
+            from .erb_preprocessor import ErbPreprocessor
 
-            analysis_preprocessor = AnalysisPreprocessor(self, source_file)
-        full_indent = self.allow_full_space or path.suffix.lower() != '.erb'
-        indentation = ' \t\u3000' if full_indent else ' \t'
-        conditions = []
-        skipping = 0
+            preprocessor = ErbPreprocessor(self, source_file)
+        indentation = ' \t\u3000' if self.allow_full_space or header else ' \t'
         continued = []
         begin = None
         for no, raw in enumerate(physical_lines, 1):
@@ -614,54 +612,10 @@ class Program:
                 if raw_spec.get('preserve_raw_semicolons')
                 else strip_comment(raw_line)
             )
-            if analysis_preprocessor is not None:
-                if analysis_preprocessor.consume(
+            if preprocessor is not None:
+                if preprocessor.consume(
                     line.rstrip(' \t\u3000'), loc.line, physical_lines[loc.line - 1],
                 ):
-                    continue
-            else:
-                up = line.rstrip(' \t\u3000').upper()
-                if up == '[SKIPSTART]':
-                    skipping += 1
-                    continue
-                if up == '[SKIPEND]':
-                    if not skipping:
-                        raise EraError('Unmatched SKIPEND', loc, 'E_SYNTAX')
-                    skipping -= 1
-                    continue
-                if skipping:
-                    continue
-                cond = re.fullmatch(r'\[IF\s+([^\]]+)\]', up)
-                if up in ('[IF_DEBUG]', '[IF_NDEBUG]') or cond:
-                    active = (
-                        (cond[1].strip() in self.macros)
-                        if cond
-                        else self.debug if up == '[IF_DEBUG]' else not self.debug
-                    )
-                    conditions.append([active, active, False])
-                    continue
-                elseif = re.fullmatch(r'\[ELSEIF\s+([^\]]+)\]', up)
-                if up == '[ELSE]' or elseif:
-                    if not conditions:
-                        raise EraError(
-                            'Unmatched preprocessor ELSE/ELSEIF', loc, 'E_SYNTAX'
-                        )
-                    top = conditions[-1]
-                    if top[2]:
-                        raise EraError('Duplicate preprocessor ELSE', loc, 'E_SYNTAX')
-                    active = not top[1] and (
-                        True if not elseif else elseif[1].strip() in self.macros
-                    )
-                    top[0] = active
-                    top[1] |= active
-                    top[2] = not bool(elseif)
-                    continue
-                if up == '[ENDIF]':
-                    if not conditions:
-                        raise EraError('Unmatched preprocessor ENDIF', loc, 'E_SYNTAX')
-                    conditions.pop()
-                    continue
-                if not all(c[0] for c in conditions):
                     continue
             if not joined and raw_line.startswith('}'):
                 raise EraError("予期しない行連結終端記号'}'が見つかりました", loc, 'E_SYNTAX')
@@ -678,29 +632,22 @@ class Program:
             except EraError as e:
                 e.location = e.location or loc
                 raise
-            if line_op == '#DEFINE' and path.suffix.lower() != '.erh':
+            if line_op == '#DEFINE' and not header:
                 rest = line_arg.strip()
                 m = IDENT.match(rest)
                 if m and not rest[m.end() :].startswith('('):
                     self.macros[m.group().upper()] = rest[m.end() :].strip()
             if not line.rstrip(indentation):
                 continue
-            structural = line.rstrip(' \t\u3000')
-            if structural.startswith('['):
-                raise Unsupported(f'Preprocessor {structural}', loc)
+            if header and not line.startswith('#'):
+                raise EraError('ヘッダーの中に#で始まらない行があります', loc, 'E_SYNTAX')
             yield SourceLine(line, loc)
         if begin is not None:
             raise EraError(
                 "行連結始端記号'{'が使われましたが終端記号'}'が見つかりません", begin, 'E_SYNTAX',
             )
-        if analysis_preprocessor is not None:
-            analysis_preprocessor.finish()
-        if conditions or skipping:
-            raise EraError(
-                'Unclosed preprocessor block',
-                Location(source_file, len(physical_lines)),
-                'E_SYNTAX',
-            )
+        if preprocessor is not None:
+            preprocessor.finish()
 
     def expand(self, text: str) -> str:
         """Object-like macros outside quoted strings; FORMs expand their expressions at runtime."""

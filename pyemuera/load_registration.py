@@ -93,7 +93,8 @@ def check_lines(program):
 
 
 def require_executable(vm):
-    if not vm.program.lexical_diagnostics:
+    first_error = next((d for d in vm.program.lexical_diagnostics if d.severity >= 2), None)
+    if first_error is None:
         return
     allowed = (
         vm.program.config.get('解釈不可能な行があっても実行する', 'NO').upper() == 'YES'
@@ -102,4 +103,4 @@ def require_executable(vm):
         return
     message = 'ERBコードに解釈不可能な行があるためEmueraを終了します'
     vm.console.write(message, True)
-    raise EraError(message, vm.program.lexical_diagnostics[0].location, 'E_LOAD')
+    raise EraError(message, first_error.location, 'E_LOAD')
