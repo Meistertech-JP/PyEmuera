@@ -70,6 +70,16 @@ class SpriteAnimationTargetError(EraError):
     """Native SPRITEANIMEADDFRAME fails before reading the bitmap ID."""
 
 
+class VarSizeMacroReadError(EraError):
+    """Native VARSIZE's identifier reader dereferences a missing macro IDWord."""
+
+    def __init__(self, name):
+        super().__init__(
+            f'VARSIZE cannot read macro {name} as an identifier', code='E_MACRO',
+            diagnostic_message='System.NullReferenceException:オブジェクト参照がオブジェクト インスタンスに設定されていません。',
+        )
+
+
 class Unsupported(EraError):
     def __init__(self, message: str, location: Location | None = None):
         super().__init__(message, location, "E_UNSUPPORTED")

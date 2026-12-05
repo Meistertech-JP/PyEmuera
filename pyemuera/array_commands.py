@@ -4,9 +4,26 @@ Source-reviewed fixes: CVARSET name indices, full VARSIZE dimension output,
 SPLIT destination-token semantics/truncation, and reversed VARSET ranges.
 """
 
-from .errors import EraError, Unsupported
-from .expr import integer, parse
+from .errors import EraError, Unsupported, VarSizeMacroReadError
+from .expr import IDENT, integer, parse
 from .text import split_args
+
+
+def check_varsize_macro(program, arg):
+    """Apply the Native identifier reader used by the VARSIZE command."""
+    if not program.macros or (token := IDENT.match(arg.lstrip())) is None:
+        return
+    name = token[0].upper()
+    replacement = program.macros.get(name)
+    if replacement is None:
+        return
+    # ReadSingleIdentifierWord in v24 has the IDWord test reversed.
+    if IDENT.fullmatch(replacement):
+        raise EraError(
+            f'マクロ{name}はこの文脈では使用できません(1単語に置き換えるマクロのみが使用できます)',
+            code='E_MACRO',
+        )
+    raise VarSizeMacroReadError(name)
 
 
 def _bulk_modules():
@@ -222,6 +239,8 @@ def execute(vm, spec, arg, *, direct=False):
         b.set(av)
         return True
     if op == 'VARSIZE':
+        if not direct:
+            check_varsize_macro(vm.program, arg)
         p = split_args(arg)
         expect(p, 1, 1, op)
         name = p[0].strip()

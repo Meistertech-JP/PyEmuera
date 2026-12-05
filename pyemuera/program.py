@@ -149,7 +149,8 @@ def parse_signature(text: str):
         text = text[1:].lstrip(' \t\u3000')
     m = re.match(r'([^\s,(\[]+)\s*(.*)$', text)
     if not m:
-        raise EraError('Invalid function header', code='E_SYNTAX')
+        raise EraError('Invalid function header', code='E_SYNTAX',
+                       diagnostic_message='関数名が不正であるか存在しません')
     name, tail = m.group(1).upper(), m.group(2).strip()
     if not IDENT.fullmatch(name) or '@' in name:
         raise EraError('Invalid function header', code='E_SYNTAX',
@@ -350,6 +351,10 @@ class Program:
                 )
         from .load_registration import full_width_prefix_error, register
 
+        warn_duplicate_functions = self.analysis_driver or (
+            self.config.get('同名の非イベント関数が複数定義されたとき警告する', 'NO').upper() == 'YES'
+        )
+
         uid = 0
         for path in erb:
             batch = []
@@ -398,16 +403,19 @@ class Program:
 
                         function_definition_warning(self, name, raw.location)
                         if (
-                            self.analysis_driver
+                            warn_duplicate_functions
                             and name in self.functions
                             and name not in EVENT_LABELS_V24
                         ):
                             senior = self.functions[name][0]
+                            senior_file = senior.location.path
+                            if not self.analysis_driver:
+                                senior_file = Path(senior_file).name
                             message = (
                                 '関数@'
                                 + name
                                 + 'は既に定義('
-                                + senior.location.path
+                                + senior_file
                                 + 'の'
                                 + str(senior.location.line)
                                 + '行目)されています'
@@ -640,7 +648,7 @@ class Program:
             if not line.rstrip(indentation):
                 continue
             if header and not line.startswith('#'):
-                raise EraError('ヘッダーの中に#で始まらない行があります', loc, 'E_SYNTAX')
+                raise HeaderDeclarationError('ヘッダーの中に#で始まらない行があります', loc, 'E_SYNTAX')
             yield SourceLine(line, loc)
         if begin is not None:
             raise EraError(
@@ -1028,10 +1036,12 @@ class Compiler:
             try:
                 header_delimiters(tail)
                 tokenize(tail)
-            except EraError:
-                # Keep the existing handling of malformed suffixes until the
-                # full dollar-label lexical error path is supported.
-                pass
+            except EraError as error:
+                # A malformed label has no destination. Keep the invalid line
+                # so execution can still diagnose it if compatibility permits loading.
+                line.registration_error = error
+                self.emit('_INVALID', line.text, line.location)
+                return
             else:
                 warn(1, 'goto_label_arguments', '$で始まるラベルに引数が設定されています')
                 label = match[0]

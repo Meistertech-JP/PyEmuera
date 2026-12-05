@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 import re
-from .errors import EraError, LoadDiagnostic
+from .errors import EraError, LoadDiagnostic, VarSizeMacroReadError
 from .array_diagnostics import check_multidimensional_indices
 from .expr import (
     parse, BP, IDENT, parse_case_condition, check_increment_target, binary_result_type,
@@ -28,39 +28,13 @@ TYPE_CONTRACTS = json.loads(
 )['functions']
 
 
-class _VarSizeMacroAnalysisFault(Exception):
-    """The reference's non-identifier VARSIZE macro aborts this function check."""
-
-    reference_message = (
-        'System.NullReferenceException:'
-        'オブジェクト参照がオブジェクト インスタンスに設定されていません。'
-    )
-    reference_stack = (
-        'MinorShift.Emuera.Sub.LexicalAnalyzer.ReadSingleIdentifierWord(StringStream st)',
-        'MinorShift.Emuera.GameProc.Function.ArgumentParser.SP_VAR_ArgumentBuilder.CreateArgument(InstructionLine line, ExpressionMediator exm)',
-        'MinorShift.Emuera.GameProc.Function.ArgumentParser.SetArgumentTo(InstructionLine line)',
-        'MinorShift.Emuera.GameProc.ErbLoader.setArgument(FunctionLabelLine label)',
-        'MinorShift.Emuera.GameProc.ErbLoader.checkFunctionWithCatch(FunctionLabelLine label)',
-    )
-
-
-def _check_varsize_macro(program, arg):
-    # v24's ReadSingleIdentifierWord has an inverted IDWord test. The
-    # instruction argument builder uses that reader; the VARSIZE() expression
-    # does not. Preserve the observed error stage without throwing a host fault.
-    token = IDENT.match(arg.lstrip())
-    if token is None:
-        return
-    name = token[0].upper()
-    replacement = program.macros.get(name)
-    if replacement is None:
-        return
-    if IDENT.fullmatch(replacement):
-        raise EraError(
-            f'マクロ{name}はこの文脈では使用できません(1単語に置き換えるマクロのみが使用できます)',
-            code='E_MACRO',
-        )
-    raise _VarSizeMacroAnalysisFault
+_VARSIZE_MACRO_ANALYSIS_STACK = (
+    'MinorShift.Emuera.Sub.LexicalAnalyzer.ReadSingleIdentifierWord(StringStream st)',
+    'MinorShift.Emuera.GameProc.Function.ArgumentParser.SP_VAR_ArgumentBuilder.CreateArgument(InstructionLine line, ExpressionMediator exm)',
+    'MinorShift.Emuera.GameProc.Function.ArgumentParser.SetArgumentTo(InstructionLine line)',
+    'MinorShift.Emuera.GameProc.ErbLoader.setArgument(FunctionLabelLine label)',
+    'MinorShift.Emuera.GameProc.ErbLoader.checkFunctionWithCatch(FunctionLabelLine label)',
+)
 
 
 class StaticContext:
@@ -812,21 +786,23 @@ def compile_arguments(vm):
                 from .command_arguments import check
 
                 if program.analysis_driver and op == 'VARSIZE':
-                    _check_varsize_macro(program, arg)
+                    from .array_commands import check_varsize_macro
+
+                    check_varsize_macro(program, arg)
                 checked = check(context, op, arg, contract)
                 row['status'] = checked or (
                     dispatch(context, op, arg, contract)
                     if contract.get('load_argument_contract')
                     else context.statement(op, arg)
                 )
-            except _VarSizeMacroAnalysisFault as fault:
+            except VarSizeMacroReadError as fault:
                 origin = fn.location
                 source = program.original_source[origin.path][origin.line - 1]
-                message = f'@{fn.name} の解析中にエラー:{fault.reference_message}'
+                message = f'@{fn.name} の解析中にエラー:{fault.diagnostic_message}'
                 diagnostic = LoadDiagnostic(
                     2, 'E_MACRO', origin, source, message,
                     len(program.argument_diagnostics), phase='function-analysis',
-                    reference_stack=fault.reference_stack,
+                    reference_stack=_VARSIZE_MACRO_ANALYSIS_STACK,
                 )
                 program.argument_diagnostics.append(diagnostic)
                 program.load_diagnostic_events.append(diagnostic)

@@ -104,6 +104,32 @@ class PhysicalSourceReaders(Harness):
         self.assertIn('警告Lv1:Main.ERB:[ENDIF]がありません\n', output)
         self.assertTrue(output.endswith('PLAYED\n'))
 
+    def test_duplicate_function_warning_uses_native_configuration_and_source_name(self):
+        source = ('@SYSTEM_TITLE\nCALL F\nQUIT\n@F\nPRINTL FIRST\nRETURN\n'
+                  '@F\nPRINTL SECOND\nRETURN\n')
+        for setting in ('YES', 'NO'):
+            with self.subTest(setting=setting):
+                vm = self.make(source, csv={'_fixed.config':
+                    '同名の非イベント関数が複数定義されたとき警告する:' + setting})
+                vm.run()
+                actual = self.output.getvalue()
+                warning = '警告Lv1:Main.ERB:7行目:関数@Fは既に定義(Main.ERBの4行目)されています'
+                self.assertEqual(warning in actual, setting == 'YES')
+                self.assertTrue(actual.endswith('FIRST\n'))
+
+    def test_bad_label_stops_before_game_input(self):
+        cases = [('@', '関数名が不正であるか存在しません'),
+                 ('$BROKEN (', "字句解析中に対応する')'のない'('を発見しました")]
+        for label, message in cases:
+            with self.subTest(label=label):
+                vm = self.make('@SYSTEM_TITLE\nPRINTL UNREACHABLE\nQUIT\n' + label)
+                with self.assertRaises(EraError) as caught:
+                    vm.run()
+                self.assertEqual(caught.exception.code, 'E_LOAD')
+                self.assertEqual(caught.exception.location.line, 4)
+                self.assertIn(message, self.output.getvalue())
+                self.assertNotIn('UNREACHABLE', self.output.getvalue())
+
     def test_inner_erb_preprocessor_state_can_enable_an_inactive_outer_branch(self):
         vm = self.make('@SYSTEM_TITLE\n[IF NO_MACRO]\n[IF_NDEBUG]\nPRINTL INNER\n'
                        '[ENDIF]\n[ELSE]\nPRINTL OUTER\n[ENDIF]\nQUIT')

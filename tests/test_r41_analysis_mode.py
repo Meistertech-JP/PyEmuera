@@ -128,6 +128,26 @@ class LoaderBoundaries(unittest.TestCase):
                     self.assertFalse(later)
                 self.assertEqual(result.vm.steps, 0)
 
+    def test_varsize_macro_failures_stop_normal_execution_at_the_command(self):
+        self.source('@SYSTEM_TITLE\nVARSIZE ALIAS\nPRINTL UNREACHABLE\nQUIT\n')
+        self.config('FunctionNotCalledWarning:IGNORE\nロード時に引数を解析する:NO\n')
+        for replacement, diagnostic in (
+            ('TARGET_ARRAY', 'マクロALIASはこの文脈では使用できません(1単語に置き換えるマクロのみが使用できます)'),
+            ('A+B', 'System.NullReferenceException:'),
+            ('17', 'System.NullReferenceException:'),
+        ):
+            with self.subTest(replacement=replacement):
+                self.source(f'#DEFINE ALIAS {replacement}\n#DIM TARGET_ARRAY, 2\n', 'Header.ERH')
+                stdout, stderr = io.StringIO(), io.StringIO()
+                with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+                    self.assertEqual(main([str(self.root)]), 1)
+                self.assertNotIn('UNREACHABLE', stdout.getvalue())
+                self.assertIn(diagnostic, stderr.getvalue())
+                if replacement == 'TARGET_ARRAY':
+                    self.assertIn('Main.ERB:2: E_MACRO:', stderr.getvalue())
+                else:
+                    self.assertIn('Main.ERBの2行目で予期しないエラーが発生しました', stderr.getvalue())
+
     def test_no_functions_forced_flush_is_ascii_space(self):
         path = self.source('; no function\n')
         result = self.analyze()
