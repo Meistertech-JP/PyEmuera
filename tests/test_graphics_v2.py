@@ -49,21 +49,28 @@ class GraphicsV2(Harness):
         from unittest.mock import patch
         from pyemuera import graphics_draw
 
-        script = (Path(__file__).parent / 'fixtures/draw-bicubic-geometry.ERB').read_text('ascii')
-        # Original capture: 199 GGETCOLOR values and four return values from
-        # Emuera 1.824+v24. Keep the coordinates with the values in the digest.
-        expected = '01e8809cf0b0f95492238bf4f32ff6db1226194f9c4e2c5b8ba21d93da256b3a'
-        for operation in (graphics_draw.draw, graphics_draw.draw_portable):
-            with self.subTest(backend=operation.__name__):
-                vm = self.make(script)
-                vm.graphics_enabled = True
-                with patch('pyemuera.graphics_draw.draw', operation):
-                    vm.run('SYSTEM_TITLE')
-                lines = self.output.getvalue().splitlines()
-                self.assertIn('GEOMETRY_DONE', lines)
-                observed = [line for line in lines if line.startswith(('PX', 'DRAW'))]
-                self.assertEqual(len(observed), 203)
-                self.assertEqual(sha256(('\n'.join(observed) + '\n').encode()).hexdigest(), expected)
+        fixtures = Path(__file__).parent / 'fixtures'
+        # Native captures from Emuera 1.824+v24. Hash the coordinates and
+        # GGETCOLOR values together with the GDRAWG returns.
+        expected = (
+            ('draw-bicubic-geometry.ERB', 203,
+             '01e8809cf0b0f95492238bf4f32ff6db1226194f9c4e2c5b8ba21d93da256b3a'),
+            ('draw-bicubic-geometry-edges.ERB', 16,
+             '20f63a96dfb0d140eff5a31525e9e4ff146105c4d6662a4b5af3c0a7f8da0636'),
+        )
+        for filename, count, digest in expected:
+            script = (fixtures / filename).read_text('ascii')
+            for operation in (graphics_draw.draw, graphics_draw.draw_portable):
+                with self.subTest(backend=operation.__name__, fixture=filename):
+                    vm = self.make(script)
+                    vm.graphics_enabled = True
+                    with patch('pyemuera.graphics_draw.draw', operation):
+                        vm.run('SYSTEM_TITLE')
+                    lines = self.output.getvalue().splitlines()
+                    self.assertIn('GEOMETRY_DONE', lines)
+                    observed = [line for line in lines if line.startswith(('PX', 'DRAW'))]
+                    self.assertEqual(len(observed), count)
+                    self.assertEqual(sha256(('\n'.join(observed) + '\n').encode()).hexdigest(), digest)
 
     def test_native_bicubic_half_gdraw_pixels(self):
         from pyemuera.graphics_draw import draw, draw_portable

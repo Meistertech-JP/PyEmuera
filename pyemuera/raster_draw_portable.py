@@ -134,13 +134,18 @@ def _average_rows(rows, taps, width, reciprocal):
 
 def _pixel_rows(source, width, height, geometry, transform):
     """Provide premultiplied rows, optionally downsampling the source first."""
+    if (width, height) == (geometry.width, geometry.height):
+        @lru_cache(maxsize=8)
+        def visible_row(y, columns):
+            offset = y * width
+            return tuple(_premultiplied(source[offset + x], transform) for x in columns)
+
+        return visible_row
+
     @lru_cache(maxsize=8)
     def row(y):
         start = y * width
         return tuple(_premultiplied(pixel, transform) for pixel in source[start:start + width])
-
-    if (width, height) == (geometry.width, geometry.height):
-        return row
 
     x_step, x_reciprocal = (width << 16) // geometry.width, (geometry.width << 16) // width
     x_taps = tuple(_area_taps(x * x_step, x_step, width) for x in range(geometry.width))
@@ -153,50 +158,51 @@ def _pixel_rows(source, width, height, geometry, transform):
         return tuple(_average(((values[x], w) for x, w in taps), x_reciprocal) for taps in x_taps)
 
     if height == geometry.height:
-        return horizontal
+        reduced_row = horizontal
+    else:
+        y_step, y_reciprocal = (height << 16) // geometry.height, (geometry.height << 16) // height
+        # Compute the first locked row from its absolute position. Later rows
+        # advance by the truncated 16.16 step.
+        source_y, remainder = divmod(geometry.first_row * height, geometry.height)
+        start = (source_y << 16) + fixed_position(remainder / geometry.height)
 
-    y_step, y_reciprocal = (height << 16) // geometry.height, (geometry.height << 16) // height
-    # The fractional weight of the first locked row is computed from its
-    # absolute position. Later rows advance by the truncated 16.16 step.
-    source_y, remainder = divmod(geometry.first_row * height, geometry.height)
-    start = (source_y << 16) + fixed_position(remainder / geometry.height)
+        @lru_cache(maxsize=8)
+        def reduced_row(y):
+            taps = _area_taps(start + (y - geometry.first_row) * y_step, y_step, height)
+            return _average_rows(horizontal, taps, geometry.width, y_reciprocal)
 
-    @lru_cache(maxsize=8)
-    def filtered(y):
-        taps = _area_taps(start + (y - geometry.first_row) * y_step, y_step, height)
-        return _average_rows(horizontal, taps, geometry.width, y_reciprocal)
+    def selected(y, columns):
+        line = reduced_row(y)
+        return tuple(line[x] for x in columns)
 
-    return filtered
+    return selected
 
 
 def _render_rows(pixel_row, geometry, window):
     left, top, right, bottom = window
-    empty = (0,) * geometry.width
-
     @lru_cache(maxsize=8)
     def horizontal_taps(seed, step):
         taps = tuple(_taps((seed + col * step) >> 10, 0, geometry.width)
                      for col in range(right - left))
-        used = {i for indices, weights in taps for i, w in zip(indices, weights) if i >= 0 and w}
-        return taps, tuple(sorted(used))
+        columns = tuple(sorted({i for indices, weights in taps for i, w in zip(indices, weights) if i >= 0 and w}))
+        lookup = {x: i for i, x in enumerate(columns)}
+        compact = tuple((tuple(lookup.get(x, -1) for x in indices), weights) for indices, weights in taps)
+        return compact, columns, (0,) * len(columns)
 
-    def vertical(position, used):
+    def vertical(position, columns, empty):
         rows, weights = _taps(position, geometry.first_row, geometry.last_row)
         if weights == _WEIGHTS[0]:
-            return (empty if rows[1] < 0 else pixel_row(rows[1])) + (0,)
-        a, b, c, d = (pixel_row(row) if row >= 0 else empty for row in rows)
-        result = [0] * (geometry.width + 1)
-        for i in used:
-            result[i] = _filter(a[i], b[i], c[i], d[i], weights)
-        return result
+            return (empty if rows[1] < 0 else pixel_row(rows[1], columns)) + (0,)
+        lines = (pixel_row(row, columns) if row >= 0 else empty for row in rows)
+        return tuple(_filter(a, b, c, d, weights) for a, b, c, d in zip(*lines)) + (0,)
 
-    def varying_row(taps, sy, dy):
+    def varying_row(taps, sy, dy, columns, empty):
         last_phase = None
         for col, (indices, weights) in enumerate(taps):
             phase = (sy + col * dy) >> 10
             if phase != last_phase:
                 rows, wy = _taps(phase, geometry.first_row, geometry.last_row)
-                lines = tuple(pixel_row(row) if row >= 0 else empty for row in rows)
+                lines = tuple(pixel_row(row, columns) if row >= 0 else empty for row in rows)
                 values = {-1: 0}
                 last_phase = phase
             if weights == _WEIGHTS[0]:
@@ -210,11 +216,11 @@ def _render_rows(pixel_row, geometry, window):
 
     for y in range(top, bottom):
         x, sy, dx, dy = geometry.span(y, left, right)
-        taps, used = horizontal_taps(x, dx)
+        taps, columns, empty = horizontal_taps(x, dx)
         if dy:
-            yield varying_row(taps, sy, dy)
+            yield varying_row(taps, sy, dy, columns, empty)
         else:
-            values = vertical(sy >> 10, used)
+            values = vertical(sy >> 10, columns, empty)
             yield (_filter(values[a], values[b], values[c], values[d], w)
                    if w != _WEIGHTS[0] else values[b] for (a, b, c, d), w in taps)
 
@@ -244,31 +250,36 @@ def _copy_opaque(dest, source, backdrop, rgba, window, source_start):
 
 def draw(dest, source, target, crop, matrix=None):
     """Draw into a separate surface so overlapping self-blits read old pixels."""
-    x, y, sw, sh = crop
+    _, _, sw, sh = crop
     dx, dy, dw, dh = target
     if not dw or not dh:
         return
     if (max(abs(sw), abs(sh), abs(dw), abs(dh)) > MAX_SIDE or
             max(abs(sw*sh), abs(dw*dh), source.width*source.height, dest.width*dest.height) > MAX_PIXELS):
         raise EraError("Raster transformation exceeds the canvas limit", code="E_LIMIT")
-    left, top = max(0, min(dx, dx+dw)), max(0, min(dy, dy+dh))
-    right, bottom = min(dest.width, max(dx, dx+dw)), min(dest.height, max(dy, dy+dh))
-    visible = sw and sh and left < right and top < bottom
-    pixels = source.bytes_rgba() if visible else None
-    backdrop = pixels if visible and source is dest else dest.bytes_rgba()
-    # At a phase-zero tap the source is copied exactly when its alpha is
-    # opaque. Use the original byte snapshot also for overlapping self-blits.
-    if visible and matrix is None and sw == dw > 0 and sh == dh > 0:
-        if _copy_opaque(dest, source, backdrop, pixels, (left, top, right, bottom),
-                        (x + left - dx, y + top - dy)):
-            return
-    if not visible:
-        dest.replace_rgba(backdrop)
-        return
-    geometry = sampling_geometry(target, crop, (dest.width, dest.height), (source.width, source.height))
+    geometry = sampling_geometry(
+        target, crop, (dest.width, dest.height), (source.width, source.height)) if sw and sh else None
     if geometry is None:
-        dest.replace_rgba(backdrop)
+        dest.replace_rgba(dest.bytes_rgba())
         return
+    coverage = geometry.coverage
+    if coverage is None:
+        coverage = min(dx, dx + dw), min(dy, dy + dh), max(dx, dx + dw), max(dy, dy + dh)
+    x0, y0, x1, y1 = coverage
+    left, top = max(0, x0), max(0, y0)
+    right, bottom = min(dest.width, x1), min(dest.height, y1)
+    if left >= right or top >= bottom:
+        dest.replace_rgba(dest.bytes_rgba())
+        return
+    pixels = source.bytes_rgba()
+    backdrop = pixels if source is dest else dest.bytes_rgba()
+    # Only bypass filtering when the computed map is a pure pixel translation.
+    # Even equal rectangles can scale after clipping a high source origin.
+    if matrix is None and geometry.translation is not None:
+        shift_x, shift_y = geometry.translation
+        window = left, top, right, bottom
+        if _copy_opaque(dest, source, backdrop, pixels, window, (left + shift_x, top + shift_y)):
+            return
     output = _read_pixels(backdrop)
     transform = tuple(tuple(col[:4]) + (255*col[4],) for col in zip(*matrix))[:4] if matrix is not None else ()
     rows = _pixel_rows(_read_pixels(pixels), source.width, source.height, geometry, transform)

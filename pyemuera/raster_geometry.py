@@ -124,9 +124,7 @@ def _initial_geometry(target, crop):
     ty = _sub(to_y, _mul(sy, bottom))
     source = _sub(min(x, right), .5), _sub(min(y, bottom), .5), abs(sw), abs(sh)
     mapping = sx, 0, 0, sy, _add(tx, _mul(sx, .5)), _add(ty, _mul(sy, .5))
-    # At this stage the rectangle-to-rectangle map retains both scale factors.
-    points = tuple(_point(mapping, u, v, 1) for u, v in _corners(source))
-    return source, points
+    return source, _points(mapping, _corners(source))
 
 
 def _clip_source_rows(source, points, forward, frame):
@@ -215,8 +213,13 @@ class SamplingGeometry:
     height: int
     first_row: int
     last_row: int
+    translation: tuple[int, int] | None
+    coverage: tuple[int, int, int, int] | None
 
     def span(self, y, left, right):
+        if self.translation is not None:
+            x_offset, y_offset = self.translation
+            return ((left + x_offset) * _ONE, (y + y_offset) * _ONE, _ONE, 0)
         u0, v0 = _point(self.inverse, left, y, self.mode)
         u1, v1 = _point(self.inverse, right, y, self.mode)
         count = right - left
@@ -237,8 +240,20 @@ def sampling_geometry(target, crop, frame, extent):
         first = max(0, floor(y) - 2)
         last = min(bitmap_height, ceil(_add(y, height)) + 2)
         local = _sub(x, .5), _sub(_sub(y, first), .5), width, height
-        inverse = _inverse(_translate_device(_affine(local, points), -.5))
+        forward = _translate_device(_affine(local, points), -.5)
+        inverse = _inverse(forward)
     except (OverflowError, ZeroDivisionError):
         # Coordinates can collapse when an ERB integer is converted to binary32.
         return None
-    return SamplingGeometry(inverse, _axis_mode(inverse), bitmap_width, bitmap_height, first, last)
+    translation = coverage = None
+    if _axis_mode(forward) == 0:
+        tx, ty = forward[-2:]
+        rounded_x, rounded_y = floor(_add(tx, .5)), floor(_add(ty, .5))
+        if abs(_sub(tx, rounded_x)) <= 1 / 64 and abs(_sub(ty, rounded_y)) <= 1 / 64:
+            translation = -rounded_x, first - rounded_y
+        start, end_x, end_y = _points(forward, _corners(local))
+        # The rasterized extent can differ from the requested rectangle when
+        # a nearly unit scale was classified as translation.
+        coverage = ceil(start[0]), ceil(start[1]), ceil(end_x[0]), ceil(end_y[1])
+    return SamplingGeometry(inverse, _axis_mode(inverse), bitmap_width, bitmap_height, first, last,
+                            translation, coverage)
