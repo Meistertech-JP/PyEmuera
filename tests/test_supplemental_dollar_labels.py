@@ -80,4 +80,7 @@ class DollarLabels(Harness):
                              for d in vm.program.definition_diagnostics))
         with self.assertRaises(EraError) as caught:
             vm.run()
-        self.assertEqual(caught.exception.code, 'E_FUNCTION')
+        # Native refuses the script during loading with CompatiErrorLine:NO.
+        self.assertEqual(caught.exception.code, 'E_LOAD')
+        self.assertEqual(caught.exception.location.line, 3)
+        self.assertEqual(vm.steps, 0)
