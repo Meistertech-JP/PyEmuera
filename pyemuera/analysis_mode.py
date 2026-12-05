@@ -155,9 +155,10 @@ def _warning(diagnostic, root):
 def _warning_lines(diagnostic, root):
     yield _warning(diagnostic, root)
     for index, frame in enumerate(diagnostic.reference_stack):
-        if index:
-            yield ''
-        yield '   場所 ' + frame
+        # ParserMediator splits the reference stack on LF and writes the
+        # remaining CR as part of every frame except the last.
+        suffix = '\r' if index + 1 < len(diagnostic.reference_stack) else ''
+        yield '   場所 ' + frame + suffix
 
 
 def _loading_lines(program, paths):

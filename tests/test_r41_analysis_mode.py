@@ -123,6 +123,8 @@ class LoaderBoundaries(unittest.TestCase):
                     self.assertEqual(diagnostic['line'], 1)
                     self.assertIn('System.NullReferenceException', diagnostic['reference_message'])
                     self.assertEqual(len(diagnostic['reference_stack']), 5)
+                    log = result.log_path.read_bytes().decode('utf-16')
+                    self.assertEqual(log.count('\r\r\n   場所 '), 4)
                     self.assertFalse(later)
                 self.assertEqual(result.vm.steps, 0)
 
