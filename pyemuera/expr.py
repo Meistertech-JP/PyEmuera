@@ -89,7 +89,9 @@ BP = {
 _ID_ATOM = r"[^ \t\r\n\u3000+\-*/%=!<>|&^~?#(){}\[\],:$\\'\"@.;]+"
 IDENT = re.compile(r'(?![0-9])' + _ID_ATOM + r'(?:@' + _ID_ATOM + r')?')
 NUMBER = re.compile(
-    r'0[xX][0-9a-fA-F]*(?:[pP][+-]?[0-9a-fA-F]*)?|0[bB][0-9]*(?:[pPeE][+-]?[0-9]*)?|[0-9]+(?:[pPeE][+-]?[0-9]*)?'
+    r'0[xX][+-]?[0-9a-fA-F]*(?:[pP][+-]?[0-9a-fA-F]*)?'
+    r'|0[bB][+-]?[0-9]*(?:[pPeE][+-]?[0-9]*)?'
+    r'|[0-9]+(?:[pPeE][+-]?[0-9]*)?'
 )
 
 
@@ -112,7 +114,11 @@ def _number_token(text):
     def read(value):
         if base == 2 and any(c not in '01+-' for c in value):
             fail('二進法表記の中で使用できない文字が使われています')
-        if not value or value in ('+', '-'):
+        if base != 10 and value.startswith('-'):
+            fail('ベースが 10 でない場合、文字列にマイナス記号を含めることはできません。')
+        if not value:
+            fail('数値として認識できる文字が必要です')
+        if value in ('+', '-'):
             fail('"' + value + '"は整数値に変換できません')
         significant = value.lstrip('+-').lstrip('0')
         limit = 19 if base == 10 else 16 if base == 16 else 64

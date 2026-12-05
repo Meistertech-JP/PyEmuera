@@ -45,6 +45,16 @@ EXPR_CASES=[
 ('empty_arguments','RAND(1)',0),('clamp','LIMIT(100,2,5)',5),('range','INRANGE(2,2,4)',1),
 ('replace','REPLACE("abcabc","b","B")','aBcaBc'),('toint','TOINT("0xff")',255)]
 class Expressions(Harness):
+    def test_numeric_sign_after_radix_prefix(self):
+        vm = self.make()
+        self.assertEqual(vm.eval('0x+1 + 0b+1'), 2)
+        self.assertEqual(vm.eval('-0x1 + -0b1'), -2)
+        for expression in ('0x-1', '0b-1'):
+            with self.subTest(expression=expression), self.assertRaises(EraError) as caught:
+                vm.eval(expression)
+            self.assertEqual(caught.exception.diagnostic_message,
+                             'ベースが 10 でない場合、文字列にマイナス記号を含めることはできません。')
+
     def test_type_error(self):self.make();self.error('1+"x"','E_TYPE')
     def test_div_zero(self):self.make();self.error('1/0','E_ARITH')
     def test_bad_syntax(self):self.make();self.error('1 +','E_SYNTAX')

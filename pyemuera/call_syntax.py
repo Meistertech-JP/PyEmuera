@@ -161,7 +161,7 @@ def constant_form_name(
     stay dynamic; user method overrides are not treated as pure builtins.
     """
     from .constant_ast import Reducer, FORM_METHODS
-    from .formatting import form_components, render, target_name_expands
+    from .formatting import form_components, render, triple_symbols_expand
     from .expr import parse
     from types import SimpleNamespace
 
@@ -172,9 +172,9 @@ def constant_form_name(
         constant_resolver=constant_resolver,
     )
     for expression, expected, role in form_components(
-        target, include_target_name=target_name_expands(config), debug=debug
+        target, include_triple_symbols=triple_symbols_expand(config), debug=debug
     ):
-        if role == 'target-name':
+        if role == 'role-name':
             return None
         node = reducer.reduce(parse(expression))
         if node[0] != 'lit':

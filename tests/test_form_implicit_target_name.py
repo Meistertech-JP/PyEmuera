@@ -79,10 +79,28 @@ class ImplicitTargetName(Harness):
         self.assertIn('child reached\n', self.output.getvalue())
 
     def test_static_name_detection_honors_config_and_lexical_boundaries(self):
-        self.assertIsNone(constant_form_name('***'))
-        self.assertEqual(constant_form_name('***', config={'SystemIgnoreTripleSymbol': 'YES'}), '***')
+        for symbol in ('***', '+++', '===', '///', '$$$'):
+            with self.subTest(symbol=symbol):
+                self.assertIsNone(constant_form_name(symbol))
+                self.assertEqual(constant_form_name(
+                    symbol, config={'SystemIgnoreTripleSymbol': 'YES'}
+                ), symbol)
         self.assertEqual(constant_form_name(r'\***'), '***')
         self.assertEqual(constant_form_name('%"***"%'), '***')
+
+    def test_role_symbols_resolve_live_names_and_boundaries(self):
+        self.script(
+            'ADDVOIDCHARA\nADDVOIDCHARA\nNAME:0 = N0\nNAME:1 = N1\n'
+            'CALLNAME:0 = C0\nCALLNAME:1 = C1\n'
+            'TARGET=0\nMASTER=1\nPLAYER=0\nASSI=1\nCALL SHOW\n'
+            'TARGET=1\nMASTER=0\nPLAYER=1\nASSI=0\nCALL SHOW\n'
+            'PRINTFORML [++++|====|////|$$$$|\\+++|\\===|\\///|\\$$$]\nRETURN\n'
+            '@SHOW\nPRINTFORML [***|+++|===|///|$$$]\nRETURN'
+        )
+        self.assertEqual(
+            self.output.getvalue(),
+            '[N0|C1|C0|N1|C0]\n[N1|C0|C1|N0|C1]\n[C0+|C1=|N0/|C1$|+++|===|///|$$$]\n',
+        )
 
     def test_expansion_reads_target_after_previous_operand_effect(self):
         self.script(

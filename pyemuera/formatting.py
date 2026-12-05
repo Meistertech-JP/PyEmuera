@@ -20,10 +20,20 @@ _end = placeholder_end
 
 _FORM_PARTS_MAX_TEXT = 4096
 _FORM_PARTS_CACHE_SIZE = 1024
-_TARGET_NAME = ('var', 'NAME', (('var', 'TARGET', ()),))
+_TRIPLE_SYMBOLS = {
+    symbol: (f'{variable}:{role}', ('var', variable, (('var', role, ()),)))
+    for symbol, (variable, role) in {
+        '***': ('NAME', 'TARGET'),
+        '+++': ('CALLNAME', 'MASTER'),
+        '===': ('CALLNAME', 'PLAYER'),
+        '///': ('NAME', 'ASSI'),
+        '$$$': ('CALLNAME', 'TARGET'),
+    }.items()
+}
+_TRIPLE_PREFIXES = frozenset(symbol[0] for symbol in _TRIPLE_SYMBOLS)
 
 
-def target_name_expands(config):
+def triple_symbols_expand(config):
     return config is None or config.get('SystemIgnoreTripleSymbol', 'NO') != 'YES'
 
 
@@ -54,7 +64,7 @@ def _placeholder_parts(text, start, close, debug=False):
     return _parse_placeholder_parts(text, start, close, debug)
 
 
-def form_components(text, level=0, *, include_target_name=False, debug=False):
+def form_components(text, level=0, *, include_triple_symbols=False, debug=False):
     """Non-executing FORM walk; uses the same delimiters as render()."""
     if level > 32:
         raise EraError('FORM nesting limit', code='E_LIMIT')
@@ -64,10 +74,10 @@ def form_components(text, level=0, *, include_target_name=False, debug=False):
             end, condition, yes, no, _ = _conditional_lexical_parts(text, i)
             yield condition, 'Int64', 'condition'
             yield from form_components(
-                yes, level + 1, include_target_name=include_target_name, debug=debug
+                yes, level + 1, include_triple_symbols=include_triple_symbols, debug=debug
             )
             yield from form_components(
-                no, level + 1, include_target_name=include_target_name, debug=debug
+                no, level + 1, include_triple_symbols=include_triple_symbols, debug=debug
             )
             i = end + 2
             continue
@@ -82,10 +92,12 @@ def form_components(text, level=0, *, include_target_name=False, debug=False):
                 yield parts[1], 'Int64', 'width'
             i = end + 1
             continue
-        if include_target_name and c == '*' and text.startswith('***', i):
-            yield 'NAME:TARGET', 'string', 'target-name'
-            i += 3
-            continue
+        if include_triple_symbols and c in _TRIPLE_PREFIXES:
+            binding = _TRIPLE_SYMBOLS.get(text[i : i + 3])
+            if binding is not None:
+                yield binding[0], 'string', 'role-name'
+                i += 3
+                continue
         i += 1
 
 
@@ -287,16 +299,17 @@ def render(text: str, vm, level=0, trim_edges=False) -> str:
             out.append(val)
             i = end + 1
             continue
-        if c == '*' and text.startswith('***', i):
-            config = getattr(getattr(vm, 'program', None), 'config', None)
-            if config is not None and target_name_expands(config):
-                # StrForm binds the system tokens directly, outside macro
-                # expansion. The character reference is evaluated on each use.
-                value = vm.read_node(_TARGET_NAME)
-                flush()
-                out.append(value)
-                i += 3
-                continue
+        if c in _TRIPLE_PREFIXES:
+            binding = _TRIPLE_SYMBOLS.get(text[i : i + 3])
+            if binding is not None:
+                config = getattr(getattr(vm, 'program', None), 'config', None)
+                if config is not None and triple_symbols_expand(config):
+                    # StrForm binds these reads outside macro expansion.
+                    value = vm.read_node(binding[1])
+                    flush()
+                    out.append(value)
+                    i += 3
+                    continue
         literal.append(c)
         i += 1
     flush(final=True)
