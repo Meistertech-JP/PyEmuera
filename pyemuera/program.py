@@ -266,12 +266,13 @@ class Program:
         self.original_source = {}
         self.config = load_config(self.root, encoding, analysis_mode=analysis_mode)
         self.allow_full_space = self.config.get('SystemAllowFullSpace', 'YES') != 'NO'
+        self.rename_enabled = self.config.get('_Rename.csvを利用する', 'NO').upper() == 'YES'
         self.renames = {}
         csv = next(
             (p for p in self.root.iterdir() if p.is_dir() and p.name.upper() == 'CSV'),
             None,
         )
-        if csv and self.config.get('_Rename.csvを利用する', 'NO').upper() == 'YES':
+        if csv and self.rename_enabled:
             rename = next(
                 (
                     p

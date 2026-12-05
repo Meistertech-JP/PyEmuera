@@ -55,6 +55,25 @@ class Expressions(Harness):
             self.assertEqual(caught.exception.diagnostic_message,
                              'ベースが 10 でない場合、文字列にマイナス記号を含めることはできません。')
 
+    def test_invalid_rand_indices_preserve_state(self):
+        cases = {
+            'RAND': 'RANDの引数が省略されています',
+            'RAND:0': 'RANDの引数に0が与えられています',
+            'RAND:(1-1)': 'RANDの引数に0以下の値(0)が指定されました',
+            'RAND:A': 'RANDの引数に0以下の値(0)が指定されました',
+            'RAND:(A++):1': '一次元配列変数RANDの引数が多すぎます',
+        }
+        for expression, reason in cases.items():
+            with self.subTest(expression=expression):
+                vm = self.make('@MAIN\nB=' + expression + '\nRETURN',
+                               config='CompatiRAND:NO\n')
+                state = vm.rng.getstate()
+                with self.assertRaises(EraError) as caught:
+                    vm.call('MAIN')
+                self.assertEqual(caught.exception.diagnostic_message, reason)
+                self.assertEqual(vm.get('A'), 0)
+                self.assertEqual(vm.rng.getstate(), state)
+
     def test_type_error(self):self.make();self.error('1+"x"','E_TYPE')
     def test_div_zero(self):self.make();self.error('1/0','E_ARITH')
     def test_bad_syntax(self):self.make();self.error('1 +','E_SYNTAX')

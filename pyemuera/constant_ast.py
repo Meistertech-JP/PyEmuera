@@ -107,7 +107,11 @@ def _unchanged(reducer, node):
 
 
 def _variable(reducer, node):
-    result = ('var', node[1], tuple(reducer.reduce(x) for x in node[2]))
+    indices = tuple(reducer.reduce(x) for x in node[2])
+    if node[1] == 'RAND' and indices == (('lit', 0),):
+        # A literal zero is rejected while parsing; a computed zero fails at evaluation.
+        indices = node[2]
+    result = ('var', node[1], indices)
     if reducer.constant_resolver is not None:
         literal = reducer.constant_resolver(result)
         if literal is not None:

@@ -20,6 +20,7 @@ from .array_diagnostics import (
     MissingElementIndices,
     PartialArrayIndices,
     check_multidimensional_indices,
+    require_rand_index,
     too_many_indices_message,
 )
 from .errors import (
@@ -258,7 +259,8 @@ class VM:
     def expression_node(self, text):
         node = self._expression_cache.get(text)
         if node is None:
-            node = parse(self.program.expand(text), allow_full_space=self.allow_full_space)
+            node = parse(self.program.expand(text), allow_full_space=self.allow_full_space,
+                         rename_enabled=self.program.rename_enabled)
             terms = self.partial_index_terms(node)
             if terms:
                 self._validate_index_terms(terms)
@@ -519,7 +521,8 @@ class VM:
                 raise EraError(
                     f'{name}: too many array indices', code='E_INDEX',
                     diagnostic_message=too_many_indices_message(
-                        name, rank, var.character, len(indices)
+                        name, rank, var.character, len(indices),
+                        script_declared=var.script_declared, string=var.string,
                     ),
                 )
             values = []
@@ -589,13 +592,15 @@ class VM:
         name = node[1]
         indices = node[2]
         if name == 'RAND':
-            a = [integer(self.eval_node(x)) for x in indices]
-            if self._compat_rand and len(a) <= 1:
-                bound = abs(a[0]) if a else 0
+            require_rand_index(indices, self._compat_rand)
+            bound = integer(self.eval_node(indices[0])) if indices else 0
+            if self._compat_rand:
+                bound = abs(bound)
                 return self.rng.randrange(32768) % bound if bound else 0
-            if len(a) != 1 or a[0] <= 0:
-                raise EraError('RAND:n requires n > 0', code='E_ARGUMENT')
-            return self.rng.randrange(a[0])
+            if bound <= 0:
+                message = f'RANDの引数に0以下の値({bound})が指定されました'
+                raise EraError('RAND:n requires n > 0', code='E_ARGUMENT', diagnostic_message=message)
+            return self.rng.randrange(bound)
         if name in _SPECIAL_NAMES:
             if indices:
                 raise EraError(
@@ -1468,7 +1473,9 @@ class VM:
             return
         if op in ('=', "'="):
             if nodes is None:
-                nodes = tuple(split_assignment_values(rhs, allow_full_space=self.allow_full_space))
+                nodes = tuple(split_assignment_values(
+                    rhs, allow_full_space=self.allow_full_space, rename_enabled=self.program.rename_enabled
+                ))
                 plan[3] = nodes
             if len(nodes) == 1:
                 value = self.eval(nodes[0])

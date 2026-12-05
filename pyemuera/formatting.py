@@ -155,6 +155,9 @@ def _conditional_parts(body: str):
     depth = 0
     q = -1
     while i < len(body):
+        if body.startswith('\\@', i):
+            i = conditional_end(body, i)
+            continue
         if body.startswith('@"', i):
             i = quoted_end(body, i, True)
             continue

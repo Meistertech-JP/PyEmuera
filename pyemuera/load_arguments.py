@@ -12,7 +12,9 @@ from pathlib import Path
 from types import SimpleNamespace
 import re
 from .errors import EraError, LoadDiagnostic, VarSizeMacroReadError
-from .array_diagnostics import check_multidimensional_indices, too_many_indices_message
+from .array_diagnostics import (
+    check_multidimensional_indices, require_rand_index, too_many_indices_message,
+)
 from .expr import (
     parse, BP, IDENT, parse_case_condition, check_increment_target, binary_result_type,
     INT, STR, UnexpectedFullWidthSpace,
@@ -192,7 +194,9 @@ class StaticContext:
                 f'{name}: too many array indices',
                 code='E_INDEX',
                 diagnostic_message=too_many_indices_message(
-                    name, len(dims), character, len(indices)
+                    name, len(dims), character, len(indices),
+                    script_declared=getattr(descriptor, 'script_declared', False),
+                    string=getattr(descriptor, 'string', False),
                 ),
             )
         values.extend((0,) * (len(sizes) - len(values)))
@@ -294,7 +298,8 @@ class StaticContext:
     def expression(self, text, expected=None):
         expanded = self.vm.program.expand(text)
         try:
-            node = parse(expanded, allow_full_space=self.vm.allow_full_space)
+            node = parse(expanded, allow_full_space=self.vm.allow_full_space,
+                         rename_enabled=self.vm.program.rename_enabled)
         except EraError as exc:
             if exc.code == 'E_SYNTAX' and exc.diagnostic_message is None:
                 raise EraError('式が異常です', code='E_SYNTAX') from exc
@@ -326,6 +331,8 @@ class StaticContext:
             return STR
         if kind == 'var':
             name, indices = node[1:]
+            if name == 'RAND':
+                require_rand_index(indices, self.vm._compat_rand)
             if name not in self.types:
                 # Function-qualified legacy variables have a statically known
                 # descriptor, while the value remains a runtime lookup.
@@ -507,7 +514,9 @@ class StaticContext:
             return
         if ';' in rhs:
             rhs = strip_comment(rhs, debug=self.vm.program.debug)
-        for value in split_assignment_values(rhs, allow_full_space=self.vm.allow_full_space):
+        for value in split_assignment_values(
+            rhs, allow_full_space=self.vm.allow_full_space, rename_enabled=self.vm.program.rename_enabled
+        ):
             actual = self.expression(value)
             if op in ('=', '==', "'="):
                 self.require(actual, target)

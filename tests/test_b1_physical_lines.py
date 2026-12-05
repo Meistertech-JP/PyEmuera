@@ -95,6 +95,22 @@ class PhysicalSourceReaders(Harness):
                 self.assertEqual(error.location.line, 3)
                 self.assertEqual(self.output.getvalue(), 'START\n')
 
+    def test_form_conditional_reports_the_first_missing_delimiter(self):
+        cases = {
+            r'\@1': r"'\@'が使われましたが対応する'?'が見つかりません",
+            r'\@1?LEFT': r"'\@','?'が使われましたが対応する'#'が見つかりません",
+            r'\@1?LEFT#RIGHT': r"'\@','?','#'が使われましたが対応する'\@'が見つかりません",
+            r'[\@1?OK#%\@]': "字句解析中に対応する'['のない']'を発見しました",
+        }
+        for text, reason in cases.items():
+            with self.subTest(text=text):
+                vm = self.make('@MAIN\nPRINTL BEFORE\nPRINTFORML ' + text + '\nPRINTL AFTER')
+                with self.assertRaises(EraError) as caught:
+                    vm.call('MAIN')
+                self.assertEqual(caught.exception.diagnostic_message, reason)
+                self.assertEqual(caught.exception.location.line, 3)
+                self.assertEqual(self.output.getvalue(), 'BEFORE\n')
+
     def test_erb_diagnostic_uses_physical_line_after_unicode_data(self):
         vm = self.make('@MAIN\r\nPRINTL A\u2028B\u2029C\r\n\r\nTHROW failure\r\n')
         with self.assertRaises(EraError) as caught:

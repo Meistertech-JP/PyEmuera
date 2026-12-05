@@ -8,7 +8,7 @@ import math
 from typing import Any
 from .errors import EraError
 from .ast_nodes import IncrementNode
-from .text import quoted_end, conditional_end, strip_except_full_space
+from .text import quoted_end, conditional_end, strip_except_full_space, unresolved_rename_message
 
 MASK = (1 << 64) - 1
 INT, STR = 'Int64', 'string'
@@ -88,11 +88,19 @@ BP = {
 # such as U+FF0F is identifier data, not the ASCII division operator.
 _ID_ATOM = r"[^ \t\r\n\u3000+\-*/%=!<>|&^~?#(){}\[\],:$\\'\"@.;]+"
 IDENT = re.compile(r'(?![0-9])' + _ID_ATOM + r'(?:@' + _ID_ATOM + r')?')
-NUMBER = re.compile(
-    r'0[xX][+-]?[0-9a-fA-F]*(?:[pP][+-]?[0-9a-fA-F]*)?'
-    r'|0[bB][+-]?[0-9]*(?:[pPeE][+-]?[0-9]*)?'
-    r'|[0-9]+(?:[pPeE][+-]?[0-9]*)?'
-)
+def _number_pattern(digit, hex_digit):
+    return re.compile(
+        rf'0[xX][+-]?{hex_digit}*(?:[pP][+-]?{hex_digit}*)?'
+        rf'|0[bB][+-]?{digit}*(?:[pPeE][+-]?{digit}*)?'
+        rf'|[0-9]{digit}*(?:[pPeE][+-]?{digit}*)?'
+    )
+
+
+NUMBER = _number_pattern('[0-9]', '[0-9a-fA-F]')
+# ReadDigits tests UTF-16 code units with Char.IsDigit. The conversion that
+# follows rejects non-ASCII digits, but reports the actual consumed operand.
+_BMP_DIGIT = r'(?:(?![\U00010000-\U0010ffff])\d)'
+_NATIVE_NUMBER = _number_pattern(_BMP_DIGIT, rf'(?:{_BMP_DIGIT}|[a-fA-F])')
 
 
 def _number_token(text):
@@ -118,7 +126,7 @@ def _number_token(text):
             fail('ベースが 10 でない場合、文字列にマイナス記号を含めることはできません。')
         if not value:
             fail('数値として認識できる文字が必要です')
-        if value in ('+', '-'):
+        if value in ('+', '-') or not value.isascii():
             fail('"' + value + '"は整数値に変換できません')
         significant = value.lstrip('+-').lstrip('0')
         limit = 19 if base == 10 else 16 if base == 16 else 64
@@ -169,8 +177,9 @@ class UnexpectedFullWidthSpace(EraError):
         super().__init__(message, code='E_SYNTAX', diagnostic_message=message)
 
 
-def tokenize(text: str, *, allow_full_space=True) -> list[Token]:
+def tokenize(text: str, *, allow_full_space=True, rename_enabled=False) -> list[Token]:
     out, i = [], 0
+    number_pattern = NUMBER if text.isascii() else _NATIVE_NUMBER
     while i < len(text):
         c = text[i]
         if c.isspace():
@@ -208,7 +217,7 @@ def tokenize(text: str, *, allow_full_space=True) -> list[Token]:
             i = end
             out.append(Token('STR', ''.join(chars), start))
             continue
-        m = NUMBER.match(text, i)
+        m = number_pattern.match(text, i)
         if m:
             s = m.group()
             i = m.end()
@@ -228,13 +237,22 @@ def tokenize(text: str, *, allow_full_space=True) -> list[Token]:
             out.append(Token(c, c, i))
             i += 1
             continue
+        message = None
+        if c == '=':
+            message = "予期しない代入演算子'='を発見しました(等価比較には'=='を使用してください)"
+        elif c in '\\{$':
+            message = f"字句解析中に予期しない文字'{c}'を発見しました"
+        elif c == '[' and text.startswith('[[', i):
+            message = unresolved_rename_message(text, i, rename_enabled)
+        elif out and out[-1].kind == 'ID':
+            if c == '[' and ']' in text[i + 1 :]:
+                message = '[]を使った機能はまだ実装されていません'
+            elif c == '.':
+                message = 'この機能は現バージョンでは使えません'
         raise EraError(
             f"Unexpected expression character {c!r} at column {i+1}: {text}",
             code="E_SYNTAX",
-            diagnostic_message=(
-                "予期しない代入演算子'='を発見しました(等価比較には'=='を使用してください)"
-                if c == '=' else None
-            ),
+            diagnostic_message=message,
         )
     out.append(Token('EOF', '', len(text)))
     return out
@@ -242,8 +260,8 @@ def tokenize(text: str, *, allow_full_space=True) -> list[Token]:
 
 # AST nodes are immutable tuples to make expression caching safe across runtimes.
 class Parser:
-    def __init__(self, text: str, *, allow_full_space=True):
-        self.tokens = tokenize(text, allow_full_space=allow_full_space)
+    def __init__(self, text: str, *, allow_full_space=True, rename_enabled=False):
+        self.tokens = tokenize(text, allow_full_space=allow_full_space, rename_enabled=rename_enabled)
         self.i, self.text = 0, text
 
     @property
@@ -253,12 +271,16 @@ class Parser:
     def take(self, kind=None):
         t = self.tok
         if kind and t.kind != kind:
+            message = None
+            if kind == 'EOF':
+                if t.kind in ('NUM', '!'):
+                    message = '式が異常です'
+                elif t.kind == ',':
+                    message = "構文解釈中に予期しない記号','を発見しました"
             raise EraError(
                 f"Expected {kind}, got {t.kind} at column {t.pos+1}: {self.text}",
                 code="E_SYNTAX",
-                diagnostic_message=(
-                    '式が異常です' if kind == 'EOF' and t.kind in ('NUM', '!') else None
-                ),
+                diagnostic_message=message,
             )
         self.i += 1
         return t
@@ -306,6 +328,11 @@ class Parser:
                 if allow_index:
                     while self.tok.kind == ':':
                         self.take(':')
+                        if self.tok.kind == 'EOF':
+                            raise EraError(
+                                f"Expected expression at column {self.tok.pos+1}: {self.text}",
+                                code='E_SYNTAX', diagnostic_message='変数の:の後に引数がありません',
+                            )
                         if self.tok.kind in ('+', '-', '!', '~', '++', '--'):
                             raise EraError(
                                 '変数の引数の読み取り中に予期しない演算子を発見しました',
@@ -352,9 +379,14 @@ class Parser:
 
 
 @lru_cache(maxsize=131072)
-def parse(text: str, *, allow_full_space=True):
+def parse(text: str, *, allow_full_space=True, rename_enabled=False):
     source = text.strip() if allow_full_space else strip_except_full_space(text)
-    p = Parser(source, allow_full_space=allow_full_space)
+    if not source:
+        raise EraError(
+            'Expected expression at column 1: ', code='E_SYNTAX',
+            diagnostic_message='構文を式として解釈できません',
+        )
+    p = Parser(source, allow_full_space=allow_full_space, rename_enabled=rename_enabled)
     ast = p.expression()
     if p.tok.kind == '#':
         raise EraError("対応する'?'のない'#'です", code='E_SYNTAX')
