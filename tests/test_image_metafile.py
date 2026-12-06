@@ -444,6 +444,27 @@ class MetafileTests(unittest.TestCase):
                 self.assertEqual((bitmap.width, bitmap.height), (11, 10))
                 self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), digest)
 
+    def test_affine_one_pixel_polygon_joins_against_native_readback(self):
+        # Digests of the 21-by-21 RGBA canvases read back with Emuera GGETCOLOR.
+        cases = [
+            ((.9, .15, .15, 1, 1.4, 4.75), 'bcc97b75fe7d9f0597212ffc1b0c54e49a5d1112ffeecaa46afd578fa0fba792'),
+            ((.9, .15, .15, 1, 9.125, 1.7), 'deeb236e43886d39c58af199788add7dcf9a679131313f4ea159c6368f9ff372'),
+            ((1.1, .15, .15, 1, 1.4, 4.75), 'a7fb02f99aa06bb603d401bd3b23d60dff66dc21c0b72a91ab41853f579b08e0'),
+            ((1.1, .35, .35, .8, 1.4, 4.75), 'b26f5dd6a54bb80b22a12c7980bbc8fc351c93308e28f85fdf1f204e638c2ffb'),
+            ((1.1, .35, .35, .8, 9.125, 4.75), '572c302b781abda49d3931b49238387b0fb24e550225eb4b4f7acf2c506b966f'),
+            ((1.1, .35, .35, 1, 9.125, 4.75), 'f6ca77e8cbbc747e53ec5377f5e70f34bf363d3ebcc2b7871d7acdf8d784e546'),
+        ]
+        tools = [emf_record(39, '4I', 1, 0, 0xA0A020, 0), emf_record(37, 'I', 1),
+                 emf_record(38, '2I2iI', 2, 0, 1, 0, 0x0040F0), emf_record(37, 'I', 2)]
+        polygon = emf_polygon([(3, 10), (9, 10), (6, 17), (0, 13)])
+        for matrix, expected in cases:
+            with self.subTest(matrix=matrix):
+                raw = emf([*tools, emf_record(35, '6f', *matrix), polygon],
+                          frame=(202, 198), bounds=(0, 0, 28, 22))
+                bitmap = decode_metafile(raw)
+                self.assertEqual((bitmap.width, bitmap.height), (21, 21))
+                self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), expected)
+
     def test_wmf_vectors_with_unit_anisotropic_mapping(self):
         raw = wmf([
             wmf_record(0x0103, 'h', 8), wmf_record(0x020B, '2h', -2, 3), wmf_record(0x020C, '2h', 10, 11),

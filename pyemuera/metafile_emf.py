@@ -206,9 +206,8 @@ def affine_pen_edge_pixels(start, end, axes, clip):
     dx, dy = x1 - x0, y1 - y0
     if start == end:
         return
-    (a, b), (c, d) = axes
     left, top, right, bottom = clip
-    rows = abs(a * dy - b * dx) > abs(c * dy - d * dx)
+    rows = _horizontal_pen_support(axes, (dx, dy))
     if rows:
         x0, y0, x1, y1 = y0, x0, y1, x1
         left, top, right, bottom = top, left, bottom, right
@@ -223,6 +222,51 @@ def affine_pen_edge_pixels(start, end, axes, clip):
         high = -(-(center + 8 * span) // step)
         for minor in range(max(top, low), min(bottom, high)):
             yield (minor, major) if rows else (major, minor)
+
+
+def _cross(a, b):
+    return a[0] * b[1] - a[1] * b[0]
+
+
+def _horizontal_pen_support(axes, direction):
+    return abs(_cross(axes[0], direction)) > abs(_cross(axes[1], direction))
+
+
+def affine_pen_outline_parts(points, axes):
+    """Yield winding contours for an affine one-pixel stroke and its joins."""
+    next_points = points[1:] + points[:1]
+    directions = [(x1 - x0, y1 - y0) for (x0, y0), (x1, y1) in zip(points, next_points)]
+    horizontal = [_horizontal_pen_support(axes, direction) for direction in directions]
+    normals = [(8 if dy > 0 else -8, 0) if across_x else (0, -8 if dx > 0 else 8)
+               for across_x, (dx, dy) in zip(horizontal, directions)]
+    x_tip, y_tip = axes
+    tips = (x_tip, y_tip, (-x_tip[0], -x_tip[1]), (-y_tip[0], -y_tip[1]))
+
+    for index, ((x, y), (u, v), (nx, ny)) in enumerate(zip(points, next_points, normals)):
+        yield [(x + nx, y + ny), (u + nx, v + ny), (u - nx, v - ny), (x - nx, y - ny)]
+        incoming, outgoing = directions[index - 1], directions[index]
+        turn = _cross(incoming, outgoing)
+        if not turn or normals[index - 1] == normals[index]:
+            continue
+        side = 1 if turn > 0 else -1
+        first_axis = axes[0 if horizontal[index - 1] else 1]
+        last_axis = axes[0 if horizontal[index] else 1]
+        first_tip = first_axis if side * _cross(first_axis, incoming) > 0 else (-first_axis[0], -first_axis[1])
+        last_tip = last_axis if side * _cross(last_axis, outgoing) > 0 else (-last_axis[0], -last_axis[1])
+
+        # Follow the unsnapped nib supports around the turn. The snapped
+        # normals still anchor the two ends of the outline at the edges.
+        first = tuple(side * value for value in normals[index - 1])
+        last = side * nx, side * ny
+        arc = [first]
+        if side > 0 and horizontal[index - 1] and first_tip != first:
+            arc.append(first_tip)
+        arc.extend(tip for tip in tips
+                   if side * _cross(first_tip, tip) > 0 and side * _cross(tip, last_tip) > 0)
+        arc.append(last)
+        if side < 0:
+            arc.reverse()
+        yield [(x, y), *((x + a, y + b) for a, b in arc)]
 
 
 def widened_outline(points, nib):

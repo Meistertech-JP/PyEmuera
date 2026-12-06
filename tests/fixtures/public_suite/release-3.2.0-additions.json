@@ -91,6 +91,7 @@
   "test_gui_translation_setup.ProfileEnvironmentTest.test_official_custom_name_is_used_for_chooser_profile_and_child_only",
   "test_gui_translation_setup.ProfileEnvironmentTest.test_reserved_credentials_require_matching_official_https_endpoint",
   "test_gui_translation_setup.ProfileEnvironmentTest.test_stdio_with_profile_does_not_import_tk_or_request_credentials",
+  "test_image_metafile.MetafileTests.test_affine_one_pixel_polygon_joins_against_native_readback",
   "test_image_metafile.MetafileTests.test_canvas_and_repeated_paint_budgets",
   "test_image_metafile.MetafileTests.test_emf_geometric_pen_from_native_readback",
   "test_image_metafile.MetafileTests.test_emf_narrow_frame_from_native_readback",

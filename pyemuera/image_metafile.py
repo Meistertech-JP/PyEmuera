@@ -20,6 +20,7 @@ miss raises Unsupported. A broken header, record or object reference raises
 ValueError. The caller receives a Bitmap only after the whole stream passes.
 """
 
+from bisect import bisect_left
 from functools import reduce
 from operator import xor
 from struct import calcsize, iter_unpack, unpack_from
@@ -27,7 +28,7 @@ from struct import calcsize, iter_unpack, unpack_from
 from .errors import Unsupported
 from .graphics_memory import Bitmap
 from .metafile_emf import (
-    IDENTITY, affine_pen_axes, affine_pen_edge_pixels, axis_pen_nib, compose,
+    IDENTITY, affine_pen_axes, affine_pen_edge_pixels, affine_pen_outline_parts, axis_pen_nib, compose,
     cosmetic_line_pixels, device_subpixels, pen_has_outline, physical_frame,
     snap_text_cursor, widened_outline, world_transform,
 )
@@ -604,10 +605,11 @@ class _Canvas:
         for y, left, right in self.polygon_spans(contours, scale=scale, winding=winding):
             self.fill(color, left, y, right, y + 1)
 
-    def polygon_spans(self, contours, *, scale, winding=False):
+    def polygon_spans(self, contours, *, scale, winding=False, sample_rows=None):
         top = max(self.clip[1], -(-min(y for points in contours for _, y in points) // scale))
         bottom = min(self.clip[3], -(-max(y for points in contours for _, y in points) // scale))
-        self.charge_vector_work(max(0, bottom - top) * sum(map(len, contours)))
+        rows = range(top, bottom) if sample_rows is None else sorted(y for y in sample_rows if top <= y < bottom)
+        self.charge_vector_work(len(rows) * sum(map(len, contours)))
         slopes = []
         for points in contours:
             for (x0, y0), (x1, y1) in zip(points, points[1:] + points[:1]):
@@ -617,7 +619,7 @@ class _Canvas:
                     direction = -1
                 if y0 < y1:
                     slopes.append((x0, y0, y1, x1 - x0, direction))
-        for y in range(top, bottom):
+        for y in rows:
             # Both fill modes sample integer device rows and exclude the
             # right edge. Distinct crossings in one column cannot enclose
             # an integer pixel, so their winding changes can be combined.
@@ -670,32 +672,46 @@ class _Canvas:
             return
         axes = affine_pen_axes(self.emf_transform) if use_affine_pen and self.emf_outline_pen else None
         for points in contours:
+            if axes is not None:
+                self.emf_affine_pen_outline(points, axes)
+                continue
             for start, end in zip(points, points[1:] + points[:1]):
-                if axes is None:
-                    self.emf_line(start, end)
-                else:
-                    self.emf_affine_pen_edge(start, end, axes)
+                self.emf_line(start, end)
 
-    def emf_affine_pen_edge(self, start, end, axes):
-        if start == end:
+    def emf_affine_pen_outline(self, points, axes):
+        points = [point for i, point in enumerate(points) if point != points[i - 1]]
+        if len(points) < 2:
             return
         color = self.colors['pen']
-        dx, dy = abs(end[0] - start[0]), abs(end[1] - start[1])
-        self.charge_vector_work(2 * min(max(self.width, self.height), max(dx, dy) // 16 + 2))
         x_bound = max(8, abs(axes[0][0]), abs(axes[1][0]))
         y_bound = max(8, abs(axes[0][1]), abs(axes[1][1]))
 
-        def at_join(x, y):
-            return any(abs(16 * x - u) <= x_bound and abs(16 * y - v) <= y_bound
-                       for u, v in (start, end))
-
-        # Keep the join pixels on the existing stroke path. The band uses
-        # the pen's affine edge support beyond the two join regions.
-        for x, y in cosmetic_line_pixels(start, end, self.clip):
-            if at_join(x, y):
+        for start, end in zip(points, points[1:] + points[:1]):
+            length = max(abs(end[0] - start[0]), abs(end[1] - start[1]))
+            self.charge_vector_work(min(max(self.width, self.height), length // 16 + 2))
+            for x, y in affine_pen_edge_pixels(start, end, axes, self.clip):
+                if any(abs(16 * x - u) <= x_bound and abs(16 * y - v) <= y_bound
+                       for u, v in (start, end)):
+                    continue
                 self.fill(color, x, y, x + 1, y + 1)
-        for x, y in affine_pen_edge_pixels(start, end, axes, self.clip):
-            if not at_join(x, y):
+
+        # The outline is needed only at samples within a nib of a vertex.
+        left, top, right, bottom = self.clip
+        columns_by_row = {}
+        for x, y in points:
+            first = max(left, -(-(x - x_bound) // 16))
+            stop = min(right, (x + x_bound) // 16 + 1)
+            if first >= stop:
+                continue
+            for row in range(max(top, -(-(y - y_bound) // 16)), min(bottom, (y + y_bound) // 16 + 1)):
+                columns_by_row.setdefault(row, set()).update(range(first, stop))
+        if not columns_by_row:
+            return
+        columns_by_row = {row: sorted(columns) for row, columns in columns_by_row.items()}
+        parts = list(affine_pen_outline_parts(points, axes))
+        for y, first, stop in self.polygon_spans(parts, scale=16, winding=True, sample_rows=columns_by_row):
+            columns = columns_by_row[y]
+            for x in columns[bisect_left(columns, first):bisect_left(columns, stop)]:
                 self.fill(color, x, y, x + 1, y + 1)
 
     def emf_rectangle(self, box):
