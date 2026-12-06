@@ -204,6 +204,60 @@ class AffinePen(NamedTuple):
     axes: tuple[tuple[int, int], tuple[int, int]]
     snapped: bool
     repaired_axis: bool = False
+    vertices: tuple[tuple[int, int], ...] = ()
+
+
+_PEN_CONTROL_COMPLEMENT = 0x729D7775
+_PEN_CURVE_UNIT = 1 << 13
+_PEN_CURVE_ERROR = 87_296
+
+
+def _opposite(point):
+    x, y = point
+    return -x, -y
+
+
+def _offset(left, right):
+    return tuple(a + b for a, b in zip(left, right))
+
+
+def _bisect_point(left, right):
+    return tuple((a + b) // 2 for a, b in zip(left, right))
+
+
+def _pen_curve_endpoints(start, first, second, end):
+    error = max(abs(a - 2 * b + c)
+                for points in ((start, first, second), (first, second, end))
+                for a, b, c in zip(*points))
+    if error <= _PEN_CURVE_ERROR:
+        yield tuple((value + _PEN_CURVE_UNIT // 2) // _PEN_CURVE_UNIT for value in end)
+        return
+    a, b, c = (_bisect_point(left, right)
+               for left, right in ((start, first), (first, second), (second, end)))
+    before, after = _bisect_point(a, b), _bisect_point(b, c)
+    midpoint = _bisect_point(before, after)
+    yield from _pen_curve_endpoints(start, a, before, midpoint)
+    yield from _pen_curve_endpoints(midpoint, after, c, end)
+
+
+def _elliptic_pen_vertices(x_tip, y_tip, matrix):
+    # The pen is flattened in device coordinates. Its two quarter curves
+    # share quantized axes, and the second half reflects the first.
+    a, b, c, d = map(_subpixel, matrix[:4])
+    if max(abs(a), abs(b)) < 104 and (a == d and b == -c or a == -d and b == c):
+        return ()
+    if a * d >= b * c:
+        y_tip = _opposite(y_tip)
+    x_handle, y_handle = (tuple(v - (v * _PEN_CONTROL_COMPLEMENT >> 32) for v in tip)
+                          for tip in (x_tip, y_tip))
+    far = _opposite(x_tip)
+    first = (x_tip, _offset(x_tip, y_handle), _offset(y_tip, x_handle), y_tip)
+    second = (y_tip, _offset(y_tip, _opposite(x_handle)), _offset(far, y_handle), far)
+    half = [x_tip]
+    for curve in (first, second):
+        points = (tuple(v * _PEN_CURVE_UNIT for v in point) for point in curve)
+        half.extend(_pen_curve_endpoints(*points))
+    return (*half[:-1], *map(_opposite, half[:-1]))
 
 
 def _perpendicular_pixel_axis(axis, *, positive):
@@ -221,13 +275,18 @@ def affine_pen_axes(matrix, *, rectangle=False):
     a, b, c, d, _, _ = matrix
     widths = tuple(floor(abs(value) + 9 / 16) for value in (a, d))
     wide = widths in ((2, 1), (1, 2))
-    if not wide and (rectangle or widths != (1, 1)):
-        return None
     x_tip = _quantized_pen_tip(a), _quantized_pen_tip(b)
     y_tip = _quantized_pen_tip(c), _quantized_pen_tip(d)
     area = _cross(x_tip, y_tip)
     x_length, y_length = (sum(v * v for v in tip) for tip in (x_tip, y_tip))
     longest_squared = max(x_length, y_length)
+    if (not rectangle and (b or c) and area ** 2 > 16 * longest_squared
+            and max(map(abs, (*x_tip, *y_tip))) < 4096):
+        vertices = _elliptic_pen_vertices(x_tip, y_tip, matrix)
+        if len(vertices) > 4:
+            return AffinePen((x_tip, y_tip), True, vertices=vertices)
+    if not wide and (rectangle or widths != (1, 1)):
+        return None
     if longest_squared >= (20 if wide else 12) ** 2:
         # A long, sheared pen can still use its two axis pairs. Limit that
         # path to polygons with a substantial minor extent and a bounded
@@ -322,6 +381,57 @@ def _supported_tip(axes, direction, across_x):
 
 def _snap_pen_tip(tip):
     return tuple((-1 if value < 0 else 1) * (8 * ((abs(value) + 4) // 8)) for value in tip)
+
+
+def _pen_support_index(vertices, direction):
+    # Search one half of the outline. A zero change belongs to the
+    # non-increasing side, which selects the native end of a support tie.
+    half = len(vertices) // 2
+    values = [_cross(vertex, direction) for vertex in (vertices[-1], *vertices[:half + 1])]
+    increases = values[1] > values[0]
+    first, last = 1, half
+    while first < last:
+        middle = (first + last) // 2
+        if (values[middle + 1] > values[middle]) == increases:
+            first = middle + 1
+        else:
+            last = middle
+    return first - 1 + (0 if increases else half)
+
+
+def elliptic_pen_contours(points, vertices):
+    if len(points) < 2:
+        return ()
+    following = points[1:] + points[:1]
+    edges = [(u - x, v - y) for (x, y), (u, v) in zip(points, following)]
+    supports = [_pen_support_index(vertices, edge) for edge in edges]
+    normals = [_snap_pen_tip(vertices[index]) for index in supports]
+    count = len(vertices)
+    half = count // 2
+    left, right = [], []
+    for i, (x, y) in enumerate(points):
+        incoming, outgoing = normals[i - 1], normals[i]
+        left.append(_offset((x, y), incoming))
+        right.append(_offset((x, y), _opposite(incoming)))
+        if incoming == outgoing:
+            continue
+        turn = _cross(edges[i - 1], edges[i])
+        if turn:
+            outside, inside = (left, right) if turn > 0 else (right, left)
+            step, shift = (-1, 0) if turn > 0 else (1, half)
+            first, last = ((supports[j] + shift) % count for j in (i - 1, i))
+            distance = ((last - first) * step) % count
+            # A backwards transition at the seam includes the shared vertex.
+            start = 0 if step < 0 and first % half == 0 else 1
+            for offset in range(start, distance):
+                tip = vertices[(first + offset * step) % count]
+                if x % 16 == y % 16 == 0:
+                    tip = tuple(v - (v > 0) + (v < 0) for v in tip)
+                outside.append(_offset((x, y), tip))
+            inside.append((x, y))
+        left.append(_offset((x, y), outgoing))
+        right.append(_offset((x, y), _opposite(outgoing)))
+    return left, right[::-1]
 
 
 def affine_pen_outline_parts(points, axes, *, snapped=False, repaired_axis=False, tied_edges=()):

@@ -30,7 +30,7 @@ from .graphics_memory import Bitmap
 from .metafile_emf import (
     IDENTITY, affine_pen_axes, affine_pen_edge_pixels, affine_pen_outline_parts,
     affine_wide_pen_tied_edges, axis_pen_nib, compose,
-    cosmetic_line_pixels, device_subpixels, pen_has_outline, physical_frame,
+    cosmetic_line_pixels, device_subpixels, elliptic_pen_contours, pen_has_outline, physical_frame,
     snap_text_cursor, widened_outline, world_transform,
 )
 from .metafile_stroke import line_outline, path_outlines
@@ -743,6 +743,10 @@ class _Canvas:
                 self.fill(color, x, y, x + 1, y + 1)
 
     def emf_snapped_pen_outline(self, points, pen):
+        if pen.vertices:
+            contours = elliptic_pen_contours(points, pen.vertices)
+            self.fill_contours(self.colors['pen'], contours, scale=16, winding=True)
+            return
         edges = list(zip(points, points[1:] + points[:1]))
         ties = affine_wide_pen_tied_edges(edges, pen.axes)
         parts = list(affine_pen_outline_parts(points, pen.axes, snapped=True,

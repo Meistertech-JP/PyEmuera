@@ -213,6 +213,16 @@ class MetafileTests(unittest.TestCase):
                 self.assertEqual([bitmap.width, bitmap.height], case['size'])
                 self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), case['rgba_sha256'])
 
+    def test_elliptic_polygon_pen_against_native_readback(self):
+        fixture = Path(__file__).with_name('fixtures') / 'emf_elliptic_polygon_pen.json'
+        for case in json.loads(fixture.read_text(encoding='ascii')):
+            with self.subTest(case=case['name']):
+                raw = b64decode(case['emf_base64'], validate=True)
+                self.assertEqual(sha256(raw).hexdigest(), case['input_sha256'])
+                bitmap = decode_portable(raw)
+                self.assertEqual([bitmap.width, bitmap.height], case['size'])
+                self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), case['rgba_sha256'])
+
     def test_emf_text_cursor_frame_from_native_readback(self):
         self._assert_emf_readback_with_blank_font('emf_text_cursor_frame.json')
 
