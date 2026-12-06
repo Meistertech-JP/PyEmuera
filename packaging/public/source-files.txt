@@ -673,6 +673,7 @@ tests/fixtures/csvnum-success-contract.zip
 tests/fixtures/draw-bicubic-geometry-edges.ERB
 tests/fixtures/draw-bicubic-geometry.ERB
 tests/fixtures/emf_geometric_pen.json
+tests/fixtures/emf_elliptic_polygon_pen.json
 tests/fixtures/emf_narrow_frame.json
 tests/fixtures/emf_physical_frame.json
 tests/fixtures/emf_text_cursor_frame.json
