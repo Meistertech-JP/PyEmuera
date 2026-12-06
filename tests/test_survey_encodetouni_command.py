@@ -40,12 +40,9 @@ class EncodeToUniCommand(unittest.TestCase):
                 self.assertEqual(run.stdout.decode('utf8').splitlines(), native[:stop])
                 if case['case_id'] == 'ENCODETOUNI_DEFAULT_CAPACITY_20261114':
                     message, = [s.removeprefix('エラー内容：') for s in native if s.startswith('エラー内容：')]
-                    detail = ['E_INDEX: ' + message]
+                    detail = [f'ERB/SEARCHBOUND01.ERB:{line}: E_INDEX: {message}']
                 else:
-                    exception, parameter = native[stop + 1:stop + 3]
-                    self.assertTrue(exception.startswith('System.ArgumentException:'))
-                    detail = ['E_ARGUMENT: ' + exception, parameter]
-                detail[0] = f'ERB/SEARCHBOUND01.ERB:{line}: ' + detail[0]
+                    detail = native[stop:stop + 3]
                 self.assertNotEqual(detail[0], case['public_diagnostic'])
                 self.assertEqual(run.stderr.decode('utf8').splitlines(), [
                     *detail, f'  at @SYSTEM_TITLE ERB/SEARCHBOUND01.ERB:{line}'])

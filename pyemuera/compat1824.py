@@ -8,7 +8,7 @@ import datetime
 import math
 import re
 from pathlib import Path
-from .errors import EraError, Unsupported
+from .errors import EraError, Unsupported, Utf16ScalarError
 from .expr import NUMBER, _number_token, integer, evaluate, i64
 from .text import display_width, legacy_substring
 
@@ -56,10 +56,10 @@ def scalar_from_units(a, index):
     n = a[index]
     if 0xD800 <= n <= 0xDBFF:
         if index + 1 >= len(a) or not 0xDC00 <= a[index + 1] <= 0xDFFF:
-            raise error('Unpaired UTF-16 high surrogate')
+            raise Utf16ScalarError(index, high=True)
         return 0x10000 + ((n - 0xD800) << 10) + (a[index + 1] - 0xDC00)
     if 0xDC00 <= n <= 0xDFFF:
-        raise error('Index points at a UTF-16 low surrogate')
+        raise Utf16ScalarError(index)
     return n
 
 

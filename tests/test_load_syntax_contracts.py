@@ -228,7 +228,18 @@ class EncodingInstructionFORM(Harness):
         vm=self.script('ENCODETOUNI あ');self.assertEqual(vm.get('RESULT:1'),0x3042)
 
     def test_expression_remains_different_contract(self):
-        self.assertEqual(self.make().eval('ENCODETOUNI("A",0)'),65)
+        vm = self.make()
+        self.assertEqual(vm.eval('ENCODETOUNI("A",0)'), 65)
+        for expression, index, description in (
+            ('ENCODETOUNI("😀",1)', 1, '上位サロゲートに先導されない下位サロゲート文字'),
+            ('ENCODETOUNI(SUBSTRINGU("𐐗",0,1),0)', 0, '下位サロゲートを後ろに伴わない上位サロゲート文字'),
+        ):
+            with self.subTest(expression=expression), self.assertRaises(EraError) as caught:
+                vm.eval(expression)
+            self.assertEqual(caught.exception.code, 'E_ARGUMENT')
+            diagnostic = caught.exception.as_dict()['diagnostic_message']
+            self.assertTrue(diagnostic.startswith(f'System.ArgumentException:インデックス: {index} で、{description}'))
+            self.assertTrue(diagnostic.endswith('\nパラメーター名:s'))
 
     def test_command_result_limit_preserves_result(self):
         vm=self.make('@MAIN\nENCODETOUNI ' + 'A'*101,csv={'VariableSize.csv':'RESULT,100\n'});vm.set('RESULT',9)

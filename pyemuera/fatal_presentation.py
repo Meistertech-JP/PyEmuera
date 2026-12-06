@@ -8,10 +8,11 @@ Do not infer the same phase from the error code alone or run script expressions.
 
 def describe(error):
     from .errors import (GraphicsPenWidthReadError, HeaderDeclarationError,
-                         SpriteAnimationTargetError, VarSizeMacroReadError)
+                         SpriteAnimationTargetError, Utf16ScalarError, VarSizeMacroReadError)
 
     location = error.location
-    if isinstance(error, (GraphicsPenWidthReadError, SpriteAnimationTargetError, VarSizeMacroReadError)) and location is not None:
+    if isinstance(error, (GraphicsPenWidthReadError, SpriteAnimationTargetError,
+                          Utf16ScalarError, VarSizeMacroReadError)) and location is not None:
         filename = location.path.replace('\\', '/').rsplit('/', 1)[-1]
         message = (error.diagnostic_message or
                    'System.NullReferenceException:オブジェクト参照がオブジェクト インスタンスに設定されていません。')
@@ -22,7 +23,8 @@ def describe(error):
             'file': location.path,
             'line': location.line,
             'message': message,
-            'lines': [f'{filename}の{location.line}行目で予期しないエラーが発生しました:Emuera1824+v24', message],
+            'lines': [f'{filename}の{location.line}行目で予期しないエラーが発生しました:Emuera1824+v24',
+                      *message.split('\n')],
         }
     if (
         (isinstance(error, HeaderDeclarationError)

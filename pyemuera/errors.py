@@ -80,6 +80,27 @@ class GraphicsPenWidthReadError(EraError):
         )
 
 
+class Utf16ScalarError(EraError):
+    """Native UTF-16 conversion cannot read a scalar at this code-unit index."""
+
+    def __init__(self, index, *, high=False):
+        if high:
+            internal = 'Unpaired UTF-16 high surrogate'
+            reason = ('下位サロゲートを後ろに伴わない上位サロゲート文字が見つかりました。'
+                      '入力がこのエンコードにないか、または')
+        else:
+            internal = 'Index points at a UTF-16 low surrogate'
+            reason = ('上位サロゲートに先導されない下位サロゲート文字が見つかりました。'
+                      '入力がこのエンコードにないか、')
+        super().__init__(
+            internal, code='E_ARGUMENT',
+            diagnostic_message=(
+                f'System.ArgumentException:インデックス: {index} で、{reason}'
+                '有効な Unicode (UTF-16) 文字が含まれていません。\nパラメーター名:s'
+            ),
+        )
+
+
 class VarSizeMacroReadError(EraError):
     """Native VARSIZE's identifier reader dereferences a missing macro IDWord."""
 
