@@ -295,7 +295,7 @@ class StaticContext:
             if events is not None:
                 events.append(diagnostic)
 
-    def expression(self, text, expected=None):
+    def expression_syntax(self, text):
         expanded = self.vm.program.expand(text)
         try:
             node = parse(expanded, allow_full_space=self.vm.allow_full_space,
@@ -304,6 +304,10 @@ class StaticContext:
             if exc.code == 'E_SYNTAX' and exc.diagnostic_message is None:
                 raise EraError('式が異常です', code='E_SYNTAX') from exc
             raise
+        return expanded, node
+
+    def expression(self, text, expected=None):
+        expanded, node = self.expression_syntax(text)
         actual = self.infer(node)
         self.require(actual, expected)
         node = self.reduce(node)
@@ -512,24 +516,54 @@ class StaticContext:
         if target == STR and op in ('=', '=='):
             self.form(rhs)
             return
+        from .assignment1824 import (
+            COMPOUND_MULTIPLE_VALUES, INVALID_STRING_OPERATOR, rhs_omission_error,
+            rhs_type_diagnostic,
+        )
+
+        plain = op in ('=', '==', "'=")
+        if target == STR and not plain and op not in ('+=', '*='):
+            raise EraError(INVALID_STRING_OPERATOR, code='E_TYPE')
         if ';' in rhs:
             rhs = strip_comment(rhs, debug=self.vm.program.debug)
-        for value in split_assignment_values(
+        values = split_assignment_values(
             rhs, allow_full_space=self.vm.allow_full_space,
             rename_enabled=getattr(self.vm.program, 'rename_enabled', None),
-        ):
+        )
+        multiple = target == INT and not plain and len(values) > 1
+        if multiple or (plain and '' in values):
+            operands = [self.expression_syntax(value)[1] if value else None for value in values]
+            types = [self.infer(node) if node is not None else None for node in operands]
+            if operands[0] is None:
+                raise rhs_omission_error(first=True)
+            if multiple:
+                raise EraError(COMPOUND_MULTIPLE_VALUES, code='E_SYNTAX')
+            for node, actual in zip(operands, types):
+                if node is None:
+                    raise rhs_omission_error(first=False)
+                try:
+                    self.require(actual, target)
+                except EraError as exc:
+                    exc.diagnostic_message = rhs_type_diagnostic(target == STR)
+                    raise
+                self.reduce(node)
+        for value in values:
             actual = self.expression(value)
-            if op in ('=', '==', "'="):
-                self.require(actual, target)
+            if plain:
+                try:
+                    self.require(actual, target)
+                except EraError as exc:
+                    exc.diagnostic_message = rhs_type_diagnostic(target == STR)
+                    raise
             elif target is not None and actual is not None:
-                self.infer(
-                    (
-                        'binary',
-                        op[:-1],
-                        ('lit', '' if target == STR else 0),
-                        ('lit', '' if actual == STR else 0),
-                    )
-                )
+                if target == INT and actual == STR:
+                    try:
+                        binary_result_type(op[:-1], target, actual)
+                    except EraError as exc:
+                        exc.diagnostic_message = rhs_type_diagnostic(False)
+                        raise
+                    raise EraError(rhs_type_diagnostic(False), code='E_TYPE')
+                binary_result_type(op[:-1], target, actual)
 
     def statement(self, op, arg):
         if op == 'SAVEVAR' and self.vm.program.analysis_mode:

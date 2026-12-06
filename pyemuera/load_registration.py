@@ -3,7 +3,7 @@
 from .errors import EraError, LoadDiagnostic
 from .expr import IDENT
 from .registry import command_spec, SYNTAX_SPECS
-from .text import quoted_end
+from .text import find_assignment, quoted_end
 
 
 def header_delimiters(text):
@@ -85,7 +85,14 @@ def check_lines(program):
                         or op in SYNTAX_SPECS
                     ):
                         continue
-                    error = EraError('解釈できない行です', line.location, 'E_SYNTAX')
+                    diagnostic = None
+                    if line.text.startswith('(') and find_assignment(line.text, legacy=True):
+                        # ReadFirstIdentifierWord fails before parsing the lvalue.
+                        diagnostic = '不正な文字で行が始まっています'
+                    error = EraError(
+                        '解釈できない行です', line.location, 'E_SYNTAX',
+                        diagnostic_message=diagnostic,
+                    )
                 register(program, line, error)
                 for instruction in function.code:
                     if instruction.location == line.location:

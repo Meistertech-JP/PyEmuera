@@ -310,6 +310,28 @@ def axis_elliptic_pen(width, height):
     return AffinePen((x_tip, y_tip), True, repaired_axis=thin, vertices=vertices) if vertices else None
 
 
+def transformed_solid_pen(matrix, width):
+    """Resolve the signed, device-space nib of a wide solid EMF pen."""
+    scaled = tuple(_float32(width * value) for value in matrix[:4]) + matrix[4:]
+    if not pen_has_outline(scaled):
+        return None
+    a, b, c, d, _, _ = scaled
+    if b or c:
+        pen = affine_pen_axes(scaled)
+    else:
+        x, y = _quantized_pen_tip(a), _quantized_pen_tip(d)
+        if max(abs(x), abs(y)) >= 4096:
+            raise Unsupported('EMF pen exceeds the device outline range')
+        if min(abs(x), abs(y)) <= 4:
+            pen = axis_elliptic_pen(abs(a), abs(d))
+        else:
+            axes = (x, 0), (0, y)
+            pen = AffinePen(axes, True, vertices=_elliptic_pen_vertices(*axes, scaled))
+    if pen is None or not pen.vertices:
+        raise Unsupported('EMF solid pen does not have a supported device outline')
+    return pen
+
+
 def affine_pen_axes(matrix, *, rectangle=False):
     """Resolve the quantized pen axes and the stroke path used to draw them."""
     a, b, c, d, _, _ = matrix
@@ -503,6 +525,33 @@ def elliptic_pen_contours(points, vertices, *, thickened=False, closed=True):
     first = _elliptic_cap(points[0], vertices, supports[0])
     last = _elliptic_cap(points[-1], vertices, supports[-1] + half)
     return (first + right + last + left[::-1],)
+
+
+def collapsed_rectangle_contours(points, pen):
+    """Widen a rectangular path whose device-space centerline retraces an edge."""
+    first, second = points
+    if first == second:
+        return elliptic_pen_contours(points, pen.vertices, thickened=pen.repaired_axis, closed=False)
+    direction = second[0] - first[0], second[1] - first[1]
+    vertices = pen.vertices
+    count = len(vertices)
+    half = count // 2
+    index = _pen_support_index(vertices, direction)
+    contours = []
+    for end, (center, opposite) in enumerate((points, points[::-1])):
+        start = (index + half * end) % count
+        cap = _elliptic_cap(center, vertices, start)
+        stop = vertices[(start + half) % count]
+        # At the end of the first pen half, keep the unrounded tip adjacent
+        # to the pixel-snapped support. The axis direction selects the end.
+        if start % half == 0 and (all(stop) or end == bool(stop[1])):
+            unsnapped = _round_pen_vertex(center, stop)
+            if cap[-1] != unsnapped:
+                cap.insert(-1, unsnapped)
+        cap.extend((_offset(opposite, _snap_pen_tip(stop)), opposite,
+                    _offset(opposite, _snap_pen_tip(vertices[start]))))
+        contours.append(cap)
+    return contours
 
 
 def affine_pen_outline_parts(points, axes, *, snapped=False, repaired_axis=False, tied_edges=()):

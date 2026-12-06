@@ -185,6 +185,9 @@ class MetafileTests(unittest.TestCase):
     def test_emf_unit_wide_pens_from_native_readback(self):
         self._assert_metafile_readback('emf_unit_wide_pens.json')
 
+    def test_emf_transformed_elliptic_pens_from_native_readback(self):
+        self._assert_metafile_readback('emf_transformed_elliptic_pens.json')
+
     def test_emf_transformed_round_pens_from_native_readback(self):
         self._assert_metafile_readback('emf_transformed_round_pens.json')
 

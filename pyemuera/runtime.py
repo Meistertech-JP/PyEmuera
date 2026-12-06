@@ -1477,9 +1477,35 @@ class VM:
                     rhs, allow_full_space=self.allow_full_space,
                     rename_enabled=getattr(self.program, 'rename_enabled', None),
                 ))
+                if '' in nodes:
+                    from .assignment1824 import restructure, rhs_omission_error, rhs_type_diagnostic
+
+                    # ReduceArguments parses the whole list before SP_SET checks
+                    # for holes, without evaluating any of the operands.
+                    sources = [
+                        self.expression_node(expression) if expression else None
+                        for expression in nodes
+                    ]
+                    for index, source in enumerate(sources):
+                        if source is None:
+                            raise rhs_omission_error(first=index == 0)
+                        if source[0] == 'lit' and variable.string != isinstance(source[1], str):
+                            raise EraError(
+                                'Invalid assignment type/readonly destination', code='E_TYPE',
+                                diagnostic_message=rhs_type_diagnostic(variable.string),
+                            )
+                        # A prior constant term can fault during Restructure.
+                        restructure(source, self)
                 plan[3] = nodes
             if len(nodes) == 1:
                 value = self.eval(nodes[0])
+                if variable.string != isinstance(value, str):
+                    from .assignment1824 import rhs_type_diagnostic
+
+                    raise EraError(
+                        'Invalid assignment type/readonly destination', code='E_TYPE',
+                        diagnostic_message=rhs_type_diagnostic(variable.string),
+                    )
                 ref = self.ref_node(lhs)
                 # ref_node checks the live key; Ref.set retains write-time validation.
                 if ref.variable.readonly or ref.variable.string != isinstance(
@@ -1513,7 +1539,39 @@ class VM:
 
             write_many(refs, vals)
         else:
-            source = self.expression_node(rhs)
+            if variable.string and op not in ('+=', '*='):
+                from .assignment1824 import INVALID_STRING_OPERATOR
+
+                raise EraError(
+                    'Integer required, got str', code='E_TYPE',
+                    diagnostic_message=INVALID_STRING_OPERATOR,
+                )
+            try:
+                source = self.expression_node(rhs)
+            except EraError as exc:
+                if not variable.string and exc.diagnostic_message == "構文解釈中に予期しない記号','を発見しました":
+                    from .assignment1824 import COMPOUND_MULTIPLE_VALUES
+
+                    # This RHS already had its optional final comma removed.
+                    # Keep parser failures in the remaining operands ahead of
+                    # the argument builder's count check.
+                    values = split_args(
+                        rhs, allow_full_space=self.allow_full_space,
+                        rename_enabled=getattr(self.program, 'rename_enabled', None),
+                    )
+                    if len(values) > 1:
+                        for expression in values[1:]:
+                            if expression:
+                                self.expression_node(expression)
+                        exc.diagnostic_message = COMPOUND_MULTIPLE_VALUES
+                raise
+            if not variable.string and source[0] == 'lit' and isinstance(source[1], str):
+                from .assignment1824 import rhs_type_diagnostic
+
+                raise EraError(
+                    'Integer required, got str', code='E_TYPE',
+                    diagnostic_message=rhs_type_diagnostic(False),
+                )
             if not variable.string and op in ('+=', '-='):
                 from .assignment1824 import restructure
 
