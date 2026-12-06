@@ -4,8 +4,8 @@ The allowlists cover axis-aligned rectangles, lines with cosmetic or null pens,
 polygons with the default fill mode, rectangular intersection clips,
 text and fonts, and object table operations for solid and null pens and brushes.
 Placeable WMF rectangles, rectangular clips, and cosmetic lines and polygons
-support MM_TEXT and positive anisotropic mapping. Wide rectangle borders are
-supported at uniform scale or when both transformed pen widths are integral.
+support MM_TEXT and positive anisotropic mapping. Rectangle borders also cover
+fractional device pen widths within the measured range.
 Solid lines and polygon outlines cover equal device pen widths of two to six pixels.
 WMF text playback covers 96-unit frames at unit or half scale on each axis.
 EMF playback uses a zero-origin frame with a device-pixel grid.
@@ -40,6 +40,12 @@ _MAX_PIXELS = 4 * 1024 * 1024
 _MAX_PAINT = 16 * 1024 * 1024
 _MAX_VECTOR_WORK = 4 * 1024 * 1024
 _MAX_POLYGON_POINTS = 16384
+
+# Device widths whose horizontal rectangle stroke changes two sixteenths
+# earlier than usual when the vertical pen diameter exceeds half a pixel.
+_WMF_RECTANGLE_EARLY_WIDTHS = frozenset((6, 7, 8, 12, 15, 18, 21, 24, 25, 27, 28, 31))
+_WMF_RECTANGLE_TALL_EARLY_WIDTHS = (_WMF_RECTANGLE_EARLY_WIDTHS - {7}) | {3, 5, 9, 11}
+_WMF_RECTANGLE_MEASURED_WIDTH = 32
 
 _WHITE = b'\xff\xff\xff\xff'
 _BLACK = b'\x00\x00\x00\xff'
@@ -242,6 +248,33 @@ def _wmf_pen_pixels(logical_width, dimensions, extent):
     if width * ey != height * ex and (logical_width * width % ex or logical_width * height % ey):
         raise Unsupported('WMF pen width needs fractional anisotropic rasterization')
     return px, max(1, _wmf_device_coordinate(logical_width, height, ey))
+
+
+def _wmf_rectangle_pen_pixels(logical_width, dimensions, extent):
+    """Round a solid WMF rectangle pen diameter on the device grid."""
+    width, height = dimensions
+    ex, ey = extent
+    horizontal = _round_coordinate(logical_width * width * 16, ex)
+    vertical = _round_coordinate(logical_width * height * 16, ey)
+    if horizontal <= 23:
+        return 1, 1
+    if horizontal > _WMF_RECTANGLE_MEASURED_WIDTH * 16:
+        return _wmf_pen_pixels(logical_width, dimensions, extent)
+    # The small round nibs use the same width on both axes.
+    if horizontal == vertical and horizontal <= 7 * 16:
+        pixels = (horizontal + 8) // 16
+        return pixels, pixels
+    pen_height = max(1, (vertical + 9) // 16)
+    if horizontal == 24:
+        # The first geometric nib keeps its one-pixel side until the
+        # vertical diameter reaches this boundary.
+        return (1 if vertical < 45 else 2), pen_height
+    early_width = (horizontal + 9) // 16
+    early_widths = (_WMF_RECTANGLE_TALL_EARLY_WIDTHS if pen_height >= 20
+                    else _WMF_RECTANGLE_EARLY_WIDTHS)
+    if vertical > 8 and early_width in early_widths:
+        return early_width, pen_height
+    return (horizontal + 7) // 16, pen_height
 
 
 class _Canvas:
@@ -633,7 +666,7 @@ def _play_wmf(raw):
             if op == 'clip':
                 canvas.intersect(box)
             else:
-                pen_pixels = _wmf_pen_pixels(canvas.wmf_pen_width, dimensions, device_extent)
+                pen_pixels = _wmf_rectangle_pen_pixels(canvas.wmf_pen_width, dimensions, device_extent)
                 if pen_pixels != (1, 1):
                     canvas.wmf_wide_rectangle(box, *pen_pixels)
                 elif (x1 - x0, y1 - y0) != (1, 1):

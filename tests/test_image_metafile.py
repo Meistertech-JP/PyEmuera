@@ -552,6 +552,44 @@ class MetafileTests(unittest.TestCase):
                 self.assertEqual((bitmap.width, bitmap.height), (28, 20))
                 self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), digest)
 
+    def test_wmf_fractional_rectangle_pens_from_native_readback(self):
+        # Emuera 1.824+v24 GGETCOLOR readbacks cover unequal edge widths,
+        # threshold crossings, clipping, and a hollow rectangle.
+        cases = [
+            ((14, 10), 72, (11, 8), 1, (2, 2, 10, 7), None, False, (19, 13),
+             'c001184929188b51a597a6747e31a6d6f71a90eb5560d06e9a8ccbdde2b36906'),
+            ((28, 20), 96, (19, 9), 1, (2, 2, 16, 7), None, False, (28, 20),
+             'd00e21a4c7ec7a6b22f10e71c0e859a935a3cb5aff40bc0c943cdb967f2eface'),
+            ((24, 44), 96, (16, 16), 1, (1, 3, 15, 14), None, False, (24, 44),
+             'f639a22b4bd5df01e5c9de3e9c1a4af57f989c3e3cbd0ee52b73d8b2ae3a712b'),
+            ((24, 45), 96, (16, 16), 1, (1, 3, 15, 14), (2, 2, 15, 12), False, (24, 45),
+             '1322d56424acb7efc0e160c843c1f84ae546cff3c78633e771a4b0bf0ef3753c'),
+            ((20, 20), 96, (8, 8), 1, (1, 1, 7, 7), None, False, (20, 20),
+             '527dd586e8704cace452ccc10bff41c40828905bef0af3b5e5b254afcb5c457b'),
+            ((38, 18), 96, (7, 12), 1, (1, 1, 6, 11), (0, 2, 6, 11), False, (38, 18),
+             '7e43779e7ae673e311456caec3e6b3c3bed614244f09c9c1f4b09ddd4692bd52'),
+            ((38, 16), 96, (7, 32), 1, (1, 2, 6, 29), None, True, (38, 16),
+             'e0752546265fb23b7453d925810f3104b15d66999a104f1bb4acb70f1fdfe1d1'),
+            ((19, 27), 96, (39, 6), 5, (2, 0, 35, 6), None, False, (19, 27),
+             '660fdf38ebd86ad30eb165b2cb694417b1c02a48ea50f8657be921345bf2cfcc'),
+        ]
+        for bounds, inch, extent, pen, box, clip, hollow, size, digest in cases:
+            with self.subTest(bounds=bounds, extent=extent, pen=pen):
+                records = [
+                    wmf_record(0x0103, 'h', 8),
+                    wmf_record(0x020C, 'hh', *extent[::-1]),
+                    wmf_record(0x02FA, 'HhhI', 0, pen, 0, 0x0080A0),
+                    wmf_record(0x012D, 'H', 0),
+                    wmf_record(0x02FC, 'HIH', int(hollow), 0x2060C0, 0),
+                    wmf_record(0x012D, 'H', 1),
+                ]
+                if clip is not None:
+                    records.append(wmf_box(0x0416, *clip))
+                records.append(wmf_box(0x041B, *box))
+                bitmap = decode_portable(wmf(records, bounds=(0, 0, *bounds), inch=inch))
+                self.assertEqual((bitmap.width, bitmap.height), size)
+                self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), digest)
+
     def test_wmf_geometric_line_from_native_readback(self):
         # GGETCOLOR readbacks with a solid pen, including direction-dependent
         # ties, a zero-length line and a stroke crossing the clip.
