@@ -10,6 +10,7 @@ from .errors import Unsupported
 IDENTITY = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
 _MILLIMETERS_PER_INCH_F32, = unpack('<f', pack('<f', 25.4))
 _BITMAP_IDENTITY_SCALE_LIMIT = 5_000 * 2 ** -23
+_PLAYBACK_IDENTITY_SCALE_LIMIT = .001
 
 
 def _bounded_transform(matrix):
@@ -91,10 +92,13 @@ def _playback_axis(start, end, pixels, millimeters, axis, apply_scale):
     far = (floor(16 * far + .5) + 15) // 16 - 1
     if near == far:
         return 0.0, 0.0
-    extent = (end - start) * pixels
-    unit = 100 * millimeters
-    playback_scale, = unpack('<f', pack('<f', (far - near) * unit / extent))
-    return playback_scale, near - playback_scale * (start * pixels / unit)
+    # Playback maps the physical frame into the enclosed destination first.
+    # The reference-device unit conversion is a separate binary32 operation.
+    frame_scale = _float32_down((far - near) / (end - start))
+    unit = _float32_down(100 * millimeters / pixels)
+    playback_scale = _float32_down(frame_scale * unit)
+    playback_origin = _float32_down(near - _float32_down(start * frame_scale))
+    return playback_scale, playback_origin
 
 
 def physical_frame(box, device):
@@ -111,6 +115,10 @@ def physical_frame(box, device):
     apply_scale = max(abs(horizontal[2] - 1), abs(vertical[2] - 1)) >= _BITMAP_IDENTITY_SCALE_LIMIT
     a, x = _playback_axis(left, right, px, mm_x, horizontal, apply_scale)
     d, y = _playback_axis(top, bottom, py, mm_y, vertical, apply_scale)
+    # Native rectangular playback snaps both scales together and retains
+    # the offsets computed before the snap.
+    if max(abs(a - 1), abs(d - 1)) < _PLAYBACK_IDENTITY_SCALE_LIMIT:
+        a = d = 1.0
     matrix = unpack('<6f', pack('<6f', *_bounded_transform((a, 0, 0, d, x, y))))
     return horizontal[0], vertical[0], matrix
 

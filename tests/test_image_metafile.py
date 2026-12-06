@@ -532,6 +532,23 @@ class MetafileTests(unittest.TestCase):
         self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(),
                          '80d9b9b49f0de882cf00cc6bd40ed32885bd9f43cf6f64f8458e877c06dc4927')
 
+    def test_affine_rectangle_frame_rounding_against_native_readback(self):
+        raw = bytearray(emf([
+            emf_record(39, '4I', 1, 0, 0xA0A020, 0), emf_record(37, 'I', 1),
+            emf_record(38, '2I2iI', 2, 0, 1, 0, 0x0040F0), emf_record(37, 'I', 2),
+            emf_record(35, '6f', 1.63671875, -.4453125, -.51953125, .61, 5.0625, 2.0625),
+            emf_record(43, '4i', 1, 1, 15, 14),
+        ], bounds=(-35, -35, 100, 100)))
+        pack_into('<4i', raw, 24, -11, 17, 301, 315)
+        pack_into('<4i', raw, 72, 100, 100, 10, 10)
+        # Exact fixture and full canvas from the Emuera GGETCOLOR readback.
+        self.assertEqual(sha256(raw).hexdigest(),
+                         '62d2b2df2a2936ac65a2ce5d1831236cc1a2fc599a37619aa9e2520094bc99e9')
+        bitmap = decode_metafile(raw)
+        self.assertEqual((bitmap.width, bitmap.height), (32, 31))
+        self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(),
+                         '6a07cd4eedfe8edfab35b397dd17cd7fb5b6008103c1fdef43c88fcac937318b')
+
     def test_affine_polygon_preserves_wide_edges_beside_projection_tie(self):
         raw = bytearray(emf([
             emf_record(30, '4i', 1, 1, 25, 24),
