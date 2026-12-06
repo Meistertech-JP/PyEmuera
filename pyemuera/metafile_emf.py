@@ -7,6 +7,8 @@ from .errors import Unsupported
 
 
 IDENTITY = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
+_MILLIMETERS_PER_INCH_F32, = unpack('<f', pack('<f', 25.4))
+_BITMAP_IDENTITY_SCALE_LIMIT = 5_000 * 2 ** -23
 
 
 def _bounded_transform(matrix):
@@ -43,39 +45,55 @@ def world_transform(current, matrix, mode=4):
     return matrix
 
 
-def _frame_axis(start, end, pixels, millimeters):
-    denominator = 100 * millimeters
-    origin = start * pixels
-    finish = end * pixels
-    extent = finish - origin
+def _float32_down(value):
+    """Round to the greatest binary32 value no greater than value."""
+    encoded = pack('<f', value)
+    nearest, = unpack('<f', encoded)
+    if nearest <= value:
+        return nearest
+    bits, = unpack('<I', encoded)
+    neighbor = bits + 1 if value < 0 else bits - 1
+    return unpack('<f', pack('<I', neighbor))[0]
 
-    # The canvas includes the far edge. At an exact half-pixel extent
-    # GDI+ uses the smaller size. The signed origin rounds towards zero
-    # at halves before being subtracted from the destination rectangle.
-    dimension = (2 * extent + denominator - 1) // (2 * denominator) + 1
-    offset = (2 * abs(origin) + denominator - 1) // (2 * denominator)
-    if origin < 0:
-        offset = -offset
 
-    # First quantize both corners on the 1/16-pixel grid, then enclose
-    # them on the integer grid used by metafile playback.
-    # In a one-pixel bitmap, the fixed-point half step at either edge
-    # moves towards the origin. With a wider bitmap, ties round to even.
-    near = _frame_edge(origin, denominator, single_pixel=dimension == 1)
-    far = _frame_edge(finish, denominator, single_pixel=dimension == 1)
+def _bitmap_axis(start, end, pixels, millimeters):
+    # EMF frames are in hundredths of a millimeter. Bitmap loading converts
+    # through DPI with downward single-precision rounding and includes the
+    # far edge in the floating size.
+    dpi = _float32_down(_float32_down(pixels / millimeters) * _MILLIMETERS_PER_INCH_F32)
+    ratio = _float32_down(dpi / 2540)
+    origin = _float32_down(_float32_down(start) * ratio)
+    span = _float32_down(_float32_down(_float32_down(end - start) * ratio) + 1)
+    offset = floor(_float32_down(origin + .5))
+    dimension = floor(_float32_down(span + .5))
+    scale = _float32_down(span / dimension)
+
+    # Map the origin adjustment through the source and destination extents.
+    # The extents are equal for a bitmap import, but rounding the product
+    # before division can still alter the result at the 1/32-pixel boundary.
+    delta = _float32_down(origin - offset)
+    delta = _float32_down(_float32_down(delta * dimension) / dimension)
+    delta = _float32_down(_float32_down(delta + offset) - offset)
+    shift = _float32_down(delta + _float32_down(-offset * scale))
+    return dimension, offset, scale, shift
+
+
+def _playback_axis(start, end, pixels, millimeters, axis, apply_scale):
+    dimension, offset, scale, shift = axis
+    if not apply_scale:
+        scale = 1.0
+    near = _float32_down(_float32_down(offset * scale) + shift)
+    far = _float32_down(_float32_down((offset + dimension) * scale) + shift)
+    # Round onto the 1/16-pixel grid before enclosing the destination.
+    # Playback uses the last included pixel as the far corner.
+    near = (floor(16 * near + .5) + 15) // 16
+    far = (floor(16 * far + .5) + 15) // 16 - 1
     if near == far:
-        return dimension, 0.0, 0.0
-    scale, = unpack('<f', pack('<f', (far - near) * denominator / extent))
-    shift = near - offset - scale * (origin / denominator)
-    return dimension, scale, shift
-
-
-def _frame_edge(numerator, denominator, *, single_pixel=False):
-    fixed, remainder = divmod(16 * numerator, denominator)
-    round_tie_up = numerator < 0 if single_pixel else fixed % 2 != 0
-    if 2 * remainder > denominator or (2 * remainder == denominator and round_tie_up):
-        fixed += 1
-    return (fixed + 15) // 16
+        return 0.0, 0.0
+    extent = (end - start) * pixels
+    unit = 100 * millimeters
+    playback_scale, = unpack('<f', pack('<f', (far - near) * unit / extent))
+    return playback_scale, near - playback_scale * (start * pixels / unit)
 
 
 def physical_frame(box, device):
@@ -85,10 +103,15 @@ def physical_frame(box, device):
         raise ValueError('Invalid EMF physical frame or reference device')
     if max(map(abs, (*box, *device))) >= 1 << 24:
         raise Unsupported('EMF reference device or frame exceeds the coordinate range')
-    width, a, x = _frame_axis(left, right, px, mm_x)
-    height, d, y = _frame_axis(top, bottom, py, mm_y)
+    horizontal = _bitmap_axis(left, right, px, mm_x)
+    vertical = _bitmap_axis(top, bottom, py, mm_y)
+    # A near-identity transform translates the rectangle as a pair. A
+    # nontrivial scale on either axis selects affine arithmetic for both.
+    apply_scale = max(abs(horizontal[2] - 1), abs(vertical[2] - 1)) >= _BITMAP_IDENTITY_SCALE_LIMIT
+    a, x = _playback_axis(left, right, px, mm_x, horizontal, apply_scale)
+    d, y = _playback_axis(top, bottom, py, mm_y, vertical, apply_scale)
     matrix = unpack('<6f', pack('<6f', *_bounded_transform((a, 0, 0, d, x, y))))
-    return width, height, matrix
+    return horizontal[0], vertical[0], matrix
 
 
 def _subpixel(value):
