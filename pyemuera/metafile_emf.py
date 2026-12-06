@@ -177,7 +177,7 @@ def _quantized_pen_tip(value):
 
 
 def affine_pen_axes(matrix):
-    """Return the axes of a one-pixel pen with axial edge support."""
+    """Return the nib and whether its support can snap to a diagonal corner."""
     a, b, c, d, _, _ = matrix
     if any(floor(abs(value) + 9 / 16) != 1 for value in (a, d)):
         return None
@@ -192,11 +192,16 @@ def affine_pen_axes(matrix):
     fixed_a, fixed_b, fixed_c, fixed_d = map(_subpixel, (a, b, c, d))
     if (fixed_a == fixed_d and fixed_b == -fixed_c
             or fixed_a == -fixed_d and fixed_b == fixed_c):
-        return (8, 0), (0, 8)
-    # With more skew, the support may reach a diagonal grid corner.
-    if max(abs(x_tip[1]), abs(y_tip[0])) >= 4:
-        return None
-    return x_tip, y_tip
+        return ((8, 0), (0, 8)), False
+    diagonal = max(abs(x_tip[1]), abs(y_tip[0])) >= 4
+    if diagonal:
+        # Do not select diagonal support on the boundary of the circular
+        # or thin-pen cases. The native path can snap to axial support there.
+        if (area ** 2 == 4 ** 2 * longest_squared
+                or (fixed_a == fixed_d and abs(fixed_b + fixed_c) <= 1)
+                or (fixed_a == -fixed_d and abs(fixed_b - fixed_c) <= 1)):
+            return None
+    return (x_tip, y_tip), diagonal
 
 
 def affine_pen_edge_pixels(start, end, axes, clip):
@@ -232,13 +237,26 @@ def _horizontal_pen_support(axes, direction):
     return abs(_cross(axes[0], direction)) > abs(_cross(axes[1], direction))
 
 
-def affine_pen_outline_parts(points, axes):
+def _supported_tip(axes, direction, across_x):
+    tip = axes[0] if across_x else axes[1]
+    return tip if _cross(tip, direction) > 0 else (-tip[0], -tip[1])
+
+
+def _snap_pen_tip(tip):
+    return tuple((8 if value > 0 else -8) if abs(value) >= 4 else 0 for value in tip)
+
+
+def affine_pen_outline_parts(points, axes, *, diagonal=False):
     """Yield winding contours for an affine one-pixel stroke and its joins."""
     next_points = points[1:] + points[:1]
     directions = [(x1 - x0, y1 - y0) for (x0, y0), (x1, y1) in zip(points, next_points)]
     horizontal = [_horizontal_pen_support(axes, direction) for direction in directions]
-    normals = [(8 if dy > 0 else -8, 0) if across_x else (0, -8 if dx > 0 else 8)
-               for across_x, (dx, dy) in zip(horizontal, directions)]
+    supports = [_supported_tip(axes, direction, across_x) for direction, across_x in zip(directions, horizontal)]
+    if diagonal:
+        normals = [_snap_pen_tip(tip) for tip in supports]
+    else:
+        normals = [(8 if dy > 0 else -8, 0) if across_x else (0, -8 if dx > 0 else 8)
+                   for across_x, (dx, dy) in zip(horizontal, directions)]
     x_tip, y_tip = axes
     tips = (x_tip, y_tip, (-x_tip[0], -x_tip[1]), (-y_tip[0], -y_tip[1]))
 
@@ -249,10 +267,8 @@ def affine_pen_outline_parts(points, axes):
         if not turn or normals[index - 1] == normals[index]:
             continue
         side = 1 if turn > 0 else -1
-        first_axis = axes[0 if horizontal[index - 1] else 1]
-        last_axis = axes[0 if horizontal[index] else 1]
-        first_tip = first_axis if side * _cross(first_axis, incoming) > 0 else (-first_axis[0], -first_axis[1])
-        last_tip = last_axis if side * _cross(last_axis, outgoing) > 0 else (-last_axis[0], -last_axis[1])
+        first_tip = tuple(side * v for v in supports[index - 1])
+        last_tip = tuple(side * v for v in supports[index])
 
         # Follow the unsnapped nib supports around the turn. The snapped
         # normals still anchor the two ends of the outline at the edges.

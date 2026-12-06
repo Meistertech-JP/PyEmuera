@@ -693,19 +693,26 @@ class _Canvas:
         self.fill_contours(self.colors['brush'], contours, scale=16, winding=self.winding_fill)
         if self.colors['pen'] is None:
             return
-        axes = affine_pen_axes(self.emf_transform) if use_affine_pen and self.emf_outline_pen else None
+        pen = affine_pen_axes(self.emf_transform) if use_affine_pen and self.emf_outline_pen else None
         for points in contours:
-            if axes is not None:
-                self.emf_affine_pen_outline(points, axes)
+            if pen is not None:
+                axes, diagonal = pen
+                self.emf_affine_pen_outline(points, axes, diagonal=diagonal)
                 continue
             for start, end in zip(points, points[1:] + points[:1]):
                 self.emf_line(start, end)
 
-    def emf_affine_pen_outline(self, points, axes):
+    def emf_affine_pen_outline(self, points, axes, *, diagonal):
         points = [point for i, point in enumerate(points) if point != points[i - 1]]
         if len(points) < 2:
             return
         color = self.colors['pen']
+        left, top, right, bottom = self.clip
+        if diagonal:
+            parts = list(affine_pen_outline_parts(points, axes, diagonal=True))
+            for y, start, end in self.polygon_spans(parts, scale=16, winding=True, sample_rows=range(top, bottom)):
+                self.fill(color, start, y, end, y + 1)
+            return
         x_bound = max(8, abs(axes[0][0]), abs(axes[1][0]))
         y_bound = max(8, abs(axes[0][1]), abs(axes[1][1]))
 
@@ -719,7 +726,6 @@ class _Canvas:
                 self.fill(color, x, y, x + 1, y + 1)
 
         # The outline is needed only at samples within a nib of a vertex.
-        left, top, right, bottom = self.clip
         columns_by_row = {}
         for x, y in points:
             first = max(left, -(-(x - x_bound) // 16))

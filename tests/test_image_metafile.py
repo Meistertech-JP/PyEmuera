@@ -478,6 +478,20 @@ class MetafileTests(unittest.TestCase):
         bitmap = decode_metafile(raw)
         self.assertEqual((bitmap.width, bitmap.height), (681, 681))
 
+    def test_diagonal_one_pixel_polygon_pen_against_native_readback(self):
+        raw = bytearray(emf([
+            emf_record(35, '6f', -.845, -.63671875, -.50390625, 1.16, 22.0625, 6.4375),
+            emf_record(39, '4I', 1, 0, 0xA0A020, 0), emf_record(37, 'I', 1),
+            emf_record(38, '2I2iI', 2, 0, 1, 0, 0x0040F0), emf_record(37, 'I', 2),
+            emf_polygon([(1, 2), (5, 1), (13, 4), (16, 10), (13, 18), (4, 15)]),
+        ], bounds=(-35, -35, 100, 100)))
+        pack_into('<4i', raw, 24, -11, 17, 301, 315)
+        pack_into('<4i', raw, 72, 100, 100, 10, 10)
+        bitmap = decode_metafile(bytes(raw))
+        self.assertEqual((bitmap.width, bitmap.height), (32, 31))
+        self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(),
+                         '016a38b72c477c5637b8b3fb4caba1fd4a745e9a66b0ffe73e09c31c4d301c54')
+
     def test_wmf_vectors_with_unit_anisotropic_mapping(self):
         raw = wmf([
             wmf_record(0x0103, 'h', 8), wmf_record(0x020B, '2h', -2, 3), wmf_record(0x020C, '2h', 10, 11),
