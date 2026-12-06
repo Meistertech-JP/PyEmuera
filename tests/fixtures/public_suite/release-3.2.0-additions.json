@@ -115,6 +115,8 @@
   "test_image_metafile.MetafileTests.test_wmf_placeable_rectangle_boundaries",
   "test_image_metafile.MetafileTests.test_wmf_polygon_with_half_window_scale",
   "test_image_metafile.MetafileTests.test_wmf_scaled_cosmetic_vectors_and_rectangle_pen",
+  "test_image_metafile.MetafileTests.test_wmf_text_current_position_from_native_readback",
+  "test_image_metafile.MetafileTests.test_wmf_text_fractional_mapping_from_native_readback",
   "test_image_metafile.MetafileTests.test_wmf_text_origin_clip_and_drawing_order",
   "test_image_metafile.MetafileTests.test_wmf_vectors_with_unit_anisotropic_mapping",
   "test_image_tiff_ico.PortableTiffIcoTests.test_associated_tiff_alpha_is_copied_without_round_tripping",

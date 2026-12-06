@@ -7,7 +7,7 @@ Placeable WMF rectangles, rectangular clips, and cosmetic lines and polygons
 support MM_TEXT and positive anisotropic mapping. Rectangle borders also cover
 fractional device pen widths within the measured range.
 Solid lines and polygon outlines cover equal device pen widths of two to six pixels.
-WMF text playback covers 96-unit frames at unit or half scale on each axis.
+WMF text uses the same placeable frame and positive window mapping as shapes.
 EMF playback uses a zero-origin frame with a device-pixel grid.
 Fractional EMF playback is limited to a default-pen rectangle.
 
@@ -201,10 +201,13 @@ def _wmf_dimension(length, units_per_inch):
                      or (twice == units_per_inch and length * 64 % units_per_inch == 0))
 
 
+def _wmf_subpixel(value, pixels, window_extent):
+    magnitude = _round_coordinate(abs(value) * pixels * 16, window_extent)
+    return -magnitude if value < 0 else magnitude
+
+
 def _wmf_device_coordinate(offset, pixels, window_extent):
-    # WMF geometry snaps to a 1/16-pixel grid before rounding to pixels.
-    subpixel = _round_coordinate(offset * pixels * 16, window_extent)
-    return _round_coordinate(subpixel, 16)
+    return _round_coordinate(_wmf_subpixel(offset, pixels, window_extent), 16)
 
 
 def _color(color):
@@ -290,6 +293,7 @@ class _Canvas:
         self.remaining_paint = _MAX_PAINT
         self.remaining_vector_work = _MAX_VECTOR_WORK
         self.position = (0, 0)
+        self.wmf_text_position = None
         self.emf = emf
         self.objects = [None] * handles
         self.selection = {'pen': None, 'brush': None, 'font': None}
@@ -398,12 +402,16 @@ class _Canvas:
             raise ValueError('Metafile exceeds the vector work budget')
 
     def device(self, point, origin, extent):
-        ox, oy = origin
-        x, y = point[0] - ox, point[1] - oy
         if extent is None:
-            return x, y
-        return (_wmf_device_coordinate(x, self.width, extent[0]),
-                _wmf_device_coordinate(y, self.height, extent[1]))
+            return point[0] - origin[0], point[1] - origin[1]
+        return tuple(_round_coordinate(value, 16)
+                     for value in self.wmf_subpixels(point, origin, extent))
+
+    def wmf_subpixels(self, point, origin, extent):
+        # Absolute coordinates and the origin snap separately before subtraction.
+        return tuple(_wmf_subpixel(value, pixels, units) - _wmf_subpixel(offset, pixels, units)
+                     for value, offset, pixels, units in
+                     zip(point, origin, (self.width, self.height), extent))
 
     def vector(self, op, points, *, origin=(0, 0), extent=None, pen_width=1):
         if op == 'polygon':
@@ -415,9 +423,13 @@ class _Canvas:
         if max(abs(x), abs(y)) > 32768:
             raise Unsupported('Metafile vector exceeds the coordinate range')
         old = self.position
+        text_position = self.wmf_text_position
         self.position = (x, y)
+        self.wmf_text_position = None
         if op == 'line_to':
-            self.stroke(self.device(old, origin, extent), self.device(points, origin, extent), pen_width)
+            start = (self.device(old, origin, extent) if text_position is None
+                     else tuple(value // 16 for value in text_position))
+            self.stroke(start, self.device(points, origin, extent), pen_width)
 
     def stroke(self, start, end, width=1):
         pen = self.colors['pen']
@@ -690,11 +702,8 @@ def _play_wmf(raw):
         elif op == 'delete':
             canvas.delete(p[0])
         elif op in _TEXT_OPS:
-            _wmf_extent(mode, extent, frame_extent)
-            if inch != 96 or (extent is not None and any(
-                    units not in (pixels, 2 * pixels) for units, pixels in zip(extent, dimensions))):
-                raise Unsupported('WMF text window scale must be one or one-half on a 96-unit frame')
-            text.play(canvas, op, p, origin=origin, extent=extent)
+            device_extent = _wmf_extent(mode, extent, frame_extent)
+            text.play(canvas, op, p, origin=origin, extent=device_extent)
 
 
 def _wmf_extent(mode, extent, frame_extent):

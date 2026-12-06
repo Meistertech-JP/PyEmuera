@@ -1,6 +1,6 @@
 """Text state and painting shared by the portable WMF and EMF players."""
 
-from math import ceil, cos, floor, radians, sin
+from math import ceil, cos, floor, hypot, radians, sin
 
 from .errors import Unsupported
 from .metafile_text_records import LogFont, decode_ansi, emf_font, emf_text, wmf_font, wmf_text
@@ -27,6 +27,11 @@ def stock_font(handle):
 def _rotate(angle):
     angle = radians((angle % 3600) / 10)
     return round(cos(angle), 14), round(sin(angle), 14)
+
+
+def _round_signed(value):
+    magnitude = floor(abs(value) + 0.5)
+    return -magnitude if value < 0 else magnitude
 
 
 def _paint(canvas, color, origin, size, axes, coverage=None, *, aliased=False):
@@ -220,16 +225,30 @@ class TextPlayback:
         if sum(abs(x) + abs(y) for x, y in advances) > 32768:
             raise Unsupported('Metafile text advances exceed the coordinate range')
 
-        point = canvas.position if self.alignment & 1 else record.point
+        update_position = bool(self.alignment & 1)
+        point = canvas.position if update_position else record.point
         if max(map(abs, point)) > 32768:
             raise Unsupported('Metafile text origin exceeds the coordinate range')
-        x, y = canvas.device(point, origin, extent)
+        if update_position and not canvas.emf:
+            device_position = canvas.wmf_text_position
+            if device_position is None:
+                device_position = canvas.wmf_subpixels(point, origin, extent)
+            x, y = (value / 16 for value in device_position)
+        else:
+            x, y = canvas.device(point, origin, extent)
         sx, sy = (canvas.width / extent[0], canvas.height / extent[1]) if extent else (1, 1)
         cosine, sine = _rotate(style.escapement)
-        orientation = style.orientation if canvas.emf and record.scale is None else style.escapement
-        glyph_cos, glyph_sin = _rotate(orientation)
-        run_axes = (sx * cosine, sx * sine, -sy * sine, sy * cosine)
-        glyph_axes = (sx * glyph_cos, sx * glyph_sin, -sy * glyph_sin, sy * glyph_cos)
+        if canvas.emf:
+            orientation = style.orientation if record.scale is None else style.escapement
+            glyph_cos, glyph_sin = _rotate(orientation)
+            run_axes = (sx * cosine, sx * sine, -sy * sine, sy * cosine)
+            glyph_axes = (sx * glyph_cos, sx * glyph_sin, -sy * glyph_sin, sy * glyph_cos)
+        else:
+            # WMF escapement is a device angle even under anisotropic mapping.
+            # Transform the lengths of the baselines, keeping their directions.
+            along = 1 / hypot(cosine / sx, sine / sy)
+            across = 1 / hypot(sine / sx, cosine / sy)
+            run_axes = glyph_axes = (along * cosine, across * sine, -along * sine, across * cosine)
 
         def run_point(u, v):
             return x + run_axes[0] * u + run_axes[1] * v, y + run_axes[2] * u + run_axes[3] * v
@@ -256,6 +275,16 @@ class TextPlayback:
             if enabled:
                 _paint(canvas, self.foreground, run_point(start_u + min(0, dx), start_v + offset),
                        (abs(dx), thickness), run_axes)
-        if self.alignment & 1:
+        if update_position and not canvas.emf:
+            # GDI keeps a WMF text cursor in device subpixels. RIGHT retreats
+            # by the run width, and CENTER leaves the cursor at its reference.
+            direction = {0: 1, 2: -1, 6: 0}[horizontal]
+            forward = _round_signed(dx * along * 16)
+            downward = _round_signed(dy * across * 16)
+            canvas.wmf_text_position = (
+                device_position[0] + direction * _round_signed(forward * cosine + downward * sine),
+                device_position[1] + direction * _round_signed(-forward * sine + downward * cosine),
+            )
+        elif update_position:
             canvas.position = (point[0] + round(dx * cosine + dy * sine),
                                point[1] + round(-dx * sine + dy * cosine))

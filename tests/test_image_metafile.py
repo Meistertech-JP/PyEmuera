@@ -164,6 +164,67 @@ def vector_canvases():
 
 
 class MetafileTests(unittest.TestCase):
+    def test_wmf_text_fractional_mapping_from_native_readback(self):
+        # Empty ETO_OPAQUE records let ERB observe the mapped edges without
+        # relying on an installed font. These cases cover signed half ties.
+        samples = (
+            ((3, 4, 27, 24), 72, None, None, (5, 6, 12, 11), None, (32, 27),
+             '939cf2f001c1d7101841f573d52f5ef81919af35b58f7ecb32785a737ab8123e'),
+            ((-8, 3, 26, 35), 144, (0, -1), None, (5, 2, 20, 21), None, (23, 21),
+             '255f45d1e6110f648c98f8300208b44b325d2b7b392c6506cd9a3b0eaebbad35'),
+            ((0, 0, 19, 9), 48, (-7, -9), (64, 52), (-30, -30, 100, 100),
+             (13, -3, 46, 40), (38, 18),
+             '600f35932cd7fe15add5afe76386c9799a421df6cb2a302905e972fd76b6abb0'),
+        )
+        for bounds, inch, origin, extent, box, clip, size, digest in samples:
+            with self.subTest(bounds=bounds, inch=inch):
+                records = []
+                if extent is not None:
+                    records.append(wmf_record(0x0103, 'h', 8))
+                if origin is not None:
+                    records.append(wmf_record(0x020B, 'hh', *origin[::-1]))
+                if extent is not None:
+                    records.append(wmf_record(0x020C, 'hh', *extent[::-1]))
+                if clip is not None:
+                    records.append(wmf_box(0x0416, *clip))
+                records.extend((wmf_record(0x0102, 'H', 1), wmf_record(0x0201, 'I', 0xC03020),
+                                wmf_record(0x0A32, '3hH4h', 1, 1, 0, 2, *box)))
+                bitmap = decode_portable(wmf(records, bounds=bounds, inch=inch))
+                self.assertEqual((bitmap.width, bitmap.height), size)
+                self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), digest)
+
+    def test_wmf_text_current_position_from_native_readback(self):
+        # Draw a line after an explicitly spaced run of blank glyphs to
+        # observe the device current position independently of font metrics.
+        samples = (
+            ((28, 22), (-3, 0), (24, 20), (5, 10), ((3, 3), (3, 2)), 1, 0, (20, 10),
+             'c854bec190d1fe4a9504c03ceb79aa5a9a5ecdd801b85018d85996c27b468942'),
+            ((28, 20), (2, -3), (21, 27), (16, 14), ((3, 4), (2, 1)), 3, 0, (21, 14),
+             'c71bcb4872bfb86cc034724a47ece1cd510bf6998109b36a8e33d51d0451aa86'),
+            ((24, 21), (2, 2), (17, 25), (8, 14), ((2, 5),), 7, 0, (16, 22),
+             '5146ecbdeb743d65ea473ccc50cbb44faaccde11b6a973d1db928beeca191331'),
+            ((47, 25), (-3, 0), (20, 41), (7, 20), ((3, 4),), 1, 450, (15, 20),
+             '3bcefeb8aafeba7731722c67249b2ee84ca16667264ea2f70211121bbd729b50'),
+        )
+        font = SimpleNamespace(ascent=7, descent=1, glyph=lambda _character: SimpleNamespace(
+            left=0, top=0, width=0, height=0, coverage=b'', advance=3))
+        for size, origin, extent, initial, spacing, align, angle, end, digest in samples:
+            with self.subTest(size=size, align=align, angle=angle):
+                style = pack('<5h8B', -8, 0, angle, angle, 400, 0, 0, 0, 0, 0, 0, 3, 0x22)
+                records = [
+                    wmf_record(0x0103, 'h', 8), wmf_record(0x020B, 'hh', *origin[::-1]),
+                    wmf_record(0x020C, 'hh', *extent[::-1]), wmf_record(0x0102, 'H', 1),
+                    wmf_record(0x02FB, '38s', style + b'Arial'), wmf_record(0x012D, 'H', 0),
+                    wmf_record(0x02FA, 'HhhI', 0, 0, 0, 0x004090), wmf_record(0x012D, 'H', 1),
+                    wmf_record(0x012E, 'H', align), wmf_record(0x0214, '2h', *initial[::-1]),
+                ]
+                records.extend(wmf_record(0x0A32, '3hH2s2h', 9, 2, 2, 0, b'  ', *pair) for pair in spacing)
+                records.append(wmf_record(0x0213, '2h', *end[::-1]))
+                with patch('pyemuera.metafile_fonts.select_font', return_value=font):
+                    bitmap = decode_portable(wmf(records, bounds=(0, 0, *size)))
+                self.assertEqual((bitmap.width, bitmap.height), size)
+                self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), digest)
+
     def test_wmf_text_origin_clip_and_drawing_order(self):
         font = SimpleNamespace(ascent=3, descent=1)
         font.glyph = lambda _character: SimpleNamespace(left=0, top=3, width=4, height=3,
