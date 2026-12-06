@@ -2,6 +2,7 @@
 
 from math import floor, isfinite
 from struct import pack, unpack
+from typing import NamedTuple
 
 from .errors import Unsupported
 
@@ -184,29 +185,59 @@ def _stable_wide_pen_component(value):
     return _quantized_pen_tip(low) == _quantized_pen_tip(high)
 
 
-def affine_pen_axes(matrix):
-    """Return the nib and whether its support uses the general winding scan."""
+class AffinePen(NamedTuple):
+    axes: tuple[tuple[int, int], tuple[int, int]]
+    snapped: bool
+    repaired_axis: bool = False
+
+
+def _perpendicular_pixel_axis(axis, *, positive):
+    x, y = axis
+    if abs(x) == abs(y):
+        return None
+    step = 8 if positive else -8
+    if abs(x) > abs(y):
+        return 0, step if x > 0 else -step
+    return -step if y > 0 else step, 0
+
+
+def affine_pen_axes(matrix, *, rectangle=False):
+    """Resolve the quantized pen axes and the stroke path used to draw them."""
     a, b, c, d, _, _ = matrix
     widths = tuple(floor(abs(value) + 9 / 16) for value in (a, d))
     wide = widths in ((2, 1), (1, 2))
-    if widths != (1, 1) and not wide:
+    if not wide and (rectangle or widths != (1, 1)):
         return None
     x_tip = _quantized_pen_tip(a), _quantized_pen_tip(b)
     y_tip = _quantized_pen_tip(c), _quantized_pen_tip(d)
-    area = x_tip[0] * y_tip[1] - x_tip[1] * y_tip[0]
-    longest_squared = max(sum(v * v for v in tip) for tip in (x_tip, y_tip))
-    # Beyond 1.5 device pixels the pen can have wider support. A projected
-    # half-axis shorter than four subpixels may use the thin-pen fallback.
-    if longest_squared >= (20 if wide else 12) ** 2 or area ** 2 < 4 ** 2 * longest_squared:
+    area = _cross(x_tip, y_tip)
+    x_length, y_length = (sum(v * v for v in tip) for tip in (x_tip, y_tip))
+    longest_squared = max(x_length, y_length)
+    if longest_squared >= (20 if wide else 12) ** 2:
         return None
     if wide:
-        if area ** 2 == 4 ** 2 * longest_squared or not all(map(_stable_wide_pen_component, (a, b, c, d))):
+        if not all(map(_stable_wide_pen_component, (a, b, c, d))):
             return None
-        return (x_tip, y_tip), True
+        if area ** 2 > 4 ** 2 * longest_squared:
+            return AffinePen((x_tip, y_tip), True)
+        if rectangle and area ** 2 < 4 ** 2 * longest_squared:
+            # Preserve the longer nib axis. A rectangle with a short
+            # projected half-axis widens along the perpendicular pixel axis.
+            if x_length >= y_length:
+                repaired = _perpendicular_pixel_axis(x_tip, positive=a * d >= b * c)
+                axes = (x_tip, repaired)
+            else:
+                repaired = _perpendicular_pixel_axis(y_tip, positive=a * d < b * c)
+                axes = (repaired, y_tip)
+            if repaired is not None:
+                return AffinePen(axes, True, repaired_axis=True)
+        return None
+    if area ** 2 < 4 ** 2 * longest_squared:
+        return None
     fixed_a, fixed_b, fixed_c, fixed_d = map(_subpixel, (a, b, c, d))
     if (fixed_a == fixed_d and fixed_b == -fixed_c
             or fixed_a == -fixed_d and fixed_b == fixed_c):
-        return ((8, 0), (0, 8)), False
+        return AffinePen(((8, 0), (0, 8)), False)
     diagonal = max(abs(x_tip[1]), abs(y_tip[0])) >= 4
     if diagonal:
         # Do not select diagonal support on the boundary of the circular
@@ -215,7 +246,7 @@ def affine_pen_axes(matrix):
                 or (fixed_a == fixed_d and abs(fixed_b + fixed_c) <= 1)
                 or (fixed_a == -fixed_d and abs(fixed_b - fixed_c) <= 1)):
             return None
-    return (x_tip, y_tip), diagonal
+    return AffinePen((x_tip, y_tip), diagonal)
 
 
 def affine_pen_edge_pixels(start, end, axes, clip):
@@ -251,17 +282,17 @@ def _horizontal_pen_support(axes, direction):
     return abs(_cross(axes[0], direction)) > abs(_cross(axes[1], direction))
 
 
-def affine_wide_pen_projection_tie(points, axes):
-    # Equal projections can snap to different lattice edges for a wide nib.
-    # Keep the cosmetic stroke until the native tie rule is known.
+def affine_wide_pen_tied_edges(edges, axes):
+    """Identify wide-nib edges whose equal projections can snap differently."""
     if max(abs(axes[0][0]), abs(axes[1][1])) < 12:
-        return False
-    for (x, y), (u, v) in zip(points, points[1:] + points[:1]):
+        return set()
+    ties = set()
+    for index, ((x, y), (u, v)) in enumerate(edges):
         direction = u - x, v - y
         first = abs(_cross(axes[0], direction))
         if first and first == abs(_cross(axes[1], direction)):
-            return True
-    return False
+            ties.add(index)
+    return ties
 
 
 def _supported_tip(axes, direction, across_x):
@@ -273,7 +304,7 @@ def _snap_pen_tip(tip):
     return tuple((-1 if value < 0 else 1) * (8 * ((abs(value) + 4) // 8)) for value in tip)
 
 
-def affine_pen_outline_parts(points, axes, *, snapped=False):
+def affine_pen_outline_parts(points, axes, *, snapped=False, repaired_axis=False, tied_edges=()):
     """Yield winding contours for an affine stroke and its joins."""
     next_points = points[1:] + points[:1]
     directions = [(x1 - x0, y1 - y0) for (x0, y0), (x1, y1) in zip(points, next_points)]
@@ -288,10 +319,12 @@ def affine_pen_outline_parts(points, axes, *, snapped=False):
     tips = (x_tip, y_tip, (-x_tip[0], -x_tip[1]), (-y_tip[0], -y_tip[1]))
 
     for index, ((x, y), (u, v), (nx, ny)) in enumerate(zip(points, next_points, normals)):
-        yield [(x + nx, y + ny), (u + nx, v + ny), (u - nx, v - ny), (x - nx, y - ny)]
+        if index not in tied_edges:
+            yield [(x + nx, y + ny), (u + nx, v + ny), (u - nx, v - ny), (x - nx, y - ny)]
         incoming, outgoing = directions[index - 1], directions[index]
         turn = _cross(incoming, outgoing)
-        if not turn or normals[index - 1] == normals[index]:
+        if (not turn or normals[index - 1] == normals[index]
+                or index in tied_edges or (index - 1) % len(points) in tied_edges):
             continue
         side = 1 if turn > 0 else -1
         first_tip = tuple(side * v for v in supports[index - 1])
@@ -302,7 +335,7 @@ def affine_pen_outline_parts(points, axes, *, snapped=False):
         first = tuple(side * value for value in normals[index - 1])
         last = side * nx, side * ny
         arc = [first]
-        if side > 0 and horizontal[index - 1] and first_tip != first:
+        if side > 0 and horizontal[index - 1] and first_tip != first and not repaired_axis:
             arc.append(first_tip)
         arc.extend(tip for tip in tips
                    if side * _cross(first_tip, tip) > 0 and side * _cross(tip, last_tip) > 0)

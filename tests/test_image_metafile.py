@@ -518,6 +518,35 @@ class MetafileTests(unittest.TestCase):
                 self.assertEqual((bitmap.width, bitmap.height), (32, 31))
                 self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), expected)
 
+    def test_affine_rectangle_with_thin_projected_axis_against_native_readback(self):
+        raw = bytearray(emf([
+            emf_record(35, '6f', 1.8, -.5, -.35, .65, 3.625, 3.25),
+            emf_record(39, '4I', 1, 0, 0xA0A020, 0), emf_record(37, 'I', 1),
+            emf_record(38, '2I2iI', 2, 0, 1, 0, 0x0040F0), emf_record(37, 'I', 2),
+            emf_record(43, '4i', 0, 0, 8, 9),
+            emf_polygon([(0, 13), (6, 17), (9, 10), (3, 10)]),
+        ], bounds=(-30, -30, 100, 100)))
+        pack_into('<4i', raw, 24, -5, -5, 260, 270)
+        bitmap = decode_metafile(bytes(raw))
+        self.assertEqual((bitmap.width, bitmap.height), (27, 28))
+        self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(),
+                         '80d9b9b49f0de882cf00cc6bd40ed32885bd9f43cf6f64f8458e877c06dc4927')
+
+    def test_affine_polygon_preserves_wide_edges_beside_projection_tie(self):
+        raw = bytearray(emf([
+            emf_record(30, '4i', 1, 1, 25, 24),
+            emf_record(39, '4I', 1, 0, 0xA0A020, 0), emf_record(37, 'I', 1),
+            emf_record(38, '2I2iI', 2, 0, 1, 0, 0x0040F0), emf_record(37, 'I', 2),
+            emf_record(35, '6f', 1.89453125, -.18359375, .49609375, -.97, 3.875, 23.5),
+            emf_polygon([(1, 2), (12, 14), (15, 1)]),
+        ], bounds=(-35, -35, 100, 100)))
+        pack_into('<4i', raw, 24, -11, 17, 301, 315)
+        pack_into('<4i', raw, 72, 100, 100, 10, 10)
+        bitmap = decode_metafile(bytes(raw))
+        self.assertEqual((bitmap.width, bitmap.height), (32, 31))
+        self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(),
+                         '120c1ff6e0bbc6649d1dcd2c8dc5cb21c04972b0bee72c09447938503cee4b89')
+
     def test_wmf_vectors_with_unit_anisotropic_mapping(self):
         raw = wmf([
             wmf_record(0x0103, 'h', 8), wmf_record(0x020B, '2h', -2, 3), wmf_record(0x020C, '2h', 10, 11),

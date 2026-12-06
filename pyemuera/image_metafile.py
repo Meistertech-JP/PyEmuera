@@ -29,7 +29,7 @@ from .errors import Unsupported
 from .graphics_memory import Bitmap
 from .metafile_emf import (
     IDENTITY, affine_pen_axes, affine_pen_edge_pixels, affine_pen_outline_parts,
-    affine_wide_pen_projection_tie, axis_pen_nib, compose,
+    affine_wide_pen_tied_edges, axis_pen_nib, compose,
     cosmetic_line_pixels, device_subpixels, pen_has_outline, physical_frame,
     snap_text_cursor, widened_outline, world_transform,
 )
@@ -516,7 +516,8 @@ class _Canvas:
                 self.polygon([[self.device(point, origin, extent) for point in contour]
                               for contour in points], pen_width)
             else:
-                self.emf_polygon(points, use_affine_pen=True)
+                pen = affine_pen_axes(self.emf_transform) if self.emf_outline_pen else None
+                self.emf_polygon(points, pen)
             return
         x, y = points
         if max(abs(x), abs(y)) > 32768:
@@ -687,33 +688,29 @@ class _Canvas:
         for x, y in cosmetic_line_pixels(start, end, self.clip):
             self.fill(self.colors['pen'], x, y, x + 1, y + 1)
 
-    def emf_polygon(self, contours, *, use_affine_pen=False):
+    def emf_polygon(self, contours, pen=None):
         contours = [[device_subpixels(self.emf_transform, point) for point in points]
                     for points in contours]
         self.charge_vector_work(sum(map(len, contours)))
         self.fill_contours(self.colors['brush'], contours, scale=16, winding=self.winding_fill)
         if self.colors['pen'] is None:
             return
-        pen = affine_pen_axes(self.emf_transform) if use_affine_pen and self.emf_outline_pen else None
         for points in contours:
             if pen is not None:
-                axes, snapped = pen
-                if not affine_wide_pen_projection_tie(points, axes):
-                    self.emf_affine_pen_outline(points, axes, snapped=snapped)
-                    continue
+                self.emf_affine_pen_outline(points, pen)
+                continue
             for start, end in zip(points, points[1:] + points[:1]):
                 self.emf_line(start, end)
 
-    def emf_affine_pen_outline(self, points, axes, *, snapped):
+    def emf_affine_pen_outline(self, points, pen):
         points = [point for i, point in enumerate(points) if point != points[i - 1]]
         if len(points) < 2:
             return
         color = self.colors['pen']
         left, top, right, bottom = self.clip
-        if snapped:
-            parts = list(affine_pen_outline_parts(points, axes, snapped=True))
-            for y, start, end in self.polygon_spans(parts, scale=16, winding=True, sample_rows=range(top, bottom)):
-                self.fill(color, start, y, end, y + 1)
+        axes = pen.axes
+        if pen.snapped:
+            self.emf_snapped_pen_outline(points, pen)
             return
         x_bound = max(8, abs(axes[0][0]), abs(axes[1][0]))
         y_bound = max(8, abs(axes[0][1]), abs(axes[1][1]))
@@ -745,6 +742,38 @@ class _Canvas:
             for x in columns[bisect_left(columns, first):bisect_left(columns, stop)]:
                 self.fill(color, x, y, x + 1, y + 1)
 
+    def emf_snapped_pen_outline(self, points, pen):
+        edges = list(zip(points, points[1:] + points[:1]))
+        ties = affine_wide_pen_tied_edges(edges, pen.axes)
+        parts = list(affine_pen_outline_parts(points, pen.axes, snapped=True,
+                                             repaired_axis=pen.repaired_axis, tied_edges=ties))
+        color = self.colors['pen']
+        _, top, _, bottom = self.clip
+        if parts:
+            for y, start, end in self.polygon_spans(parts, scale=16, winding=True, sample_rows=range(top, bottom)):
+                self.fill(color, start, y, end, y + 1)
+
+        # Preserve the half-open cosmetic edge where its support is tied.
+        # The adjacent edge supplies the coverage at the omitted join.
+        for index in sorted(ties):
+            start, end = edges[index]
+            self.emf_line(start, end)
+            before, after = (index - 1) % len(edges), (index + 1) % len(edges)
+            if before not in ties:
+                self.emf_cosmetic_join(*edges[before], start)
+            if after not in ties:
+                self.emf_cosmetic_join(*edges[after], end)
+
+    def emf_cosmetic_join(self, start, end, corner):
+        x, y = corner
+        left, top, right, bottom = self.clip
+        bounds = (max(left, -(-(x - 8) // 16)), max(top, -(-(y - 8) // 16)),
+                  min(right, (x + 8) // 16 + 1), min(bottom, (y + 8) // 16 + 1))
+        if bounds[0] >= bounds[2] or bounds[1] >= bounds[3]:
+            return
+        for u, v in cosmetic_line_pixels(start, end, bounds):
+            self.fill(self.colors['pen'], u, v, u + 1, v + 1)
+
     def emf_rectangle(self, box):
         x0, y0, x1, y1 = box
         if self.emf_transform == IDENTITY:
@@ -755,6 +784,10 @@ class _Canvas:
             nib = axis_pen_nib(self.emf_transform)
             if nib is not None:
                 self.emf_wide_rectangle(points, *nib)
+                return
+            if self.emf_transform[1] or self.emf_transform[2]:
+                pen = affine_pen_axes(self.emf_transform, rectangle=True)
+                self.emf_polygon((points,), pen)
                 return
         self.emf_polygon((points,))
 
