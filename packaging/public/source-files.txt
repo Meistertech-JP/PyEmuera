@@ -351,6 +351,7 @@ pyemuera/load_reachability.py
 pyemuera/load_registration.py
 pyemuera/metafile_font_freetype.py
 pyemuera/metafile_fonts.py
+pyemuera/metafile_stroke.py
 pyemuera/metafile_text.py
 pyemuera/metafile_text_records.py
 pyemuera/name_diagnostics.py
