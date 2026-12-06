@@ -1,7 +1,7 @@
 """Bounded, standard-library playback into the straight ARGB import canvas.
 
 The allowlists cover axis-aligned rectangles, lines with cosmetic or null pens,
-polygons with the default fill mode, rectangular intersection clips,
+single and compound polygons with either fill mode, rectangular intersection clips,
 text and fonts, and object table operations for solid and null pens and brushes.
 Placeable WMF rectangles, rectangular clips, and cosmetic lines and polygons
 support MM_TEXT and positive anisotropic mapping. Rectangle borders also cover
@@ -11,8 +11,8 @@ WMF text uses the same placeable frame and positive window mapping as shapes.
 EMF playback maps a physical frame to the device-pixel grid and applies
 affine world transforms for vector shapes and rectangular regions.
 
-Remaining families require separate playback rules: polylines, curves, compound
-polygons, paths, other clipping, bitmaps
+Remaining families require separate playback rules: polylines, curves, paths,
+other clipping, bitmaps
 and raster ops, palettes and color profiles, saved DC state, other mapping
 modes, patterned brushes and noncosmetic pens, EMF+
 and other comments, driver escapes, OpenGL and unknown records. An allowlist
@@ -64,8 +64,10 @@ _EMF_STOCK = {
 
 _EMF_RECORDS = {
     3: ('polygon', None),
+    8: ('polygon', None),
     14: ('eof', 'III'),
     18: ('background_mode', 'I'),
+    19: ('polygon_fill_mode', 'I'),
     22: ('text_align', 'I'),
     24: ('text_color', 'I'),
     25: ('background_color', 'I'),
@@ -83,12 +85,14 @@ _EMF_RECORDS = {
     83: ('text_basic', None),
     84: ('text_wide', None),
     86: ('polygon', None),
+    91: ('polygon', None),
 }
 _WMF_RECORDS = {
     0: ('eof', ''),
     0x0101: ('legacy_background', 'H'),
     0x0102: ('background_mode', 'H'),
     0x0103: ('map_mode', 'h'),
+    0x0106: ('polygon_fill_mode', 'H'),
     0x012D: ('select', 'H'),
     0x012E: ('text_align', 'H'),
     0x01F0: ('delete', 'H'),
@@ -105,6 +109,7 @@ _WMF_RECORDS = {
     0x0416: ('clip', '4h'),
     0x041B: ('rectangle', '4h'),
     0x0521: ('text_basic', None),
+    0x0538: ('polygon', None),
     0x0626: ('escape', None),
     0x0A32: ('text_extended', None),
 }
@@ -165,7 +170,10 @@ def _records(raw, offset, *, emf):
         payload = memoryview(raw)[offset + header_size:end]
         values = payload
         if operation == 'polygon':
-            values = _polygon_points(payload, emf=emf, wide=emf and kind == 3)
+            if (emf and kind in (8, 91)) or (not emf and kind == 0x0538):
+                values = _polygon_contours(payload, emf=emf, wide=emf and kind == 8)
+            else:
+                values = (_polygon_points(payload, emf=emf, wide=emf and kind == 3),)
         elif layout is not None:
             layout = '<' + layout
             if len(payload) != calcsize(layout):
@@ -189,9 +197,38 @@ def _polygon_points(payload, *, emf, wide):
     point_layout = '<2i' if wide else '<2h'
     if count < 2 or len(payload) != points_offset + count * calcsize(point_layout):
         raise ValueError('Invalid metafile polygon point count or record length')
-    if not 3 <= count <= _MAX_POLYGON_POINTS:
+    if count > _MAX_POLYGON_POINTS:
         raise Unsupported('Metafile polygon is outside the supported point count')
     return list(iter_unpack(point_layout, payload[points_offset:]))
+
+
+def _polygon_contours(payload, *, emf, wide):
+    offset, count_layout = (16, '<I') if emf else (0, '<H')
+    header_size = 24 if emf else 2
+    if len(payload) < header_size:
+        raise ValueError('Truncated metafile compound polygon header')
+    count, = unpack_from(count_layout, payload, offset)
+    if not 0 < count <= _MAX_POLYGON_POINTS // 2:
+        raise ValueError('Invalid metafile compound polygon count')
+    point_offset = header_size + count * calcsize(count_layout)
+    if point_offset > len(payload):
+        raise ValueError('Truncated metafile compound polygon counts')
+    sizes = [size for size, in iter_unpack(count_layout, payload[header_size:point_offset])]
+    total = sum(sizes)
+    if min(sizes) < 2 or (emf and unpack_from('<I', payload, 20)[0] != total):
+        raise ValueError('Invalid metafile compound polygon counts')
+    if total > _MAX_POLYGON_POINTS:
+        raise Unsupported('Metafile polygon is outside the supported point count')
+    point_layout = '<2i' if wide else '<2h'
+    point_size = calcsize(point_layout)
+    if len(payload) != point_offset + total * point_size:
+        raise ValueError('Invalid metafile compound polygon record length')
+    contours = []
+    for size in sizes:
+        end = point_offset + size * point_size
+        contours.append(list(iter_unpack(point_layout, payload[point_offset:end])))
+        point_offset = end
+    return contours
 
 
 def _round_coordinate(numerator, denominator):
@@ -301,6 +338,7 @@ class _Canvas:
         self.remaining_vector_work = _MAX_VECTOR_WORK
         self.position = (0, 0)
         self.text_position = None
+        self.winding_fill = False
         self.emf = emf
         self.emf_frame_transform = frame_transform
         self.emf_world_transform = IDENTITY
@@ -450,10 +488,11 @@ class _Canvas:
 
     def vector(self, op, points, *, origin=(0, 0), extent=None, pen_width=1):
         if op == 'polygon':
-            if any(max(map(abs, point)) > 32768 for point in points):
+            if any(max(map(abs, point)) > 32768 for contour in points for point in contour):
                 raise Unsupported('Metafile vector exceeds the coordinate range')
             if self.emf_transform == IDENTITY:
-                self.polygon([self.device(point, origin, extent) for point in points], pen_width)
+                self.polygon([[self.device(point, origin, extent) for point in contour]
+                              for contour in points], pen_width)
             else:
                 self.emf_polygon(points)
             return
@@ -524,40 +563,55 @@ class _Canvas:
             self.fill(pen, x, y, x + 1, y + 1)
 
     def fill_polygon(self, color, points, *, scale=1):
+        self.fill_contours(color, (points,), scale=scale)
+
+    def fill_contours(self, color, contours, *, scale=1, winding=False):
         if color is None:
             return
-        for y, left, right in self.polygon_spans(points, scale=scale):
+        for y, left, right in self.polygon_spans(contours, scale=scale, winding=winding):
             self.fill(color, left, y, right, y + 1)
 
-    def polygon_spans(self, points, *, scale):
-        top = max(self.clip[1], -(-min(y for _, y in points) // scale))
-        bottom = min(self.clip[3], -(-max(y for _, y in points) // scale))
-        self.charge_vector_work(max(0, bottom - top) * len(points))
+    def polygon_spans(self, contours, *, scale, winding=False):
+        top = max(self.clip[1], -(-min(y for points in contours for _, y in points) // scale))
+        bottom = min(self.clip[3], -(-max(y for points in contours for _, y in points) // scale))
+        self.charge_vector_work(max(0, bottom - top) * sum(map(len, contours)))
         slopes = []
-        for (x0, y0), (x1, y1) in zip(points, points[1:] + points[:1]):
-            if y0 > y1:
-                x0, y0, x1, y1 = x1, y1, x0, y0
-            if y0 < y1:
-                slopes.append((x0, y0, y1, x1 - x0))
+        for points in contours:
+            for (x0, y0), (x1, y1) in zip(points, points[1:] + points[:1]):
+                direction = 1
+                if y0 > y1:
+                    x0, y0, x1, y1 = x1, y1, x0, y0
+                    direction = -1
+                if y0 < y1:
+                    slopes.append((x0, y0, y1, x1 - x0, direction))
         for y in range(top, bottom):
-            # The alternate fill samples at integer device rows. Crossings
-            # round up to columns, with the right crossing excluded.
+            # Both fill modes sample integer device rows and exclude the
+            # right edge. Distinct crossings in one column cannot enclose
+            # an integer pixel, so their winding changes can be combined.
             row = y * scale
-            cuts = sorted(-(-(x * (y1 - y0) + (row - y0) * dx) // (scale * (y1 - y0)))
-                          for x, y0, y1, dx in slopes if y0 <= row < y1)
-            for left, right in zip(cuts[::2], cuts[1::2]):
-                yield y, left, right
+            cuts = sorted((-(-(x * (y1 - y0) + (row - y0) * dx) // (scale * (y1 - y0))), direction)
+                          for x, y0, y1, dx, direction in slopes if y0 <= row < y1)
+            if winding:
+                count = 0
+                for (left, direction), (right, _) in zip(cuts, cuts[1:]):
+                    count += direction
+                    if count and left < right:
+                        yield y, left, right
+            else:
+                for (left, _), (right, _) in zip(cuts[::2], cuts[1::2]):
+                    yield y, left, right
 
-    def polygon(self, points, width=1):
-        self.charge_vector_work(len(points))
-        self.fill_polygon(self.colors['brush'], points)
-        if width > 1:
-            for outline in polygon_outlines(points, width):
-                self.charge_vector_work(len(outline))
-                self.fill_polygon(self.colors['pen'], outline, scale=16)
-        else:
-            for start, end in zip(points, points[1:] + points[:1]):
-                self.stroke(start, end)
+    def polygon(self, contours, width=1):
+        self.charge_vector_work(sum(map(len, contours)))
+        self.fill_contours(self.colors['brush'], contours, winding=self.winding_fill)
+        for points in contours:
+            if width > 1:
+                for outline in polygon_outlines(points, width):
+                    self.charge_vector_work(len(outline))
+                    self.fill_polygon(self.colors['pen'], outline, scale=16)
+            else:
+                for start, end in zip(points, points[1:] + points[:1]):
+                    self.stroke(start, end)
 
     def emf_line(self, start, end):
         if self.colors['pen'] is None:
@@ -570,12 +624,14 @@ class _Canvas:
         for x, y in cosmetic_line_pixels(start, end, self.clip):
             self.fill(self.colors['pen'], x, y, x + 1, y + 1)
 
-    def emf_polygon(self, points):
-        points = [device_subpixels(self.emf_transform, point) for point in points]
-        self.charge_vector_work(len(points))
-        self.fill_polygon(self.colors['brush'], points, scale=16)
-        for start, end in zip(points, points[1:] + points[:1]):
-            self.emf_line(start, end)
+    def emf_polygon(self, contours):
+        contours = [[device_subpixels(self.emf_transform, point) for point in points]
+                    for points in contours]
+        self.charge_vector_work(sum(map(len, contours)))
+        self.fill_contours(self.colors['brush'], contours, scale=16, winding=self.winding_fill)
+        for points in contours:
+            for start, end in zip(points, points[1:] + points[:1]):
+                self.emf_line(start, end)
 
     def emf_rectangle(self, box):
         x0, y0, x1, y1 = box
@@ -588,7 +644,7 @@ class _Canvas:
             if nib is not None:
                 self.emf_wide_rectangle(points, *nib)
                 return
-        self.emf_polygon(points)
+        self.emf_polygon((points,))
 
     def emf_wide_rectangle(self, corners, nib, x_radius, y_radius):
         points = [device_subpixels(self.emf_transform, p) for p in corners]
@@ -602,7 +658,7 @@ class _Canvas:
         pen, brush = self.colors['pen'], self.colors['brush']
         # Paint the ring and interior separately so a null brush does not
         # erase the underlying image.
-        for y, x0, x1 in self.polygon_spans(outline, scale=16):
+        for y, x0, x1 in self.polygon_spans((outline,), scale=16):
             if inner_top <= y < inner_bottom and inner_left < inner_right:
                 self.fill(pen, x0, y, min(x1, inner_left), y + 1)
                 self.fill(brush, max(x0, inner_left), y, min(x1, inner_right), y + 1)
@@ -629,7 +685,7 @@ class _Canvas:
             self.fill_polygon(color, [p0, p1, p2, p3], scale=16)
         if clip:
             clipped_rows = {}
-            for y, left, right in self.polygon_spans(points, scale=16):
+            for y, left, right in self.polygon_spans((points,), scale=16):
                 x0, x1 = self.row_clip(y)
                 left, right = max(left, x0), min(right, x1)
                 if left < right:
@@ -705,6 +761,9 @@ def _play_emf(raw, *, paint):
             canvas.set_emf_transform(p)
         elif op == 'modify_world_transform':
             canvas.set_emf_transform(p[:-1], p[-1])
+        elif op == 'polygon_fill_mode':
+            # Native metafile playback treats unrecognized values as alternate.
+            canvas.winding_fill = p[0] == 2
         elif op in _VECTOR_OPS:
             canvas.vector(op, p)
         elif op == 'create_pen':
@@ -797,6 +856,8 @@ def _play_wmf(raw):
             if mode != 8 or min(p) <= 0:
                 raise Unsupported('WMF window extent requires positive anisotropic mapping')
             extent = p[::-1]
+        elif op == 'polygon_fill_mode':
+            canvas.winding_fill = p[0] == 2
         elif op in ('rectangle', 'clip'):
             y1, x1, y0, x0 = p
             _check_box((x0, y0, x1, y1))

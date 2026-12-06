@@ -106,6 +106,7 @@
   "test_image_metafile.MetafileTests.test_malformed_vector_records",
   "test_image_metafile.MetafileTests.test_metafile_text_opaque_rectangle_with_empty_text",
   "test_image_metafile.MetafileTests.test_metafile_text_rejects_invalid_offsets_and_lengths",
+  "test_image_metafile.MetafileTests.test_polygon_fill_modes_from_native_readback",
   "test_image_metafile.MetafileTests.test_portable_truetype_outline_without_system_rasterizer",
   "test_image_metafile.MetafileTests.test_unsupported_records_and_parameters",
   "test_image_metafile.MetafileTests.test_unsupported_vector_scope",

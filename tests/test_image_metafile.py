@@ -175,6 +175,14 @@ class MetafileTests(unittest.TestCase):
                 self.assertEqual((bitmap.width, bitmap.height), tuple(case['size']))
                 self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), case['rgba_sha256'])
 
+    def test_polygon_fill_modes_from_native_readback(self):
+        fixture = Path(__file__).with_name('fixtures') / 'metafile_polygon_fill.json'
+        for case in json.loads(fixture.read_text(encoding='ascii')):
+            with self.subTest(case=case['name']):
+                bitmap = decode_portable(b64decode(case['metafile_base64'], validate=True))
+                self.assertEqual([bitmap.width, bitmap.height], case['size'])
+                self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), case['rgba_sha256'])
+
     def test_emf_narrow_frame_from_native_readback(self):
         fixture = Path(__file__).with_name('fixtures') / 'emf_narrow_frame.json'
         for case in json.loads(fixture.read_text(encoding='ascii')):
@@ -443,7 +451,6 @@ class MetafileTests(unittest.TestCase):
 
     def test_unsupported_vector_scope(self):
         cases = [
-            (wmf([wmf_polygon([(1, 1), (4, 1)])]), 'point count'),
             (emf([emf_polygon([(i, i) for i in range(16385)], short=True)]), 'point count'),
             (emf([emf_record(54, '2i', 32769, 0)]), 'coordinate range'),
             (wmf([wmf_record(0x0103, 'h', 8), wmf_record(0x020C, 'hh', 8, 10),
@@ -492,6 +499,11 @@ class MetafileTests(unittest.TestCase):
             emf([emf_record(86, '4iI4h', 0, 0, 5, 5, 3, 1, 2, 3, 4)]),
             wmf([wmf_record(0x0324, 'h', -1)]),
             wmf([wmf_record(0x0324, 'h6h', 2, 1, 2, 3, 4, 5, 6)]),
+            emf([emf_record(8, '4iI', 0, 0, 5, 5, 1)]),
+            emf([emf_record(8, '4iIII', 0, 0, 5, 5, 2, 6, 3)]),
+            emf([emf_record(91, '4iIII6h', 0, 0, 5, 5, 1, 2, 3, 1, 1, 2, 2, 3, 3)]),
+            wmf([wmf_record(0x0538, '2H2h', 1, 1, 3, 4)]),
+            wmf([wmf_record(0x0538, '2H4h', 1, 3, 1, 2, 3, 4)]),
         ]
         for raw in cases:
             with self.subTest(raw=raw), self.assertRaises(ValueError):
