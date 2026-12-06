@@ -10,6 +10,7 @@ Solid lines and polygon outlines include round and elliptic device pens.
 WMF text uses the same placeable frame and positive window mapping as shapes.
 EMF playback maps a physical frame to the device-pixel grid and applies
 affine world transforms for vector shapes and rectangular regions.
+At unit scale, EMF also plays small round solid pens on the device-pixel grid.
 
 Remaining families require separate playback rules: curves, paths,
 other clipping, bitmaps
@@ -33,7 +34,7 @@ from .metafile_emf import (
     cosmetic_line_pixels, device_subpixels, elliptic_pen_contours, pen_has_outline, physical_frame,
     snap_text_cursor, widened_outline, world_transform,
 )
-from .metafile_stroke import line_outline, path_outlines
+from .metafile_stroke import ROUND_PEN_WIDTHS, line_outline, path_outlines
 from .metafile_text import TextPlayback, stock_font
 
 
@@ -283,10 +284,14 @@ def _brush(style, color, hatch):
 
 def _pen(style, width, height, color, matrix):
     if style == 5:
-        return 'pen', (None, False)
-    if style != 0 or width not in (0, 1) or height:
-        raise Unsupported('EMF pen must be solid with width zero or one, or null')
-    return 'pen', (_color(color), width == 1 and pen_has_outline(matrix))
+        return 'pen', (None, False, 1)
+    if style or height:
+        raise Unsupported('EMF pen must be solid or null')
+    if width in (0, 1):
+        return 'pen', (_color(color), width == 1 and pen_has_outline(matrix), 1)
+    if width not in ROUND_PEN_WIDTHS or matrix[:4] != IDENTITY[:4]:
+        raise Unsupported('EMF round pen width or creation transform is outside the supported range')
+    return 'pen', (_color(color), False, width)
 
 
 def _wmf_pen(style, width, height, color):
@@ -372,6 +377,7 @@ class _Canvas:
         self.colors = {'pen': _BLACK, 'brush': _WHITE, 'font': None}
         self.wmf_pen_width = 0
         self.emf_outline_pen = False
+        self.emf_pen_width = 1
 
     def create(self, obj, handle=None):
         if handle is None:
@@ -397,8 +403,9 @@ class _Canvas:
         if kind == 'pen':
             if self.emf:
                 self.emf_outline_pen = False
+                self.emf_pen_width = 1
                 if not stock:
-                    color, self.emf_outline_pen = color
+                    color, self.emf_outline_pen, self.emf_pen_width = color
             else:
                 color, self.wmf_pen_width = color
         self.colors[kind] = color
@@ -510,19 +517,27 @@ class _Canvas:
                      for value, offset, pixels, units in
                      zip(point, origin, (self.width, self.height), extent))
 
+    def emf_round_pen(self):
+        if self.emf_transform[:4] != IDENTITY[:4] or any(value % 1 for value in self.emf_transform[4:]):
+            raise Unsupported('EMF round pen requires whole-pixel translation at unit scale')
+        return self.emf_pen_width
+
     def vector(self, op, points, *, origin=(0, 0), extent=None, pen=1):
         if op == 'polyline_to':
             self.charge_vector_work(len(points))
             for point in points:
                 self.vector('line_to', point, origin=origin, extent=extent, pen=pen)
             return
+        round_emf_pen = self.emf_pen_width > 1
+        if round_emf_pen and op != 'move_to':
+            pen = self.emf_round_pen()
         if op in ('polygon', 'polyline'):
             if any(max(map(abs, point)) > 32768 for contour in points for point in contour):
                 raise Unsupported('Metafile vector exceeds the coordinate range')
             if op == 'polyline':
                 self.polyline(points, origin, extent, pen)
                 return
-            if self.emf_transform == IDENTITY:
+            if self.emf_transform == IDENTITY or round_emf_pen:
                 self.polygon([[self.device(point, origin, extent) for point in contour]
                               for contour in points], pen)
             else:
@@ -537,7 +552,7 @@ class _Canvas:
         self.position = (x, y)
         self.text_position = None
         if op == 'line_to':
-            if self.emf and (self.emf_transform != IDENTITY or text_position is not None):
+            if self.emf and not round_emf_pen and (self.emf_transform != IDENTITY or text_position is not None):
                 start = (device_subpixels(self.emf_transform, old) if text_position is None
                          else text_position)
                 end = device_subpixels(self.emf_transform, points)
@@ -552,6 +567,8 @@ class _Canvas:
                     end = tuple(value // 16 * 16 for value in end)
                 self.emf_line(start, end)
             else:
+                if round_emf_pen and text_position is not None and any(value % 16 for value in text_position):
+                    raise Unsupported('EMF round pen requires a whole-pixel text cursor')
                 start = (self.device(old, origin, extent) if text_position is None
                          else tuple(value // 16 for value in text_position))
                 self.stroke(start, self.device(points, origin, extent), pen)
@@ -561,7 +578,7 @@ class _Canvas:
         if self.colors['pen'] is None:
             return
         for points in figures:
-            if self.emf_transform != IDENTITY:
+            if self.emf_transform != IDENTITY and self.emf_pen_width == 1:
                 mapped = [device_subpixels(self.emf_transform, point) for point in points]
                 for start, end in zip(mapped, mapped[1:]):
                     self.emf_line(start, end)
@@ -812,6 +829,18 @@ class _Canvas:
 
     def emf_rectangle(self, box):
         x0, y0, x1, y1 = box
+        if self.emf_pen_width > 1:
+            pen = self.emf_round_pen()
+            corners = [self.device(point, (0, 0), None) for point in _box_corners(box)]
+            if x0 == x1 or y0 == y1:
+                # A collapsed rectangle traces the same edge in both directions.
+                start, end = corners[0], corners[2]
+                self.stroke(start, end, pen)
+                if start != end:
+                    self.stroke(end, start, pen)
+            else:
+                self.polygon((corners,), pen)
+            return
         if self.emf_transform == IDENTITY:
             self.rectangle((x0, y0, x1 + 1, y1 + 1))
             return

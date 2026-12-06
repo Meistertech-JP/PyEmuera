@@ -1,4 +1,4 @@
-"""Device-space outlines for small round solid pens in WMF playback."""
+"""Device-space outlines for small round solid pens in metafile playback."""
 
 from .errors import Unsupported
 
@@ -46,6 +46,7 @@ _CAPS = {
          (-7, -47), (-23, -39), (-39, -23), (-48, -8)),
     ),
 }
+ROUND_PEN_WIDTHS = _CAPS.keys()
 _SLOPE_LIMITS = {
     2: ((2, 1),),
     3: ((1, 1),),
