@@ -492,6 +492,32 @@ class MetafileTests(unittest.TestCase):
         self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(),
                          '016a38b72c477c5637b8b3fb4caba1fd4a745e9a66b0ffe73e09c31c4d301c54')
 
+    def test_anisotropic_two_pixel_polygon_pen_against_native_readback(self):
+        tools = [emf_record(39, '4I', 1, 0, 0xA0A020, 0), emf_record(37, 'I', 1),
+                 emf_record(38, '2I2iI', 2, 0, 1, 0, 0x0040F0), emf_record(37, 'I', 2)]
+        cases = [
+            ([*tools, emf_record(35, '6f', -1.8203125, .0390625, .09375, 1.338, 24.6875, 3.0625),
+              emf_polygon([(4, 15), (13, 18), (16, 10), (13, 4), (5, 1), (1, 2)])],
+             '011e31e4a60ad12365780e170c44968731b7e7b78908d69dc6a8e0d1a677d28e'),
+            ([emf_record(30, '4i', 1, 1, 25, 24),
+              emf_record(35, '6f', -.845, .3828125, -.52734375, -1.46875, 25.5, 21),
+              *tools, emf_polygon([(1, 2), (15, 1), (12, 14)])],
+             'c041a5a91790e769c94557fbfebf57e327bacc0712483b1b4ac09d15d0a1602d'),
+            ([*tools, emf_record(35, '6f', 1.48828125, -.25390625, -.15234375, .61, 5.8125, 2.1875),
+              emf_polygon([(17, 18), (2, 15), (16, 1), (1, 2)])],
+             '4fd0d088ee67fc46a14ec87fe0384557fed192bb3a72becff63a79357b1ffc47'),
+        ]
+        # GGETCOLOR canvases for a widened X nib, a clipped widened Y nib
+        # and a rounding boundary observed on the same Native fixture.
+        for records, expected in cases:
+            with self.subTest(expected=expected):
+                raw = bytearray(emf(records, bounds=(-35, -35, 100, 100)))
+                pack_into('<4i', raw, 24, -11, 17, 301, 315)
+                pack_into('<4i', raw, 72, 100, 100, 10, 10)
+                bitmap = decode_metafile(bytes(raw))
+                self.assertEqual((bitmap.width, bitmap.height), (32, 31))
+                self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), expected)
+
     def test_wmf_vectors_with_unit_anisotropic_mapping(self):
         raw = wmf([
             wmf_record(0x0103, 'h', 8), wmf_record(0x020B, '2h', -2, 3), wmf_record(0x020C, '2h', 10, 11),

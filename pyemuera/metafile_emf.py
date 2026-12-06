@@ -176,10 +176,20 @@ def _quantized_pen_tip(value):
     return -steps if value < 0 else steps
 
 
+def _stable_wide_pen_component(value):
+    # Native device scaling and the composed world transform can shift a
+    # component by two binary32 steps at a pen-tip quantization boundary.
+    bits, = unpack('<I', pack('<f', abs(value)))
+    low, high = unpack('<2f', pack('<2I', max(0, bits - 2), bits + 2))
+    return _quantized_pen_tip(low) == _quantized_pen_tip(high)
+
+
 def affine_pen_axes(matrix):
-    """Return the nib and whether its support can snap to a diagonal corner."""
+    """Return the nib and whether its support uses the general winding scan."""
     a, b, c, d, _, _ = matrix
-    if any(floor(abs(value) + 9 / 16) != 1 for value in (a, d)):
+    widths = tuple(floor(abs(value) + 9 / 16) for value in (a, d))
+    wide = widths in ((2, 1), (1, 2))
+    if widths != (1, 1) and not wide:
         return None
     x_tip = _quantized_pen_tip(a), _quantized_pen_tip(b)
     y_tip = _quantized_pen_tip(c), _quantized_pen_tip(d)
@@ -187,8 +197,12 @@ def affine_pen_axes(matrix):
     longest_squared = max(sum(v * v for v in tip) for tip in (x_tip, y_tip))
     # Beyond 1.5 device pixels the pen can have wider support. A projected
     # half-axis shorter than four subpixels may use the thin-pen fallback.
-    if longest_squared >= 12 ** 2 or area ** 2 < 4 ** 2 * longest_squared:
+    if longest_squared >= (20 if wide else 12) ** 2 or area ** 2 < 4 ** 2 * longest_squared:
         return None
+    if wide:
+        if area ** 2 == 4 ** 2 * longest_squared or not all(map(_stable_wide_pen_component, (a, b, c, d))):
+            return None
+        return (x_tip, y_tip), True
     fixed_a, fixed_b, fixed_c, fixed_d = map(_subpixel, (a, b, c, d))
     if (fixed_a == fixed_d and fixed_b == -fixed_c
             or fixed_a == -fixed_d and fixed_b == fixed_c):
@@ -237,22 +251,35 @@ def _horizontal_pen_support(axes, direction):
     return abs(_cross(axes[0], direction)) > abs(_cross(axes[1], direction))
 
 
+def affine_wide_pen_projection_tie(points, axes):
+    # Equal projections can snap to different lattice edges for a wide nib.
+    # Keep the cosmetic stroke until the native tie rule is known.
+    if max(abs(axes[0][0]), abs(axes[1][1])) < 12:
+        return False
+    for (x, y), (u, v) in zip(points, points[1:] + points[:1]):
+        direction = u - x, v - y
+        first = abs(_cross(axes[0], direction))
+        if first and first == abs(_cross(axes[1], direction)):
+            return True
+    return False
+
+
 def _supported_tip(axes, direction, across_x):
     tip = axes[0] if across_x else axes[1]
     return tip if _cross(tip, direction) > 0 else (-tip[0], -tip[1])
 
 
 def _snap_pen_tip(tip):
-    return tuple((8 if value > 0 else -8) if abs(value) >= 4 else 0 for value in tip)
+    return tuple((-1 if value < 0 else 1) * (8 * ((abs(value) + 4) // 8)) for value in tip)
 
 
-def affine_pen_outline_parts(points, axes, *, diagonal=False):
-    """Yield winding contours for an affine one-pixel stroke and its joins."""
+def affine_pen_outline_parts(points, axes, *, snapped=False):
+    """Yield winding contours for an affine stroke and its joins."""
     next_points = points[1:] + points[:1]
     directions = [(x1 - x0, y1 - y0) for (x0, y0), (x1, y1) in zip(points, next_points)]
     horizontal = [_horizontal_pen_support(axes, direction) for direction in directions]
     supports = [_supported_tip(axes, direction, across_x) for direction, across_x in zip(directions, horizontal)]
-    if diagonal:
+    if snapped:
         normals = [_snap_pen_tip(tip) for tip in supports]
     else:
         normals = [(8 if dy > 0 else -8, 0) if across_x else (0, -8 if dx > 0 else 8)

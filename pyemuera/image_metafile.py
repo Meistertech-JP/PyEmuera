@@ -28,7 +28,8 @@ from struct import calcsize, iter_unpack, unpack_from
 from .errors import Unsupported
 from .graphics_memory import Bitmap
 from .metafile_emf import (
-    IDENTITY, affine_pen_axes, affine_pen_edge_pixels, affine_pen_outline_parts, axis_pen_nib, compose,
+    IDENTITY, affine_pen_axes, affine_pen_edge_pixels, affine_pen_outline_parts,
+    affine_wide_pen_projection_tie, axis_pen_nib, compose,
     cosmetic_line_pixels, device_subpixels, pen_has_outline, physical_frame,
     snap_text_cursor, widened_outline, world_transform,
 )
@@ -696,20 +697,21 @@ class _Canvas:
         pen = affine_pen_axes(self.emf_transform) if use_affine_pen and self.emf_outline_pen else None
         for points in contours:
             if pen is not None:
-                axes, diagonal = pen
-                self.emf_affine_pen_outline(points, axes, diagonal=diagonal)
-                continue
+                axes, snapped = pen
+                if not affine_wide_pen_projection_tie(points, axes):
+                    self.emf_affine_pen_outline(points, axes, snapped=snapped)
+                    continue
             for start, end in zip(points, points[1:] + points[:1]):
                 self.emf_line(start, end)
 
-    def emf_affine_pen_outline(self, points, axes, *, diagonal):
+    def emf_affine_pen_outline(self, points, axes, *, snapped):
         points = [point for i, point in enumerate(points) if point != points[i - 1]]
         if len(points) < 2:
             return
         color = self.colors['pen']
         left, top, right, bottom = self.clip
-        if diagonal:
-            parts = list(affine_pen_outline_parts(points, axes, diagonal=True))
+        if snapped:
+            parts = list(affine_pen_outline_parts(points, axes, snapped=True))
             for y, start, end in self.polygon_spans(parts, scale=16, winding=True, sample_rows=range(top, bottom)):
                 self.fill(color, start, y, end, y + 1)
             return
