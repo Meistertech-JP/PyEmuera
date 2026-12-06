@@ -608,8 +608,8 @@ class _Canvas:
     def polygon_spans(self, contours, *, scale, winding=False, sample_rows=None):
         top = max(self.clip[1], -(-min(y for points in contours for _, y in points) // scale))
         bottom = min(self.clip[3], -(-max(y for points in contours for _, y in points) // scale))
-        rows = range(top, bottom) if sample_rows is None else sorted(y for y in sample_rows if top <= y < bottom)
-        self.charge_vector_work(len(rows) * sum(map(len, contours)))
+        points = sum(map(len, contours))
+        self.charge_vector_work(max(0, bottom - top) * points if sample_rows is None else points)
         slopes = []
         for points in contours:
             for (x0, y0), (x1, y1) in zip(points, points[1:] + points[:1]):
@@ -619,13 +619,18 @@ class _Canvas:
                     direction = -1
                 if y0 < y1:
                     slopes.append((x0, y0, y1, x1 - x0, direction))
-        for y in rows:
+        if sample_rows is None:
+            scan = ((y, slopes) for y in range(top, bottom))
+        else:
+            rows = sorted(y for y in sample_rows if top <= y < bottom)
+            scan = self._sampled_polygon_rows(slopes, rows, scale)
+        for y, active in scan:
             # Both fill modes sample integer device rows and exclude the
             # right edge. Distinct crossings in one column cannot enclose
             # an integer pixel, so their winding changes can be combined.
             row = y * scale
             cuts = sorted((-(-(x * (y1 - y0) + (row - y0) * dx) // (scale * (y1 - y0))), direction)
-                          for x, y0, y1, dx, direction in slopes if y0 <= row < y1)
+                          for x, y0, y1, dx, direction in active if y0 <= row < y1)
             if winding:
                 count = 0
                 for (left, direction), (right, _) in zip(cuts, cuts[1:]):
@@ -635,6 +640,24 @@ class _Canvas:
             else:
                 for (left, _), (right, _) in zip(cuts[::2], cuts[1::2]):
                     yield y, left, right
+
+    def _sampled_polygon_rows(self, slopes, rows, scale):
+        # Advance over each edge once. Long gaps between sampled joins do
+        # not require walking the intervening rows or retaining their cuts.
+        slopes.sort(key=lambda slope: slope[1])
+        active = []
+        next_edge = 0
+        for y in rows:
+            row = y * scale
+            self.charge_vector_work(len(active))
+            active = [edge for edge in active if row < edge[2]]
+            while next_edge < len(slopes) and slopes[next_edge][1] <= row:
+                edge = slopes[next_edge]
+                if row < edge[2]:
+                    active.append(edge)
+                    self.charge_vector_work(1)
+                next_edge += 1
+            yield y, active
 
     def polygon(self, contours, width=1):
         self.charge_vector_work(sum(map(len, contours)))

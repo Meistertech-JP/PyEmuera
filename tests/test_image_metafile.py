@@ -4,6 +4,7 @@ import unittest
 from base64 import b64decode
 from functools import reduce
 from hashlib import sha256
+from math import cos, sin, tau
 from operator import xor
 from pathlib import Path
 from struct import iter_unpack, pack, pack_into, unpack
@@ -464,6 +465,18 @@ class MetafileTests(unittest.TestCase):
                 bitmap = decode_metafile(raw)
                 self.assertEqual((bitmap.width, bitmap.height), (21, 21))
                 self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), expected)
+
+    def test_affine_polygon_dense_outline_stays_within_vector_budget(self):
+        points = [(int(290 + 250 * cos(tau * i / 2800)), int(290 + 250 * sin(tau * i / 2800)))
+                  for i in range(2800)]
+        raw = emf([
+            emf_record(35, '6f', 1.1, .15, .15, .95, 4, 5),
+            emf_record(39, '4I', 1, 0, 0xA0A020, 0), emf_record(37, 'I', 1),
+            emf_record(38, '2I2iI', 2, 0, 1, 0, 0x0040F0), emf_record(37, 'I', 2),
+            emf_polygon(points),
+        ], frame=(6800, 6800), bounds=(0, 0, 680, 680))
+        bitmap = decode_metafile(raw)
+        self.assertEqual((bitmap.width, bitmap.height), (681, 681))
 
     def test_wmf_vectors_with_unit_anisotropic_mapping(self):
         raw = wmf([
