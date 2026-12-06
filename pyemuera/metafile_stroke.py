@@ -114,18 +114,20 @@ def _join(previous, point, following, previous_cap, next_cap, width):
     return [center, a, b]
 
 
-def polygon_outlines(points, width):
-    """Yield subpixel outlines for the edges and round joins of a closed polygon."""
-    points = [point for i, point in enumerate(points) if point != points[i - 1]]
+def path_outlines(points, width, *, closed):
+    """Yield subpixel outlines for the edges and round joins of a path."""
+    points = [point for i, point in enumerate(points)
+              if (i == 0 and not closed) or point != points[i - 1]]
     if len(points) < 2:
         return
 
-    following_points = points[1:] + points[:1]
-    _, previous_cap = _line_caps(points[-1], points[0], width)
+    following_points = points[1:] + points[:1] if closed else points[1:]
+    previous_cap = _line_caps(points[-1], points[0], width)[1] if closed else None
     for index, (point, following) in enumerate(zip(points, following_points)):
         start_cap, end_cap = _line_caps(point, following, width)
         yield start_cap + end_cap
-        join = _join(points[index - 1], point, following, previous_cap, start_cap, width)
-        if join:
-            yield join
+        if previous_cap is not None:
+            join = _join(points[index - 1], point, following, previous_cap, start_cap, width)
+            if join:
+                yield join
         previous_cap = end_cap

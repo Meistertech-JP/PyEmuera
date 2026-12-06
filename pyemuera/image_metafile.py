@@ -1,6 +1,6 @@
 """Bounded, standard-library playback into the straight ARGB import canvas.
 
-The allowlists cover axis-aligned rectangles, lines with cosmetic or null pens,
+The allowlists cover axis-aligned rectangles, lines and polylines with cosmetic or null pens,
 single and compound polygons with either fill mode, rectangular intersection clips,
 text and fonts, and object table operations for solid and null pens and brushes.
 Placeable WMF rectangles, rectangular clips, and cosmetic lines and polygons
@@ -11,7 +11,7 @@ WMF text uses the same placeable frame and positive window mapping as shapes.
 EMF playback maps a physical frame to the device-pixel grid and applies
 affine world transforms for vector shapes and rectangular regions.
 
-Remaining families require separate playback rules: polylines, curves, paths,
+Remaining families require separate playback rules: curves, paths,
 other clipping, bitmaps
 and raster ops, palettes and color profiles, saved DC state, other mapping
 modes, patterned brushes and noncosmetic pens, EMF+
@@ -30,7 +30,7 @@ from .metafile_emf import (
     IDENTITY, axis_pen_nib, compose, cosmetic_line_pixels, device_subpixels, pen_has_outline,
     physical_frame, snap_text_cursor, widened_outline, world_transform,
 )
-from .metafile_stroke import line_outline, polygon_outlines
+from .metafile_stroke import line_outline, path_outlines
 from .metafile_text import TextPlayback, stock_font
 
 
@@ -64,6 +64,9 @@ _EMF_STOCK = {
 
 _EMF_RECORDS = {
     3: ('polygon', None),
+    4: ('polyline', None),
+    6: ('polyline_to', None),
+    7: ('polyline', None),
     8: ('polygon', None),
     14: ('eof', 'III'),
     18: ('background_mode', 'I'),
@@ -85,6 +88,9 @@ _EMF_RECORDS = {
     83: ('text_basic', None),
     84: ('text_wide', None),
     86: ('polygon', None),
+    87: ('polyline', None),
+    89: ('polyline_to', None),
+    90: ('polyline', None),
     91: ('polygon', None),
 }
 _WMF_RECORDS = {
@@ -106,6 +112,7 @@ _WMF_RECORDS = {
     0x02FB: ('create_font', None),
     0x02FC: ('create_brush', 'HIH'),
     0x0324: ('polygon', None),
+    0x0325: ('polyline', None),
     0x0416: ('clip', '4h'),
     0x041B: ('rectangle', '4h'),
     0x0521: ('text_basic', None),
@@ -114,7 +121,8 @@ _WMF_RECORDS = {
     0x0A32: ('text_extended', None),
 }
 _WMF_MAPPING_ORDER = {'map_mode': 1, 'window_org': 2, 'window_ext': 3}
-_VECTOR_OPS = ('move_to', 'line_to', 'polygon')
+_POINT_LIST_OPS = ('polygon', 'polyline', 'polyline_to')
+_VECTOR_OPS = ('move_to', 'line_to', *_POINT_LIST_OPS)
 _TEXT_OPS = ('create_font', 'legacy_background', 'background_mode', 'background_color',
              'text_color', 'text_align', 'text_basic', 'text_extended', 'text_wide')
 
@@ -169,11 +177,14 @@ def _records(raw, offset, *, emf):
             raise ValueError(f'Trailing data after {fmt} EOF')
         payload = memoryview(raw)[offset + header_size:end]
         values = payload
-        if operation == 'polygon':
-            if (emf and kind in (8, 91)) or (not emf and kind == 0x0538):
-                values = _polygon_contours(payload, emf=emf, wide=emf and kind == 8)
+        if operation in _POINT_LIST_OPS:
+            if (emf and kind in (7, 8, 90, 91)) or (not emf and kind == 0x0538):
+                values = _vector_figures(payload, emf=emf, wide=emf and kind in (7, 8))
             else:
-                values = (_polygon_points(payload, emf=emf, wide=emf and kind == 3),)
+                minimum = 1 if operation == 'polyline_to' else 2
+                points = _vector_points(payload, emf=emf, wide=emf and kind in (3, 4, 6),
+                                        minimum=minimum)
+                values = points if operation == 'polyline_to' else (points,)
         elif layout is not None:
             layout = '<' + layout
             if len(payload) != calcsize(layout):
@@ -186,43 +197,43 @@ def _records(raw, offset, *, emf):
     raise ValueError(f'{fmt} exceeds the record budget')
 
 
-def _polygon_points(payload, *, emf, wide):
+def _vector_points(payload, *, emf, wide, minimum):
     # MS-EMF precedes the count with a bounds rectangle. MS-WMF starts with a
     # signed count. Both formats store polygon vertices in x, y order.
     offset, count_layout = (16, '<I') if emf else (0, '<h')
     points_offset = offset + calcsize(count_layout)
     if len(payload) < points_offset:
-        raise ValueError('Truncated metafile polygon count')
+        raise ValueError('Truncated metafile vector point count')
     count, = unpack_from(count_layout, payload, offset)
     point_layout = '<2i' if wide else '<2h'
-    if count < 2 or len(payload) != points_offset + count * calcsize(point_layout):
-        raise ValueError('Invalid metafile polygon point count or record length')
+    if count < minimum or len(payload) != points_offset + count * calcsize(point_layout):
+        raise ValueError('Invalid metafile vector point count or record length')
     if count > _MAX_POLYGON_POINTS:
-        raise Unsupported('Metafile polygon is outside the supported point count')
+        raise Unsupported('Metafile vector is outside the supported point count')
     return list(iter_unpack(point_layout, payload[points_offset:]))
 
 
-def _polygon_contours(payload, *, emf, wide):
+def _vector_figures(payload, *, emf, wide):
     offset, count_layout = (16, '<I') if emf else (0, '<H')
     header_size = 24 if emf else 2
     if len(payload) < header_size:
-        raise ValueError('Truncated metafile compound polygon header')
+        raise ValueError('Truncated metafile vector figure header')
     count, = unpack_from(count_layout, payload, offset)
     if not 0 < count <= _MAX_POLYGON_POINTS // 2:
-        raise ValueError('Invalid metafile compound polygon count')
+        raise ValueError('Invalid metafile vector figure count')
     point_offset = header_size + count * calcsize(count_layout)
     if point_offset > len(payload):
-        raise ValueError('Truncated metafile compound polygon counts')
+        raise ValueError('Truncated metafile vector figure counts')
     sizes = [size for size, in iter_unpack(count_layout, payload[header_size:point_offset])]
     total = sum(sizes)
     if min(sizes) < 2 or (emf and unpack_from('<I', payload, 20)[0] != total):
-        raise ValueError('Invalid metafile compound polygon counts')
+        raise ValueError('Invalid metafile vector figure counts')
     if total > _MAX_POLYGON_POINTS:
-        raise Unsupported('Metafile polygon is outside the supported point count')
+        raise Unsupported('Metafile vector is outside the supported point count')
     point_layout = '<2i' if wide else '<2h'
     point_size = calcsize(point_layout)
     if len(payload) != point_offset + total * point_size:
-        raise ValueError('Invalid metafile compound polygon record length')
+        raise ValueError('Invalid metafile vector figure record length')
     contours = []
     for size in sizes:
         end = point_offset + size * point_size
@@ -487,9 +498,17 @@ class _Canvas:
                      zip(point, origin, (self.width, self.height), extent))
 
     def vector(self, op, points, *, origin=(0, 0), extent=None, pen_width=1):
-        if op == 'polygon':
+        if op == 'polyline_to':
+            self.charge_vector_work(len(points))
+            for point in points:
+                self.vector('line_to', point, origin=origin, extent=extent, pen_width=pen_width)
+            return
+        if op in ('polygon', 'polyline'):
             if any(max(map(abs, point)) > 32768 for contour in points for point in contour):
                 raise Unsupported('Metafile vector exceeds the coordinate range')
+            if op == 'polyline':
+                self.polyline(points, origin, extent, pen_width)
+                return
             if self.emf_transform == IDENTITY:
                 self.polygon([[self.device(point, origin, extent) for point in contour]
                               for contour in points], pen_width)
@@ -522,6 +541,19 @@ class _Canvas:
                 start = (self.device(old, origin, extent) if text_position is None
                          else tuple(value // 16 for value in text_position))
                 self.stroke(start, self.device(points, origin, extent), pen_width)
+
+    def polyline(self, figures, origin, extent, width):
+        self.charge_vector_work(sum(map(len, figures)))
+        if self.colors['pen'] is None:
+            return
+        for points in figures:
+            if self.emf_transform != IDENTITY:
+                mapped = [device_subpixels(self.emf_transform, point) for point in points]
+                for start, end in zip(mapped, mapped[1:]):
+                    self.emf_line(start, end)
+            else:
+                mapped = [self.device(point, origin, extent) for point in points]
+                self.stroke_path(mapped, width, closed=False)
 
     def stroke(self, start, end, width=1):
         pen = self.colors['pen']
@@ -605,13 +637,17 @@ class _Canvas:
         self.charge_vector_work(sum(map(len, contours)))
         self.fill_contours(self.colors['brush'], contours, winding=self.winding_fill)
         for points in contours:
-            if width > 1:
-                for outline in polygon_outlines(points, width):
-                    self.charge_vector_work(len(outline))
-                    self.fill_polygon(self.colors['pen'], outline, scale=16)
-            else:
-                for start, end in zip(points, points[1:] + points[:1]):
-                    self.stroke(start, end)
+            self.stroke_path(points, width, closed=True)
+
+    def stroke_path(self, points, width, *, closed):
+        if width > 1:
+            for outline in path_outlines(points, width, closed=closed):
+                self.charge_vector_work(len(outline))
+                self.fill_polygon(self.colors['pen'], outline, scale=16)
+        else:
+            following = points[1:] + points[:1] if closed else points[1:]
+            for start, end in zip(points, following):
+                self.stroke(start, end)
 
     def emf_line(self, start, end):
         if self.colors['pen'] is None:
@@ -881,7 +917,7 @@ def _play_wmf(raw):
                 pen_width, pen_height = _wmf_pen_pixels(canvas.wmf_pen_width, dimensions, device_extent)
                 if pen_width != pen_height:
                     raise Unsupported('WMF line or polygon needs geometric stroke playback')
-            canvas.vector(op, p if op == 'polygon' else p[::-1], origin=origin,
+            canvas.vector(op, p if op in _POINT_LIST_OPS else p[::-1], origin=origin,
                           extent=device_extent, pen_width=pen_width)
         elif op == 'create_pen':
             canvas.create(_wmf_pen(*p))

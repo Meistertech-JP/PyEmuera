@@ -176,7 +176,13 @@ class MetafileTests(unittest.TestCase):
                 self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), case['rgba_sha256'])
 
     def test_polygon_fill_modes_from_native_readback(self):
-        fixture = Path(__file__).with_name('fixtures') / 'metafile_polygon_fill.json'
+        self._assert_metafile_readback('metafile_polygon_fill.json')
+
+    def test_polylines_from_native_readback(self):
+        self._assert_metafile_readback('metafile_polylines.json')
+
+    def _assert_metafile_readback(self, filename):
+        fixture = Path(__file__).with_name('fixtures') / filename
         for case in json.loads(fixture.read_text(encoding='ascii')):
             with self.subTest(case=case['name']):
                 bitmap = decode_portable(b64decode(case['metafile_base64'], validate=True))
@@ -504,6 +510,10 @@ class MetafileTests(unittest.TestCase):
             emf([emf_record(91, '4iIII6h', 0, 0, 5, 5, 1, 2, 3, 1, 1, 2, 2, 3, 3)]),
             wmf([wmf_record(0x0538, '2H2h', 1, 1, 3, 4)]),
             wmf([wmf_record(0x0538, '2H4h', 1, 3, 1, 2, 3, 4)]),
+            emf([emf_record(6, '4iI', 0, 0, 5, 5, 0)]),
+            emf([emf_record(87, '4iI2h', 0, 0, 5, 5, 1, 1, 2)]),
+            emf([emf_record(90, '4iIII4h', 0, 0, 5, 5, 1, 3, 2, 1, 2, 3, 4)]),
+            wmf([wmf_record(0x0325, 'h2h', 2, 1, 2)]),
         ]
         for raw in cases:
             with self.subTest(raw=raw), self.assertRaises(ValueError):
