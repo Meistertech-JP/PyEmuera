@@ -91,11 +91,15 @@ class SurveySaveDeclarations(Harness):
         ):
             with self.subTest(declaration=declaration):
                 source = f'@MAIN\nRETURN\n@LOCAL\n{declaration}\nRETURN\n'
-                self.assert_declaration_error(
-                    '',
-                    'ローカル変数の宣言にSAVEDATAキーワードは指定できません',
-                    source=source,
-                )
+                vm = self.make(source=source)
+                warning, = vm.program.lexical_diagnostics
+                self.assertEqual(warning.reference_message,
+                                 'ローカル変数の宣言にSAVEDATAキーワードは指定できません')
+                self.assertEqual(warning.source_text, declaration)
+                with self.assertRaises(EraError) as caught:
+                    vm.run(entry='MAIN')
+                self.assertEqual((caught.exception.code, caught.exception.location.line), ('E_LOAD', 4))
+                self.assertEqual(vm.steps, 0)
 
     def test_savedata_schema_requires_binary_config(self):
         failures = (

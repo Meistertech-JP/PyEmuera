@@ -27,6 +27,7 @@ from .errors import (
     EraError,
     HeaderDeclarationError,
     InternalError,
+    LocalPersistenceDeclarationError,
     ReferenceDeclarationError,
     Unsupported,
     FlowSignal,
@@ -687,7 +688,9 @@ class VM:
                     raise EraError('STATICとDYNAMICキーワードは同時に指定できません', code='E_DECLARATION')
                 if flag == 'STATIC' and 'REF' in flags:
                     raise EraError('STATICとREFキーワードは同時に指定できません', code='E_DECLARATION')
-            if private and flag in ('GLOBAL', 'CHARADATA'):
+            if private and flag in ('CHARADATA', 'SAVEDATA'):
+                raise LocalPersistenceDeclarationError(flag)
+            if private and flag == 'GLOBAL':
                 raise EraError(f'ローカル変数の宣言に{flag}キーワードは指定できません', code='E_DECLARATION')
             # UserDefinedVariable checks each keyword as it is read,
             # before evaluating the declaration's dimensions or initializer.
@@ -699,15 +702,12 @@ class VM:
                         raise HeaderDeclarationError(message, code='E_DECLARATION')
                     raise EraError(message, code='E_DECLARATION')
             if flag in ('CHARADATA', 'CONST', 'REF') and flag in flags:
+                if flag == 'CHARADATA':
+                    raise HeaderDeclarationError('CHARADATAキーワードが二重に指定されています', code='E_DECLARATION')
                 raise EraError(f'{flag}キーワードが二重に指定されています', code='E_DECLARATION')
             if not rest:
                 raise EraError('Missing declaration name', code='E_DECLARATION')
             if flag == 'SAVEDATA':
-                if private:
-                    raise EraError(
-                        'ローカル変数の宣言にSAVEDATAキーワードは指定できません',
-                        code='E_DECLARATION',
-                    )
                 if 'REF' in flags:
                     raise EraError(
                         'SAVEDATAとREFキーワードは同時に指定できません',
@@ -719,7 +719,7 @@ class VM:
                         code='E_DECLARATION',
                     )
                 if 'SAVEDATA' in flags:
-                    raise EraError(
+                    raise HeaderDeclarationError(
                         'SAVEDATAキーワードが二重に指定されています',
                         code='E_DECLARATION',
                     )
@@ -795,9 +795,9 @@ class VM:
                 if assign:
                     if len(dims) > 1:
                         raise EraError('多次元変数には初期値を設定できません', code='E_DECLARATION')
-                    raise EraError('キャラ型変数には初期値を設定できません', code='E_DECLARATION')
+                    raise HeaderDeclarationError('キャラ型変数には初期値を設定できません', code='E_DECLARATION')
                 if len(dims) > 2:
-                    raise EraError('3次元以上のキャラ型変数を宣言することはできません', code='E_DECLARATION')
+                    raise HeaderDeclarationError('3次元以上のキャラ型変数を宣言することはできません', code='E_DECLARATION')
             if not 1 <= len(dims) <= 3:
                 raise EraError(
                     f'Invalid dimensions of {name}: {dims}', code='E_DECLARATION'
@@ -829,12 +829,12 @@ class VM:
             and self.data.config.get('SystemSaveInBinary', 'NO').upper() != 'YES'
         ):
             if string and len(dims) > 1:
-                raise EraError(
+                raise HeaderDeclarationError(
                     '文字列型の多次元配列変数にSAVEDATAフラグを付ける場合には「バイナリ型セーブ」オプションが必須です',
                     code='E_DECLARATION',
                 )
             if 'CHARADATA' in flags:
-                raise EraError(
+                raise HeaderDeclarationError(
                     'キャラ型変数にSAVEDATAフラグを付ける場合には「バイナリ型セーブ」オプションが必須です',
                     code='E_DECLARATION',
                 )
@@ -929,7 +929,7 @@ class VM:
                         self.location = line.location
                         try:
                             d = self._private_declaration(line)
-                        except ReferenceDeclarationError as error:
+                        except (ReferenceDeclarationError, LocalPersistenceDeclarationError) as error:
                             from .load_registration import register
 
                             register(self.program, line, error)

@@ -66,6 +66,13 @@ class ReferenceDeclarationError(EraError):
     """An invalid private REF declaration reported by the ERB loader."""
 
 
+class LocalPersistenceDeclarationError(EraError):
+    """A local declaration cannot use a persistence keyword."""
+
+    def __init__(self, flag):
+        super().__init__(f'ローカル変数の宣言に{flag}キーワードは指定できません', code='E_DECLARATION')
+
+
 class SpriteAnimationTargetError(EraError):
     """Native SPRITEANIMEADDFRAME fails before reading the bitmap ID."""
 

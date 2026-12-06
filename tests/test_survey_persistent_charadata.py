@@ -36,12 +36,17 @@ class SurveyPersistentCharadata(unittest.TestCase):
                 native = self.object_bytes(case['native_log']).decode('utf-16').splitlines()
                 warning = re.fullmatch(r'警告Lv2:(.+):(\d+)行目:(.+)', native[1])
                 self.assertIsNotNone(warning)
-                file, line, message = warning.groups()
+                file, line, _ = warning.groups()
                 result = subprocess.run(
                     [sys.executable, '-X', 'utf8', str(entry), '.', '--save-format', 'emuera-binary',
                      '--native-rng', 'source'], cwd=temporary, input=b'', capture_output=True, timeout=30,
                 )
                 self.assertEqual(result.returncode, 1)
-                self.assertEqual(result.stdout.decode('utf-8').splitlines(), native[:1])
-                self.assertEqual(result.stderr.decode('utf-8').splitlines(),
-                                 [f'ERB/{file}:{line}: E_DECLARATION: {message}'])
+                stdout = result.stdout.decode('utf-8').splitlines()
+                stderr = result.stderr.decode('utf-8').splitlines()
+                if file.endswith('.ERH'):
+                    self.assertEqual(stdout, native[:1])
+                    self.assertEqual(stderr, native[1:3])
+                else:
+                    self.assertEqual(stdout, native[:4])
+                    self.assertEqual(stderr, [f'ERB/{file}:{line}: E_LOAD: {native[3]}'])
