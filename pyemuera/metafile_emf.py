@@ -104,6 +104,19 @@ def device_subpixels(matrix, point):
             _subpixel(b * x + d * y) + _subpixel(dy))
 
 
+def snap_text_cursor(position, frame, *, world_reset):
+    """Synchronize the text cursor after an EMF world transform change."""
+    a, _, _, d, dx, dy = frame
+    if world_reset and frame != IDENTITY and dx == dy == 0:
+        # Resetting the world transform leaves an origin-aligned frame's
+        # device scaling in place. Snap on the reference device grid before
+        # projecting the cursor back into the bitmap.
+        x, y = position
+        logical = (floor(x / (16 * a) + .5), floor(y / (16 * d) + .5))
+        return device_subpixels(frame, logical)
+    return tuple((value + 8) // 16 * 16 for value in position)
+
+
 def transform_axes(matrix, axes):
     a, b, c, d, _, _ = matrix
     u, v, x, y = axes

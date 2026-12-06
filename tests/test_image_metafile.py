@@ -198,8 +198,14 @@ class MetafileTests(unittest.TestCase):
                 self.assertEqual([bitmap.width, bitmap.height], case['size'])
                 self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), case['rgba_sha256'])
 
+    def test_emf_text_cursor_frame_from_native_readback(self):
+        self._assert_emf_readback_with_blank_font('emf_text_cursor_frame.json')
+
     def test_emf_world_transform_from_native_readback(self):
-        fixture = Path(__file__).with_name('fixtures') / 'emf_world_transform.json'
+        self._assert_emf_readback_with_blank_font('emf_world_transform.json')
+
+    def _assert_emf_readback_with_blank_font(self, filename):
+        fixture = Path(__file__).with_name('fixtures') / filename
         cases = json.loads(fixture.read_text(encoding='ascii'))
         # The only glyph-bearing input is transparent blank text with explicit
         # advances. Use a blank glyph so the current position test is portable.

@@ -28,7 +28,7 @@ from .errors import Unsupported
 from .graphics_memory import Bitmap
 from .metafile_emf import (
     IDENTITY, axis_pen_nib, compose, cosmetic_line_pixels, device_subpixels, pen_has_outline,
-    physical_frame, widened_outline, world_transform,
+    physical_frame, snap_text_cursor, widened_outline, world_transform,
 )
 from .metafile_stroke import line_outline, polygon_outlines
 from .metafile_text import TextPlayback, stock_font
@@ -640,10 +640,8 @@ class _Canvas:
         world = world_transform(self.emf_world_transform, matrix, mode)
         transform = compose(world, self.emf_frame_transform)
         if self.text_position is not None and transform != self.emf_transform:
-            # After a transform change, Native keeps the old device cursor
-            # rounded to whole pixels before interpreting later coordinates.
-            self.text_position = tuple(_round_coordinate(value, 16) * 16
-                                       for value in self.text_position)
+            self.text_position = snap_text_cursor(self.text_position, self.emf_frame_transform,
+                                                  world_reset=world == IDENTITY)
         self.emf_world_transform = world
         self.emf_transform = transform
 
