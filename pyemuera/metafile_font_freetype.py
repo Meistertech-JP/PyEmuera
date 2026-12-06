@@ -133,28 +133,37 @@ class Font:
     def glyph(self, character):
         """Return None when this installed face has no matching character."""
         with self._lock:
-            api, face = self._api, self._face
-            glyph_id = api.FT_Get_Char_Index(face, ord(character))
-            if not glyph_id or api.FT_Load_Glyph(face, glyph_id, 8):  # FT_LOAD_NO_BITMAP
+            glyph_id = self._api.FT_Get_Char_Index(self._face, ord(character))
+            return self._render_glyph(glyph_id) if glyph_id else None
+
+    def glyph_at(self, glyph_id):
+        with self._lock:
+            if glyph_id >= self._face.contents.num_glyphs:
+                glyph_id = 0
+            return self._render_glyph(glyph_id)
+
+    def _render_glyph(self, glyph_id):
+        api, face = self._api, self._face
+        if api.FT_Load_Glyph(face, glyph_id, 8):  # FT_LOAD_NO_BITMAP
+            return None
+        slot = face.contents.glyph
+        if self._embolden:
+            api.FT_GlyphSlot_Embolden(slot)
+        if self._oblique:
+            api.FT_GlyphSlot_Oblique(slot)
+        if api.FT_Render_Glyph(slot, 0):  # FT_RENDER_MODE_NORMAL
+            return None
+        image = slot.contents
+        bitmap = image.bitmap
+        width, height, pitch = bitmap.width, bitmap.rows, bitmap.pitch
+        if max(width, height, abs(pitch)) > 1024:
+            raise ValueError('Metafile glyph exceeds the pixel budget')
+        pixels = b''
+        if width and height:
+            if bitmap.pixel_mode != 2 or width > abs(pitch) or not bitmap.buffer:
                 return None
-            slot = face.contents.glyph
-            if self._embolden:
-                api.FT_GlyphSlot_Embolden(slot)
-            if self._oblique:
-                api.FT_GlyphSlot_Oblique(slot)
-            if api.FT_Render_Glyph(slot, 0):  # FT_RENDER_MODE_NORMAL
-                return None
-            image = slot.contents
-            bitmap = image.bitmap
-            width, height, pitch = bitmap.width, bitmap.rows, bitmap.pitch
-            if max(width, height, abs(pitch)) > 1024:
-                raise ValueError('Metafile glyph exceeds the pixel budget')
-            pixels = b''
-            if width and height:
-                if bitmap.pixel_mode != 2 or width > abs(pitch) or not bitmap.buffer:
-                    return None
-                pixels = b''.join(C.string_at(bitmap.buffer + pitch * row, width) for row in range(height))
-            return Glyph(image.bitmap_left, image.bitmap_top, width, height, pixels, round(image.advance.x / 64))
+            pixels = b''.join(C.string_at(bitmap.buffer + pitch * row, width) for row in range(height))
+        return Glyph(image.bitmap_left, image.bitmap_top, width, height, pixels, round(image.advance.x / 64))
 
 
 @lru_cache(maxsize=1)

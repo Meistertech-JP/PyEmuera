@@ -370,6 +370,22 @@ class MetafileTests(unittest.TestCase):
             decode_metafile(emf([emf_record(84, '4iI2f2i4I', 0, 0, 0, 0, 1, 1., 1.,
                                                  0, 0, 1, 0xfffffffc, 0x100, 0)]))
 
+    def test_emf_text_keeps_glyph_indices_and_spacing_as_separate_units(self):
+        glyph = SimpleNamespace(left=0, top=2, width=2, height=2, coverage=b'\xff' * 4, advance=3)
+        font = SimpleNamespace(ascent=2, descent=1, glyph=Mock(), glyph_at=Mock(return_value=glyph))
+        # The two glyph indices would form a single Unicode scalar if decoded as text.
+        record = emf_record(84, '4iI2f2i3I4iI2H4i', 0, 0, 15, 13, 1, 1., 1.,
+                            4, 4, 2, 76, 0x2014, 3, 3, 12, 10, 80, 0xd800, 0xdc00, 4, 2, 2, 0)
+        raw = emf([emf_record(18, 'I', 1), emf_record(24, 'I', 0x00ff00), record],
+                  frame=(140, 120), bounds=(0, 0, 15, 13))
+        with patch('pyemuera.metafile_fonts.select_font', return_value=font):
+            bitmap = decode_metafile(raw)
+        font.glyph.assert_not_called()
+        self.assertEqual([item.args for item in font.glyph_at.call_args_list], [(0xd800,), (0xdc00,)])
+        pixels = list(iter_unpack('4B', bitmap.bytes_rgba()))
+        painted = {(i % bitmap.width, i // bitmap.width) for i, pixel in enumerate(pixels) if pixel[3]}
+        self.assertEqual(painted, {(4, 4), (5, 4), (4, 5), (5, 5), (8, 6), (9, 6), (8, 7), (9, 7)})
+
     def test_metafile_text_opaque_rectangle_with_empty_text(self):
         # Native GGETCOLOR returns this exact rectangle for both formats, even
         # with a transparent background mode and no text to rasterize.

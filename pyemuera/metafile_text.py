@@ -4,7 +4,7 @@ from math import ceil, cos, floor, hypot, isfinite, radians, sin
 
 from .errors import Unsupported
 from .metafile_emf import device_subpixels, transform_axes
-from .metafile_text_records import LogFont, decode_ansi, emf_font, emf_text, wmf_font, wmf_text
+from .metafile_text_records import LogFont, _ETO_GLYPH_INDEX, decode_ansi, emf_font, emf_text, wmf_font, wmf_text
 
 
 _DEFAULT_FONT = LogFont('', -12, 0, 0, 0, 400, 0, 0, 0, 1, 0, 0)
@@ -114,8 +114,8 @@ def _character_spacing(record, text, charset):
     return distances
 
 
-def _load_font(style, characters):
-    from .metafile_fonts import select_font
+def _load_font(style, characters, *, indexed=False):
+    from .metafile_fonts import _normalize, select_font
 
     height, width = style.height or -12, abs(style.width)
     try:
@@ -124,16 +124,20 @@ def _load_font(style, characters):
     except Unsupported:
         font = None
     covers = getattr(font, 'covers', None)
-    if font is not None and (covers is None or all(covers(character) for character in characters)):
+    requested_face = _normalize(style.face) if indexed else ''
+    named_face = font is not None and (not requested_face or _normalize(font.family) == requested_face)
+    if named_face and (covers is None or all(covers(character) for character in characters)):
         return font
 
     from .metafile_font_freetype import select_system_font
 
     system = select_system_font(style.face, height, width, style.weight,
                                 bool(style.italic), style.pitch, style.charset, characters)
-    if system is not None:
+    if system is not None and (not indexed or font is None or _normalize(system.family) == requested_face):
         return system
     if font is not None:
+        if indexed:
+            return font
         try:
             return select_font(style.face, height, width=width, weight=style.weight,
                                italic=bool(style.italic), pitch=style.pitch, charset=style.charset,
@@ -179,7 +183,10 @@ class TextPlayback:
             self.draw(canvas, record, origin, extent)
 
     def draw(self, canvas, record, origin, extent):
-        if record.options & ~(_ETO_OPAQUE | _ETO_CLIPPED | _ETO_NO_RECT | _ETO_PDY):
+        allowed = _ETO_OPAQUE | _ETO_CLIPPED | _ETO_NO_RECT | _ETO_PDY
+        if record.glyph_indices is not None:
+            allowed |= _ETO_GLYPH_INDEX
+        if record.options & ~allowed:
             raise Unsupported(f'Unsupported metafile text options 0x{record.options:04X}')
         if record.scale is not None and not all(isfinite(value) and 0 < value <= 256
                                                 for value in record.scale):
@@ -201,32 +208,39 @@ class TextPlayback:
                     canvas.fill(color, *box)
                     if clipped:
                         canvas.intersect(box)
-            if record.text:
+            if record.glyph_indices or record.text:
                 self._draw_run(canvas, record, origin, extent)
         finally:
             canvas.clip, canvas.clip_rows = clip, clip_rows
 
     def _draw_run(self, canvas, record, origin, extent):
         style = canvas.colors['font'] or _DEFAULT_FONT
-        if (len(record.text) > _MAX_TEXT_LENGTH or abs(style.height) > _MAX_FONT_SIZE
+        indices = record.glyph_indices
+        units = indices if indices is not None else record.text
+        if (len(units) > _MAX_TEXT_LENGTH or abs(style.height) > _MAX_FONT_SIZE
                 or abs(style.width) > _MAX_FONT_SIZE):
             raise Unsupported('Metafile text exceeds the supported font or run size')
-        text = (decode_ansi(record.text, style.charset) if isinstance(record.text, bytes)
-                else record.text)
-        explicit_spacing = _character_spacing(record, text, style.charset)
+        if indices is None:
+            units = decode_ansi(units, style.charset) if isinstance(units, bytes) else units
+            explicit_spacing = _character_spacing(record, units, style.charset)
+            characters = ''.join(sorted(set(units)))
+        else:
+            explicit_spacing = record.spacing
+            characters = ''
         width_ratio = record.scale[1] / record.scale[0] if record.scale is not None else 1
         if not 1 / 256 <= width_ratio <= 256:
             raise Unsupported('EMF text aspect ratio is outside the supported range')
-        font = _load_font(style, ''.join(sorted(set(text))))
+        font = _load_font(style, characters, indexed=indices is not None)
+        render = font.glyph if indices is None else font.glyph_at
         glyphs = []
         rendered = {}
-        for character in text:
-            glyph = rendered.get(character)
+        for unit in units:
+            glyph = rendered.get(unit)
             if glyph is None:
-                glyph = font.glyph(character)
+                glyph = render(unit)
                 if glyph is None:
                     raise Unsupported('The selected metafile font could not rasterize the text')
-                rendered[character] = glyph
+                rendered[unit] = glyph
             canvas.charge_vector_work(1 + len(glyph.coverage))
             glyphs.append(glyph)
         advances = (explicit_spacing if explicit_spacing is not None

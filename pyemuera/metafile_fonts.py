@@ -305,6 +305,14 @@ class _Font:
 
     def glyph(self, character):
         glyph = self.face.index(character) or self.face.index('\ufffd') or self.face.index('?')
+        return self._render_glyph(glyph)
+
+    def glyph_at(self, glyph):
+        if glyph >= self.face.glyph_count:
+            glyph = 0
+        return self._render_glyph(glyph)
+
+    def _render_glyph(self, glyph):
         try:
             contours = self.face.outline(glyph)
             advance = round(self.face.advance(glyph) * self.scale_x) + self.enlarge

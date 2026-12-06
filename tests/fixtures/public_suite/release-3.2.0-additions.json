@@ -106,6 +106,7 @@
   "test_image_metafile.MetafileTests.test_emf_narrow_frame_from_native_readback",
   "test_image_metafile.MetafileTests.test_emf_physical_frame_from_native_readback",
   "test_image_metafile.MetafileTests.test_emf_text_cursor_frame_from_native_readback",
+  "test_image_metafile.MetafileTests.test_emf_text_keeps_glyph_indices_and_spacing_as_separate_units",
   "test_image_metafile.MetafileTests.test_emf_text_pdy_updates_position_and_keeps_clip_local",
   "test_image_metafile.MetafileTests.test_emf_world_transform_from_native_readback",
   "test_image_metafile.MetafileTests.test_emf_world_transform_rejects_invalid_parameters",

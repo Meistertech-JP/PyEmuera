@@ -194,8 +194,12 @@ def emf_text(payload, unicode):
     if count:
         _need(data, string_offset, string_size, 'EMF text string')
     raw = bytes(data[string_offset:string_offset + string_size]) if count else b''
-    text = raw.decode('utf-16le', 'replace') if unicode else raw
-    glyphs = tuple(unpack_from('<' + 'H' * count, raw)) if unicode and options & _ETO_GLYPH_INDEX else None
+    glyphs = None
+    if unicode and options & _ETO_GLYPH_INDEX:
+        glyphs = unpack_from('<' + 'H' * count, raw)
+        text = ''
+    else:
+        text = raw.decode('utf-16le', 'replace') if unicode else raw
     spacing = None
     if off_dx:
         dx_offset = off_dx - 8
