@@ -8,11 +8,13 @@ Do not infer the same phase from the error code alone or run script expressions.
 
 def describe(error):
     from .errors import (GraphicsPenWidthReadError, HeaderDeclarationError,
-                         SpriteAnimationTargetError, Utf16ScalarError, VarSizeMacroReadError)
+                         SpriteAnimationTargetError, UnicodeByteIndexError,
+                         Utf16ScalarError, VarSizeMacroReadError)
 
     location = error.location
     if isinstance(error, (GraphicsPenWidthReadError, SpriteAnimationTargetError,
-                          Utf16ScalarError, VarSizeMacroReadError)) and location is not None:
+                          UnicodeByteIndexError, Utf16ScalarError,
+                          VarSizeMacroReadError)) and location is not None:
         filename = location.path.replace('\\', '/').rsplit('/', 1)[-1]
         message = (error.diagnostic_message or
                    'System.NullReferenceException:オブジェクト参照がオブジェクト インスタンスに設定されていません。')

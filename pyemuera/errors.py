@@ -101,6 +101,20 @@ class Utf16ScalarError(EraError):
         )
 
 
+class UnicodeByteIndexError(EraError):
+    """Native UNICODEBYTE reads a 32-bit value from an empty UTF-32 buffer."""
+
+    def __init__(self):
+        super().__init__(
+            'UNICODEBYTE requires a nonempty string', code='E_ARGUMENT',
+            diagnostic_message=(
+                'System.ArgumentOutOfRangeException:インデックスが範囲を超えています。'
+                '負でない値で、コレクションのサイズよりも小さくなければなりません。'
+                '\nパラメーター名:startIndex'
+            ),
+        )
+
+
 class VarSizeMacroReadError(EraError):
     """Native VARSIZE's identifier reader dereferences a missing macro IDWord."""
 

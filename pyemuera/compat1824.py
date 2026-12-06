@@ -8,7 +8,7 @@ import datetime
 import math
 import re
 from pathlib import Path
-from .errors import EraError, Unsupported, Utf16ScalarError
+from .errors import EraError, UnicodeByteIndexError, Unsupported, Utf16ScalarError
 from .expr import NUMBER, _number_token, integer, evaluate, i64
 from .text import display_width, legacy_substring
 
@@ -362,7 +362,7 @@ def call(vm, name, nodes):
     if name == 'UNICODEBYTE':
         s = string(a[0])
         if not s:
-            raise error('UNICODEBYTE requires a nonempty string')
+            raise UnicodeByteIndexError()
         # .NET UTF32 encoder replaces an unpaired surrogate.
         try:
             return scalar_at(s, 0)

@@ -122,19 +122,18 @@ class SurveyUCUnit(unittest.TestCase):
                     stdout = process.stdout.decode("utf-8", errors="replace")
                     stderr = process.stderr.decode("utf-8", errors="replace")
                     stdout_lines = physical_lines(stdout)
-                    error_lines = [line for line in stderr.splitlines() if line.startswith("ERB/")]
                     native = read_object(fixture["native_log_sha256"]).decode("utf-16", errors="strict")
                     native_lines = physical_lines(native)
                     fixture_cases = [case_by_id[cid] for cid in fixture["case_ids"]]
+                    unicodebyte_fault = "System.ArgumentOutOfRangeException" in native
                     native_fault = (
                         "行目でエラーが発生しました" in native
                         or "行目で予期しないエラーが発生しました" in native
-                        or "ArgumentOutOfRangeException" in native
+                        or unicodebyte_fault
                     )
 
                     if native_fault:
                         self.assertNotEqual(process.returncode, 0, stderr)
-                        self.assertTrue(error_lines, stderr)
                     else:
                         self.assertEqual(process.returncode, 0, stderr)
 
@@ -178,7 +177,11 @@ class SurveyUCUnit(unittest.TestCase):
                                 r"(?:MAIN|SEARCHBOUND01)\.ERBの(\d+)行目で(?:予期しない)?エラーが発生しました",
                                 native,
                             )
-                            current_line = re.search(r"ERB/[^:]+:(\d+):", stderr)
+                            location_pattern = (
+                                r"[^\n]+\.ERBの(\d+)行目で予期しないエラーが発生しました"
+                                if unicodebyte_fault else r"ERB/[^:]+:(\d+):"
+                            )
+                            current_line = re.search(location_pattern, stderr)
                             with self.subTest(case=case["case_id"], check="fault line"):
                                 self.assertIsNotNone(native_line, native)
                                 self.assertIsNotNone(current_line, stderr)
@@ -192,11 +195,12 @@ class SurveyUCUnit(unittest.TestCase):
                             if native_message is not None:
                                 with self.subTest(case=case["case_id"], check="fault message"):
                                     self.assertIn(native_message, stderr)
-                            elif "ArgumentOutOfRangeException" in native:
-                                # Native BitConverter throws this host exception on an empty
-                                # UTF-32 buffer. PyEmuera keeps a stable fatal E_ARGUMENT.
-                                with self.subTest(case=case["case_id"], check="empty UNICODEBYTE scope"):
-                                    self.assertIn("E_ARGUMENT: UNICODEBYTE requires a nonempty string", stderr)
+                            elif unicodebyte_fault:
+                                header = next(i for i, line in enumerate(native_lines)
+                                              if "予期しないエラーが発生しました" in line)
+                                diagnostic = native_lines[header:header + 3]
+                                with self.subTest(case=case["case_id"], check="empty UNICODEBYTE diagnostic"):
+                                    self.assertIn("\n".join(diagnostic), "\n".join(physical_lines(stderr)))
 
             for fixture in MANIFEST["supporting_cr_readbacks"]:
                 with self.subTest(support=fixture["key"]):
