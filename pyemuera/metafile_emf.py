@@ -171,6 +171,60 @@ def axis_pen_nib(matrix):
     return nib, x, y
 
 
+def _quantized_pen_tip(value):
+    steps = floor(8 * abs(value) + .75)
+    return -steps if value < 0 else steps
+
+
+def affine_pen_axes(matrix):
+    """Return the axes of a one-pixel pen with axial edge support."""
+    a, b, c, d, _, _ = matrix
+    if any(floor(abs(value) + 9 / 16) != 1 for value in (a, d)):
+        return None
+    x_tip = _quantized_pen_tip(a), _quantized_pen_tip(b)
+    y_tip = _quantized_pen_tip(c), _quantized_pen_tip(d)
+    area = x_tip[0] * y_tip[1] - x_tip[1] * y_tip[0]
+    longest_squared = max(sum(v * v for v in tip) for tip in (x_tip, y_tip))
+    # Beyond 1.5 device pixels the pen can have wider support. A projected
+    # half-axis shorter than four subpixels may use the thin-pen fallback.
+    if longest_squared >= 12 ** 2 or area ** 2 < 4 ** 2 * longest_squared:
+        return None
+    fixed_a, fixed_b, fixed_c, fixed_d = map(_subpixel, (a, b, c, d))
+    if (fixed_a == fixed_d and fixed_b == -fixed_c
+            or fixed_a == -fixed_d and fixed_b == fixed_c):
+        return (8, 0), (0, 8)
+    # With more skew, the support may reach a diagonal grid corner.
+    if max(abs(x_tip[1]), abs(y_tip[0])) >= 4:
+        return None
+    return x_tip, y_tip
+
+
+def affine_pen_edge_pixels(start, end, axes, clip):
+    """Scan the half-open, one-device-pixel band along an outlined edge."""
+    x0, y0 = start
+    x1, y1 = end
+    dx, dy = x1 - x0, y1 - y0
+    if start == end:
+        return
+    (a, b), (c, d) = axes
+    left, top, right, bottom = clip
+    rows = abs(a * dy - b * dx) > abs(c * dy - d * dx)
+    if rows:
+        x0, y0, x1, y1 = y0, x0, y1, x1
+        left, top, right, bottom = top, left, bottom, right
+    if x1 < x0:
+        x0, y0, x1, y1 = x1, y1, x0, y0
+    span = x1 - x0
+    slope = y1 - y0
+    step = 16 * span
+    for major in range(max(left, -(-x0 // 16)), min(right, -(-x1 // 16))):
+        center = y0 * span + (16 * major - x0) * slope
+        low = -(-(center - 8 * span) // step)
+        high = -(-(center + 8 * span) // step)
+        for minor in range(max(top, low), min(bottom, high)):
+            yield (minor, major) if rows else (major, minor)
+
+
 def widened_outline(points, nib):
     """Return the convex outline swept by a nib along a convex path."""
     vertices = sorted({(x + u, y + v) for x, y in points for u, v in nib})

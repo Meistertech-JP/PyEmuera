@@ -27,8 +27,9 @@ from struct import calcsize, iter_unpack, unpack_from
 from .errors import Unsupported
 from .graphics_memory import Bitmap
 from .metafile_emf import (
-    IDENTITY, axis_pen_nib, compose, cosmetic_line_pixels, device_subpixels, pen_has_outline,
-    physical_frame, snap_text_cursor, widened_outline, world_transform,
+    IDENTITY, affine_pen_axes, affine_pen_edge_pixels, axis_pen_nib, compose,
+    cosmetic_line_pixels, device_subpixels, pen_has_outline, physical_frame,
+    snap_text_cursor, widened_outline, world_transform,
 )
 from .metafile_stroke import line_outline, path_outlines
 from .metafile_text import TextPlayback, stock_font
@@ -513,7 +514,7 @@ class _Canvas:
                 self.polygon([[self.device(point, origin, extent) for point in contour]
                               for contour in points], pen_width)
             else:
-                self.emf_polygon(points)
+                self.emf_polygon(points, use_affine_pen=True)
             return
         x, y = points
         if max(abs(x), abs(y)) > 32768:
@@ -660,14 +661,42 @@ class _Canvas:
         for x, y in cosmetic_line_pixels(start, end, self.clip):
             self.fill(self.colors['pen'], x, y, x + 1, y + 1)
 
-    def emf_polygon(self, contours):
+    def emf_polygon(self, contours, *, use_affine_pen=False):
         contours = [[device_subpixels(self.emf_transform, point) for point in points]
                     for points in contours]
         self.charge_vector_work(sum(map(len, contours)))
         self.fill_contours(self.colors['brush'], contours, scale=16, winding=self.winding_fill)
+        if self.colors['pen'] is None:
+            return
+        axes = affine_pen_axes(self.emf_transform) if use_affine_pen and self.emf_outline_pen else None
         for points in contours:
             for start, end in zip(points, points[1:] + points[:1]):
-                self.emf_line(start, end)
+                if axes is None:
+                    self.emf_line(start, end)
+                else:
+                    self.emf_affine_pen_edge(start, end, axes)
+
+    def emf_affine_pen_edge(self, start, end, axes):
+        if start == end:
+            return
+        color = self.colors['pen']
+        dx, dy = abs(end[0] - start[0]), abs(end[1] - start[1])
+        self.charge_vector_work(2 * min(max(self.width, self.height), max(dx, dy) // 16 + 2))
+        x_bound = max(8, abs(axes[0][0]), abs(axes[1][0]))
+        y_bound = max(8, abs(axes[0][1]), abs(axes[1][1]))
+
+        def at_join(x, y):
+            return any(abs(16 * x - u) <= x_bound and abs(16 * y - v) <= y_bound
+                       for u, v in (start, end))
+
+        # Keep the join pixels on the existing stroke path. The band uses
+        # the pen's affine edge support beyond the two join regions.
+        for x, y in cosmetic_line_pixels(start, end, self.clip):
+            if at_join(x, y):
+                self.fill(color, x, y, x + 1, y + 1)
+        for x, y in affine_pen_edge_pixels(start, end, axes, self.clip):
+            if not at_join(x, y):
+                self.fill(color, x, y, x + 1, y + 1)
 
     def emf_rectangle(self, box):
         x0, y0, x1, y1 = box
