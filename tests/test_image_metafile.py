@@ -325,7 +325,7 @@ class MetafileTests(unittest.TestCase):
             (emf([emf_record(54, '2i', 32769, 0)]), 'coordinate range'),
             (emf([emf_record(54, '2i', 4, 5)], frame=(98, 80)), 'Fractional EMF frame'),
             (wmf([wmf_record(0x0103, 'h', 8), wmf_record(0x020C, 'hh', 8, 10),
-                  wmf_record(0x02FA, 'HhhI', 0, 1, 0, 0), wmf_record(0x012D, 'H', 0),
+                  wmf_record(0x02FA, 'HhhI', 0, 4, 0, 0), wmf_record(0x012D, 'H', 0),
                   wmf_polygon([(1, 1), (4, 1), (4, 4)])], inch=48), 'geometric stroke'),
         ]
         for raw, message in cases:
@@ -550,6 +550,56 @@ class MetafileTests(unittest.TestCase):
                 ]
                 bitmap = decode_portable(wmf(records, bounds=(0, 0, 14, 10), inch=48))
                 self.assertEqual((bitmap.width, bitmap.height), (28, 20))
+                self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), digest)
+
+    def test_wmf_geometric_line_from_native_readback(self):
+        # GGETCOLOR readbacks with a solid pen, including direction-dependent
+        # ties, a zero-length line and a stroke crossing the clip.
+        cases = [
+            (2, (2, 1), (5, 7), None, '64ae711c8944056c327b53b6e0e005ca4b938d5efb21ad0690e3a3762e4de3fd'),
+            (2, (9, 7), (6, 1), None, '12bfda6732a7c98f8632fcbe2e7150ad6d34395ca6c51e3a231cb730ea824a90'),
+            (2, (6, 4), (6, 4), None, '09973f72221114b7aad97b8db265d44d482a0897838627294676fd47c3d24ec4'),
+            (3, (3, 7), (8, 2), None, 'fc492a2c019f0fbe54160ea9a79c2e858eab2f1a27803130fec140ac146fc012'),
+            (4, (-3, 0), (9, 6), (2, 2, 10, 8), 'f6db3eccd316cb9306ca3d846641fe7742f465a3d4bde48f97a7dbadc9b906a6'),
+            (5, (7, 8), (7, 2), None, 'e021b26b68dd5f79933a18d9188f32a72bd9cbaf0faf301ca892f434cd739275'),
+            (6, (2, 2), (8, 8), None, '723a519e387de5338eee67b6e56ddd70e7d7ac7f46e3a10fdda07a1540799610'),
+        ]
+        for width, start, end, clip, digest in cases:
+            with self.subTest(width=width, start=start, end=end):
+                records = [wmf_record(0x02FA, 'HhhI', 0, width, 0, 0x005080),
+                           wmf_record(0x012D, 'H', 0)]
+                if clip is not None:
+                    records.append(wmf_box(0x0416, *clip))
+                records.extend((wmf_record(0x0214, 'hh', *start[::-1]),
+                                wmf_record(0x0213, 'hh', *end[::-1])))
+                bitmap = decode_portable(wmf(records, bounds=(0, 0, 12, 10)))
+                self.assertEqual((bitmap.width, bitmap.height), (12, 10))
+                self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), digest)
+
+    def test_wmf_geometric_polygon_from_native_readback(self):
+        cases = [
+            (2, [(4, 14), (10, 4), (10, 4), (15, 16), (4, 14)], None,
+             '388993fa2420b797c269fbe3cd6a499a5366f902bf7a719a97418e16ae9f6a43'),
+            (3, [(2, 3), (19, 18), (4, 16), (16, 2), (20, 11)], None,
+             '8c3fe1d55ef93719348b0c14137e2df8762bc2374ea1987c4018e67626924fd5'),
+            (4, [(4, 13), (5, 7), (7, 20)], None,
+             'dfc9c22da72d1dbe890065b7194bab7e0946ae791578baaaeb877dd1f3c920a3'),
+            (5, [(-2, 2), (19, 3), (11, 12), (20, 17), (3, 18)], (2, 5, 20, 16),
+             'bc3b1bc3dd22d88503198314a13f5202a8b1f06b4e4f3be79065745112e6ae1f'),
+            (6, [(9, 21), (5, 1), (5, 18), (8, 23)], None,
+             'f8ff6ea7f21abf0743ebf6e53194de091a185e2c4e9f305753aacc52045141c2'),
+        ]
+        for width, points, clip, digest in cases:
+            with self.subTest(width=width):
+                records = [wmf_record(0x02FA, 'HhhI', 0, width, 0, 0x005080),
+                           wmf_record(0x012D, 'H', 0),
+                           wmf_record(0x02FC, 'HIH', 0, 0x00c080, 0),
+                           wmf_record(0x012D, 'H', 1)]
+                if clip is not None:
+                    records.append(wmf_box(0x0416, *clip))
+                records.append(wmf_polygon(points))
+                bitmap = decode_portable(wmf(records, bounds=(0, 0, 22, 22)))
+                self.assertEqual((bitmap.width, bitmap.height), (22, 22))
                 self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), digest)
 
     def test_canvas_and_repeated_paint_budgets(self):

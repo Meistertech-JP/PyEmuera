@@ -6,6 +6,7 @@ text and fonts, and object table operations for solid and null pens and brushes.
 Placeable WMF rectangles, rectangular clips, and cosmetic lines and polygons
 support MM_TEXT and positive anisotropic mapping. Wide rectangle borders are
 supported at uniform scale or when both transformed pen widths are integral.
+Solid lines and polygon outlines cover equal device pen widths of two to six pixels.
 WMF text playback covers 96-unit frames at unit or half scale on each axis.
 EMF playback uses a zero-origin frame with a device-pixel grid.
 Fractional EMF playback is limited to a default-pen rectangle.
@@ -25,6 +26,7 @@ from struct import calcsize, iter_unpack, unpack_from
 
 from .errors import Unsupported
 from .graphics_memory import Bitmap
+from .metafile_stroke import line_outline, polygon_outlines
 from .metafile_text import TextPlayback, stock_font
 
 
@@ -370,11 +372,11 @@ class _Canvas:
         return (_wmf_device_coordinate(x, self.width, extent[0]),
                 _wmf_device_coordinate(y, self.height, extent[1]))
 
-    def vector(self, op, points, *, origin=(0, 0), extent=None):
+    def vector(self, op, points, *, origin=(0, 0), extent=None, pen_width=1):
         if op == 'polygon':
             if any(max(map(abs, point)) > 32768 for point in points):
                 raise Unsupported('Metafile vector exceeds the coordinate range')
-            self.polygon([self.device(point, origin, extent) for point in points])
+            self.polygon([self.device(point, origin, extent) for point in points], pen_width)
             return
         x, y = points
         if max(abs(x), abs(y)) > 32768:
@@ -382,11 +384,18 @@ class _Canvas:
         old = self.position
         self.position = (x, y)
         if op == 'line_to':
-            self.stroke(self.device(old, origin, extent), self.device(points, origin, extent))
+            self.stroke(self.device(old, origin, extent), self.device(points, origin, extent), pen_width)
 
-    def stroke(self, start, end):
+    def stroke(self, start, end, width=1):
         pen = self.colors['pen']
-        if pen is None or start == end:
+        if pen is None:
+            return
+        if width > 1:
+            outline = line_outline(start, end, width)
+            self.charge_vector_work(len(outline))
+            self.fill_polygon(pen, outline, scale=16)
+            return
+        if start == end:
             return
         x0, y0 = start
         x1, y1 = end
@@ -416,30 +425,37 @@ class _Canvas:
             x, y = (minor_pixel, major_pixel) if steep else (major_pixel, minor_pixel)
             self.fill(pen, x, y, x + 1, y + 1)
 
-    def polygon(self, points):
+    def fill_polygon(self, color, points, *, scale=1):
+        if color is None:
+            return
+        top = max(self.clip[1], -(-min(y for _, y in points) // scale))
+        bottom = min(self.clip[3], -(-max(y for _, y in points) // scale))
+        self.charge_vector_work(max(0, bottom - top) * len(points))
+        slopes = []
+        for (x0, y0), (x1, y1) in zip(points, points[1:] + points[:1]):
+            if y0 > y1:
+                x0, y0, x1, y1 = x1, y1, x0, y0
+            if y0 < y1:
+                slopes.append((x0, y0, y1, x1 - x0))
+        for y in range(top, bottom):
+            # The alternate fill samples at integer device rows. Crossings
+            # round up to columns, with the right crossing excluded.
+            row = y * scale
+            cuts = sorted(-(-(x * (y1 - y0) + (row - y0) * dx) // (scale * (y1 - y0)))
+                          for x, y0, y1, dx in slopes if y0 <= row < y1)
+            for left, right in zip(cuts[::2], cuts[1::2]):
+                self.fill(color, left, y, right, y + 1)
+
+    def polygon(self, points, width=1):
         self.charge_vector_work(len(points))
-        edges = list(zip(points, points[1:] + points[:1]))
-        brush = self.colors['brush']
-        if brush is not None:
-            top = max(self.clip[1], min(y for _, y in points))
-            bottom = min(self.clip[3], max(y for _, y in points))
-            self.charge_vector_work(max(0, bottom - top) * len(edges))
-            slopes = []
-            for (x0, y0), (x1, y1) in edges:
-                if y0 > y1:
-                    x0, y0, x1, y1 = x1, y1, x0, y0
-                if y0 < y1:
-                    slopes.append((x0, y0, y1, x1 - x0))
-            for y in range(top, bottom):
-                # GDI's default alternate fill includes the top of each edge
-                # and rounds each crossing up to a device column. The right
-                # crossing is the exclusive end of its span.
-                cuts = sorted(x - (y0 - y) * dx // (y1 - y0)
-                              for x, y0, y1, dx in slopes if y0 <= y < y1)
-                for left, right in zip(cuts[::2], cuts[1::2]):
-                    self.fill(brush, left, y, right, y + 1)
-        for start, end in edges:
-            self.stroke(start, end)
+        self.fill_polygon(self.colors['brush'], points)
+        if width > 1:
+            for outline in polygon_outlines(points, width):
+                self.charge_vector_work(len(outline))
+                self.fill_polygon(self.colors['pen'], outline, scale=16)
+        else:
+            for start, end in zip(points, points[1:] + points[:1]):
+                self.stroke(start, end)
 
 
 def _check_box(box):
@@ -625,10 +641,13 @@ def _play_wmf(raw):
                     canvas.rectangle(box)
         elif op in _VECTOR_OPS:
             device_extent = _wmf_extent(mode, extent, frame_extent)
-            if op != 'move_to' and _wmf_pen_pixels(canvas.wmf_pen_width, dimensions, device_extent) != (1, 1):
-                raise Unsupported('WMF wide line or polygon needs geometric stroke playback')
+            pen_width = 1
+            if op != 'move_to':
+                pen_width, pen_height = _wmf_pen_pixels(canvas.wmf_pen_width, dimensions, device_extent)
+                if pen_width != pen_height:
+                    raise Unsupported('WMF line or polygon needs geometric stroke playback')
             canvas.vector(op, p if op == 'polygon' else p[::-1], origin=origin,
-                          extent=device_extent)
+                          extent=device_extent, pen_width=pen_width)
         elif op == 'create_pen':
             canvas.create(_wmf_pen(*p))
         elif op == 'create_brush':
