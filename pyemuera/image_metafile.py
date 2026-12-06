@@ -743,16 +743,18 @@ class _Canvas:
                 self.fill(color, x, y, x + 1, y + 1)
 
     def emf_snapped_pen_outline(self, points, pen):
+        color = self.colors['pen']
+        _, top, _, bottom = self.clip
         if pen.vertices:
             contours = elliptic_pen_contours(points, pen.vertices)
-            self.fill_contours(self.colors['pen'], contours, scale=16, winding=True)
+            for y, start, end in self.polygon_spans(contours, scale=16, winding=True,
+                                                   sample_rows=range(top, bottom)):
+                self.fill(color, start, y, end, y + 1)
             return
         edges = list(zip(points, points[1:] + points[:1]))
         ties = affine_wide_pen_tied_edges(edges, pen.axes)
         parts = list(affine_pen_outline_parts(points, pen.axes, snapped=True,
                                              repaired_axis=pen.repaired_axis, tied_edges=ties))
-        color = self.colors['pen']
-        _, top, _, bottom = self.clip
         if parts:
             for y, start, end in self.polygon_spans(parts, scale=16, winding=True, sample_rows=range(top, bottom)):
                 self.fill(color, start, y, end, y + 1)

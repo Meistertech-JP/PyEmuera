@@ -283,7 +283,7 @@ def affine_pen_axes(matrix, *, rectangle=False):
     if (not rectangle and (b or c) and area ** 2 > 16 * longest_squared
             and max(map(abs, (*x_tip, *y_tip))) < 4096):
         vertices = _elliptic_pen_vertices(x_tip, y_tip, matrix)
-        if len(vertices) > 4:
+        if vertices:
             return AffinePen((x_tip, y_tip), True, vertices=vertices)
     if not wide and (rectangle or widths != (1, 1)):
         return None
