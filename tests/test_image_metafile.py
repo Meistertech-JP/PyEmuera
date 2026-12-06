@@ -549,6 +549,30 @@ class MetafileTests(unittest.TestCase):
         self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(),
                          '6a07cd4eedfe8edfab35b397dd17cd7fb5b6008103c1fdef43c88fcac937318b')
 
+    def test_affine_point_rounding_against_native_readback(self):
+        tools = [emf_record(39, '4I', 1, 0, 0xA0A020, 0), emf_record(37, 'I', 1),
+                 emf_record(38, '2I2iI', 2, 0, 1, 0, 0x0040F0), emf_record(37, 'I', 2)]
+        cases = [
+            ([emf_record(30, '4i', 1, 1, 25, 24), *tools,
+              emf_record(35, '6f', 1.55859375, .3359375, .58203125, -.97, 5.75, 22),
+              emf_record(43, '4i', 1, 1, 17, 18)],
+             '423cbe8b1467752a7a031d8a277c67cf8799af2106be87c1e835c0b54fb0134b',
+             '41f6a246b723733a2bbfe7f1f5dcc7e6f31b02dba45407f19fdb5d78d8b2c8c1'),
+            ([*tools, emf_record(35, '6f', 2.22265625, .64453125, .6171875, .94, 6.1875, 4.8125),
+              emf_polygon([(13, 18), (4, 15), (1, 2), (5, 1), (13, 4), (16, 10)])],
+             '90caf9ee02db740cb569f603d407691cd41fbe05b332942841a51e2260935d84',
+             'b17b8dd1cda5caa31330f713abdd0e4296c8c7acbd3e119cd0bfba3bb6ece09f'),
+        ]
+        for records, input_sha, output_sha in cases:
+            with self.subTest(input_sha=input_sha):
+                raw = bytearray(emf(records, bounds=(-35, -35, 100, 100)))
+                pack_into('<4i', raw, 24, -11, 17, 301, 315)
+                pack_into('<4i', raw, 72, 100, 100, 10, 10)
+                self.assertEqual(sha256(raw).hexdigest(), input_sha)
+                bitmap = decode_metafile(raw)
+                self.assertEqual((bitmap.width, bitmap.height), (32, 31))
+                self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), output_sha)
+
     def test_affine_polygon_preserves_wide_edges_beside_projection_tie(self):
         raw = bytearray(emf([
             emf_record(30, '4i', 1, 1, 25, 24),

@@ -128,12 +128,19 @@ def _subpixel(value):
     return -magnitude if value < 0 else magnitude
 
 
+def _float32(value):
+    return unpack('<f', pack('<f', value))[0]
+
+
 def device_subpixels(matrix, point):
     a, b, c, d, dx, dy = matrix
     x, y = point
-    # Native fixes translation separately from the transformed point.
-    return (_subpixel(a * x + c * y) + _subpixel(dx),
-            _subpixel(b * x + d * y) + _subpixel(dy))
+    # Native maps the linear terms in single precision before snapping to
+    # subpixels. Translation is snapped separately.
+    horizontal = _float32(_float32(a * x) + _float32(c * y))
+    vertical = _float32(_float32(b * x) + _float32(d * y))
+    return (_subpixel(horizontal) + _subpixel(dx),
+            _subpixel(vertical) + _subpixel(dy))
 
 
 def snap_text_cursor(position, frame, *, world_reset):
