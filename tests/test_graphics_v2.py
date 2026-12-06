@@ -213,6 +213,10 @@ class GraphicsV2(Harness):
         with self.assertRaises(EraError) as caught:
             vm.eval('GSETPEN(3,0xff123456)')
         self.assertEqual(caught.exception.code, 'E_INTERNAL')
+        self.assertEqual(
+            caught.exception.as_dict()['diagnostic_message'],
+            'System.IndexOutOfRangeException:インデックスが配列の境界外です。',
+        )
         self.assertEqual(vm.eval('GSETFONT(3,"Arial",0)'), 0)
         self.assertEqual(vm.eval('GGETCOLOR(3,1,0)'), 0xff112233)
         self.assertEqual(vm.eval('GGETCOLOR(3,0,0)'), 0)

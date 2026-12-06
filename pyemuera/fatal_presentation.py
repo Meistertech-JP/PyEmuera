@@ -7,10 +7,11 @@ Do not infer the same phase from the error code alone or run script expressions.
 
 
 def describe(error):
-    from .errors import HeaderDeclarationError, SpriteAnimationTargetError, VarSizeMacroReadError
+    from .errors import (GraphicsPenWidthReadError, HeaderDeclarationError,
+                         SpriteAnimationTargetError, VarSizeMacroReadError)
 
     location = error.location
-    if isinstance(error, (SpriteAnimationTargetError, VarSizeMacroReadError)) and location is not None:
+    if isinstance(error, (GraphicsPenWidthReadError, SpriteAnimationTargetError, VarSizeMacroReadError)) and location is not None:
         filename = location.path.replace('\\', '/').rsplit('/', 1)[-1]
         message = (error.diagnostic_message or
                    'System.NullReferenceException:オブジェクト参照がオブジェクト インスタンスに設定されていません。')

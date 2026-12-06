@@ -70,6 +70,16 @@ class SpriteAnimationTargetError(EraError):
     """Native SPRITEANIMEADDFRAME fails before reading the bitmap ID."""
 
 
+class GraphicsPenWidthReadError(EraError):
+    """Native GSETPEN reads a third argument from a two-argument array."""
+
+    def __init__(self):
+        super().__init__(
+            'GSETPEN pen width argument index is out of range', code='E_INTERNAL',
+            diagnostic_message='System.IndexOutOfRangeException:インデックスが配列の境界外です。',
+        )
+
+
 class VarSizeMacroReadError(EraError):
     """Native VARSIZE's identifier reader dereferences a missing macro IDWord."""
 

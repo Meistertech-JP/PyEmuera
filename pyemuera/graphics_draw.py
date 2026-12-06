@@ -9,7 +9,7 @@ Member SHA-256: 1f8a2ed850a9d0fdf97d9ee81c4796e9d9715084a484afceb7c1662e07755ef7
 """
 import os
 
-from .errors import EraError, Unsupported
+from .errors import EraError, GraphicsPenWidthReadError, Unsupported
 from .expr import evaluate, integer
 from .graphics_memory import Bitmap, bitmap_slots
 from .graphics_scene import add_layer, scene
@@ -110,7 +110,7 @@ def draw_bitmap(vm, name, nodes, gid, dst):
     if name == 'GSETPEN':
         _read_graphics_color(vm, name, nodes[1])
         # v24 declares two arguments but then indexes arguments[2] for the pen width.
-        raise EraError('GSETPEN pen width argument index is out of range', code='E_INTERNAL')
+        raise GraphicsPenWidthReadError()
     if name == 'GSETFONT':
         family = evaluate(nodes[1], vm)
         size = integer(evaluate(nodes[2], vm))
