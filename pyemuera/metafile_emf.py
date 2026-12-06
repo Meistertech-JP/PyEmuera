@@ -1,4 +1,4 @@
-"""EMF affine transforms and fixed-point cosmetic lines."""
+"""EMF physical frames, affine transforms and fixed-point cosmetic lines."""
 
 from math import floor, isfinite
 from struct import pack, unpack
@@ -17,7 +17,7 @@ def _bounded_transform(matrix):
     return matrix
 
 
-def _compose(first, second):
+def compose(first, second):
     """Apply first, then second, using the EMF row-vector convention."""
     a, b, c, d, x, y = first
     e, f, g, h, u, v = second
@@ -37,10 +37,54 @@ def world_transform(current, matrix, mode=4):
         # Native playback leaves the existing transform in effect.
         return current
     if mode == 2:
-        return _compose(matrix, current)
+        return compose(matrix, current)
     if mode == 3:
-        return _compose(current, matrix)
+        return compose(current, matrix)
     return matrix
+
+
+def _frame_axis(start, end, pixels, millimeters):
+    denominator = 100 * millimeters
+    origin = start * pixels
+    finish = end * pixels
+    extent = finish - origin
+
+    # The canvas includes the far edge. At an exact half-pixel extent
+    # GDI+ uses the smaller size. The signed origin rounds towards zero
+    # at halves before being subtracted from the destination rectangle.
+    dimension = (2 * extent + denominator - 1) // (2 * denominator) + 1
+    offset = (2 * abs(origin) + denominator - 1) // (2 * denominator)
+    if origin < 0:
+        offset = -offset
+
+    # First quantize both corners on the 1/16-pixel grid, then enclose
+    # them on the integer grid used by metafile playback.
+    near = _frame_edge(origin, denominator)
+    far = _frame_edge(finish, denominator)
+    if near == far:
+        raise Unsupported('EMF physical frame collapses at device resolution')
+    scale, = unpack('<f', pack('<f', (far - near) * denominator / extent))
+    shift = near - offset - scale * (origin / denominator)
+    return dimension, scale, shift
+
+
+def _frame_edge(numerator, denominator):
+    fixed, remainder = divmod(16 * numerator, denominator)
+    fixed += 2 * remainder > denominator or (2 * remainder == denominator and fixed % 2)
+    return (fixed + 15) // 16
+
+
+def physical_frame(box, device):
+    left, top, right, bottom = box
+    px, py, mm_x, mm_y = device
+    if not (min(device) > 0 and right > left and bottom > top):
+        raise ValueError('Invalid EMF physical frame or reference device')
+    if max(map(abs, (*box, *device))) >= 1 << 24:
+        raise Unsupported('EMF reference device or frame exceeds the coordinate range')
+    width, a, x = _frame_axis(left, right, px, mm_x)
+    height, d, y = _frame_axis(top, bottom, py, mm_y)
+    matrix = unpack('<6f', pack('<6f', *_bounded_transform((a, 0, 0, d, x, y))))
+    return width, height, matrix
 
 
 def _subpixel(value):

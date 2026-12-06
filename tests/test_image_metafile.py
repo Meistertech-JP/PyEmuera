@@ -167,6 +167,14 @@ def vector_canvases():
 
 
 class MetafileTests(unittest.TestCase):
+    def test_emf_physical_frame_from_native_readback(self):
+        fixture = Path(__file__).with_name('fixtures') / 'emf_physical_frame.json'
+        for case in json.loads(fixture.read_text(encoding='ascii')):
+            with self.subTest(case=case['name']):
+                bitmap = decode_portable(b64decode(case['emf_base64'], validate=True))
+                self.assertEqual([bitmap.width, bitmap.height], case['size'])
+                self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), case['rgba_sha256'])
+
     def test_emf_world_transform_from_native_readback(self):
         fixture = Path(__file__).with_name('fixtures') / 'emf_world_transform.json'
         cases = json.loads(fixture.read_text(encoding='ascii'))
@@ -409,7 +417,6 @@ class MetafileTests(unittest.TestCase):
             (wmf([wmf_polygon([(1, 1), (4, 1)])]), 'point count'),
             (emf([emf_polygon([(i, i) for i in range(16385)], short=True)]), 'point count'),
             (emf([emf_record(54, '2i', 32769, 0)]), 'coordinate range'),
-            (emf([emf_record(54, '2i', 4, 5)], frame=(98, 80)), 'Fractional EMF frame'),
             (wmf([wmf_record(0x0103, 'h', 8), wmf_record(0x020C, 'hh', 8, 10),
                   wmf_record(0x02FA, 'HhhI', 0, 4, 0, 0), wmf_record(0x012D, 'H', 0),
                   wmf_polygon([(1, 1), (4, 1), (4, 4)])], inch=48), 'geometric stroke'),
@@ -505,8 +512,6 @@ class MetafileTests(unittest.TestCase):
         samples = [
             emf([emf_record(70, 'II', 4, 0x2B464D45)]),  # EMF+ comment
             emf([emf_record(59)]),  # begin path
-            emf([emf_record(43, '4i', 1, 1, 8, 6)], frame=(98, 80)),
-            emf([emf_record(43, '4i', 0, 0, 8, 6)], frame=(95, 80)),
             wmf([wmf_record(0x0103, 'h', 7)]),  # isotropic mapping
             wmf([wmf_record(0x0103, 'h', 8), wmf_record(0x020C, 'hh', 0, 15)]),
             wmf([wmf_record(0x0103, 'h', 8), wmf_box(0x041B, 0, 0, 4, 4)]),

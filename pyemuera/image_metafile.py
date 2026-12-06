@@ -8,9 +8,8 @@ support MM_TEXT and positive anisotropic mapping. Rectangle borders also cover
 fractional device pen widths within the measured range.
 Solid lines and polygon outlines cover equal device pen widths of two to six pixels.
 WMF text uses the same placeable frame and positive window mapping as shapes.
-EMF playback uses a zero-origin frame with a device-pixel grid and affine
-world transforms for vector shapes and rectangular regions.
-Fractional EMF playback is limited to a default-pen rectangle.
+EMF playback maps a physical frame to the device-pixel grid and applies
+affine world transforms for vector shapes and rectangular regions.
 
 Remaining families require separate playback rules: polylines, curves, compound
 polygons, paths, other clipping, bitmaps
@@ -27,7 +26,9 @@ from struct import calcsize, iter_unpack, unpack_from
 
 from .errors import Unsupported
 from .graphics_memory import Bitmap
-from .metafile_emf import IDENTITY, cosmetic_line_pixels, device_subpixels, world_transform
+from .metafile_emf import (
+    IDENTITY, compose, cosmetic_line_pixels, device_subpixels, physical_frame, world_transform,
+)
 from .metafile_stroke import line_outline, polygon_outlines
 from .metafile_text import TextPlayback, stock_font
 
@@ -285,7 +286,7 @@ def _wmf_rectangle_pen_pixels(logical_width, dimensions, extent):
 
 
 class _Canvas:
-    def __init__(self, width, height, handles, *, emf, paint=True):
+    def __init__(self, width, height, handles, *, emf, paint=True, frame_transform=IDENTITY):
         if not (0 < width <= _MAX_DIMENSION and 0 < height <= _MAX_DIMENSION
                 and width * height <= _MAX_PIXELS):
             raise ValueError('Metafile dimensions exceed the canvas budget')
@@ -300,7 +301,9 @@ class _Canvas:
         self.position = (0, 0)
         self.text_position = None
         self.emf = emf
-        self.emf_transform = IDENTITY
+        self.emf_frame_transform = frame_transform
+        self.emf_world_transform = IDENTITY
+        self.emf_transform = frame_transform
         self.objects = [None] * handles
         self.selection = {'pen': None, 'brush': None, 'font': None}
         self.colors = {'pen': _BLACK, 'brush': _WHITE, 'font': None}
@@ -588,12 +591,14 @@ class _Canvas:
             self.clip_rows = clipped_rows
 
     def set_emf_transform(self, matrix, mode=4):
-        transform = world_transform(self.emf_transform, matrix, mode)
+        world = world_transform(self.emf_world_transform, matrix, mode)
+        transform = compose(world, self.emf_frame_transform)
         if self.text_position is not None and transform != self.emf_transform:
             # After a transform change, Native keeps the old device cursor
             # rounded to whole pixels before interpreting later coordinates.
             self.text_position = tuple(_round_coordinate(value, 16) * 16
                                        for value in self.text_position)
+        self.emf_world_transform = world
         self.emf_transform = transform
 
 
@@ -625,25 +630,9 @@ def _play_emf(raw, *, paint):
     if header_size == 108 and min(unpack_from('<2i', raw, 100)) < 0:
         raise ValueError('Invalid EMF reference device size in micrometers')
 
-    left, top, right, bottom = unpack_from('<4i', raw, 24)
-    px, py, mm_x, mm_y = unpack_from('<4i', raw, 72)
-    if not (min(px, py, mm_x, mm_y) > 0 and right > left and bottom > top):
-        raise ValueError('Invalid EMF physical frame or reference device')
-    if left or top:
-        raise Unsupported('Portable EMF requires a zero-origin physical frame')
-    if max(px, py, mm_x, mm_y, right, bottom) >= 1 << 24:
-        raise Unsupported('EMF reference device or frame exceeds the coordinate range')
-    x_num, y_num = right * px, bottom * py
-    x_den, y_den = mm_x * 100, mm_y * 100
-    x_fraction, y_fraction = x_num % x_den, y_num % y_den
-    if 2 * x_fraction == x_den or 2 * y_fraction == y_den:
-        raise Unsupported('EMF frame extent falls on a half-pixel boundary')
-    # GDI+ uses the physical frame and the reference device resolution. The
-    # inclusive frame extent adds one more canvas pixel.
-    x_extent = _round_coordinate(x_num, x_den)
-    y_extent = _round_coordinate(y_num, y_den)
-    fractional = bool(x_fraction or y_fraction)
-    canvas = _Canvas(x_extent + 1, y_extent + 1, handles, emf=True, paint=paint)
+    width, height, frame_transform = physical_frame(unpack_from('<4i', raw, 24),
+                                                    unpack_from('<4i', raw, 72))
+    canvas = _Canvas(width, height, handles, emf=True, paint=paint, frame_transform=frame_transform)
     text = TextPlayback(_color, _check_box)
 
     for index, (op, p, _, _) in enumerate(_records(raw, header_size, emf=True), 2):
@@ -656,18 +645,6 @@ def _play_emf(raw, *, paint):
             if palette_offset not in (0, 16) or last_size != 20 or index != count:
                 raise ValueError('Invalid EMF EOF or record count')
             return canvas
-        if fractional:
-            # Fractional frame scaling can move individual edges and pen
-            # corners. The Native fixture is a single origin-aligned default
-            # rectangle. Accept that geometry when both far edges expand by
-            # less than half a pixel and fit inside the destination.
-            if op != 'rectangle' or index != 2 or count != 3:
-                raise Unsupported('Fractional EMF frame requires one default rectangle')
-            x0, y0, x1, y1 = p
-            if (x0 or y0 or not 2 <= x1 < x_extent or not 2 <= y1 < y_extent
-                    or not 0 <= 2 * x1 * (x_extent * x_den - x_num) < x_num
-                    or not 0 <= 2 * y1 * (y_extent * y_den - y_num) < y_num):
-                raise Unsupported('Fractional EMF frame would move rectangle edges')
         if op == 'rectangle':
             _check_box(p)
             if canvas.emf_transform == IDENTITY:

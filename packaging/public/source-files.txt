@@ -672,6 +672,7 @@ tests/fixtures/csvnum-success-contract.json
 tests/fixtures/csvnum-success-contract.zip
 tests/fixtures/draw-bicubic-geometry-edges.ERB
 tests/fixtures/draw-bicubic-geometry.ERB
+tests/fixtures/emf_physical_frame.json
 tests/fixtures/emf_world_transform.json
 tests/fixtures/framework_decisive_jamo_development.json
 tests/fixtures/framework_independent_development_comparisons.json
