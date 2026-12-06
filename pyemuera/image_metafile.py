@@ -6,7 +6,7 @@ text and fonts, and object table operations for solid and null pens and brushes.
 Placeable WMF rectangles, rectangular clips, and cosmetic lines and polygons
 support MM_TEXT and positive anisotropic mapping. Rectangle borders also cover
 fractional device pen widths within the measured range.
-Solid lines and polygon outlines cover equal device pen widths of two to six pixels.
+Solid lines and polygon outlines include round and elliptic device pens.
 WMF text uses the same placeable frame and positive window mapping as shapes.
 EMF playback maps a physical frame to the device-pixel grid and applies
 affine world transforms for vector shapes and rectangular regions.
@@ -28,8 +28,8 @@ from struct import calcsize, iter_unpack, unpack_from
 from .errors import Unsupported
 from .graphics_memory import Bitmap
 from .metafile_emf import (
-    IDENTITY, affine_pen_axes, affine_pen_edge_pixels, affine_pen_outline_parts,
-    affine_wide_pen_tied_edges, axis_pen_nib, compose,
+    AffinePen, IDENTITY, affine_pen_axes, affine_pen_edge_pixels, affine_pen_outline_parts,
+    affine_wide_pen_tied_edges, axis_elliptic_pen, axis_pen_nib, compose,
     cosmetic_line_pixels, device_subpixels, elliptic_pen_contours, pen_has_outline, physical_frame,
     snap_text_cursor, widened_outline, world_transform,
 )
@@ -310,6 +310,16 @@ def _wmf_pen_pixels(logical_width, dimensions, extent):
     return px, max(1, _wmf_device_coordinate(logical_width, height, ey))
 
 
+def _wmf_vector_pen(logical_width, dimensions, extent):
+    width, height = dimensions
+    ex, ey = extent
+    pixels = _wmf_device_coordinate(logical_width, width, ex)
+    if pixels <= 1:
+        return 1
+    ellipse = axis_elliptic_pen(logical_width * width / ex, logical_width * height / ey)
+    return ellipse if ellipse is not None else pixels
+
+
 def _wmf_rectangle_pen_pixels(logical_width, dimensions, extent):
     """Round a solid WMF rectangle pen diameter on the device grid."""
     width, height = dimensions
@@ -500,21 +510,21 @@ class _Canvas:
                      for value, offset, pixels, units in
                      zip(point, origin, (self.width, self.height), extent))
 
-    def vector(self, op, points, *, origin=(0, 0), extent=None, pen_width=1):
+    def vector(self, op, points, *, origin=(0, 0), extent=None, pen=1):
         if op == 'polyline_to':
             self.charge_vector_work(len(points))
             for point in points:
-                self.vector('line_to', point, origin=origin, extent=extent, pen_width=pen_width)
+                self.vector('line_to', point, origin=origin, extent=extent, pen=pen)
             return
         if op in ('polygon', 'polyline'):
             if any(max(map(abs, point)) > 32768 for contour in points for point in contour):
                 raise Unsupported('Metafile vector exceeds the coordinate range')
             if op == 'polyline':
-                self.polyline(points, origin, extent, pen_width)
+                self.polyline(points, origin, extent, pen)
                 return
             if self.emf_transform == IDENTITY:
                 self.polygon([[self.device(point, origin, extent) for point in contour]
-                              for contour in points], pen_width)
+                              for contour in points], pen)
             else:
                 pen = affine_pen_axes(self.emf_transform) if self.emf_outline_pen else None
                 self.emf_polygon(points, pen)
@@ -544,9 +554,9 @@ class _Canvas:
             else:
                 start = (self.device(old, origin, extent) if text_position is None
                          else tuple(value // 16 for value in text_position))
-                self.stroke(start, self.device(points, origin, extent), pen_width)
+                self.stroke(start, self.device(points, origin, extent), pen)
 
-    def polyline(self, figures, origin, extent, width):
+    def polyline(self, figures, origin, extent, pen):
         self.charge_vector_work(sum(map(len, figures)))
         if self.colors['pen'] is None:
             return
@@ -557,16 +567,19 @@ class _Canvas:
                     self.emf_line(start, end)
             else:
                 mapped = [self.device(point, origin, extent) for point in points]
-                self.stroke_path(mapped, width, closed=False)
+                self.stroke_path(mapped, pen, closed=False)
 
-    def stroke(self, start, end, width=1):
-        pen = self.colors['pen']
-        if pen is None:
+    def stroke(self, start, end, pen=1):
+        color = self.colors['pen']
+        if color is None:
             return
-        if width > 1:
-            outline = line_outline(start, end, width)
+        if isinstance(pen, AffinePen):
+            self.wmf_elliptic_stroke((start, end), pen, closed=False)
+            return
+        if pen > 1:
+            outline = line_outline(start, end, pen)
             self.charge_vector_work(len(outline))
-            self.fill_polygon(pen, outline, scale=16)
+            self.fill_polygon(color, outline, scale=16)
             return
         if start == end:
             return
@@ -596,7 +609,7 @@ class _Canvas:
             major_pixel = first + step * offset
             minor_pixel = base + (2 * offset * minor + length - 1) // (2 * length)
             x, y = (minor_pixel, major_pixel) if steep else (major_pixel, minor_pixel)
-            self.fill(pen, x, y, x + 1, y + 1)
+            self.fill(color, x, y, x + 1, y + 1)
 
     def fill_polygon(self, color, points, *, scale=1):
         self.fill_contours(color, (points,), scale=scale)
@@ -661,21 +674,41 @@ class _Canvas:
                 next_edge += 1
             yield y, active
 
-    def polygon(self, contours, width=1):
+    def polygon(self, contours, pen=1):
         self.charge_vector_work(sum(map(len, contours)))
         self.fill_contours(self.colors['brush'], contours, winding=self.winding_fill)
         for points in contours:
-            self.stroke_path(points, width, closed=True)
+            self.stroke_path(points, pen, closed=True)
 
-    def stroke_path(self, points, width, *, closed):
-        if width > 1:
-            for outline in path_outlines(points, width, closed=closed):
+    def stroke_path(self, points, pen, *, closed):
+        if self.colors['pen'] is None:
+            return
+        if isinstance(pen, AffinePen):
+            points = [point for i, point in enumerate(points)
+                      if (i == 0 and not closed) or point != points[i - 1]]
+            self.wmf_elliptic_stroke(points, pen, closed=closed)
+        elif pen > 1:
+            for outline in path_outlines(points, pen, closed=closed):
                 self.charge_vector_work(len(outline))
                 self.fill_polygon(self.colors['pen'], outline, scale=16)
         else:
             following = points[1:] + points[:1] if closed else points[1:]
             for start, end in zip(points, following):
                 self.stroke(start, end)
+
+    def wmf_elliptic_stroke(self, points, pen, *, closed):
+        self.charge_vector_work(len(points) * len(pen.vertices))
+        subpixels = [(16 * x, 16 * y) for x, y in points]
+        self.fill_elliptic_stroke(subpixels, pen, closed=closed)
+
+    def fill_elliptic_stroke(self, points, pen, *, closed):
+        contours = elliptic_pen_contours(points, pen.vertices, thickened=pen.repaired_axis, closed=closed)
+        if not contours:
+            return
+        _, top, _, bottom = self.clip
+        for y, start, end in self.polygon_spans(contours, scale=16, winding=True,
+                                               sample_rows=range(top, bottom)):
+            self.fill(self.colors['pen'], start, y, end, y + 1)
 
     def emf_line(self, start, end):
         if self.colors['pen'] is None:
@@ -746,10 +779,7 @@ class _Canvas:
         color = self.colors['pen']
         _, top, _, bottom = self.clip
         if pen.vertices:
-            contours = elliptic_pen_contours(points, pen.vertices, thickened=pen.repaired_axis)
-            for y, start, end in self.polygon_spans(contours, scale=16, winding=True,
-                                                   sample_rows=range(top, bottom)):
-                self.fill(color, start, y, end, y + 1)
+            self.fill_elliptic_stroke(points, pen, closed=True)
             return
         edges = list(zip(points, points[1:] + points[:1]))
         ties = affine_wide_pen_tied_edges(edges, pen.axes)
@@ -1027,13 +1057,11 @@ def _play_wmf(raw):
                     canvas.rectangle(box)
         elif op in _VECTOR_OPS:
             device_extent = _wmf_extent(mode, extent, frame_extent)
-            pen_width = 1
+            pen = 1
             if op != 'move_to':
-                pen_width, pen_height = _wmf_pen_pixels(canvas.wmf_pen_width, dimensions, device_extent)
-                if pen_width != pen_height:
-                    raise Unsupported('WMF line or polygon needs geometric stroke playback')
+                pen = _wmf_vector_pen(canvas.wmf_pen_width, dimensions, device_extent)
             canvas.vector(op, p if op in _POINT_LIST_OPS else p[::-1], origin=origin,
-                          extent=device_extent, pen_width=pen_width)
+                          extent=device_extent, pen=pen)
         elif op == 'create_pen':
             canvas.create(_wmf_pen(*p))
         elif op == 'create_brush':

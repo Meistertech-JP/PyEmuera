@@ -285,6 +285,21 @@ def _thickened_pen_vertices(major_axis, length_squared):
     return (x, y), cross_axis, (-x, -y), _opposite(cross_axis)
 
 
+def axis_elliptic_pen(width, height):
+    """Resolve a solid round pen under positive WMF window scaling."""
+    x, y = map(_quantized_pen_tip, (width, height))
+    if max(x, y) >= 4096:
+        raise Unsupported('WMF pen exceeds the device outline range')
+    x_tip, y_tip = (x, 0), (0, y)
+    thin = min(x, y) <= 4
+    if thin:
+        major = x_tip if x > y else _opposite(y_tip)
+        vertices = _thickened_pen_vertices(major, max(x, y) ** 2)
+    else:
+        vertices = _elliptic_pen_vertices(x_tip, y_tip, (width, 0, 0, height, 0, 0))
+    return AffinePen((x_tip, y_tip), True, repaired_axis=thin, vertices=vertices) if vertices else None
+
+
 def affine_pen_axes(matrix, *, rectangle=False):
     """Resolve the quantized pen axes and the stroke path used to draw them."""
     a, b, c, d, _, _ = matrix
@@ -420,40 +435,64 @@ def _pen_support_index(vertices, direction):
     return first - 1 + (0 if increases else half)
 
 
-def elliptic_pen_contours(points, vertices, *, thickened=False):
+def _round_pen_vertex(center, tip):
+    if all(value % 16 == 0 for value in center):
+        tip = tuple(value - (value > 0) + (value < 0) for value in tip)
+    return _offset(center, tip)
+
+
+def _elliptic_cap(center, vertices, start):
+    count = len(vertices)
+    half = count // 2
+    first = _offset(center, _snap_pen_tip(vertices[start % count]))
+    last = _offset(center, _snap_pen_tip(vertices[(start + half) % count]))
+    middle = [_round_pen_vertex(center, vertices[(start + i) % count]) for i in range(1, half)]
+    return [first, *middle, last]
+
+
+def elliptic_pen_contours(points, vertices, *, thickened=False, closed=True):
     if len(points) < 2:
         return ()
-    following = points[1:] + points[:1]
+    following = points[1:] + points[:1] if closed else points[1:]
     edges = [(u - x, v - y) for (x, y), (u, v) in zip(points, following)]
-    supports = [_pen_support_index(vertices, edge) for edge in edges]
+    # A standalone line that collapses to one device point keeps both caps.
+    supports = [_pen_support_index(vertices, edge if edge != (0, 0) else (1, 0)) for edge in edges]
     normals = [_snap_pen_tip(vertices[index]) for index in supports]
     count = len(vertices)
     half = count // 2
     left, right = [], []
-    for i, (x, y) in enumerate(points):
+    interior = enumerate(points) if closed else enumerate(points[1:-1], 1)
+    for i, point in interior:
         incoming, outgoing = normals[i - 1], normals[i]
-        left.append(_offset((x, y), incoming))
-        right.append(_offset((x, y), _opposite(incoming)))
+        left.append(_offset(point, incoming))
+        right.append(_offset(point, _opposite(incoming)))
         if incoming == outgoing:
             continue
         turn = _cross(edges[i - 1], edges[i])
-        if turn:
-            outside, inside = (left, right) if turn > 0 else (right, left)
-            step, shift = (-1, 0) if turn > 0 else (1, half)
+        if turn or incoming == _opposite(outgoing):
+            outside, inside = (left, right) if turn >= 0 else (right, left)
+            step, shift = (-1, 0) if turn >= 0 else (1, half)
             first, last = ((supports[j] + shift) % count for j in (i - 1, i))
             distance = ((last - first) * step) % count
-            # A flattened ellipse repeats the seam of its half-outline. A
-            # thickened pen stores four vertices directly without that seam.
-            start = 0 if not thickened and step < 0 and first % half == 0 else 1
+            repeats_seam = not thickened and step < 0 and first % half == 0
+            if repeats_seam and not turn and first == 0:
+                # At a reversal perpendicular to the first pen axis, the
+                # positive body's snapped support already owns the seam.
+                u, v = vertices[0]
+                dx, dy = edges[i - 1]
+                repeats_seam = u * dx + v * dy != 0
+            start = 0 if repeats_seam else 1
             for offset in range(start, distance):
                 tip = vertices[(first + offset * step) % count]
-                if x % 16 == y % 16 == 0:
-                    tip = tuple(v - (v > 0) + (v < 0) for v in tip)
-                outside.append(_offset((x, y), tip))
-            inside.append((x, y))
-        left.append(_offset((x, y), outgoing))
-        right.append(_offset((x, y), _opposite(outgoing)))
-    return left, right[::-1]
+                outside.append(_round_pen_vertex(point, tip))
+            inside.append(point)
+        left.append(_offset(point, outgoing))
+        right.append(_offset(point, _opposite(outgoing)))
+    if closed:
+        return left, right[::-1]
+    first = _elliptic_cap(points[0], vertices, supports[0])
+    last = _elliptic_cap(points[-1], vertices, supports[-1] + half)
+    return (first + right + last + left[::-1],)
 
 
 def affine_pen_outline_parts(points, axes, *, snapped=False, repaired_axis=False, tied_edges=()):

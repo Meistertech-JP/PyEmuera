@@ -646,8 +646,8 @@ class MetafileTests(unittest.TestCase):
             (emf([emf_polygon([(i, i) for i in range(16385)], short=True)]), 'point count'),
             (emf([emf_record(54, '2i', 32769, 0)]), 'coordinate range'),
             (wmf([wmf_record(0x0103, 'h', 8), wmf_record(0x020C, 'hh', 8, 10),
-                  wmf_record(0x02FA, 'HhhI', 0, 4, 0, 0), wmf_record(0x012D, 'H', 0),
-                  wmf_polygon([(1, 1), (4, 1), (4, 4)])], inch=48), 'geometric stroke'),
+                  wmf_record(0x02FA, 'HhhI', 0, 1024, 0, 0), wmf_record(0x012D, 'H', 0),
+                  wmf_polygon([(1, 1), (4, 1), (4, 4)])], inch=48), 'device outline range'),
         ]
         for raw, message in cases:
             with self.subTest(message=message), self.assertRaisesRegex(Unsupported, message):
@@ -916,6 +916,51 @@ class MetafileTests(unittest.TestCase):
                 bitmap = decode_portable(wmf(records, bounds=(0, 0, *bounds), inch=inch))
                 self.assertEqual((bitmap.width, bitmap.height), size)
                 self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), digest)
+
+    def test_wmf_elliptic_vectors_from_native_readback(self):
+        # Full GGETCOLOR canvases cover fractional scaling, collapsed ends,
+        # thin projected pens, and the round joins on a reversing path.
+        lines = [
+            ((20, 15), (12, 15), 3, (2, 2), (10, 8),
+             '584b34289bad9c4329ea410c7af32fb6b4272bf4086d61f5a117c345991c0d65'),
+            ((20, 15), (13, 17), 3, (2, 2), (10, 8),
+             'f2d04838f0d66f32b7634774f050c39943c2695d8726de5c4275345f70edef49'),
+            ((30, 15), (7, 31), 1, (5, 3), (0, -1),
+             '8b3f8f27ceb2fd37c9ec6b3f95408882a914a00f29805dd80ecea6bce13d6cda'),
+            ((30, 20), (29, 31), 3, (8, 13), (8, 12),
+             'c6f5a9a2f84cdf0801eba9aaa56bbcb956f0511adc510a221a9dca25c1fc8188'),
+        ]
+        figures = [
+            ((30, 20), (17, 15), (-4, 2), 7, 0x0325, [(6, 7), (-2, 8), (-2, 12), (-2, 7), (7, 8)],
+             'fc9e52aea981fc27c2b781cfec8792508c55ff86bfcb8967812e984171949e9d'),
+            ((32, 21), (22, 24), (-1, -4), 3, 0x0324,
+             [(15, 17), (18, 5), (20, 18), (13, 7), (-2, -6), (1, -1), (21, -4)],
+             '204832adcf9880225effbc6a9b40b22f09719c47e5222e4b282d7c54c86204d2'),
+        ]
+
+        def prefix(extent, origin):
+            return [wmf_record(0x0103, 'h', 8), wmf_record(0x020B, '2h', *origin[::-1]),
+                    wmf_record(0x020C, '2h', *extent[::-1])]
+
+        def pen(width, handle):
+            return [wmf_record(0x02FA, 'HhhI', 0, width, 0, 0x00a040), wmf_record(0x012D, 'H', handle)]
+
+        def check(size, records, digest):
+            bitmap = decode_portable(wmf(records, bounds=(0, 0, *size)))
+            self.assertEqual((bitmap.width, bitmap.height), size)
+            self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), digest)
+
+        for size, extent, width, start, end, digest in lines:
+            with self.subTest(extent=extent, pen=width, start=start, end=end):
+                records = [*prefix(extent, (0, 0)), *pen(width, 0),
+                           wmf_record(0x0214, '2h', *start[::-1]), wmf_record(0x0213, '2h', *end[::-1])]
+                check(size, records, digest)
+        for size, extent, origin, width, operation, points, digest in figures:
+            with self.subTest(operation=operation, extent=extent, pen=width):
+                brush = [wmf_record(0x02FC, 'HIH', 0, 0xC04020, 0), wmf_record(0x012D, 'H', 0)]
+                coords = [axis for point in points for axis in point]
+                shape = wmf_record(operation, 'h'+'2h'*len(points), len(points), *coords)
+                check(size, [*prefix(extent, origin), *brush, *pen(width, 1), shape], digest)
 
     def test_wmf_geometric_line_from_native_readback(self):
         # GGETCOLOR readbacks with a solid pen, including direction-dependent
