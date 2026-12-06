@@ -27,7 +27,8 @@ from struct import calcsize, iter_unpack, unpack_from
 from .errors import Unsupported
 from .graphics_memory import Bitmap
 from .metafile_emf import (
-    IDENTITY, compose, cosmetic_line_pixels, device_subpixels, physical_frame, world_transform,
+    IDENTITY, axis_pen_nib, compose, cosmetic_line_pixels, device_subpixels, pen_has_outline,
+    physical_frame, widened_outline, world_transform,
 )
 from .metafile_stroke import line_outline, polygon_outlines
 from .metafile_text import TextPlayback, stock_font
@@ -229,12 +230,12 @@ def _brush(style, color, hatch):
     return 'brush', _color(color)
 
 
-def _pen(style, width, height, color):
+def _pen(style, width, height, color, matrix):
     if style == 5:
-        return 'pen', None
+        return 'pen', (None, False)
     if style != 0 or width not in (0, 1) or height:
-        raise Unsupported('Metafile pen must be cosmetic solid or null')
-    return 'pen', _color(color)
+        raise Unsupported('EMF pen must be solid with width zero or one, or null')
+    return 'pen', (_color(color), width == 1 and pen_has_outline(matrix))
 
 
 def _wmf_pen(style, width, height, color):
@@ -308,6 +309,7 @@ class _Canvas:
         self.selection = {'pen': None, 'brush': None, 'font': None}
         self.colors = {'pen': _BLACK, 'brush': _WHITE, 'font': None}
         self.wmf_pen_width = 0
+        self.emf_outline_pen = False
 
     def create(self, obj, handle=None):
         if handle is None:
@@ -325,12 +327,18 @@ class _Canvas:
         return self.objects[handle]
 
     def select(self, handle):
-        if self.emf and handle & 0x80000000:
+        stock = self.emf and bool(handle & 0x80000000)
+        if stock:
             kind, color = _EMF_STOCK[handle] if handle in _EMF_STOCK else stock_font(handle)
         else:
             kind, color = self.object_at(handle)
-        if kind == 'pen' and not self.emf:
-            color, self.wmf_pen_width = color
+        if kind == 'pen':
+            if self.emf:
+                self.emf_outline_pen = False
+                if not stock:
+                    color, self.emf_outline_pen = color
+            else:
+                color, self.wmf_pen_width = color
         self.colors[kind] = color
         self.selection[kind] = handle
 
@@ -461,6 +469,11 @@ class _Canvas:
                 start = (device_subpixels(self.emf_transform, old) if text_position is None
                          else text_position)
                 end = device_subpixels(self.emf_transform, points)
+                if self.emf_outline_pen and start != end:
+                    nib = axis_pen_nib(self.emf_transform)
+                    if nib is not None and nib[1:] == (8, 8):
+                        self.fill_polygon(self.colors['pen'], widened_outline((start, end), nib[0]), scale=16)
+                        return
                 if self.emf_transform[:4] == IDENTITY[:4]:
                     # The translated LineTo fast path uses whole device pixels.
                     start = tuple(value // 16 * 16 for value in start)
@@ -564,6 +577,39 @@ class _Canvas:
         for start, end in zip(points, points[1:] + points[:1]):
             self.emf_line(start, end)
 
+    def emf_rectangle(self, box):
+        x0, y0, x1, y1 = box
+        if self.emf_transform == IDENTITY:
+            self.rectangle((x0, y0, x1 + 1, y1 + 1))
+            return
+        points = _box_corners(box)
+        if self.emf_outline_pen and x0 < x1 and y0 < y1:
+            nib = axis_pen_nib(self.emf_transform)
+            if nib is not None:
+                self.emf_wide_rectangle(points, *nib)
+                return
+        self.emf_polygon(points)
+
+    def emf_wide_rectangle(self, corners, nib, x_radius, y_radius):
+        points = [device_subpixels(self.emf_transform, p) for p in corners]
+        left, right = sorted((points[0][0], points[2][0]))
+        top, bottom = sorted((points[0][1], points[2][1]))
+        outline = widened_outline(points, nib)
+        inner_left = -(-(left + x_radius) // 16)
+        inner_top = -(-(top + y_radius) // 16)
+        inner_right = -(-(right - x_radius) // 16)
+        inner_bottom = -(-(bottom - y_radius) // 16)
+        pen, brush = self.colors['pen'], self.colors['brush']
+        # Paint the ring and interior separately so a null brush does not
+        # erase the underlying image.
+        for y, x0, x1 in self.polygon_spans(outline, scale=16):
+            if inner_top <= y < inner_bottom and inner_left < inner_right:
+                self.fill(pen, x0, y, min(x1, inner_left), y + 1)
+                self.fill(brush, max(x0, inner_left), y, min(x1, inner_right), y + 1)
+                self.fill(pen, max(x0, inner_right), y, x1, y + 1)
+            else:
+                self.fill(pen, x0, y, x1, y + 1)
+
     def emf_region(self, box, *, color=None, clip=False):
         points = [device_subpixels(self.emf_transform, point) for point in _box_corners(box)]
         if self.emf_transform[1] == self.emf_transform[2] == 0:
@@ -653,11 +699,7 @@ def _play_emf(raw, *, paint):
             raise ValueError('EMF has no device area for record playback')
         if op == 'rectangle':
             _check_box(p)
-            if canvas.emf_transform == IDENTITY:
-                x0, y0, x1, y1 = p
-                canvas.rectangle((x0, y0, x1 + 1, y1 + 1))
-            else:
-                canvas.emf_polygon(_box_corners(p))
+            canvas.emf_rectangle(p)
         elif op == 'clip':
             _check_box(p)
             canvas.emf_region(p, clip=True)
@@ -668,7 +710,7 @@ def _play_emf(raw, *, paint):
         elif op in _VECTOR_OPS:
             canvas.vector(op, p)
         elif op == 'create_pen':
-            canvas.create(_pen(*p[1:]), p[0])
+            canvas.create(_pen(*p[1:], canvas.emf_transform), p[0])
         elif op == 'create_brush':
             canvas.create(_brush(*p[1:]), p[0])
         elif op == 'select':

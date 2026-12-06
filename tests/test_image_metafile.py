@@ -167,6 +167,14 @@ def vector_canvases():
 
 
 class MetafileTests(unittest.TestCase):
+    def test_emf_geometric_pen_from_native_readback(self):
+        fixture = Path(__file__).with_name('fixtures') / 'emf_geometric_pen.json'
+        for case in json.loads(fixture.read_text(encoding='ascii')):
+            with self.subTest(case=case['name']):
+                bitmap = decode_portable(b64decode(case['emf_base64'], validate=True))
+                self.assertEqual((bitmap.width, bitmap.height), tuple(case['size']))
+                self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), case['rgba_sha256'])
+
     def test_emf_narrow_frame_from_native_readback(self):
         fixture = Path(__file__).with_name('fixtures') / 'emf_narrow_frame.json'
         for case in json.loads(fixture.read_text(encoding='ascii')):

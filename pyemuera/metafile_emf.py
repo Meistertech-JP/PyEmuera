@@ -110,6 +110,50 @@ def transform_axes(matrix, axes):
     return a * u + c * x, a * v + c * y, b * u + d * x, b * v + d * y
 
 
+def pen_has_outline(matrix):
+    """Classify a nonzero-width solid pen in its creation transform."""
+    a, b, c, d, _, _ = matrix
+    return 256 * abs(d) < 255 * abs(a * d - b * c)
+
+
+def axis_pen_nib(matrix):
+    """Return the small device-space nib for axis-aligned solid strokes."""
+    a, b, c, d, _, _ = matrix
+    if b or c or min(abs(a), abs(d)) < 1:
+        return None
+    # The pen's axes are quantized to device-pixel diameters before widening.
+    width, height = (floor(abs(value) + 9 / 16) for value in (a, d))
+    if max(width, height) > 3:
+        return None
+    x, y = 8 * width, 8 * height
+    nib = [(-x, 0), (0, -y), (x, 0), (0, y)]
+    if width > 1 and _subpixel(abs(a)) == _subpixel(abs(d)):
+        # A small circular pen's horizontal and vertical support faces have
+        # an eight-subpixel shoulder.
+        for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+            nib.extend(((sx * 8, sy * y), (sx * x, sy * 8)))
+    return nib, x, y
+
+
+def widened_outline(points, nib):
+    """Return the convex outline swept by a nib along a convex path."""
+    vertices = sorted({(x + u, y + v) for x, y in points for u, v in nib})
+
+    def half(order):
+        boundary = []
+        for point in order:
+            while len(boundary) >= 2:
+                a, b = boundary[-2:]
+                turn = (b[0] - a[0]) * (point[1] - a[1]) - (b[1] - a[1]) * (point[0] - a[0])
+                if turn > 0:
+                    break
+                boundary.pop()
+            boundary.append(point)
+        return boundary[:-1]
+
+    return half(vertices) + half(reversed(vertices))
+
+
 def _diamond_exit(major, minor, step, advance, retreat):
     # Rotate the pixel diamond into a square. Only the faces the line can
     # leave contribute a boundary, since both gradients have the major sign.
