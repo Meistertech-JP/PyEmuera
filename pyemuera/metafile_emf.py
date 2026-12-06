@@ -1,10 +1,11 @@
 """EMF physical frames, affine transforms and fixed-point cosmetic lines."""
 
-from math import floor, isfinite
+from math import floor, hypot, isfinite
 from struct import pack, unpack
 from typing import NamedTuple
 
 from .errors import Unsupported
+from .metafile_stroke import ROUND_PEN_WIDTHS
 
 
 IDENTITY = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
@@ -166,6 +167,15 @@ def pen_has_outline(matrix):
     """Classify a nonzero-width solid pen in its creation transform."""
     a, b, c, d, _, _ = matrix
     return 256 * abs(d) < 255 * abs(a * d - b * c)
+
+
+def round_pen_width(matrix, logical_width):
+    """Return a supported whole-pixel diameter under a circular pen transform."""
+    a, b, c, d, _, _ = matrix
+    if not (a == d and b == -c or a == -d and b == c):
+        return None
+    diameter = _float32(logical_width * _float32(hypot(a, b)))
+    return int(diameter) if diameter in ROUND_PEN_WIDTHS else None
 
 
 def axis_pen_nib(matrix):

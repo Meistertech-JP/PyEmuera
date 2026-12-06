@@ -79,13 +79,21 @@ def _line_caps(start, end, width):
 
     sx = -1 if dx < 0 else 1
     sy = -1 if dy < 0 else 1
-    reflected = [(sx * u, sy * v) for u, v in cap]
-    return ([(16 * x0 + u, 16 * y0 + v) for u, v in reflected],
-            [(16 * x1 - u, 16 * y1 - v) for u, v in reflected])
+    return _place_cap(start, cap, sx, sy), _place_cap(end, cap, -sx, -sy)
 
 
-def line_outline(start, end, width):
+def _place_cap(center, cap, sx, sy):
+    x, y = center
+    if x % 16 or y % 16:
+        # A fractional center uses the unadjusted half-pixel nib offsets.
+        cap = [(8 * ((u + 4) // 8), 8 * ((v + 4) // 8)) for u, v in cap]
+    return [(x + sx * u, y + sy * v) for u, v in cap]
+
+
+def line_outline(start, end, width, *, subpixels=False):
     """Return a closed polygon in sixteenths of a device pixel."""
+    if not subpixels:
+        start, end = (tuple(value * 16 for value in point) for point in (start, end))
     first, last = _line_caps(start, end, width)
     return first + last
 
@@ -97,30 +105,31 @@ def _outer_anchor(cap, center, direction, side):
 
 
 def _join(previous, point, following, previous_cap, next_cap, width):
-    px, py = point
-    incoming = px - previous[0], py - previous[1]
-    outgoing = following[0] - px, following[1] - py
+    x, y = point
+    incoming = x - previous[0], y - previous[1]
+    outgoing = following[0] - x, following[1] - y
     turn = incoming[0] * outgoing[1] - incoming[1] * outgoing[0]
     if turn == 0:
         return ()
-    center = x, y = 16 * px, 16 * py
     side = 1 if turn > 0 else -1
-    a = _outer_anchor(previous_cap, center, incoming, side)
-    b = _outer_anchor(next_cap, center, outgoing, side)
+    a = _outer_anchor(previous_cap, point, incoming, side)
+    b = _outer_anchor(next_cap, point, outgoing, side)
     # An upward join crossing the extreme left axis of the pen has a cap
     # vertex one subpixel inside that axis. It leaves the extreme sample clear.
-    if (a[0] == b[0] == x - width * 8 and min(a[1], b[1]) < y < max(a[1], b[1])
+    if (x % 16 == y % 16 == 0 and a[0] == b[0] == x - width * 8 and min(a[1], b[1]) < y < max(a[1], b[1])
             and incoming[1] < 0 and outgoing[1] < 0):
-        return [center, a, (a[0] + 1, y + 7), b]
-    return [center, a, b]
+        return [point, a, (a[0] + 1, y + 7), b]
+    return [point, a, b]
 
 
-def path_outlines(points, width, *, closed):
+def path_outlines(points, width, *, closed, subpixels=False):
     """Yield subpixel outlines for the edges and round joins of a path."""
     points = [point for i, point in enumerate(points)
               if (i == 0 and not closed) or point != points[i - 1]]
     if len(points) < 2:
         return
+    if not subpixels:
+        points = [(x * 16, y * 16) for x, y in points]
 
     following_points = points[1:] + points[:1] if closed else points[1:]
     previous_cap = _line_caps(points[-1], points[0], width)[1] if closed else None
