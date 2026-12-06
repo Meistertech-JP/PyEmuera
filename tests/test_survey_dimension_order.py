@@ -45,8 +45,6 @@ class SurveyDimensionOrder(unittest.TestCase):
                     self.assertEqual(stdout[:len(native)], native)
                 else:
                     self.assertTrue(native[1].startswith('警告Lv2:PROBE.ERH:1行目:'))
-                    message = native[1].split(':', 3)[3]
                     self.assertEqual(stdout, native[:1])
                     self.assertEqual(result.returncode, 1)
-                    self.assertEqual(result.stderr.decode('utf-8').splitlines(),
-                                     [f'ERB/PROBE.ERH:1: E_DECLARATION: {message}'])
+                    self.assertEqual(result.stderr.decode('utf-8').splitlines(), native[1:])

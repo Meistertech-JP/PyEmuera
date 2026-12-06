@@ -413,8 +413,12 @@ def affine_pen_edge_pixels(start, end, axes, clip):
     span = x1 - x0
     slope = y1 - y0
     step = 16 * span
+    # GDI fills a winding outline left-inclusive, right-exclusive on each row.
+    # Walking columns of a descending screen edge reverses which vertical
+    # boundary owns an exact tie. One numerator unit affects only those ties.
+    boundary_bias = int(not rows and slope > 0)
     for major in range(max(left, -(-x0 // 16)), min(right, -(-x1 // 16))):
-        center = y0 * span + (16 * major - x0) * slope
+        center = y0 * span + (16 * major - x0) * slope + boundary_bias
         low = -(-(center - 8 * span) // step)
         high = -(-(center + 8 * span) // step)
         for minor in range(max(top, low), min(bottom, high)):

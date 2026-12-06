@@ -97,6 +97,7 @@
   "test_image_metafile.MetafileTests.test_affine_one_pixel_polygon_joins_against_native_readback",
   "test_image_metafile.MetafileTests.test_affine_point_rounding_against_native_readback",
   "test_image_metafile.MetafileTests.test_affine_polygon_dense_outline_stays_within_vector_budget",
+  "test_image_metafile.MetafileTests.test_affine_polygon_positive_slope_at_half_pixel",
   "test_image_metafile.MetafileTests.test_affine_polygon_preserves_wide_edges_beside_projection_tie",
   "test_image_metafile.MetafileTests.test_affine_polygon_with_long_pen_axes_against_native_readback",
   "test_image_metafile.MetafileTests.test_affine_rectangle_frame_rounding_against_native_readback",

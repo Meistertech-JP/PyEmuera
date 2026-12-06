@@ -608,6 +608,22 @@ class MetafileTests(unittest.TestCase):
                 self.assertEqual((bitmap.width, bitmap.height), (32, 31))
                 self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), output_sha)
 
+    def test_affine_polygon_positive_slope_at_half_pixel(self):
+        raw = bytearray(emf([
+            emf_record(39, '4I', 1, 0, 0xA0A020, 0), emf_record(37, 'I', 1),
+            emf_record(38, '2I2iI', 2, 0, 1, 0, 0x0040F0), emf_record(37, 'I', 2),
+            emf_record(35, '6f', .94, -.26171875, .234375, .94, 5.3125, 3.6875),
+            emf_polygon([(1, 2), (15, 1), (12, 14)]),
+        ], bounds=(-35, -35, 100, 100)))
+        pack_into('<4i', raw, 24, -11, 17, 301, 315)
+        pack_into('<4i', raw, 72, 100, 100, 10, 10)
+        self.assertEqual(sha256(raw).hexdigest(),
+                         'd25d17c78e4805949668e8ccc5000bb90ded059b5e4d4adb0715212b512168f4')
+        bitmap = decode_portable(bytes(raw))
+        self.assertEqual((bitmap.width, bitmap.height), (32, 31))
+        self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(),
+                         '0dc985b76bced8dd9139c6bb68b69933c3c57c172b7ead6dfc8bd7eff05985f0')
+
     def test_affine_polygon_preserves_wide_edges_beside_projection_tie(self):
         raw = bytearray(emf([
             emf_record(30, '4i', 1, 1, 25, 24),

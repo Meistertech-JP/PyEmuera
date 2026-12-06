@@ -753,6 +753,7 @@ class VM:
             raise EraError(f'Invalid variable name {name}', code='E_DECLARATION')
         if not private and flags & {'DYNAMIC', 'REF'}:
             raise Unsupported('Global DYNAMIC / REF declarations')
+        size_error = EraError if private else HeaderDeclarationError
         if 'REF' in flags:
             from .constant_ast import validate_declaration_constant
 
@@ -788,13 +789,13 @@ class VM:
             for expression in parts[1:]:
                 size = integer(self.eval(expression))
                 if not 1 <= size <= 1_000_000:
-                    raise EraError('ユーザー定義変数のサイズは1以上1000000以下でなければなりません', code='E_DECLARATION')
+                    raise size_error('ユーザー定義変数のサイズは1以上1000000以下でなければなりません', code='E_DECLARATION')
                 sizes.append(size)
             dims = tuple(sizes) or (max(1, len(initializers)),)
             if 'CHARADATA' in flags:
                 if assign:
                     if len(dims) > 1:
-                        raise EraError('多次元変数には初期値を設定できません', code='E_DECLARATION')
+                        raise HeaderDeclarationError('多次元変数には初期値を設定できません', code='E_DECLARATION')
                     raise HeaderDeclarationError('キャラ型変数には初期値を設定できません', code='E_DECLARATION')
                 if len(dims) > 2:
                     raise HeaderDeclarationError('3次元以上のキャラ型変数を宣言することはできません', code='E_DECLARATION')
@@ -823,7 +824,7 @@ class VM:
                 raise EraError('変数の型と初期値の型が一致していません', code='E_TYPE')
             vals.append(value)
         if 'REF' not in flags and math.prod(dims) > 1_000_000:
-            raise EraError('ユーザー定義変数のサイズは1以上1000000以下でなければなりません', code='E_DECLARATION')
+            raise size_error('ユーザー定義変数のサイズは1以上1000000以下でなければなりません', code='E_DECLARATION')
         if (
             'SAVEDATA' in flags
             and self.data.config.get('SystemSaveInBinary', 'NO').upper() != 'YES'
