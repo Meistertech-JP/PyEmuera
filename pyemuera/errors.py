@@ -125,6 +125,16 @@ class VarSizeMacroReadError(EraError):
         )
 
 
+class VarSizeDimensionReadError(EraError):
+    """A negative VARSIZE axis reaches the native array dimension read."""
+
+    def __init__(self):
+        super().__init__(
+            'VARSIZE axis outside rank', code='E_INDEX',
+            diagnostic_message='System.IndexOutOfRangeException:インデックスが配列の境界外です。',
+        )
+
+
 class Unsupported(EraError):
     def __init__(self, message: str, location: Location | None = None):
         super().__init__(message, location, "E_UNSUPPORTED")

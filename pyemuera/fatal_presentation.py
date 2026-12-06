@@ -9,11 +9,11 @@ Do not infer the same phase from the error code alone or run script expressions.
 def describe(error):
     from .errors import (GraphicsPenWidthReadError, HeaderDeclarationError,
                          SpriteAnimationTargetError, UnicodeByteIndexError,
-                         Utf16ScalarError, VarSizeMacroReadError)
+                         Utf16ScalarError, VarSizeDimensionReadError, VarSizeMacroReadError)
 
     location = error.location
     if isinstance(error, (GraphicsPenWidthReadError, SpriteAnimationTargetError,
-                          UnicodeByteIndexError, Utf16ScalarError,
+                          UnicodeByteIndexError, Utf16ScalarError, VarSizeDimensionReadError,
                           VarSizeMacroReadError)) and location is not None:
         filename = location.path.replace('\\', '/').rsplit('/', 1)[-1]
         message = (error.diagnostic_message or

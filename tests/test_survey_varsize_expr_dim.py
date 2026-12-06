@@ -158,15 +158,12 @@ class SurveyVarsizeExpressionDimension(unittest.TestCase):
         self.assertEqual(run.returncode, 1)
         self.assertNotIn(f'TARGET_AFTER {fixture_id}', stdout)
         self.assertNotIn(f'FOLLOW {fixture_id}', stdout)
-        self.assertIn(f'ERB/MAIN.ERB:{case["target_line"]}:', stderr)
         self.assertEqual(native_first['fatal_after_state'], 'UNKNOWN')
         self.assertFalse(native_first['target_after'])
         self.assertFalse(native_first['follow'])
-        stop, = [int(match[1]) for line in native_lines
-                 if (match := re.fullmatch(
-                     r'MAIN\.ERBの(\d+)行目で(?:予期しない)?エラーが発生しました:Emuera1824\+v24',
-                     line,
-                 ))]
+        location_pattern = r'MAIN\.ERBの(\d+)行目で(?:予期しない)?エラーが発生しました:Emuera1824\+v24'
+        (location, stop), = [(line, int(match[1])) for line in native_lines
+                             if (match := re.fullmatch(location_pattern, line))]
         self.assertEqual(stop, case['target_line'])
         diagnostic, = [line.removeprefix('エラー内容：') for line in native_lines
                        if line.startswith(('System.IndexOutOfRangeException:', 'エラー内容：'))]
@@ -186,8 +183,12 @@ class SurveyVarsizeExpressionDimension(unittest.TestCase):
             self.assertEqual(len(events), 2)
             self.assertTrue(events[0].startswith('ARG NAME '))
             self.assertTrue(events[1].startswith('ARG DIM '))
-            self.assertIn(f'ERB/MAIN.ERB:{case["target_line"]}: E_INDEX: {diagnostic}',
-                          stderr.splitlines())
+            if fixture_id.endswith('_NEG'):
+                diagnostic_lines = stderr.splitlines()
+                start = diagnostic_lines.index(location)
+                self.assertEqual(diagnostic_lines[start:start + 2], [location, diagnostic])
+            else:
+                self.assertIn(f'ERB/MAIN.ERB:{stop}: E_INDEX: {diagnostic}', stderr.splitlines())
             self.assertFalse(native_first['target_after'])
 
 
