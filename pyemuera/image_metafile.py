@@ -8,13 +8,14 @@ support MM_TEXT and positive anisotropic mapping. Rectangle borders also cover
 fractional device pen widths within the measured range.
 Solid lines and polygon outlines cover equal device pen widths of two to six pixels.
 WMF text uses the same placeable frame and positive window mapping as shapes.
-EMF playback uses a zero-origin frame with a device-pixel grid.
+EMF playback uses a zero-origin frame with a device-pixel grid and affine
+world transforms for vector shapes and rectangular regions.
 Fractional EMF playback is limited to a default-pen rectangle.
 
 Remaining families require separate playback rules: polylines, curves, compound
 polygons, paths, other clipping, bitmaps
 and raster ops, palettes and color profiles, saved DC state, other mapping
-modes and world transforms, patterned brushes and noncosmetic pens, EMF+
+modes, patterned brushes and noncosmetic pens, EMF+
 and other comments, driver escapes, OpenGL and unknown records. An allowlist
 miss raises Unsupported. A broken header, record or object reference raises
 ValueError. The caller receives a Bitmap only after the whole stream passes.
@@ -26,6 +27,7 @@ from struct import calcsize, iter_unpack, unpack_from
 
 from .errors import Unsupported
 from .graphics_memory import Bitmap
+from .metafile_emf import IDENTITY, cosmetic_line_pixels, device_subpixels, world_transform
 from .metafile_stroke import line_outline, polygon_outlines
 from .metafile_text import TextPlayback, stock_font
 
@@ -67,6 +69,8 @@ _EMF_RECORDS = {
     25: ('background_color', 'I'),
     27: ('move_to', '2i'),
     30: ('clip', '4i'),
+    35: ('set_world_transform', '6f'),
+    36: ('modify_world_transform', '6fI'),
     37: ('select', 'I'),
     38: ('create_pen', 'IIiiI'),
     39: ('create_brush', 'IIII'),
@@ -289,12 +293,14 @@ class _Canvas:
             raise ValueError('Metafile exceeds the object budget')
         self.width, self.height = width, height
         self.clip = (0, 0, width, height)
+        self.clip_rows = None
         self.pixels = bytearray(width * height * 4) if paint else None
         self.remaining_paint = _MAX_PAINT
         self.remaining_vector_work = _MAX_VECTOR_WORK
         self.position = (0, 0)
-        self.wmf_text_position = None
+        self.text_position = None
         self.emf = emf
+        self.emf_transform = IDENTITY
         self.objects = [None] * handles
         self.selection = {'pen': None, 'brush': None, 'font': None}
         self.colors = {'pen': _BLACK, 'brush': _WHITE, 'font': None}
@@ -336,6 +342,13 @@ class _Canvas:
         x0, y0, x1, y1 = box
         self.clip = max(left, x0), max(top, y0), min(right, x1), min(bottom, y1)
 
+    def row_clip(self, y):
+        left, _, right, _ = self.clip
+        if self.clip_rows is not None:
+            x0, x1 = self.clip_rows.get(y, (0, 0))
+            left, right = max(left, x0), min(right, x1)
+        return left, right
+
     def fill(self, color, left, top, right, bottom):
         if color is None:
             return
@@ -348,10 +361,18 @@ class _Canvas:
         if self.remaining_paint < 0:
             raise ValueError('Metafile exceeds the paint budget')
         if self.pixels is not None:
-            row = color * (right - left)
-            for y in range(top, bottom):
-                start = (y * self.width + left) * 4
-                self.pixels[start:start + len(row)] = row
+            if self.clip_rows is None:
+                row = color * (right - left)
+                for y in range(top, bottom):
+                    start = (y * self.width + left) * 4
+                    self.pixels[start:start + len(row)] = row
+            else:
+                for y in range(top, bottom):
+                    x0, x1 = self.row_clip(y)
+                    begin, end = max(left, x0), min(right, x1)
+                    if begin < end:
+                        row_start = y * self.width
+                        self.pixels[(row_start + begin) * 4:(row_start + end) * 4] = color * (end - begin)
 
     def rectangle(self, box):
         left, top, right, bottom = box
@@ -403,6 +424,9 @@ class _Canvas:
 
     def device(self, point, origin, extent):
         if extent is None:
+            if self.emf_transform != IDENTITY:
+                return tuple(_round_coordinate(value, 16)
+                             for value in device_subpixels(self.emf_transform, point))
             return point[0] - origin[0], point[1] - origin[1]
         return tuple(_round_coordinate(value, 16)
                      for value in self.wmf_subpixels(point, origin, extent))
@@ -417,19 +441,32 @@ class _Canvas:
         if op == 'polygon':
             if any(max(map(abs, point)) > 32768 for point in points):
                 raise Unsupported('Metafile vector exceeds the coordinate range')
-            self.polygon([self.device(point, origin, extent) for point in points], pen_width)
+            if self.emf_transform == IDENTITY:
+                self.polygon([self.device(point, origin, extent) for point in points], pen_width)
+            else:
+                self.emf_polygon(points)
             return
         x, y = points
         if max(abs(x), abs(y)) > 32768:
             raise Unsupported('Metafile vector exceeds the coordinate range')
         old = self.position
-        text_position = self.wmf_text_position
+        text_position = self.text_position
         self.position = (x, y)
-        self.wmf_text_position = None
+        self.text_position = None
         if op == 'line_to':
-            start = (self.device(old, origin, extent) if text_position is None
-                     else tuple(value // 16 for value in text_position))
-            self.stroke(start, self.device(points, origin, extent), pen_width)
+            if self.emf and (self.emf_transform != IDENTITY or text_position is not None):
+                start = (device_subpixels(self.emf_transform, old) if text_position is None
+                         else text_position)
+                end = device_subpixels(self.emf_transform, points)
+                if self.emf_transform[:4] == IDENTITY[:4]:
+                    # The translated LineTo fast path uses whole device pixels.
+                    start = tuple(value // 16 * 16 for value in start)
+                    end = tuple(value // 16 * 16 for value in end)
+                self.emf_line(start, end)
+            else:
+                start = (self.device(old, origin, extent) if text_position is None
+                         else tuple(value // 16 for value in text_position))
+                self.stroke(start, self.device(points, origin, extent), pen_width)
 
     def stroke(self, start, end, width=1):
         pen = self.colors['pen']
@@ -473,6 +510,10 @@ class _Canvas:
     def fill_polygon(self, color, points, *, scale=1):
         if color is None:
             return
+        for y, left, right in self.polygon_spans(points, scale=scale):
+            self.fill(color, left, y, right, y + 1)
+
+    def polygon_spans(self, points, *, scale):
         top = max(self.clip[1], -(-min(y for _, y in points) // scale))
         bottom = min(self.clip[3], -(-max(y for _, y in points) // scale))
         self.charge_vector_work(max(0, bottom - top) * len(points))
@@ -489,7 +530,7 @@ class _Canvas:
             cuts = sorted(-(-(x * (y1 - y0) + (row - y0) * dx) // (scale * (y1 - y0)))
                           for x, y0, y1, dx in slopes if y0 <= row < y1)
             for left, right in zip(cuts[::2], cuts[1::2]):
-                self.fill(color, left, y, right, y + 1)
+                yield y, left, right
 
     def polygon(self, points, width=1):
         self.charge_vector_work(len(points))
@@ -501,6 +542,64 @@ class _Canvas:
         else:
             for start, end in zip(points, points[1:] + points[:1]):
                 self.stroke(start, end)
+
+    def emf_line(self, start, end):
+        if self.colors['pen'] is None:
+            return
+        if all(value % 16 == 0 for value in (*start, *end)):
+            self.stroke(tuple(value // 16 for value in start), tuple(value // 16 for value in end))
+            return
+        dx, dy = abs(end[0] - start[0]), abs(end[1] - start[1])
+        self.charge_vector_work(min(self.width if dx >= dy else self.height, max(dx, dy) // 16 + 2))
+        for x, y in cosmetic_line_pixels(start, end, self.clip):
+            self.fill(self.colors['pen'], x, y, x + 1, y + 1)
+
+    def emf_polygon(self, points):
+        points = [device_subpixels(self.emf_transform, point) for point in points]
+        self.charge_vector_work(len(points))
+        self.fill_polygon(self.colors['brush'], points, scale=16)
+        for start, end in zip(points, points[1:] + points[:1]):
+            self.emf_line(start, end)
+
+    def emf_region(self, box, *, color=None, clip=False):
+        points = [device_subpixels(self.emf_transform, point) for point in _box_corners(box)]
+        if self.emf_transform[1] == self.emf_transform[2] == 0:
+            x0, y0 = points[0]
+            x1, y1 = points[2]
+            box = tuple(_round_coordinate(value, 16) for value in
+                        (min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)))
+            self.fill(color, *box)
+            if clip:
+                self.intersect(box)
+            return
+        if color is not None:
+            # ExtTextOut builds its opaque fill from three device corners.
+            # The fourth is reconstructed after those corners are snapped.
+            p0, p1, _, p3 = points
+            p2 = p1[0] + p3[0] - p0[0], p1[1] + p3[1] - p0[1]
+            self.fill_polygon(color, [p0, p1, p2, p3], scale=16)
+        if clip:
+            clipped_rows = {}
+            for y, left, right in self.polygon_spans(points, scale=16):
+                x0, x1 = self.row_clip(y)
+                left, right = max(left, x0), min(right, x1)
+                if left < right:
+                    clipped_rows[y] = left, right
+            self.clip_rows = clipped_rows
+
+    def set_emf_transform(self, matrix, mode=4):
+        transform = world_transform(self.emf_transform, matrix, mode)
+        if self.text_position is not None and transform != self.emf_transform:
+            # After a transform change, Native keeps the old device cursor
+            # rounded to whole pixels before interpreting later coordinates.
+            self.text_position = tuple(_round_coordinate(value, 16) * 16
+                                       for value in self.text_position)
+        self.emf_transform = transform
+
+
+def _box_corners(box):
+    left, top, right, bottom = box
+    return [(left, top), (right, top), (right, bottom), (left, bottom)]
 
 
 def _check_box(box):
@@ -571,11 +670,18 @@ def _play_emf(raw, *, paint):
                 raise Unsupported('Fractional EMF frame would move rectangle edges')
         if op == 'rectangle':
             _check_box(p)
-            x0, y0, x1, y1 = p
-            canvas.rectangle((x0, y0, x1 + 1, y1 + 1))
+            if canvas.emf_transform == IDENTITY:
+                x0, y0, x1, y1 = p
+                canvas.rectangle((x0, y0, x1 + 1, y1 + 1))
+            else:
+                canvas.emf_polygon(_box_corners(p))
         elif op == 'clip':
             _check_box(p)
-            canvas.intersect(p)
+            canvas.emf_region(p, clip=True)
+        elif op == 'set_world_transform':
+            canvas.set_emf_transform(p)
+        elif op == 'modify_world_transform':
+            canvas.set_emf_transform(p[:-1], p[-1])
         elif op in _VECTOR_OPS:
             canvas.vector(op, p)
         elif op == 'create_pen':

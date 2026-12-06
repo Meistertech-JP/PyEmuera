@@ -349,6 +349,7 @@ pyemuera/load_arguments.py
 pyemuera/load_builders.py
 pyemuera/load_reachability.py
 pyemuera/load_registration.py
+pyemuera/metafile_emf.py
 pyemuera/metafile_font_freetype.py
 pyemuera/metafile_fonts.py
 pyemuera/metafile_stroke.py
@@ -671,6 +672,7 @@ tests/fixtures/csvnum-success-contract.json
 tests/fixtures/csvnum-success-contract.zip
 tests/fixtures/draw-bicubic-geometry-edges.ERB
 tests/fixtures/draw-bicubic-geometry.ERB
+tests/fixtures/emf_world_transform.json
 tests/fixtures/framework_decisive_jamo_development.json
 tests/fixtures/framework_independent_development_comparisons.json
 tests/fixtures/framework_inline_candidate_regressions.json

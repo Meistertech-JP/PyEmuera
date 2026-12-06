@@ -1,8 +1,9 @@
 """Text state and painting shared by the portable WMF and EMF players."""
 
-from math import ceil, cos, floor, hypot, radians, sin
+from math import ceil, cos, floor, hypot, isfinite, radians, sin
 
 from .errors import Unsupported
+from .metafile_emf import device_subpixels, transform_axes
 from .metafile_text_records import LogFont, decode_ansi, emf_font, emf_text, wmf_font, wmf_text
 
 
@@ -59,7 +60,8 @@ def _paint(canvas, color, origin, size, axes, coverage=None, *, aliased=False):
     opaque = coverage is None or aliased
     for row in range(top, bottom):
         dy = row + 0.5 - y
-        for column in range(left, right):
+        clip_left, clip_right = canvas.row_clip(row)
+        for column in range(max(left, clip_left), min(right, clip_right)):
             dx = column + 0.5 - x
             u = floor((d * dx - b * dy) * inverse)
             v = floor((a * dy - c * dx) * inverse)
@@ -179,25 +181,30 @@ class TextPlayback:
     def draw(self, canvas, record, origin, extent):
         if record.options & ~(_ETO_OPAQUE | _ETO_CLIPPED | _ETO_NO_RECT | _ETO_PDY):
             raise Unsupported(f'Unsupported metafile text options 0x{record.options:04X}')
-        if record.scale is not None and record.scale != (1.0, 1.0):
-            raise Unsupported('Unsupported EMF compatible graphics text scale')
-        clip = canvas.clip
+        if record.scale is not None and not all(isfinite(value) and 0 < value <= 256
+                                                for value in record.scale):
+            raise Unsupported('EMF compatible graphics text scale is outside the supported range')
+        clip, clip_rows = canvas.clip, canvas.clip_rows
         try:
             if record.options & (_ETO_OPAQUE | _ETO_CLIPPED):
                 if record.rectangle is None:
                     raise ValueError('Metafile text operation is missing its rectangle')
                 self.check_box(record.rectangle)
-                left, top, right, bottom = record.rectangle
-                box = (*canvas.device((left, top), origin, extent),
-                       *canvas.device((right, bottom), origin, extent))
-                if record.options & _ETO_OPAQUE:
-                    canvas.fill(self.background, *box)
-                if record.options & _ETO_CLIPPED:
-                    canvas.intersect(box)
+                color = self.background if record.options & _ETO_OPAQUE else None
+                clipped = bool(record.options & _ETO_CLIPPED)
+                if canvas.emf:
+                    canvas.emf_region(record.rectangle, color=color, clip=clipped)
+                else:
+                    left, top, right, bottom = record.rectangle
+                    box = (*canvas.device((left, top), origin, extent),
+                           *canvas.device((right, bottom), origin, extent))
+                    canvas.fill(color, *box)
+                    if clipped:
+                        canvas.intersect(box)
             if record.text:
                 self._draw_run(canvas, record, origin, extent)
         finally:
-            canvas.clip = clip
+            canvas.clip, canvas.clip_rows = clip, clip_rows
 
     def _draw_run(self, canvas, record, origin, extent):
         style = canvas.colors['font'] or _DEFAULT_FONT
@@ -207,6 +214,9 @@ class TextPlayback:
         text = (decode_ansi(record.text, style.charset) if isinstance(record.text, bytes)
                 else record.text)
         explicit_spacing = _character_spacing(record, text, style.charset)
+        width_ratio = record.scale[1] / record.scale[0] if record.scale is not None else 1
+        if not 1 / 256 <= width_ratio <= 256:
+            raise Unsupported('EMF text aspect ratio is outside the supported range')
         font = _load_font(style, ''.join(sorted(set(text))))
         glyphs = []
         rendered = {}
@@ -219,7 +229,8 @@ class TextPlayback:
                 rendered[character] = glyph
             canvas.charge_vector_work(1 + len(glyph.coverage))
             glyphs.append(glyph)
-        advances = explicit_spacing if explicit_spacing is not None else [(glyph.advance, 0) for glyph in glyphs]
+        advances = (explicit_spacing if explicit_spacing is not None
+                    else [(glyph.advance * width_ratio, 0) for glyph in glyphs])
         dx = sum(step[0] for step in advances)
         dy = sum(step[1] for step in advances)
         if sum(abs(x) + abs(y) for x, y in advances) > 32768:
@@ -229,8 +240,12 @@ class TextPlayback:
         point = canvas.position if update_position else record.point
         if max(map(abs, point)) > 32768:
             raise Unsupported('Metafile text origin exceeds the coordinate range')
-        if update_position and not canvas.emf:
-            device_position = canvas.wmf_text_position
+        if canvas.emf:
+            device_position = (canvas.text_position if update_position and canvas.text_position is not None
+                               else device_subpixels(canvas.emf_transform, point))
+            x, y = (value / 16 for value in device_position)
+        elif update_position:
+            device_position = canvas.text_position
             if device_position is None:
                 device_position = canvas.wmf_subpixels(point, origin, extent)
             x, y = (value / 16 for value in device_position)
@@ -241,8 +256,9 @@ class TextPlayback:
         if canvas.emf:
             orientation = style.orientation if record.scale is None else style.escapement
             glyph_cos, glyph_sin = _rotate(orientation)
-            run_axes = (sx * cosine, sx * sine, -sy * sine, sy * cosine)
-            glyph_axes = (sx * glyph_cos, sx * glyph_sin, -sy * glyph_sin, sy * glyph_cos)
+            run_axes = transform_axes(canvas.emf_transform, (cosine, sine, -sine, cosine))
+            glyph_axes = transform_axes(canvas.emf_transform, (glyph_cos * width_ratio, glyph_sin,
+                                                               -glyph_sin * width_ratio, glyph_cos))
         else:
             # WMF escapement is a device angle even under anisotropic mapping.
             # Transform the lengths of the baselines, keeping their directions.
@@ -275,16 +291,17 @@ class TextPlayback:
             if enabled:
                 _paint(canvas, self.foreground, run_point(start_u + min(0, dx), start_v + offset),
                        (abs(dx), thickness), run_axes)
-        if update_position and not canvas.emf:
-            # GDI keeps a WMF text cursor in device subpixels. RIGHT retreats
-            # by the run width, and CENTER leaves the cursor at its reference.
+        if update_position:
+            # RIGHT retreats by the run width. CENTER keeps its reference.
             direction = {0: 1, 2: -1, 6: 0}[horizontal]
-            forward = _round_signed(dx * along * 16)
-            downward = _round_signed(dy * across * 16)
-            canvas.wmf_text_position = (
-                device_position[0] + direction * _round_signed(forward * cosine + downward * sine),
-                device_position[1] + direction * _round_signed(-forward * sine + downward * cosine),
-            )
-        elif update_position:
-            canvas.position = (point[0] + round(dx * cosine + dy * sine),
-                               point[1] + round(-dx * sine + dy * cosine))
+            if canvas.emf:
+                a, b, c, d = run_axes
+                advance_x = _round_signed((dx * a + dy * b) * 16)
+                advance_y = _round_signed((dx * c + dy * d) * 16)
+            else:
+                forward = _round_signed(dx * along * 16)
+                downward = _round_signed(dy * across * 16)
+                advance_x = _round_signed(forward * cosine + downward * sine)
+                advance_y = _round_signed(-forward * sine + downward * cosine)
+            canvas.text_position = (device_position[0] + direction * advance_x,
+                                    device_position[1] + direction * advance_y)

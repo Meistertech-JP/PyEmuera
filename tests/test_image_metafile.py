@@ -1,8 +1,11 @@
+import json
 import os
 import unittest
+from base64 import b64decode
 from functools import reduce
 from hashlib import sha256
 from operator import xor
+from pathlib import Path
 from struct import iter_unpack, pack, pack_into, unpack
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
@@ -164,6 +167,28 @@ def vector_canvases():
 
 
 class MetafileTests(unittest.TestCase):
+    def test_emf_world_transform_from_native_readback(self):
+        fixture = Path(__file__).with_name('fixtures') / 'emf_world_transform.json'
+        cases = json.loads(fixture.read_text(encoding='ascii'))
+        # The only glyph-bearing input is transparent blank text with explicit
+        # advances. Use a blank glyph so the current position test is portable.
+        font = SimpleNamespace(ascent=7, descent=1, glyph=lambda _character: SimpleNamespace(
+            left=0, top=0, width=0, height=0, coverage=b'', advance=3))
+        with patch('pyemuera.metafile_text._load_font', return_value=font):
+            for case in cases:
+                with self.subTest(case=case['name']):
+                    bitmap = decode_portable(b64decode(case['emf_base64'], validate=True))
+                    self.assertEqual([bitmap.width, bitmap.height], case['size'])
+                    self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), case['rgba_sha256'])
+
+    def test_emf_world_transform_rejects_invalid_parameters(self):
+        with self.assertRaisesRegex(ValueError, 'Non-finite EMF transform'):
+            decode_metafile(emf([emf_record(35, '6f', 1, 0, 0, 1, float('nan'), 0)]))
+        with self.assertRaisesRegex(ValueError, 'Invalid EMF world transform mode'):
+            decode_metafile(emf([emf_record(36, '6fI', 1, 0, 0, 1, 0, 0, 5)]))
+        with self.assertRaisesRegex(Unsupported, 'EMF transform exceeds the coordinate range'):
+            decode_metafile(emf([emf_record(35, '6f', 1, 0, 0, 1, 1 << 21, 0)]))
+
     def test_wmf_text_fractional_mapping_from_native_readback(self):
         # Empty ETO_OPAQUE records let ERB observe the mapped edges without
         # relying on an installed font. These cases cover signed half ties.
@@ -479,7 +504,6 @@ class MetafileTests(unittest.TestCase):
     def test_unsupported_records_and_parameters(self):
         samples = [
             emf([emf_record(70, 'II', 4, 0x2B464D45)]),  # EMF+ comment
-            emf([emf_record(35, '6f', 1, 0, 0, 1, 0, 0)]),  # world transform
             emf([emf_record(59)]),  # begin path
             emf([emf_record(43, '4i', 1, 1, 8, 6)], frame=(98, 80)),
             emf([emf_record(43, '4i', 0, 0, 8, 6)], frame=(95, 80)),
