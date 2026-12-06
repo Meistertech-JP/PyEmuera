@@ -588,6 +588,22 @@ class MetafileTests(unittest.TestCase):
         self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(),
                          '120c1ff6e0bbc6649d1dcd2c8dc5cb21c04972b0bee72c09447938503cee4b89')
 
+    def test_affine_polygon_with_long_pen_axes_against_native_readback(self):
+        raw = bytearray(emf([
+            emf_record(39, '4I', 1, 0, 0xA0A020, 0), emf_record(37, 'I', 1),
+            emf_record(38, '2I2iI', 2, 0, 1, 0, 0x0040F0), emf_record(37, 'I', 2),
+            emf_record(35, '6f', 2.02734375, 1.421875, 1.34765625, -.845, 4.5, 22.5625),
+            emf_polygon([(12, 14), (15, 1), (1, 2)]),
+        ], bounds=(-35, -35, 100, 100)))
+        pack_into('<4i', raw, 24, -11, 17, 301, 315)
+        pack_into('<4i', raw, 72, 100, 100, 10, 10)
+        self.assertEqual(sha256(raw).hexdigest(),
+                         'abb508cf8c4b56ad0742efd28800c05a2853baaf571f59a959b68e70adcd8781')
+        bitmap = decode_metafile(raw)
+        self.assertEqual((bitmap.width, bitmap.height), (32, 31))
+        self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(),
+                         '93ea8f6e11dd60b0c058937fb02981e3a6ae03fea9b3d9d8d7456672f584e816')
+
     def test_wmf_vectors_with_unit_anisotropic_mapping(self):
         raw = wmf([
             wmf_record(0x0103, 'h', 8), wmf_record(0x020B, '2h', -2, 3), wmf_record(0x020C, '2h', 10, 11),

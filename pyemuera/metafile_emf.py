@@ -229,7 +229,12 @@ def affine_pen_axes(matrix, *, rectangle=False):
     x_length, y_length = (sum(v * v for v in tip) for tip in (x_tip, y_tip))
     longest_squared = max(x_length, y_length)
     if longest_squared >= (20 if wide else 12) ** 2:
-        return None
+        # A long, sheared pen can still use its two axis pairs. Limit that
+        # path to polygons with a substantial minor extent and a bounded
+        # device projection. More elongated strokes can have diagonal tips.
+        if (not wide or rectangle or area ** 2 < 8 ** 2 * longest_squared
+                or max(a * a + c * c, b * b + d * d) >= 2.75 ** 2):
+            return None
     if wide:
         if not all(map(_stable_wide_pen_component, (a, b, c, d))):
             return None
