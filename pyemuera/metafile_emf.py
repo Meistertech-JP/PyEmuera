@@ -270,6 +270,21 @@ def _perpendicular_pixel_axis(axis, *, positive):
     return -step if y > 0 else step, 0
 
 
+def _thickened_pen_vertices(major_axis, length_squared):
+    """Keep the longer half-axis and give a thin pen one pixel of cross width."""
+    x, y = major_axis if length_squared >= 64 else (8, 0)
+    # Visit the four wedges in order. The first matching wedge owns a tie.
+    if abs(y) <= x:
+        cross_axis = (0, -8)
+    elif abs(x) <= -y:
+        cross_axis = (-8, 0)
+    elif abs(y) <= -x:
+        cross_axis = (0, 8)
+    else:
+        cross_axis = (8, 0)
+    return (x, y), cross_axis, (-x, -y), _opposite(cross_axis)
+
+
 def affine_pen_axes(matrix, *, rectangle=False):
     """Resolve the quantized pen axes and the stroke path used to draw them."""
     a, b, c, d, _, _ = matrix
@@ -280,8 +295,14 @@ def affine_pen_axes(matrix, *, rectangle=False):
     area = _cross(x_tip, y_tip)
     x_length, y_length = (sum(v * v for v in tip) for tip in (x_tip, y_tip))
     longest_squared = max(x_length, y_length)
-    if (not rectangle and (b or c) and area ** 2 > 16 * longest_squared
-            and max(map(abs, (*x_tip, *y_tip))) < 4096):
+    if (b or c) and max(map(abs, (*x_tip, *y_tip))) < 4096:
+        if area ** 2 <= 16 * longest_squared:
+            # GDI measures the positive X and negative Y directions and
+            # uses the Y direction when their lengths tie.
+            major = x_tip if x_length > y_length else _opposite(y_tip)
+            vertices = _thickened_pen_vertices(major, longest_squared)
+            return AffinePen((x_tip, y_tip), True, repaired_axis=True, vertices=vertices)
+        # A transformed rectangle uses the same geometric pen as a polygon.
         vertices = _elliptic_pen_vertices(x_tip, y_tip, matrix)
         if vertices:
             return AffinePen((x_tip, y_tip), True, vertices=vertices)
@@ -399,7 +420,7 @@ def _pen_support_index(vertices, direction):
     return first - 1 + (0 if increases else half)
 
 
-def elliptic_pen_contours(points, vertices):
+def elliptic_pen_contours(points, vertices, *, thickened=False):
     if len(points) < 2:
         return ()
     following = points[1:] + points[:1]
@@ -421,8 +442,9 @@ def elliptic_pen_contours(points, vertices):
             step, shift = (-1, 0) if turn > 0 else (1, half)
             first, last = ((supports[j] + shift) % count for j in (i - 1, i))
             distance = ((last - first) * step) % count
-            # A backwards transition at the seam includes the shared vertex.
-            start = 0 if step < 0 and first % half == 0 else 1
+            # A flattened ellipse repeats the seam of its half-outline. A
+            # thickened pen stores four vertices directly without that seam.
+            start = 0 if not thickened and step < 0 and first % half == 0 else 1
             for offset in range(start, distance):
                 tip = vertices[(first + offset * step) % count]
                 if x % 16 == y % 16 == 0:

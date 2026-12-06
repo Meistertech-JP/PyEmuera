@@ -746,7 +746,7 @@ class _Canvas:
         color = self.colors['pen']
         _, top, _, bottom = self.clip
         if pen.vertices:
-            contours = elliptic_pen_contours(points, pen.vertices)
+            contours = elliptic_pen_contours(points, pen.vertices, thickened=pen.repaired_axis)
             for y, start, end in self.polygon_spans(contours, scale=16, winding=True,
                                                    sample_rows=range(top, bottom)):
                 self.fill(color, start, y, end, y + 1)
