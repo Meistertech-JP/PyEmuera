@@ -633,6 +633,7 @@ def _play_emf(raw, *, paint):
     width, height, frame_transform = physical_frame(unpack_from('<4i', raw, 24),
                                                     unpack_from('<4i', raw, 72))
     canvas = _Canvas(width, height, handles, emf=True, paint=paint, frame_transform=frame_transform)
+    collapsed_frame = frame_transform[0] == 0 or frame_transform[3] == 0
     text = TextPlayback(_color, _check_box)
 
     for index, (op, p, _, _) in enumerate(_records(raw, header_size, emf=True), 2):
@@ -645,6 +646,11 @@ def _play_emf(raw, *, paint):
             if palette_offset not in (0, 16) or last_size != 20 or index != count:
                 raise ValueError('Invalid EMF EOF or record count')
             return canvas
+        if collapsed_frame:
+            # The bitmap import can return an empty image from a header
+            # and EOF alone. Replaying any intermediate record requires a
+            # destination rectangle with nonzero size on both axes.
+            raise ValueError('EMF has no device area for record playback')
         if op == 'rectangle':
             _check_box(p)
             if canvas.emf_transform == IDENTITY:

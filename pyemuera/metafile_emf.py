@@ -59,18 +59,22 @@ def _frame_axis(start, end, pixels, millimeters):
 
     # First quantize both corners on the 1/16-pixel grid, then enclose
     # them on the integer grid used by metafile playback.
-    near = _frame_edge(origin, denominator)
-    far = _frame_edge(finish, denominator)
+    # In a one-pixel bitmap, the fixed-point half step at either edge
+    # moves towards the origin. With a wider bitmap, ties round to even.
+    near = _frame_edge(origin, denominator, single_pixel=dimension == 1)
+    far = _frame_edge(finish, denominator, single_pixel=dimension == 1)
     if near == far:
-        raise Unsupported('EMF physical frame collapses at device resolution')
+        return dimension, 0.0, 0.0
     scale, = unpack('<f', pack('<f', (far - near) * denominator / extent))
     shift = near - offset - scale * (origin / denominator)
     return dimension, scale, shift
 
 
-def _frame_edge(numerator, denominator):
+def _frame_edge(numerator, denominator, *, single_pixel=False):
     fixed, remainder = divmod(16 * numerator, denominator)
-    fixed += 2 * remainder > denominator or (2 * remainder == denominator and fixed % 2)
+    round_tie_up = numerator < 0 if single_pixel else fixed % 2 != 0
+    if 2 * remainder > denominator or (2 * remainder == denominator and round_tie_up):
+        fixed += 1
     return (fixed + 15) // 16
 
 
