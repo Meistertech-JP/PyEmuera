@@ -33,7 +33,7 @@ from .metafile_emf import (
     AffinePen, IDENTITY, affine_pen_axes, affine_pen_edge_pixels, affine_pen_outline_parts,
     affine_pen_point_outline, affine_wide_pen_tied_edges, axis_elliptic_pen, axis_pen_nib, compose,
     collapsed_rectangle_contours, cosmetic_line_extent, cosmetic_line_pixels,
-    device_subpixels, ellipse_points, elliptic_pen_contours, emf_arc_points, geometric_style_paths,
+    device_subpixels, ellipse_points, elliptic_pen_contours, emf_arc_path, geometric_style_paths,
     pen_has_outline, physical_frame, round_pen_width, snap_text_cursor, transformed_solid_pen,
     widened_outline, wmf_point_rectangle_outline, world_transform,
 )
@@ -660,21 +660,21 @@ class _Canvas:
             raise Unsupported('EMF wide pen requires a whole-pixel text cursor')
         return text_position
 
-    def emf_geometric_style(self, points, pen, *, closed, pattern=None):
+    def emf_geometric_style(self, points, pen, *, closed, pattern=None, directions=None):
         if pattern is None:
             pattern = self.pen_pattern
-        for fragment, directions in geometric_style_paths(
-                points, self.emf_transform, self.emf_pen_width, pattern, closed=closed):
-            self.charge_vector_work(len(directions))
+        for fragment, edge_directions in geometric_style_paths(
+                points, self.emf_transform, self.emf_pen_width, pattern, closed=closed, directions=directions):
+            self.charge_vector_work(len(edge_directions))
             if (isinstance(pen, int) and len(fragment) > 2
                     and any(a == b for a, b in zip(fragment, fragment[1:]))):
                 # The cap and join share one winding outline when a dash
                 # endpoint snaps onto the intervening vertex.
                 outline = elliptic_pen_contours(fragment, round_pen_vertices(pen),
-                                                closed=False, directions=directions)
+                                                closed=False, directions=edge_directions)
                 self.fill_contours(self.colors['pen'], outline, scale=16, winding=True)
             else:
-                self.stroke_path(fragment, pen, closed=False, subpixels=True, directions=directions)
+                self.stroke_path(fragment, pen, closed=False, subpixels=True, directions=edge_directions)
 
     def styled_point(self, point, origin, extent):
         if self.emf:
@@ -1002,21 +1002,29 @@ class _Canvas:
         self.draw_ellipse(corners, pen)
 
     def emf_arc(self, args):
-        points = emf_arc_points(self.emf_transform, args)
+        points, directions = emf_arc_path(self.emf_transform, args)
         self.charge_vector_work(len(points))
         geometric = self.emf_pen_width > 1 or self.emf_outline_pen
         pen = self.emf_device_pen() if geometric else None
         if self.pen_pattern:
             if self.emf_pen_width > 1:
-                self.emf_geometric_style(points, pen, closed=False)
+                self.emf_geometric_style(points, pen, closed=False, directions=directions)
             elif geometric:
                 style = next(style for style, pattern in _COSMETIC_PEN_PATTERNS.items()
                              if self.pen_pattern == pattern)
-                self.emf_geometric_style(points, pen, closed=False, pattern=_GEOMETRIC_PEN_PATTERNS[style])
+                self.emf_geometric_style(points, pen, closed=False,
+                                         pattern=_GEOMETRIC_PEN_PATTERNS[style], directions=directions)
             else:
                 self.styled_path(points, closed=False)
         else:
-            self.stroke_path(points, None if pen == 1 else pen, closed=False, subpixels=True)
+            nonempty = [(end, direction) for start, end, direction in zip(points, points[1:], directions)
+                        if start != end]
+            if nonempty and geometric:
+                ends, widening_directions = zip(*nonempty)
+                self.stroke_path([points[0], *ends], pen, closed=False,
+                                 subpixels=True, directions=widening_directions)
+            else:
+                self.stroke_path(points, None if pen == 1 else pen, closed=False, subpixels=True)
 
     def draw_ellipse(self, corners, pen):
         points = ellipse_points(*corners, null_pen=self.colors['pen'] is None, inclusive_box=self.emf)

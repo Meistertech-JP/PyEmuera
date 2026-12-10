@@ -379,8 +379,8 @@ def _arc_partial(start_angle, end_angle, start, end):
     return (*handles, end)
 
 
-def emf_arc_points(matrix, args):
-    """Flatten an EMF arc on the same sixteenth-pixel grid as an ellipse."""
+def emf_arc_path(matrix, args):
+    """Flatten the arc and retain the direction used to widen each edge."""
     x0, y0, x1, y1, start_x, start_y, end_x, end_y = args
     if max(map(abs, args)) > 32768:
         raise Unsupported('EMF arc exceeds the coordinate range')
@@ -435,12 +435,26 @@ def emf_arc_points(matrix, args):
             quadrant = following
         cubics.append(tuple(map(device, _arc_partial(90 * last, end_angle, _ARC_AXES[last], end))))
     outline = [current]
+    directions = []
     for first_handle, second_handle, endpoint in cubics:
         scaled = (tuple(value * _PEN_CURVE_UNIT for value in point)
                   for point in (current, first_handle, second_handle, endpoint))
-        outline.extend(_bezier_endpoints(*scaled))
+        flattened = [current, *_bezier_endpoints(*scaled)]
+        edges = [tuple(v - u for u, v in zip(start, end))
+                 for start, end in zip(flattened, flattened[1:])]
+        # A multi-edge cubic uses its tangents to widen the first and last
+        # edges. Dash lengths and positions still use the flattened chords.
+        if len(edges) > 1:
+            start_tangent = _offset(first_handle, _opposite(current))
+            end_tangent = _offset(endpoint, _opposite(second_handle))
+            if start_tangent != (0, 0):
+                edges[0] = start_tangent
+            if end_tangent != (0, 0):
+                edges[-1] = end_tangent
+        outline.extend(flattened[1:])
+        directions.extend(edges)
         current = endpoint
-    return outline
+    return outline, directions
 
 
 def _elliptic_pen_vertices(x_tip, y_tip, matrix):
@@ -947,8 +961,10 @@ def _geometric_path_point(points, directions, lengths, distances, distance, *, o
     return point, edge
 
 
-def _geometric_style_spans(points, transform, width, pattern):
+def _geometric_style_spans(points, transform, width, pattern, draw_directions=None):
     directions = [(u - x, v - y) for (x, y), (u, v) in zip(points, points[1:])]
+    if draw_directions is None:
+        draw_directions = directions
     lengths = [_geometric_world_length(direction, transform) for direction in directions]
     distances = [0.0]
     for length in lengths:
@@ -967,20 +983,26 @@ def _geometric_style_spans(points, transform, width, pattern):
                 last, right = _geometric_path_point(
                     points, directions, lengths, distances, stop, outgoing=False)
                 path = [first, *points[left + 1:right + 1], last]
-                edges = directions[left:max(left, right) + 1]
+                edges = draw_directions[left:max(left, right) + 1]
                 yield path, edges, stop == total
             distance += units * width
 
 
-def geometric_style_paths(points, transform, width, pattern, *, closed):
+def geometric_style_paths(points, transform, width, pattern, *, closed, directions=None):
     # The directions are kept even when an ink interval has zero length,
     # since the original edge still determines both pen caps.
     if closed:
         points = [*points, points[0]]
-    points = [p for i, p in enumerate(points) if not i or p != points[i - 1]]
+    if directions is None:
+        points = [p for i, p in enumerate(points) if not i or p != points[i - 1]]
+    else:
+        nonempty = [(end, direction) for start, end, direction in zip(points, points[1:], directions)
+                    if start != end]
+        points = [points[0], *(end for end, _ in nonempty)]
+        directions = [direction for _, direction in nonempty]
     if len(points) < 2:
         return
-    spans = _geometric_style_spans(points, transform, width, pattern)
+    spans = _geometric_style_spans(points, transform, width, pattern, directions)
     if not closed:
         for path, edges, _ in spans:
             yield path, edges
