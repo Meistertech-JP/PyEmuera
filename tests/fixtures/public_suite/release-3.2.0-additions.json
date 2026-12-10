@@ -143,6 +143,7 @@
   "test_image_metafile.MetafileTests.test_vector_canvases_from_native_readback",
   "test_image_metafile.MetafileTests.test_vector_work_budget",
   "test_image_metafile.MetafileTests.test_windows_metafile_text_import_uses_drawing_canvas",
+  "test_image_metafile.MetafileTests.test_wmf_collapsed_rectangle_pen",
   "test_image_metafile.MetafileTests.test_wmf_elliptic_vectors_from_native_readback",
   "test_image_metafile.MetafileTests.test_wmf_embedded_emf_is_validated_without_replacing_wmf_playback",
   "test_image_metafile.MetafileTests.test_wmf_explicit_anisotropic_mode_starts_at_logical_zero",

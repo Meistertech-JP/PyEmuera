@@ -904,6 +904,24 @@ class MetafileTests(unittest.TestCase):
                 self.assertEqual((bitmap.width, bitmap.height), (28, 20))
                 self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), digest)
 
+    def test_wmf_collapsed_rectangle_pen(self):
+        # RGBA from all 256 GGETCOLOR reads in each Native Emuera canvas.
+        records = [
+            wmf_record(0x0103, 'h', 8), wmf_record(0x020C, 'hh', 16, 16),
+            wmf_record(0x02FA, 'HhhI', 0, 3, 0, 0x0080A0), wmf_record(0x012D, 'H', 0),
+            wmf_record(0x02FC, 'HIH', 0, 0x2060C0, 0), wmf_record(0x012D, 'H', 1),
+        ]
+        for box, expected in (
+            ((5, 5, 6, 12), '4b6656755f24d25924647d09a598a15a4abcdce0077df254f5c7999b5949a095'),
+            ((5, 5, 12, 6), '68a45707b699f8ac83f756a03f73e893818787a6e646b3c9665bd1a8086793e7'),
+            ((5, 5, 6, 6), '1d52ee78f7a89f675d9eabd34aed20d28998520ed51f552981c5afdadfa2eeef'),
+            ((5, 5, 7, 12), 'edb11e8e0616c8e1bf703fa4cdde7fb11f623bfb972c7ec4beb2289353dc8d7b'),
+        ):
+            with self.subTest(box=box):
+                image = decode_portable(wmf([*records, wmf_box(0x041B, *box)], bounds=(0, 0, 16, 16)))
+                self.assertEqual((image.width, image.height), (16, 16))
+                self.assertEqual(sha256(image.bytes_rgba()).hexdigest(), expected)
+
     def test_wmf_fractional_rectangle_pens_from_native_readback(self):
         # Emuera 1.824+v24 GGETCOLOR readbacks cover unequal edge widths,
         # threshold crossings, clipping, and a hollow rectangle.

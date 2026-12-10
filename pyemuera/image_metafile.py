@@ -478,8 +478,16 @@ class _Canvas:
         width, height = right - left, bottom - top
         if width <= 0 or height <= 0:
             return
-        if width == 1 or height == 1:
-            raise Unsupported('WMF wide pen on a one-pixel rectangle edge')
+        # The far endpoint of a collapsed rectangle is excluded. Its flat
+        # ends do not extend by the pen radius along the remaining axis.
+        if width == 1:
+            start = left - pen_width // 2
+            self.fill(self.colors['pen'], start, top, start + pen_width, bottom - 1)
+            return
+        if height == 1:
+            start = top - pen_height // 2
+            self.fill(self.colors['pen'], left, start, right - 1, start + pen_height)
+            return
         # The last row and column belong to the preceding device coordinates.
         # Offset even-width strokes one pixel toward the top or left.
         left -= pen_width // 2
@@ -1109,7 +1117,14 @@ def _play_wmf(raw):
                 canvas.intersect(box)
             else:
                 pen_pixels = _wmf_rectangle_pen_pixels(canvas.wmf_pen_width, dimensions, device_extent)
-                if pen_pixels != (1, 1):
+                if (x1 - x0, y1 - y0) == (1, 1) and pen_pixels != (1, 1):
+                    # A rectangle collapsed along both axes stamps its pen
+                    # once. Use the same device-space nib as a zero-length line.
+                    if dimensions[0] * device_extent[1] != dimensions[1] * device_extent[0]:
+                        raise Unsupported('WMF anisotropic pen on a single-pixel rectangle')
+                    pen = _wmf_vector_pen(canvas.wmf_pen_width, dimensions, device_extent)
+                    canvas.stroke((x0, y0), (x0, y0), pen)
+                elif pen_pixels != (1, 1):
                     canvas.wmf_wide_rectangle(box, *pen_pixels)
                 elif (x1 - x0, y1 - y0) != (1, 1):
                     # A cosmetic rectangle collapsed to one device pixel leaves it untouched.
