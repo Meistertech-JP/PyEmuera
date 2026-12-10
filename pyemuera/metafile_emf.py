@@ -765,12 +765,21 @@ def _geometric_world_length(direction, transform):
         determinant = 16 * (a * d - b * c)
         if not determinant:
             raise Unsupported('EMF geometric pen requires an invertible device transform')
-        u = _nearest_integer((d * x - c * y) / determinant)
-        v = _nearest_integer((a * y - b * x) / determinant)
+        # Quantize the inverse coefficients and each product before adding
+        # the signed terms. A combined calculation can cross a half-integer.
+        ux, uy, vx, vy = (_float32(axis / determinant) for axis in (d, -c, -b, a))
+        u = _nearest_integer(_float32(_float32(ux * x) + _float32(uy * y)))
+        v = _nearest_integer(_float32(_float32(vx * x) + _float32(vy * y)))
     return _float32_down(sqrt(_float32(_float32(u * u) + _float32(v * v))))
 
 
 def _geometric_path_point(points, directions, lengths, distances, distance, *, outgoing):
+    # Even an edge with zero world length can move in device subpixels.
+    # Keep the actual endpoints when the first and last dashes meet.
+    if distance == 0:
+        return points[0], 0
+    if distance == distances[-1]:
+        return points[-1], len(directions) - 1
     find = bisect_right if outgoing else bisect_left
     edge = max(0, min(len(directions) - 1, find(distances, distance) - 1))
     start = points[edge]
