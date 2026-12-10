@@ -673,7 +673,7 @@ class _Canvas:
                 # The cap and join share one winding outline when a dash
                 # endpoint snaps onto the intervening vertex.
                 outline = elliptic_pen_contours(fragment, round_pen_vertices(pen),
-                                                closed=False, directions=edge_directions)
+                                                closed=False, directions=edge_directions, dashed=True)
                 self.fill_contours(self.colors['pen'], outline, scale=16, winding=True)
             else:
                 self.stroke_path(fragment, pen, closed=False, subpixels=True, directions=edge_directions)

@@ -683,7 +683,7 @@ def _snap_pen_tip(tip):
     return tuple((-1 if value < 0 else 1) * (8 * ((abs(value) + 4) // 8)) for value in tip)
 
 
-def _pen_support_index(vertices, direction):
+def _pen_support_index(vertices, direction, tie_direction=(0, 0)):
     # Search one half of the outline. A zero change belongs to the
     # non-increasing side, which selects the native end of a support tie.
     half = len(vertices) // 2
@@ -696,7 +696,14 @@ def _pen_support_index(vertices, direction):
             first = middle + 1
         else:
             last = middle
-    return first - 1 + (0 if increases else half)
+    selected = first - 1 + (0 if increases else half)
+    if tie_direction != (0, 0):
+        support = _cross(vertices[selected], direction)
+        for neighbor in ((selected - 1) % len(vertices), (selected + 1) % len(vertices)):
+            if (_cross(vertices[neighbor], direction) == support
+                    and _cross(vertices[neighbor], tie_direction) > _cross(vertices[selected], tie_direction)):
+                selected = neighbor
+    return selected
 
 
 def _round_pen_vertex(center, tip):
@@ -736,7 +743,7 @@ def wmf_point_rectangle_outline(center, vertices):
     return outline
 
 
-def elliptic_pen_contours(points, vertices, *, thickened=False, closed=True, directions=None):
+def elliptic_pen_contours(points, vertices, *, thickened=False, closed=True, directions=None, dashed=False):
     if len(points) < 2:
         return ()
     following = points[1:] + points[:1] if closed else points[1:]
@@ -744,7 +751,14 @@ def elliptic_pen_contours(points, vertices, *, thickened=False, closed=True, dir
         (u - x, v - y) for (x, y), (u, v) in zip(points, following)
     ]
     # A standalone line that collapses to one device point keeps both caps.
-    supports = [_pen_support_index(vertices, edge if edge != (0, 0) else (1, 0)) for edge in edges]
+    if dashed:
+        # At a tie on the original tangent, a dash fragment uses its
+        # flattened edge to select the end of the pen face.
+        chords = [_offset(end, _opposite(start)) for start, end in zip(points, following)]
+        supports = [_pen_support_index(vertices, edge, chord) if edge != (0, 0)
+                    else _pen_support_index(vertices, (1, 0)) for edge, chord in zip(edges, chords)]
+    else:
+        supports = [_pen_support_index(vertices, edge if edge != (0, 0) else (1, 0)) for edge in edges]
     normals = [_snap_pen_tip(vertices[index]) for index in supports]
     count = len(vertices)
     half = count // 2
