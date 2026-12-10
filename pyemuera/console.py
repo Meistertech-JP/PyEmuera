@@ -279,7 +279,7 @@ class Console:
         return tuple((parts, alignment) for runs, alignment in reversed(rows)
                      for parts in getattr(runs, 'physical', (runs,)))
 
-    def _emit_text(self, text, rendered, style, rule):
+    def _emit_text(self, text, rendered, style, rule, *, raw_host=False):
         """Update retained projection or emit to the selected host backend.
 
         Rule provenance fits a terminal row; ordinary PRINT remains uncut.
@@ -323,7 +323,7 @@ class Console:
                     self._sink(projected)
             self._flush_host()
             self._row_has_output = False
-        elif self.layout == 'terminal':
+        elif self.layout == 'terminal' and not raw_host:
             # Buffer a logical row across PRINT calls so corridor padding can
             # inspect the following glyph, even across function/style changes.
             for c in text:
@@ -337,8 +337,12 @@ class Console:
             if len(self._pending) > 1_000_000:
                 raise EraError('Display line limit', code='E_LIMIT')
         else:
+            if raw_host and self._pending:
+                self.flush()
             self._set_style(style)
             self._sink(rendered)
+            if raw_host and '\n' in text:
+                self._row_has_output = False
             if not self.batch_output or '\n' in text:
                 self._flush_host()
 
@@ -401,14 +405,17 @@ class Console:
         if '\n' in text:
             self._reset_shape_projection()
 
-    def system_line(self, text):
+    def system_line(self, text, *, literal_redirect=False):
         """Native system notices are independent of script SKIPDISP."""
         skipped = self.skip_print
         self.skip_print = False
         try:
             if self.current and not self.temporary_line:
                 self.write('', True)
-            self.write(text, True)
+            if literal_redirect and self.layout == 'terminal' and not self.is_terminal():
+                self.write(text, True, raw_host=True)
+            else:
+                self.write(text, True)
         finally:
             self.skip_print = skipped
 
@@ -463,7 +470,7 @@ class Console:
         self._native_print_buffer = (committed, builder, previous)
         return ''.join(out)
 
-    def write(self, text: str, newline=False, *, log_text=None, markup_element=None):
+    def write(self, text: str, newline=False, *, log_text=None, markup_element=None, raw_host=False):
         """Sanitize, prepare markup, emit/present, then commit logical history.
 
         skip_print exits before conversion. A temporary row is discarded before
@@ -509,7 +516,7 @@ class Console:
         from .layout import project, terminal_width
 
         rendered = (
-            project(text, self.ambiguous_width) if self.layout == 'terminal' else text
+            project(text, self.ambiguous_width) if self.layout == 'terminal' and not raw_host else text
         )
         # Keep raw source text in history. A line read by ERB must not contain
         # the output adapter's spacing characters.
@@ -523,7 +530,7 @@ class Console:
             markup_text = carriage_return_text + ('\n' if newline else '')
         wrapped_logs = self._append_markup(markup_text, style, markup_element)
         try:
-            self._emit_text(text, rendered, style, rule)
+            self._emit_text(text, rendered, style, rule, raw_host=raw_host)
         except (OSError, ValueError) as exc:
             self._record_output_failure(exc)
             raise

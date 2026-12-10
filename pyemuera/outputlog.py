@@ -98,7 +98,7 @@ def write(vm):
             raise
         vm.console.warning('outputlog-failed', 'ログの出力に失敗しました')
         return
-    vm.console.system_line('※※※ログファイルをemuera.logに出力しました※※※')
+    vm.console.system_line('※※※ログファイルをemuera.logに出力しました※※※', literal_redirect=True)
     try:
         _write_capture(vm)
     except (OSError, EraError) as exc:

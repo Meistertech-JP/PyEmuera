@@ -2,6 +2,7 @@
   "test_assignment_v24_r2.AssignmentV24.test_assignment_diagnostic_order",
   "test_assignment_v24_r2.AssignmentV24.test_assignment_stop_diagnostics",
   "test_assignment_v24_r2.AssignmentV24.test_parenthesized_assignment_stops_at_lexical_registration",
+  "test_b1_outputlog.OutputlogB1.test_success_notice_keeps_native_text_on_redirected_terminal_layout",
   "test_b1_physical_lines.PhysicalSourceReaders.test_bad_label_stops_before_game_input",
   "test_b1_physical_lines.PhysicalSourceReaders.test_comment_markers_keep_expression_and_literal_boundaries",
   "test_b1_physical_lines.PhysicalSourceReaders.test_comment_markers_preserve_diagnostic_stop",
