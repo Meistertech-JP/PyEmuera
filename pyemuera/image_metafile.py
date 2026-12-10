@@ -105,6 +105,8 @@ _EMF_RECORDS = {
     42: ('ellipse', '4i'),
     43: ('rectangle', '4i'),
     45: ('arc', '8i'),
+    46: ('chord', '8i'),
+    47: ('pie', '8i'),
     54: ('line_to', '2i'),
     82: ('create_font', None),
     83: ('text_basic', None),
@@ -1001,30 +1003,36 @@ class _Canvas:
                     pass
         self.draw_ellipse(corners, pen)
 
-    def emf_arc(self, args):
-        points, directions = emf_arc_path(self.emf_transform, args)
+    def emf_arc(self, op, args):
+        closed = op != 'arc'
+        points, directions = emf_arc_path(self.emf_transform, args, kind=op,
+                                         null_pen=closed and self.colors['pen'] is None)
         self.charge_vector_work(len(points))
+        if closed:
+            self.fill_contours(self.colors['brush'], (points,), scale=16, winding=self.winding_fill)
         geometric = self.emf_pen_width > 1 or self.emf_outline_pen
         pen = self.emf_device_pen() if geometric else None
         if self.pen_pattern:
             if self.emf_pen_width > 1:
-                self.emf_geometric_style(points, pen, closed=False, directions=directions)
+                self.emf_geometric_style(points, pen, closed=closed, directions=directions)
             elif geometric:
                 style = next(style for style, pattern in _COSMETIC_PEN_PATTERNS.items()
                              if self.pen_pattern == pattern)
-                self.emf_geometric_style(points, pen, closed=False,
+                self.emf_geometric_style(points, pen, closed=closed,
                                          pattern=_GEOMETRIC_PEN_PATTERNS[style], directions=directions)
             else:
-                self.styled_path(points, closed=False)
+                self.styled_path(points, closed=closed)
         else:
-            nonempty = [(end, direction) for start, end, direction in zip(points, points[1:], directions)
+            following = points[1:] + points[:1] if closed else points[1:]
+            nonempty = [(end, direction) for start, end, direction in zip(points, following, directions)
                         if start != end]
             if nonempty and geometric:
                 ends, widening_directions = zip(*nonempty)
-                self.stroke_path([points[0], *ends], pen, closed=False,
-                                 subpixels=True, directions=widening_directions)
+                start = ends[-1] if closed else points[0]
+                outline = [start, *ends[:-1]] if closed else [start, *ends]
+                self.stroke_path(outline, pen, closed=closed, subpixels=True, directions=widening_directions)
             else:
-                self.stroke_path(points, None if pen == 1 else pen, closed=False, subpixels=True)
+                self.stroke_path(points, None if pen == 1 else pen, closed=closed, subpixels=True)
 
     def draw_ellipse(self, corners, pen):
         points = ellipse_points(*corners, null_pen=self.colors['pen'] is None, inclusive_box=self.emf)
@@ -1207,8 +1215,8 @@ def _play_emf(raw, *, paint):
             canvas.emf_rectangle(p)
         elif op == 'ellipse':
             canvas.emf_ellipse(p)
-        elif op == 'arc':
-            canvas.emf_arc(p)
+        elif op in ('arc', 'chord', 'pie'):
+            canvas.emf_arc(op, p)
         elif op == 'clip':
             _check_box(p)
             canvas.emf_region(p, clip=True)

@@ -252,13 +252,21 @@ def _bezier_endpoints(start, first, second, end):
     yield from _bezier_endpoints(midpoint, after, c, end)
 
 
+def _null_pen_box_expansion(top_right, bottom_left):
+    if any(value % 16 for value in (*top_right, *bottom_left)):
+        return None
+    dx = 4 if top_right[0] > bottom_left[0] else -4
+    dy = 4 if bottom_left[1] > top_right[1] else -4
+    return dx, dy
+
+
 def ellipse_points(top_right, top_left, bottom_left, *, null_pen, inclusive_box):
     """Flatten an ellipse given three device-space box corners in sixteenths."""
     far_edge = 16
-    if null_pen and all(value % 16 == 0 for value in (*top_right, *bottom_left)):
+    expansion = _null_pen_box_expansion(top_right, bottom_left) if null_pen else None
+    if expansion is not None:
         # A null pen on an integer-aligned box uses a quarter-pixel expansion.
-        dx = 4 if top_right[0] > bottom_left[0] else -4
-        dy = 4 if bottom_left[1] > top_right[1] else -4
+        dx, dy = expansion
         top_right = _offset(top_right, (dx, -dy))
         top_left = _offset(top_left, (-dx, -dy))
         bottom_left = _offset(bottom_left, (-dx, dy))
@@ -379,8 +387,8 @@ def _arc_partial(start_angle, end_angle, start, end):
     return (*handles, end)
 
 
-def emf_arc_path(matrix, args):
-    """Flatten the arc and retain the direction used to widen each edge."""
+def emf_arc_path(matrix, args, *, kind='arc', null_pen=False):
+    """Flatten the conic and retain the direction used to widen each edge."""
     x0, y0, x1, y1, start_x, start_y, end_x, end_y = args
     if max(map(abs, args)) > 32768:
         raise Unsupported('EMF arc exceeds the coordinate range')
@@ -400,7 +408,15 @@ def emf_arc_path(matrix, args):
                     for point in ((right, top), (left, top), (left, bottom), (right, bottom)))
     if any(abs(value) >= 1 << 31 for point in corners for value in point):
         raise Unsupported('EMF arc exceeds the device coordinate range')
-    top_right, top_left, bottom_left, _ = corners
+    top_right, top_left, bottom_left, bottom_right = corners
+    expansion = _null_pen_box_expansion(top_right, bottom_left) if null_pen else None
+    if expansion is not None:
+        dx, dy = expansion
+        top_right = _offset(top_right, (dx, -dy))
+        top_left = _offset(top_left, (-dx, -dy))
+        bottom_left = _offset(bottom_left, (-dx, dy))
+        bottom_right = _offset(bottom_right, (dx, dy))
+        corners = top_right, top_left, bottom_left, bottom_right
     horizontal, vertical = (tuple((v - u + 1) // 2 for u, v in zip(top_left, corner))
                             for corner in (top_right, bottom_left))
     center = _offset(_offset(top_left, horizontal), vertical)
@@ -454,6 +470,11 @@ def emf_arc_path(matrix, args):
         outline.extend(flattened[1:])
         directions.extend(edges)
         current = endpoint
+    if kind == 'pie':
+        directions.append(_offset(center, _opposite(outline[-1])))
+        outline.append(center)
+    if kind != 'arc':
+        directions.append(_offset(outline[0], _opposite(outline[-1])))
     return outline, directions
 
 
