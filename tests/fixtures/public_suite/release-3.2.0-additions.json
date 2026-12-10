@@ -115,6 +115,7 @@
   "test_image_metafile.MetafileTests.test_affine_rectangle_with_thin_projected_axis_against_native_readback",
   "test_image_metafile.MetafileTests.test_anisotropic_two_pixel_polygon_pen_against_native_readback",
   "test_image_metafile.MetafileTests.test_canvas_and_repeated_paint_budgets",
+  "test_image_metafile.MetafileTests.test_cosmetic_pen_styles_from_native_readback",
   "test_image_metafile.MetafileTests.test_diagonal_one_pixel_polygon_pen_against_native_readback",
   "test_image_metafile.MetafileTests.test_elliptic_polygon_pen_against_native_readback",
   "test_image_metafile.MetafileTests.test_emf_geometric_pen_from_native_readback",

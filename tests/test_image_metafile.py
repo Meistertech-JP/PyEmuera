@@ -182,6 +182,9 @@ class MetafileTests(unittest.TestCase):
     def test_polylines_from_native_readback(self):
         self._assert_metafile_readback('metafile_polylines.json')
 
+    def test_cosmetic_pen_styles_from_native_readback(self):
+        self._assert_metafile_readback('metafile_cosmetic_pen_styles.json')
+
     def test_emf_unit_wide_pens_from_native_readback(self):
         self._assert_metafile_readback('emf_unit_wide_pens.json')
 
@@ -779,7 +782,7 @@ class MetafileTests(unittest.TestCase):
             wmf([wmf_record(0x0103, 'h', 8), wmf_box(0x041B, 0, 0, 4, 4)]),
             wmf([wmf_record(0x0626, 'HH', 1, 0)]),  # unhandled escape
             wmf([wmf_record(0x02FC, 'HIH', 2, 0, 1)]),  # hatch brush
-            wmf([wmf_record(0x02fa, 'HhhI', 1, 1, 0, 0)]),  # dashed pen
+            emf([emf_record(38, 'IIiiI', 1, 1, 3, 0, 0)]),  # noncosmetic dashed pen
             wmf([])[22:],  # standard WMF without placeable header
         ]
         for raw in samples:

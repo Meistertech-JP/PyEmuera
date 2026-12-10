@@ -2,7 +2,7 @@
 
 The allowlists cover axis-aligned rectangles, lines and polylines with cosmetic or null pens,
 single and compound polygons with either fill mode, rectangular intersection clips,
-text and fonts, and object table operations for solid and null pens and brushes.
+text and fonts, cosmetic dash patterns, and object table operations.
 Placeable WMF rectangles, rectangular clips, and cosmetic lines and polygons
 support MM_TEXT and positive anisotropic mapping. Rectangle borders also cover
 fractional device pen widths within the measured range.
@@ -31,7 +31,8 @@ from .graphics_memory import Bitmap
 from .metafile_emf import (
     AffinePen, IDENTITY, affine_pen_axes, affine_pen_edge_pixels, affine_pen_outline_parts,
     affine_wide_pen_tied_edges, axis_elliptic_pen, axis_pen_nib, compose,
-    collapsed_rectangle_contours, cosmetic_line_pixels, device_subpixels, elliptic_pen_contours,
+    collapsed_rectangle_contours, cosmetic_line_extent, cosmetic_line_pixels,
+    device_subpixels, elliptic_pen_contours,
     pen_has_outline, physical_frame, round_pen_width, snap_text_cursor, transformed_solid_pen,
     widened_outline, wmf_point_rectangle_outline, world_transform,
 )
@@ -58,6 +59,13 @@ _WMF_RECTANGLE_MEASURED_WIDTH = 32
 
 _WHITE = b'\xff\xff\xff\xff'
 _BLACK = b'\x00\x00\x00\xff'
+# Standard GDI cosmetic styles, expressed in major-axis device pixels.
+_COSMETIC_PEN_PATTERNS = {
+    1: b'\1' * 18 + b'\0' * 6,
+    2: b'\1' * 3 + b'\0' * 3,
+    3: b'\1' * 9 + b'\0' * 6 + b'\1' * 3 + b'\0' * 6,
+    4: b'\1' * 9 + b'\0' * 3 + (b'\1' * 3 + b'\0' * 3) * 2,
+}
 _EMF_STOCK = {
     0x80000000: ('brush', _WHITE),
     0x80000004: ('brush', _BLACK),
@@ -285,22 +293,26 @@ def _brush(style, color, hatch):
 
 def _pen(style, width, height, color, matrix):
     if style == 5:
-        return 'pen', (None, False, 1)
+        return 'pen', (None, False, 1, None)
+    pattern = _COSMETIC_PEN_PATTERNS.get(style)
+    if pattern and width in (0, 1) and not height:
+        return 'pen', (_color(color), False, 1, pattern)
     if style or height:
         raise Unsupported('EMF pen must be solid or null')
     if width in (0, 1):
-        return 'pen', (_color(color), width == 1 and pen_has_outline(matrix), 1)
+        return 'pen', (_color(color), width == 1 and pen_has_outline(matrix), 1, None)
     if width < 0:
         raise Unsupported('EMF pen width must be nonnegative')
-    return 'pen', (_color(color), False, width)
+    return 'pen', (_color(color), False, width, None)
 
 
 def _wmf_pen(style, width, height, color):
     if style == 5:
-        return 'pen', (None, 0)
-    if style != 0 or width < 0 or height:
+        return 'pen', (None, 0, None)
+    pattern = _COSMETIC_PEN_PATTERNS.get(style)
+    if (style != 0 and pattern is None) or width < 0 or height:
         raise Unsupported('WMF pen must be solid or null')
-    return 'pen', (_color(color), width)
+    return 'pen', (_color(color), width, pattern)
 
 
 def _wmf_pen_pixels(logical_width, dimensions, extent):
@@ -376,6 +388,9 @@ class _Canvas:
         self.objects = [None] * handles
         self.selection = {'pen': None, 'brush': None, 'font': None}
         self.colors = {'pen': _BLACK, 'brush': _WHITE, 'font': None}
+        self.pen_pattern = None
+        self.pen_style_position = 0
+        self.pen_gap_color = None if emf else _WHITE
         self.wmf_pen_width = 0
         self.emf_outline_pen = False
         self.emf_pen_width = 1
@@ -402,13 +417,16 @@ class _Canvas:
         else:
             kind, color = self.object_at(handle)
         if kind == 'pen':
+            if handle != self.selection['pen']:
+                self.pen_style_position = 0
             if self.emf:
                 self.emf_outline_pen = False
                 self.emf_pen_width = 1
+                self.pen_pattern = None
                 if not stock:
-                    color, self.emf_outline_pen, self.emf_pen_width = color
+                    color, self.emf_outline_pen, self.emf_pen_width, self.pen_pattern = color
             else:
-                color, self.wmf_pen_width = color
+                color, self.wmf_pen_width, self.pen_pattern = color
         self.colors[kind] = color
         self.selection[kind] = handle
 
@@ -544,6 +562,17 @@ class _Canvas:
         if op in ('polygon', 'polyline'):
             if any(max(map(abs, point)) > 32768 for contour in points for point in contour):
                 raise Unsupported('Metafile vector exceeds the coordinate range')
+            if self.pen_pattern:
+                contours = [[self.styled_point(point, origin, extent) for point in contour]
+                            for contour in points]
+                self.charge_vector_work(sum(map(len, contours)))
+                closed = op == 'polygon'
+                if closed:
+                    self.fill_contours(self.colors['brush'], contours, scale=16,
+                                       winding=self.winding_fill)
+                for contour in contours:
+                    self.styled_path(contour, closed=closed)
+                return
             if op == 'polyline':
                 self.polyline(points, origin, extent, pen)
                 return
@@ -564,6 +593,12 @@ class _Canvas:
         text_position = self.text_position
         self.position = (x, y)
         self.text_position = None
+        if op == 'move_to':
+            self.pen_style_position = 0
+        elif self.pen_pattern:
+            start = self.styled_point(old, origin, extent) if text_position is None else text_position
+            self.styled_stroke(start, self.styled_point(points, origin, extent))
+            return
         if op == 'line_to':
             if wide_emf_pen:
                 if text_position is not None and any(value % 16 for value in text_position):
@@ -592,6 +627,42 @@ class _Canvas:
                 start = (self.device(old, origin, extent) if text_position is None
                          else tuple(value // 16 for value in text_position))
                 self.stroke(start, self.device(points, origin, extent), pen)
+
+    def styled_point(self, point, origin, extent):
+        if self.emf:
+            return device_subpixels(self.emf_transform, point)
+        return tuple(16 * value for value in self.device(point, origin, extent))
+
+    def styled_stroke(self, start, end):
+        extent = cosmetic_line_extent(start, end)
+        if extent is None:
+            return
+        axis, first, last = extent
+        pattern = self.pen_pattern
+        phase = self.pen_style_position
+        length = abs(last - first) + 1
+        self.pen_style_position = (phase + length) % len(pattern)
+        left, top, right, bottom = self.clip
+        self.charge_vector_work(max(0, min(right - left if axis == 0 else bottom - top, length)))
+        if left < right and top < bottom:
+            for x, y in cosmetic_line_pixels(start, end, self.clip):
+                offset = abs((y if axis else x) - first)
+                color = self.colors['pen'] if pattern[(phase + offset) % len(pattern)] else self.pen_gap_color
+                self.fill(color, x, y, x + 1, y + 1)
+
+    def styled_path(self, points, *, closed):
+        self.pen_style_position = 0
+        following = points[1:] + points[:1] if closed else points[1:]
+        for start, end in zip(points, following):
+            self.styled_stroke(start, end)
+
+    def wmf_styled_rectangle(self, box):
+        left, top, right, bottom = box
+        if left >= right or top >= bottom or (right - left, bottom - top) == (1, 1):
+            return
+        self.fill(self.colors['brush'], left + 1, top + 1, right - 1, bottom - 1)
+        corners = ((right - 1, top), (left, top), (left, bottom - 1), (right - 1, bottom - 1))
+        self.styled_path([(16 * x, 16 * y) for x, y in corners], closed=True)
 
     def polyline(self, figures, origin, extent, pen):
         self.charge_vector_work(sum(map(len, figures)))
@@ -860,6 +931,11 @@ class _Canvas:
 
     def emf_rectangle(self, box):
         x0, y0, x1, y1 = box
+        if self.pen_pattern:
+            corners = [device_subpixels(self.emf_transform, point) for point in _box_corners(box)]
+            self.fill_polygon(self.colors['brush'], corners, scale=16)
+            self.styled_path(corners, closed=True)
+            return
         if self.emf_pen_width > 1:
             pen = self.emf_device_pen()
             corners = [device_subpixels(self.emf_transform, point) for point in _box_corners(box)]
@@ -1115,6 +1191,8 @@ def _play_wmf(raw):
             box = (x0, y0, x1, y1)
             if op == 'clip':
                 canvas.intersect(box)
+            elif canvas.pen_pattern:
+                canvas.wmf_styled_rectangle(box)
             else:
                 pen_pixels = _wmf_rectangle_pen_pixels(canvas.wmf_pen_width, dimensions, device_extent)
                 if (x1 - x0, y1 - y0) == (1, 1) and pen_pixels != (1, 1):
@@ -1143,11 +1221,18 @@ def _play_wmf(raw):
             canvas.create(_brush(*p))
         elif op == 'select':
             canvas.select(p[0])
+            if canvas.pen_pattern:
+                ex, _ = _wmf_extent(mode, extent, frame_extent)
+                if _wmf_device_coordinate(canvas.wmf_pen_width, dimensions[0], ex) > 1:
+                    # Classic WMF realizes a noncosmetic styled pen as solid.
+                    canvas.pen_pattern = None
         elif op == 'delete':
             canvas.delete(p[0])
         elif op in _TEXT_OPS:
             device_extent = _wmf_extent(mode, extent, frame_extent)
             text.play(canvas, op, p, origin=origin, extent=device_extent)
+            if op in ('background_mode', 'background_color'):
+                canvas.pen_gap_color = text.background if text.background_mode == 2 else None
 
 
 def _wmf_extent(mode, extent, frame_extent):

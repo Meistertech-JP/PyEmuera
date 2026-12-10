@@ -695,6 +695,7 @@ tests/fixtures/match-cmatch-order/MATCHORDER01.ERB
 tests/fixtures/match-cmatch-order/MATCHORDER02.ERB
 tests/fixtures/match-cmatch-order/emuera.config
 tests/fixtures/match-cmatch-order/manifest.json
+tests/fixtures/metafile_cosmetic_pen_styles.json
 tests/fixtures/metafile_polygon_fill.json
 tests/fixtures/metafile_polylines.json
 tests/fixtures/native54_routing_reviewed_overrides_v1.json

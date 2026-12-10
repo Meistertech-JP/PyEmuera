@@ -82,6 +82,8 @@ On Windows the runtime decodes images with GDI+. The standard-library path decod
 
 Placeable WMF uses the header's logical units to determine image dimensions. Rectangles, rectangular clips, lines, polylines, and polygons support positive window scaling. Solid vector strokes use round or elliptical pen outlines at fractional and unequal horizontal and vertical scales. With a wide border, a one-pixel-wide or one-pixel-high rectangle draws a flat-ended stroke along its remaining axis. A 1 × 1 rectangle stamps the pen once, scaled independently along each axis. Some wide pen sizes have limited support. WMF text supports unit and half scale in frames with 96 logical units per inch.
 
+The portable renderer supports dashed, dotted, dash-dot, and dash-dot-dot cosmetic pens in WMF and EMF. The pattern advances in device pixels, including clipped segments. Placeable WMF renders a styled pen as a solid stroke when its mapped horizontal width rounds to more than one pixel. Portable EMF patterned strokes cover cosmetic pen widths.
+
 EMF wide text records can address glyphs by number in the selected font. Glyph numbers are specific to each font, so a substitute font can display different glyphs. Numbers outside the selected font's range use its missing-glyph outline.
 
 The portable decoder uses the bundled independent calibration to convert CMYK and YCCK JPEG display colors. Verification compared ERB pixel readbacks with Emuera for the retained CMYK fixture and three independent images. Some TIFF and ICO variants and advanced metafile operations, including arbitrary world transforms, remain unsupported.

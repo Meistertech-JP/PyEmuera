@@ -671,3 +671,24 @@ def cosmetic_line_pixels(start, end, clip):
         if ((enters < 8 or enters == 8 and start_offset in corners)
                 and (leaves > 8 or leaves == 8 and end_offset not in corners)):
             yield (y, x) if steep else (x, y)
+
+
+def cosmetic_line_extent(start, end):
+    """Return the major axis and unclipped first and last painted columns."""
+    if start == end:
+        return None
+    axis = int(abs(end[1] - start[1]) > abs(end[0] - start[0]))
+    a, b = start[axis], end[axis]
+    low, high = (min(a, b) + 7) // 16, (max(a, b) + 8) // 16
+    perpendicular = start[1 - axis], end[1 - axis]
+    top, bottom = min(perpendicular) // 16 - 1, max(perpendicular) // 16 + 2
+    columns = []
+    # A diamond at either endpoint can be excluded. Inspect its neighbors
+    # without walking the off-screen part of a potentially very long line.
+    for lo, hi in ((low, min(high + 1, low + 3)), (max(low, high - 2), high + 1)):
+        clip = (top, lo, bottom, hi) if axis else (lo, top, hi, bottom)
+        columns.extend(point[axis] for point in cosmetic_line_pixels(start, end, clip))
+    if not columns:
+        return None
+    first, last = min(columns), max(columns)
+    return (axis, first, last) if a < b else (axis, last, first)
