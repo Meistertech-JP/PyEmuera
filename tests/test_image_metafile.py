@@ -188,6 +188,9 @@ class MetafileTests(unittest.TestCase):
     def test_geometric_pen_styles_from_native_readback(self):
         self._assert_metafile_readback('metafile_geometric_pen_styles.json')
 
+    def test_ellipses_from_native_readback(self):
+        self._assert_metafile_readback('metafile_ellipses.json')
+
     def test_emf_unit_wide_pens_from_native_readback(self):
         self._assert_metafile_readback('emf_unit_wide_pens.json')
 

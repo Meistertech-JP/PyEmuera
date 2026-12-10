@@ -237,7 +237,7 @@ def _bisect_point(left, right):
     return tuple((a + b) // 2 for a, b in zip(left, right))
 
 
-def _pen_curve_endpoints(start, first, second, end):
+def _bezier_endpoints(start, first, second, end):
     error = max(abs(a - 2 * b + c)
                 for points in ((start, first, second), (first, second, end))
                 for a, b, c in zip(*points))
@@ -248,8 +248,49 @@ def _pen_curve_endpoints(start, first, second, end):
                for left, right in ((start, first), (first, second), (second, end)))
     before, after = _bisect_point(a, b), _bisect_point(b, c)
     midpoint = _bisect_point(before, after)
-    yield from _pen_curve_endpoints(start, a, before, midpoint)
-    yield from _pen_curve_endpoints(midpoint, after, c, end)
+    yield from _bezier_endpoints(start, a, before, midpoint)
+    yield from _bezier_endpoints(midpoint, after, c, end)
+
+
+def ellipse_points(top_right, top_left, bottom_left, *, null_pen, inclusive_box):
+    """Flatten an ellipse given three device-space box corners in sixteenths."""
+    far_edge = 16
+    if null_pen and all(value % 16 == 0 for value in (*top_right, *bottom_left)):
+        # A null pen on an integer-aligned box uses a quarter-pixel expansion.
+        dx = 4 if top_right[0] > bottom_left[0] else -4
+        dy = 4 if bottom_left[1] > top_right[1] else -4
+        top_right = _offset(top_right, (dx, -dy))
+        top_left = _offset(top_left, (-dx, -dy))
+        bottom_left = _offset(bottom_left, (-dx, dy))
+        far_edge = 32
+    if not inclusive_box:
+        if top_right[0] - top_left[0] < far_edge or bottom_left[1] - top_left[1] < far_edge:
+            return ()
+        top_right = _offset(top_right, (-far_edge, 0))
+        bottom_left = _offset(bottom_left, (0, -far_edge))
+    horizontal = tuple(b - a for a, b in zip(top_left, top_right))
+    vertical = tuple(a - b for a, b in zip(top_left, bottom_left))
+    bottom_right = _offset(bottom_left, horizontal)
+    x_axis, y_axis = (tuple((value + 1) // 2 for value in vector)
+                      for vector in (horizontal, vertical))
+    x_control, y_control = (tuple(value * _PEN_CONTROL_COMPLEMENT >> 32 for value in axis)
+                            for axis in (x_axis, y_axis))
+    start = _offset(bottom_right, y_axis)
+    curves = (
+        (_offset(top_right, _opposite(y_control)), _offset(top_right, _opposite(x_control)),
+         _offset(top_right, _opposite(x_axis))),
+        (_offset(top_left, x_control), _offset(top_left, _opposite(y_control)),
+         _offset(top_left, _opposite(y_axis))),
+        (_offset(bottom_left, y_control), _offset(bottom_left, x_control),
+         _offset(bottom_left, x_axis)),
+        (_offset(bottom_right, _opposite(x_control)), _offset(bottom_right, y_control), start),
+    )
+    outline = [start]
+    for first, second, end in curves:
+        outline.extend(_bezier_endpoints(*(tuple(value * _PEN_CURVE_UNIT for value in point)
+                                           for point in (start, first, second, end))))
+        start = end
+    return outline[:-1]
 
 
 def _elliptic_pen_vertices(x_tip, y_tip, matrix):
@@ -268,7 +309,7 @@ def _elliptic_pen_vertices(x_tip, y_tip, matrix):
     half = [x_tip]
     for curve in (first, second):
         points = (tuple(v * _PEN_CURVE_UNIT for v in point) for point in curve)
-        half.extend(_pen_curve_endpoints(*points))
+        half.extend(_bezier_endpoints(*points))
     return (*half[:-1], *map(_opposite, half[:-1]))
 
 

@@ -32,7 +32,7 @@ from .metafile_emf import (
     AffinePen, IDENTITY, affine_pen_axes, affine_pen_edge_pixels, affine_pen_outline_parts,
     affine_wide_pen_tied_edges, axis_elliptic_pen, axis_pen_nib, compose,
     collapsed_rectangle_contours, cosmetic_line_extent, cosmetic_line_pixels,
-    device_subpixels, elliptic_pen_contours, geometric_style_paths,
+    device_subpixels, ellipse_points, elliptic_pen_contours, geometric_style_paths,
     pen_has_outline, physical_frame, round_pen_width, snap_text_cursor, transformed_solid_pen,
     widened_outline, wmf_point_rectangle_outline, world_transform,
 )
@@ -101,6 +101,7 @@ _EMF_RECORDS = {
     38: ('create_pen', 'IIiiI'),
     39: ('create_brush', 'IIII'),
     40: ('delete', 'I'),
+    42: ('ellipse', '4i'),
     43: ('rectangle', '4i'),
     54: ('line_to', '2i'),
     82: ('create_font', None),
@@ -133,6 +134,7 @@ _WMF_RECORDS = {
     0x0324: ('polygon', None),
     0x0325: ('polyline', None),
     0x0416: ('clip', '4h'),
+    0x0418: ('ellipse', '4h'),
     0x041B: ('rectangle', '4h'),
     0x0521: ('text_basic', None),
     0x0538: ('polygon', None),
@@ -972,6 +974,38 @@ class _Canvas:
         for u, v in cosmetic_line_pixels(start, end, bounds):
             self.fill(self.colors['pen'], u, v, u + 1, v + 1)
 
+    def emf_ellipse(self, box):
+        left, top, right, bottom = box
+        if max(map(abs, box)) > 32768:
+            raise Unsupported('Metafile ellipse exceeds the coordinate range')
+        left, right = sorted((left, right))
+        top, bottom = sorted((top, bottom))
+        corners = tuple(device_subpixels(self.emf_transform, corner)
+                        for corner in ((right, top), (left, top), (left, bottom)))
+        if any(abs(value) >= 1 << 31 for corner in corners for value in corner):
+            raise Unsupported('Metafile ellipse exceeds the device coordinate range')
+        if self.pen_pattern and self.emf_pen_width > 1:
+            raise Unsupported('EMF ellipse with a geometric pen pattern')
+        self.draw_ellipse(corners, self.emf_device_pen() if self.emf_pen_width > 1 else None)
+
+    def draw_ellipse(self, corners, pen):
+        points = ellipse_points(*corners, null_pen=self.colors['pen'] is None, inclusive_box=self.emf)
+        if not points:
+            return
+        self.charge_vector_work(len(points))
+        point = points[0]
+        if all(vertex == point for vertex in points):
+            if isinstance(pen, AffinePen):
+                self.stroke_path([point, point], pen, closed=False, subpixels=True)
+            elif pen is not None and pen > 1:
+                self.stroke(point, point, pen, subpixels=True)
+            return
+        self.fill_polygon(self.colors['brush'], points, scale=16)
+        if self.pen_pattern:
+            self.styled_path(points, closed=True)
+        else:
+            self.stroke_path(points, None if pen == 1 else pen, closed=True, subpixels=True)
+
     def emf_rectangle(self, box):
         x0, y0, x1, y1 = box
         if self.pen_pattern:
@@ -1124,6 +1158,8 @@ def _play_emf(raw, *, paint):
         if op == 'rectangle':
             _check_box(p)
             canvas.emf_rectangle(p)
+        elif op == 'ellipse':
+            canvas.emf_ellipse(p)
         elif op == 'clip':
             _check_box(p)
             canvas.emf_region(p, clip=True)
@@ -1228,6 +1264,15 @@ def _play_wmf(raw):
             extent = p[::-1]
         elif op == 'polygon_fill_mode':
             canvas.winding_fill = p[0] == 2
+        elif op == 'ellipse':
+            bottom, right, top, left = p
+            left, right = sorted((left, right))
+            top, bottom = sorted((top, bottom))
+            device_extent = _wmf_extent(mode, extent, frame_extent)
+            corners = tuple(canvas.styled_point(point, origin, device_extent)
+                            for point in ((right, top), (left, top), (left, bottom)))
+            pen = _wmf_vector_pen(canvas.wmf_pen_width, dimensions, device_extent)
+            canvas.draw_ellipse(corners, pen)
         elif op in ('rectangle', 'clip'):
             y1, x1, y0, x0 = p
             _check_box((x0, y0, x1, y1))

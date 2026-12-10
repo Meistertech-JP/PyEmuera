@@ -131,6 +131,7 @@
   "test_image_metafile.MetafileTests.test_emf_world_transform_rejects_invalid_parameters",
   "test_image_metafile.MetafileTests.test_extended_resource_import_uses_portable_dispatch",
   "test_image_metafile.MetafileTests.test_geometric_pen_styles_from_native_readback",
+  "test_image_metafile.MetafileTests.test_ellipses_from_native_readback",
   "test_image_metafile.MetafileTests.test_held_out_against_gdiplus",
   "test_image_metafile.MetafileTests.test_held_out_canvases",
   "test_image_metafile.MetafileTests.test_malformed_streams",
