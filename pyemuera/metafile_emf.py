@@ -520,6 +520,14 @@ def _round_pen_vertex(center, tip):
     return _offset(center, tip)
 
 
+def affine_pen_point_outline(center, axes):
+    """Stamp a collapsed ellipse with the outline pen's two half-caps."""
+    along, across = axes
+    across = _snap_pen_tip(across)
+    return [_round_pen_vertex(center, along), _offset(center, across),
+            _round_pen_vertex(center, _opposite(along)), _offset(center, _opposite(across))]
+
+
 def _elliptic_cap(center, vertices, start):
     count = len(vertices)
     half = count // 2
@@ -701,6 +709,9 @@ def cosmetic_line_pixels(start, end, clip):
     start_column = max(left, (min(x0, x1) + 7) // 16)
     stop_column = min(right, (max(x0, x1) + 8) // 16 + 1)
     corners = ((8, 0), (0, 8))
+    # A 45-degree edge decreasing in both coordinates also excludes the
+    # left tip at its outgoing endpoint.
+    end_corners = (*corners, (-8, 0)) if dx == dy < 0 else corners
     for x in range(start_column, stop_column):
         column = x * 16
         numerator = y0 * abs(dx) + (column - x0) * dy * step
@@ -714,7 +725,7 @@ def cosmetic_line_pixels(start, end, clip):
         # A pixel at an outgoing corner belongs to the line starting there;
         # the same corner at the end belongs to the following line.
         if ((enters < 8 or enters == 8 and start_offset in corners)
-                and (leaves > 8 or leaves == 8 and end_offset not in corners)):
+                and (leaves > 8 or leaves == 8 and end_offset not in end_corners)):
             yield (y, x) if steep else (x, y)
 
 
@@ -745,12 +756,17 @@ def _nearest_integer(value):
 
 def _geometric_world_length(direction, transform):
     a, b, c, d, _, _ = transform
-    determinant = 16 * (a * d - b * c)
-    if not determinant:
-        raise Unsupported('EMF geometric pen requires an invertible device transform')
     x, y = direction
-    u = _nearest_integer((d * x - c * y) / determinant)
-    v = _nearest_integer((a * y - b * x) / determinant)
+    if a == d == 1 and b == c == 0:
+        # A translation-only DC converts signed device subpixels to integer
+        # world vectors by shifting. Other transforms round after inversion.
+        u, v = x // 16, y // 16
+    else:
+        determinant = 16 * (a * d - b * c)
+        if not determinant:
+            raise Unsupported('EMF geometric pen requires an invertible device transform')
+        u = _nearest_integer((d * x - c * y) / determinant)
+        v = _nearest_integer((a * y - b * x) / determinant)
     return _float32_down(sqrt(_float32(_float32(u * u) + _float32(v * v))))
 
 

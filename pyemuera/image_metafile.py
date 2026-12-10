@@ -30,7 +30,7 @@ from .errors import Unsupported
 from .graphics_memory import Bitmap
 from .metafile_emf import (
     AffinePen, IDENTITY, affine_pen_axes, affine_pen_edge_pixels, affine_pen_outline_parts,
-    affine_wide_pen_tied_edges, axis_elliptic_pen, axis_pen_nib, compose,
+    affine_pen_point_outline, affine_wide_pen_tied_edges, axis_elliptic_pen, axis_pen_nib, compose,
     collapsed_rectangle_contours, cosmetic_line_extent, cosmetic_line_pixels,
     device_subpixels, ellipse_points, elliptic_pen_contours, geometric_style_paths,
     pen_has_outline, physical_frame, round_pen_width, snap_text_cursor, transformed_solid_pen,
@@ -984,9 +984,18 @@ class _Canvas:
                         for corner in ((right, top), (left, top), (left, bottom)))
         if any(abs(value) >= 1 << 31 for corner in corners for value in corner):
             raise Unsupported('Metafile ellipse exceeds the device coordinate range')
-        if self.pen_pattern and self.emf_pen_width > 1:
-            raise Unsupported('EMF ellipse with a geometric pen pattern')
-        self.draw_ellipse(corners, self.emf_device_pen() if self.emf_pen_width > 1 else None)
+        pen = None
+        if self.emf_pen_width > 1:
+            pen = self.emf_device_pen()
+        elif self.emf_outline_pen and not self.pen_pattern:
+            # A nominal one-unit CreatePen can realize to a device outline.
+            pen = round_pen_width(self.emf_transform, 1) or affine_pen_axes(self.emf_transform)
+            if pen is None:
+                try:
+                    pen = transformed_solid_pen(self.emf_transform, 1)
+                except Unsupported:
+                    pass
+        self.draw_ellipse(corners, pen)
 
     def draw_ellipse(self, corners, pen):
         points = ellipse_points(*corners, null_pen=self.colors['pen'] is None, inclusive_box=self.emf)
@@ -996,13 +1005,22 @@ class _Canvas:
         point = points[0]
         if all(vertex == point for vertex in points):
             if isinstance(pen, AffinePen):
-                self.stroke_path([point, point], pen, closed=False, subpixels=True)
+                if pen.vertices:
+                    self.stroke_path([point, point], pen, closed=False, subpixels=True)
+                else:
+                    outline = affine_pen_point_outline(point, pen.axes)
+                    self.fill_polygon(self.colors['pen'], outline, scale=16)
             elif pen is not None and pen > 1:
                 self.stroke(point, point, pen, subpixels=True)
             return
         self.fill_polygon(self.colors['brush'], points, scale=16)
         if self.pen_pattern:
-            self.styled_path(points, closed=True)
+            if self.emf_pen_width > 1:
+                self.emf_geometric_style(points, pen, closed=True)
+            else:
+                self.styled_path(points, closed=True)
+        elif isinstance(pen, AffinePen) and not pen.vertices:
+            self.emf_affine_pen_outline(points, pen)
         else:
             self.stroke_path(points, None if pen == 1 else pen, closed=True, subpixels=True)
 
