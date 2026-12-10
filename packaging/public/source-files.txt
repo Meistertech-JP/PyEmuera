@@ -282,6 +282,7 @@ pyemuera/character_commands.py
 pyemuera/character_data.py
 pyemuera/character_functions.py
 pyemuera/cli.py
+pyemuera/cli_history.py
 pyemuera/cli_interrupts.py
 pyemuera/closure_entry.py
 pyemuera/closure_evaluator.py
@@ -3723,6 +3724,7 @@ tests/test_case_syntax_cache.py
 tests/test_character_contracts.py
 tests/test_chardat_a8.py
 tests/test_cli_exit_notice.py
+tests/test_cli_history_wrap.py
 tests/test_cli_inputmousekey.py
 tests/test_cli_interrupts.py
 tests/test_compat_a2.py
