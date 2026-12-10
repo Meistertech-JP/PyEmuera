@@ -437,7 +437,11 @@ def decode_tiff(raw, *, canvas=False):
     tile_width = _scalar(_tag(raw, order, tags, 322, (width,)), "tile width")
     tile_height = _scalar(_tag(raw, order, tags, 323, (height,)), "tile length")
     tiled = 322 in tags or 323 in tags
-    rgb16_strips = not tiled and depth == 16 and photometric == 2 and compression == 1 and planar == 1
+    rgb_strips = not tiled and photometric == 2 and compression == 1 and planar == 1
+    rgb16_strips = rgb_strips and depth == 16
+    rgb8_strips = (rgb_strips and depth == 8 and samples == 3 and not extras
+                   and _tag(raw, order, tags, 339, (1,) * samples) == (1,) * samples
+                   and _tag(raw, order, tags, 266, (1,)) == (1,))
     if tiled:
         offsets = _tag(raw, order, tags, 324)
         counts = _tag(raw, order, tags, 325)
@@ -466,11 +470,21 @@ def decode_tiff(raw, *, canvas=False):
             # With one uncompressed RGB16 strip, Native reads the raster
             # from StripOffsets even if StripByteCounts understates its size.
             counts = (min(width * height * 6, len(raw) - offsets[0]),)
-        elif counts is None and compression == 1 and len(offsets) == 1:
+        elif (counts is None or rgb8_strips) and compression == 1 and len(offsets) == 1:
             row_bytes = _row_bytes(width, samples, depth) if planar == 1 else samples * _row_bytes(width, 1, depth)
             counts = (row_bytes * height,)
         elif counts is None:
             raise ValueError("TIFF strip byte counts are missing")
+        if rgb8_strips:
+            # Native ignores the byte count for a single raw RGB8 strip.
+            # In multi-strip images a positive short count blanks that strip.
+            # Validate every offset before restricting reads to the raster.
+            if len(offsets) != len(counts) or any(offset >= len(raw) or count <= 0
+                                                  for offset, count in zip(offsets, counts)):
+                raise ValueError("Invalid uncompressed RGB TIFF strip layout")
+            counts = tuple(min(count, len(raw) - offset,
+                               min(rows_per_strip, height - index * rows_per_strip) * width * 3)
+                           for index, (offset, count) in enumerate(zip(offsets, counts)))
         tile_width, tile_height, across = width, min(rows_per_strip, height), 1
     if (not tiled and planar == 2 and samples > 1 and len(offsets) == strips * samples
             and counts is not None and len(counts) == len(offsets)):
@@ -503,7 +517,7 @@ def decode_tiff(raw, *, canvas=False):
         expected = row_bytes * stored_rows * planes
         if expected > MAX_EXPANDED:
             raise ValueError("TIFF image exceeds the memory budget")
-        if rgb16_strips and 0 < count < expected:
+        if (rgb16_strips or rgb8_strips) and 0 < count < expected:
             # GGETCOLOR returns opaque black for every row of a short
             # strip, including its complete prefix. Other strips still draw.
             start = tile_y * width * 4
@@ -516,7 +530,8 @@ def decode_tiff(raw, *, canvas=False):
             decoded = _jpeg_samples(source, jpeg_tables, stored_columns, stored_rows, samples)
         else:
             decoded = _decode_bytes((source,), compression, expected)
-        if predictor == 2:
+        # Native reads stored RGB8 samples directly in uncompressed strips.
+        if predictor == 2 and not rgb8_strips:
             mutable = bytearray(decoded)
             for plane in range(planes):
                 for row_index in range(stored_rows):

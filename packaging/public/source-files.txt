@@ -3635,6 +3635,7 @@ tests/fixtures/survey-width-analysis/cases.json
 tests/fixtures/survey-width-analysis/emuera.config
 tests/fixtures/tiff-cmyk-raw.tiff
 tests/fixtures/tiff-jpeg-rgba.tiff
+tests/fixtures/tiff-rgb8-strips.zip
 tests/fixtures/translation_runtime/CSV/GameBase.csv
 tests/fixtures/translation_runtime/ERB/Main.ERB
 tests/fixtures/translation_runtime/ERB/Routes.ERB

@@ -1,5 +1,6 @@
 """Straight-RGBA coverage for the portable TIFF and ICO decoders."""
 from hashlib import sha256
+import json
 import struct
 import unittest
 import zlib
@@ -113,6 +114,22 @@ def _fax_bytes(codes, fill_order=1):
 
 
 class PortableTiffIcoTests(unittest.TestCase):
+    def test_native_rgb8_tiff_strip_sizes(self):
+        fixture = FIXTURE.parent / 'tiff-rgb8-strips.zip'
+        with ZipFile(fixture) as archive:
+            expected = json.loads(archive.read('native.json'))
+            for name, observation in expected.items():
+                with self.subTest(name=name):
+                    raw = archive.read(name + '.tiff')
+                    self.assertEqual(sha256(raw).hexdigest(), observation['input_sha256'])
+                    if observation['dimensions'] is None:
+                        with self.assertRaises(ValueError):
+                            decode_tiff(raw, canvas=True)
+                        continue
+                    width, height, rgba = decode_tiff(raw, canvas=True)
+                    self.assertEqual([width, height], observation['dimensions'])
+                    self.assertEqual(sha256(rgba).hexdigest(), observation['rgba_sha256'])
+
     def test_native_jpeg_compressed_and_cmyk_tiffs(self):
         cases = (
             ('tiff-jpeg-rgba.tiff', '2056fc8483993187bcd6cea4def91aa1eb4ed918eade8fc7448f786659340cd4',
@@ -136,7 +153,7 @@ class PortableTiffIcoTests(unittest.TestCase):
             self.assertEqual(bytes(rgba), bytes((
                 10, 20, 30, 255, 40, 50, 60, 255, 7, 8, 9, 255, 1, 2, 3, 255)))
         encoded = bytes((10, 20, 30, 30, 30, 30))
-        width, height, rgba = decode_tiff(_tiff(2, 1, 3, encoded, predictor=2))
+        width, height, rgba = decode_tiff(_tiff(2, 1, 3, encoded, compression=8, predictor=2))
         self.assertEqual(bytes(rgba), bytes((10, 20, 30, 255, 40, 50, 60, 255)))
         alpha = bytes((1, 2, 3, 4, 5, 6, 7, 128))
         for extra in ((), (0,), (2,)):

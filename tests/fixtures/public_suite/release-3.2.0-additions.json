@@ -175,6 +175,7 @@
   "test_image_tiff_ico.PortableTiffIcoTests.test_ico_palette_mask_can_overlap_xor_bytes",
   "test_image_tiff_ico.PortableTiffIcoTests.test_ico_uses_last_image_and_actual_png_width",
   "test_image_tiff_ico.PortableTiffIcoTests.test_native_jpeg_compressed_and_cmyk_tiffs",
+  "test_image_tiff_ico.PortableTiffIcoTests.test_native_rgb8_tiff_strip_sizes",
   "test_image_tiff_ico.PortableTiffIcoTests.test_packed_tiff_rows_and_palette_indices",
   "test_image_tiff_ico.PortableTiffIcoTests.test_rgb16_emulates_native_quantization_boundaries",
   "test_image_tiff_ico.PortableTiffIcoTests.test_tiff_deflate_rejects_decoded_strip_length_mismatch",
