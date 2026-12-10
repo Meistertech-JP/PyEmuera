@@ -2,7 +2,6 @@
 import hashlib
 import json
 from pathlib import Path
-import re
 import subprocess
 import sys
 import tempfile
@@ -127,13 +126,7 @@ RETURNF ""
                 self.assertEqual(run.returncode, 0, run.stderr)
                 actual = (game / '.pyemuera/logs/emuera.log').read_bytes()
                 native = (folder / 'objects' / files['emuera.log']).read_bytes()
-                if condition['gui_fold']:
-                    text = native.decode('utf-16')
-                    expected, count = re.subn(r'(</nobr)\r\n(></p>\])', r'\1\2', text)
-                    self.assertEqual(count, 1)
-                    self.assertEqual(actual.decode('utf-16'), expected)
-                else:
-                    self.assertEqual(actual, native)
+                self.assertEqual(actual, native)
 
     def test_original_shape_and_image_tags(self):
         folder = Path(__file__).parent / 'fixtures/survey-shape229'
@@ -149,7 +142,7 @@ RETURNF ""
                     data = (folder / name / path).read_bytes()
                     self.assertEqual(hashlib.sha256(data).hexdigest(), expected)
                     if path == 'emuera.log':
-                        native = data.decode('utf-16')
+                        native = data
                     else:
                         copied = game / path
                         copied.parent.mkdir(parents=True, exist_ok=True)
@@ -159,15 +152,7 @@ RETURNF ""
                     cwd=game, input=b'0\n', capture_output=True, timeout=30,
                 )
                 self.assertEqual(run.returncode, 0, run.stderr)
-                actual = (game / '.pyemuera/logs/emuera.log').read_bytes().decode('utf-16')
-                # The archived GUI folds this printed value at the viewport
-                # edge. The fixture contains no newline in the H229 value.
-                match = re.search(r'^H229=\[(.*?)\]\r?$', native, re.M | re.S)
-                self.assertIsNotNone(match)
-                value = match[1]
-                self.assertEqual(value.count('\r\n'), case['native_wraps'])
-                expected = native[:match.start(1)] + value.replace('\r\n', '') + native[match.end(1):]
-                self.assertEqual(actual, expected)
+                self.assertEqual((game / '.pyemuera/logs/emuera.log').read_bytes(), native)
 
     def test_retained_runs(self):
         folder = Path(__file__).parent / 'fixtures/survey-html219'
@@ -203,12 +188,4 @@ RETURNF ""
                     self.assertNotIn('DONE219', run.stdout.decode('utf-8').splitlines())
                     continue
                 self.assertEqual(run.returncode, 0, run.stderr)
-                actual = (game / '.pyemuera/logs/emuera.log').read_bytes()
-                if group == 'rule_strings':
-                    # Only unwrap a Native screen break inside the three known ASCII rule values.
-                    expected, folds = re.subn(r'(TEXT=\[[-ab]+)\r\n([-ab]+\])',
-                                              r'\1\2', native.decode('utf-16'))
-                    self.assertEqual(folds, 3)
-                    self.assertEqual(actual.decode('utf-16'), expected)
-                else:
-                    self.assertEqual(actual, native)
+                self.assertEqual((game / '.pyemuera/logs/emuera.log').read_bytes(), native)

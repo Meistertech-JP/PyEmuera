@@ -37,15 +37,6 @@ class SurveyTextFileInvocation(unittest.TestCase):
                                         cwd=game, input=b'', capture_output=True, timeout=30)
                 self.assertEqual(result.returncode, 0, result.stderr.decode('utf-8'))
                 expected = read(route['native_log'])
-                if 'native_wrap_joins' in route:
-                    # Rejoin only the observed viewport wraps in the ORDER values.
-                    # Keep all other characters and line breaks from the raw Native log.
-                    text = expected.decode('utf-16')
-                    for left, right in route['native_wrap_joins']:
-                        wrapped = left + '\r\n' + right + '\r\n'
-                        self.assertEqual(text.count(wrapped), 1, wrapped)
-                        text = text.replace(wrapped, left + right + '\r\n', 1)
-                    expected = text.encode('utf-16')
                 self.assertEqual((game / '.pyemuera/logs/emuera.log').read_bytes(), expected)
                 for name, digest in route['written_files'].items():
                     self.assertEqual(hashlib.sha256((game / name).read_bytes()).hexdigest(), digest, name)

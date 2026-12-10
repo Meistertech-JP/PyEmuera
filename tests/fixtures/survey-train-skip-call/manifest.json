@@ -1126,7 +1126,8 @@
     "ADDSPCHARA215_O14": {
       "batch": "addspchara-lifecycle-20261113-215",
       "expected_lines": [
-        "O14 N=8 COUNT=1 ORDER=1 PRE=7 I=7 NO=10 NAME=[SPECIAL10] SP=1 F1=110 STR=[SPECIAL10_STR]"
+        "O14 N=8 COUNT=1 ORDER=1 PRE=7 I=7 NO=10 NAME=[SPECIAL10] SP=1 F1=110 STR=[SPECIAL10_",
+        "STR]"
       ],
       "source_member": "evidence/training-chara-batches-historical/index.json",
       "source_pointer": "/cases/ADDSPCHARA215_O14"
