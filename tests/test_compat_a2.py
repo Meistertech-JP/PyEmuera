@@ -95,18 +95,33 @@ class TrainTests(Harness):
     def test_ordinal_menu_maps_to_csv_id(self):
         vm = self.train_vm('@COM7\nA=SELECTCOM\nQUIT', inputs=['1'])
         vm.run(); self.assertEqual(vm.get('A'), 7)
-        self.assertIn('[0] 歩く',self.output.getvalue())
-        self.assertIn('[1] 休む',self.output.getvalue())
+        self.assertIn('歩く[  0]', self.output.getvalue())
+        self.assertIn('休む[  1]', self.output.getvalue())
 
     def test_unavailable_menu_slot_keeps_ordinal(self):
         vm = self.train_vm('@COM_ABLE3\nRETURN 0\n@COM7\nA=SELECTCOM\nQUIT', inputs=['1'])
         vm.run(); self.assertEqual(vm.get('A'),7)
-        self.assertNotIn('[0] 歩く',self.output.getvalue())
+        self.assertNotIn('歩く[', self.output.getvalue())
+        self.assertIn('休む[  1]', self.output.getvalue())
+
+    def test_menu_flushes_printc_columns_before_show_usercom(self):
+        for per_line, expected in ((1, ['    A[  0]', '    C[  2]']),
+                                   (2, ['    A[  0]    C[  2]']),
+                                   (0, ['    A[  0]    C[  2]'])):
+            with self.subTest(per_line=per_line):
+                vm = self.train_vm(
+                    '@COM_ABLE5\nRETURN 0\n@SHOW_USERCOM\nPRINTL READY\n@COM7\nQUIT',
+                    ids='3,A\n5,B\n7,C', inputs=['2'],
+                    config=f'PRINTCの文字数:10\nPRINTCを並べる数:{per_line}')
+                vm.run()
+                rows = self.output.getvalue().splitlines()
+                end = rows.index('READY')
+                self.assertEqual(rows[end - len(expected):end], expected)
 
     def test_com_able_default_zero(self):
         vm = self.train_vm('@COM_ABLE7\nRETURN 1\n@COM7\nA=SELECTCOM\nQUIT', inputs=['1'], replacements='COM_ABLE初期値,0')
         vm.run(); self.assertEqual(vm.get('A'),7)
-        self.assertNotIn('[0]',self.output.getvalue())
+        self.assertNotIn('歩く[', self.output.getvalue())
 
     def test_availability_cached_not_recalled_on_selection(self):
         vm = self.train_vm('@COM_ABLE3\nA++\nRETURN 1\n@COM3\nQUIT', inputs=['0'])

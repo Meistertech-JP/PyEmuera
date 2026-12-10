@@ -24,7 +24,7 @@ def script_lines(text, *, native=False):
             # These PRINTFORML rows end at SRC. Native wraps them at screen width.
             while not re.search(r'\|SRC=-?\d+$', line):
                 line += next(lines)
-        if line.startswith(MARKERS):
+        if line.startswith(MARKERS) or 'TrainZero' in line or 'TrainOne' in line:
             result.append(line)
     return result
 
