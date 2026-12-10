@@ -904,6 +904,24 @@ class MetafileTests(unittest.TestCase):
                 self.assertEqual((bitmap.width, bitmap.height), (28, 20))
                 self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), digest)
 
+    def test_wmf_anisotropic_point_rectangle(self):
+        # GGETCOLOR on Emuera 1.824+v24, all 1,024 pixels per image.
+        for pen, expected in (
+            (4, '3022f06668887c4f43527a3d13b0cbb9914e90265cf4279a8d282e2782608710'),
+            (8, 'b5bbc1d6c47fd1cc23cf6411846855f99464b44a08ed3e4ded7fec5c11cd565f'),
+            (17, '3056ada231d6dce7e382113619341fb1b3a9f2a97685fa483a75e6e7f046a59a'),
+        ):
+            with self.subTest(pen=pen):
+                records = [
+                    wmf_record(0x0103, 'h', 8), wmf_record(0x020C, 'hh', 48, 32),
+                    wmf_record(0x02FA, 'HhhI', 0, pen, 0, 0x0080A0), wmf_record(0x012D, 'H', 0),
+                    wmf_record(0x02FC, 'HIH', 0, 0x2060C0, 0), wmf_record(0x012D, 'H', 1),
+                    wmf_box(0x041B, 12, 12, 13, 13),
+                ]
+                image = decode_portable(wmf(records, bounds=(0, 0, 32, 32)))
+                self.assertEqual((image.width, image.height), (32, 32))
+                self.assertEqual(sha256(image.bytes_rgba()).hexdigest(), expected)
+
     def test_wmf_collapsed_rectangle_pen(self):
         # RGBA from all 256 GGETCOLOR reads in each Native Emuera canvas.
         records = [

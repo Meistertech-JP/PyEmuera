@@ -33,7 +33,7 @@ from .metafile_emf import (
     affine_wide_pen_tied_edges, axis_elliptic_pen, axis_pen_nib, compose,
     collapsed_rectangle_contours, cosmetic_line_pixels, device_subpixels, elliptic_pen_contours,
     pen_has_outline, physical_frame, round_pen_width, snap_text_cursor, transformed_solid_pen,
-    widened_outline, world_transform,
+    widened_outline, wmf_point_rectangle_outline, world_transform,
 )
 from .metafile_stroke import line_outline, path_outlines
 from .metafile_text import TextPlayback, stock_font
@@ -1118,12 +1118,13 @@ def _play_wmf(raw):
             else:
                 pen_pixels = _wmf_rectangle_pen_pixels(canvas.wmf_pen_width, dimensions, device_extent)
                 if (x1 - x0, y1 - y0) == (1, 1) and pen_pixels != (1, 1):
-                    # A rectangle collapsed along both axes stamps its pen
-                    # once. Use the same device-space nib as a zero-length line.
-                    if dimensions[0] * device_extent[1] != dimensions[1] * device_extent[0]:
-                        raise Unsupported('WMF anisotropic pen on a single-pixel rectangle')
                     pen = _wmf_vector_pen(canvas.wmf_pen_width, dimensions, device_extent)
-                    canvas.stroke((x0, y0), (x0, y0), pen)
+                    if isinstance(pen, AffinePen):
+                        center = (x0 * 16, y0 * 16)
+                        contour = wmf_point_rectangle_outline(center, pen.vertices)
+                        canvas.fill_polygon(canvas.colors['pen'], contour, scale=16)
+                    else:
+                        canvas.stroke((x0, y0), (x0, y0), pen)
                 elif pen_pixels != (1, 1):
                     canvas.wmf_wide_rectangle(box, *pen_pixels)
                 elif (x1 - x0, y1 - y0) != (1, 1):

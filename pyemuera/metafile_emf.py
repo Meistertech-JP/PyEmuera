@@ -486,6 +486,20 @@ def _elliptic_cap(center, vertices, start):
     return [first, *middle, last]
 
 
+def wmf_point_rectangle_outline(center, vertices):
+    """Stamp the two joined half-contours of a collapsed WMF rectangle."""
+    count = len(vertices)
+    start = _pen_support_index(vertices, (1, 0))
+    outline = []
+    for index in (start, (start + count // 2) % count):
+        cap = _elliptic_cap(center, vertices, index)
+        # Each half starts at the grid-snapped support, then visits its
+        # actual tip. A round line cap goes directly to the next vertex.
+        cap.insert(1, _round_pen_vertex(center, vertices[index]))
+        outline.extend(cap)
+    return outline
+
+
 def elliptic_pen_contours(points, vertices, *, thickened=False, closed=True):
     if len(points) < 2:
         return ()
