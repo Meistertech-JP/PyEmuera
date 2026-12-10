@@ -10,7 +10,7 @@ Solid lines and polygon outlines include round and elliptic device pens.
 WMF text uses the same placeable frame and positive window mapping as shapes.
 EMF playback maps a physical frame to the device-pixel grid and applies
 affine world transforms for vector shapes and rectangular regions.
-EMF plays solid device-space round and elliptic strokes within the measured range.
+EMF plays round and elliptic strokes within the measured range, including geometric dash patterns.
 
 Remaining families require separate playback rules: curves, paths,
 other clipping, bitmaps
@@ -32,11 +32,11 @@ from .metafile_emf import (
     AffinePen, IDENTITY, affine_pen_axes, affine_pen_edge_pixels, affine_pen_outline_parts,
     affine_wide_pen_tied_edges, axis_elliptic_pen, axis_pen_nib, compose,
     collapsed_rectangle_contours, cosmetic_line_extent, cosmetic_line_pixels,
-    device_subpixels, elliptic_pen_contours,
+    device_subpixels, elliptic_pen_contours, geometric_style_paths,
     pen_has_outline, physical_frame, round_pen_width, snap_text_cursor, transformed_solid_pen,
     widened_outline, wmf_point_rectangle_outline, world_transform,
 )
-from .metafile_stroke import line_outline, path_outlines
+from .metafile_stroke import line_outline, path_outlines, round_pen_vertices
 from .metafile_text import TextPlayback, stock_font
 
 
@@ -65,6 +65,12 @@ _COSMETIC_PEN_PATTERNS = {
     2: b'\1' * 3 + b'\0' * 3,
     3: b'\1' * 9 + b'\0' * 6 + b'\1' * 3 + b'\0' * 6,
     4: b'\1' * 9 + b'\0' * 3 + (b'\1' * 3 + b'\0' * 3) * 2,
+}
+_GEOMETRIC_PEN_PATTERNS = {
+    1: (3, 1),
+    2: (1, 1),
+    3: (3, 1, 1, 1),
+    4: (3, 1, 1, 1, 1, 1),
 }
 _EMF_STOCK = {
     0x80000000: ('brush', _WHITE),
@@ -295,6 +301,8 @@ def _pen(style, width, height, color, matrix):
     if style == 5:
         return 'pen', (None, False, 1, None)
     pattern = _COSMETIC_PEN_PATTERNS.get(style)
+    if pattern and width > 1 and not height:
+        return 'pen', (_color(color), False, width, _GEOMETRIC_PEN_PATTERNS[style])
     if pattern and width in (0, 1) and not height:
         return 'pen', (_color(color), False, 1, pattern)
     if style or height:
@@ -551,12 +559,22 @@ class _Canvas:
         return transformed_solid_pen(self.emf_transform, self.emf_pen_width)
 
     def vector(self, op, points, *, origin=(0, 0), extent=None, pen=1):
+        wide_emf_pen = self.emf_pen_width > 1
         if op == 'polyline_to':
             self.charge_vector_work(len(points))
+            if wide_emf_pen and self.pen_pattern:
+                if any(max(map(abs, point)) > 32768 for point in points):
+                    raise Unsupported('Metafile vector exceeds the coordinate range')
+                pen = self.emf_device_pen()
+                start = self.emf_line_start(self.position, self.text_position)
+                mapped = [device_subpixels(self.emf_transform, point) for point in points]
+                self.emf_geometric_style([start, *mapped], pen, closed=False)
+                self.position = points[-1]
+                self.text_position = None
+                return
             for point in points:
                 self.vector('line_to', point, origin=origin, extent=extent, pen=pen)
             return
-        wide_emf_pen = self.emf_pen_width > 1
         if wide_emf_pen and op != 'move_to':
             pen = self.emf_device_pen()
         if op in ('polygon', 'polyline'):
@@ -571,7 +589,10 @@ class _Canvas:
                     self.fill_contours(self.colors['brush'], contours, scale=16,
                                        winding=self.winding_fill)
                 for contour in contours:
-                    self.styled_path(contour, closed=closed)
+                    if wide_emf_pen:
+                        self.emf_geometric_style(contour, pen, closed=closed)
+                    else:
+                        self.styled_path(contour, closed=closed)
                 return
             if op == 'polyline':
                 self.polyline(points, origin, extent, pen)
@@ -595,17 +616,17 @@ class _Canvas:
         self.text_position = None
         if op == 'move_to':
             self.pen_style_position = 0
-        elif self.pen_pattern:
+        elif self.pen_pattern and not wide_emf_pen:
             start = self.styled_point(old, origin, extent) if text_position is None else text_position
             self.styled_stroke(start, self.styled_point(points, origin, extent))
             return
         if op == 'line_to':
             if wide_emf_pen:
-                if text_position is not None and any(value % 16 for value in text_position):
-                    raise Unsupported('EMF wide pen requires a whole-pixel text cursor')
-                start = device_subpixels(self.emf_transform, old) if text_position is None else text_position
+                start = self.emf_line_start(old, text_position)
                 end = device_subpixels(self.emf_transform, points)
-                if isinstance(pen, int):
+                if self.pen_pattern:
+                    self.emf_geometric_style([start, end], pen, closed=False)
+                elif isinstance(pen, int):
                     self.stroke(start, end, pen, subpixels=True)
                 else:
                     self.stroke_path([start, end], pen, closed=False, subpixels=True)
@@ -627,6 +648,27 @@ class _Canvas:
                 start = (self.device(old, origin, extent) if text_position is None
                          else tuple(value // 16 for value in text_position))
                 self.stroke(start, self.device(points, origin, extent), pen)
+
+    def emf_line_start(self, old, text_position):
+        if text_position is None:
+            return device_subpixels(self.emf_transform, old)
+        if any(value % 16 for value in text_position):
+            raise Unsupported('EMF wide pen requires a whole-pixel text cursor')
+        return text_position
+
+    def emf_geometric_style(self, points, pen, *, closed):
+        for fragment, directions in geometric_style_paths(
+                points, self.emf_transform, self.emf_pen_width, self.pen_pattern, closed=closed):
+            self.charge_vector_work(len(directions))
+            if (isinstance(pen, int) and len(fragment) > 2
+                    and any(a == b for a, b in zip(fragment, fragment[1:]))):
+                # The cap and join share one winding outline when a dash
+                # endpoint snaps onto the intervening vertex.
+                outline = elliptic_pen_contours(fragment, round_pen_vertices(pen),
+                                                closed=False, directions=directions)
+                self.fill_contours(self.colors['pen'], outline, scale=16, winding=True)
+            else:
+                self.stroke_path(fragment, pen, closed=False, subpixels=True, directions=directions)
 
     def styled_point(self, point, origin, extent):
         if self.emf:
@@ -791,13 +833,13 @@ class _Canvas:
         for points in contours:
             self.stroke_path(points, pen, closed=True, subpixels=subpixels)
 
-    def stroke_path(self, points, pen, *, closed, subpixels=False):
+    def stroke_path(self, points, pen, *, closed, subpixels=False, directions=None):
         if self.colors['pen'] is None:
             return
         if isinstance(pen, AffinePen):
             if subpixels:
                 self.charge_vector_work(len(points) * len(pen.vertices))
-                self.fill_elliptic_stroke(points, pen, closed=closed)
+                self.fill_elliptic_stroke(points, pen, closed=closed, directions=directions)
             else:
                 points = [point for i, point in enumerate(points)
                           if (i == 0 and not closed) or point != points[i - 1]]
@@ -807,7 +849,7 @@ class _Canvas:
             for start, end in zip(points, following):
                 self.emf_line(start, end)
         elif pen > 1:
-            for outline in path_outlines(points, pen, closed=closed, subpixels=subpixels):
+            for outline in path_outlines(points, pen, closed=closed, subpixels=subpixels, directions=directions):
                 self.charge_vector_work(len(outline))
                 self.fill_polygon(self.colors['pen'], outline, scale=16)
         else:
@@ -820,8 +862,9 @@ class _Canvas:
         subpixels = [(16 * x, 16 * y) for x, y in points]
         self.fill_elliptic_stroke(subpixels, pen, closed=closed)
 
-    def fill_elliptic_stroke(self, points, pen, *, closed):
-        contours = elliptic_pen_contours(points, pen.vertices, thickened=pen.repaired_axis, closed=closed)
+    def fill_elliptic_stroke(self, points, pen, *, closed, directions=None):
+        contours = elliptic_pen_contours(points, pen.vertices, thickened=pen.repaired_axis,
+                                        closed=closed, directions=directions)
         if not contours:
             return
         _, top, _, bottom = self.clip
@@ -934,7 +977,10 @@ class _Canvas:
         if self.pen_pattern:
             corners = [device_subpixels(self.emf_transform, point) for point in _box_corners(box)]
             self.fill_polygon(self.colors['brush'], corners, scale=16)
-            self.styled_path(corners, closed=True)
+            if self.emf_pen_width > 1:
+                self.emf_geometric_style(corners, self.emf_device_pen(), closed=True)
+            else:
+                self.styled_path(corners, closed=True)
             return
         if self.emf_pen_width > 1:
             pen = self.emf_device_pen()

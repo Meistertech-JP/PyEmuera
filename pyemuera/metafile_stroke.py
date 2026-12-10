@@ -56,14 +56,20 @@ _SLOPE_LIMITS = {
 }
 
 
-def _line_caps(start, end, width):
+def round_pen_vertices(width):
+    """Return the unadjusted device nib for the round pen's winding outline."""
+    half = tuple((8 * ((x + 4) // 8), 8 * ((y + 4) // 8)) for x, y in _CAPS[width][0][:-1])
+    return half + tuple((-x, -y) for x, y in half)
+
+
+def _line_caps(start, end, width, direction=None):
     caps = _CAPS.get(width)
     if caps is None:
         raise Unsupported('Unsupported WMF geometric stroke width')
 
     x0, y0 = start
     x1, y1 = end
-    dx, dy = x1 - x0, y1 - y0
+    dx, dy = (x1 - x0, y1 - y0) if direction is None else direction
     if dx:
         # At a slope boundary the two-pixel pen switches with the horizontal
         # direction, while wider pens switch with the vertical direction.
@@ -122,10 +128,11 @@ def _join(previous, point, following, previous_cap, next_cap, width):
     return [point, a, b]
 
 
-def path_outlines(points, width, *, closed, subpixels=False):
+def path_outlines(points, width, *, closed, subpixels=False, directions=None):
     """Yield subpixel outlines for the edges and round joins of a path."""
-    points = [point for i, point in enumerate(points)
-              if (i == 0 and not closed) or point != points[i - 1]]
+    if directions is None:
+        points = [point for i, point in enumerate(points)
+                  if (i == 0 and not closed) or point != points[i - 1]]
     if len(points) < 2:
         return
     if not subpixels:
@@ -134,7 +141,8 @@ def path_outlines(points, width, *, closed, subpixels=False):
     following_points = points[1:] + points[:1] if closed else points[1:]
     previous_cap = _line_caps(points[-1], points[0], width)[1] if closed else None
     for index, (point, following) in enumerate(zip(points, following_points)):
-        start_cap, end_cap = _line_caps(point, following, width)
+        direction = None if directions is None else directions[index]
+        start_cap, end_cap = _line_caps(point, following, width, direction)
         yield start_cap + end_cap
         if previous_cap is not None:
             join = _join(points[index - 1], point, following, previous_cap, start_cap, width)

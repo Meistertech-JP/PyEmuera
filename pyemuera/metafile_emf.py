@@ -1,6 +1,7 @@
 """EMF physical frames, affine transforms and fixed-point cosmetic lines."""
 
-from math import floor, hypot, isfinite
+from bisect import bisect_left, bisect_right
+from math import copysign, floor, isfinite, isqrt, sqrt
 from struct import pack, unpack
 from typing import NamedTuple
 
@@ -170,12 +171,13 @@ def pen_has_outline(matrix):
 
 
 def round_pen_width(matrix, logical_width):
-    """Return a supported whole-pixel diameter under a circular pen transform."""
+    """Select the round nib after quantizing the transformed diameter."""
     a, b, c, d, _, _ = matrix
     if not (a == d and b == -c or a == -d and b == c):
         return None
-    diameter = _float32(logical_width * _float32(hypot(a, b)))
-    return int(diameter) if diameter in ROUND_PEN_WIDTHS else None
+    dx, dy = (_subpixel(_float32(logical_width * component)) for component in (a, b))
+    diameter = (isqrt(dx * dx + dy * dy) + 8) // 16
+    return diameter if diameter in ROUND_PEN_WIDTHS else None
 
 
 def axis_pen_nib(matrix):
@@ -500,11 +502,13 @@ def wmf_point_rectangle_outline(center, vertices):
     return outline
 
 
-def elliptic_pen_contours(points, vertices, *, thickened=False, closed=True):
+def elliptic_pen_contours(points, vertices, *, thickened=False, closed=True, directions=None):
     if len(points) < 2:
         return ()
     following = points[1:] + points[:1] if closed else points[1:]
-    edges = [(u - x, v - y) for (x, y), (u, v) in zip(points, following)]
+    edges = directions if directions is not None else [
+        (u - x, v - y) for (x, y), (u, v) in zip(points, following)
+    ]
     # A standalone line that collapses to one device point keeps both caps.
     supports = [_pen_support_index(vertices, edge if edge != (0, 0) else (1, 0)) for edge in edges]
     normals = [_snap_pen_tip(vertices[index]) for index in supports]
@@ -692,3 +696,93 @@ def cosmetic_line_extent(start, end):
         return None
     first, last = min(columns), max(columns)
     return (axis, first, last) if a < b else (axis, last, first)
+
+
+def _nearest_integer(value):
+    return int(copysign(floor(abs(value) + .5), value))
+
+
+def _geometric_world_length(direction, transform):
+    a, b, c, d, _, _ = transform
+    determinant = 16 * (a * d - b * c)
+    if not determinant:
+        raise Unsupported('EMF geometric pen requires an invertible device transform')
+    x, y = direction
+    u = _nearest_integer((d * x - c * y) / determinant)
+    v = _nearest_integer((a * y - b * x) / determinant)
+    return _float32_down(sqrt(_float32(_float32(u * u) + _float32(v * v))))
+
+
+def _geometric_path_point(points, directions, lengths, distances, distance, *, outgoing):
+    find = bisect_right if outgoing else bisect_left
+    edge = max(0, min(len(directions) - 1, find(distances, distance) - 1))
+    start = points[edge]
+    length = lengths[edge]
+    travel = _float32(distance - distances[edge])
+    if not length or not travel:
+        return start, edge
+    if travel >= length:
+        return points[edge + 1], edge
+    # Interpolate in device subpixels along the original edge. Each
+    # reciprocal and product is rounded to single precision.
+    reciprocal = _float32(1 / length)
+    point = tuple(origin + _nearest_integer(_float32(_float32(step * reciprocal) * travel))
+                  for origin, step in zip(start, directions[edge]))
+    return point, edge
+
+
+def _geometric_style_spans(points, transform, width, pattern):
+    directions = [(u - x, v - y) for (x, y), (u, v) in zip(points, points[1:])]
+    lengths = [_geometric_world_length(direction, transform) for direction in directions]
+    distances = [0.0]
+    for length in lengths:
+        distances.append(distances[-1] + length)
+    total = distances[-1]
+    distance = 0
+    while distance < total:
+        for index, units in enumerate(pattern):
+            if distance >= total:
+                return
+            if index % 2 == 0:
+                # Each ink interval reserves a pen diameter for its caps.
+                stop = min(distance + (units - 1) * width, total)
+                first, left = _geometric_path_point(
+                    points, directions, lengths, distances, distance, outgoing=True)
+                last, right = _geometric_path_point(
+                    points, directions, lengths, distances, stop, outgoing=False)
+                path = [first, *points[left + 1:right + 1], last]
+                edges = directions[left:max(left, right) + 1]
+                yield path, edges, stop == total
+            distance += units * width
+
+
+def geometric_style_paths(points, transform, width, pattern, *, closed):
+    # The directions are kept even when an ink interval has zero length,
+    # since the original edge still determines both pen caps.
+    if closed:
+        points = [*points, points[0]]
+    points = [p for i, p in enumerate(points) if not i or p != points[i - 1]]
+    if len(points) < 2:
+        return
+    spans = _geometric_style_spans(points, transform, width, pattern)
+    if not closed:
+        for path, edges, _ in spans:
+            yield path, edges
+        return
+    first = next(spans, None)
+    if first is None:
+        return
+    last = None
+    for span in spans:
+        if last is not None:
+            yield last[0], last[1]
+        last = span
+    if last is None:
+        yield first[0], first[1]
+    elif last[2]:
+        # The closing ink interval joins the initial interval through the
+        # seam, rather than ending with two caps at the starting vertex.
+        yield last[0] + first[0][1:], last[1] + first[1]
+    else:
+        yield first[0], first[1]
+        yield last[0], last[1]
