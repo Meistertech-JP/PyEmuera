@@ -120,6 +120,7 @@
   "test_image_metafile.MetafileTests.test_diagonal_one_pixel_polygon_pen_against_native_readback",
   "test_image_metafile.MetafileTests.test_ellipses_from_native_readback",
   "test_image_metafile.MetafileTests.test_elliptic_polygon_pen_against_native_readback",
+  "test_image_metafile.MetafileTests.test_emf_arcs_from_native_readback",
   "test_image_metafile.MetafileTests.test_emf_geometric_pen_from_native_readback",
   "test_image_metafile.MetafileTests.test_emf_narrow_frame_from_native_readback",
   "test_image_metafile.MetafileTests.test_emf_physical_frame_from_native_readback",
