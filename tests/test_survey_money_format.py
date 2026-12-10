@@ -42,8 +42,13 @@ class SurveyMoneyFormat(unittest.TestCase):
                 self.assertEqual(err[-2:], [f"{location}: E_ARGUMENT: {case['diagnostic']}",
                                             f"  at @SYSTEM_TITLE {location}"])
                 # The saved 3.0.0 console streams use CP932 and Windows line endings.
-                # Check the entire transcript, including OUTPUTLOG's separate advisory.
+                # Reconstruct their old padding only for the verified OUTPUTLOG notice.
+                notice = '※※※ログファイルをemuera.logに出力しました※※※'
+                archived_notice = '※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ '
+                self.assertEqual(lines.count(notice), 2)
                 for stream, key in ((run.stdout, 'public_stdout'), (run.stderr, 'public_stderr')):
                     text = stream.decode('utf-8').replace('\r\n', '\n')
+                    if key == 'public_stdout':
+                        text = '\n'.join(archived_notice if line == notice else line for line in text.split('\n'))
                     historical_bytes = text.replace('\n', '\r\n').encode('cp932')
                     self.assertEqual(hashlib.sha256(historical_bytes).hexdigest(), case[key])

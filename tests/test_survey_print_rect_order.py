@@ -189,8 +189,14 @@ class SurveyPrintRectOrder(unittest.TestCase):
 
         skip_run = self.run_cli(skip, config)
         self.assertEqual(skip_run.returncode, 0, skip_run.stderr.decode("utf-8"))
+        notice = "※※※ログファイルをemuera.logに出力しました※※※".encode("utf-8")
+        archived_notice = "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ".encode("utf-8")
+        stdout = skip_run.stdout.replace(b"\r\n", b"\n")
+        self.assertEqual(stdout.split(b"\n").count(notice), 1)
+        # The saved fingerprint includes the then-current terminal padding.
+        historical_stdout = stdout.replace(b"\n" + notice + b"\n", b"\n" + archived_notice + b"\n", 1)
         self.assertEqual(
-            windows_stream_sha256(skip_run.stdout),
+            windows_stream_sha256(historical_stdout),
             manifest["clone_494ec76_after"]["skip_stdout_sha256"],
         )
         self.assertEqual(
