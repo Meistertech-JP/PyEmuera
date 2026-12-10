@@ -1015,8 +1015,13 @@ def _geometric_style_spans(points, transform, width, pattern, draw_directions=No
                 stop = min(distance + (units - 1) * width, total)
                 first, left = _geometric_path_point(
                     points, directions, lengths, distances, distance, outgoing=True)
-                last, right = _geometric_path_point(
-                    points, directions, lengths, distances, stop, outgoing=False)
+                if stop == distance:
+                    # A dot stays at a single point, even when its boundary
+                    # also crosses segments with zero rounded world length.
+                    last, right = first, left
+                else:
+                    last, right = _geometric_path_point(
+                        points, directions, lengths, distances, stop, outgoing=False)
                 path = [first, *points[left + 1:right + 1], last]
                 edges = draw_directions[left:max(left, right) + 1]
                 yield path, edges, stop == total

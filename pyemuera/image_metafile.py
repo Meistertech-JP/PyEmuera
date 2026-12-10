@@ -1009,7 +1009,12 @@ class _Canvas:
                                          null_pen=closed and self.colors['pen'] is None)
         self.charge_vector_work(len(points))
         if closed:
-            self.fill_contours(self.colors['brush'], (points,), scale=16, winding=self.winding_fill)
+            brush = self.colors['brush']
+            self.fill_contours(brush, (points,), scale=16, winding=self.winding_fill)
+            if brush is not None:
+                # GDI fills first, flattening the path in place. The stroke
+                # then uses the line segments rather than the cubic tangents.
+                directions = None
         geometric = self.emf_pen_width > 1 or self.emf_outline_pen
         pen = self.emf_device_pen() if geometric else None
         if self.pen_pattern:
@@ -1022,17 +1027,18 @@ class _Canvas:
                                          pattern=_GEOMETRIC_PEN_PATTERNS[style], directions=directions)
             else:
                 self.styled_path(points, closed=closed)
-        else:
+            return
+        if geometric and directions is not None:
             following = points[1:] + points[:1] if closed else points[1:]
             nonempty = [(end, direction) for start, end, direction in zip(points, following, directions)
                         if start != end]
-            if nonempty and geometric:
+            if nonempty:
                 ends, widening_directions = zip(*nonempty)
                 start = ends[-1] if closed else points[0]
                 outline = [start, *ends[:-1]] if closed else [start, *ends]
                 self.stroke_path(outline, pen, closed=closed, subpixels=True, directions=widening_directions)
-            else:
-                self.stroke_path(points, None if pen == 1 else pen, closed=closed, subpixels=True)
+                return
+        self.stroke_path(points, None if pen == 1 else pen, closed=closed, subpixels=True)
 
     def draw_ellipse(self, corners, pen):
         points = ellipse_points(*corners, null_pen=self.colors['pen'] is None, inclusive_box=self.emf)
