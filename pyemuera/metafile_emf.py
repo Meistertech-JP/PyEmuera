@@ -1,7 +1,7 @@
 """EMF physical frames, affine transforms and fixed-point cosmetic lines."""
 
 from bisect import bisect_left, bisect_right
-from math import copysign, floor, isfinite, isqrt, sqrt
+from math import atan, copysign, degrees, floor, isfinite, isqrt, pi, sin, sqrt
 from struct import pack, unpack
 from typing import NamedTuple
 
@@ -291,6 +291,156 @@ def ellipse_points(top_right, top_left, bottom_left, *, null_pen, inclusive_box)
                                            for point in (start, first, second, end))))
         start = end
     return outline[:-1]
+
+
+_ARC_SINE = tuple(_float32(sin(index * pi / 64)) for index in range(33))
+_ARC_ARCTAN = tuple(_float32(degrees(atan(index / 32))) for index in range(33))
+_ARC_AXES = ((1, 0), (0, -1), (-1, 0), (0, 1))
+_ARC_RADIANS = _float32_down(pi)
+
+
+def _arc_angle(x, y):
+    """Return a direction in degrees and its quadrant in screen coordinates."""
+    y = -y
+    outer, inner = max(abs(x), abs(y)), min(abs(x), abs(y))
+    if not outer:
+        return 0.0, 0
+    phase = _float32(32 * inner / outer)
+    index = int(phase)
+    low = _ARC_ARCTAN[index]
+    if index < 32:
+        step = _float32(_ARC_ARCTAN[index + 1] - low)
+        low = _float32(low + _float32(step * _float32(phase - index)))
+    if abs(y) > abs(x):
+        low = _float32(90 - low)
+    if y < 0:
+        return (_float32(360 - low), 3) if x >= 0 else (_float32(180 + low), 2)
+    return (low, 0) if x >= 0 else (_float32(180 - low), 1)
+
+
+def _arc_table_point(angle):
+    phase = _float32(abs(angle) * _float32(32 / 90))
+    step = int(phase)
+    index, quadrant = step % 32, step // 32 % 4
+    fraction = _float32(phase - step)
+
+    def component(q):
+        if q % 2:
+            start, stop = _ARC_SINE[32 - index], _ARC_SINE[31 - index]
+        else:
+            start, stop = _ARC_SINE[index], _ARC_SINE[index + 1]
+        value = _float32(start + _float32(_float32(stop - start) * fraction))
+        return -value if q >= 2 else value
+
+    return component((quadrant + 1) % 4), -component(quadrant)
+
+
+def _arc_precise_point(angle):
+    # Interpolated sine loses precision when the radial directions are close.
+    turns = _float32(angle / 360)
+    phase = _float32(_float32(turns - int(turns)) * 360)
+    below = phase > 180
+    if below:
+        phase = _float32(360 - phase)
+    left = phase > 90
+    if left:
+        phase = _float32(180 - phase)
+    radians = _float32(_float32(_ARC_RADIANS * phase) / 180)
+    cosine, sine, power = 1.0, radians, radians
+    denominator = 2
+    for term in range(2, 13):
+        power = _float32(power * radians)
+        addend = _float32(power / denominator)
+        if term & 2:
+            addend = -addend
+        if term % 2:
+            sine = _float32(sine + addend)
+        else:
+            cosine = _float32(cosine + addend)
+        denominator *= term + 1
+    return (-cosine if left else cosine), (sine if below else -sine)
+
+
+def _arc_partial(start_angle, end_angle, start, end):
+    # The partial-quadrant cubic uses the intersection of the endpoint tangents.
+    x0, y0 = start
+    x1, y1 = end
+    cross = abs(_float32(_float32(x0 * y1) - _float32(y0 * x1)))
+    if cross <= 2 ** -16:
+        return start, end, end
+    half = _float32(_float32(end_angle - start_angle) / 2)
+    cosine = abs(_arc_table_point(half)[0])
+    weight = _float32(_float32(_float32(4 / 3) * cosine) / _float32(1 + cosine))
+    tangent = tuple(_float32(_float32(difference / cross) * weight)
+                    for difference in (_float32(y0 - y1), _float32(x1 - x0)))
+    endpoint_weight = _float32(1 - weight)
+    handles = tuple(tuple(_float32(_float32(value * endpoint_weight) + delta)
+                          for value, delta in zip(point, tangent)) for point in (start, end))
+    return (*handles, end)
+
+
+def emf_arc_points(matrix, args):
+    """Flatten an EMF arc on the same sixteenth-pixel grid as an ellipse."""
+    x0, y0, x1, y1, start_x, start_y, end_x, end_y = args
+    if max(map(abs, args)) > 32768:
+        raise Unsupported('EMF arc exceeds the coordinate range')
+    left, right = sorted((x0, x1))
+    top, bottom = sorted((y0, y1))
+    width, height = right - left, bottom - top
+    if width and height:
+        center_x, center_y = (left + right) / 2, (top + bottom) / 2
+        start_angle, first = _arc_angle(_float32(2 * (start_x - center_x) / width),
+                                        _float32(2 * (start_y - center_y) / height))
+        end_angle, last = _arc_angle(_float32(2 * (end_x - center_x) / width),
+                                     _float32(2 * (end_y - center_y) / height))
+    else:
+        start_angle = end_angle = 0.0
+        first = last = 0
+    corners = tuple(device_subpixels(matrix, point)
+                    for point in ((right, top), (left, top), (left, bottom), (right, bottom)))
+    if any(abs(value) >= 1 << 31 for point in corners for value in point):
+        raise Unsupported('EMF arc exceeds the device coordinate range')
+    top_right, top_left, bottom_left, _ = corners
+    horizontal, vertical = (tuple((v - u + 1) // 2 for u, v in zip(top_left, corner))
+                            for corner in (top_right, bottom_left))
+    center = _offset(_offset(top_left, horizontal), vertical)
+
+    def device(point):
+        x, y = point
+        delta = (_float32(_float32(u * x) + _float32(v * y)) for u, v in zip(horizontal, vertical))
+        return tuple(c + int(copysign(floor(abs(value) + .5), value)) for c, value in zip(center, delta))
+
+    angular_span = _float32(end_angle - start_angle)
+    angular_point = _arc_precise_point if 0 < abs(angular_span) < 3 else _arc_table_point
+    start, end = angular_point(start_angle), angular_point(end_angle)
+    current = device(start)
+    if first == last and angular_span > 0:
+        cubics = [tuple(map(device, _arc_partial(start_angle, end_angle, start, end)))]
+    else:
+        quadrant = (first + 1) % 4
+        segment = _arc_partial(start_angle, 90 * (first + 1), start, _ARC_AXES[quadrant])
+        cubics = [tuple(map(device, segment))]
+        inset_x = tuple(value * _PEN_CONTROL_COMPLEMENT >> 32 for value in horizontal)
+        # The device vertical axis for the full-quadrant cubic points up.
+        inset_y = tuple(-(-value * _PEN_CONTROL_COMPLEMENT >> 32) for value in vertical)
+        for _ in range((last - quadrant) % 4):
+            corner = corners[quadrant]
+            sx = -1 if quadrant in (0, 3) else 1
+            sy = 1 if quadrant < 2 else -1
+            x_handle = _offset(corner, tuple(sx * value for value in inset_x))
+            y_handle = _offset(corner, tuple(sy * value for value in inset_y))
+            following = (quadrant + 1) % 4
+            handles = (x_handle, y_handle) if quadrant % 2 else (y_handle, x_handle)
+            cubics.append((*handles, device(_ARC_AXES[following])))
+            quadrant = following
+        cubics.append(tuple(map(device, _arc_partial(90 * last, end_angle, _ARC_AXES[last], end))))
+    outline = [current]
+    for first_handle, second_handle, endpoint in cubics:
+        scaled = (tuple(value * _PEN_CURVE_UNIT for value in point)
+                  for point in (current, first_handle, second_handle, endpoint))
+        outline.extend(_bezier_endpoints(*scaled))
+        current = endpoint
+    return outline
 
 
 def _elliptic_pen_vertices(x_tip, y_tip, matrix):

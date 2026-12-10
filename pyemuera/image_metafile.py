@@ -11,6 +11,7 @@ WMF text uses the same placeable frame and positive window mapping as shapes.
 EMF playback maps a physical frame to the device-pixel grid and applies
 affine world transforms for vector shapes and rectangular regions.
 EMF plays round and elliptic strokes within the measured range, including geometric dash patterns.
+It draws open elliptical arcs in the default counterclockwise direction.
 
 Remaining families require separate playback rules: curves, paths,
 other clipping, bitmaps
@@ -32,7 +33,7 @@ from .metafile_emf import (
     AffinePen, IDENTITY, affine_pen_axes, affine_pen_edge_pixels, affine_pen_outline_parts,
     affine_pen_point_outline, affine_wide_pen_tied_edges, axis_elliptic_pen, axis_pen_nib, compose,
     collapsed_rectangle_contours, cosmetic_line_extent, cosmetic_line_pixels,
-    device_subpixels, ellipse_points, elliptic_pen_contours, geometric_style_paths,
+    device_subpixels, ellipse_points, elliptic_pen_contours, emf_arc_points, geometric_style_paths,
     pen_has_outline, physical_frame, round_pen_width, snap_text_cursor, transformed_solid_pen,
     widened_outline, wmf_point_rectangle_outline, world_transform,
 )
@@ -103,6 +104,7 @@ _EMF_RECORDS = {
     40: ('delete', 'I'),
     42: ('ellipse', '4i'),
     43: ('rectangle', '4i'),
+    45: ('arc', '8i'),
     54: ('line_to', '2i'),
     82: ('create_font', None),
     83: ('text_basic', None),
@@ -306,7 +308,7 @@ def _pen(style, width, height, color, matrix):
     if pattern and width > 1 and not height:
         return 'pen', (_color(color), False, width, _GEOMETRIC_PEN_PATTERNS[style])
     if pattern and width in (0, 1) and not height:
-        return 'pen', (_color(color), False, 1, pattern)
+        return 'pen', (_color(color), width == 1 and pen_has_outline(matrix), 1, pattern)
     if style or height:
         raise Unsupported('EMF pen must be solid or null')
     if width in (0, 1):
@@ -658,9 +660,11 @@ class _Canvas:
             raise Unsupported('EMF wide pen requires a whole-pixel text cursor')
         return text_position
 
-    def emf_geometric_style(self, points, pen, *, closed):
+    def emf_geometric_style(self, points, pen, *, closed, pattern=None):
+        if pattern is None:
+            pattern = self.pen_pattern
         for fragment, directions in geometric_style_paths(
-                points, self.emf_transform, self.emf_pen_width, self.pen_pattern, closed=closed):
+                points, self.emf_transform, self.emf_pen_width, pattern, closed=closed):
             self.charge_vector_work(len(directions))
             if (isinstance(pen, int) and len(fragment) > 2
                     and any(a == b for a, b in zip(fragment, fragment[1:]))):
@@ -997,6 +1001,23 @@ class _Canvas:
                     pass
         self.draw_ellipse(corners, pen)
 
+    def emf_arc(self, args):
+        points = emf_arc_points(self.emf_transform, args)
+        self.charge_vector_work(len(points))
+        geometric = self.emf_pen_width > 1 or self.emf_outline_pen
+        pen = self.emf_device_pen() if geometric else None
+        if self.pen_pattern:
+            if self.emf_pen_width > 1:
+                self.emf_geometric_style(points, pen, closed=False)
+            elif geometric:
+                style = next(style for style, pattern in _COSMETIC_PEN_PATTERNS.items()
+                             if self.pen_pattern == pattern)
+                self.emf_geometric_style(points, pen, closed=False, pattern=_GEOMETRIC_PEN_PATTERNS[style])
+            else:
+                self.styled_path(points, closed=False)
+        else:
+            self.stroke_path(points, None if pen == 1 else pen, closed=False, subpixels=True)
+
     def draw_ellipse(self, corners, pen):
         points = ellipse_points(*corners, null_pen=self.colors['pen'] is None, inclusive_box=self.emf)
         if not points:
@@ -1178,6 +1199,8 @@ def _play_emf(raw, *, paint):
             canvas.emf_rectangle(p)
         elif op == 'ellipse':
             canvas.emf_ellipse(p)
+        elif op == 'arc':
+            canvas.emf_arc(p)
         elif op == 'clip':
             _check_box(p)
             canvas.emf_region(p, clip=True)

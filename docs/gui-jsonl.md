@@ -82,6 +82,8 @@ On Windows the runtime decodes images with GDI+. The standard-library path decod
 
 For uncompressed 8-bit RGB TIFF strips, the portable decoder follows Emuera's partial-read behavior. It reads a single strip using the image dimensions and displays a short strip as opaque black. A strip offset outside the available image data causes a load failure.
 
+Portable EMF playback draws open elliptical arcs (`EMR_ARC`) in the default counterclockwise direction. Some wide or transformed pen combinations still differ from Emuera at individual join pixels.
+
 Placeable WMF uses the header's logical units to determine image dimensions. Rectangles, rectangular clips, lines, polylines, and polygons support positive window scaling. Solid vector strokes use round or elliptical pen outlines at fractional and unequal horizontal and vertical scales. With a wide border, a one-pixel-wide or one-pixel-high rectangle draws a flat-ended stroke along its remaining axis. A 1 × 1 rectangle stamps the pen once, scaled independently along each axis. Some wide pen sizes have limited support. WMF text supports unit and half scale in frames with 96 logical units per inch.
 
 The portable renderer supports dashed, dotted, dash-dot, and dash-dot-dot cosmetic pens in WMF and EMF. These patterns advance in device pixels, including clipped segments. Placeable WMF renders a styled pen as a solid stroke when its mapped horizontal width rounds to more than one pixel. EMF geometric pens also support these patterns within the supported stroke width and transform ranges. The pen width scales the pattern in world coordinates, and the renderer applies the round or elliptical caps of the realized pen.
