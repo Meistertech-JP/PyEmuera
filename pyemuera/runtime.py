@@ -218,6 +218,10 @@ class VM:
             'kana': 0,
         }
         self.console.ui = self.ui
+        if isinstance(self.console, Console) and not getattr(self.console, 'gui_html', False):
+            from .cli_history import CliHistoryLayout
+
+            self.console.history_layout = CliHistoryLayout(data.config)
         self.journal = journal
         self.train_context = None
         self.train_phase = None

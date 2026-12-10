@@ -107,10 +107,20 @@ def print_style(vm, spec):
             vm.ui['style'],
         )
         vm.console.style_override = (fg, bg, 0)
+    layout = getattr(vm.console, 'history_layout', None)
+    if layout is not None:
+        previous_print = layout.ordinary_print
+        layout.ordinary_print = (
+            spec.get('argument_mode') in ('raw', 'form', 'string', 'string_form', 'values')
+            and not (spec.get('single') or spec.get('column'))
+            and spec.get('name') not in ('PRINTPLAIN', 'PRINTPLAINFORM')
+        )
     try:
         yield
     finally:
         vm.console.style_override = old
+        if layout is not None:
+            layout.ordinary_print = previous_print
 
 
 def check_rule_argument(mode, arg):

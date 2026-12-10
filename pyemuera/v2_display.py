@@ -15,6 +15,13 @@ from weakref import ref
 from .v2_buttons import with_implicit_buttons
 
 
+def native_drawable_width(config):
+    width = int(config.get("ウィンドウ幅", 760))
+    if config.get("描画インターフェース", "TEXTRENDERER") != "WINAPI":
+        width -= max(2, int(config.get("フォントサイズ", 18)) // 6)
+    return width
+
+
 class _NumberedRows(deque):
     def __init__(self, original, console):
         super().__init__(maxlen=original.maxlen)

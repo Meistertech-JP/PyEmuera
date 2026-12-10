@@ -82,7 +82,7 @@ def write(vm):
     # Keep indexed UTF-8 captures separately for the CLI replay manifest.
     native_lines = getattr(vm.console, 'log_lines', vm.console.lines)
     native_content = (
-        (''.join(line + '\r\n' for line in native_lines))
+        (''.join(getattr(line, 'outputlog_text', line) + '\r\n' for line in native_lines))
         .encode('utf-16-le', errors='surrogatepass')
         .decode('utf-16-le', errors='replace')
         .encode('utf-16')

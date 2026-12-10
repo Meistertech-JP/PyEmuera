@@ -2,7 +2,7 @@
 from .console import Console
 from .errors import EraError
 from .v2_buttons import DisplayButton
-from .v2_display import CommittedRuns, install_row_ids
+from .v2_display import CommittedRuns, install_row_ids, native_drawable_width
 
 
 class SingleLine:
@@ -12,13 +12,6 @@ class SingleLine:
 
 class PlainText(DisplayButton):
     """One AppendPlainText part. Its LF characters belong to the string."""
-
-
-def native_drawable_width(config):
-    width = int(config.get("ウィンドウ幅", 760))
-    if config.get("描画インターフェース", "TEXTRENDERER") != "WINAPI":
-        width -= max(2, int(config.get("フォントサイズ", 18)) // 6)
-    return width
 
 
 class DisplayHistoryConsole(Console):

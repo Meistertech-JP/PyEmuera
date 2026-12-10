@@ -89,6 +89,8 @@ class Console:
         self.display_elements = []
         self.input_buffer = ''
         self.markup_current = []
+        self.history_layout = None
+        self._wrap_pending_text = True
         self.markup_lines = deque(maxlen=10000)
         self._markup_line_groups = deque(maxlen=self.markup_lines.maxlen)
         self._display_line_groups = deque(maxlen=self.lines.maxlen)
@@ -226,28 +228,41 @@ class Console:
             self._markup_signature = signature
             self._markup_style = mark
         mark = self._markup_style
+        wrapped_logs = None
+        # A later empty flush can be issued by INPUT, OUTPUTLOG or PRINTL.
+        # Wrap eligibility belongs to the buffered text until commit/discard.
+        ordinary = self.history_layout is not None and self.history_layout.ordinary_print
         chunks = text.split('\n')
         if markup_element is not None:
             from dataclasses import replace
 
             self.markup_current.append((chunks[0], replace(mark, element=markup_element)))
+            self._wrap_pending_text = False
             chunks[0] = ''
         for index, chunk in enumerate(chunks):
             if chunk:
+                if not ordinary or '\r' in chunk or '\t' in chunk:
+                    self._wrap_pending_text = False
                 if self.markup_current and self.markup_current[-1][1] == mark:
                     previous = self.markup_current[-1][0]
                     self.markup_current[-1] = (previous + chunk, mark)
                 else:
                     self.markup_current.append((chunk, mark))
             if index < len(chunks) - 1:
-                self.markup_lines.append(
-                    (
-                        tuple(self.markup_current),
-                        self.ui.get('alignment', 'LEFT') if self.ui else 'LEFT',
-                    )
-                )
+                alignment = self.ui.get('alignment', 'LEFT') if self.ui else 'LEFT'
+                runs = tuple(self.markup_current)
+                if self.history_layout is not None and self._wrap_pending_text:
+                    wrapped = self.history_layout.wrapped_line(runs, alignment)
+                    if wrapped is not None:
+                        runs = wrapped
+                        if wrapped_logs is None:
+                            wrapped_logs = {}
+                        wrapped_logs[index] = wrapped.log_text
+                self.markup_lines.append((runs, alignment))
                 self._markup_line_groups.append(self._display_group)
                 self.markup_current = []
+                self._wrap_pending_text = True
+        return wrapped_logs
 
     def markup_display_lines(self, index):
         """Read one logical HTML history line in physical display order."""
@@ -261,7 +276,8 @@ class Console:
                 group = row_group
             if index == -1:
                 rows.append(row)
-        return tuple(reversed(rows))
+        return tuple((parts, alignment) for runs, alignment in reversed(rows)
+                     for parts in getattr(runs, 'physical', (runs,)))
 
     def _emit_text(self, text, rendered, style, rule):
         """Update retained projection or emit to the selected host backend.
@@ -336,7 +352,7 @@ class Console:
         if 'shape_remainder' in self.__dict__:
             self.shape_remainder = (None, 0)
 
-    def _append_history(self, text, newline, log_text, rule, style):
+    def _append_history(self, text, newline, log_text, rule, style, *, wrapped_logs=None):
         """Append logical history after emission; keep raw and log text distinct.
 
         OUTPUTLOG may retain data such as CR beyond the display projection.
@@ -345,7 +361,9 @@ class Console:
         """
         logged = text if log_text is None else log_text + ('\n' if newline else '')
         log_parts = (self.log_current + logged).split('\n')
-        for item in log_parts[:-1]:
+        for index, item in enumerate(log_parts[:-1]):
+            if wrapped_logs and index in wrapped_logs and item == wrapped_logs[index]:
+                item = wrapped_logs[index]
             self.log_lines.append(item if item else ' ')
         self.log_current = log_parts[-1]
         pieces = (self.current + text).split('\n')
@@ -503,7 +521,7 @@ class Console:
         markup_text = text
         if carriage_return_text is not None:
             markup_text = carriage_return_text + ('\n' if newline else '')
-        self._append_markup(markup_text, style, markup_element)
+        wrapped_logs = self._append_markup(markup_text, style, markup_element)
         try:
             self._emit_text(text, rendered, style, rule)
         except (OSError, ValueError) as exc:
@@ -512,7 +530,10 @@ class Console:
         self.emitted_columns = terminal_width(
             rendered.rsplit('\n', 1)[-1], self.ambiguous_width
         ) + (self.emitted_columns if '\n' not in rendered else 0)
-        self._append_history(text, newline, log_text, rule, style)
+        if wrapped_logs:
+            self._append_history(text, newline, log_text, rule, style, wrapped_logs=wrapped_logs)
+        else:
+            self._append_history(text, newline, log_text, rule, style)
         if text.endswith('\n'):
             self._native_print_buffer = (0, 0, None)
 
@@ -901,6 +922,7 @@ class Console:
             self.current = ''
             self.log_current = ''
             self.markup_current = []
+            self._wrap_pending_text = True
             self.line_count += 1
             self._reset_shape_projection()
         if echo_call is not None:
@@ -1258,6 +1280,7 @@ class Console:
         self.current = ''
         self.log_current = ''
         self.markup_current = []
+        self._wrap_pending_text = True
         self.emitted_columns = 0
         self._pending.clear()
         self._row_has_output = False
@@ -1283,6 +1306,7 @@ class Console:
         self.current = ''
         self.log_current = ''
         self.markup_current = []
+        self._wrap_pending_text = True
         self.emitted_columns = 0
         self._pending.clear()
         self._row_has_output = False
