@@ -48,6 +48,14 @@ _EMF_SIGNATURE = b' EMF'
 # Standard WMF has no reference-device metadata. Use the fixed Windows v24
 # comparison device for portable playback (pixels, then millimeters).
 _STANDARD_WMF_REFERENCE_DEVICE = (2560, 1440, 609, 348)
+# Logical units per millimeter for the five predefined physical modes.
+_WMF_PHYSICAL_UNITS = {
+    2: (10, 1),       # MM_LOMETRIC
+    3: (100, 1),      # MM_HIMETRIC
+    4: (1000, 254),   # MM_LOENGLISH
+    5: (10000, 254),  # MM_HIENGLISH
+    6: (14400, 254),  # MM_TWIPS
+}
 _MAX_BYTES = 4 * 1024 * 1024
 _MAX_RECORDS = 16384
 _MAX_OBJECTS = 1024
@@ -1380,12 +1388,21 @@ class _StandardWmfMapping(NamedTuple):
 
     def recorded_box(self, box):
         coordinates = []
-        for lo, hi, pixels, extent in zip(box[:2], box[2:], self.recording_viewport, self.extent):
+        axes = zip(box[:2], box[2:], self.origin, self.recording_viewport, self.extent)
+        for lo, hi, origin, pixels, extent in axes:
             direction = -1 if pixels * extent < 0 else 1
             near, far = (hi, lo) if direction < 0 else (lo, hi)
-            # The recorder shortens the far edge by one reference-device
-            # pixel, keeping the rounded result in logical coordinates.
-            far += _round_coordinate(-direction * abs(extent), abs(pixels))
+            if self.mode in _WMF_PHYSICAL_UNITS:
+                # The recorder maps the physical modes onto the 28.4 grid,
+                # shortens the far edge by one pixel, and converts back.
+                scale, length = abs(pixels), abs(extent)
+                translation = _wmf_subpixel(-direction * origin, scale, length)
+                near_device = _wmf_subpixel(direction * near, scale, length) + translation
+                far_device = _wmf_subpixel(direction * far, scale, length) + translation - 16
+                near, far = (origin + _round_coordinate(direction * point * length, scale * 16)
+                             for point in (near_device, far_device))
+            else:
+                far += _round_coordinate(-direction * abs(extent), abs(pixels))
             if (far - near) * direction < 0:
                 return None
             coordinates.append(sorted((near, far)))
@@ -1400,18 +1417,26 @@ class _StandardWmfMapping(NamedTuple):
         axes = zip(map(abs, self.recording_viewport), map(abs, self.extent))
         if rectangle:
             return tuple(10 - (-(5 * width * pixels) // extent) for pixels, extent in axes)
+        if self.mode in _WMF_PHYSICAL_UNITS:
+            return tuple(1 - (-width * pixels // (2 * extent)) for pixels, extent in axes)
         return tuple(1 + (_wmf_device_coordinate(width, pixels, extent) + 1) // 2
                      for pixels, extent in axes)
 
 
 def _standard_wmf_mapping(records):
     modes = {data[0] for op, data in records if op == 'map_mode'}
-    if modes not in ({7}, {8}):
+    if len(modes) != 1:
         return None
     mode, = modes
+    if mode not in _WMF_PHYSICAL_UNITS and mode not in (7, 8):
+        return None
     px, py, mm_x, mm_y = _STANDARD_WMF_REFERENCE_DEVICE
     origin = (0, 0)
     extent = recorded = playback = (px, py)
+    if mode in _WMF_PHYSICAL_UNITS:
+        numerator, denominator = _WMF_PHYSICAL_UNITS[mode]
+        extent = tuple(_round_coordinate(size * numerator, denominator) for size in (mm_x, mm_y))
+        recorded = playback = px, -py
     isotropic = False
     for op, data in records:
         if op == 'map_mode' and mode == 7 and not isotropic:
@@ -1420,7 +1445,7 @@ def _standard_wmf_mapping(records):
             isotropic = True
         elif op == 'window_org':
             origin = data[::-1]
-        elif op == 'window_ext' and all(data):
+        elif op == 'window_ext' and mode in (7, 8) and all(data):
             extent = data[::-1]
             if isotropic:
                 # The recorder equalizes device-pixel units. During GDI+
@@ -1499,8 +1524,8 @@ def _standard_wmf_replay(records, canvas, *, measure, mapping=None):
         if op == 'eof':
             break
         if op in _WMF_MAPPING_ORDER:
-            # MM_TEXT ignores SetWindowExtEx, including calls during playback.
-            if op == 'window_ext' and mapping is None:
+            # Fixed modes ignore SetWindowExtEx even after drawing begins.
+            if op == 'window_ext' and (mapping is None or mapping.mode in _WMF_PHYSICAL_UNITS):
                 continue
             if drawn or op == 'map_mode' and data[0] != (mapping.mode if mapping else 1):
                 raise Unsupported('Standard WMF mapping must remain fixed during playback')

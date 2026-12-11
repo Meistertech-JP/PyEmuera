@@ -937,7 +937,7 @@ class MetafileTests(unittest.TestCase):
             wmf([wmf_record(0x0626, 'HH', 1, 0)]),  # unhandled escape
             wmf([wmf_record(0x02FC, 'HIH', 2, 0, 1)]),  # hatch brush
             emf([emf_record(38, 'IIiiI', 1, 7, 3, 0, 0)]),  # user-defined pen style
-            wmf([wmf_record(0x0103, 'h', 2)])[22:],  # standard metric mapping
+            wmf([wmf_record(0x0103, 'h', 9)])[22:],  # unknown mapping mode
         ]
         for raw in samples:
             with self.subTest(raw=raw[:12]):
