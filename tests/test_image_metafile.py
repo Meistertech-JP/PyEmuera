@@ -446,10 +446,11 @@ class MetafileTests(unittest.TestCase):
         font.wmf_axial_metrics = lambda _pixels, _charset, *, upright: (12, 3)
         font.covers = lambda _character: True
         conditions = (
-            (1, 0, -12, b'  ', (15, 15)), (-1, 0, -12, b'  ', (16, 15)),
-            (1, 900, -12, b'  ', (15, 16)), (-1, 900, -12, b'  ', (15, 16)),
-            (1, 900, -12, b'AB', (15, 16)), (-1, 900, -12, b'AB', (15, 16)),
-            (1, 900, -16, b'AB', (19, 18)), (-1, 900, -16, b'AB', (19, 18)),
+            (1, 0, -12, 1440, b'  ', (15, 15)), (-1, 0, -12, 1440, b'  ', (16, 15)),
+            (1, 900, -12, 1440, b'  ', (15, 16)), (-1, 900, -12, 1440, b'  ', (15, 16)),
+            (1, 900, -12, 1440, b'AB', (15, 16)), (-1, 900, -12, 1440, b'AB', (15, 16)),
+            (1, 900, -16, 1440, b'AB', (19, 18)), (-1, 900, -16, 1440, b'AB', (19, 18)),
+            (1, 900, -12, 1310, b'AB', (16, 18)), (-1, 900, -12, 1310, b'AB', (16, 18)),
         )
         # A black box reaches past the explicit 7 + 8 advance at 16 pixels.
         # Use the background color for the glyphs to observe the complete cell.
@@ -459,19 +460,21 @@ class MetafileTests(unittest.TestCase):
                                  coverage=(b'\x50' + b'\xff' * 7 + b'\x50' * 2) * 9, advance=8),
             -16: SimpleNamespace(left=1, top=12, width=9, height=12, coverage=b'\xff' * 108, advance=11),
         }
-        for sign, angle, height, text, size in conditions:
-            with self.subTest(sign=sign, angle=angle, height=height):
+        for sign, angle, height, extent, text, size in conditions:
+            with self.subTest(sign=sign, angle=angle, height=height, extent=extent):
                 font.glyph = lambda ch: empty if ch == ' ' else ink[height]
                 style = pack('<5h8B', height, 0, angle, angle, 400, 0, 0, 0, 0, 0, 0, 3, 0x22)
-                records = [wmf_record(0x0103, 'h', 8), wmf_record(0x020c, '2h', sign * 1440, 2560),
+                records = [wmf_record(0x0103, 'h', 8), wmf_record(0x020c, '2h', sign * extent, 2560),
                            wmf_record(0x02fb, '38s', style + b'Arial'), wmf_record(0x012d, 'H', 0),
                            wmf_record(0x0102, 'H', 2), wmf_record(0x0201, 'I', 0xc03020),
                            wmf_record(0x0209, 'I', 0xc03020),
                            wmf_record(0x0a32, '3hH2s2h', 9, 7, 2, 0, text, 7, 8)]
-                with patch('pyemuera.metafile_fonts.select_font', return_value=font):
+                with patch('pyemuera.metafile_fonts.select_font', return_value=font) as select:
                     bitmap = decode_metafile(wmf(records)[22:])
                 self.assertEqual((bitmap.width, bitmap.height), size)
                 self.assertEqual(bitmap.bytes_rgba(), b'\x20\x30\xc0\xff' * (size[0] * size[1]))
+                if extent == 1310:
+                    self.assertTrue(any(call.args[1] == -13 for call in select.call_args_list))
 
     def test_standard_wmf_oblique_text_cell_from_native_readback(self):
         # Explicit advances and the selected native font metrics isolate the

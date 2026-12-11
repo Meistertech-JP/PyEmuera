@@ -323,7 +323,7 @@ class TextPlayback:
             along = 1 / hypot(cosine / sx, sine / sy)
             across = abs(sy)
             outline_scale = across
-            if not sine:
+            if not sine or not cosine:
                 size = max(1, _round_signed(abs(height) * across))
                 scaled_font = size != abs(height)
                 if scaled_font:
@@ -452,7 +452,7 @@ class TextPlayback:
                         x0, x1 = anchor + cell_left, anchor + cell_right
                     else:
                         x0, x1 = anchor - cell_right, anchor - cell_left
-                if device_cell or scaled_font:
+                if not sine and (device_cell or scaled_font):
                     # Preserve the realized pixel height when the frame
                     # origin falls exactly between two device pixels.
                     pixel_height = _round_signed((ascent + descent) * across)
