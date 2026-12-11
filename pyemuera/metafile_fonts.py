@@ -304,6 +304,10 @@ class _Font:
         self.scale_x = self.scale_y if not width else width / max(1, face.advance(face.index('0')))
         self.ascent = round(self.scale_y * face.ascent)
         self.descent = round(self.scale_y * face.descent)
+        head = face.table(b'head')
+        padding = face.units // 64
+        self.oblique_cell = (max(0, _at(head, _I16, 42) + padding) * self.scale_y,
+                             max(0, padding - _at(head, _I16, 38)) * self.scale_y)
         self.shear = .2 if italic and not face.italic else 0.
         self.enlarge = 1 if weight >= 600 and face.weight < 600 else 0
 

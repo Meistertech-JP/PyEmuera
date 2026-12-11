@@ -144,6 +144,8 @@
   "test_image_metafile.MetafileTests.test_polylines_from_native_readback",
   "test_image_metafile.MetafileTests.test_portable_truetype_outline_without_system_rasterizer",
   "test_image_metafile.MetafileTests.test_standard_wmf_from_native_readback",
+  "test_image_metafile.MetafileTests.test_standard_wmf_oblique_text_cell_from_native_readback",
+  "test_image_metafile.MetafileTests.test_standard_wmf_reflects_escapement_without_mirroring_text_cells",
   "test_image_metafile.MetafileTests.test_unsupported_records_and_parameters",
   "test_image_metafile.MetafileTests.test_unsupported_vector_scope",
   "test_image_metafile.MetafileTests.test_vector_canvases_from_native_readback",

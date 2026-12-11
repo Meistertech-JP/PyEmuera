@@ -450,6 +450,30 @@ class MetafileTests(unittest.TestCase):
                 self.assertEqual((bitmap.width, bitmap.height), size)
                 self.assertEqual(bitmap.bytes_rgba(), b'\x20\x30\xc0\xff' * (size[0] * size[1]))
 
+    def test_standard_wmf_oblique_text_cell_from_native_readback(self):
+        # Explicit advances and the selected native font metrics isolate the
+        # background polygon from font selection and glyph rasterization.
+        font = SimpleNamespace(ascent=11, descent=3, oblique_cell=(2161 * 12 / 2048, 697 * 12 / 2048),
+                               glyph=lambda _character: SimpleNamespace(
+                                   left=0, top=0, width=0, height=0, coverage=b'', advance=8))
+        conditions = (
+            (300, (26, 28), '46e3e0cb3d89dca464872c8ce2cfbf236bbf9d9f60a3f4045bdd0da20d595a62'),
+            (450, (28, 28), 'ab4fd2e8c063b4e1b0dca3d692a513ff34a1e2b9f1043d92ac2908778c4f1a13'),
+            (600, (28, 26), '9f7093b05115856b7b5c9887baafb83217df59c25d3115139e7bf28e82503a37'),
+            (3150, (28, 28), 'bb39913c59c3189181a2478b64b190610cbfba15da5ab209192e686b55bc6ac7'),
+        )
+        for angle, size, digest in conditions:
+            with self.subTest(angle=angle):
+                style = pack('<5h8B', -12, 0, angle, angle, 400, 0, 0, 0, 0, 0, 0, 3, 0x22)
+                records = [wmf_record(0x0103, 'h', 8), wmf_record(0x020c, '2h', 1440, 2560),
+                           wmf_record(0x02fb, '38s', style + b'Arial'), wmf_record(0x012d, 'H', 0),
+                           wmf_record(0x0102, 'H', 2), wmf_record(0x0201, 'I', 0xc03020),
+                           wmf_record(0x0a32, '3hH2s2h', 9, 7, 2, 0, b'  ', 7, 8)]
+                with patch('pyemuera.metafile_fonts.select_font', return_value=font):
+                    bitmap = decode_metafile(wmf(records)[22:])
+                self.assertEqual((bitmap.width, bitmap.height), size)
+                self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), digest)
+
     def test_portable_truetype_outline_without_system_rasterizer(self):
         from pyemuera.metafile_fonts import _Face, _Font
 

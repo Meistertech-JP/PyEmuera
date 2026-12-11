@@ -25,6 +25,16 @@ def _recording_box(x, y, width, height, axes):
     return tuple(floor(edge + 0.5) for edge in (min(xs), min(ys), max(xs), max(ys)))
 
 
+def _rotated_cell(origin, width, height, axes):
+    # An oblique text cell projects each side onto the 28.4 device grid.
+    a, b, c, d = axes
+    matrix = a, c, b, d, 0, 0
+    ux, uy = device_subpixels(matrix, (width, 0))
+    vx, vy = device_subpixels(matrix, (0, height))
+    x, y = (_round_signed(value * 16) for value in origin)
+    return ((x, y), (x + ux, y + uy), (x + ux + vx, y + uy + vy), (x + vx, y + vy))
+
+
 def stock_font(handle):
     pitch = _STOCK_FONTS.get(handle & 0x7fffffff)
     if pitch is None:
@@ -328,12 +338,17 @@ class TextPlayback:
         horizontal = self.alignment & 6
         vertical = self.alignment & 24
         u = -dx if horizontal == 2 else -(dx // 2) if horizontal == 6 else 0
-        v = -font.descent if vertical == 8 else 0 if vertical == 24 else font.ascent
+        ascent, descent = font.ascent, font.descent
+        if self.standard_wmf and sine and cosine and hasattr(font, 'oblique_cell'):
+            # Oblique cells use the outline's vertical bounds, with a
+            # one-sixty-fourth-em margin added before device rounding.
+            ascent, descent = (((_round_signed(value * across * 16) + 15) // 16) / across
+                               for value in font.oblique_cell)
+        v = -descent if vertical == 8 else 0 if vertical == 24 else ascent
         if self.standard_wmf and horizontal == 6:
-            half_width = dx * along / 2
-            u = -_round_signed(half_width) / along
-        cell_position = run_point(u + min(0, dx), v - font.ascent)
-        cell_size = abs(dx), font.ascent + font.descent
+            u = -dx / 2 if sine and cosine else -_round_signed(dx * along / 2) / along
+        cell_position = run_point(u + min(0, dx), v - ascent)
+        cell_size = abs(dx), ascent + descent
         # Standard WMF's compatible text cell includes its far edge in the
         # ascent axis. Measure it even when the background is transparent.
         if self.standard_wmf and (not sine or not cosine):
@@ -351,11 +366,18 @@ class TextPlayback:
             bounds = x0, y0, x1, y1
             if not record_bounds and self.background_mode == 2:
                 canvas.fill(self.background, *bounds)
-        elif record_bounds:
-            bounds = _recording_box(*cell_position, *cell_size, run_axes)
-        else:
-            if self.background_mode == 2:
-                _paint(canvas, self.background, cell_position, cell_size, run_axes)
+        elif self.standard_wmf:
+            corners = _rotated_cell(cell_position, *cell_size, run_axes)
+            if record_bounds:
+                xs, ys = zip(*corners)
+                # The recorded frame encloses the quadrilateral with a
+                # two-pixel margin on each side.
+                bounds = (min(xs) // 16 - 2, min(ys) // 16 - 2,
+                          (max(xs) + 15) // 16 + 2, (max(ys) + 15) // 16 + 2)
+            elif self.background_mode == 2:
+                canvas.fill_polygon(self.background, corners, scale=16)
+        elif self.background_mode == 2:
+            _paint(canvas, self.background, cell_position, cell_size, run_axes)
         if not record_bounds:
             start_u, start_v = u, v
             for glyph, (next_x, next_y) in zip(glyphs, advances):

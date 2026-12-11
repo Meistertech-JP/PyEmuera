@@ -110,6 +110,9 @@ class Font:
         self.face_count = min(face.num_faces, 32)
         self.ascent = max(0, round(face.ascender * pixels / units))
         self.descent = max(0, round(-face.descender * pixels / units))
+        padding = units // 64
+        self.oblique_cell = (max(0, face.bbox[3] + padding) * pixels / units,
+                             max(0, padding - face.bbox[1]) * pixels / units)
         self.bold = bool(face.style_flags & 2)
         self.italic = bool(face.style_flags & 1)
         self._embolden = weight >= 600 and not self.bold
