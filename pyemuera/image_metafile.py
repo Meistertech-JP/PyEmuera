@@ -26,6 +26,7 @@ from bisect import bisect_left
 from functools import reduce
 from operator import xor
 from struct import calcsize, iter_unpack, unpack_from
+from typing import NamedTuple
 
 from .errors import Unsupported
 from .graphics_memory import Bitmap
@@ -1167,6 +1168,26 @@ class _Canvas:
             else:
                 self.fill(pen, x0, y, x1, y + 1)
 
+    def standard_wmf_unit_rectangle(self, box):
+        a, _, _, d, _, _ = self.emf_transform
+        dx, dy = device_subpixels((a, 0, 0, d, 0, 0), (1, 1))
+        nib = axis_pen_nib((dx / 16, 0, 0, dy / 16, 0, 0))
+        if nib is None:
+            self.emf_rectangle(box)
+        else:
+            self.emf_wide_rectangle(_box_corners(box), *nib)
+            if nib[1:] != (8, 8):
+                return
+        start = device_subpixels(self.emf_transform, box[:2])
+        end = device_subpixels(self.emf_transform, box[2:])
+        # A slightly enlarged logical unit pen can still have a one-pixel
+        # diameter. Its rectangle includes the two diagonal tips on the
+        # device pixel's diamond boundary, unlike the stock cosmetic pen.
+        for x, y in zip(sorted((start[0], end[0])), sorted((start[1], end[1]))):
+            px, py = (x + 8) // 16, (y + 8) // 16
+            if abs(16 * px - x) + abs(16 * py - y) == 8:
+                self.fill(self.colors['pen'], px, py, px + 1, py + 1)
+
     def emf_region(self, box, *, color=None, clip=False):
         points = [device_subpixels(self.emf_transform, point) for point in _box_corners(box)]
         if self.emf_transform[1] == self.emf_transform[2] == 0:
@@ -1333,16 +1354,79 @@ def _wmf_records(raw, offset, largest):
         yield op, payload, start
 
 
+class _StandardWmfMapping(NamedTuple):
+    origin: tuple[int, int]
+    extent: tuple[int, int]
+
+    @property
+    def transform(self):
+        sx, sy = (pixels / extent for pixels, extent in
+                  zip(_STANDARD_WMF_REFERENCE_DEVICE[:2], self.extent))
+        x, y = self.origin
+        return sx, 0, 0, sy, -x * sx, -y * sy
+
+    def point(self, point):
+        projected = []
+        for value, origin, viewport, extent in zip(
+                point, self.origin, _STANDARD_WMF_REFERENCE_DEVICE[:2], self.extent):
+            direction = -1 if extent < 0 else 1
+            # GDI snaps the linear and translation contributions separately.
+            linear = _wmf_subpixel(direction * value, viewport, abs(extent))
+            offset = _wmf_subpixel(-direction * origin, viewport, abs(extent))
+            projected.append(_round_coordinate(linear + offset, 16))
+        return tuple(projected)
+
+    def recorded_box(self, box):
+        coordinates = []
+        for lo, hi, pixels, extent in zip(box[:2], box[2:], _STANDARD_WMF_REFERENCE_DEVICE[:2], self.extent):
+            near, far = (hi, lo) if extent < 0 else (lo, hi)
+            # The recorder shortens the far edge by one reference-device
+            # pixel, keeping the rounded result in logical coordinates.
+            far += _round_coordinate(-extent, pixels)
+            if (far - near) * extent < 0:
+                return None
+            coordinates.append(sorted((near, far)))
+        return tuple(value for axis in zip(*coordinates) for value in axis)
+
+    def geometric_pen(self, width):
+        return _wmf_device_coordinate(width, _STANDARD_WMF_REFERENCE_DEVICE[0], abs(self.extent[0])) > 1
+
+    def pen_padding(self, width, *, rectangle):
+        if not self.geometric_pen(width):
+            return 0, 0
+        axes = zip(_STANDARD_WMF_REFERENCE_DEVICE[:2], map(abs, self.extent))
+        if rectangle:
+            return tuple(10 - (-(5 * width * pixels) // extent) for pixels, extent in axes)
+        return tuple(1 + (_wmf_device_coordinate(width, pixels, extent) + 1) // 2
+                     for pixels, extent in axes)
+
+
+def _standard_wmf_mapping(records):
+    if {data[0] for op, data in records if op == 'map_mode'} != {8}:
+        return None
+    origin = (0, 0)
+    extent = _STANDARD_WMF_REFERENCE_DEVICE[:2]
+    for op, data in records:
+        if op == 'window_org':
+            origin = data[::-1]
+        elif op == 'window_ext' and all(data):
+            extent = data[::-1]
+    return _StandardWmfMapping(origin, extent)
+
+
 def _play_standard_wmf(raw):
     # A standard WMF does not store a placeable frame. GDI obtains a
     # recording rectangle from the drawing and clip records before playback.
     handles, largest = _wmf_header(raw, 0)
     records = tuple((op, data) for op, data, _ in _wmf_records(raw, 18, largest))
+    mapping = _standard_wmf_mapping(records)
     layout = _Canvas(1, 1, handles, emf=True, paint=False)
-    bounds, origin = _standard_wmf_replay(records, layout, measure=True)
-    width, height, matrix = _standard_wmf_frame(bounds, origin)
-    canvas = _Canvas(width, height, handles, emf=True, frame_transform=matrix, fixed_pixel_pen=True)
-    _standard_wmf_replay(records, canvas, measure=False)
+    bounds, origin = _standard_wmf_replay(records, layout, measure=True, mapping=mapping)
+    width, height, matrix = _standard_wmf_frame(bounds, (0, 0) if mapping else origin)
+    if mapping:
+        matrix = compose(mapping.transform, matrix)
+    canvas = _Canvas(width, height, handles, emf=True, frame_transform=matrix, fixed_pixel_pen=mapping is None)
+    _standard_wmf_replay(records, canvas, measure=False, mapping=mapping)
     return canvas
 
 
@@ -1364,7 +1448,7 @@ def _standard_wmf_frame(bounds, origin):
     return width, height, compose((1, 0, 0, 1, -x, -y), matrix)
 
 
-def _standard_wmf_replay(records, canvas, *, measure):
+def _standard_wmf_replay(records, canvas, *, measure, mapping=None):
     # Standard WMF object indices are zero-based. EMF drawing routines use
     # index zero as the reserved handle, so offset this table by one.
     canvas.objects.insert(0, None)
@@ -1379,10 +1463,10 @@ def _standard_wmf_replay(records, canvas, *, measure):
             break
         if op in _WMF_MAPPING_ORDER:
             # MM_TEXT ignores SetWindowExtEx, including calls during playback.
-            if op == 'window_ext':
+            if op == 'window_ext' and mapping is None:
                 continue
-            if drawn or op == 'map_mode' and data[0] != 1:
-                raise Unsupported('Standard WMF supports a fixed pixel mapping')
+            if drawn or op == 'map_mode' and data[0] != (8 if mapping else 1):
+                raise Unsupported('Standard WMF mapping must remain fixed during playback')
             if op == 'window_org':
                 origin = data[::-1]
             continue
@@ -1395,7 +1479,8 @@ def _standard_wmf_replay(records, canvas, *, measure):
                 style, width, height, color = data
                 if width > 1 and style in _COSMETIC_PEN_PATTERNS:
                     style = 0
-                canvas.create(_pen(style, width, height, color, IDENTITY), handle)
+                pen_transform = canvas.emf_transform if mapping else IDENTITY
+                canvas.create(_pen(style, width, height, color, pen_transform), handle)
                 pen_widths[handle] = width
             else:
                 canvas.create(_brush(*data), handle)
@@ -1419,7 +1504,10 @@ def _standard_wmf_replay(records, canvas, *, measure):
             if op == 'line_to':
                 drawn = True
                 if measure:
-                    shape = _standard_wmf_extent(op, (canvas.position, point), canvas)
+                    endpoints = (canvas.position, point)
+                    if mapping:
+                        endpoints = map(mapping.point, endpoints)
+                    shape = _standard_wmf_extent(op, endpoints, canvas, mapping)
                     box = _accumulate_wmf_bounds(box, shape, clip)
                 elif canvas.position == point and one_pixel_pen:
                     x, y = canvas.device(point, (0, 0), None)
@@ -1431,13 +1519,21 @@ def _standard_wmf_replay(records, canvas, *, measure):
         elif op in ('polygon', 'polyline', 'rectangle', 'ellipse', 'clip'):
             drawn = True
             if op in ('polygon', 'polyline'):
-                shape = _standard_wmf_extent(op, (point for figure in data for point in figure), canvas)
+                points = (point for figure in data for point in figure)
+                if mapping:
+                    points = map(mapping.point, points)
+                shape = _standard_wmf_extent(op, points, canvas, mapping)
                 if not measure:
                     canvas.vector(op, data)
             else:
                 y1, x1, y0, x0 = data
                 left, right = sorted((x0, x1))
                 top, bottom = sorted((y0, y1))
+                logical = left, top, right, bottom
+                if mapping and measure:
+                    start, stop = mapping.point(logical[:2]), mapping.point(logical[2:])
+                    left, right = sorted((start[0], stop[0]))
+                    top, bottom = sorted((start[1], stop[1]))
                 if op == 'clip':
                     if measure:
                         clip = _intersect_boxes(clip, (left, top, right, bottom))
@@ -1447,9 +1543,18 @@ def _standard_wmf_replay(records, canvas, *, measure):
                 if left == right or top == bottom:
                     continue
                 inclusive = left, top, right - 1, bottom - 1
-                shape = _standard_wmf_extent(op, (inclusive[:2], inclusive[2:]), canvas)
+                shape = _standard_wmf_extent(op, (inclusive[:2], inclusive[2:]), canvas, mapping)
                 if not measure and shape is not None:
-                    if right - left == bottom - top == 1 and canvas.emf_pen_width == 1:
+                    if mapping:
+                        recorded = mapping.recorded_box(logical)
+                        if recorded is not None:
+                            if op == 'ellipse':
+                                canvas.emf_ellipse(recorded)
+                            elif one_pixel_pen and not canvas.pen_pattern and canvas.emf_outline_pen:
+                                canvas.standard_wmf_unit_rectangle(recorded)
+                            else:
+                                canvas.emf_rectangle(recorded)
+                    elif right - left == bottom - top == 1 and canvas.emf_pen_width == 1:
                         # A one-pixel box or ellipse paints only for an
                         # explicit unit-width pen. A cosmetic pen has no edge.
                         if one_pixel_pen:
@@ -1470,7 +1575,7 @@ def _standard_wmf_replay(records, canvas, *, measure):
     return box, origin
 
 
-def _standard_wmf_extent(op, points, canvas):
+def _standard_wmf_extent(op, points, canvas, mapping=None):
     xs, ys = zip(*points)
     left, top, right, bottom = min(xs), min(ys), max(xs) + 1, max(ys) + 1
     width = canvas.emf_pen_width
@@ -1482,6 +1587,9 @@ def _standard_wmf_extent(op, points, canvas):
         if min(right - left, bottom - top) <= 1:
             return None
         return left - 1, top - 1, right, bottom
+    if mapping:
+        x_pad, y_pad = mapping.pen_padding(width, rectangle=op == 'rectangle') if canvas.selection['pen'] else (0, 0)
+        return left - x_pad, top - y_pad, right + x_pad, bottom + y_pad
     if width <= 1:
         return left, top, right, bottom
     # GDI inflates the recorded bounds more than the actual stroke. For

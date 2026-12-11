@@ -256,5 +256,158 @@
       8
     ],
     "rgba_sha256": "4c1d55736c96b256dd65471589b8e2f7e0a051a15c30ce0dc9e452a964d4d256"
+  },
+  {
+    "name": "wmf-anisotropic-rectangle-matrix-01-18",
+    "metafile_base64": "AQAJAAADIQAAAAMABwAAAAAABAAAAAMBCAAFAAAACwICAP3/BQAAAAwCoAUACgcAAAAbBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      10,
+      7
+    ],
+    "rgba_sha256": "0801f598947d32ca95624be79787cef68bb14c10d7f8eb5138db5deb98f6aaf5"
+  },
+  {
+    "name": "wmf-anisotropic-rectangle-matrix-01-20",
+    "metafile_base64": "AQAJAAADIQAAAAMABwAAAAAABAAAAAMBCAAFAAAACwICAP3/BQAAAAwCoAUABQcAAAAbBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      20,
+      7
+    ],
+    "rgba_sha256": "ff5b0d9172f49debc5e733e3f6e68d8384e5b1be6b2415f40eb003b5fef2c4c7"
+  },
+  {
+    "name": "wmf-anisotropic-rectangle-matrix-01-22",
+    "metafile_base64": "AQAJAAADIQAAAAMABwAAAAAABAAAAAMBCAAFAAAACwICAP3/BQAAAAwC0AIACgcAAAAbBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      10,
+      14
+    ],
+    "rgba_sha256": "8c47218bd6e79cd1dc09f0dc0b18da51973475705189382118f05a09aec722b8"
+  },
+  {
+    "name": "wmf-anisotropic-rectangle-matrix-01-24",
+    "metafile_base64": "AQAJAAADIQAAAAMABwAAAAAABAAAAAMBCAAFAAAACwICAP3/BQAAAAwCHgWYCAcAAAAbBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      12,
+      8
+    ],
+    "rgba_sha256": "5d46dd22dc1227d0451c74da4a84dc0cfadb7910195f559192464ed94d97414b"
+  },
+  {
+    "name": "wmf-anisotropic-rectangle-matrix-01-27",
+    "metafile_base64": "AQAJAAADIQAAAAMABwAAAAAABAAAAAMBCAAFAAAACwL9/wIABQAAAAwCwAYADAcAAAAbBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      8,
+      6
+    ],
+    "rgba_sha256": "81e090ccf00a5c09d376fa848b00b5b279ef3f7fba394af0fd8ecc065cbf0266"
+  },
+  {
+    "name": "wmf-anisotropic-rectangle-matrix-01-32",
+    "metafile_base64": "AQAJAAADIQAAAAMABwAAAAAABAAAAAMBCAAFAAAACwICAP3/BQAAAAwCoAUA9gcAAAAbBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      10,
+      7
+    ],
+    "rgba_sha256": "0801f598947d32ca95624be79787cef68bb14c10d7f8eb5138db5deb98f6aaf5"
+  },
+  {
+    "name": "wmf-anisotropic-shapes-01-00",
+    "metafile_base64": "AQAJAAADJAAAAAMABQAAAAAABAAAAAMBCAAFAAAACwICAP3/BQAAAAwCoAUABQUAAAAUAgUABAAFAAAAEwIMAA4AAwAAAAAA",
+    "size": [
+      21,
+      8
+    ],
+    "rgba_sha256": "36f888126fa8c23521e472d9d40169e89bd21df35843349d8b4fd58fd9a630fc"
+  },
+  {
+    "name": "wmf-anisotropic-shapes-01-06",
+    "metafile_base64": "AQAJAAADJAAAAAMACgAAAAAABAAAAAMBCAAFAAAACwICAP3/BQAAAAwCHgWYCAoAAAAkAwMABAAFAA4ADAAHAAoAAwAAAAAA",
+    "size": [
+      13,
+      9
+    ],
+    "rgba_sha256": "c0ffc3fa6851b79f08c2015485b6803f0065c6aed6cc494fd1e3025c9b123873"
+  },
+  {
+    "name": "wmf-anisotropic-shapes-01-11",
+    "metafile_base64": "AQAJAAADIQAAAAMABwAAAAAABAAAAAMBCAAFAAAACwICAP3/BQAAAAwCoAUA+wcAAAAYBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      20,
+      7
+    ],
+    "rgba_sha256": "93b4ab3480d94c8ea222ee12e3c768d48d4be6950462717afc864f1132c42b96"
+  },
+  {
+    "name": "wmf-anisotropic-shapes-01-14",
+    "metafile_base64": "AQAJAAADKAAAAAMABwAAAAAABAAAAAMBCAAFAAAACwICAP3/BQAAAAwCHgWYCAcAAAAWBAoADAAHAAUABwAAABsEDAAOAAUABAADAAAAAAA=",
+    "size": [
+      8,
+      3
+    ],
+    "rgba_sha256": "ce65609cc564ce3d8cb72d46bc44cd5495afbad7bc61b5edfa0799baa5063191"
+  },
+  {
+    "name": "wmf-anisotropic-shapes-01-16",
+    "metafile_base64": "AQAJAAADLQAAAAMACAAAAAAABAAAAAMBCAAFAAAACwICAP3/BQAAAAwCoAUABQgAAAD6AgAAAwAAANCAIAAEAAAALQEAAAcAAAAbBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      100,
+      57
+    ],
+    "rgba_sha256": "431e9710506080854e6de84411e69c636a828ef213a4465fe0e86162ea71b4dc"
+  },
+  {
+    "name": "wmf-anisotropic-pen-controls-01-02",
+    "metafile_base64": "AQAJAAADLQAAAAMACAAAAAAABAAAAAMBCAAFAAAACwICAP3/BQAAAAwCHgWYCAgAAAD6AgUAAQAAANCAIAAEAAAALQEAAAcAAAAbBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      11,
+      7
+    ],
+    "rgba_sha256": "57216f2cd51168872c967f1f702f86712ad55b7fb8b60d64637e15a3af809bab"
+  },
+  {
+    "name": "wmf-anisotropic-pen-controls-01-11",
+    "metafile_base64": "AQAJAAADLQAAAAMACAAAAAAABAAAAAMBCAAFAAAACwICAP3/BQAAAAwCQAsAFAgAAAD6AgAAAwAAANCAIAAEAAAALQEAAAcAAAAYBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      9,
+      7
+    ],
+    "rgba_sha256": "e122c0ceb1b52fbaa38ad9119a3559db6abe104dd8ceca21aee989129e9d16c2"
+  },
+  {
+    "name": "wmf-anisotropic-pen-controls-01-20",
+    "metafile_base64": "AQAJAAADLQAAAAMACAAAAAAABAAAAAMBCAAFAAAACwICAP3/BQAAAAwCoAUABQgAAAD6AgAAAQAAANCAIAAEAAAALQEAAAcAAAAbBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      60,
+      37
+    ],
+    "rgba_sha256": "fd1f3e07ee049e916b654142f3c397d1219a7f047c41389d0b1fde210accca4a"
+  },
+  {
+    "name": "wmf-anisotropic-pen-controls-01-22",
+    "metafile_base64": "AQAJAAADLQAAAAMACAAAAAAABAAAAAMBCAAFAAAACwICAP3/BQAAAAwCHgWYCAgAAAD6AgAAAQAAANCAIAAEAAAALQEAAAcAAAAbBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      12,
+      8
+    ],
+    "rgba_sha256": "918ed59e0f577d809c67965a61049c309804f386c67580ce9ff2fd8dfc63d226"
+  },
+  {
+    "name": "wmf-anisotropic-reflected-unit-42",
+    "metafile_base64": "AQAJAAADLQAAAAMACAAAAAAABAAAAAMBCAAFAAAACwIIAPn/BQAAAAwCDvwqBwgAAAD6AgAAAQAAANCAIAAEAAAALQEAAAcAAAAbBAwACwAAAAAAAwAAAAAA",
+    "size": [
+      15,
+      17
+    ],
+    "rgba_sha256": "69a03ca489acf6ca4ed63edfb89a0feb83ee55f4b84b7666a4b0adbba267e325"
+  },
+  {
+    "name": "wmf-anisotropic-reflected-unit-47",
+    "metafile_base64": "AQAJAAADLQAAAAMACAAAAAAABAAAAAMBCAAFAAAACwL7/wYABQAAAAwCDvwqBwgAAAD6AgAAAQAAANCAIAAEAAAALQEAAAcAAAAbBBcAFgAMAAkAAwAAAAAA",
+    "size": [
+      18,
+      16
+    ],
+    "rgba_sha256": "93f9c48dc3469df805c64b198c75fed838a6cf8112936f2c0556b76367daae8a"
   }
 ]

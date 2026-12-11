@@ -795,7 +795,7 @@ class MetafileTests(unittest.TestCase):
             wmf([wmf_record(0x0626, 'HH', 1, 0)]),  # unhandled escape
             wmf([wmf_record(0x02FC, 'HIH', 2, 0, 1)]),  # hatch brush
             emf([emf_record(38, 'IIiiI', 1, 7, 3, 0, 0)]),  # user-defined pen style
-            wmf([wmf_record(0x0103, 'h', 8), wmf_record(0x020C, 'hh', 8, 8)])[22:],  # standard anisotropic mapping
+            wmf([wmf_record(0x0103, 'h', 7), wmf_record(0x020C, 'hh', 8, 8)])[22:],  # standard isotropic mapping
         ]
         for raw in samples:
             with self.subTest(raw=raw[:12]):
