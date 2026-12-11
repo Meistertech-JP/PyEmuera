@@ -96,6 +96,14 @@ def _place_cap(center, cap, sx, sy):
     return [(x + sx * u, y + sy * v) for u, v in cap]
 
 
+def round_pen_support_index(vertices, direction, width):
+    """Resolve the circular pen's support with the same ties as a line."""
+    cap, _ = _line_caps((0, 0), direction, width, direction)
+    dx, dy = direction
+    tip = max((cap[0], cap[-1]), key=lambda point: point[0] * dy - point[1] * dx)
+    return vertices.index(tip)
+
+
 def line_outline(start, end, width, *, subpixels=False):
     """Return a closed polygon in sixteenths of a device pixel."""
     if not subpixels:

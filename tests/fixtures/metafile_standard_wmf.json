@@ -175,5 +175,59 @@
     "metafile_base64": "AQAJAAADHwAAAAMABwAAAAAABQAAAAsC+P8JAAcAAAAWBAcADAAGAAcABwAAABgEDwARAAUABAADAAAAAAA=",
     "size": [5, 1],
     "rgba_sha256": "9a8dcd3f9ff7aa3114e141f03c12989d363ea81fd74c02eea63c5f41489cb17a"
+  },
+  {
+    "name": "wmf-winding-ellipse-w6-3x2-clipTrue-brush0",
+    "metafile_base64": "AQAJAAADMQAAAAMACAAAAAAACAAAAPoCAAAGAAAA0IAgAAQAAAAtAQAABwAAAPwCAAAAgCAAAAAEAAAALQEBAAcAAAAWBAcABQAAAAAABwAAABgEAAABAP7//v8DAAAAAAA=",
+    "size": [
+      5,
+      4
+    ],
+    "rgba_sha256": "65e6f0d49fd59d2b829410a14e919796a23aca83183e7b5ae57e855a77c5aa6f"
+  },
+  {
+    "name": "wmf-winding-ellipse-w6-3x2-clipTrue-brush1",
+    "metafile_base64": "AQAJAAADMQAAAAMACAAAAAAACAAAAPoCAAAGAAAA0IAgAAQAAAAtAQAABwAAAPwCAQAAgCAAAAAEAAAALQEBAAcAAAAWBAcABQAAAAAABwAAABgEAAABAP7//v8DAAAAAAA=",
+    "size": [
+      5,
+      4
+    ],
+    "rgba_sha256": "65e6f0d49fd59d2b829410a14e919796a23aca83183e7b5ae57e855a77c5aa6f"
+  },
+  {
+    "name": "wmf-winding-ellipse-w4-9x8-clipFalse-brush1",
+    "metafile_base64": "AQAJAAADKgAAAAMACAAAAAAACAAAAPoCAAAEAAAA0IAgAAQAAAAtAQAABwAAAPwCAQAAgCAAAAAEAAAALQEBAAcAAAAYBAYABwD+//7/AwAAAAAA",
+    "size": [
+      15,
+      14
+    ],
+    "rgba_sha256": "1025a1366f05595960fa2fceed550c2b00d0ed405e26947496e0e4ba421cd2e4"
+  },
+  {
+    "name": "wmf-winding-ellipse-w2-10x7-clipFalse-brush1",
+    "metafile_base64": "AQAJAAADKgAAAAMACAAAAAAACAAAAPoCAAACAAAA0IAgAAQAAAAtAQAABwAAAPwCAQAAgCAAAAAEAAAALQEBAAcAAAAYBAUACAD+//7/AwAAAAAA",
+    "size": [
+      14,
+      11
+    ],
+    "rgba_sha256": "b720c0371714fb7b7b50c256b26c23c69c11a6918edd3e5cb6e908b53a869b7c"
+  },
+  {
+    "name": "wmf-winding-ellipse-w6-7x10-clipFalse-brush1",
+    "metafile_base64": "AQAJAAADKgAAAAMACAAAAAAACAAAAPoCAAAGAAAA0IAgAAQAAAAtAQAABwAAAPwCAQAAgCAAAAAEAAAALQEBAAcAAAAYBAgABQD+//7/AwAAAAAA",
+    "size": [
+      15,
+      18
+    ],
+    "rgba_sha256": "f203daf5f3d0e1d1880f16a3bd3f124aa0684515bdf9b3a22fc5c95e43b94bda"
+  },
+  {
+    "name": "wmf-winding-ellipse-alternate-6x7-pen4-origin-7,3-clip1",
+    "metafile_base64": "AQAJAAADMQAAAAMACAAAAAAACAAAAPoCAAAEAAAA0IAgAAQAAAAtAQAABwAAAPwCAQAAAAAAAAAEAAAALQEBAAcAAAAWBAoA/v8EAPn/BwAAABgECgD//wMA+f8DAAAAAAA=",
+    "size": [
+      5,
+      6
+    ],
+    "rgba_sha256": "4fce95fde9f1fd9d5c4f738112d53cf6ec78e2974ab2607d29189eda2c709d6f"
   }
 ]

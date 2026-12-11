@@ -6,7 +6,7 @@ from struct import pack, unpack
 from typing import NamedTuple
 
 from .errors import Unsupported
-from .metafile_stroke import ROUND_PEN_WIDTHS
+from .metafile_stroke import ROUND_PEN_WIDTHS, round_pen_support_index
 
 
 IDENTITY = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
@@ -177,11 +177,10 @@ def pen_has_outline(matrix):
 
 def round_pen_width(matrix, logical_width):
     """Select the round nib after quantizing the transformed diameter."""
-    a, b, c, d, _, _ = matrix
+    a, b, c, d = (_subpixel(_float32(logical_width * component)) for component in matrix[:4])
     if not (a == d and b == -c or a == -d and b == c):
         return None
-    dx, dy = (_subpixel(_float32(logical_width * component)) for component in (a, b))
-    diameter = (isqrt(dx * dx + dy * dy) + 8) // 16
+    diameter = (isqrt(a * a + b * b) + 8) // 16
     return diameter if diameter in ROUND_PEN_WIDTHS else None
 
 
@@ -571,6 +570,15 @@ def transformed_solid_pen(matrix, width):
     return pen
 
 
+def standard_wmf_device_pen(matrix, width):
+    """Resolve a pixel-mapped WMF pen after the physical frame projection."""
+    a, _, _, d, _, _ = matrix
+    x, y = (_subpixel(_float32(width * component)) for component in (a, d))
+    # A difference of one sixteenth selects the elliptic nib even if both
+    # radii subsequently round to the same half-device-pixel grid.
+    return width if x == y else transformed_solid_pen(matrix, width)
+
+
 def affine_pen_axes(matrix, *, rectangle=False):
     """Resolve the quantized pen axes and the stroke path used to draw them."""
     a, b, c, d, _, _ = matrix
@@ -754,7 +762,8 @@ def wmf_point_rectangle_outline(center, vertices):
     return outline
 
 
-def elliptic_pen_contours(points, vertices, *, thickened=False, closed=True, directions=None, dashed=False):
+def elliptic_pen_contours(points, vertices, *, thickened=False, closed=True, directions=None, dashed=False,
+                          round_width=None):
     if len(points) < 2:
         return ()
     following = points[1:] + points[:1] if closed else points[1:]
@@ -773,6 +782,9 @@ def elliptic_pen_contours(points, vertices, *, thickened=False, closed=True, dir
             if edge == (0, 0):
                 edge, chord = (1, 0), (0, 0)
             supports.append(_pen_support_index(vertices, edge, (0, 0) if snapped_join else chord))
+    elif round_width is not None:
+        supports = [round_pen_support_index(vertices, edge if edge != (0, 0) else (1, 0), round_width)
+                    for edge in edges]
     else:
         supports = [_pen_support_index(vertices, edge if edge != (0, 0) else (1, 0)) for edge in edges]
     normals = [_snap_pen_tip(vertices[index]) for index in supports]

@@ -34,7 +34,7 @@ from .metafile_emf import (
     affine_pen_point_outline, affine_wide_pen_tied_edges, axis_elliptic_pen, axis_pen_nib, compose,
     collapsed_rectangle_contours, cosmetic_line_extent, cosmetic_line_pixels,
     device_subpixels, ellipse_path, elliptic_pen_contours, emf_arc_path, geometric_style_paths,
-    pen_has_outline, physical_frame, round_pen_width, snap_text_cursor, transformed_solid_pen,
+    pen_has_outline, physical_frame, round_pen_width, snap_text_cursor, standard_wmf_device_pen, transformed_solid_pen,
     widened_outline, wmf_point_rectangle_outline, world_transform,
 )
 from .metafile_stroke import line_outline, path_outlines, round_pen_vertices
@@ -566,7 +566,7 @@ class _Canvas:
 
     def emf_device_pen(self):
         if self.fixed_pixel_pen:
-            return self.emf_pen_width
+            return standard_wmf_device_pen(self.emf_transform, self.emf_pen_width)
         width = round_pen_width(self.emf_transform, self.emf_pen_width)
         if width is not None:
             return width
@@ -879,8 +879,14 @@ class _Canvas:
         self.fill_elliptic_stroke(subpixels, pen, closed=closed)
 
     def fill_elliptic_stroke(self, points, pen, *, closed, directions=None):
-        contours = elliptic_pen_contours(points, pen.vertices, thickened=pen.repaired_axis,
-                                        closed=closed, directions=directions)
+        if isinstance(pen, int):
+            vertices = round_pen_vertices(pen)
+            self.charge_vector_work(len(points) * len(vertices))
+            contours = elliptic_pen_contours(points, vertices, closed=closed, directions=directions,
+                                            round_width=pen)
+        else:
+            contours = elliptic_pen_contours(points, pen.vertices, thickened=pen.repaired_axis,
+                                            closed=closed, directions=directions)
         if not contours:
             return
         _, top, _, bottom = self.clip
@@ -1054,9 +1060,10 @@ class _Canvas:
     def draw_ellipse(self, corners, pen):
         brush = self.colors['brush']
         # Filling flattens the path before the outline is widened. With a
-        # null brush, the round pen still uses the original curve tangents.
+        # null brush, a wide pen still uses the original curve tangents.
         round_outline = isinstance(pen, int) and pen > 1
-        retain_tangents = brush is None and self.emf_pen_width > 1 and (bool(self.pen_pattern) or round_outline)
+        curved_outline = round_outline or (isinstance(pen, AffinePen) and bool(pen.vertices))
+        retain_tangents = brush is None and (curved_outline or bool(self.pen_pattern and self.emf_pen_width > 1))
         points, tangents = ellipse_path(*corners, null_pen=self.colors['pen'] is None, inclusive_box=self.emf,
                                        retain_tangents=retain_tangents)
         if not points:
@@ -1088,8 +1095,13 @@ class _Canvas:
                 edges = [(point, direction) for i, (point, direction) in enumerate(zip(points, tangents, strict=True))
                          if point != points[(i + 1) % len(points)]]
                 points, tangents = zip(*edges)
-            self.stroke_path(points, None if pen == 1 else pen, closed=True, subpixels=True,
-                             directions=tangents or None)
+            if brush is None and round_outline:
+                # Paint the inner and outer winding boundaries together. A
+                # round cap on every flattened edge can overpaint these joins.
+                self.fill_elliptic_stroke(points, pen, closed=True, directions=tangents or None)
+            else:
+                self.stroke_path(points, None if pen == 1 else pen, closed=True, subpixels=True,
+                                 directions=tangents or None)
 
     def emf_rectangle(self, box):
         x0, y0, x1, y1 = box
