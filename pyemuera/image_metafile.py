@@ -1338,9 +1338,6 @@ def _standard_wmf_frame(bounds, origin):
     if bounds is None:
         return 2, 2, IDENTITY
     left, top, right, bottom = bounds
-    width, height = right - left, bottom - top
-    if min(width, height) == 1:
-        return width, height, (1, 0, 0, 1, -left, -top)
     x, y = origin
     px, py, mm_x, mm_y = _STANDARD_WMF_REFERENCE_DEVICE
     # Recording writes inclusive bounds in hundredths of a millimeter.
@@ -1351,7 +1348,7 @@ def _standard_wmf_frame(bounds, origin):
         _round_coordinate((right - x - 1) * 100 * mm_x, px),
         _round_coordinate((bottom - y - 1) * 100 * mm_y, py),
     )
-    width, height, matrix = physical_frame(frame, _STANDARD_WMF_REFERENCE_DEVICE)
+    width, height, matrix = physical_frame(frame, _STANDARD_WMF_REFERENCE_DEVICE, allow_single_pixel=True)
     return width, height, compose((1, 0, 0, 1, -x, -y), matrix)
 
 

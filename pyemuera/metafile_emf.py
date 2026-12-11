@@ -83,6 +83,10 @@ def _bitmap_axis(start, end, pixels, millimeters):
 
 
 def _playback_axis(start, end, pixels, millimeters, axis, apply_scale):
+    if start == end:
+        # A one-pixel standard-WMF recording has identical frame endpoints.
+        # GDI uses one recording unit to map that axis into the destination.
+        return _float32_down(100 * millimeters / pixels), _float32_down(-start)
     dimension, offset, scale, shift = axis
     if not apply_scale:
         scale = 1.0
@@ -103,10 +107,11 @@ def _playback_axis(start, end, pixels, millimeters, axis, apply_scale):
     return playback_scale, playback_origin
 
 
-def physical_frame(box, device):
+def physical_frame(box, device, *, allow_single_pixel=False):
     left, top, right, bottom = box
     px, py, mm_x, mm_y = device
-    if not (min(device) > 0 and right > left and bottom > top):
+    if (min(device) <= 0 or right < left or bottom < top
+            or (not allow_single_pixel and (left == right or top == bottom))):
         raise ValueError('Invalid EMF physical frame or reference device')
     if max(map(abs, (*box, *device))) >= 1 << 24:
         raise Unsupported('EMF reference device or frame exceeds the coordinate range')

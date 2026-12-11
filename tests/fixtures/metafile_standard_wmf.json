@@ -151,5 +151,29 @@
       12
     ],
     "rgba_sha256": "41bd17cb0a016542fbbb8ed0a1f45f0ff8311ba4eabcd900a4317c249bed09a4"
+  },
+  {
+    "name": "wmf-clip-1x5-0,0-0418",
+    "metafile_base64": "AQAJAAADHwAAAAMABwAAAAAABQAAAAsCAAAAAAcAAAAWBAsACAAGAAcABwAAABgEDwARAAUABAADAAAAAAA=",
+    "size": [1, 5],
+    "rgba_sha256": "8ea1d0df11922313991e460fc5b3943ca4d1c4b64998ef52c9b4f6a3ec4b7e50"
+  },
+  {
+    "name": "wmf-clip-5x1-0,0-0418",
+    "metafile_base64": "AQAJAAADHwAAAAMABwAAAAAABQAAAAsCAAAAAAcAAAAWBAcADAAGAAcABwAAABgEDwARAAUABAADAAAAAAA=",
+    "size": [5, 1],
+    "rgba_sha256": "9a8dcd3f9ff7aa3114e141f03c12989d363ea81fd74c02eea63c5f41489cb17a"
+  },
+  {
+    "name": "wmf-clip-5x1--8,6-0418",
+    "metafile_base64": "AQAJAAADHwAAAAMABwAAAAAABQAAAAsCBgD4/wcAAAAWBAcADAAGAAcABwAAABgEDwARAAUABAADAAAAAAA=",
+    "size": [5, 1],
+    "rgba_sha256": "9a8dcd3f9ff7aa3114e141f03c12989d363ea81fd74c02eea63c5f41489cb17a"
+  },
+  {
+    "name": "wmf-clip-5x1-9,-8-0418",
+    "metafile_base64": "AQAJAAADHwAAAAMABwAAAAAABQAAAAsC+P8JAAcAAAAWBAcADAAGAAcABwAAABgEDwARAAUABAADAAAAAAA=",
+    "size": [5, 1],
+    "rgba_sha256": "9a8dcd3f9ff7aa3114e141f03c12989d363ea81fd74c02eea63c5f41489cb17a"
   }
 ]
