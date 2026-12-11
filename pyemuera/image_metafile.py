@@ -11,7 +11,7 @@ WMF text uses the same placeable frame and positive window mapping as shapes.
 EMF playback maps a physical frame to the device-pixel grid and applies
 affine world transforms for vector shapes and rectangular regions.
 EMF plays round and elliptic strokes within the measured range, including geometric dash patterns.
-It draws open elliptical arcs in the default counterclockwise direction.
+EMF draws elliptical arcs, chords and pie wedges in the selected arc direction.
 
 Remaining families require separate playback rules: curves, paths,
 other clipping, bitmaps
@@ -33,7 +33,7 @@ from .metafile_emf import (
     AffinePen, IDENTITY, affine_pen_axes, affine_pen_edge_pixels, affine_pen_outline_parts,
     affine_pen_point_outline, affine_wide_pen_tied_edges, axis_elliptic_pen, axis_pen_nib, compose,
     collapsed_rectangle_contours, cosmetic_line_extent, cosmetic_line_pixels,
-    device_subpixels, ellipse_points, elliptic_pen_contours, emf_arc_path, geometric_style_paths,
+    device_subpixels, ellipse_path, elliptic_pen_contours, emf_arc_path, geometric_style_paths,
     pen_has_outline, physical_frame, round_pen_width, snap_text_cursor, transformed_solid_pen,
     widened_outline, wmf_point_rectangle_outline, world_transform,
 )
@@ -108,6 +108,7 @@ _EMF_RECORDS = {
     46: ('chord', '8i'),
     47: ('pie', '8i'),
     54: ('line_to', '2i'),
+    57: ('arc_direction', 'I'),
     82: ('create_font', None),
     83: ('text_basic', None),
     84: ('text_wide', None),
@@ -399,6 +400,7 @@ class _Canvas:
         self.emf_frame_transform = frame_transform
         self.emf_world_transform = IDENTITY
         self.emf_transform = frame_transform
+        self.emf_clockwise = False
         self.objects = [None] * handles
         self.selection = {'pen': None, 'brush': None, 'font': None}
         self.colors = {'pen': _BLACK, 'brush': _WHITE, 'font': None}
@@ -986,6 +988,8 @@ class _Canvas:
             raise Unsupported('Metafile ellipse exceeds the coordinate range')
         left, right = sorted((left, right))
         top, bottom = sorted((top, bottom))
+        if self.emf_clockwise:
+            top, bottom = bottom, top
         corners = tuple(device_subpixels(self.emf_transform, corner)
                         for corner in ((right, top), (left, top), (left, bottom)))
         if any(abs(value) >= 1 << 31 for corner in corners for value in corner):
@@ -1006,7 +1010,8 @@ class _Canvas:
     def emf_arc(self, op, args):
         closed = op != 'arc'
         points, directions = emf_arc_path(self.emf_transform, args, kind=op,
-                                         null_pen=closed and self.colors['pen'] is None)
+                                         null_pen=closed and self.colors['pen'] is None,
+                                         clockwise=self.emf_clockwise)
         self.charge_vector_work(len(points))
         if closed:
             brush = self.colors['brush']
@@ -1041,7 +1046,10 @@ class _Canvas:
         self.stroke_path(points, None if pen == 1 else pen, closed=closed, subpixels=True)
 
     def draw_ellipse(self, corners, pen):
-        points = ellipse_points(*corners, null_pen=self.colors['pen'] is None, inclusive_box=self.emf)
+        brush = self.colors['brush']
+        points, tangents = ellipse_path(*corners, null_pen=self.colors['pen'] is None, inclusive_box=self.emf,
+                                       retain_tangents=brush is None and bool(self.pen_pattern)
+                                       and self.emf_pen_width > 1)
         if not points:
             return
         self.charge_vector_work(len(points))
@@ -1056,10 +1064,10 @@ class _Canvas:
             elif pen is not None and pen > 1:
                 self.stroke(point, point, pen, subpixels=True)
             return
-        self.fill_polygon(self.colors['brush'], points, scale=16)
+        self.fill_polygon(brush, points, scale=16)
         if self.pen_pattern:
             if self.emf_pen_width > 1:
-                self.emf_geometric_style(points, pen, closed=True)
+                self.emf_geometric_style(points, pen, closed=True, directions=tangents or None)
             else:
                 self.styled_path(points, closed=True)
         elif isinstance(pen, AffinePen) and not pen.vertices:
@@ -1233,6 +1241,9 @@ def _play_emf(raw, *, paint):
         elif op == 'polygon_fill_mode':
             # Native metafile playback treats unrecognized values as alternate.
             canvas.winding_fill = p[0] == 2
+        elif op == 'arc_direction':
+            if p[0] in (1, 2):
+                canvas.emf_clockwise = p[0] == 2
         elif op in _VECTOR_OPS:
             canvas.vector(op, p)
         elif op == 'create_pen':

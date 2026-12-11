@@ -260,7 +260,31 @@ def _null_pen_box_expansion(top_right, bottom_left):
     return dx, dy
 
 
-def ellipse_points(top_right, top_left, bottom_left, *, null_pen, inclusive_box):
+def _flatten_conic(start, curves, *, retain_tangents):
+    outline = [start]
+    directions = []
+    for first, second, end in curves:
+        scaled = (tuple(value * _PEN_CURVE_UNIT for value in point)
+                  for point in (start, first, second, end))
+        flattened = [start, *_bezier_endpoints(*scaled)]
+        if retain_tangents:
+            edges = [_offset(b, _opposite(a)) for a, b in zip(flattened, flattened[1:])]
+            # The first and last edges of a flattened cubic use its original
+            # tangents for widening. Dash positions use the flattened chords.
+            if len(edges) > 1:
+                incoming = _offset(first, _opposite(start))
+                outgoing = _offset(end, _opposite(second))
+                if incoming != (0, 0):
+                    edges[0] = incoming
+                if outgoing != (0, 0):
+                    edges[-1] = outgoing
+            directions.extend(edges)
+        outline.extend(flattened[1:])
+        start = end
+    return outline, directions
+
+
+def ellipse_path(top_right, top_left, bottom_left, *, null_pen, inclusive_box, retain_tangents):
     """Flatten an ellipse given three device-space box corners in sixteenths."""
     far_edge = 16
     expansion = _null_pen_box_expansion(top_right, bottom_left) if null_pen else None
@@ -273,7 +297,7 @@ def ellipse_points(top_right, top_left, bottom_left, *, null_pen, inclusive_box)
         far_edge = 32
     if not inclusive_box:
         if top_right[0] - top_left[0] < far_edge or bottom_left[1] - top_left[1] < far_edge:
-            return ()
+            return (), []
         top_right = _offset(top_right, (-far_edge, 0))
         bottom_left = _offset(bottom_left, (0, -far_edge))
     horizontal = tuple(b - a for a, b in zip(top_left, top_right))
@@ -293,12 +317,8 @@ def ellipse_points(top_right, top_left, bottom_left, *, null_pen, inclusive_box)
          _offset(bottom_left, x_axis)),
         (_offset(bottom_right, _opposite(x_control)), _offset(bottom_right, y_control), start),
     )
-    outline = [start]
-    for first, second, end in curves:
-        outline.extend(_bezier_endpoints(*(tuple(value * _PEN_CURVE_UNIT for value in point)
-                                           for point in (start, first, second, end))))
-        start = end
-    return outline[:-1]
+    outline, directions = _flatten_conic(start, curves, retain_tangents=retain_tangents)
+    return outline[:-1], directions
 
 
 _ARC_SINE = tuple(_float32(sin(index * pi / 64)) for index in range(33))
@@ -387,7 +407,7 @@ def _arc_partial(start_angle, end_angle, start, end):
     return (*handles, end)
 
 
-def emf_arc_path(matrix, args, *, kind='arc', null_pen=False):
+def emf_arc_path(matrix, args, *, kind='arc', null_pen=False, clockwise=False):
     """Flatten the conic and retain the direction used to widen each edge."""
     x0, y0, x1, y1, start_x, start_y, end_x, end_y = args
     if max(map(abs, args)) > 32768:
@@ -397,13 +417,18 @@ def emf_arc_path(matrix, args, *, kind='arc', null_pen=False):
     width, height = right - left, bottom - top
     if width and height:
         center_x, center_y = (left + right) / 2, (top + bottom) / 2
+        vertical_direction = -1 if clockwise else 1
         start_angle, first = _arc_angle(_float32(2 * (start_x - center_x) / width),
-                                        _float32(2 * (start_y - center_y) / height))
+                                        _float32(2 * vertical_direction * (start_y - center_y) / height))
         end_angle, last = _arc_angle(_float32(2 * (end_x - center_x) / width),
-                                     _float32(2 * (end_y - center_y) / height))
+                                     _float32(2 * vertical_direction * (end_y - center_y) / height))
     else:
         start_angle = end_angle = 0.0
         first = last = 0
+    # Clockwise arcs trace the same parameterization with the local vertical
+    # axis reversed, so curve flattening starts at the original radial point.
+    if clockwise:
+        top, bottom = bottom, top
     corners = tuple(device_subpixels(matrix, point)
                     for point in ((right, top), (left, top), (left, bottom), (right, bottom)))
     if any(abs(value) >= 1 << 31 for point in corners for value in point):
@@ -450,26 +475,7 @@ def emf_arc_path(matrix, args, *, kind='arc', null_pen=False):
             cubics.append((*handles, device(_ARC_AXES[following])))
             quadrant = following
         cubics.append(tuple(map(device, _arc_partial(90 * last, end_angle, _ARC_AXES[last], end))))
-    outline = [current]
-    directions = []
-    for first_handle, second_handle, endpoint in cubics:
-        scaled = (tuple(value * _PEN_CURVE_UNIT for value in point)
-                  for point in (current, first_handle, second_handle, endpoint))
-        flattened = [current, *_bezier_endpoints(*scaled)]
-        edges = [tuple(v - u for u, v in zip(start, end))
-                 for start, end in zip(flattened, flattened[1:])]
-        # A multi-edge cubic uses its tangents to widen the first and last
-        # edges. Dash lengths and positions still use the flattened chords.
-        if len(edges) > 1:
-            start_tangent = _offset(first_handle, _opposite(current))
-            end_tangent = _offset(endpoint, _opposite(second_handle))
-            if start_tangent != (0, 0):
-                edges[0] = start_tangent
-            if end_tangent != (0, 0):
-                edges[-1] = end_tangent
-        outline.extend(flattened[1:])
-        directions.extend(edges)
-        current = endpoint
+    outline, directions = _flatten_conic(current, cubics, retain_tangents=True)
     if kind == 'pie':
         directions.append(_offset(center, _opposite(outline[-1])))
         outline.append(center)
@@ -752,11 +758,16 @@ def elliptic_pen_contours(points, vertices, *, thickened=False, closed=True, dir
     ]
     # A standalone line that collapses to one device point keeps both caps.
     if dashed:
-        # At a tie on the original tangent, a dash fragment uses its
-        # flattened edge to select the end of the pen face.
+        # A dash uses its flattened edge to break ties on the tangent.
+        # If the next edge snaps onto this join, use the tangent's own
+        # support so the incoming side connects to the collapsed edge.
         chords = [_offset(end, _opposite(start)) for start, end in zip(points, following)]
-        supports = [_pen_support_index(vertices, edge, chord) if edge != (0, 0)
-                    else _pen_support_index(vertices, (1, 0)) for edge, chord in zip(edges, chords)]
+        supports = []
+        for index, (edge, chord) in enumerate(zip(edges, chords)):
+            snapped_join = index + 1 < len(chords) and chords[index + 1] == (0, 0)
+            if edge == (0, 0):
+                edge, chord = (1, 0), (0, 0)
+            supports.append(_pen_support_index(vertices, edge, (0, 0) if snapped_join else chord))
     else:
         supports = [_pen_support_index(vertices, edge if edge != (0, 0) else (1, 0)) for edge in edges]
     normals = [_snap_pen_tip(vertices[index]) for index in supports]
@@ -771,6 +782,11 @@ def elliptic_pen_contours(points, vertices, *, thickened=False, closed=True, dir
         if incoming == outgoing:
             continue
         turn = _cross(edges[i - 1], edges[i])
+        if dashed and not turn and points[i - 1] == point:
+            # A dash can start exactly at a hairpin. Its zero-length first
+            # edge still rounds the reversal before the outgoing stroke.
+            if sum(a * b for a, b in zip(edges[i - 1], edges[i])) < 0:
+                turn = -1
         if turn or incoming == _opposite(outgoing):
             outside, inside = (left, right) if turn >= 0 else (right, left)
             step, shift = (-1, 0) if turn >= 0 else (1, half)
