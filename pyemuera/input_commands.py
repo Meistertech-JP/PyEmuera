@@ -103,11 +103,7 @@ def execute(vm, spec, arg):
         force = integer(a[1]) != 0
         if ms > 86400000:
             raise EraError('TWAIT time budget (24 hours)', code='E_LIMIT')
-        if ms <= 0:
-            if force:
-                raise Unsupported(
-                    'TWAIT with nonpositive time and input disabled would wait forever'
-                )
+        if ms <= 0 and not force:
             con.wait()
         else:
             con.timed_wait(ms, force)
@@ -191,10 +187,14 @@ def execute_direct(vm, op, arg, console):
         a = vm.args(arg)
         expect(a, 2, 2 if op == 'TWAIT' else 4, op)
         ms = integer(a[0])
-        if not 0 <= ms <= 86_400_000:
+        if ms > 86_400_000 or (ms < 0 and op != 'TWAIT'):
             raise EraError('Timer outside 0..86400000 ms', code='E_ARGUMENT')
         if op == 'TWAIT':
-            console.timed_wait(ms, bool(integer(a[1])))
+            force = integer(a[1]) != 0
+            if ms <= 0 and not force:
+                console.wait()
+            else:
+                console.timed_wait(ms, force)
             return True
         string = op == 'TINPUTS'
         default = a[1]

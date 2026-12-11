@@ -126,6 +126,27 @@ class JsonlApi(unittest.TestCase):
         ))
         self.assertFalse(session.worker.is_alive())
 
+    def test_forced_zero_twait_accepts_shutdown_without_erb_input(self):
+        session = self.session_with_await("@MAIN\nINPUT\nA=1\nTWAIT 0,1\nA=2\nQUIT\n")
+        session._start()
+        self.assertTrue(session.ready.wait(2))
+        state = self.request(session, "get_state")["result"]
+        self.request(session, "input", {
+            "revision": state["revision"], "value": {"type": "integer", "value": 0},
+        })
+        session.worker.join(0.2)
+        self.assertTrue(session.worker.is_alive())
+        value = self.request(session, "get_variable", {"name": "A"})["result"]["variable"]
+        self.assertEqual(value["value"], "1")
+        state = self.request(session, "get_state")["result"]
+        reply = self.request(session, "input", {"revision": state["revision"]}, ok=False)
+        self.assertEqual(reply["error"]["code"], "not_waiting")
+        reply = self.request(session, "shutdown")
+        self.assertEqual(reply["result"]["phase"], "closed")
+        self.assertIsNone(reply["result"]["error"])
+        self.assertFalse(session.worker.is_alive())
+        self.assertEqual(session.vm.get("A"), 1)
+
     def test_shutdown_preserves_preexisting_game_error(self):
         session = self.session("@MAIN" + chr(10) + "QUIT" + chr(10))
         session.options.game = str(Path(session.options.game) / "missing-game")

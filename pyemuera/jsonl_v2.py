@@ -116,6 +116,18 @@ class GuiConsole(DisplayHistoryConsole):
             return
         super().timed_wait(milliseconds, force, skippable=skippable)
 
+    def _wait_without_input(self):
+        owner = self.owner
+        owner.diagnostics.reset_loop(owner.vm.steps)
+        owner.present()
+        while True:
+            interval = owner.frames.current.view["scene"].get("animation_timer_ms", 0)
+            next_frame = owner.last_present + interval / 1000
+            delay = min(0.05, max(0, next_frame - time.monotonic())) if interval else 0.05
+            owner.pump(delay)
+            if owner.resize_pending or (interval and time.monotonic() >= next_frame):
+                owner.present()
+
     def set_redraw(self, value):
         super().set_redraw(value)
         if value & 2:

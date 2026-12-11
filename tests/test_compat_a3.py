@@ -172,7 +172,12 @@ class Timers(Harness):
     def test_tinput_wrong_type(self):
         v=self.make('@MAIN\nTINPUT 0,"bad",0');self.assertRaises(EraError,v.call,'MAIN')
     def test_twait_negative(self):
-        v=self.make('@MAIN\nTWAIT -1,1');self.assertRaises(EraError,v.call,'MAIN')
+        vm = self.make('@MAIN\nTWAIT -1,1')
+        vm.console.no_wait = False
+        with patch.object(vm.console, '_wait_without_input', side_effect=KeyboardInterrupt) as wait:
+            with self.assertRaises(KeyboardInterrupt):
+                vm.call('MAIN')
+        wait.assert_called_once_with()
     def test_timeout_rejected_at_untimed_input(self):
         c=Console([{'kind':'integer','text':'','timeout':True}],io.StringIO());self.assertRaises(EraError,c.input)
     def test_record_actual_timeout(self):

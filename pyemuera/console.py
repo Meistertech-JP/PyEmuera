@@ -1111,7 +1111,9 @@ class Console:
         self.wait_count += 1
         if self.no_wait or (skippable and self.skip_print):
             return
-        if force:
+        if force and milliseconds <= 0:
+            self._wait_without_input()
+        elif force:
             time.sleep(milliseconds / 1000)
         else:
             text = self.input(
@@ -1119,6 +1121,12 @@ class Console:
             )
             if text:
                 self._input_echo(text)
+
+    def _wait_without_input(self):
+        # Native TWAIT with a nonpositive time and a nonzero flag has no
+        # deadline and ignores ordinary input. Keep the CLI interruptible.
+        while True:
+            time.sleep(1)
 
     def warning(self, key, message):
         if key not in self.warning_keys:

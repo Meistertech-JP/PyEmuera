@@ -185,6 +185,21 @@ class SessionProcess(unittest.TestCase):
         self.assertTrue(p.call("shutdown")["ok"])
         self.assertEqual(p.proc.wait(timeout=3),0)
 
+    def test_forced_zero_twait_presents_and_accepts_shutdown(self):
+        p = Peer(self, "A=1\nPRINTL BEFORE\nTWAIT 0,1\nA=2\nPRINTL AFTER\nQUIT")
+        self.assertTrue(p.attach()["ok"])
+        frame = p.event("frame.present")
+        snap = p.call("display.snapshot", {"snapshot_id": frame["snapshot_id"]})["result"]
+        self.assertEqual([n["text"] for n in snap["nodes"]][-1], "BEFORE")
+        state = p.call("get_state")["result"]
+        self.assertEqual(state["phase"], "running")
+        self.assertIsNone(state["input"])
+        value = p.call("get_variable", {"name": "A"})["result"]["variable"]
+        self.assertEqual(value["value"], "1")
+        self.assertTrue(p.call("shutdown")["ok"])
+        self.assertEqual(p.proc.wait(timeout=3), 0)
+        self.assertFalse(any(m.get("event") == "input.requested" for m in p.seen))
+
     def test_bad_utf8_json_and_oversize_recover(self):
         p = Peer(self,"QUIT")
         for raw,code in ((b"\xff\n","invalid_json"),(b"{\n","invalid_json"),

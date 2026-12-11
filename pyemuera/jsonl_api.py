@@ -100,6 +100,14 @@ class _ApiInput:
         with self._ready:
             return self._close_reason
 
+class _ApiConsole(Console):
+    def _wait_without_input(self):
+        # Keep the input queue unarmed. Only disconnect or shutdown can wake
+        # this wait; ordinary API input must never resume the ERB program.
+        next(self.inputs, None)
+        raise EraError("Session input closed during TWAIT", code="E_INPUT_EOF")
+
+
 class _ApiOutput:
     """Keep ERB display text out of the protocol stream."""
 
@@ -173,7 +181,7 @@ class JsonlSession:
             root, single = resolve_game(options.game)
             if not any(path.is_dir() and path.name.upper() == "CSV" for path in root.iterdir()):
                 raise EraError("csv folder was not found", code="E_NO_CSV")
-            console = Console(
+            console = _ApiConsole(
                 self.inputs,
                 _ApiOutput(self),
                 no_wait=bool(options.no_wait),
