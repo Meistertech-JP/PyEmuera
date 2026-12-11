@@ -285,6 +285,7 @@ class TextPlayback:
             raise Unsupported('EMF text aspect ratio is outside the supported range')
         sx, sy = (canvas.width / extent[0], canvas.height / extent[1]) if extent else (1, 1)
         cosine, sine = _rotate(style.escapement)
+        height = style.height or -12
         realized_style = style
         metric_scale = 1
         scaled_font = False
@@ -298,7 +299,6 @@ class TextPlayback:
             across = abs(sy)
             outline_scale = across
             if not sine:
-                height = style.height or -12
                 size = max(1, _round_signed(abs(height) * across))
                 scaled_font = size != abs(height)
                 if scaled_font:
@@ -369,6 +369,13 @@ class TextPlayback:
         vertical = self.alignment & 24
         u = -dx if horizontal == 2 else -(dx // 2) if horizontal == 6 else 0
         ascent, descent = font.ascent * metric_scale, font.descent * metric_scale
+        axial_metrics = getattr(font, 'wmf_axial_metrics', None)
+        device_cell = self.standard_wmf and not sine and height < 0 and axial_metrics is not None
+        if device_cell:
+            # A negative LOGFONT height specifies the em. Keep its fractional
+            # device size for unhinted metrics, even when the outline is rounded.
+            rise, fall = axial_metrics(-height * across, style.charset, upright=cosine > 0)
+            ascent, descent = rise / across, fall / across
         oblique = self.standard_wmf and sine != 0 and cosine != 0
         if oblique and hasattr(font, 'oblique_cell'):
             # Oblique cells use the outline's vertical bounds, with a
@@ -397,7 +404,7 @@ class TextPlayback:
             # the ascent axis. Measure it even for a transparent background.
             if self.standard_wmf:
                 x0, y0, x1, y1 = _recording_box(*cell_position, *cell_size, run_axes)
-                if scaled_font:
+                if device_cell or scaled_font:
                     # Preserve the realized pixel height when the frame
                     # origin falls exactly between two device pixels.
                     pixel_height = _round_signed((ascent + descent) * across)
@@ -407,7 +414,7 @@ class TextPlayback:
                         y0 = y1 - pixel_height
                 reflected = sx < 0 or sy < 0
                 if cosine > 0:
-                    y1 += not scaled_font
+                    y1 += not (device_cell or scaled_font)
                     x1 += reflected
                 elif cosine < 0:
                     x1 += 1

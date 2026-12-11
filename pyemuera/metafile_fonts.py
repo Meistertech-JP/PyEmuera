@@ -16,8 +16,10 @@ _I16 = Struct('>h')
 _U32 = Struct('>I')
 _DIRECTORY = Struct('>4sIII')
 _GROUP = Struct('>3I')
+_VDMX_ENTRY = Struct('>Hhh')
 _MAX_POINTS = 8192
 _MAX_FILE = 96 * 1024 * 1024
+_MAX_TABLE = 4 * 1024 * 1024
 
 
 def _at(data, reader, offset):
@@ -28,6 +30,38 @@ def _span(data, offset, size):
     if offset < 0 or size < 0 or offset + size > len(data):
         raise ValueError('Invalid TrueType table range')
     return data[offset:offset + size]
+
+
+def _square_vdmx_metrics(data, pixels, charset):
+    """Read one hinted vertical metric pair for the square-pixel WMF device."""
+    if len(data) < 6 or not 1 <= pixels <= 255:
+        return None
+    version, groups, ratios = Struct('>3H').unpack_from(data)
+    if version not in (0, 1) or not groups or 6 + 6 * ratios > len(data):
+        return None
+    for index in range(ratios):
+        subset, x, y_min, y_max = data[6 + 4 * index:10 + 4 * index]
+        ansi_subset = 0 if charset == 2 else 1
+        if version == 0 and (charset not in (0, 1, 2) or subset != ansi_subset):
+            continue
+        square = x > 0 and y_min <= x <= y_max
+        if not square and (x, y_min, y_max) != (0, 0, 0):
+            continue
+        offset = _at(data, _U16, 6 + 4 * ratios + 2 * index)
+        if offset < 6 + 6 * ratios or offset + 4 > len(data):
+            return None
+        count, first, last = Struct('>H2B').unpack_from(data, offset)
+        start = offset + 4
+        if not first <= pixels <= last or start + count * _VDMX_ENTRY.size > len(data):
+            return None
+        entry = bisect_left(range(count), pixels, key=lambda i: _at(data, _U16, start + i * _VDMX_ENTRY.size))
+        if entry == count:
+            return None
+        height, ascent, descent = _VDMX_ENTRY.unpack_from(data, start + entry * _VDMX_ENTRY.size)
+        if height == pixels and ascent >= 0 >= descent and ascent != descent:
+            return ascent, -descent
+        return None
+    return None
 
 
 class _Face:
@@ -73,7 +107,7 @@ class _Face:
 
     def table(self, tag):
         start, size = self.tables[tag]
-        if size > 4 * 1024 * 1024:
+        if size > _MAX_TABLE:
             raise ValueError('TrueType metadata exceeds the table budget')
         return _span(self.data, start, size)
 
@@ -310,6 +344,22 @@ class _Font:
                              max(0, padding - _at(head, _I16, 38)) * self.scale_y)
         self.shear = .2 if italic and not face.italic else 0.
         self.enlarge = 1 if weight >= 600 and face.weight < 600 else 0
+
+    def wmf_axial_metrics(self, em_pixels, charset, *, upright):
+        face = self.face
+        _, size = face.tables.get(b'VDMX', (0, 0))
+        if upright and 0 < size <= _MAX_TABLE:
+            hinted = _square_vdmx_metrics(face.table(b'VDMX'), floor(em_pixels + .5), charset)
+            if hinted is not None:
+                return hinted
+        ascent, descent = face.ascent, face.descent
+        if b'OS/2' in face.tables:
+            os2 = face.table(b'OS/2')
+            if len(os2) >= 78:
+                win_ascent, win_descent = Struct('>2H').unpack_from(os2, 74)
+                if win_ascent or win_descent:
+                    ascent, descent = win_ascent, win_descent
+        return floor(em_pixels * ascent / face.units + .5), floor(em_pixels * descent / face.units + .5)
 
     def covers(self, character):
         return bool(self.face.index(character))

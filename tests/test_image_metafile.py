@@ -526,12 +526,17 @@ class MetafileTests(unittest.TestCase):
         glyph = pack('>5h2H4B8h', 1, 0, 0, 500, 700, 3, 0, 1, 1, 1, 1,
                      0, 500, 0, -500, 0, 0, 700, 0)
         name = 'Fixture Outline'.encode('utf-16be')
+        windows_metrics = bytearray(78)
+        pack_into('>H', windows_metrics, 4, 400)
+        pack_into('>2H', windows_metrics, 74, 850, 220)
+        device_metrics = pack('>3H4B2H2BHhh', 0, 1, 1, 1, 1, 1, 1, 12, 1, 10, 10, 10, 9, -3)
         tables = {
             b'head': head, b'hhea': hhea, b'maxp': pack('>IH', 0x00010000, 2),
             b'loca': pack('>3H', 0, 0, len(glyph) // 2), b'glyf': glyph,
             b'hmtx': pack('>4H', 500, 0, 600, 0),
             b'name': pack('>9H', 0, 1, 18, 3, 1, 0x409, 1, len(name), 0) + name,
             b'cmap': pack('>4HI2H6I', 0, 1, 3, 10, 12, 12, 0, 28, 0, 1, 65, 65, 1),
+            b'OS/2': windows_metrics, b'VDMX': device_metrics,
         }
         directory = bytearray(pack('>I4H', 0x00010000, len(tables), 0, 0, 0))
         payload = bytearray()
@@ -545,6 +550,11 @@ class MetafileTests(unittest.TestCase):
         self.assertTrue(font.covers('A'))
         self.assertFalse(font.covers('B'))
         self.assertEqual(tuple(font.glyph('A')), (0, 7, 5, 7, b'\xff' * 35, 6))
+        self.assertEqual(font.wmf_axial_metrics(10, 0, upright=True), (9, 3))
+        self.assertEqual(font.wmf_axial_metrics(10, 2, upright=True), (9, 2))
+        self.assertEqual(font.wmf_axial_metrics(10, 0, upright=False), (9, 2))
+        self.assertEqual(font.wmf_axial_metrics(10.4, 0, upright=True), (9, 3))
+        self.assertEqual(font.wmf_axial_metrics(10.6, 0, upright=False), (9, 2))
 
     @unittest.skipUnless(os.name == 'nt', 'Windows GDI+ required')
     def test_windows_metafile_text_import_uses_drawing_canvas(self):
