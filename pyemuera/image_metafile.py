@@ -1415,6 +1415,11 @@ class _StandardWmfMapping(NamedTuple):
         if not self.geometric_pen(width):
             return 0, 0
         axes = zip(map(abs, self.recording_viewport), map(abs, self.extent))
+        if rectangle and self.mode in _WMF_PHYSICAL_UNITS:
+            # Take the half-width on the 28.4 grid before expanding by the
+            # miter limit. The recording leaves ten more pixels around it.
+            half_widths = (_wmf_subpixel(width, pixels, extent) // 2 for pixels, extent in axes)
+            return tuple(10 + (10 * half + 15) // 16 for half in half_widths)
         if rectangle:
             return tuple(10 - (-(5 * width * pixels) // extent) for pixels, extent in axes)
         if self.mode in _WMF_PHYSICAL_UNITS:
@@ -1627,6 +1632,11 @@ def _standard_wmf_replay(records, canvas, *, measure, mapping=None):
                             elif one_pixel_pen and not canvas.pen_pattern and canvas.emf_outline_pen:
                                 canvas.standard_wmf_unit_rectangle(recorded)
                             else:
+                                if mapping.mode in _WMF_PHYSICAL_UNITS and mapping.geometric_pen(canvas.emf_pen_width):
+                                    # The recorder orders Y endpoints by device position. Keep
+                                    # that traversal for the wide stroke's corner joins.
+                                    left, top, right, bottom = recorded
+                                    recorded = left, bottom, right, top
                                 canvas.emf_rectangle(recorded)
                     elif right - left == bottom - top == 1 and canvas.emf_pen_width == 1:
                         # A one-pixel box or ellipse paints only for an
