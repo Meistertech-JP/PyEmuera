@@ -229,6 +229,7 @@
   "test_reference_gui.TkTest.test_extra_mouse_buttons_arrive_from_canvas_hwnd",
   "test_reference_gui.TkTest.test_file_reentry_reuses_raw_pixels_and_tk_picture_across_wire_revisions",
   "test_reference_gui.TkTest.test_measured_fragments_scroll_and_real_entry",
+  "test_reference_gui.TkTest.test_pointer_query_uses_native_screen_origin_when_windows_has_no_input_desktop",
   "test_reference_gui.TkTest.test_return_in_entry_preserves_key_history_and_empty_input",
   "test_reference_gui.TkTest.test_waiting_animation_and_hover_use_published_rgba",
   "test_reference_gui.TkTest.test_x11_keys_and_wheel_use_emuera_input_codes",

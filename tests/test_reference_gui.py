@@ -219,6 +219,30 @@ class TkTest(unittest.TestCase):
             app.render(frame, dict(view,nodes=[]))
         self.assertEqual(before, app.canvas.find_withtag("displayed"))
 
+    @unittest.skipUnless(os.name == "nt", "WinForms pointer fallback requires Windows")
+    def test_pointer_query_uses_native_screen_origin_when_windows_has_no_input_desktop(self):
+        import ctypes as c
+        from ctypes import wintypes
+        from unittest.mock import Mock, patch
+        from tools.reference_gui.tk_host import TkHost
+
+        canvas = self.app.canvas
+        origin = (canvas.winfo_rootx(), canvas.winfo_rooty())
+        user = SimpleNamespace(GetKeyState=Mock(), GetKeyboardState=Mock(), GetCursorPos=Mock())
+        with patch.object(c, 'WinDLL', return_value=user):
+            host = TkHost(self.root, canvas, self.app.entry)
+
+        def cursor_result(pointer):
+            point = c.cast(pointer, c.POINTER(wintypes.POINT)).contents
+            point.x, point.y = origin[0] + 12, origin[1] + 34
+            return True
+
+        user.GetCursorPos.side_effect = cursor_result
+        self.assertEqual(host.perform('pointer.position', {}), {'x': 12, 'y': 34})
+        user.GetCursorPos.side_effect = None
+        user.GetCursorPos.return_value = False
+        self.assertEqual(host.perform('pointer.position', {}), {'x': -origin[0], 'y': -origin[1]})
+
     @unittest.skipUnless(os.name == "nt", "WM_XBUTTONDOWN requires Windows")
     def test_extra_mouse_buttons_arrive_from_canvas_hwnd(self):
         import ctypes as c

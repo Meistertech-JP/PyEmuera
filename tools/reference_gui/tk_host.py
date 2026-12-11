@@ -40,6 +40,7 @@ class TkHost:
         self.get_key_state = None
         self.get_keyboard_state = None
         self.virtual_keys = None
+        self.screen_pointer = canvas.winfo_pointerxy
         if sys.platform == "win32":
             import ctypes
             from ctypes import wintypes
@@ -51,6 +52,19 @@ class TkHost:
             self.get_keyboard_state = user.GetKeyboardState
             self.get_keyboard_state.restype = wintypes.BOOL
             self.get_keyboard_state.argtypes = [ctypes.POINTER(ctypes.c_ubyte)]
+            get_cursor_position = user.GetCursorPos
+            get_cursor_position.restype = wintypes.BOOL
+            get_cursor_position.argtypes = [ctypes.POINTER(wintypes.POINT)]
+
+            def screen_pointer():
+                point = wintypes.POINT()
+                if get_cursor_position(ctypes.byref(point)):
+                    return point.x, point.y
+                # WinForms Cursor.Position returns the screen origin when the
+                # input desktop is unavailable. Apply the usual client offset.
+                return 0, 0
+
+            self.screen_pointer = screen_pointer
         elif root.tk.call("tk", "windowingsystem") == "x11":
             self.virtual_keys = VirtualKeys()
             root.bind("<FocusOut>", lambda event: root.after_idle(self.release_unfocused_keys), add=True)
@@ -143,7 +157,7 @@ class TkHost:
         if operation == "viewport":
             return self.viewport()
         if operation == "pointer.position":
-            x, y = self.canvas.winfo_pointerxy()
+            x, y = self.screen_pointer()
             return {"x": x - self.canvas.winfo_rootx(), "y": y - self.canvas.winfo_rooty()}
         if operation == "key.state" and (self.get_key_state is not None or self.virtual_keys is not None):
             vk = args["keycode"]
