@@ -65,7 +65,7 @@ class _Face:
         self.metrics = self.table(b'hmtx')
         self.glyf = self.tables[b'glyf']
         self.map = self._unicode_map()
-        self.family, self.aliases = self._names()
+        self.family, self.legacy_family, self.aliases, self.legacy_aliases = self._names()
         self.italic = bool(_at(head, _U16, 44) & 2)
         self.weight = 700 if _at(head, _U16, 44) & 1 else 400
         if b'OS/2' in self.tables:
@@ -81,7 +81,9 @@ class _Face:
         data = self.table(b'name')
         count, start = Struct('>HH').unpack_from(data, 2)
         choice = None
+        legacy = None
         aliases = set()
+        legacy_aliases = set()
         for i in range(min(count, 2048)):
             platform, _, language, field, size, offset = Struct('>6H').unpack_from(data, 6 + 12 * i)
             if field not in (1, 16) or platform not in (0, 3) or size > 512:
@@ -90,9 +92,14 @@ class _Face:
             score = (field == 16, language == 0x409)
             if name:
                 aliases.add(_normalize(name))
+                if field == 1:
+                    legacy_aliases.add(_normalize(name))
+                    if legacy is None or score > legacy[0]:
+                        legacy = score, name
             if name and (choice is None or score > choice[0]):
                 choice = score, name
-        return choice[1] if choice else '', frozenset(aliases)
+        return (choice[1] if choice else '', legacy[1] if legacy else '',
+                frozenset(aliases), frozenset(legacy_aliases))
 
     def _unicode_map(self):
         cmap = self.table(b'cmap')
@@ -292,7 +299,7 @@ def _coverage(edges, left, top, width, height):
 class _Font:
     def __init__(self, face, height, width, weight, italic):
         self.face = face
-        self.family = face.family
+        self.family = face.legacy_family or face.family
         self.scale_y = abs(height) / (face.units if height < 0 else face.ascent + face.descent)
         self.scale_x = self.scale_y if not width else width / max(1, face.advance(face.index('0')))
         self.ascent = round(self.scale_y * face.ascent)
@@ -372,7 +379,8 @@ def _registry():
         for index in range(first.count):
             face = first if index == 0 else _open_face(path, index)
             if face is not None:
-                faces.append((path, index, _normalize(face.family), face.aliases, face.weight, face.italic))
+                faces.append((path, index, _normalize(face.family), face.aliases,
+                              face.legacy_aliases, face.weight, face.italic))
     return tuple(faces)
 
 
@@ -386,8 +394,8 @@ def select_font(face, height, *, width=0, weight=400, italic=False, pitch=0, cha
         serif = False
 
     def score(entry):
-        _, _, family, aliases, font_weight, font_italic = entry
-        return (bool(name) and name in aliases,
+        _, _, family, aliases, legacy_aliases, font_weight, font_italic = entry
+        return (name in legacy_aliases, name in aliases,
                 (charset == 128 or 'ゴシック' in name or '明朝' in name)
                 and any(part in family for part in ('gothic', 'meiryo', 'mincho', 'cjk')),
                 mono == any(part in family for part in ('mono', 'fixed', 'consolas', 'courier')),

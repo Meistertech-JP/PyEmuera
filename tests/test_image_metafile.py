@@ -428,6 +428,27 @@ class MetafileTests(unittest.TestCase):
                 bitmap = decode_metafile(raw)
                 self.assertEqual((bitmap.width, bitmap.height), (51, 35))
                 self.assertEqual(bitmap.bytes_rgba(), expected)
+        standard = decode_metafile(wmf_image[22:])
+        self.assertEqual((standard.width, standard.height), (16, 9))
+        self.assertEqual(standard.bytes_rgba(), b'\x20\x30\xc0\xff' * (16 * 9))
+
+    def test_standard_wmf_reflects_escapement_without_mirroring_text_cells(self):
+        # Native readbacks use spaces and explicit advances to isolate the
+        # cell geometry from glyph hinting. Fix the font metrics for this test.
+        font = SimpleNamespace(ascent=11, descent=3, glyph=lambda _character: SimpleNamespace(
+            left=0, top=0, width=0, height=0, coverage=b'', advance=8))
+        for sign, angle, size in ((1, 0, (15, 15)), (-1, 0, (16, 15)),
+                                  (1, 900, (15, 16)), (-1, 900, (15, 16))):
+            with self.subTest(sign=sign, angle=angle):
+                style = pack('<5h8B', -12, 0, angle, angle, 400, 0, 0, 0, 0, 0, 0, 3, 0x22)
+                records = [wmf_record(0x0103, 'h', 8), wmf_record(0x020c, '2h', sign * 1440, 2560),
+                           wmf_record(0x02fb, '38s', style + b'Arial'), wmf_record(0x012d, 'H', 0),
+                           wmf_record(0x0102, 'H', 2), wmf_record(0x0201, 'I', 0xc03020),
+                           wmf_record(0x0a32, '3hH2s2h', 9, 7, 2, 0, b'  ', 7, 8)]
+                with patch('pyemuera.metafile_fonts.select_font', return_value=font):
+                    bitmap = decode_metafile(wmf(records)[22:])
+                self.assertEqual((bitmap.width, bitmap.height), size)
+                self.assertEqual(bitmap.bytes_rgba(), b'\x20\x30\xc0\xff' * (size[0] * size[1]))
 
     def test_portable_truetype_outline_without_system_rasterizer(self):
         from pyemuera.metafile_fonts import _Face, _Font

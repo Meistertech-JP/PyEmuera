@@ -7,7 +7,7 @@ Placeable WMF rectangles, rectangular clips, and cosmetic lines and polygons
 support MM_TEXT and positive anisotropic mapping. Rectangle borders also cover
 fractional device pen widths within the measured range.
 Solid lines and polygon outlines include round and elliptic device pens.
-WMF text uses the same placeable frame and positive window mapping as shapes.
+WMF text uses either the placeable frame or the bounds measured from the records.
 EMF playback maps a physical frame to the device-pixel grid and applies
 affine world transforms for vector shapes and rectangular regions.
 EMF plays round and elliptic strokes within the measured range, including geometric dash patterns.
@@ -40,6 +40,7 @@ from .metafile_emf import (
 )
 from .metafile_stroke import line_outline, path_outlines, round_pen_vertices
 from .metafile_text import TextPlayback, stock_font
+from .metafile_text_records import wmf_font, wmf_text
 
 
 _PLACEABLE = b'\xd7\xcd\xc6\x9a'
@@ -1362,9 +1363,8 @@ class _StandardWmfMapping(NamedTuple):
     recording_viewport: tuple[int, int]
     playback_viewport: tuple[int, int]
 
-    @property
-    def transform(self):
-        sx, sy = (pixels / extent for pixels, extent in zip(self.playback_viewport, self.extent))
+    def transform(self, viewport):
+        sx, sy = (pixels / extent for pixels, extent in zip(viewport, self.extent))
         x, y = self.origin
         return sx, 0, 0, sy, -x * sx, -y * sy
 
@@ -1447,11 +1447,12 @@ def _play_standard_wmf(raw):
     handles, largest = _wmf_header(raw, 0)
     records = tuple((op, data) for op, data, _ in _wmf_records(raw, 18, largest))
     mapping = _standard_wmf_mapping(records)
-    layout = _Canvas(1, 1, handles, emf=True, paint=False)
+    recording = mapping.transform(mapping.recording_viewport) if mapping else IDENTITY
+    layout = _Canvas(1, 1, handles, emf=True, frame_transform=recording, paint=False)
     bounds, origin = _standard_wmf_replay(records, layout, measure=True, mapping=mapping)
     width, height, matrix = _standard_wmf_frame(bounds, (0, 0) if mapping else origin)
     if mapping:
-        matrix = compose(mapping.transform, matrix)
+        matrix = compose(mapping.transform(mapping.playback_viewport), matrix)
     canvas = _Canvas(width, height, handles, emf=True, frame_transform=matrix, fixed_pixel_pen=mapping is None)
     if mapping:
         canvas.emf_clockwise = (mapping.recording_viewport[0] * mapping.recording_viewport[1]
@@ -1493,6 +1494,7 @@ def _standard_wmf_replay(records, canvas, *, measure, mapping=None):
     clip = (-1 << 30, -1 << 30, 1 << 30, 1 << 30)
     origin = (0, 0)
     drawn = False
+    text = TextPlayback(_color, _check_box, standard_wmf=True)
     for op, data in records:
         if op == 'eof':
             break
@@ -1505,7 +1507,7 @@ def _standard_wmf_replay(records, canvas, *, measure, mapping=None):
             if op == 'window_org':
                 origin = data[::-1]
             continue
-        if op in ('create_pen', 'create_brush'):
+        if op in ('create_pen', 'create_brush', 'create_font'):
             try:
                 handle = canvas.objects.index(None, 1)
             except ValueError as exc:
@@ -1517,8 +1519,10 @@ def _standard_wmf_replay(records, canvas, *, measure, mapping=None):
                 pen_transform = canvas.emf_transform if mapping else IDENTITY
                 canvas.create(_pen(style, width, height, color, pen_transform), handle)
                 pen_widths[handle] = width
-            else:
+            elif op == 'create_brush':
                 canvas.create(_brush(*data), handle)
+            else:
+                canvas.create(('font', wmf_font(data)), handle)
         elif op == 'select':
             handle = data[0] + 1
             canvas.select(handle)
@@ -1530,25 +1534,35 @@ def _standard_wmf_replay(records, canvas, *, measure, mapping=None):
             pen_widths.pop(handle, None)
         elif op == 'polygon_fill_mode':
             canvas.winding_fill = data[0] == 2
-        elif op in ('background_mode', 'legacy_background', 'background_color'):
+        elif op in ('background_mode', 'legacy_background', 'background_color', 'text_color', 'text_align'):
             # Direct standard-WMF playback leaves cosmetic dash gaps
             # transparent on the import canvas, even with an opaque background.
-            continue
+            text.play(canvas, op, data)
+        elif op in ('text_basic', 'text_extended'):
+            drawn = True
+            record = wmf_text(data, op == 'text_extended')
+            shapes = text.draw(canvas, record, (0, 0), None, record_bounds=measure)
+            if measure:
+                for shape in shapes:
+                    box = _accumulate_wmf_bounds(box, shape, clip)
         elif op == 'move_to' or op == 'line_to':
             point = data[::-1]
             if op == 'line_to':
                 drawn = True
                 if measure:
-                    endpoints = (canvas.position, point)
+                    start, end = canvas.position, point
                     if mapping:
-                        endpoints = map(mapping.point, endpoints)
-                    shape = _standard_wmf_extent(op, endpoints, canvas, mapping)
+                        start, end = mapping.point(start), mapping.point(end)
+                    if canvas.text_position is not None:
+                        start = tuple(_round_coordinate(value, 16) for value in canvas.text_position)
+                    shape = _standard_wmf_extent(op, (start, end), canvas, mapping)
                     box = _accumulate_wmf_bounds(box, shape, clip)
-                elif canvas.position == point and one_pixel_pen:
+                elif canvas.position == point and canvas.text_position is None and one_pixel_pen:
                     x, y = canvas.device(point, (0, 0), None)
                     canvas.fill(canvas.colors['pen'], x, y, x + 1, y + 1)
             if measure:
                 canvas.position = point
+                canvas.text_position = None
             else:
                 canvas.vector(op, point)
         elif op in ('polygon', 'polyline', 'rectangle', 'ellipse', 'clip'):

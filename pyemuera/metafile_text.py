@@ -18,6 +18,13 @@ _ETO_NO_RECT = 0x0100
 _ETO_PDY = 0x2000
 
 
+def _recording_box(x, y, width, height, axes):
+    a, b, c, d = axes
+    xs = (x, x + a * width, x + b * height, x + a * width + b * height)
+    ys = (y, y + c * width, y + d * height, y + c * width + d * height)
+    return tuple(floor(edge + 0.5) for edge in (min(xs), min(ys), max(xs), max(ys)))
+
+
 def stock_font(handle):
     pitch = _STOCK_FONTS.get(handle & 0x7fffffff)
     if pitch is None:
@@ -148,9 +155,10 @@ def _load_font(style, characters, *, indexed=False):
 
 
 class TextPlayback:
-    def __init__(self, color, check_box):
+    def __init__(self, color, check_box, *, standard_wmf=False):
         self.color = color
         self.check_box = check_box
+        self.standard_wmf = standard_wmf
         self.foreground = color(0)
         self.background = color(0xffffff)
         self.background_mode = 2
@@ -182,7 +190,7 @@ class TextPlayback:
                       else wmf_text(payload, operation == 'text_extended'))
             self.draw(canvas, record, origin, extent)
 
-    def draw(self, canvas, record, origin, extent):
+    def draw(self, canvas, record, origin, extent, *, record_bounds=False):
         allowed = _ETO_OPAQUE | _ETO_CLIPPED | _ETO_NO_RECT | _ETO_PDY
         if record.glyph_indices is not None:
             allowed |= _ETO_GLYPH_INDEX
@@ -191,6 +199,8 @@ class TextPlayback:
         if record.scale is not None and not all(isfinite(value) and 0 < value <= 256
                                                 for value in record.scale):
             raise Unsupported('EMF compatible graphics text scale is outside the supported range')
+        if record_bounds:
+            return self._record_bounds(canvas, record, origin, extent)
         clip, clip_rows = canvas.clip, canvas.clip_rows
         try:
             if record.options & (_ETO_OPAQUE | _ETO_CLIPPED):
@@ -213,7 +223,28 @@ class TextPlayback:
         finally:
             canvas.clip, canvas.clip_rows = clip, clip_rows
 
-    def _draw_run(self, canvas, record, origin, extent):
+    def _record_bounds(self, canvas, record, origin, extent):
+        rectangle = None
+        if record.options & (_ETO_OPAQUE | _ETO_CLIPPED):
+            if record.rectangle is None:
+                raise ValueError('Metafile text operation is missing its rectangle')
+            self.check_box(record.rectangle)
+            left, top, right, bottom = record.rectangle
+            a, b, c, d, _, _ = canvas.emf_transform
+            x, y = device_subpixels(canvas.emf_transform, (left, top))
+            rectangle = _recording_box(x / 16, y / 16, right - left, bottom - top, (a, c, b, d))
+        glyph_bounds = None
+        if record.glyph_indices or record.text:
+            glyph_bounds = self._draw_run(canvas, record, origin, extent, record_bounds=True)
+            if record.options & _ETO_CLIPPED:
+                x0, y0, x1, y1 = glyph_bounds
+                left, top, right, bottom = rectangle
+                glyph_bounds = max(x0, left), max(y0, top), min(x1, right), min(y1, bottom)
+        if record.options & _ETO_OPAQUE:
+            return (rectangle,) if glyph_bounds is None else (rectangle, glyph_bounds)
+        return () if glyph_bounds is None else (glyph_bounds,)
+
+    def _draw_run(self, canvas, record, origin, extent, *, record_bounds=False):
         style = canvas.colors['font'] or _DEFAULT_FONT
         indices = record.glyph_indices
         units = indices if indices is not None else record.text
@@ -267,7 +298,18 @@ class TextPlayback:
             x, y = canvas.device(point, origin, extent)
         sx, sy = (canvas.width / extent[0], canvas.height / extent[1]) if extent else (1, 1)
         cosine, sine = _rotate(style.escapement)
-        if canvas.emf:
+        if self.standard_wmf:
+            sx, _, _, sy, _, _ = canvas.emf_transform
+            if sx * sy < 0:
+                sine = -sine
+            # Mapping projects the reference point and changes the baseline
+            # length. A reflection changes the escapement without mirroring
+            # the glyphs. The line height follows the vertical device scale.
+            along = 1 / hypot(cosine / sx, sine / sy)
+            across = abs(sy)
+            run_axes = (along * cosine, across * sine, -along * sine, across * cosine)
+            glyph_axes = (across * cosine, across * sine, -across * sine, across * cosine)
+        elif canvas.emf:
             orientation = style.orientation if record.scale is None else style.escapement
             glyph_cos, glyph_sin = _rotate(orientation)
             run_axes = transform_axes(canvas.emf_transform, (cosine, sine, -sine, cosine))
@@ -287,24 +329,49 @@ class TextPlayback:
         vertical = self.alignment & 24
         u = -dx if horizontal == 2 else -(dx // 2) if horizontal == 6 else 0
         v = -font.descent if vertical == 8 else 0 if vertical == 24 else font.ascent
-        start_u, start_v = u, v
-        if self.background_mode == 2:
-            _paint(canvas, self.background, run_point(u + min(0, dx), v - font.ascent),
-                   (abs(dx), font.ascent + font.descent), run_axes)
-        for glyph, (next_x, next_y) in zip(glyphs, advances):
-            px, py = run_point(u, v)
-            glyph_origin = (px + glyph_axes[0] * glyph.left - glyph_axes[1] * glyph.top,
-                            py + glyph_axes[2] * glyph.left - glyph_axes[3] * glyph.top)
-            _paint(canvas, self.foreground, glyph_origin, (glyph.width, glyph.height),
-                   glyph_axes, glyph.coverage, aliased=style.quality == 3)
-            u += next_x
-            v += next_y
-        thickness = max(1, (font.ascent + font.descent) // 16)
-        for enabled, offset in ((style.underline, max(1, font.descent // 2)),
-                                (style.strikeout, -(font.ascent // 3))):
-            if enabled:
-                _paint(canvas, self.foreground, run_point(start_u + min(0, dx), start_v + offset),
-                       (abs(dx), thickness), run_axes)
+        if self.standard_wmf and horizontal == 6:
+            half_width = dx * along / 2
+            u = -_round_signed(half_width) / along
+        cell_position = run_point(u + min(0, dx), v - font.ascent)
+        cell_size = abs(dx), font.ascent + font.descent
+        # Standard WMF's compatible text cell includes its far edge in the
+        # ascent axis. Measure it even when the background is transparent.
+        if self.standard_wmf and (not sine or not cosine):
+            x0, y0, x1, y1 = _recording_box(*cell_position, *cell_size, run_axes)
+            reflected = sx < 0 or sy < 0
+            if cosine > 0:
+                y1 += 1
+                x1 += reflected
+            elif cosine < 0:
+                x1 += 1
+            else:
+                x1 += sine > 0
+                x0 -= sine < 0
+                y1 += 1
+            bounds = x0, y0, x1, y1
+            if not record_bounds and self.background_mode == 2:
+                canvas.fill(self.background, *bounds)
+        elif record_bounds:
+            bounds = _recording_box(*cell_position, *cell_size, run_axes)
+        else:
+            if self.background_mode == 2:
+                _paint(canvas, self.background, cell_position, cell_size, run_axes)
+        if not record_bounds:
+            start_u, start_v = u, v
+            for glyph, (next_x, next_y) in zip(glyphs, advances):
+                px, py = run_point(u, v)
+                glyph_origin = (px + glyph_axes[0] * glyph.left - glyph_axes[1] * glyph.top,
+                                py + glyph_axes[2] * glyph.left - glyph_axes[3] * glyph.top)
+                _paint(canvas, self.foreground, glyph_origin, (glyph.width, glyph.height),
+                       glyph_axes, glyph.coverage, aliased=style.quality == 3)
+                u += next_x
+                v += next_y
+            thickness = max(1, (font.ascent + font.descent) // 16)
+            for enabled, offset in ((style.underline, max(1, font.descent // 2)),
+                                    (style.strikeout, -(font.ascent // 3))):
+                if enabled:
+                    _paint(canvas, self.foreground, run_point(start_u + min(0, dx), start_v + offset),
+                           (abs(dx), thickness), run_axes)
         if update_position:
             # RIGHT retreats by the run width. CENTER keeps its reference.
             direction = {0: 1, 2: -1, 6: 0}[horizontal]
@@ -319,3 +386,5 @@ class TextPlayback:
                 advance_y = _round_signed(-forward * sine + downward * cosine)
             canvas.text_position = (device_position[0] + direction * advance_x,
                                     device_position[1] + direction * advance_y)
+        if record_bounds:
+            return bounds
