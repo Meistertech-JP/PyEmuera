@@ -36,17 +36,20 @@ class ByteCache:
 class PhotoCache(ByteCache):
     """Own Tk photos until both the LRU and the displayed frame release them."""
 
-    def __init__(self, limit):
+    def __init__(self, limit, max_entries=256):
         super().__init__(limit)
+        self.max_entries = max_entries
         self.owned = set()
 
-    def put(self, key, photo, cost):
+    def put(self, key, photo, cost, *, retain=True):
         self.owned.add(photo)
-        super().put(key, photo, cost)
+        if retain:
+            super().put(key, photo, cost)
+            while len(self.items) > self.max_entries:
+                _, (_, removed) = self.items.popitem(last=False)
+                self.bytes -= removed
 
     def release_unused(self, displayed=()):
-        if len(self.owned) == len(self.items):
-            return  # Each cached entry has its own photo.
         unused = self.owned.difference(displayed)
         unused.difference_update(photo for photo, _ in self.items.values())
         for photo in unused:
@@ -136,15 +139,18 @@ class Pictures:
         h = abs(crop[3]) if height is None else height
         if not w or not h:
             return None
-        cache_key = file_cache_key(asset[0]) or key(source), tuple(crop), w, h
+        file_key = file_cache_key(asset[0])
+        cache_key = file_key or key(source), tuple(crop), w, h
         if cache_key not in self.images:
             photo = self.previous_images.get(cache_key) if self.previous_images is not None else None
-            if photo is None and self.photo_cache is not None:
+            if photo is None and self.photo_cache is not None and file_key is not None:
                 photo = self.photo_cache.get(cache_key)
             if photo is None:
                 photo = rgba_image(self.canvas, abs(w), abs(h), crop_pixels(asset, source, w, h))
                 if self.photo_cache is not None:
-                    self.photo_cache.put(cache_key, photo, abs(w * h) * 4)
+                    # Dynamic revisions are reusable from the previous frame.
+                    # Only content-addressed resources enter the long-lived LRU.
+                    self.photo_cache.put(cache_key, photo, abs(w * h) * 4, retain=file_key is not None)
             self.images[cache_key] = photo
         return self.images[cache_key]
 
