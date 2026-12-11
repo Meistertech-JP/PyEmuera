@@ -82,6 +82,17 @@ class SurveySaveFaults(Harness):
                     cwd=game, input=b'0\n', capture_output=True, timeout=45,
                 )
                 self.assertEqual(slot.read_bytes(), probe)
+                self.assertFalse((game / '.pyemuera/deleted-saves/3.json').exists())
+                (game / 'ERB/SEARCHBOUND01.ERB').write_text(
+                    '@SYSTEM_TITLE\nCHKDATA 3\nPRINTFORML SLOT_STATUS={RESULT}\nQUIT\n',
+                    encoding='ascii',
+                )
+                reopened = subprocess.run(
+                    [sys.executable, '-I', '-X', 'utf8', str(pyz), '.', '--no-wait'],
+                    cwd=game, input=b'', capture_output=True, timeout=45,
+                )
+                self.assertEqual(reopened.returncode, 0, reopened.stderr)
+                self.assertIn('SLOT_STATUS=4', reopened.stdout.decode('utf-8').splitlines())
             finally:
                 if slot.exists():
                     slot.chmod(stat.S_IREAD | stat.S_IWRITE)
