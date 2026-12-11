@@ -337,6 +337,7 @@
   "test_v2_display_boundaries.DisplayBoundaries.test_wrap_readback_history_and_geometry_on_either_side_of_limit",
   "test_v2_host_input.HostQueries.test_each_key_query_updates_one_native_latch",
   "test_v2_host_input.HostQueries.test_input_edit_requires_confirmed_empty_text",
+  "test_v2_host_input.HostQueries.test_keyboard_snapshot_is_stable_between_native_polls",
   "test_v2_host_input.HostQueries.test_pointer_query_and_event_use_different_time_and_same_origin",
   "test_v2_startup_buttons.StartupButtons.test_gamebase_caption_and_script_macro_at_first_input",
   "test_v2_startup_buttons.StartupButtons.test_getlinestr_uses_host_metrics_during_argument_loading",

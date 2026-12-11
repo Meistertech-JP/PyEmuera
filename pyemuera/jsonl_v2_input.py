@@ -9,11 +9,28 @@ def integer(value, name, lo, hi):
     return value
 
 
+def keyboard_snapshot(value):
+    """Decode Win32 pressed/toggle bits for the 256 virtual keys."""
+    if not isinstance(value, str) or len(value) != 512:
+        raise ProtocolError("invalid_input", "Invalid keyboard_state")
+    try:
+        states = bytes.fromhex(value)
+    except ValueError as exc:
+        raise ProtocolError("invalid_input", "Invalid keyboard_state") from exc
+    if len(states) != 256 or any(state & 0x7e for state in states):
+        raise ProtocolError("invalid_input", "Invalid keyboard_state")
+    return states
+
+
 class HostInput:
     def __init__(self, owner):
         self.owner = owner
         self.mouse = None
         self.keys = {}
+        self.visible_keys = None
+
+    def sync_keys(self):
+        self.visible_keys = self.owner.keyboard_state
 
     def viewport(self):
         if not self.owner.viewport:
@@ -50,6 +67,9 @@ class HostInput:
                 integer(p.get("y"), "y", -(2**31), 2**31-1))
 
     def key_state(self, vk):
+        if self.visible_keys is not None:
+            state = self.visible_keys[vk]
+            return (-32768 if state & 0x80 else 0) + (state & 1)
         if vk in self.keys:
             return self.keys[vk]
         # A sampled VK may have no matching Tk transitions (e.g. a side-specific
@@ -63,8 +83,14 @@ class HostInput:
         vk = integer(p.get("keycode"), "keycode", 0,255)
         if type(p.get("down")) is not bool:
             raise ProtocolError("invalid_input", "down must be a boolean")
-        if "state" in p:
-            state = integer(p["state"], "key state", -32768,32767)
+        state = integer(p["state"], "key state", -32768,32767) if "state" in p else None
+        if "keyboard_state" in p:
+            self.owner.keyboard_state = keyboard_snapshot(p["keyboard_state"])
+        elif self.owner.keyboard_state is not None and state is not None:
+            states = bytearray(self.owner.keyboard_state)
+            states[vk] = (0x80 if state < 0 else 0) | (state & 1)
+            self.owner.keyboard_state = bytes(states)
+        elif state is not None:
             self.keys[vk] = state
         else:
             self.keys.pop(vk, None)

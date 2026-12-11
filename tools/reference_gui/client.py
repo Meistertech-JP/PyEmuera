@@ -500,6 +500,9 @@ class Client:
             keydata |= ((0x10000 if event.state & 1 else 0) | (0x20000 if event.state & 4 else 0)
                         | (0x40000 if event.state & 8 else 0))
         params["keydata"] = keydata
+        snapshot = self.host.keyboard_state() if self.host.focused() else None
+        if snapshot is not None:
+            params["keyboard_state"] = snapshot
         kind = self.input["kind"] if self.input else None
         enter_key = event.keysym in ("Return", "KP_Enter", "Escape")
         if down and (kind == "mousekey" or (enter_key and kind in KEY_WAITS)):

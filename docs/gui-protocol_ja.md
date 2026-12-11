@@ -113,13 +113,15 @@ python PyEmuera.pyz "variant-folder" --jsonl-api --jsonl-version 2
 | `key.state` | `{keycode}` → `{state}`。押下・トグルのビットを含む Win32 の符号付き16ビット値。 |
 | `input.edit` | `{text}` → 入力欄に同じ文字列を反映した後、`{text}` を返す。ランタイムは `text,input_id` を持つ `input.changed` を送る。待機外の ID は null になり得る。 |
 
+フォーカスのあるホストは、`viewport` の結果または `host.update` に `keyboard_state` を含めてキー状態を初期化し、各 `input.key` で更新できます。仮想キー番号順の256バイトを512桁の16進文字列で送ります。各バイトのビット7は押下、ビット0はトグル状態です。ランタイムは `AWAIT` の開始時や入力待機を終える時点など、本家が入力メッセージを処理する位置で、受け取ったキー状態をERBに反映します。`AWAIT` のスリープ中に届いたキー操作は、次に入力メッセージを処理する位置で反映されます。このフィールドを省略するホストは `key.state` と `state` で個々のキー状態を渡せます。
+
 `input.requested` が `input_id,kind,default` を通知します。現在の待機に対応する ID を使います。同じ待機中に表示だけ更新された場合は同じ入力 ID が続きます。`input.accepted` が来たらその ID は消費済みで、期限切れの場合は `input.expired` が来ます。`get_state` は attach 前から呼べ、`phase,input,error,frame_id` を返します。実行段階には `detached,starting,running,input,exited,error` があります。入力期限はランタイムが管理します。
 
 | メソッド | パラメーターと動作 |
 | --- | --- |
 | `input.submit` | `{"input_id":"1","value":{"type":"integer","value":"7"}}`。整数は符号付き Int64 の**十進文字列**。文字列入力やキー待ちは `type:"string"` で原文を送る。空 Enter は待機が要求する型の `""`。既定値のない整数待ちでは拒否される。主な kind は `integer,string,one_integer,one_string`、それらの `timed_` 付き、`wait,key_wait,timed_wait,mousekey`。`mousekey` はキー・ポインターイベントを使う。 |
 | `input.edit` | `{input_id,text}`。ホストを介して入力欄の内容を変更し、入力待ちは継続する。 |
-| `input.key` | `{keycode,down,state?,keydata?,input_id?}`。`keycode` は仮想キー 0～255、`down` は真偽値。任意の `state` は符号付き16ビット値、`keydata` は修飾ビットを含む WinForms の非負のキーコード。`input_id` を省略すると状態だけを更新する。現行待機でキーを離した場合も状態更新のみ。押下時はキー待ち・生マウスキー待ちを解除できる。 |
+| `input.key` | `{keycode,down,state?,keyboard_state?,keydata?,input_id?}`。`keycode` は仮想キー 0～255、`down` は真偽値。任意の `state` は符号付き16ビット値、`keydata` は修飾ビットを含む WinForms の非負のキーコード。`input_id` を省略すると状態だけを更新する。現行待機でキーを離した場合も状態更新のみ。押下時はキー待ち・生マウスキー待ちを解除できる。 |
 | `input.pointer` | `{input_id,frame_id,layout_revision,x,y,action,button?,delta?,scroll_y?}`。**提示済み**のフレームとレイアウト世代、描画領域左上基準の px 座標を送る。`down` のボタン番号1～5は左・中央・右・X1・X2。`wheel` は符号付き `delta` を使う。通常の文字列入力待ちで数字ボタンを左クリックすると、その数値の十進文字列が ERB に渡る（例：`[ 34]` → `RESULTS == "34"`）。文字列ボタンは元の文字列を渡す。整数入力待ちでは数字ボタンの整数値が渡る。画像マップへのクリックだけでは通常入力は進まない。 |
 
 submit/key/pointer の応答では `result.accepted` を確認します。状態更新だけなら false が返り得ます。`INPUTMOUSEKEY` では `RESULT:0..4` に、ボタン押下は `(1,buttonFlag,x,y-height,mapID)`、ホイールは `(2,delta,x,y-height,0)`、キー押下は `(3,VK,KeyData,0,0)`、期限切れは `(4,0,0,0,0)` が入ります。マップに該当がなければ ID は −1 です。ホストから送る前に Y を変換する必要はありません。

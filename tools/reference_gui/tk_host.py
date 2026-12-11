@@ -38,12 +38,19 @@ class TkHost:
         self.default_font = tkfont.nametofont("TkDefaultFont", root=root)
         self.fonts = {}
         self.get_key_state = None
+        self.get_keyboard_state = None
         self.virtual_keys = None
         if sys.platform == "win32":
             import ctypes
-            self.get_key_state = ctypes.WinDLL("user32").GetKeyState
+            from ctypes import wintypes
+            user = ctypes.WinDLL("user32")
+            self.get_key_state = user.GetKeyState
             self.get_key_state.restype = ctypes.c_short
             self.get_key_state.argtypes = [ctypes.c_int]
+            self.keyboard_buffer = (ctypes.c_ubyte * 256)()
+            self.get_keyboard_state = user.GetKeyboardState
+            self.get_keyboard_state.restype = wintypes.BOOL
+            self.get_keyboard_state.argtypes = [ctypes.POINTER(ctypes.c_ubyte)]
         elif root.tk.call("tk", "windowingsystem") == "x11":
             self.virtual_keys = VirtualKeys()
             root.bind("<FocusOut>", lambda event: root.after_idle(self.release_unfocused_keys), add=True)
@@ -111,9 +118,20 @@ class TkHost:
         if viewable:
             self.display_size = self.canvas.winfo_width(), self.canvas.winfo_height()
         width, height = self.display_size
-        return {"width": width, "height": height,
-                "dpi": self.canvas.winfo_fpixels("1i"),
-                "focused": viewable and self.focused()}
+        focused = viewable and self.focused()
+        result = {"width": width, "height": height,
+                  "dpi": self.canvas.winfo_fpixels("1i"), "focused": focused}
+        keys = self.keyboard_state() if focused else None
+        if keys is not None:
+            result["keyboard_state"] = keys
+        return result
+
+    def keyboard_state(self):
+        if self.virtual_keys is not None:
+            return self.virtual_keys.snapshot()
+        if self.get_keyboard_state is not None and self.get_keyboard_state(self.keyboard_buffer):
+            return bytes(state & 0x81 for state in self.keyboard_buffer).hex()
+        return None
 
     def perform(self, operation, args):
         if threading.get_ident() != self.owner:

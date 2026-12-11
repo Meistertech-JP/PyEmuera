@@ -57,3 +57,13 @@ class VirtualKeys:
     def state(self, code):
         down = any(pressed in _MODIFIERS.get(code, (code,)) for pressed in self.pressed.values())
         return (-32768 if down else 0) + (code in self.locks)
+
+    def snapshot(self):
+        keys = bytearray(256)
+        for code in self.locks:
+            keys[code] |= 1
+        for code in self.pressed.values():
+            keys[code] |= 0x80
+        for common, (left, right) in _MODIFIERS.items():
+            keys[common] = (keys[left] | keys[right]) & 0x80
+        return keys.hex()

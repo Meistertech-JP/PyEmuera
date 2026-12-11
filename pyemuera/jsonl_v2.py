@@ -32,7 +32,7 @@ from .data import GameData
 from .errors import EraError
 from .jsonl_api import JsonlSession, ProtocolError, _input_text
 from .jsonl_v2_frames import CHUNK, FRAME_WINDOW, HISTORY_BYTES, SNAPSHOT_BYTES, Frames, LogHistory
-from .jsonl_v2_input import HostInput, integer
+from .jsonl_v2_input import HostInput, integer, keyboard_snapshot
 from .jsonl_v2_transport import LINE, PENDING, RESERVE, SHUTDOWN_SECONDS, Stopped, Writer, read_requests
 from .program import Program
 from .runtime import VM
@@ -132,6 +132,7 @@ class GuiConsole(DisplayHistoryConsole):
     def gui_await(self, milliseconds):
         self.owner.diagnostics.reset_loop(self.owner.vm.steps)
         self.owner.present()
+        self.owner.publish_keyboard(pump=True)
         until = time.monotonic() + (0 if self.no_wait else milliseconds / 1000)
         while time.monotonic() < until:
             self.owner.pump(min(0.05, max(0, until-time.monotonic())))
@@ -186,6 +187,7 @@ class Session:
         self.error = self.wait = self.vm = self.frames = None
         self.host_pending = self.delivery = None
         self.viewport = {}
+        self.keyboard_state = None
         self.host_caps = set()
         self.asset_scope = "all"
         self.patch_view = False
@@ -368,13 +370,32 @@ class Session:
             update["focused"] = p["focused"]
         if not {"width","height"}.issubset(update):
             raise ProtocolError("invalid_host_value", "Viewport width and height required")
+        focus_changed = update.get("focused") != self.viewport.get("focused")
+        states = keyboard_snapshot(p["keyboard_state"]) if "keyboard_state" in p else None
         if self.frames and (p.get("font_changed") is True or self.viewport.get("dpi") != update.get("dpi")):
             self.frames.document.invalidate_metrics()
-        if self.vm and update.get("focused") != self.viewport.get("focused"):
-            self.vm.host_adapter.keys.clear()
+        if states is not None or focus_changed:
+            self.keyboard_state = states
+            if self.vm:
+                host = self.vm.host_adapter
+                if focus_changed:
+                    host.keys.clear()
+                if focus_changed or host.visible_keys is None:
+                    host.sync_keys()
         if any(self.viewport.get(k) != update.get(k) for k in ("width","height","dpi")) or p.get("font_changed") is True:
             self.resize_pending = True
         self.viewport = update
+
+    def publish_keyboard(self, *, pump=False):
+        if self.keyboard_state is None:
+            return
+        # The JSONL connection stays responsive during ERB execution and
+        # sleeps. Native polls the window queue before AWAIT's sleep, then
+        # leaves the keyboard snapshot unchanged until another poll.
+        if pump:
+            for _ in range(self.commands.qsize()):
+                self.pump(0)
+        self.vm.host_adapter.sync_keys()
 
     def host_pixels(self, operation, params, asset_id, revision_callback, width, height):
         declaration = dict(asset_id=asset_id, asset_revision=revision_callback(), width=width,
@@ -472,8 +493,11 @@ class Session:
     def background_changed(self):
         if not self.auto_redraw():
             return
-        while (left := self.last_background + 0.2 - time.monotonic()) > 0:
-            self.pump(min(left, 0.05))
+        remaining = self.last_background + 0.2 - time.monotonic()
+        if remaining > 0:
+            while (left := self.last_background + 0.2 - time.monotonic()) > 0:
+                self.pump(min(left, 0.05))
+            self.publish_keyboard(pump=True)
         self.present()
         self.last_background = time.monotonic()
 
@@ -512,6 +536,7 @@ class Session:
                 self.wait = None
                 self.phase = "running"
                 self.diagnostics.reset_loop(self.vm.steps)
+                self.publish_keyboard()
                 return "", True
             delay = 0.05 if deadline is None else min(0.05, max(0, deadline-time.monotonic()))
             if show_countdown and timeout_ms and deadline is not None and next_update is None:
@@ -538,6 +563,7 @@ class Session:
             if self.resize_pending or countdown_paint or (animate and now - self.last_present >= interval/1000):
                 self.present()
         self.diagnostics.reset_loop(self.vm.steps)
+        self.publish_keyboard()
         return self.delivery, False
 
     def input_event(self, method, p):
@@ -642,6 +668,7 @@ class Session:
         self.vm.gui_session = self
         self.diagnostics.loop_ms = int(data.config.get("InfiniteLoopAlertTime", 5000)) if "confirm" in self.host_caps else 0
         self.vm.host_adapter = HostInput(self)
+        self.vm.host_adapter.sync_keys()
         self.vm.graphics_enabled = True
         console.ui = self.vm.ui
         self.vm.saves.format = opt.save_format or "json"
@@ -690,6 +717,7 @@ class Session:
         self.reload_modal = self.resize_pending = False
         self.frames = None
         self.vm.host_adapter.keys.clear()
+        self.vm.host_adapter.sync_keys()
         self.event("state.changed", phase=self.phase, reason=action)
 
     def finish_reload(self, candidate):
