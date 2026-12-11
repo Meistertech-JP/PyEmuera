@@ -2,12 +2,13 @@
 from hashlib import sha256
 import json
 import struct
+from tempfile import TemporaryDirectory
 import unittest
 import zlib
 from pathlib import Path
 from zipfile import ZipFile
 
-from pyemuera.graphics_file import decode_portable, encode_png
+from pyemuera.graphics_file import decode_portable, encode_png, read_bitmap
 from pyemuera.graphics_memory import Bitmap
 from pyemuera.image_ico import decode_ico
 from pyemuera.image_tiff import decode_tiff
@@ -116,6 +117,23 @@ def _fax_bytes(codes, fill_order=1):
 
 
 class PortableTiffIcoTests(unittest.TestCase):
+    def test_bigtiff_import_returns_failure_without_diagnostic(self):
+        entries = ((256, 'I', (2,)), (257, 'I', (2,)), (258, 'H', (8, 8, 8)),
+                   (259, 'H', (1,)), (262, 'H', (2,)), (273, 'Q', (232,)),
+                   (277, 'H', (3,)), (278, 'I', (2,)), (279, 'Q', (12,)), (284, 'H', (1,)))
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'sample.tiff'
+            for order, mark in (('<', b'II'), ('>', b'MM')):
+                with self.subTest(order=order):
+                    data = bytearray(mark + struct.pack(order + 'HHHQQ', 43, 8, 0, 16, len(entries)))
+                    for tag, kind, values in entries:
+                        kind_id = {'H': 3, 'I': 4, 'Q': 16}[kind]
+                        data += struct.pack(order + 'HHQ', tag, kind_id, len(values))
+                        data += struct.pack(order + kind * len(values), *values).ljust(8, b'\0')
+                    data += bytes(8) + bytes.fromhex('ff000000ff000000ffffffff')
+                    path.write_bytes(data)
+                    self.assertIsNone(read_bitmap(path, extended=True))
+
     def test_native_rgb8_tiff_strip_sizes(self):
         fixture = FIXTURE.parent / 'tiff-rgb8-strips.zip'
         with ZipFile(fixture) as archive:

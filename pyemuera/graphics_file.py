@@ -175,6 +175,9 @@ def read_bitmap(path, *, extended=False):
     try:
         raw = path.read_bytes()
         if extended:
+            # Emuera's off-screen import rejects BigTIFF and returns zero.
+            if raw.startswith((b'II+\x00', b'MM\x00+')):
+                return None
             from .image_metafile import decode_metafile, metafile_format
 
             vector_format = metafile_format(raw)

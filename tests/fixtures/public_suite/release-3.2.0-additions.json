@@ -172,6 +172,7 @@
   "test_image_metafile.MetafileTests.test_wmf_text_origin_clip_and_drawing_order",
   "test_image_metafile.MetafileTests.test_wmf_vectors_with_unit_anisotropic_mapping",
   "test_image_tiff_ico.PortableTiffIcoTests.test_associated_tiff_alpha_is_copied_without_round_tripping",
+  "test_image_tiff_ico.PortableTiffIcoTests.test_bigtiff_import_returns_failure_without_diagnostic",
   "test_image_tiff_ico.PortableTiffIcoTests.test_ccitt_modified_huffman_and_group3_from_native_readback",
   "test_image_tiff_ico.PortableTiffIcoTests.test_gray16_emulates_native_quantization_boundaries",
   "test_image_tiff_ico.PortableTiffIcoTests.test_group4_preserves_completed_rows_and_recovers_at_the_next_strip",
