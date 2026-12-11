@@ -124,5 +124,14 @@
       13
     ],
     "rgba_sha256": "8702e342092f7ab0bbf08724a57991405af1fbc99796ff8d78de24d2582c2c37"
+  },
+  {
+    "name": "wmf-standard-hollow-wide-ellipse",
+    "metafile_base64": "AQAJAAADKgAAAAMACAAAAAAACAAAAPoCAAADAAAA0IAgAAQAAAAtAQAABwAAAPwCAQAAAAAAAAAEAAAALQEBAAcAAAAYBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      16,
+      13
+    ],
+    "rgba_sha256": "50aa816752dcdd895e3aebc8bfff3d8d70d8a46879d475d43d21b5be34b4bf01"
   }
 ]

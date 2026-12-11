@@ -1047,9 +1047,12 @@ class _Canvas:
 
     def draw_ellipse(self, corners, pen):
         brush = self.colors['brush']
+        # Filling flattens the path before the outline is widened. With a
+        # null brush, the round pen still uses the original curve tangents.
+        round_outline = isinstance(pen, int) and pen > 1
+        retain_tangents = brush is None and self.emf_pen_width > 1 and (bool(self.pen_pattern) or round_outline)
         points, tangents = ellipse_path(*corners, null_pen=self.colors['pen'] is None, inclusive_box=self.emf,
-                                       retain_tangents=brush is None and bool(self.pen_pattern)
-                                       and self.emf_pen_width > 1)
+                                       retain_tangents=retain_tangents)
         if not points:
             return
         self.charge_vector_work(len(points))
@@ -1073,7 +1076,14 @@ class _Canvas:
         elif isinstance(pen, AffinePen) and not pen.vertices:
             self.emf_affine_pen_outline(points, pen)
         else:
-            self.stroke_path(points, None if pen == 1 else pen, closed=True, subpixels=True)
+            if tangents:
+                # Multiple flattened endpoints can land on the same
+                # subpixel. Discard zero-length edges along with their tangent.
+                edges = [(point, direction) for i, (point, direction) in enumerate(zip(points, tangents, strict=True))
+                         if point != points[(i + 1) % len(points)]]
+                points, tangents = zip(*edges)
+            self.stroke_path(points, None if pen == 1 else pen, closed=True, subpixels=True,
+                             directions=tangents or None)
 
     def emf_rectangle(self, box):
         x0, y0, x1, y1 = box
