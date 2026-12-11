@@ -502,6 +502,36 @@ class MetafileTests(unittest.TestCase):
                 self.assertEqual((bitmap.width, bitmap.height), size)
                 self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), digest)
 
+    def test_standard_wmf_oblique_text_cell_keeps_visited_positions(self):
+        # Spaces isolate the opaque cell and its recording frame from glyph hinting.
+        glyph = SimpleNamespace(left=0, top=0, width=0, height=0, coverage=b'', advance=8)
+        font = SimpleNamespace(ascent=11, descent=3, oblique_cell=(2161 * 12 / 2048, 697 * 12 / 2048),
+                               glyph=lambda _character: glyph)
+        angle = 450
+        style = pack('<5h8B', -12, 0, angle, angle, 400, 0, 0, 0, 0, 0, 0, 3, 0x22)
+        conditions = (
+            (1, (2560, 1440), 0, (0, 0), (18, 18),
+             '2eea6e8af26b53404272348008ccf92bb04919935372c1fbe48d16dce11568ad'),
+            (1, (2560, 1440), 2, (7, 0), (23, 23),
+             'e69c4291ac3e748edf06ee275109d25ee5b701228ad616fa62fd46ef0fbe7a14'),
+            (8, (1280, 1440), 6, (7, -15), (25, 25),
+             '84446acba13990d66207384fae57bd37baa186e4125d1790c75ec2d5f3d27025'),
+            (8, (2560, -1440), 0, (-5, -5), (22, 22),
+             'dd93a5c077f8b9de1a16a0cfd0a52ff06ebb5992bce2078adb21d7250fcd4074'),
+        )
+        for mode, extent, align, advance, size, digest in conditions:
+            with self.subTest(mode=mode, extent=extent, align=align, advance=advance):
+                records = [wmf_record(0x0103, 'h', mode), wmf_record(0x020b, '2h', 2, -3),
+                           wmf_record(0x020c, '2h', *extent[::-1]),
+                           wmf_record(0x02fb, '38s', style + b'Arial'), wmf_record(0x012d, 'H', 0),
+                           wmf_record(0x0102, 'H', 2), wmf_record(0x0201, 'I', 0xc03020),
+                           wmf_record(0x012e, 'H', align), wmf_record(0x0214, '2h', 9, 7),
+                           wmf_record(0x0a32, '3hH2s2h', 9, 7, 2, 0, b'  ', *advance)]
+                with patch('pyemuera.metafile_fonts.select_font', return_value=font):
+                    bitmap = decode_metafile(wmf(records)[22:])
+                self.assertEqual((bitmap.width, bitmap.height), size)
+                self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), digest)
+
     def test_standard_wmf_centered_oblique_baseline_rounding(self):
         glyph = SimpleNamespace(left=0, top=0, width=0, height=0, coverage=b'', advance=9)
         font = SimpleNamespace(ascent=17, descent=4, oblique_cell=(18, 8), glyph=lambda _character: glyph)

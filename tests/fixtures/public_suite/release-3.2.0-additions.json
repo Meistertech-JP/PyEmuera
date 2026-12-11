@@ -147,6 +147,7 @@
   "test_image_metafile.MetafileTests.test_standard_wmf_centered_oblique_baseline_rounding",
   "test_image_metafile.MetafileTests.test_standard_wmf_from_native_readback",
   "test_image_metafile.MetafileTests.test_standard_wmf_oblique_text_cell_from_native_readback",
+  "test_image_metafile.MetafileTests.test_standard_wmf_oblique_text_cell_keeps_visited_positions",
   "test_image_metafile.MetafileTests.test_standard_wmf_reflects_escapement_without_mirroring_text_cells",
   "test_image_metafile.MetafileTests.test_standard_wmf_upright_center_snaps_signed_half_advance",
   "test_image_metafile.MetafileTests.test_unsupported_records_and_parameters",

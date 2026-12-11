@@ -27,14 +27,14 @@ def _recording_box(x, y, width, height, axes):
     return tuple(floor(edge + 0.5) for edge in (min(xs), min(ys), max(xs), max(ys)))
 
 
-def _oblique_cell(origin, width, ascent, descent, axes, horizontal, vertical):
+def _oblique_cell(origin, advances, ascent, descent, axes, horizontal, vertical):
     # Project the baseline advance and the two font extents separately onto
     # the 28.4 grid. Center alignment halves each snapped advance toward zero.
     a, b, c, d = axes
     along = hypot(a, c)
-    device_width = _round_signed(width * along * 16) / 16
+    width, low, high = _device_advance_bounds(advances, along)
     matrix = a / along, c / along, b, d, 0, 0
-    advance = device_subpixels(matrix, (device_width, 0))
+    advance = device_subpixels(matrix, (width / 16, 0))
     upper = device_subpixels(matrix, (0, -ascent))
     lower = device_subpixels(matrix, (0, descent))
     horizontal_shift = tuple(-step if horizontal == 2 else -int(step / 2) if horizontal == 6 else 0
@@ -42,7 +42,10 @@ def _oblique_cell(origin, width, ascent, descent, axes, horizontal, vertical):
     vertical_edge = upper if vertical == 0 else lower if vertical == 8 else (0, 0)
     baseline = tuple(position + shift - edge
                      for position, shift, edge in zip(origin, horizontal_shift, vertical_edge))
-    left, right = ((0, 0), advance) if width >= 0 else (advance, (0, 0))
+    # The cell covers the positions visited by the glyphs. A trailing
+    # backward advance moves the cursor but cannot extend the left edge.
+    left = device_subpixels(matrix, (low / 16, 0))
+    right = device_subpixels(matrix, (max(high + 16, width) / 16, 0))
     corners = tuple(tuple(position + along + across for position, along, across in zip(baseline, side, edge))
                     for side, edge in ((left, upper), (right, upper), (right, lower), (left, lower)))
     return baseline, corners
@@ -65,13 +68,18 @@ def _round_signed(value):
     return -magnitude if value < 0 else magnitude
 
 
-def _axial_advance_bounds(advances, scale):
+def _device_advance_bounds(advances, scale):
     position = low = high = 0
     for advance, _ in advances:
         glyph_start = _round_signed(position * scale * 16)
         low, high = min(low, glyph_start), max(high, glyph_start)
         position += advance
     end = _round_signed(position * scale * 16)
+    return end, low, high
+
+
+def _axial_advance_bounds(advances, scale):
+    end, low, high = _device_advance_bounds(advances, scale)
     # The far edge includes the last covered glyph origin and any forward
     # trailing advance. A backward trailing advance cannot enlarge the cell.
     return end, low // 16, (max(high + 16, end) + 15) // 16
@@ -413,7 +421,7 @@ class TextPlayback:
                                for value in font.oblique_cell)
         v = -descent if vertical == 8 else 0 if vertical == 24 else ascent
         if oblique:
-            baseline, corners = _oblique_cell(device_position, dx, ascent, descent, run_axes, horizontal, vertical)
+            baseline, corners = _oblique_cell(device_position, advances, ascent, descent, run_axes, horizontal, vertical)
             x, y = (value / 16 for value in baseline)
             u = v = 0
             if record_bounds:
