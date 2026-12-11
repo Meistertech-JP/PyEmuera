@@ -1,8 +1,8 @@
 """Decode a practical subset of baseline and common TIFF layouts.
 
 Supported layouts are classic TIFF (not BigTIFF), little- or big-endian, with
-uncompressed, PackBits, LZW, CCITT Group 4, JPEG, or zlib/deflate strips or tiles.
-Group 4 supports basic T.6 bilevel coding. Other supported sample layouts
+uncompressed, PackBits, LZW, CCITT, JPEG, or zlib/deflate strips or tiles.
+CCITT supports Modified Huffman and basic T.4 and T.6 bilevel coding. Other sample layouts
 include grayscale, palette, RGB, RGBA and CMYK, with horizontal differencing
 and separate planes where applicable. Unsigned Gray16 and RGB16 without
 a predictor use the observed Emuera quantization. The first image is returned.
@@ -11,7 +11,7 @@ from bisect import bisect_right
 import struct
 import zlib
 
-from .image_tiff_ccitt import decode_group4
+from .image_tiff_ccitt import decode_ccitt
 
 MAX_SIDE = 8192
 MAX_PIXELS = 32 * 1024 * 1024
@@ -417,12 +417,15 @@ def decode_tiff(raw, *, canvas=False):
         jpeg_tables = bytes(_tag(raw, order, tags, 347, ()))
         if jpeg_tables and not (jpeg_tables.startswith(b'\xff\xd8') and jpeg_tables.endswith(b'\xff\xd9')):
             raise ValueError('Invalid TIFF JPEG tables')
-    if compression == 4:
+    if compression in (2, 3, 4):
         if (depth != 1 or samples != 1 or photometric not in (0, 1)
                 or predictor != 1 or extras or _tag(raw, order, tags, 339, (1,)) != (1,)):
-            raise ValueError("Unsupported CCITT Group 4 TIFF sample layout")
+            raise ValueError("Unsupported CCITT TIFF sample layout")
         fill_order = _scalar(_tag(raw, order, tags, 266, (1,)), "fill order")
-        if _tag(raw, order, tags, 293, (0,)) != (0,):
+        group3_options = _scalar(_tag(raw, order, tags, 292, (0,)), "T4Options") if compression == 3 else 0
+        if group3_options & ~5:
+            raise ValueError("Unsupported TIFF T4Options")
+        if compression == 4 and _tag(raw, order, tags, 293, (0,)) != (0,):
             raise ValueError("Unsupported TIFF T6Options")
     associated = photometric == 2 and samples == 4 and depth == 8 and extras == (1,)
     if canvas and not associated:
@@ -524,8 +527,9 @@ def decode_tiff(raw, *, canvas=False):
             rgba[start + 3:start + rows * width * 4:4] = b"\xff" * (rows * width)
             continue
         source = planar_bytes[index] if planar_bytes is not None else raw[offset:offset + count]
-        if compression == 4:
-            decoded = decode_group4(source, stored_columns, stored_rows, fill_order=fill_order)
+        if compression in (2, 3, 4):
+            decoded = decode_ccitt(source, stored_columns, stored_rows, compression=compression,
+                                  fill_order=fill_order, group3_options=group3_options)
         elif compression == 7:
             decoded = _jpeg_samples(source, jpeg_tables, stored_columns, stored_rows, samples)
         else:

@@ -1,4 +1,4 @@
-"""Decode the basic CCITT T.6 two-dimensional coding used by TIFF Group 4."""
+"""Decode CCITT Modified Huffman, Group 3 and Group 4 TIFF segments."""
 
 from bisect import bisect_right
 
@@ -72,7 +72,7 @@ _REVERSE_BITS = bytes(int(f"{value:08b}"[::-1], 2) for value in range(256))
 
 
 class _DamagedRow(ValueError):
-    """The segment stopped before a complete ordinary T.6 row was decoded."""
+    """The segment stopped before a complete CCITT row was decoded."""
 
 
 class _Bits:
@@ -84,7 +84,7 @@ class _Bits:
     def read_bit(self):
         position = self.index
         if position == self.limit:
-            raise _DamagedRow("Truncated CCITT Group 4 data")
+            raise _DamagedRow("Truncated CCITT data")
         self.index = position + 1
         return (self.data[position // 8] >> (7 - position % 8)) & 1
 
@@ -95,7 +95,17 @@ class _Bits:
             value = table.get(code)
             if value is not None:
                 return value
-        raise _DamagedRow("Invalid CCITT Group 4 code")
+        raise _DamagedRow("Invalid CCITT code")
+
+    def read_eol(self):
+        start = self.index
+        while not self.read_bit():
+            pass
+        if self.index - start < 12:
+            raise _DamagedRow("Missing CCITT Group 3 end-of-line code")
+
+    def align_byte(self):
+        self.index = min((self.index + 7) & ~7, self.limit)
 
 
 def _run(bits, black, remaining):
@@ -104,7 +114,7 @@ def _run(bits, black, remaining):
         run = bits.read_code(_RUN_CODES[black], 13)
         total += run
         if total > remaining:
-            raise _DamagedRow("CCITT Group 4 run exceeds its row")
+            raise _DamagedRow("CCITT run exceeds its row")
         if run < 64:
             return total
 
@@ -154,6 +164,20 @@ def _row_changes(bits, width, reference):
     return changes
 
 
+def _huffman_row(bits, width):
+    changes = []
+    start, black = 0, False
+    while start < width:
+        count = _run(bits, black, width - start)
+        if not count and (start or black):
+            raise _DamagedRow("Invalid CCITT zero-length run")
+        start += count
+        if start < width:
+            changes.append(start)
+        black = not black
+    return changes
+
+
 def _pack_row(changes, width):
     row = bytearray((width + 7) // 8)
     edges = changes + [width]
@@ -171,20 +195,28 @@ def _pack_row(changes, width):
     return row
 
 
-def decode_group4(data, width, height, *, fill_order=1):
-    """Return MSB-first TIFF sample bits (white=0, black=1 in T.6 coding)."""
+def decode_ccitt(data, width, height, *, compression, fill_order=1, group3_options=0):
+    """Return MSB-first TIFF samples, with coding white represented by zero."""
     if not (0 < width <= 8192 and 0 < height <= 8192):
         raise ValueError("CCITT dimensions exceed the supported range")
     if fill_order == 2:
         data = data.translate(_REVERSE_BITS)
     elif fill_order != 1:
-        raise ValueError("Unsupported CCITT Group 4 fill order")
+        raise ValueError("Unsupported CCITT fill order")
     bits = _Bits(data)
     reference = []
     output = bytearray()
     for row in range(height):
         try:
-            reference = _row_changes(bits, width, reference)
+            if compression == 2:
+                reference = _huffman_row(bits, width)
+                bits.align_byte()
+            elif compression == 3:
+                bits.read_eol()
+                one_dimensional = not (group3_options & 1) or bits.read_bit()
+                reference = _huffman_row(bits, width) if one_dimensional else _row_changes(bits, width, reference)
+            else:
+                reference = _row_changes(bits, width, reference)
         except _DamagedRow:
             # Emuera retains completed rows and leaves the rest of this segment
             # at TIFF sample 1. The next strip or tile starts independently.

@@ -27,7 +27,7 @@ def _ico(*entries):
 
 def _tiff(width, height, samples, pixels, *, order="<", compression=1, photometric=2,
           predictor=1, extra=(), rows_per_strip=None, planar=1, depth=8, color_map=(),
-          stored=None, fill_order=None, t6_options=None, tile_size=None):
+          stored=None, fill_order=None, t4_options=None, t6_options=None, tile_size=None):
     rows_per_strip = height if rows_per_strip is None else rows_per_strip
     kind = {3: "H", 4: "I"}
 
@@ -57,6 +57,8 @@ def _tiff(width, height, samples, pixels, *, order="<", compression=1, photometr
         tags.extend(((322, 4, pack(4, (tile_width,))), (323, 4, pack(4, (tile_height,)))))
     if fill_order is not None:
         tags.append((266, 3, pack(3, (fill_order,))))
+    if t4_options is not None:
+        tags.append((292, 4, pack(4, (t4_options,))))
     if t6_options is not None:
         tags.append((293, 4, pack(4, (t6_options,))))
     if depth is not None:
@@ -230,6 +232,31 @@ class PortableTiffIcoTests(unittest.TestCase):
             255, 0, 0, 255, 0, 0, 255, 255, 255, 255, 0, 255,
             255, 255, 0, 255, 0, 0, 255, 255, 255, 0, 0, 255,
         )))
+
+    def test_ccitt_modified_huffman_and_group3_from_native_readback(self):
+        plain = 'b14353dd16733e323d5a098d0f71d63be4daf7161d6d8a50c91299397b7f0a7b'
+        mixed = '153ea58cfb2a41f35b3d99f095552eadede55b5f3bb25680d58cf124951490d3'
+        incomplete = 'cd7e17cfe568630e0452f22844c9d57eed237c1886429910ac7d73c147248327'
+        cases = (
+            (2, 1, 0, None, 'b16635087010f040', plain),
+            (2, 2, 0, None, '8d66ac100e080f02', plain),
+            (2, 1, 0, None, 'b16635', 'b3d2765cf0c79153ea3cc0335052aaaf8fbb8d4e72a5cf8519654fb1be63e900'),
+            (3, 1, 0, 0, '001b1660026a10e00220007c10', plain),
+            (3, 1, 0, 4, '0001b166000135087001100001f040', plain),
+            (3, 1, 0, 1, '001d8b30017001880019a84380', mixed),
+            (3, 2, 0, 5, '00801bcd00800e8011008059211c', mixed),
+            (3, 1, 1, 0, '001b1660026a10e00220007c10',
+             '13763ef640ccdf009bbfc00d0fecb90ea876684940e7f2415359ea26c8f87fb1'),
+            (3, 1, 0, 0, '001b16', incomplete),
+            (3, 1, 0, 1, '001d8b', incomplete),
+        )
+        for compression, order, photometric, options, data, expected in cases:
+            with self.subTest(compression=compression, order=order, options=options, data=data):
+                image = _tiff(20, 4, 1, None, compression=compression, photometric=photometric,
+                              depth=1, stored=[bytes.fromhex(data)], fill_order=order, t4_options=options)
+                bitmap = decode_portable(image)
+                self.assertEqual((bitmap.width, bitmap.height), (20, 4))
+                self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), expected)
 
     def test_group4_two_dimensional_rows_and_independent_strips(self):
         rows = ("1111000011000", "0111100001100", "0000000111100",
