@@ -276,8 +276,13 @@ class TkTest(unittest.TestCase):
         app.canvas.event_generate("<ButtonPress-5>", x=7, y=9)
         keys = [message["params"] for message in self.sent if message["method"] == "input.key"]
         wheels = [message["params"] for message in self.sent if message["method"] == "input.pointer"]
-        self.assertEqual(keys, [{"keycode": 65, "keydata": 65, "down": True, "input_id": "wait"},
-                                {"keycode": 65, "keydata": 65, "down": False}])
+        keyboard_state = bytearray(256)
+        keyboard_state[65] = 0x80
+        self.assertEqual(keys, [
+            {"keycode": 65, "keydata": 65, "down": True, "input_id": "wait",
+             "keyboard_state": keyboard_state.hex()},
+            {"keycode": 65, "keydata": 65, "down": False, "keyboard_state": bytes(256).hex()},
+        ])
         self.assertEqual([(m["action"], m["delta"], m["input_id"]) for m in wheels],
                          [("wheel", 120, "wait"), ("wheel", -120, "wait")])
 
