@@ -43,6 +43,9 @@ from .metafile_text import TextPlayback, stock_font
 
 _PLACEABLE = b'\xd7\xcd\xc6\x9a'
 _EMF_SIGNATURE = b' EMF'
+# Standard WMF has no reference-device metadata. Use the fixed Windows v24
+# comparison device for portable playback (pixels, then millimeters).
+_STANDARD_WMF_REFERENCE_DEVICE = (2560, 1440, 609, 348)
 _MAX_BYTES = 4 * 1024 * 1024
 _MAX_RECORDS = 16384
 _MAX_OBJECTS = 1024
@@ -381,7 +384,7 @@ def _wmf_rectangle_pen_pixels(logical_width, dimensions, extent):
 
 
 class _Canvas:
-    def __init__(self, width, height, handles, *, emf, paint=True, frame_transform=IDENTITY):
+    def __init__(self, width, height, handles, *, emf, paint=True, frame_transform=IDENTITY, fixed_pixel_pen=False):
         if not (0 < width <= _MAX_DIMENSION and 0 < height <= _MAX_DIMENSION
                 and width * height <= _MAX_PIXELS):
             raise ValueError('Metafile dimensions exceed the canvas budget')
@@ -407,6 +410,7 @@ class _Canvas:
         self.pen_pattern = None
         self.pen_style_position = 0
         self.pen_gap_color = None if emf else _WHITE
+        self.fixed_pixel_pen = fixed_pixel_pen
         self.wmf_pen_width = 0
         self.emf_outline_pen = False
         self.emf_pen_width = 1
@@ -561,6 +565,8 @@ class _Canvas:
                      zip(point, origin, (self.width, self.height), extent))
 
     def emf_device_pen(self):
+        if self.fixed_pixel_pen:
+            return self.emf_pen_width
         width = round_pen_width(self.emf_transform, self.emf_pen_width)
         if width is not None:
             return width
@@ -1321,12 +1327,32 @@ def _play_standard_wmf(raw):
     handles, largest = _wmf_header(raw, 0)
     records = tuple((op, data) for op, data, _ in _wmf_records(raw, 18, largest))
     layout = _Canvas(1, 1, handles, emf=True, paint=False)
-    bounds = _standard_wmf_replay(records, layout, measure=True)
-    left, top, right, bottom = bounds or (0, 0, 2, 2)
-    canvas = _Canvas(right - left, bottom - top, handles, emf=True,
-                     frame_transform=(1, 0, 0, 1, -left, -top))
+    bounds, origin = _standard_wmf_replay(records, layout, measure=True)
+    width, height, matrix = _standard_wmf_frame(bounds, origin)
+    canvas = _Canvas(width, height, handles, emf=True, frame_transform=matrix, fixed_pixel_pen=True)
     _standard_wmf_replay(records, canvas, measure=False)
     return canvas
+
+
+def _standard_wmf_frame(bounds, origin):
+    if bounds is None:
+        return 2, 2, IDENTITY
+    left, top, right, bottom = bounds
+    width, height = right - left, bottom - top
+    if min(width, height) == 1:
+        return width, height, (1, 0, 0, 1, -left, -top)
+    x, y = origin
+    px, py, mm_x, mm_y = _STANDARD_WMF_REFERENCE_DEVICE
+    # Recording writes inclusive bounds in hundredths of a millimeter.
+    # Quantize the frame before the existing EMF playback maps it to pixels.
+    frame = (
+        _round_coordinate((left - x) * 100 * mm_x, px),
+        _round_coordinate((top - y) * 100 * mm_y, py),
+        _round_coordinate((right - x - 1) * 100 * mm_x, px),
+        _round_coordinate((bottom - y - 1) * 100 * mm_y, py),
+    )
+    width, height, matrix = physical_frame(frame, _STANDARD_WMF_REFERENCE_DEVICE)
+    return width, height, compose((1, 0, 0, 1, -x, -y), matrix)
 
 
 def _standard_wmf_replay(records, canvas, *, measure):
@@ -1337,6 +1363,7 @@ def _standard_wmf_replay(records, canvas, *, measure):
     one_pixel_pen = False
     box = None
     clip = (-1 << 30, -1 << 30, 1 << 30, 1 << 30)
+    origin = (0, 0)
     drawn = False
     for op, data in records:
         if op == 'eof':
@@ -1344,8 +1371,8 @@ def _standard_wmf_replay(records, canvas, *, measure):
         if op in _WMF_MAPPING_ORDER:
             if drawn or op == 'window_ext' or op == 'map_mode' and data[0] != 1:
                 raise Unsupported('Standard WMF supports a fixed pixel mapping')
-            # A fixed window origin offsets the inferred bounds and the
-            # drawing equally. The destination canvas subtracts the bounds.
+            if op == 'window_org':
+                origin = data[::-1]
             continue
         if op in ('create_pen', 'create_brush'):
             try:
@@ -1428,7 +1455,7 @@ def _standard_wmf_replay(records, canvas, *, measure):
                 box = _accumulate_wmf_bounds(box, shape, clip)
         else:
             raise Unsupported(f'Standard WMF playback does not support {op}')
-    return box
+    return box, origin
 
 
 def _standard_wmf_extent(op, points, canvas):

@@ -133,5 +133,23 @@
       13
     ],
     "rgba_sha256": "50aa816752dcdd895e3aebc8bfff3d8d70d8a46879d475d43d21b5be34b4bf01"
+  },
+  {
+    "name": "wmf-standard-thin-wide-line",
+    "metafile_base64": "AQAJAAADIgAAAAMACAAAAAAACAAAAPoCAAACAAAA0IAgAAQAAAAtAQAABQAAABQCBQAEAAUAAAATAgwADgADAAAAAAA=",
+    "size": [
+      15,
+      12
+    ],
+    "rgba_sha256": "f761703cacf780eef4e07336dc5fd47fa9e91826520d80fcef167c248b846759"
+  },
+  {
+    "name": "wmf-standard-thin-wide-polygon",
+    "metafile_base64": "AQAJAAADIgAAAAMACgAAAAAACAAAAPoCAAACAAAA0IAgAAQAAAAtAQAACgAAACQDAwAEAAUADgAMAAUACAADAAAAAAA=",
+    "size": [
+      15,
+      12
+    ],
+    "rgba_sha256": "41bd17cb0a016542fbbb8ed0a1f45f0ff8311ba4eabcd900a4317c249bed09a4"
   }
 ]
