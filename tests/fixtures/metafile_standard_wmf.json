@@ -1,0 +1,128 @@
+[
+  {
+    "name": "wmf-standard-at-origin",
+    "metafile_base64": "AQAJAAADHgAAAAMABwAAAAAABwAAAPwCAABAoAAAAAAEAAAALQEAAAcAAAAbBAgACgAAAAAAAwAAAAAA",
+    "size": [
+      10,
+      8
+    ],
+    "rgba_sha256": "88e7cf5c7184ac1bc189c4a3d6d3203895578ec2db02b56545dbcd115f526bef"
+  },
+  {
+    "name": "wmf-standard-cross-origin",
+    "metafile_base64": "AQAJAAADHgAAAAMABwAAAAAABwAAAPwCAABAoAAAAAAEAAAALQEAAAcAAAAbBAYAAwD+//j/AwAAAAAA",
+    "size": [
+      11,
+      8
+    ],
+    "rgba_sha256": "ac646b8db015bd5efdbbeb88182391a3a8450badb7646d751ebd27ffdba37684"
+  },
+  {
+    "name": "wmf-standard-translated",
+    "metafile_base64": "AQAJAAADHgAAAAMABwAAAAAABwAAAPwCAABAoAAAAAAEAAAALQEAAAcAAAAbBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      10,
+      7
+    ],
+    "rgba_sha256": "527fb2c9db7067fc99299fa091df1dc7483f2f8c8f97b3def39526f85ed069fd"
+  },
+  {
+    "name": "wmf-standard-empty",
+    "metafile_base64": "AQAJAAADDAAAAAMAAwAAAAAAAwAAAAAA",
+    "size": [
+      2,
+      2
+    ],
+    "rgba_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+  },
+  {
+    "name": "wmf-standard-clip-before-rectangle",
+    "metafile_base64": "AQAJAAADGgAAAAMABwAAAAAABwAAABYECwAMAAgABwAHAAAAGwQMAA4ABQAEAAMAAAAAAA==",
+    "size": [
+      5,
+      3
+    ],
+    "rgba_sha256": "629a5c51b535fbed8cf66fe66ca7d893116c7b7a851db41f079e929680540f58"
+  },
+  {
+    "name": "wmf-standard-fixed-origin",
+    "metafile_base64": "AQAJAAADHAAAAAMABwAAAAAABAAAAAMBAQAFAAAACwIGAPj/BwAAABsEDAAOAAUABAADAAAAAAA=",
+    "size": [
+      10,
+      7
+    ],
+    "rgba_sha256": "0801f598947d32ca95624be79787cef68bb14c10d7f8eb5138db5deb98f6aaf5"
+  },
+  {
+    "name": "wmf-standard-ellipse-null-pen",
+    "metafile_base64": "AQAJAAADHwAAAAMACAAAAAAACAAAAPoCBQABAAAA0IAgAAQAAAAtAQAABwAAABgEDAAOAAUABAADAAAAAAA=",
+    "size": [
+      11,
+      8
+    ],
+    "rgba_sha256": "6e60ab1561e40935de0ae8c4a9496ced424e439e421f4c2ed592489cc35a40ca"
+  },
+  {
+    "name": "wmf-standard-dotted-rectangle",
+    "metafile_base64": "AQAJAAADHwAAAAMACAAAAAAACAAAAPoCAgABAAAA0IAgAAQAAAAtAQAABwAAABsEDAAOAAUABAADAAAAAAA=",
+    "size": [
+      10,
+      7
+    ],
+    "rgba_sha256": "c401004ae2c3b00684df6ae6bc9ac247f246b39489ec2b23c2ad31d69f34d62d"
+  },
+  {
+    "name": "wmf-standard-solid-wide-rectangle",
+    "metafile_base64": "AQAJAAADHwAAAAMACAAAAAAACAAAAPoCAAADAAAA0IAgAAQAAAAtAQAABwAAABsEDAAOAAUABAADAAAAAAA=",
+    "size": [
+      60,
+      57
+    ],
+    "rgba_sha256": "53a7b296cb67d284289a190dd4e520f5009d0e497f2908fc957307a2df88aabf"
+  },
+  {
+    "name": "wmf-standard-unit-dashed-rectangle",
+    "metafile_base64": "AQAJAAADHwAAAAMACAAAAAAACAAAAPoCAQABAAAA0IAgAAQAAAAtAQAABwAAABsEBgAFAAUABAADAAAAAAA=",
+    "size": [
+      1,
+      1
+    ],
+    "rgba_sha256": "f70d84345e9b4f864f5a440eab02eb76ddc37249c93b8216494cac39797f420d"
+  },
+  {
+    "name": "wmf-standard-cosmetic-point",
+    "metafile_base64": "AQAJAAADIgAAAAMACAAAAAAACAAAAPoCAAAAAAAA0IAgAAQAAAAtAQAABQAAABQCBQAEAAUAAAATAgUABAADAAAAAAA=",
+    "size": [
+      1,
+      1
+    ],
+    "rgba_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+  },
+  {
+    "name": "wmf-standard-solid-line",
+    "metafile_base64": "AQAJAAADFgAAAAMABQAAAAAABQAAABQCBQAEAAUAAAATAgwADgADAAAAAAA=",
+    "size": [
+      11,
+      8
+    ],
+    "rgba_sha256": "5848a89bb1ec24ecff23b91ff587c82b6ba96ea0f4b0526494599970e880afa1"
+  },
+  {
+    "name": "wmf-standard-solid-polygon",
+    "metafile_base64": "AQAJAAADFgAAAAMACgAAAAAACgAAACQDAwAEAAUADgAMAAUACAADAAAAAAA=",
+    "size": [
+      11,
+      8
+    ],
+    "rgba_sha256": "cbc9f4e88262b0732dd92012a48f91c5dff1524597945b91f8ad7a1f873e009e"
+  },
+  {
+    "name": "wmf-standard-solid-wide-ellipse",
+    "metafile_base64": "AQAJAAADHwAAAAMACAAAAAAACAAAAPoCAAADAAAA0IAgAAQAAAAtAQAABwAAABgEDAAOAAUABAADAAAAAAA=",
+    "size": [
+      16,
+      13
+    ],
+    "rgba_sha256": "8702e342092f7ab0bbf08724a57991405af1fbc99796ff8d78de24d2582c2c37"
+  }
+]

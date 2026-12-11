@@ -176,7 +176,7 @@ def decode_metafile(raw):
     elif raw.startswith(_PLACEABLE):
         canvas = _play_wmf(raw)
     else:
-        raise Unsupported('Portable WMF requires a placeable header')
+        canvas = _play_standard_wmf(raw)
     return Bitmap(canvas.width, canvas.height, rgba=canvas.pixels, source_format=fmt)
 
 
@@ -1285,6 +1285,175 @@ def _wmf_embedded_emf(raw, data):
     _play_emf(embedded, paint=False)
 
 
+def _wmf_header(raw, offset):
+    if len(raw) < offset + 18 or len(raw) % 2:
+        raise ValueError('Truncated WMF header or word')
+    kind, header_words, version, words, handles, largest, members = unpack_from('<HHHIHIH', raw, offset)
+    if kind not in (1, 2) or header_words != 9 or words * 2 != len(raw) - offset or members or largest < 3:
+        raise ValueError('Invalid WMF standard header')
+    if version not in (0x100, 0x300):
+        raise Unsupported('Unsupported WMF version')
+    return handles, largest
+
+
+def _wmf_records(raw, offset, largest):
+    max_words = 0
+    for op, payload, start, end in _records(raw, offset, emf=False):
+        max_words = max(max_words, (end - start) // 2)
+        if max_words > largest or (op == 'eof' and max_words != largest):
+            raise ValueError('WMF maximum record length disagrees with header')
+        yield op, payload, start
+
+
+def _play_standard_wmf(raw):
+    # A standard WMF does not store a placeable frame. GDI obtains a
+    # recording rectangle from the drawing and clip records before playback.
+    handles, largest = _wmf_header(raw, 0)
+    records = tuple((op, data) for op, data, _ in _wmf_records(raw, 18, largest))
+    layout = _Canvas(1, 1, handles, emf=True, paint=False)
+    bounds = _standard_wmf_replay(records, layout, measure=True)
+    left, top, right, bottom = bounds or (0, 0, 2, 2)
+    canvas = _Canvas(right - left, bottom - top, handles, emf=True,
+                     frame_transform=(1, 0, 0, 1, -left, -top))
+    _standard_wmf_replay(records, canvas, measure=False)
+    return canvas
+
+
+def _standard_wmf_replay(records, canvas, *, measure):
+    # Standard WMF object indices are zero-based. EMF drawing routines use
+    # index zero as the reserved handle, so offset this table by one.
+    canvas.objects.insert(0, None)
+    pen_widths = {}
+    one_pixel_pen = False
+    box = None
+    clip = (-1 << 30, -1 << 30, 1 << 30, 1 << 30)
+    drawn = False
+    for op, data in records:
+        if op == 'eof':
+            break
+        if op in _WMF_MAPPING_ORDER:
+            if drawn or op == 'window_ext' or op == 'map_mode' and data[0] != 1:
+                raise Unsupported('Standard WMF supports a fixed pixel mapping')
+            # A fixed window origin offsets the inferred bounds and the
+            # drawing equally. The destination canvas subtracts the bounds.
+            continue
+        if op in ('create_pen', 'create_brush'):
+            try:
+                handle = canvas.objects.index(None, 1)
+            except ValueError as exc:
+                raise ValueError('WMF object table is full') from exc
+            if op == 'create_pen':
+                style, width, height, color = data
+                if width > 1 and style in _COSMETIC_PEN_PATTERNS:
+                    style = 0
+                canvas.create(_pen(style, width, height, color, IDENTITY), handle)
+                pen_widths[handle] = width
+            else:
+                canvas.create(_brush(*data), handle)
+        elif op == 'select':
+            handle = data[0] + 1
+            canvas.select(handle)
+            if handle in pen_widths:
+                one_pixel_pen = pen_widths[handle] == 1
+        elif op == 'delete':
+            handle = data[0] + 1
+            canvas.delete(handle)
+            pen_widths.pop(handle, None)
+        elif op == 'polygon_fill_mode':
+            canvas.winding_fill = data[0] == 2
+        elif op in ('background_mode', 'legacy_background', 'background_color'):
+            # Direct standard-WMF playback leaves cosmetic dash gaps
+            # transparent on the import canvas, even with an opaque background.
+            continue
+        elif op == 'move_to' or op == 'line_to':
+            point = data[::-1]
+            if op == 'line_to':
+                drawn = True
+                if measure:
+                    shape = _standard_wmf_extent(op, (canvas.position, point), canvas)
+                    box = _accumulate_wmf_bounds(box, shape, clip)
+                elif canvas.position == point and one_pixel_pen:
+                    x, y = canvas.device(point, (0, 0), None)
+                    canvas.fill(canvas.colors['pen'], x, y, x + 1, y + 1)
+            if measure:
+                canvas.position = point
+            else:
+                canvas.vector(op, point)
+        elif op in ('polygon', 'polyline', 'rectangle', 'ellipse', 'clip'):
+            drawn = True
+            if op in ('polygon', 'polyline'):
+                shape = _standard_wmf_extent(op, (point for figure in data for point in figure), canvas)
+                if not measure:
+                    canvas.vector(op, data)
+            else:
+                y1, x1, y0, x0 = data
+                left, right = sorted((x0, x1))
+                top, bottom = sorted((y0, y1))
+                if op == 'clip':
+                    if measure:
+                        clip = _intersect_boxes(clip, (left, top, right, bottom))
+                    else:
+                        canvas.emf_region((left, top, right, bottom), clip=True)
+                    continue
+                if left == right or top == bottom:
+                    continue
+                inclusive = left, top, right - 1, bottom - 1
+                shape = _standard_wmf_extent(op, (inclusive[:2], inclusive[2:]), canvas)
+                if not measure and shape is not None:
+                    if right - left == bottom - top == 1 and canvas.emf_pen_width == 1:
+                        # A one-pixel box or ellipse paints only for an
+                        # explicit unit-width pen. A cosmetic pen has no edge.
+                        if one_pixel_pen:
+                            x, y = canvas.device((left, top), (0, 0), None)
+                            canvas.fill(canvas.colors['pen'], x, y, x + 1, y + 1)
+                    elif op == 'ellipse':
+                        canvas.emf_ellipse(inclusive)
+                    elif canvas.emf_pen_width == 1 and not canvas.pen_pattern:
+                        left, top = canvas.device((left, top), (0, 0), None)
+                        right, bottom = canvas.device((right, bottom), (0, 0), None)
+                        canvas.rectangle((left, top, right, bottom))
+                    else:
+                        canvas.emf_rectangle(inclusive)
+            if measure and shape is not None:
+                box = _accumulate_wmf_bounds(box, shape, clip)
+        else:
+            raise Unsupported(f'Standard WMF playback does not support {op}')
+    return box
+
+
+def _standard_wmf_extent(op, points, canvas):
+    xs, ys = zip(*points)
+    left, top, right, bottom = min(xs), min(ys), max(xs) + 1, max(ys) + 1
+    width = canvas.emf_pen_width
+    if op == 'rectangle' and canvas.colors['pen'] is None:
+        if canvas.colors['brush'] is None:
+            return None
+        return left, top, right - 1, bottom - 1
+    if op == 'ellipse' and canvas.colors['pen'] is None:
+        if min(right - left, bottom - top) <= 1:
+            return None
+        return left - 1, top - 1, right, bottom
+    if width <= 1:
+        return left, top, right, bottom
+    # GDI inflates the recorded bounds more than the actual stroke. For
+    # rectangles the recording also reserves room for the miter joins.
+    pad = 5 * width + 10 if op == 'rectangle' else (width + 1) // 2 + 1
+    return left - pad, top - pad, right + pad, bottom + pad
+
+
+def _intersect_boxes(a, b):
+    return max(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), min(a[3], b[3])
+
+
+def _accumulate_wmf_bounds(box, shape, clip):
+    left, top, right, bottom = _intersect_boxes(shape, clip)
+    if left >= right or top >= bottom:
+        return box
+    if box is None:
+        return left, top, right, bottom
+    return min(left, box[0]), min(top, box[1]), max(right, box[2]), max(bottom, box[3])
+
+
 def _play_wmf(raw):
     if len(raw) < 40 or len(raw) % 2:
         raise ValueError('Truncated placeable WMF header or word')
@@ -1293,11 +1462,7 @@ def _play_wmf(raw):
         raise ValueError('Invalid placeable WMF header or checksum')
     if not (inch and right > left and bottom > top):
         raise ValueError('Invalid placeable WMF bounding box or units')
-    kind, header_words, version, words, handles, largest, members = unpack_from('<HHHIHIH', raw, 22)
-    if kind not in (1, 2) or header_words != 9 or words * 2 != len(raw) - 22 or members or largest < 3:
-        raise ValueError('Invalid WMF standard header')
-    if version not in (0x100, 0x300):
-        raise Unsupported('Unsupported WMF version')
+    handles, largest = _wmf_header(raw, 22)
     frame_extent = right - left, bottom - top
     dimensions = tuple(_wmf_dimension(length, inch) for length in frame_extent)
     canvas = _Canvas(*dimensions, handles, emf=False)
@@ -1305,11 +1470,7 @@ def _play_wmf(raw):
     mode, origin, extent = 1, (left, top), None
     mapping_step = 0
     playback = False
-    max_words = 0
-    for op, p, offset, end in _records(raw, 40, emf=False):
-        max_words = max(max_words, (end - offset) // 2)
-        if max_words > largest or (op == 'eof' and max_words != largest):
-            raise ValueError('WMF maximum record length disagrees with header')
+    for op, p, offset in _wmf_records(raw, 40, largest):
         if op == 'eof':
             if mode == 8 and extent is None:
                 raise Unsupported('WMF anisotropic playback requires an explicit window extent')

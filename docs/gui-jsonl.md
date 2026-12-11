@@ -86,6 +86,8 @@ Portable EMF playback applies `EMR_SETARCDIRECTION` to ellipses, elliptical arcs
 
 Placeable WMF uses the header's logical units to determine image dimensions. Rectangles, rectangular clips, lines, polylines, and polygons support positive window scaling. Solid vector strokes use round or elliptical pen outlines at fractional and unequal horizontal and vertical scales. With a wide border, a one-pixel-wide or one-pixel-high rectangle draws a flat-ended stroke along its remaining axis. A 1 × 1 rectangle stamps the pen once, scaled independently along each axis. Some wide pen sizes have limited support. WMF text supports unit and half scale in frames with 96 logical units per inch.
 
+For standard WMF without a placeable header, the portable decoder derives image dimensions from the supported vector shapes and clips in fixed pixel coordinates. This path excludes text and scaled mapping modes. Some pen widths still produce different pixels along lines and outlines.
+
 The portable renderer supports dashed, dotted, dash-dot, and dash-dot-dot cosmetic pens in WMF and EMF. These patterns advance in device pixels, including clipped segments. Placeable WMF renders a styled pen as a solid stroke when its mapped horizontal width rounds to more than one pixel. EMF geometric pens also support these patterns within the supported stroke width and transform ranges. The pen width scales the pattern in world coordinates, and the renderer applies the round or elliptical caps of the realized pen.
 
 EMF wide text records can address glyphs by number in the selected font. Glyph numbers are specific to each font, so a substitute font can display different glyphs. Numbers outside the selected font's range use its missing-glyph outline.

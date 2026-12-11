@@ -194,6 +194,9 @@ class MetafileTests(unittest.TestCase):
     def test_emf_arcs_from_native_readback(self):
         self._assert_metafile_readback('metafile_arcs.json')
 
+    def test_standard_wmf_from_native_readback(self):
+        self._assert_metafile_readback('metafile_standard_wmf.json')
+
     def test_emf_unit_wide_pens_from_native_readback(self):
         self._assert_metafile_readback('emf_unit_wide_pens.json')
 
@@ -792,7 +795,7 @@ class MetafileTests(unittest.TestCase):
             wmf([wmf_record(0x0626, 'HH', 1, 0)]),  # unhandled escape
             wmf([wmf_record(0x02FC, 'HIH', 2, 0, 1)]),  # hatch brush
             emf([emf_record(38, 'IIiiI', 1, 7, 3, 0, 0)]),  # user-defined pen style
-            wmf([])[22:],  # standard WMF without placeable header
+            wmf([wmf_record(0x0103, 'h', 8), wmf_record(0x020C, 'hh', 8, 8)])[22:],  # standard anisotropic mapping
         ]
         for raw in samples:
             with self.subTest(raw=raw[:12]):
