@@ -62,6 +62,12 @@ class HeaderDeclarationError(EraError):
     """A native header diagnostic that ends loading before script execution."""
 
 
+class CharacterSaveDeclarationError(HeaderDeclarationError):
+    """A character SAVEDATA declaration rejected in nonbinary mode."""
+
+    additional_locations: tuple[Location, ...] = ()
+
+
 class ReferenceDeclarationError(EraError):
     """An invalid private REF declaration reported by the ERB loader."""
 

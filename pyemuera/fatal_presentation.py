@@ -7,9 +7,10 @@ Do not infer the same phase from the error code alone or run script expressions.
 
 
 def describe(error):
-    from .errors import (GraphicsPenWidthReadError, HeaderDeclarationError,
-                         SpriteAnimationTargetError, UnicodeByteIndexError,
-                         Utf16ScalarError, VarSizeDimensionReadError, VarSizeMacroReadError)
+    from .errors import (CharacterSaveDeclarationError, GraphicsPenWidthReadError,
+                         HeaderDeclarationError, SpriteAnimationTargetError,
+                         UnicodeByteIndexError, Utf16ScalarError, VarSizeDimensionReadError,
+                         VarSizeMacroReadError)
 
     location = error.location
     if isinstance(error, (GraphicsPenWidthReadError, SpriteAnimationTargetError,
@@ -34,8 +35,12 @@ def describe(error):
         and location is not None
         and location.path.lower().endswith('.erh')
     ):
-        filename = location.path.replace('\\', '/').rsplit('/', 1)[-1]
         message = error.message if isinstance(error, HeaderDeclarationError) else '"が閉じられていません'
+        additional = error.additional_locations if isinstance(error, CharacterSaveDeclarationError) else ()
+        warnings = []
+        for warning_location in (location, *additional):
+            filename = warning_location.path.replace('\\', '/').rsplit('/', 1)[-1]
+            warnings.append(f'警告Lv2:{filename}:{warning_location.line}行目:{message}')
         return {
             'phase': 'header-load',
             'severity': 2,
@@ -44,7 +49,7 @@ def describe(error):
             'line': location.line,
             'message': message,
             'lines': [
-                f'警告Lv2:{filename}:{location.line}行目:{message}',
+                *warnings,
                 'ERHの読み込み中にエラーが発生したため処理を終了しました',
             ],
         }

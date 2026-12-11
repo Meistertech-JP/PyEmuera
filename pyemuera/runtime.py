@@ -24,6 +24,7 @@ from .array_diagnostics import (
     too_many_indices_message,
 )
 from .errors import (
+    CharacterSaveDeclarationError,
     EraError,
     HeaderDeclarationError,
     InternalError,
@@ -839,7 +840,7 @@ class VM:
                     code='E_DECLARATION',
                 )
             if 'CHARADATA' in flags:
-                raise HeaderDeclarationError(
+                raise CharacterSaveDeclarationError(
                     'キャラ型変数にSAVEDATAフラグを付ける場合には「バイナリ型セーブ」オプションが必須です',
                     code='E_DECLARATION',
                 )
@@ -863,24 +864,40 @@ class VM:
         while pending:
             later = []
             errors = []
+            first_character_save_error = None
+            additional_locations = []
             progress = False
             for line in pending:
                 self.location = line.location
                 try:
                     d = self._declaration(line.text)
+                except CharacterSaveDeclarationError as error:
+                    if first_character_save_error is None:
+                        error.location = error.location or line.location
+                        first_character_save_error = error
+                    else:
+                        additional_locations.append(error.location or line.location)
+                    continue
                 except EraError as e:
                     if e.code in {'E_VARIABLE', 'E_SYMBOL'}:
                         later.append(line)
                         errors.append(e)
                         continue
+                    if first_character_save_error is not None:
+                        break
                     e.location = e.location or line.location
                     raise
                 if d.name in self.data.variables:
+                    if first_character_save_error is not None:
+                        break
                     raise EraError(
                         f'Duplicate variable {d.name}', line.location, 'E_DUPLICATE'
                     )
                 self.data.variables[d.name] = d.make()
                 progress = True
+            if first_character_save_error is not None:
+                first_character_save_error.additional_locations = tuple(additional_locations)
+                raise first_character_save_error
             if later and not progress:
                 errors[0].location = later[0].location
                 raise errors[0]
