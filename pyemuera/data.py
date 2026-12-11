@@ -1243,7 +1243,10 @@ class GameData:
 
     def reset_stain(self, character: int):
         if not 0 <= character < self.character_count:
-            raise EraError('RESET_STAIN: invalid character index', code='E_CHARACTER')
+            raise EraError(
+                'RESET_STAIN: invalid character index', code='E_CHARACTER',
+                diagnostic_message='存在しないキャラクターを参照しようとしました',
+            )
         var = self.variables['STAIN']
         var.values = {
             key: value for key, value in var.values.items() if key[0] != character

@@ -194,7 +194,11 @@ def _indexed(vm, name: str, argument: str) -> None:
         vm.data.reorder_characters(remaining, remap_roles=False)
     elif name == 'SWAPCHARA':
         _expect(indices, 2, 2, name)
-        _validate_indices(indices, count)
+        if any(not 0 <= index < count for index in indices):
+            raise EraError(
+                'Invalid character index', code='E_CHARACTER',
+                diagnostic_message='存在しない登録キャラクタを入れ替えようとしました',
+            )
         order = list(range(count))
         order[indices[0]], order[indices[1]] = order[indices[1]], order[indices[0]]
         vm.data.reorder_characters(order, remap_roles=False)
@@ -208,11 +212,6 @@ def _indexed(vm, name: str, argument: str) -> None:
                     diagnostic_message=f'コピー{role}のキャラクタが存在しません',
                 )
         _copy_character(vm.data, source, destination)
-
-
-def _validate_indices(indices: list[int], count: int) -> None:
-    if any(not 0 <= index < count for index in indices):
-        raise EraError('Invalid character index', code='E_CHARACTER')
 
 
 def _pickup(vm, indices: list[int], count: int) -> None:

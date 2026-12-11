@@ -44,6 +44,14 @@ def expect(args, lo, hi, name):
         raise EraError(name + ' argument count', code='E_ARGUMENT')
 
 
+def _check_swap_types(left, right):
+    if left is not None and right is not None and left != right:
+        raise EraError(
+            'SWAP type mismatch', code='E_TYPE',
+            diagnostic_message='SWAP命令:引数の型が異なります',
+        )
+
+
 def _int32(value):
     return ((integer(value) + (1 << 31)) & 0xffffffff) - (1 << 31)
 
@@ -227,12 +235,21 @@ def execute(vm, spec, arg, *, direct=False):
     if op == 'CVARSET':
         return _set_character_range(vm, arg)
     if op == 'SWAP':
-        p = split_args(arg)
-        expect(p, 2, 2, op)
-        a, b = map(vm.ref, p)
+        from .load_arguments import variable_descriptor
+
+        parts = split_args(arg)
+        expect(parts, 2, 2, op)
+        left, right = map(vm.expression_node, parts)
+        # Native rejects different variable types while building the argument,
+        # before either subscript can call a function or change live state.
+        if left[0] == right[0] == 'var':
+            function = vm.frames[-1].function if vm.frames else None
+            a_type = variable_descriptor(vm, function, left[1])
+            b_type = variable_descriptor(vm, function, right[1])
+            _check_swap_types(getattr(a_type, 'string', None), getattr(b_type, 'string', None))
+        a, b = vm.ref_node(left), vm.ref_node(right)
         av, bv = a.get(), b.get()
-        if a.variable.string != b.variable.string:
-            raise EraError('SWAP type mismatch', code='E_TYPE')
+        _check_swap_types(a.variable.string, b.variable.string)
         if a.variable.readonly or b.variable.readonly:
             raise EraError('SWAP read-only', code='E_READONLY')
         a.set(bv)

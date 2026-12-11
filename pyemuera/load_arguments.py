@@ -42,6 +42,35 @@ _VARSIZE_MACRO_ANALYSIS_STACK = (
 )
 
 
+def variable_descriptor(vm, function, name):
+    """Find declared metadata without reading a value or resolving a REF binding."""
+    if name in ('__INT_MAX__', '__INT_MIN__'):
+        return SimpleNamespace(readonly=True)
+    if function is not None:
+        for declaration in vm.declarations.get(function.uid, []):
+            if declaration.name == name:
+                variable = vm.static.get(function.uid, {}).get(name)
+                if variable is not None:
+                    return variable
+                return SimpleNamespace(
+                    readonly='CONST' in declaration.flags,
+                    dims=declaration.dims,
+                    string=declaration.string,
+                    character='CHARADATA' in declaration.flags,
+                    reference='REF' in declaration.flags,
+                    name=name,
+                    script_declared=True,
+                )
+    if '@' in name:
+        base, owner = name.split('@', 1)
+        return vm.legacy.get(owner, {}).get(base)
+    if function is not None:
+        local = vm.legacy.get(function.name, {}).get(name)
+        if local is not None:
+            return local
+    return vm.data.variables.get(name)
+
+
 class StaticContext:
     def __init__(self, vm, function):
         self.vm, self.function = vm, function
@@ -117,28 +146,7 @@ class StaticContext:
                 self.vm._expression_cache[text] = node
 
     def descriptor(self, name):
-        if name in ('__INT_MAX__', '__INT_MIN__'):
-            return SimpleNamespace(readonly=True)
-        for declaration in self.vm.declarations.get(self.function.uid, []):
-            if declaration.name == name:
-                variable = self.vm.static.get(self.function.uid, {}).get(name)
-                if variable is not None:
-                    return variable
-                return SimpleNamespace(
-                    readonly='CONST' in declaration.flags,
-                    dims=declaration.dims,
-                    string=declaration.string,
-                    character='CHARADATA' in declaration.flags,
-                    reference='REF' in declaration.flags,
-                    name=name,
-                    script_declared=True,
-                )
-        if '@' in name:
-            base, owner = name.split('@', 1)
-            return self.vm.legacy.get(owner, {}).get(base)
-        return self.vm.legacy.get(self.function.name, {}).get(
-            name
-        ) or self.vm.data.variables.get(name)
+        return variable_descriptor(self.vm, self.function, name)
 
     def static_variable(self, node):
         """VariableTerm.Restructure: check constant axes without live values.
