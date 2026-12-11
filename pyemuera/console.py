@@ -954,7 +954,9 @@ class Console:
         if self.skip_print and not force:
             return
         if not self.no_wait:
-            self.input(string=True, kind='wait', force=force)
+            text = self.input(string=True, kind='wait', force=force)
+            if text:
+                self._input_echo(text)
 
     def _read_key(self, seconds=None, *, any_key=False):
         """Read one terminal key without an Enter requirement or reader thread.
@@ -1112,9 +1114,11 @@ class Console:
         if force:
             time.sleep(milliseconds / 1000)
         else:
-            self.input(
+            text = self.input(
                 string=True, default='', kind='timed_wait', timeout_ms=milliseconds
             )
+            if text:
+                self._input_echo(text)
 
     def warning(self, key, message):
         if key not in self.warning_keys:

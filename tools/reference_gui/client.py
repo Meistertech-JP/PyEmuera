@@ -504,8 +504,11 @@ class Client:
         if snapshot is not None:
             params["keyboard_state"] = snapshot
         kind = self.input["kind"] if self.input else None
-        enter_key = event.keysym in ("Return", "KP_Enter", "Escape")
-        if down and (kind == "mousekey" or (enter_key and kind in KEY_WAITS)):
+        return_key = event.keysym in ("Return", "KP_Enter")
+        enter_key = return_key or event.keysym == "Escape"
+        typed_wait = (down and return_key and kind in ("wait", "timed_wait")
+                      and bool(self.entry_text.get()))
+        if down and (kind == "mousekey" or (enter_key and kind in KEY_WAITS and not typed_wait)):
             params["input_id"] = self.input["input_id"]
         self.request("input.key", params)
         if not down:
@@ -522,6 +525,8 @@ class Client:
         if kind and event.keysym in ("Up", "Down"):
             self.recall_input(-1 if event.keysym == "Up" else 1)
             return "break"
+        if typed_wait:
+            return self.submit()
         if enter_key and "input_id" in params:
             self.remember_input(self.entry_text.get())
             return "break"
