@@ -515,6 +515,27 @@ class MetafileTests(unittest.TestCase):
                 self.assertEqual((bitmap.width, bitmap.height), size)
                 self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), digest)
 
+        glyph = SimpleNamespace(left=0, top=0, width=0, height=0, coverage=b'', advance=3)
+        font = SimpleNamespace(ascent=13, descent=3, glyph=lambda _character: glyph,
+                               wmf_axial_metrics=lambda *_args, **_options: (13, 3))
+        cases = (
+            (2200, -3, 0, (7, 8), 0, 18, '0cbdc4a225aa78174ed0da6f77ce6543145ee5fcd88b6b7a9033e96ae126815e'),
+            (2200, -3, 0, (7, 8), 2, 18, 'f0280f0590ea02b2fc0b795dfb6782d3d4093e68f7022984fe7aeed5cbd040dc'),
+            (2560, 0, 7, (3, 4), 6, 7, '8f6dbe39dd93bb8563271a1131d0e9af96e02f5d04fc96cfc4a422febf2b4692'),
+        )
+        for x_extent, x_origin, x, advances, alignment, width, digest in cases:
+            with self.subTest(x_extent=x_extent, x_origin=x_origin, alignment=alignment):
+                style = pack('<5h8B', -12, 0, 0, 0, 400, 0, 0, 0, 0, 0, 0, 3, 0x22)
+                records = [wmf_record(0x0103, 'h', 8), wmf_record(0x020b, '2h', 2, x_origin),
+                           wmf_record(0x020c, '2h', 1310, x_extent), wmf_record(0x02fb, '38s', style + b'Arial'),
+                           wmf_record(0x012d, 'H', 0), wmf_record(0x0102, 'H', 2),
+                           wmf_record(0x0201, 'I', 0xc03020), wmf_record(0x012e, 'H', alignment),
+                           wmf_record(0x0a32, '3hH2s2h', 9, x, 2, 0, b'  ', *advances)]
+                with patch('pyemuera.metafile_fonts.select_font', return_value=font):
+                    bitmap = decode_metafile(wmf(records)[22:])
+                self.assertEqual((bitmap.width, bitmap.height), (width, 16))
+                self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), digest)
+
     def test_portable_truetype_outline_without_system_rasterizer(self):
         from pyemuera.metafile_fonts import _Face, _Font
 

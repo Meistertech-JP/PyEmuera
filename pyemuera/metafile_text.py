@@ -396,7 +396,19 @@ class TextPlayback:
             elif self.background_mode == 2:
                 canvas.fill_polygon(self.background, corners, scale=16)
         else:
-            if self.standard_wmf and horizontal == 6:
+            axial_advance = self.standard_wmf and not sine and dx > 0
+            if axial_advance:
+                advance_subpixels = _round_signed(dx * along * 16)
+                # Right alignment moves by whole pixels. Center alignment
+                # halves the advance before the origin is rounded.
+                if horizontal == 2:
+                    shift = ((advance_subpixels + 8) // 16) * 16
+                elif horizontal == 6:
+                    shift = advance_subpixels // 2
+                else:
+                    shift = 0
+                u = -shift / (along * 16)
+            elif self.standard_wmf and horizontal == 6:
                 u = -_round_signed(dx * along / 2) / along
             cell_position = run_point(u + min(0, dx), v - ascent)
             cell_size = abs(dx), ascent + descent
@@ -404,6 +416,14 @@ class TextPlayback:
             # the ascent axis. Measure it even for a transparent background.
             if self.standard_wmf:
                 x0, y0, x1, y1 = _recording_box(*cell_position, *cell_size, run_axes)
+                if axial_advance:
+                    # The cell width comes from the 28.4 advance. Rounding both
+                    # absolute edges would make it depend on the window origin.
+                    pixel_width = (advance_subpixels + 15) // 16
+                    if cosine > 0:
+                        x1 = x0 + pixel_width
+                    else:
+                        x0 = x1 - pixel_width
                 if device_cell or scaled_font:
                     # Preserve the realized pixel height when the frame
                     # origin falls exactly between two device pixels.
