@@ -1178,11 +1178,12 @@ class _Canvas:
             self.emf_wide_rectangle(_box_corners(box), *nib)
             if nib[1:] != (8, 8):
                 return
+        if abs(dx) == abs(dy):
+            return
         start = device_subpixels(self.emf_transform, box[:2])
         end = device_subpixels(self.emf_transform, box[2:])
-        # A slightly enlarged logical unit pen can still have a one-pixel
-        # diameter. Its rectangle includes the two diagonal tips on the
-        # device pixel's diamond boundary, unlike the stock cosmetic pen.
+        # Unequal subpixel axes can still realize a one-pixel nib. Its
+        # rectangle includes the two diagonal tips on the pixel diamond.
         for x, y in zip(sorted((start[0], end[0])), sorted((start[1], end[1]))):
             px, py = (x + 8) // 16, (y + 8) // 16
             if abs(16 * px - x) + abs(16 * py - y) == 8:
@@ -1355,46 +1356,48 @@ def _wmf_records(raw, offset, largest):
 
 
 class _StandardWmfMapping(NamedTuple):
+    mode: int
     origin: tuple[int, int]
     extent: tuple[int, int]
+    recording_viewport: tuple[int, int]
+    playback_viewport: tuple[int, int]
 
     @property
     def transform(self):
-        sx, sy = (pixels / extent for pixels, extent in
-                  zip(_STANDARD_WMF_REFERENCE_DEVICE[:2], self.extent))
+        sx, sy = (pixels / extent for pixels, extent in zip(self.playback_viewport, self.extent))
         x, y = self.origin
         return sx, 0, 0, sy, -x * sx, -y * sy
 
     def point(self, point):
         projected = []
-        for value, origin, viewport, extent in zip(
-                point, self.origin, _STANDARD_WMF_REFERENCE_DEVICE[:2], self.extent):
-            direction = -1 if extent < 0 else 1
+        for value, origin, viewport, extent in zip(point, self.origin, self.recording_viewport, self.extent):
+            direction = -1 if viewport * extent < 0 else 1
             # GDI snaps the linear and translation contributions separately.
-            linear = _wmf_subpixel(direction * value, viewport, abs(extent))
-            offset = _wmf_subpixel(-direction * origin, viewport, abs(extent))
+            linear = _wmf_subpixel(direction * value, abs(viewport), abs(extent))
+            offset = _wmf_subpixel(-direction * origin, abs(viewport), abs(extent))
             projected.append(_round_coordinate(linear + offset, 16))
         return tuple(projected)
 
     def recorded_box(self, box):
         coordinates = []
-        for lo, hi, pixels, extent in zip(box[:2], box[2:], _STANDARD_WMF_REFERENCE_DEVICE[:2], self.extent):
-            near, far = (hi, lo) if extent < 0 else (lo, hi)
+        for lo, hi, pixels, extent in zip(box[:2], box[2:], self.recording_viewport, self.extent):
+            direction = -1 if pixels * extent < 0 else 1
+            near, far = (hi, lo) if direction < 0 else (lo, hi)
             # The recorder shortens the far edge by one reference-device
             # pixel, keeping the rounded result in logical coordinates.
-            far += _round_coordinate(-extent, pixels)
-            if (far - near) * extent < 0:
+            far += _round_coordinate(-direction * abs(extent), abs(pixels))
+            if (far - near) * direction < 0:
                 return None
             coordinates.append(sorted((near, far)))
         return tuple(value for axis in zip(*coordinates) for value in axis)
 
     def geometric_pen(self, width):
-        return _wmf_device_coordinate(width, _STANDARD_WMF_REFERENCE_DEVICE[0], abs(self.extent[0])) > 1
+        return _wmf_device_coordinate(width, abs(self.recording_viewport[0]), abs(self.extent[0])) > 1
 
     def pen_padding(self, width, *, rectangle):
         if not self.geometric_pen(width):
             return 0, 0
-        axes = zip(_STANDARD_WMF_REFERENCE_DEVICE[:2], map(abs, self.extent))
+        axes = zip(map(abs, self.recording_viewport), map(abs, self.extent))
         if rectangle:
             return tuple(10 - (-(5 * width * pixels) // extent) for pixels, extent in axes)
         return tuple(1 + (_wmf_device_coordinate(width, pixels, extent) + 1) // 2
@@ -1402,16 +1405,40 @@ class _StandardWmfMapping(NamedTuple):
 
 
 def _standard_wmf_mapping(records):
-    if {data[0] for op, data in records if op == 'map_mode'} != {8}:
+    modes = {data[0] for op, data in records if op == 'map_mode'}
+    if modes not in ({7}, {8}):
         return None
+    mode, = modes
+    px, py, mm_x, mm_y = _STANDARD_WMF_REFERENCE_DEVICE
     origin = (0, 0)
-    extent = _STANDARD_WMF_REFERENCE_DEVICE[:2]
+    extent = recorded = playback = (px, py)
+    isotropic = False
     for op, data in records:
-        if op == 'window_org':
+        if op == 'map_mode' and mode == 7 and not isotropic:
+            extent = mm_x * 10, mm_y * 10
+            recorded = playback = px, -py
+            isotropic = True
+        elif op == 'window_org':
             origin = data[::-1]
         elif op == 'window_ext' and all(data):
             extent = data[::-1]
-    return _StandardWmfMapping(origin, extent)
+            if isotropic:
+                # The recorder equalizes device-pixel units. During GDI+
+                # playback the reference device's unequal pixel densities
+                # instead determine the common physical scale.
+                recorded = _isotropic_wmf_viewport(recorded, extent, 1, 1)
+                playback = _isotropic_wmf_viewport(playback, extent, px * mm_y, py * mm_x)
+    return _StandardWmfMapping(mode, origin, extent, recorded, playback)
+
+
+def _isotropic_wmf_viewport(viewport, extent, density_x, density_y):
+    x, y = viewport[0], -viewport[1]
+    width, height = map(abs, extent)
+    target_y = x * height * density_y
+    target_x = y * width * density_x
+    if target_y < target_x:
+        return x, -max(1, _round_coordinate(target_y, width * density_x))
+    return max(1, _round_coordinate(target_x, height * density_y)), -y
 
 
 def _play_standard_wmf(raw):
@@ -1426,6 +1453,9 @@ def _play_standard_wmf(raw):
     if mapping:
         matrix = compose(mapping.transform, matrix)
     canvas = _Canvas(width, height, handles, emf=True, frame_transform=matrix, fixed_pixel_pen=mapping is None)
+    if mapping:
+        canvas.emf_clockwise = (mapping.recording_viewport[0] * mapping.recording_viewport[1]
+                                * mapping.extent[0] * mapping.extent[1] < 0)
     _standard_wmf_replay(records, canvas, measure=False, mapping=mapping)
     return canvas
 
@@ -1437,12 +1467,17 @@ def _standard_wmf_frame(bounds, origin):
     x, y = origin
     px, py, mm_x, mm_y = _STANDARD_WMF_REFERENCE_DEVICE
     # Recording writes inclusive bounds in hundredths of a millimeter.
-    # Quantize the frame before the existing EMF playback maps it to pixels.
+    # Frame endpoints use signed nearest rounding, with half units away from
+    # zero. GDI+ maps that physical frame to the destination on playback.
+    def physical_edge(value, millimeters, pixels):
+        magnitude = _round_coordinate(abs(value) * 100 * millimeters, pixels)
+        return -magnitude if value < 0 else magnitude
+
     frame = (
-        _round_coordinate((left - x) * 100 * mm_x, px),
-        _round_coordinate((top - y) * 100 * mm_y, py),
-        _round_coordinate((right - x - 1) * 100 * mm_x, px),
-        _round_coordinate((bottom - y - 1) * 100 * mm_y, py),
+        physical_edge(left - x, mm_x, px),
+        physical_edge(top - y, mm_y, py),
+        physical_edge(right - x - 1, mm_x, px),
+        physical_edge(bottom - y - 1, mm_y, py),
     )
     width, height, matrix = physical_frame(frame, _STANDARD_WMF_REFERENCE_DEVICE, allow_single_pixel=True)
     return width, height, compose((1, 0, 0, 1, -x, -y), matrix)
@@ -1465,7 +1500,7 @@ def _standard_wmf_replay(records, canvas, *, measure, mapping=None):
             # MM_TEXT ignores SetWindowExtEx, including calls during playback.
             if op == 'window_ext' and mapping is None:
                 continue
-            if drawn or op == 'map_mode' and data[0] != (8 if mapping else 1):
+            if drawn or op == 'map_mode' and data[0] != (mapping.mode if mapping else 1):
                 raise Unsupported('Standard WMF mapping must remain fixed during playback')
             if op == 'window_org':
                 origin = data[::-1]

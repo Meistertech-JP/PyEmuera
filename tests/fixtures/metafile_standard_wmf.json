@@ -409,5 +409,149 @@
       16
     ],
     "rgba_sha256": "93f9c48dc3469df805c64b198c75fed838a6cf8112936f2c0556b76367daae8a"
+  },
+  {
+    "name": "wmf-isotropic-000",
+    "metafile_base64": "AQAJAAADIQAAAAMABwAAAAAABAAAAAMBBwAFAAAACwICAP3/BQAAAAwCoAUACgcAAAAbBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      10,
+      7
+    ],
+    "rgba_sha256": "0801f598947d32ca95624be79787cef68bb14c10d7f8eb5138db5deb98f6aaf5"
+  },
+  {
+    "name": "wmf-isotropic-003",
+    "metafile_base64": "AQAJAAADIQAAAAMABwAAAAAABAAAAAMBBwAFAAAACwL9/wIABQAAAAwCoAUABQcAAAAbBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      10,
+      7
+    ],
+    "rgba_sha256": "0801f598947d32ca95624be79787cef68bb14c10d7f8eb5138db5deb98f6aaf5"
+  },
+  {
+    "name": "wmf-isotropic-006",
+    "metafile_base64": "AQAJAAADIQAAAAMABwAAAAAABAAAAAMBBwAFAAAACwICAP3/BQAAAAwCHgWYCAcAAAAbBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      11,
+      8
+    ],
+    "rgba_sha256": "3f0566064a18710b1cc69cdc35487a4e100be277447f1e03ca974a2a14625f46"
+  },
+  {
+    "name": "wmf-isotropic-008",
+    "metafile_base64": "AQAJAAADIQAAAAMABwAAAAAABAAAAAMBBwAFAAAACwICAP3/BQAAAAwCwAYADAcAAAAbBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      8,
+      6
+    ],
+    "rgba_sha256": "81e090ccf00a5c09d376fa848b00b5b279ef3f7fba394af0fd8ecc065cbf0266"
+  },
+  {
+    "name": "wmf-isotropic-009",
+    "metafile_base64": "AQAJAAADIQAAAAMABwAAAAAABAAAAAMBBwAFAAAACwL9/wIABQAAAAwCwAYADAcAAAAbBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      8,
+      5
+    ],
+    "rgba_sha256": "e6f194151b7ef357bd05b78ed2e3df7386df20d7bdfdf5142b632d14dcf83540"
+  },
+  {
+    "name": "wmf-isotropic-011",
+    "metafile_base64": "AQAJAAADIQAAAAMABwAAAAAABAAAAAMBBwAFAAAACwL9/wIABQAAAAwCQAsAFAcAAAAbBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      5,
+      3
+    ],
+    "rgba_sha256": "d312ea81fcaeca7da5f0c1648d8e06e91ffacc64ee8508ff9a18eaed9454c083"
+  },
+  {
+    "name": "wmf-isotropic-013",
+    "metafile_base64": "AQAJAAADIQAAAAMABwAAAAAABAAAAAMBBwAFAAAACwL9/wIABQAAAAwC0AIADAcAAAAbBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      8,
+      5
+    ],
+    "rgba_sha256": "e6f194151b7ef357bd05b78ed2e3df7386df20d7bdfdf5142b632d14dcf83540"
+  },
+  {
+    "name": "wmf-isotropic-018",
+    "metafile_base64": "AQAJAAADJAAAAAMABQAAAAAABAAAAAMBBwAFAAAACwICAP3/BQAAAAwCoAUABQUAAAAUAgUABAAFAAAAEwIMAA4AAwAAAAAA",
+    "size": [
+      11,
+      8
+    ],
+    "rgba_sha256": "1d8d9d7fd32461c8fc55afcd9301173165bb37422e68ba8e5eb7719ae80765ea"
+  },
+  {
+    "name": "wmf-isotropic-022",
+    "metafile_base64": "AQAJAAADJAAAAAMACgAAAAAABAAAAAMBBwAFAAAACwICAP3/BQAAAAwCoAUABQoAAAAkAwMABAAFAA4ADAAHAAoAAwAAAAAA",
+    "size": [
+      11,
+      8
+    ],
+    "rgba_sha256": "1cc1aaf6a4993c3190e9accf70f6044ca834f6938b06099dcc82e3e562f2e078"
+  },
+  {
+    "name": "wmf-isotropic-028",
+    "metafile_base64": "AQAJAAADIQAAAAMABwAAAAAABAAAAAMBBwAFAAAACwICAP3/BQAAAAwCHgWYCAcAAAAYBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      11,
+      8
+    ],
+    "rgba_sha256": "0d04f956209a82f4a938f87b734b6bd7577bdbfb718672cf3ec87cfc1e104dcb"
+  },
+  {
+    "name": "wmf-isotropic-032",
+    "metafile_base64": "AQAJAAADKAAAAAMABwAAAAAABAAAAAMBBwAFAAAACwICAP3/BQAAAAwCHgWYCAcAAAAWBAoADAAHAAUABwAAABsEDAAOAAUABAADAAAAAAA=",
+    "size": [
+      8,
+      4
+    ],
+    "rgba_sha256": "e9175db65a9789096ca9cb5524d3abc2107df03e3c9ba3af1aca628f9c5d3bd2"
+  },
+  {
+    "name": "wmf-isotropic-044",
+    "metafile_base64": "AQAJAAADLQAAAAMACAAAAAAABAAAAAMBBwAFAAAACwICAP3/BQAAAAwCHgWYCAgAAAD6AgUAAQAAANCAIAAEAAAALQEAAAcAAAAYBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      12,
+      9
+    ],
+    "rgba_sha256": "a97f035e426727acc9f76d0a10715c2538e9d0b04a3b2c8ff8a42250782e683e"
+  },
+  {
+    "name": "wmf-isotropic-048",
+    "metafile_base64": "AQAJAAADLQAAAAMACAAAAAAABAAAAAMBBwAFAAAACwICAP3/BQAAAAwCHgWYCAgAAAD6AgAAAwAAANCAIAAEAAAALQEAAAcAAAAYBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      17,
+      14
+    ],
+    "rgba_sha256": "2282a73241306f380c575e6c200c8c4eaa5ae53bf9a54e7220c1619f32c87d79"
+  },
+  {
+    "name": "wmf-isotropic-109",
+    "metafile_base64": "AQAJAAADLQAAAAMACAAAAAAABAAAAAMBBwAFAAAACwIIAPn/BQAAAAwCDvwqBwgAAAD6AgAAAQAAANCAIAAEAAAALQEAAAcAAAAbBAYAAwD5//v/AwAAAAAA",
+    "size": [
+      11,
+      18
+    ],
+    "rgba_sha256": "d5eca75705466c2735c6e0403c2ff58ec602cac672be1b0782d2fda09e17801e"
+  },
+  {
+    "name": "wmf-anisotropic-negative-half-frame-7",
+    "metafile_base64": "AQAJAAADIQAAAAMABwAAAAAABAAAAAMBCAAFAAAACwIIAPn/BQAAAAwCkgQcDAcAAAAbBAYAAwD5//v/AwAAAAAA",
+    "size": [
+      6,
+      16
+    ],
+    "rgba_sha256": "54b90dfade3496024c68c13cc302d33c9428b347f11324351cb1089f42b203f4"
+  },
+  {
+    "name": "wmf-anisotropic-negative-half-frame-31",
+    "metafile_base64": "AQAJAAADLQAAAAMACAAAAAAABAAAAAMBCAAFAAAACwIIAPn/BQAAAAwCkgQcDAgAAAD6AgAAAQAAANCAIAAEAAAALQEAAAcAAAAbBAYAAwD5//v/AwAAAAAA",
+    "size": [
+      6,
+      16
+    ],
+    "rgba_sha256": "c8350ba7a58dca1438e5d6745c2802af0a5b350b4eb8d1a859dedc707d3323c1"
   }
 ]
