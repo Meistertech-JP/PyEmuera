@@ -229,5 +229,32 @@
       6
     ],
     "rgba_sha256": "4fce95fde9f1fd9d5c4f738112d53cf6ec78e2974ab2607d29189eda2c709d6f"
+  },
+  {
+    "name": "wmf-text-map-window-extent-explicit",
+    "metafile_base64": "AQAJAAADHAAAAAMABwAAAAAABAAAAAMBAQAFAAAADAIKAAwABwAAABsEDAAOAAUABAADAAAAAAA=",
+    "size": [
+      10,
+      7
+    ],
+    "rgba_sha256": "0801f598947d32ca95624be79787cef68bb14c10d7f8eb5138db5deb98f6aaf5"
+  },
+  {
+    "name": "wmf-text-map-window-extent-reflected-origin",
+    "metafile_base64": "AQAJAAADIQAAAAMABwAAAAAABAAAAAMBAQAFAAAACwICAP3/BQAAAAwC9v/0/wcAAAAbBAwADgAFAAQAAwAAAAAA",
+    "size": [
+      10,
+      7
+    ],
+    "rgba_sha256": "0801f598947d32ca95624be79787cef68bb14c10d7f8eb5138db5deb98f6aaf5"
+  },
+  {
+    "name": "wmf-text-map-window-extent-after-shape",
+    "metafile_base64": "AQAJAAADIwAAAAMABwAAAAAABAAAAAMBAQAHAAAAGwQMAA4ABQAEAAUAAAAMAhQABwAHAAAAGwQIAAwABAAJAAMAAAAAAA==",
+    "size": [
+      10,
+      8
+    ],
+    "rgba_sha256": "4c1d55736c96b256dd65471589b8e2f7e0a051a15c30ce0dc9e452a964d4d256"
   }
 ]

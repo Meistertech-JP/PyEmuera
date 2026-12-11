@@ -1378,7 +1378,10 @@ def _standard_wmf_replay(records, canvas, *, measure):
         if op == 'eof':
             break
         if op in _WMF_MAPPING_ORDER:
-            if drawn or op == 'window_ext' or op == 'map_mode' and data[0] != 1:
+            # MM_TEXT ignores SetWindowExtEx, including calls during playback.
+            if op == 'window_ext':
+                continue
+            if drawn or op == 'map_mode' and data[0] != 1:
                 raise Unsupported('Standard WMF supports a fixed pixel mapping')
             if op == 'window_org':
                 origin = data[::-1]
