@@ -3865,8 +3865,10 @@ tests/test_receipt_projection_regressions.py
 tests/test_reference_gui.py
 tests/test_reference_gui_animation.py
 tests/test_reference_gui_menu_language.py
+tests/test_reference_gui_photo_retention.py
 tests/test_reference_gui_product.py
 tests/test_reference_gui_translation.py
+tests/test_reference_gui_wait_input.py
 tests/test_registry_a7.py
 tests/test_reporting_r13.py
 tests/test_rule_projection.py
@@ -3966,6 +3968,7 @@ tests/test_survey_train_lifecycle.py
 tests/test_survey_train_skip_call.py
 tests/test_survey_ucunit.py
 tests/test_survey_varsize_expr_dim.py
+tests/test_survey_wait_echo.py
 tests/test_system_menu_echo_44.py
 tests/test_terminal_a7.py
 tests/test_terminal_prompt.py

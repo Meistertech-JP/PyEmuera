@@ -83,7 +83,8 @@ class SurveyNativeWaitBoundary(Harness):
                                  case['native_observed'])
                 self.assertIn('DONE239', output)
 
-    def test_saved_zero_forced_twait_suspends_without_consuming_input(self):
+    def test_saved_nonpositive_forced_twait_refuses_at_the_wait_statement(self):
+        # Keep the published test ID. Native suspends here instead of returning a diagnostic.
         folder, case, files = self.material('TWAITZERO01')
         self.assertEqual(files['fixture/inputs.txt'], b'')
         config, _ = read_text(folder / 'fixture/emuera.config')
