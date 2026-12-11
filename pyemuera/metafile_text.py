@@ -411,12 +411,12 @@ class TextPlayback:
             axial_advance = self.standard_wmf and not sine
             if axial_advance:
                 advance_subpixels, cell_left, cell_right = _axial_advance_bounds(advances, along)
-                # Upright right alignment moves by whole pixels. Inverted
-                # right and centered placement use the subpixel advance.
+                # Upright alignment snaps the right shift or half advance
+                # to a whole pixel. Inverted alignment retains subpixels.
                 if horizontal == 2:
                     shift = ((advance_subpixels + 8) // 16) * 16 if cosine > 0 else advance_subpixels
                 elif horizontal == 6:
-                    shift = int(advance_subpixels / 2)
+                    shift = ((advance_subpixels + 16) // 32) * 16 if cosine > 0 else int(advance_subpixels / 2)
                 else:
                     shift = 0
                 u = -shift / (along * 16)
