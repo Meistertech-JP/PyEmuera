@@ -64,6 +64,18 @@ def _round_signed(value):
     return -magnitude if value < 0 else magnitude
 
 
+def _axial_advance_bounds(advances, scale):
+    position = low = high = 0
+    for advance, _ in advances:
+        glyph_start = _round_signed(position * scale * 16)
+        low, high = min(low, glyph_start), max(high, glyph_start)
+        position += advance
+    end = _round_signed(position * scale * 16)
+    # The far edge includes the last covered glyph origin and any forward
+    # trailing advance. A backward trailing advance cannot enlarge the cell.
+    return end, low // 16, (max(high + 16, end) + 15) // 16
+
+
 def _paint(canvas, color, origin, size, axes, coverage=None, *, aliased=False):
     width, height = size
     if width <= 0 or height <= 0:
@@ -396,15 +408,15 @@ class TextPlayback:
             elif self.background_mode == 2:
                 canvas.fill_polygon(self.background, corners, scale=16)
         else:
-            axial_advance = self.standard_wmf and not sine and dx > 0
+            axial_advance = self.standard_wmf and not sine
             if axial_advance:
-                advance_subpixels = _round_signed(dx * along * 16)
-                # Right alignment moves by whole pixels. Center alignment
-                # halves the advance before the origin is rounded.
+                advance_subpixels, cell_left, cell_right = _axial_advance_bounds(advances, along)
+                # Upright right alignment moves by whole pixels. Inverted
+                # right and centered placement use the subpixel advance.
                 if horizontal == 2:
-                    shift = ((advance_subpixels + 8) // 16) * 16
+                    shift = ((advance_subpixels + 8) // 16) * 16 if cosine > 0 else advance_subpixels
                 elif horizontal == 6:
-                    shift = advance_subpixels // 2
+                    shift = int(advance_subpixels / 2)
                 else:
                     shift = 0
                 u = -shift / (along * 16)
@@ -417,13 +429,12 @@ class TextPlayback:
             if self.standard_wmf:
                 x0, y0, x1, y1 = _recording_box(*cell_position, *cell_size, run_axes)
                 if axial_advance:
-                    # The cell width comes from the 28.4 advance. Rounding both
-                    # absolute edges would make it depend on the window origin.
-                    pixel_width = (advance_subpixels + 15) // 16
+                    # Anchor the relative cell edges at the rounded origin.
+                    anchor = floor(run_point(u, v)[0] + .5)
                     if cosine > 0:
-                        x1 = x0 + pixel_width
+                        x0, x1 = anchor + cell_left, anchor + cell_right
                     else:
-                        x0 = x1 - pixel_width
+                        x0, x1 = anchor - cell_right, anchor - cell_left
                 if device_cell or scaled_font:
                     # Preserve the realized pixel height when the frame
                     # origin falls exactly between two device pixels.

@@ -489,6 +489,12 @@ class MetafileTests(unittest.TestCase):
         self.assertEqual(bitmap.bytes_rgba(), bytes(29 * 30 * 4))
 
     def test_standard_wmf_axial_text_uses_the_mapped_font_size(self):
+        from pyemuera.metafile_text import _axial_advance_bounds
+
+        self.assertEqual(_axial_advance_bounds(((5, 0), (-3, 0)), 2560 / 2200), (37, 0, 7))
+        self.assertEqual(_axial_advance_bounds(((6, 0), (-11, 0), (7, 0)), 2560 / 1890), (43, -7, 10))
+        self.assertEqual(_axial_advance_bounds(((0, 0),), 1), (0, 0, 1))
+
         def load_font(_face, height, **_attributes):
             ascent, descent, advance = {-8: (8, 2, 2), -12: (11, 3, 3), -24: (22, 5, 7)}[height]
             glyph = SimpleNamespace(left=0, top=0, width=0, height=0, coverage=b'', advance=advance)
