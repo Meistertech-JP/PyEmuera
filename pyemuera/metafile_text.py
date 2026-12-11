@@ -397,6 +397,10 @@ class TextPlayback:
             # the ascent axis. Measure it even for a transparent background.
             if self.standard_wmf:
                 x0, y0, x1, y1 = _recording_box(*cell_position, *cell_size, run_axes)
+                if scaled_font:
+                    # Preserve the realized pixel height when the frame
+                    # origin falls exactly between two device pixels.
+                    y1 = y0 + _round_signed((ascent + descent) * across)
                 reflected = sx < 0 or sy < 0
                 if cosine > 0:
                     y1 += not scaled_font
