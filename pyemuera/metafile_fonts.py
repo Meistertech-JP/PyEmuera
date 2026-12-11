@@ -352,6 +352,20 @@ class _Font:
             hinted = _square_vdmx_metrics(face.table(b'VDMX'), floor(em_pixels + .5), charset)
             if hinted is not None:
                 return hinted
+        ascent, descent = self._windows_extents()
+        return floor(em_pixels * ascent / face.units + .5), floor(em_pixels * descent / face.units + .5)
+
+    def wmf_quarter_turn_metrics(self, em_pixels):
+        units = self.face.units
+        padding = units // 64
+        # The rotated cell encloses each padded extent on the 28.4 device grid.
+        ascent, descent = self._windows_extents()
+        scale = em_pixels * 16 / units
+        return ((floor((ascent + padding) * scale + .5) + 15) // 16,
+                (floor((descent + padding) * scale + .5) + 15) // 16)
+
+    def _windows_extents(self):
+        face = self.face
         ascent, descent = face.ascent, face.descent
         if b'OS/2' in face.tables:
             os2 = face.table(b'OS/2')
@@ -359,7 +373,7 @@ class _Font:
                 win_ascent, win_descent = Struct('>2H').unpack_from(os2, 74)
                 if win_ascent or win_descent:
                     ascent, descent = win_ascent, win_descent
-        return floor(em_pixels * ascent / face.units + .5), floor(em_pixels * descent / face.units + .5)
+        return ascent, descent
 
     def covers(self, character):
         return bool(self.face.index(character))

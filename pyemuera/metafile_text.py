@@ -17,6 +17,7 @@ _ETO_OPAQUE = 0x0002
 _ETO_CLIPPED = 0x0004
 _ETO_NO_RECT = 0x0100
 _ETO_PDY = 0x2000
+_ALIASED_COVERAGE = bytes(128) + bytes([255]) * 128
 
 
 def _recording_box(x, y, width, height, axes):
@@ -74,6 +75,18 @@ def _axial_advance_bounds(advances, scale):
     # The far edge includes the last covered glyph origin and any forward
     # trailing advance. A backward trailing advance cannot enlarge the cell.
     return end, low // 16, (max(high + 16, end) + 15) // 16
+
+
+def _glyph_ink_columns(glyph, aliased):
+    coverage = glyph.coverage.translate(_ALIASED_COVERAGE) if aliased else glyph.coverage
+    left, right = glyph.width, 0
+    for start in range(0, len(coverage), glyph.width):
+        row = coverage[start:start + glyph.width]
+        last = len(row.rstrip(b'\0'))
+        if last:
+            left = min(left, len(row) - len(row.lstrip(b'\0')))
+            right = max(right, last)
+    return glyph.left + left, glyph.left + right
 
 
 def _paint(canvas, color, origin, size, axes, coverage=None, *, aliased=False):
@@ -388,6 +401,10 @@ class TextPlayback:
             # device size for unhinted metrics, even when the outline is rounded.
             rise, fall = axial_metrics(-height * across, style.charset, upright=cosine > 0)
             ascent, descent = rise / across, fall / across
+        quarter_turn_metrics = getattr(font, 'wmf_quarter_turn_metrics', None)
+        if self.standard_wmf and cosine == 0 and height < 0 and quarter_turn_metrics is not None:
+            rise, fall = quarter_turn_metrics(-height * across)
+            ascent, descent = rise / across, fall / across
         oblique = self.standard_wmf and sine != 0 and cosine != 0
         if oblique and hasattr(font, 'oblique_cell'):
             # Oblique cells use the outline's vertical bounds, with a
@@ -450,8 +467,24 @@ class TextPlayback:
                 elif cosine < 0:
                     x1 += 1
                 else:
-                    x1 += sine > 0
-                    x0 -= sine < 0
+                    # A glyph can extend past an explicitly shortened advance.
+                    # Project the ink, excluding empty outline margins.
+                    start = u
+                    glyph_scale = glyph_axes[2]
+                    ink_columns = {}
+                    for glyph, (advance, _) in zip(glyphs, advances):
+                        if glyph.width and glyph.height:
+                            key = id(glyph)
+                            if key not in ink_columns:
+                                ink_columns[key] = _glyph_ink_columns(glyph, style.quality == 3)
+                            left, right = ink_columns[key]
+                            if right > left:
+                                baseline_y = run_point(start, 0)[1]
+                                near = baseline_y + glyph_scale * left
+                                far = baseline_y + glyph_scale * right
+                                y0 = min(y0, floor(min(near, far) + .5))
+                                y1 = max(y1, floor(max(near, far) + .5))
+                        start += advance
                     y1 += 1
                 bounds = x0, y0, x1, y1
                 if not record_bounds and self.background_mode == 2:

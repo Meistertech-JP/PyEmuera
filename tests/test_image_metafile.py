@@ -435,16 +435,39 @@ class MetafileTests(unittest.TestCase):
     def test_standard_wmf_reflects_escapement_without_mirroring_text_cells(self):
         # Native readbacks use spaces and explicit advances to isolate the
         # cell geometry from glyph hinting. Fix the font metrics for this test.
-        font = SimpleNamespace(ascent=11, descent=3, glyph=lambda _character: SimpleNamespace(
-            left=0, top=0, width=0, height=0, coverage=b'', advance=8))
-        for sign, angle, size in ((1, 0, (15, 15)), (-1, 0, (16, 15)),
-                                  (1, 900, (15, 16)), (-1, 900, (15, 16))):
-            with self.subTest(sign=sign, angle=angle):
-                style = pack('<5h8B', -12, 0, angle, angle, 400, 0, 0, 0, 0, 0, 0, 3, 0x22)
+        from pyemuera.metafile_fonts import _Font
+
+        font = _Font.__new__(_Font)
+        metrics = bytearray(78)
+        pack_into('>2H', metrics, 74, 1854, 434)
+        font.face = SimpleNamespace(units=2048, tables={b'OS/2': (0, len(metrics))},
+                                    ascent=1854, descent=434, table=lambda _name: bytes(metrics))
+        font.ascent, font.descent = 11, 3
+        font.wmf_axial_metrics = lambda _pixels, _charset, *, upright: (12, 3)
+        font.covers = lambda _character: True
+        conditions = (
+            (1, 0, -12, b'  ', (15, 15)), (-1, 0, -12, b'  ', (16, 15)),
+            (1, 900, -12, b'  ', (15, 16)), (-1, 900, -12, b'  ', (15, 16)),
+            (1, 900, -12, b'AB', (15, 16)), (-1, 900, -12, b'AB', (15, 16)),
+            (1, 900, -16, b'AB', (19, 18)), (-1, 900, -16, b'AB', (19, 18)),
+        )
+        # A black box reaches past the explicit 7 + 8 advance at 16 pixels.
+        # Use the background color for the glyphs to observe the complete cell.
+        empty = SimpleNamespace(left=0, top=0, width=0, height=0, coverage=b'', advance=8)
+        ink = {
+            -12: SimpleNamespace(left=-1, top=9, width=10, height=9,
+                                 coverage=(b'\x50' + b'\xff' * 7 + b'\x50' * 2) * 9, advance=8),
+            -16: SimpleNamespace(left=1, top=12, width=9, height=12, coverage=b'\xff' * 108, advance=11),
+        }
+        for sign, angle, height, text, size in conditions:
+            with self.subTest(sign=sign, angle=angle, height=height):
+                font.glyph = lambda ch: empty if ch == ' ' else ink[height]
+                style = pack('<5h8B', height, 0, angle, angle, 400, 0, 0, 0, 0, 0, 0, 3, 0x22)
                 records = [wmf_record(0x0103, 'h', 8), wmf_record(0x020c, '2h', sign * 1440, 2560),
                            wmf_record(0x02fb, '38s', style + b'Arial'), wmf_record(0x012d, 'H', 0),
                            wmf_record(0x0102, 'H', 2), wmf_record(0x0201, 'I', 0xc03020),
-                           wmf_record(0x0a32, '3hH2s2h', 9, 7, 2, 0, b'  ', 7, 8)]
+                           wmf_record(0x0209, 'I', 0xc03020),
+                           wmf_record(0x0a32, '3hH2s2h', 9, 7, 2, 0, text, 7, 8)]
                 with patch('pyemuera.metafile_fonts.select_font', return_value=font):
                     bitmap = decode_metafile(wmf(records)[22:])
                 self.assertEqual((bitmap.width, bitmap.height), size)
