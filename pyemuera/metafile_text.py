@@ -400,7 +400,11 @@ class TextPlayback:
                 if scaled_font:
                     # Preserve the realized pixel height when the frame
                     # origin falls exactly between two device pixels.
-                    y1 = y0 + _round_signed((ascent + descent) * across)
+                    pixel_height = _round_signed((ascent + descent) * across)
+                    if cosine > 0:
+                        y1 = y0 + pixel_height
+                    else:
+                        y0 = y1 - pixel_height
                 reflected = sx < 0 or sy < 0
                 if cosine > 0:
                     y1 += not scaled_font

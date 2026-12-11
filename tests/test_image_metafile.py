@@ -490,7 +490,7 @@ class MetafileTests(unittest.TestCase):
 
     def test_standard_wmf_axial_text_uses_the_mapped_font_size(self):
         def load_font(_face, height, **_attributes):
-            ascent, descent, advance = {-12: (11, 3, 3), -24: (22, 5, 7)}[height]
+            ascent, descent, advance = {-8: (8, 2, 2), -12: (11, 3, 3), -24: (22, 5, 7)}[height]
             glyph = SimpleNamespace(left=0, top=0, width=0, height=0, coverage=b'', advance=advance)
             return SimpleNamespace(ascent=ascent, descent=descent, glyph=lambda _character: glyph)
 
@@ -500,6 +500,7 @@ class MetafileTests(unittest.TestCase):
             (b'Arial', -12, (2560, 720), 0, True, (15, 27), '97fb64970243e5ff5d2d5bdbaee6c8a2138b610069315c0616f2c460372fa688'),
             (b'Arial', -12, (2560, 720), 1800, True, (16, 27), '7b67306f67d27f25e7341961b9d8ef265bb01424161d332ce6a69b666a3fd2d2'),
             (b'Tahoma', -8, (2560, 960), 0, True, (15, 14), 'c38ddaab93d24d7e17079a3024d000e0ba8d02b5f571684bf7b3cb932b843cf4'),
+            (b'Tahoma', -16, (2560, 2880), 1800, True, (16, 10), '43d70276e7c0db002a31dd8c0d88612f7d2066272f31e79664d03e7e4476f4a3'),
         )
         for face, height, extent, angle, explicit, size, digest in conditions:
             with self.subTest(extent=extent, angle=angle, explicit=explicit):
