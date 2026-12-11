@@ -143,6 +143,7 @@
   "test_image_metafile.MetafileTests.test_polygon_fill_modes_from_native_readback",
   "test_image_metafile.MetafileTests.test_polylines_from_native_readback",
   "test_image_metafile.MetafileTests.test_portable_truetype_outline_without_system_rasterizer",
+  "test_image_metafile.MetafileTests.test_standard_wmf_axial_text_uses_the_mapped_font_size",
   "test_image_metafile.MetafileTests.test_standard_wmf_centered_oblique_baseline_rounding",
   "test_image_metafile.MetafileTests.test_standard_wmf_from_native_readback",
   "test_image_metafile.MetafileTests.test_standard_wmf_oblique_text_cell_from_native_readback",

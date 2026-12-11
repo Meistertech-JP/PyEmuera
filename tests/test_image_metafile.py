@@ -488,6 +488,31 @@ class MetafileTests(unittest.TestCase):
         self.assertEqual((bitmap.width, bitmap.height), (29, 30))
         self.assertEqual(bitmap.bytes_rgba(), bytes(29 * 30 * 4))
 
+    def test_standard_wmf_axial_text_uses_the_mapped_font_size(self):
+        def load_font(_face, height, **_attributes):
+            ascent, descent, advance = {-12: (11, 3, 3), -24: (22, 5, 7)}[height]
+            glyph = SimpleNamespace(left=0, top=0, width=0, height=0, coverage=b'', advance=advance)
+            return SimpleNamespace(ascent=ascent, descent=descent, glyph=lambda _character: glyph)
+
+        conditions = (
+            ((1280, 1440), 0, False, (6, 15), 'd0be8d7d367834a9058bc698f34768ac929ca4e7cc1fa07f482c05d871f1ef01'),
+            ((2560, 720), 0, False, (14, 27), '28711694468e382a98fc3739f2f8d8a331b702aa678a092c18e005a453c2931e'),
+            ((2560, 720), 0, True, (15, 27), '97fb64970243e5ff5d2d5bdbaee6c8a2138b610069315c0616f2c460372fa688'),
+            ((2560, 720), 1800, True, (16, 27), '7b67306f67d27f25e7341961b9d8ef265bb01424161d332ce6a69b666a3fd2d2'),
+        )
+        for extent, angle, explicit, size, digest in conditions:
+            with self.subTest(extent=extent, angle=angle, explicit=explicit):
+                style = pack('<5h8B', -12, 0, angle, angle, 400, 0, 0, 0, 0, 0, 0, 3, 0x22)
+                output = (wmf_record(0x0a32, '3hH2s2h', 9, 7, 2, 0, b'  ', 7, 8) if explicit
+                          else wmf_record(0x0521, 'h2s2h', 2, b'  ', 9, 7))
+                records = [wmf_record(0x0103, 'h', 8), wmf_record(0x020c, '2h', *extent[::-1]),
+                           wmf_record(0x02fb, '38s', style + b'Arial'), wmf_record(0x012d, 'H', 0),
+                           wmf_record(0x0102, 'H', 2), wmf_record(0x0201, 'I', 0xc03020), output]
+                with patch('pyemuera.metafile_fonts.select_font', side_effect=load_font):
+                    bitmap = decode_metafile(wmf(records)[22:])
+                self.assertEqual((bitmap.width, bitmap.height), size)
+                self.assertEqual(sha256(bitmap.bytes_rgba()).hexdigest(), digest)
+
     def test_portable_truetype_outline_without_system_rasterizer(self):
         from pyemuera.metafile_fonts import _Face, _Font
 

@@ -1,5 +1,6 @@
 """Text state and painting shared by the portable WMF and EMF players."""
 
+from dataclasses import replace
 from math import ceil, cos, floor, hypot, isfinite, radians, sin
 
 from .errors import Unsupported
@@ -282,7 +283,51 @@ class TextPlayback:
         width_ratio = record.scale[1] / record.scale[0] if record.scale is not None else 1
         if not 1 / 256 <= width_ratio <= 256:
             raise Unsupported('EMF text aspect ratio is outside the supported range')
-        font = _load_font(style, characters, indexed=indices is not None)
+        sx, sy = (canvas.width / extent[0], canvas.height / extent[1]) if extent else (1, 1)
+        cosine, sine = _rotate(style.escapement)
+        realized_style = style
+        metric_scale = 1
+        scaled_font = False
+        if self.standard_wmf:
+            sx, _, _, sy, _, _ = canvas.emf_transform
+            if sx * sy < 0:
+                sine = -sine
+            # The reference point is mapped by the signed axes. Reflection
+            # switches the escapement without mirroring the glyphs.
+            along = 1 / hypot(cosine / sx, sine / sy)
+            across = abs(sy)
+            outline_scale = across
+            if not sine:
+                height = style.height or -12
+                size = max(1, _round_signed(abs(height) * across))
+                scaled_font = size != abs(height)
+                if scaled_font:
+                    # Realize the font at the target pixel size before
+                    # rounding its line metrics and glyph advances.
+                    raster_size = min(size, _MAX_FONT_SIZE)
+                    width = min(_MAX_FONT_SIZE, _round_signed(abs(style.width) * across))
+                    realized_style = replace(style, height=-raster_size if height < 0 else raster_size,
+                                             width=width)
+                    outline_scale = size / raster_size
+                    metric_scale = outline_scale / across
+                width_ratio = outline_scale / along
+            run_axes = (along * cosine, across * sine, -along * sine, across * cosine)
+            glyph_axes = (outline_scale * cosine, outline_scale * sine,
+                          -outline_scale * sine, outline_scale * cosine)
+        elif canvas.emf:
+            orientation = style.orientation if record.scale is None else style.escapement
+            glyph_cos, glyph_sin = _rotate(orientation)
+            run_axes = transform_axes(canvas.emf_transform, (cosine, sine, -sine, cosine))
+            glyph_axes = transform_axes(canvas.emf_transform, (glyph_cos * width_ratio, glyph_sin,
+                                                               -glyph_sin * width_ratio, glyph_cos))
+        else:
+            # Placeable WMF uses a device angle and scales the lengths of
+            # its baselines independently in the placeable frame.
+            along = 1 / hypot(cosine / sx, sine / sy)
+            across = 1 / hypot(sine / sx, cosine / sy)
+            run_axes = glyph_axes = (along * cosine, across * sine, -along * sine, across * cosine)
+
+        font = _load_font(realized_style, characters, indexed=indices is not None)
         render = font.glyph if indices is None else font.glyph_at
         glyphs = []
         rendered = {}
@@ -317,39 +362,13 @@ class TextPlayback:
             x, y = (value / 16 for value in device_position)
         else:
             x, y = canvas.device(point, origin, extent)
-        sx, sy = (canvas.width / extent[0], canvas.height / extent[1]) if extent else (1, 1)
-        cosine, sine = _rotate(style.escapement)
-        if self.standard_wmf:
-            sx, _, _, sy, _, _ = canvas.emf_transform
-            if sx * sy < 0:
-                sine = -sine
-            # Mapping projects the reference point and changes the baseline
-            # length. A reflection changes the escapement without mirroring
-            # the glyphs. The line height follows the vertical device scale.
-            along = 1 / hypot(cosine / sx, sine / sy)
-            across = abs(sy)
-            run_axes = (along * cosine, across * sine, -along * sine, across * cosine)
-            glyph_axes = (across * cosine, across * sine, -across * sine, across * cosine)
-        elif canvas.emf:
-            orientation = style.orientation if record.scale is None else style.escapement
-            glyph_cos, glyph_sin = _rotate(orientation)
-            run_axes = transform_axes(canvas.emf_transform, (cosine, sine, -sine, cosine))
-            glyph_axes = transform_axes(canvas.emf_transform, (glyph_cos * width_ratio, glyph_sin,
-                                                               -glyph_sin * width_ratio, glyph_cos))
-        else:
-            # WMF escapement is a device angle even under anisotropic mapping.
-            # Transform the lengths of the baselines, keeping their directions.
-            along = 1 / hypot(cosine / sx, sine / sy)
-            across = 1 / hypot(sine / sx, cosine / sy)
-            run_axes = glyph_axes = (along * cosine, across * sine, -along * sine, across * cosine)
-
         def run_point(u, v):
             return x + run_axes[0] * u + run_axes[1] * v, y + run_axes[2] * u + run_axes[3] * v
 
         horizontal = self.alignment & 6
         vertical = self.alignment & 24
         u = -dx if horizontal == 2 else -(dx // 2) if horizontal == 6 else 0
-        ascent, descent = font.ascent, font.descent
+        ascent, descent = font.ascent * metric_scale, font.descent * metric_scale
         oblique = self.standard_wmf and sine != 0 and cosine != 0
         if oblique and hasattr(font, 'oblique_cell'):
             # Oblique cells use the outline's vertical bounds, with a
@@ -380,7 +399,7 @@ class TextPlayback:
                 x0, y0, x1, y1 = _recording_box(*cell_position, *cell_size, run_axes)
                 reflected = sx < 0 or sy < 0
                 if cosine > 0:
-                    y1 += 1
+                    y1 += not scaled_font
                     x1 += reflected
                 elif cosine < 0:
                     x1 += 1
@@ -403,9 +422,9 @@ class TextPlayback:
                        glyph_axes, glyph.coverage, aliased=style.quality == 3)
                 u += next_x
                 v += next_y
-            thickness = max(1, (font.ascent + font.descent) // 16)
-            for enabled, offset in ((style.underline, max(1, font.descent // 2)),
-                                    (style.strikeout, -(font.ascent // 3))):
+            thickness = max(1, (ascent + descent) // 16)
+            for enabled, offset in ((style.underline, max(1, descent // 2)),
+                                    (style.strikeout, -(ascent // 3))):
                 if enabled:
                     _paint(canvas, self.foreground, run_point(start_u + min(0, dx), start_v + offset),
                            (abs(dx), thickness), run_axes)
