@@ -1428,6 +1428,11 @@ class _StandardWmfMapping(NamedTuple):
                      for pixels, extent in axes)
 
 
+def _wmf_physical_extent(mode, millimeters):
+    numerator, denominator = _WMF_PHYSICAL_UNITS[mode]
+    return tuple(_round_coordinate(size * numerator, denominator) for size in millimeters)
+
+
 def _standard_wmf_mapping(records):
     modes = {data[0] for op, data in records if op == 'map_mode'}
     if len(modes) != 1:
@@ -1439,8 +1444,7 @@ def _standard_wmf_mapping(records):
     origin = (0, 0)
     extent = recorded = playback = (px, py)
     if mode in _WMF_PHYSICAL_UNITS:
-        numerator, denominator = _WMF_PHYSICAL_UNITS[mode]
-        extent = tuple(_round_coordinate(size * numerator, denominator) for size in (mm_x, mm_y))
+        extent = _wmf_physical_extent(mode, (mm_x, mm_y))
         recorded = playback = px, -py
     isotropic = False
     for op, data in records:
@@ -1461,6 +1465,46 @@ def _standard_wmf_mapping(records):
     return _StandardWmfMapping(mode, origin, extent, recorded, playback)
 
 
+def _standard_wmf_mapping_changes(records):
+    px, py, mm_x, mm_y = _STANDARD_WMF_REFERENCE_DEVICE
+    mode, origin = 1, (0, 0)
+    extent = recorded = playback = (px, py)
+    first = _StandardWmfMapping(mode, origin, extent, recorded, playback)
+    changes = {-1: first}
+    modes = set()
+    drawn = changing = False
+    for index, (op, data) in enumerate(records):
+        if op not in _WMF_MAPPING_ORDER:
+            drawn |= op in ('line_to', 'polygon', 'polyline', 'rectangle', 'ellipse', 'clip',
+                             'text_basic', 'text_extended')
+            continue
+        if op == 'map_mode':
+            mode = data[0]
+            modes.add(mode)
+            if mode == 1:
+                extent = recorded = playback = (1, 1)
+            elif mode in _WMF_PHYSICAL_UNITS:
+                extent = _wmf_physical_extent(mode, (mm_x, mm_y))
+                recorded = playback = px, -py
+            elif mode == 7:
+                extent, recorded = (mm_x * 10, mm_y * 10), (px, -py)
+                playback = recorded
+            elif mode != 8:
+                return None
+        elif op == 'window_org':
+            origin = data[::-1]
+        elif mode in (7, 8) and all(data):
+            extent = data[::-1]
+            if mode == 7:
+                recorded = _isotropic_wmf_viewport(recorded, extent, 1, 1)
+                playback = _isotropic_wmf_viewport(playback, extent, px * mm_y, py * mm_x)
+        else:
+            continue
+        changes[index] = _StandardWmfMapping(mode, origin, extent, recorded, playback)
+        changing |= drawn
+    return changes if changing or len(modes) > 1 else None
+
+
 def _isotropic_wmf_viewport(viewport, extent, density_x, density_y):
     x, y = viewport[0], -viewport[1]
     width, height = map(abs, extent)
@@ -1477,17 +1521,18 @@ def _play_standard_wmf(raw):
     handles, largest = _wmf_header(raw, 0)
     records = tuple((op, data) for op, data, _ in _wmf_records(raw, 18, largest))
     mapping = _standard_wmf_mapping(records)
-    recording = mapping.transform(mapping.recording_viewport) if mapping else IDENTITY
+    changes = _standard_wmf_mapping_changes(records)
+    recording = mapping.transform(mapping.recording_viewport) if mapping and not changes else IDENTITY
     layout = _Canvas(1, 1, handles, emf=True, frame_transform=recording, paint=False)
-    bounds, origin = _standard_wmf_replay(records, layout, measure=True, mapping=mapping)
-    width, height, matrix = _standard_wmf_frame(bounds, (0, 0) if mapping else origin)
-    if mapping:
+    bounds, origin = _standard_wmf_replay(records, layout, measure=True, mapping=mapping, changes=changes)
+    width, height, matrix = _standard_wmf_frame(bounds, (0, 0) if mapping or changes else origin)
+    if mapping and not changes:
         matrix = compose(mapping.transform(mapping.playback_viewport), matrix)
     canvas = _Canvas(width, height, handles, emf=True, frame_transform=matrix, fixed_pixel_pen=mapping is None)
-    if mapping:
+    if mapping and not changes:
         canvas.emf_clockwise = (mapping.recording_viewport[0] * mapping.recording_viewport[1]
                                 * mapping.extent[0] * mapping.extent[1] < 0)
-    _standard_wmf_replay(records, canvas, measure=False, mapping=mapping)
+    _standard_wmf_replay(records, canvas, measure=False, mapping=mapping, changes=changes)
     return canvas
 
 
@@ -1514,7 +1559,7 @@ def _standard_wmf_frame(bounds, origin):
     return width, height, compose((1, 0, 0, 1, -x, -y), matrix)
 
 
-def _standard_wmf_replay(records, canvas, *, measure, mapping=None):
+def _standard_wmf_replay(records, canvas, *, measure, mapping=None, changes=None):
     # Standard WMF object indices are zero-based. EMF drawing routines use
     # index zero as the reserved handle, so offset this table by one.
     canvas.objects.insert(0, None)
@@ -1525,10 +1570,20 @@ def _standard_wmf_replay(records, canvas, *, measure, mapping=None):
     origin = (0, 0)
     drawn = False
     text = TextPlayback(_color, _check_box, standard_wmf=True)
-    for op, data in records:
+    if changes:
+        mapping = changes[-1]
+    for index, (op, data) in enumerate(records):
         if op == 'eof':
             break
         if op in _WMF_MAPPING_ORDER:
+            if changes:
+                if index in changes:
+                    mapping = changes[index]
+                    viewport = mapping.recording_viewport if measure else mapping.playback_viewport
+                    canvas.set_emf_transform(mapping.transform(viewport))
+                    canvas.fixed_pixel_pen = mapping.mode == 1
+                    canvas.emf_clockwise = viewport[0] * viewport[1] * mapping.extent[0] * mapping.extent[1] < 0
+                continue
             # Fixed modes ignore SetWindowExtEx even after drawing begins.
             if op == 'window_ext' and (mapping is None or mapping.mode in _WMF_PHYSICAL_UNITS):
                 continue
@@ -1624,7 +1679,7 @@ def _standard_wmf_replay(records, canvas, *, measure, mapping=None):
                 inclusive = left, top, right - 1, bottom - 1
                 shape = _standard_wmf_extent(op, (inclusive[:2], inclusive[2:]), canvas, mapping)
                 if not measure and shape is not None:
-                    if mapping:
+                    if mapping and mapping.mode != 1:
                         recorded = mapping.recorded_box(logical)
                         if recorded is not None:
                             if op == 'ellipse':
@@ -1632,11 +1687,16 @@ def _standard_wmf_replay(records, canvas, *, measure, mapping=None):
                             elif one_pixel_pen and not canvas.pen_pattern and canvas.emf_outline_pen:
                                 canvas.standard_wmf_unit_rectangle(recorded)
                             else:
-                                if mapping.mode in _WMF_PHYSICAL_UNITS and mapping.geometric_pen(canvas.emf_pen_width):
-                                    # The recorder orders Y endpoints by device position. Keep
+                                if mapping.geometric_pen(canvas.emf_pen_width):
+                                    # The recorder orders endpoints by device position. Keep
                                     # that traversal for the wide stroke's corner joins.
                                     left, top, right, bottom = recorded
-                                    recorded = left, bottom, right, top
+                                    a, _, _, d, _, _ = canvas.emf_transform
+                                    if a < 0:
+                                        left, right = right, left
+                                    if d < 0:
+                                        top, bottom = bottom, top
+                                    recorded = left, top, right, bottom
                                 canvas.emf_rectangle(recorded)
                     elif right - left == bottom - top == 1 and canvas.emf_pen_width == 1:
                         # A one-pixel box or ellipse paints only for an

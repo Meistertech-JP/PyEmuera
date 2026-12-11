@@ -688,5 +688,104 @@
       91
     ],
     "rgba_sha256": "b8d7fdb9a895fdd6a40902f28eb0f3ab577d3096583fc647c90115a76eb3196a"
+  },
+  {
+    "name": "wmf-map-change-pixel-origin",
+    "metafile_base64": "AQAJAAADOQAAAAMABwAAAAAABwAAAPwCAADAgEAAAAAHAAAA/AIAACCQMAAAAAQAAAAtAQAABAAAAAMBAQAHAAAAGwQGAAcA/v/+/wUAAAALAvv/CAAEAAAALQEBAAcAAAAbBA8AEAAIAAkAAwAAAAAA",
+    "size": [
+      10,
+      22
+    ],
+    "rgba_sha256": "d37cf72e08d5d4dd6af4d1966e5c6c20d5f5521f2a668b40c49c93d4f5fc3190"
+  },
+  {
+    "name": "wmf-map-change-anisotropic-extent",
+    "metafile_base64": "AQAJAAADPgAAAAMABwAAAAAABwAAAPwCAADAgEAAAAAHAAAA/AIAACCQMAAAAAQAAAAtAQAABAAAAAMBCAAFAAAADAKgBQAFBwAAABsEBgAHAP7//v8FAAAADALQAgAKBAAAAC0BAQAHAAAAGwQPABAACAAJAAMAAAAAAA==",
+    "size": [
+      20,
+      32
+    ],
+    "rgba_sha256": "0a9459099ff54542abb18b037ea46a58d00fad69eacf3f9002ce06a6e7eff058"
+  },
+  {
+    "name": "wmf-map-change-pixel-to-anisotropic",
+    "metafile_base64": "AQAJAAADPQAAAAMABwAAAAAABwAAAPwCAADAgEAAAAAHAAAA/AIAACCQMAAAAAQAAAAtAQAABAAAAAMBAQAHAAAAGwQGAAcA/v/+/wQAAAADAQgABQAAAAwCoAUABQQAAAAtAQEABwAAABsEDwAQAAgACQADAAAAAAA=",
+    "size": [
+      9,
+      8
+    ],
+    "rgba_sha256": "4cf4f8b41acf0be6b1f85097e774c2969d42c3f4fef05c5b7b53272520018012"
+  },
+  {
+    "name": "wmf-map-change-physical-to-physical",
+    "metafile_base64": "AQAJAAADPQAAAAMABwAAAAAABwAAAPwCAADAgEAAAAAHAAAA/AIAACCQMAAAAAQAAAAtAQAABAAAAAMBAgAHAAAAGwQGAAcA/v/+/wQAAAADAQMABQAAAAsCAAAAAAQAAAAtAQEABwAAABsEzv9YAqL+XgEDAAAAAAA=",
+    "size": [
+      26,
+      17
+    ],
+    "rgba_sha256": "cd8664a7096eb210eff6fa955b62ff61e075288e543c5b96fcd39bfde6e481cf"
+  },
+  {
+    "name": "wmf-map-change-scaled-origin",
+    "metafile_base64": "AQAJAAADPgAAAAMABwAAAAAABwAAAPwCAADAgEAAAAAHAAAA/AIAACCQMAAAAAQAAAAtAQAABAAAAAMBCAAFAAAADALQAgAFBwAAABsEBgAHAP7//v8FAAAACwL9/wQABAAAAC0BAQAHAAAAGwQPABAACAAJAAMAAAAAAA==",
+    "size": [
+      28,
+      40
+    ],
+    "rgba_sha256": "348e2bc2d56e376f3829adecda58182d900afcb68021c027e9f03c2c8d327993"
+  },
+  {
+    "name": "wmf-map-change-origin-carry-cursor",
+    "metafile_base64": "AQAJAAADOwAAAAMACAAAAAAABwAAAPwCAADAgEAAAAAIAAAA+gIAAAIAAACQQAAABAAAAC0BAAAEAAAALQEBAAQAAAADAQEABQAAABQCBgAAAAUAAAATAgEABwAFAAAACwICAAEABQAAABMCDAASAAMAAAAAAA==",
+    "size": [
+      22,
+      16
+    ],
+    "rgba_sha256": "155b846a7f859581126ee2b4b2f9507a7a4f1eca5ed0ee591ecdaf46bb45e347"
+  },
+  {
+    "name": "wmf-map-change-anisotropic-carry-cursor",
+    "metafile_base64": "AQAJAAADQAAAAAMACAAAAAAABwAAAPwCAADAgEAAAAAIAAAA+gIAAAIAAACQQAAABAAAAC0BAAAEAAAALQEBAAQAAAADAQgABQAAAAwC0AIACgUAAAAUAgYAAAAFAAAAEwIBAAcABQAAAAwCoAUABQUAAAATAgwAEgADAAAAAAA=",
+    "size": [
+      42,
+      17
+    ],
+    "rgba_sha256": "6ddcc17c1c443414bea34ddc957c06b896ca27092cdc4c97f90c3c9bd1ec6568"
+  },
+  {
+    "name": "wmf-map-change-reflected-rect",
+    "metafile_base64": "AQAJAAADPwAAAAMACAAAAAAABwAAAPwCAADAgEAAAAAIAAAA+gIAAAIAAACQQAAABAAAAC0BAAAEAAAALQEBAAQAAAADAQgABQAAAAwC0AIACgcAAAAbBA0AEgAFAAQABQAAAAwCoAUA9gcAAAAbBA0A/P8FAO7/AwAAAAAA",
+    "size": [
+      54,
+      76
+    ],
+    "rgba_sha256": "2d4e9e74ef42082cdfdc76d49d54330274afd7a9056e007b77cdfdfcd8e882a1"
+  },
+  {
+    "name": "wmf-map-change-isotropic-extent",
+    "metafile_base64": "AQAJAAADPwAAAAMACAAAAAAABwAAAPwCAADAgEAAAAAIAAAA+gIAAAIAAACQQAAABAAAAC0BAAAEAAAALQEBAAQAAAADAQcABQAAAAwCoAUACgcAAAAbBA0AEgAFAAQABQAAAAwCTAToAwcAAAAbBA0AEQAEAAgAAwAAAAAA",
+    "size": [
+      62,
+      60
+    ],
+    "rgba_sha256": "de182b7e3396f6e6137e4c85b554f2445136a9796e06f4533953622eec4f12b8"
+  },
+  {
+    "name": "wmf-map-change-set-pixel-then-anisotropic",
+    "metafile_base64": "AQAJAAADNwAAAAMACAAAAAAABwAAAPwCAADAgEAAAAAIAAAA+gIAAAIAAACQQAAABAAAAC0BAAAEAAAALQEBAAQAAAADAQEABAAAAAMBCAAFAAAADALQAgAFBwAAABsEDQASAAUABAADAAAAAAA=",
+    "size": [
+      2,
+      2
+    ],
+    "rgba_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+  },
+  {
+    "name": "wmf-map-change-clipped-after-map-change",
+    "metafile_base64": "AQAJAAADQQAAAAMACAAAAAAABwAAAPwCAADAgEAAAAAIAAAA+gIAAAIAAACQQAAABAAAAC0BAAAEAAAALQEBAAQAAAADAQEABwAAABYEDAAMAAIAAgAHAAAAGwQKAAoAAAAAAAUAAAALAgEAAgAHAAAAGwQGAAwAAgADAAMAAAAAAA==",
+    "size": [
+      10,
+      10
+    ],
+    "rgba_sha256": "82dcb6fcf25f7cac6e2bea7288cebfd3e273a642b87ad3ee82c371eff27e659b"
   }
 ]
