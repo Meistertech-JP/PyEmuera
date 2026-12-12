@@ -171,9 +171,9 @@ class MenuLanguageTest(unittest.TestCase):
     def test_version_label_and_menu_share_a_row(self):
         self.start(debug=True)
         label = self.app.version_label
-        self.assertEqual(label.cget("text"), "PyEmuera 3.2.0")
+        self.assertEqual(label.cget("text"), "PyEmuera 3.5.0")
         self.assertEqual(labels(self.app.menubar)[:3], ["ファイル", "デバッグ", "ヘルプ"])
-        self.assertNotIn("PyEmuera 3.2.0", labels(self.app.menubar))
+        self.assertNotIn("PyEmuera 3.5.0", labels(self.app.menubar))
         self.assertEqual(label.winfo_class(), "TLabel")
         self.assertFalse(label.bind("<ButtonPress-1>"))
         for language in ("ja", "en"):
@@ -185,7 +185,12 @@ class MenuLanguageTest(unittest.TestCase):
                 buttons = self.app.menu_buttons.winfo_children()
                 self.assertEqual(label.winfo_rootx() + label.winfo_width(), row.winfo_rootx() + row.winfo_width())
                 self.assertGreaterEqual(label.winfo_rootx(), buttons[-1].winfo_rootx() + buttons[-1].winfo_width())
-                self.assertEqual([b.cget("text") for b in buttons], labels(self.app.menubar))
+                expected = labels(self.app.menubar)
+                if language == "ja":
+                    expected[:3] = ["ファイル(F)", "デバッグ(D)", "ヘルプ(H)"]
+                self.assertEqual([b.cget("text") for b in buttons], expected)
+                self.assertEqual([int(b.cget("underline")) for b in buttons[:3]],
+                                 [title.index(letter) for title, letter in zip(expected, "FDH")])
         self.app.state_info["menu_visible"] = False
         self.app.update_menu()
         self.root.update()
@@ -200,7 +205,7 @@ class MenuLanguageTest(unittest.TestCase):
         from tkinter import ttk
         self.start(debug=True)
         self.assertEqual(labels(self.app.menubar)[:4], ["ファイル", "デバッグ", "ヘルプ", "PyEmuera"])
-        self.assertEqual(labels(self.app.help_menu), ["設定"])
+        self.assertEqual(labels(self.app.help_menu), ["設定(C)"])
         original = {p: p.read_bytes() for p in self.game.rglob("*") if p.is_file()}
         self.language_menu().invoke("English")
         self.assertEqual(original, {p: p.read_bytes() for p in self.game.rglob("*") if p.is_file()})
@@ -209,12 +214,16 @@ class MenuLanguageTest(unittest.TestCase):
         self.assertEqual(json.loads(gui_bytes), {"language": "en"})
         self.app.help_menu.invoke("Settings")
         dialog = self.until(lambda: self.app.settings_window)
-        self.root.update()
-        dialog.tree.selection_set("WindowX")
-        self.root.update()
-        dialog.editor.set("800")
-        save = next(button for frame in dialog.winfo_children() for button in frame.winfo_children()
-                    if isinstance(button, ttk.Button) and button.cget("text") == "保存")
+        dialog.tabs.select(dialog.pages["window"])
+        self.until(lambda: dialog.fields["WindowX"].winfo_ismapped())
+        self.assertEqual(dialog.tabs.tab(dialog.tabs.select(), "text"), "Window")
+        self.assertIsInstance(dialog.fields["WindowX"], ttk.Spinbox)
+        self.assertEqual(dialog.fields["WindowX"].get(), "760")
+        dialog.fields["WindowX"].set("800")
+        save = dialog.buttons["save"]
+        self.assertIsInstance(save, ttk.Button)
+        self.assertTrue(save.winfo_ismapped())
+        self.assertEqual(save.cget("text"), "Save")
         save.invoke()
         self.until(lambda: self.app.settings_window is None)
         native = self.game / "emuera.config"
@@ -240,11 +249,17 @@ class MenuLanguageTest(unittest.TestCase):
             self.app.help_menu.invoke("設定")
             dialog = self.until(lambda: self.app.settings_window)
             reference = ref(dialog)
-            dialog.tree.selection_set("WindowX")
-            self.until(lambda: dialog.selected == "WindowX" and dialog.winfo_ismapped())
-            dialog.editor.set(str(width))
-            button = next(widget for frame in dialog.winfo_children() for widget in frame.winfo_children()
-                          if isinstance(widget, ttk.Button) and widget.cget("text") == action)
+            dialog.tabs.select(dialog.pages["window"])
+            field = dialog.fields["WindowX"]
+            self.until(lambda: dialog.winfo_ismapped() and field.winfo_ismapped())
+            self.assertEqual(dialog.tabs.tab(dialog.tabs.select(), "text"), "ウィンドウ")
+            self.assertIsInstance(field, ttk.Spinbox)
+            field.delete(0, "end")
+            field.insert(0, str(width))
+            self.assertEqual(dialog.draft["WindowX"], str(width))
+            button = next(b for b in dialog.buttons.values() if b.cget("text") == action)
+            self.assertIsInstance(button, ttk.Button)
+            self.assertTrue(button.winfo_ismapped())
             button.invoke()
             self.until(lambda: self.app.settings_window is None)
             return reference

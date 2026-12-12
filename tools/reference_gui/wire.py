@@ -9,23 +9,38 @@ import subprocess
 import sys
 import threading
 import time
+from importlib.resources import files
 from pathlib import Path
 from urllib.parse import urlsplit
 
 MAX_LINE = 1024 * 1024
 PROTOCOL = "pyemuera.jsonl.2"
 CLOUD_KEYS = {"DEEPL_AUTH_KEY", "OPENAI_API_KEY"}
-ROOT = Path(__file__).resolve().parents[2]
-BUNDLED_PROFILES = ROOT / "examples" / "translation"
+_ARCHIVE = getattr(__spec__.loader, "archive", None)
+ROOT = Path(_ARCHIVE).resolve().parent if _ARCHIVE else Path(__file__).resolve().parents[2]
+BUNDLED_PROFILES = files(__package__).parent.parent / "examples" / "translation"
+
+# A profile can name an arbitrary credential variable. Do not forward the
+# GUI's entire environment to either child, even before selecting a profile.
+_CHILD_VARS = {
+    "SYSTEMROOT", "WINDIR", "SYSTEMDRIVE", "COMSPEC", "PATHEXT", "PATH",
+    "HOME", "USERPROFILE", "HOMEDRIVE", "HOMEPATH", "APPDATA", "LOCALAPPDATA",
+    "TEMP", "TMP", "TMPDIR", "LANG", "LANGUAGE", "TZ", "TZDIR",
+    "PYTHONHOME", "PYTHONHASHSEED", "PYTHONSAFEPATH", "PYTHONNOUSERSITE",
+    "SSL_CERT_FILE", "SSL_CERT_DIR", "PYEMUERA_CONFIG_HOME",
+    "TERM", "COLORTERM", "NO_COLOR", "COLUMNS", "LINES", "PYTHONUTF8", "PYTHONIOENCODING",
+}
 
 
 def child_environment(*exclude):
     private = CLOUD_KEYS.union(name.upper() for name in exclude)
     return {name: os.environ[name] for name in os.environ
-            if name.upper() not in private and not name.upper().startswith("PYEMUERA_TRANSLATION_")}
+            if name.upper() not in private and (name.upper() in _CHILD_VARS or name.upper().startswith("LC_"))}
 
 
 def default_engine(root):
+    if _ARCHIVE:
+        return Path(_ARCHIVE).resolve()
     source = root / "run_pyemuera.py"
     return source if source.is_file() else root / "PyEmuera.pyz"
 
@@ -36,7 +51,8 @@ def engine_command(engine):
 
 def translation_settings(parent, path, previous_credentials=()):
     """Return the checked profile snapshot and a private child environment."""
-    profile = json.loads(Path(path).read_text(encoding="utf-8-sig"))
+    from .translation_profiles import read_profile
+    profile = read_profile(path)
     official = credential_provider(profile)
     env_name = profile.get("api_key_env")
     scoped = (env_name or "").upper().startswith("PYEMUERA_TRANSLATION_")
@@ -52,6 +68,8 @@ def translation_settings(parent, path, previous_credentials=()):
             if selected is None:
                 return None
             environment[env_name] = selected
+        elif env_name and env_name in os.environ:
+            environment[env_name] = os.environ[env_name]
         return profile, environment
     label, key_name = official
     from .credentials import choose_key

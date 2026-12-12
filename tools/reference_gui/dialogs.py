@@ -59,329 +59,451 @@ def display(value):
     return str(value)
 
 
+from . import settings_labels as labels
+from .settings_values import ERAMAKER, LEGACY, convert, preset_values
+
+
 class SettingsDialog(tk.Toplevel):
+    """Edit the persisted snapshot. Only config.set may change the game files."""
+
     def __init__(self, app, parent, scope, items, on_close):
         super().__init__(parent)
         self.app, self.scope, self.on_close = app, scope, on_close
-        self.title("設定" if scope == "main" else "デバッグ設定")
         self.transient(parent)
+        self.resizable(False, False)
         self.items = {row["key"]: row for row in items}
         self.draft = {}
-        self.tree = ttk.Treeview(self, columns=("value",), selectmode="browse", height=17)
-        self.tree.heading("#0", text="設定項目")
-        self.tree.heading("value", text="保存値")
-        self.tree.column("#0", width=310)
-        self.tree.column("value", width=160)
-        scroll = ttk.Scrollbar(self, orient="vertical", command=self.tree.yview)
-        self.tree.configure(yscrollcommand=scroll.set)
-        self.tree.grid(row=0, column=0, sticky="nsew")
-        scroll.grid(row=0, column=1, sticky="ns")
-        for row in items:
-            self.tree.insert("", "end", iid=row["key"], text=row["label"], values=(display(row["persisted"]),))
-        self.hint = tk.StringVar(self)
-        ttk.Label(self, textvariable=self.hint).grid(row=1, column=0, sticky="w")
-        self.value = tk.StringVar(self)
-        self.editor = ttk.Combobox(self, textvariable=self.value)
-        self.editor.grid(row=2, column=0, sticky="ew", padx=4)
+        self.saving = False
+        self.save_check = None
         self.selected = None
-        self.trace = self.value.trace_add("write", self.edit)
-        options = tk.Menubutton(self,text="設定操作",relief="raised")
-        self.actions = tk.Menu(options,tearoff=False)
-        options.configure(menu=self.actions)
-        options.grid(row=3,column=0,sticky="w")
-        self.actions.add_command(label="現在のウィンドウサイズを取得",command=self.capture_size)
-        self.actions.add_command(label="現在のウィンドウ位置を取得",command=self.capture_position)
-        if scope == "main":
-            self.actions.add_command(label="フォント一覧を取得",command=self.fonts)
-            self.actions.add_command(label="色を選択",command=self.pick_color)
-            self.actions.add_command(label="テキストエディタを選択",command=self.pick_editor)
-            for preset in ("Emuera標準","eramaker互換","ユーザー向け","開発者向け"):
-                self.actions.add_command(label=preset,command=lambda name=preset:self.preset(name))
+        self.language = getattr(app, "ui_language", "ja")
+        self.hint = tk.StringVar(self)
+        self.notice = None
+        self.pages, self.page_for = {}, {}
+        self.fields, self.variables, self.captions = {}, {}, {}
+        self.buttons, self.notes, self.swatches = {}, {}, {}
+        self.traces = []
+        self.tabs = ttk.Notebook(self)
+        self.tabs.pack(expand=True, fill="both", padx=10, pady=(10, 4))
+        for tab, keys in labels.TABS.items():
+            if (tab == "debug") == (scope == "debug"):
+                self._page(tab, keys)
+
+        self.file_note = ttk.Label(self, anchor="center", justify="center", wraplength=450)
+        self.file_note.pack(fill="x", padx=10)
+        self.status = ttk.Label(self, textvariable=self.hint, wraplength=450, anchor="center", justify="center")
+        self.status.pack(fill="x", padx=10, pady=(2, 4))
         bar = ttk.Frame(self)
-        bar.grid(row=3, column=0, sticky="e")
-        for title, callback in (("保存", self.save), ("保存して再起動", lambda:self.save(True)),
-                                ("キャンセル", self.dismiss)):
-            if scope == "main" or title != "保存して再起動":
-                ttk.Button(bar, text=title, command=callback).pack(side="left")
-        self.tree.bind("<<TreeviewSelect>>", self.select)
-        self.tree.selection_set(items[0]["key"])
-        self.columnconfigure(0, weight=1)
-        self.rowconfigure(0, weight=1)
+        bar.pack(anchor="e", padx=10, pady=(0, 10))
+        self._button(bar, "save", self.save).pack(side="left")
+        if scope == "main":
+            self._button(bar, "reboot", lambda: self.save(True)).pack(side="left", padx=6)
+        self._button(bar, "cancel", self.dismiss).pack(side="left", padx=(6 if scope == "debug" else 0, 0))
+
+        self.set_language(self.language)
+        self._enable_fields()
+        self.tabs.bind("<<NotebookTabChanged>>", self._tab_changed)
+        self.bind("<Escape>", lambda event: self.dismiss())
         self.protocol("WM_DELETE_WINDOW", self.dismiss)
         self.grab_set()
+        self.buttons["reboot" if scope == "main" else "save"].focus_set()
 
-    def select(self, event=None):
-        selected = self.tree.selection()
-        if not selected:
-            return
-        row = self.items[selected[0]]
-        self.selected = None
-        self.value.set(self.draft.get(row["key"], display(row["persisted"])))
-        choices = row.get("choices", ("YES","NO") if row["type"] == "bool" else ())
-        state = "disabled" if row["fixed"] else "readonly" if choices else "normal"
-        if row["key"] == "EditorArgument" and self.draft.get("EditorType",self.items["EditorType"]["persisted"]) != "USER_SETTING":
-            state = "disabled"
-        if row["key"] == "FontName":
-            choices = getattr(self,"font_choices", ())
-        self.editor.configure(values=choices, state=state)
-        self.selected = row["key"]
-        info = f"適用中 {display(row['active'])}　{row['file']}"
-        if row["fixed"]:
-            info += "　固定設定"
-        elif "min" in row:
-            info += f"　{row['min']} ～ {row['max']}"
-        self.hint.set(info)
+    def _button(self, parent, key, command):
+        button = self.buttons[key] = ttk.Button(parent, command=command)
+        return button
 
-    def edit(self, *_):
-        key = self.selected
-        if not key or self.items[key]["fixed"]:
+    def _page(self, tab, keys):
+        page = self.pages[tab] = ttk.Frame(self.tabs, padding=(12, 10))
+        self.tabs.add(page)
+        page.columnconfigure(1, weight=1)
+        if tab in ("system", "system2", "compatibility", "debug"):
+            note = self.notes[tab] = ttk.Label(page, wraplength=395)
+            note.grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, 8))
+
+        for index, key in enumerate(keys):
+            if key not in self.items:
+                continue
+            self.page_for[key] = page
+            # The first six environment switches are paired in two columns.
+            paired = tab == "environment" and index < 6
+            row = 1 + (index // 2 if paired else index) * 2
+            column = index % 2 if paired else 0
+            gap = 8 if key in ("UseSaveFolder", "MaxLog", "TextEditor", "FontName",
+                               "CompatiLinefeedAs1739", "ScrollHeight", "useLanguage") else 2
+            if self.items[key]["type"] == "bool":
+                field = self._field(page, key)
+                indent = 14 if key in ("SystemSaveInUTF8", "WarnFunctionOverloading") else 0
+                field.grid(row=row, column=column, columnspan=1 if paired else 2, sticky="w",
+                           padx=(indent, 8), pady=(gap, 2))
+            else:
+                line = ttk.Frame(page)
+                line.grid(row=row, column=0, columnspan=2, sticky="ew", pady=(gap, 2))
+                field = self._field(line, key)
+                self._place_field(line, key, field)
+
+            if key in ("WindowY", "DebugWindowHeight"):
+                self._button(page, "size", self.capture_size).grid(row=row+1, columnspan=2, pady=5)
+            elif key in ("WindowPosY", "DebugWindowPosY"):
+                self._button(page, "position", self.capture_position).grid(row=row+1, columnspan=2, pady=5)
+            elif key == "FontName":
+                self._button(page, "fonts", self.fonts).grid(row=row+1, columnspan=2, pady=5)
+
+        if tab in ("compatibility", "analysis"):
+            bar = ttk.Frame(page)
+            bar.grid(row=2*len(keys)+1, columnspan=2, pady=(12, 0))
+            names = ("eramaker互換", "Emuera標準") if tab == "compatibility" else ("ユーザー向け", "開発者向け")
+            for name in names:
+                self._button(bar, name, lambda n=name: self.preset(n)).pack(side="left", padx=3)
+
+    def _field(self, parent, key):
+        row = self.items[key]
+        var = self.variables[key] = tk.StringVar(self, display(row["persisted"]))
+        if row["type"] == "bool":
+            field = ttk.Checkbutton(parent, variable=var, onvalue="YES", offvalue="NO")
+            self.captions[key] = field
+        elif key in labels.CHOICES:
+            field = ttk.Combobox(parent, state="readonly", width=26)
+            field.bind("<<ComboboxSelected>>", lambda e: self._choose(key))
+        elif row["type"] == "int":
+            field = ttk.Spinbox(parent, textvariable=var, from_=row["min"], to=row["max"], width=14)
+        elif key == "FontName":
+            field = ttk.Combobox(parent, textvariable=var, width=25)
+        else:
+            field = ttk.Entry(parent, textvariable=var, width=15)
+        self.fields[key] = field
+        field.bind("<FocusIn>", lambda e: self._focus(key))
+        self.traces.append((var, var.trace_add("write", lambda *_: self.edit(key))))
+        return field
+
+    def _place_field(self, line, key, field):
+        kind = self.items[key]["type"]
+        if kind == "Color":
+            swatch = self.swatches[key] = tk.Label(line, relief="sunken", borderwidth=1, width=6)
+            swatch.pack(side="left", fill="y")
+            field.pack(side="left", padx=8)
+            self._paint(key)
+            caption = self._button(line, key, lambda: self.pick_color(key))
+            caption.pack(side="left")
+        else:
+            caption = ttk.Label(line)
+            if key == "TextEditor":
+                caption.pack(anchor="w", pady=(0, 2))
+                self._button(line, "browse", self.pick_editor).pack(side="right", padx=(6, 0))
+                field.pack(side="left", expand=True, fill="x")
+            elif (kind == "int" and key not in labels.CHOICES) or key == "FontName":
+                field.pack(side="left", padx=(0, 10))
+                caption.pack(side="left")
+            else:
+                if key in ("EditorType", "EditorArgument"):
+                    caption.configure(width=21)
+                elif key in ("ReduceArgumentOnLoad", "DisplayWarningLevel",
+                             "FunctionNotFoundWarning", "FunctionNotCalledWarning"):
+                    caption.configure(width=32)
+                caption.pack(side="left", padx=(0, 8))
+                field.pack(side="right", expand=True, fill="x")
+        self.captions[key] = caption
+
+    def _text(self, key, **params):
+        return labels.TEXT[key][self.language == "en"].format(**params)
+
+    def _field_name(self, key):
+        return labels.EN[key] if self.language == "en" else labels.JA.get(key, self.items[key]["label"])
+
+    def _choice_keys(self, key):
+        options = self.items[key].get("choices", labels.CHOICES[key])
+        return [k for k in labels.CHOICES[key] if k in options]
+
+    def _choose(self, key):
+        index = self.fields[key].current()
+        if index >= 0:
+            self.stage(key, self._choice_keys(key)[index])
+
+    def _show_choice(self, key):
+        value = self.variables[key].get()
+        if key == "DisplayWarningLevel" and key not in self.draft:
+            # ConfigDialog displays the nearest endpoint for legacy values.
+            value = str(max(0, min(3, self.items[key]["persisted"])))
+        pair = labels.CHOICES[key].get(value)
+        self.fields[key].set(pair[self.language == "en"] if pair else value)
+
+    def set_language(self, language):
+        """Relabel in place so partial input, focus, tab and selected font survive."""
+        self.language = "en" if language == "en" else "ja"
+        self.title(self._text(self.scope + "_title"))
+        for tab, page in self.pages.items():
+            self.tabs.tab(page, text=self._text(tab))
+        for tab, note in self.notes.items():
+            note.configure(text=self._text(("system" if tab == "system2" else tab) + "_note"))
+        for key, caption in self.captions.items():
+            name = self._field_name(key)
+            if self.items[key]["fixed"]:
+                name += " (" + self._text("fixed") + ")"
+            caption.configure(text=name)
+            if key in labels.CHOICES:
+                choices = [labels.CHOICES[key][v][self.language == "en"] for v in self._choice_keys(key)]
+                self.fields[key].configure(values=choices)
+                self._show_choice(key)
+        for key, button in self.buttons.items():
+            if key not in self.captions:
+                button.configure(text=self._text(key))
+        path = next(iter(self.items.values()))["file"]
+        self.file_note.configure(text=self._text(self.scope + "_file", file=path))
+        self._show_notice()
+
+    def _locked(self, key):
+        return self.saving or self.items[key]["fixed"] or (
+            key == "EditorArgument" and self.variables["EditorType"].get() != "USER_SETTING"
+        )
+
+    def _enable_fields(self):
+        for key, widget in self.fields.items():
+            widget.state(["disabled" if self._locked(key) else "!disabled"])
+        for key, button in self.buttons.items():
+            target = {"fonts": "FontName", "browse": "TextEditor"}.get(key, key)
+            locked = target in self.items and self.items[target]["fixed"]
+            button.state(["disabled" if locked or self.saving else "!disabled"])
+
+    def _tab_changed(self, event):
+        if self.selected and str(self.page_for[self.selected]) != self.tabs.select():
+            self.selected = None
+            if not self.saving:
+                self.notice = None
+            self._show_notice()
+
+    def _focus(self, key):
+        self.selected = key
+        self._show_notice()
+
+    def _select_field(self, key):
+        self.tabs.select(self.page_for[key])
+        self._focus(key)
+        field = self.fields[key]
+        if not field.instate(["disabled"]):
+            field.focus_set()
+        return field
+
+    def _show_notice(self):
+        if self.saving:
+            message = self._text("saving")
+        elif self.notice:
+            code, detail = self.notice
+            if code == "blocked":
+                names = (", " if self.language == "en" else "、").join(map(self._field_name, detail))
+                message = self._text(code, names=names)
+            elif code == "failed":
+                message = self._text(code, reason=detail)
+            elif code in ("invalid", "out_of_range"):
+                message = self._text(code, name=self._field_name(detail))
+                row = self.items[detail]
+                if "min" in row:
+                    message += " " + self._text("range", low=row["min"], high=row["max"])
+                if row["type"] == "Color":
+                    message += " " + self._text("rgb")
+            elif code == "mismatch":
+                message = self._text(code, name=self._field_name(detail))
+            else:
+                message = self._text(code)
+        elif self.selected:
+            key = self.selected
+            row = self.items[key]
+            active = display(row["active"])
+            message = self._text("active", value=active if len(active) <= 64 else active[:63] + "…")
+            if "min" in row:
+                message += "    " + self._text("range", low=row["min"], high=row["max"])
+            if key in ERAMAKER or key in LEGACY:
+                message += "    " + self._text("legacy_hint" if key in LEGACY else "eramaker_hint")
+        else:
+            message = ""
+        self.status.configure(foreground="#b03020" if self.notice and not self.saving else "")
+        self.hint.set(message)
+
+    def edit(self, key):
+        row = self.items[key]
+        text = self.variables[key].get()
+        initial = display(row["persisted"])
+        if self._locked(key):
+            self.variables[key].set(self.draft.get(key, initial))
             return
-        text = self.value.get()
-        self.tree.set(key, "value", text)
-        if text == display(self.items[key]["persisted"]):
+        if text == initial:
             self.draft.pop(key, None)
         else:
             self.draft[key] = text
+        if key in labels.CHOICES:
+            self._show_choice(key)
+        if key == "EditorType":
+            self._enable_fields()
+        elif row["type"] == "Color":
+            self._paint(key)
+        self.notice = None
+        self._show_notice()
 
-    def stage(self,key,value):
-        row = self.items[key]
-        if row["fixed"]:
+    def stage(self, key, value):
+        if self._locked(key):
             return False
-        text = display(value)
-        if text == display(row["persisted"]):
-            self.draft.pop(key,None)
-        else:
-            self.draft[key] = text
-        self.tree.set(key,"value",text)
-        if self.selected == key:
-            self.select()
+        self.variables[key].set(display(value))
         return True
 
     def capture_size(self):
         if self.scope == "debug":
             self.stage("DebugWindowWidth", self.master.winfo_width())
-            self.stage("DebugWindowHeight",self.master.winfo_height())
+            self.stage("DebugWindowHeight", self.master.winfo_height())
         else:
-            self.stage("WindowX",self.app.canvas.winfo_width())
-            self.stage("WindowY",self.app.canvas.winfo_height()+self.items["LineHeight"]["active"])
+            self.stage("WindowX", self.app.canvas.winfo_width())
+            self.stage("WindowY", self.app.canvas.winfo_height() + self.items["LineHeight"]["active"])
 
     def capture_position(self):
-        keys = ("DebugWindowPosX","DebugWindowPosY") if self.scope == "debug" else ("WindowPosX","WindowPosY")
-        self.stage(keys[0],self.master.winfo_x())
-        self.stage(keys[1],self.master.winfo_y())
+        keys = ("DebugWindowPosX", "DebugWindowPosY") if self.scope == "debug" else ("WindowPosX", "WindowPosY")
+        outside = []
+        for key, pos in zip(keys, (self.master.winfo_x(), self.master.winfo_y())):
+            if not self.stage(key, pos):
+                continue
+            row = self.items[key]
+            if not row["min"] <= pos <= row["max"]:
+                # ConfigDialog expands the spinner when capturing a second monitor.
+                # Older v2 servers still restrict writes to their advertised range.
+                self.fields[key].configure(from_=min(row["min"], pos), to=max(row["max"], pos))
+                outside.append(key)
+        if outside:
+            self._problem("out_of_range", outside[0], outside[0])
 
     def fonts(self):
-        self.font_choices = sorted(set(font.families(self)), key=str.casefold)
-        self.tree.selection_set("FontName")
-        self.select()
-
-    def pick_color(self):
-        row = self.items[self.selected]
-        if row["type"] != "Color" or row["fixed"]:
-            self.hint.set("編集する色の設定項目を選択してください")
+        if self._locked("FontName"):
             return
-        value = colorchooser.askcolor(parent=self, initialcolor="#%02x%02x%02x" % tuple(row["persisted"]))[0]
-        if value:
-            self.stage(row["key"], [round(c) for c in value])
+        self.font_choices = sorted(set(font.families(self)), key=str.casefold)
+        self.fields["FontName"].configure(values=self.font_choices)
+        self._select_field("FontName")
+
+    def _paint(self, key):
+        try:
+            rgb = convert(self.items[key], self.variables[key].get())
+        except ValueError:
+            self.swatches[key].configure(background=self.cget("background"), text="?")
+            return None
+        color = "#%02x%02x%02x" % tuple(rgb)
+        self.swatches[key].configure(background=color, text="")
+        return color
+
+    def pick_color(self, key=None):
+        key = key or self.selected
+        if key not in self.swatches or self._locked(key):
+            return
+        color = self._paint(key) or "#%02x%02x%02x" % tuple(self.items[key]["persisted"])
+        rgb, _ = colorchooser.askcolor(parent=self, title=self._field_name(key), initialcolor=color)
+        if rgb:
+            self.stage(key, [round(c) for c in rgb])
 
     def pick_editor(self):
-        if not self.items["TextEditor"]["fixed"]:
-            path = filedialog.askopenfilename(parent=self)
-            if path:
-                self.stage("TextEditor",path.replace("/", "\\") if self.tk.call("tk","windowingsystem")=="win32" else path)
+        if self._locked("TextEditor"):
+            return
+        path = filedialog.askopenfilename(parent=self, title=self._text("editor"))
+        if path:
+            if self.tk.call("tk", "windowingsystem") == "win32":
+                path = path.replace("/", "\\")
+            self.stage("TextEditor", path)
 
-    def preset(self,name):
-        if name in ("Emuera標準","eramaker互換"):
-            keys = ("CompatiErrorLine","CompatiCALLNAME","CompatiRAND","CompatiFunctionNoignoreCase",
-                    "CompatiCallEvent","CompatiSPChara","TimesNotRigorousCalculation")
-            changes = dict.fromkeys(keys, name=="eramaker互換")
-            changes.update(CompatiLinefeedAs1739=False,CompatiFuncArgOptional=False,CompatiFuncArgAutoConvert=False)
-        else:
-            dev = name == "開発者向け"
-            changes = dict(DisplayReport=dev,ReduceArgumentOnLoad="NO" if dev else "YES",
-                           DisplayWarningLevel=0 if dev else 1,IgnoreUncalledFunction=True,
-                           FunctionNotFoundWarning="IGNORE",FunctionNotCalledWarning="IGNORE")
-        fixed = [key for key,value in changes.items() if not self.stage(key,value)]
-        if fixed:
-            self.hint.set("固定設定　" + "、".join(self.items[k]["label"] for k in fixed))
+    def preset(self, name):
+        if self.saving:
+            return
+        blocked = []
+        for key, value in preset_values(name).items():
+            if self.variables[key].get() != display(value) and not self.stage(key, value):
+                blocked.append(key)
+        self.notice = ("blocked", blocked) if blocked else None
+        self._show_notice()
+
+    def _problem(self, code, detail, key=None):
+        if key:
+            if key == "EditorArgument" and self._locked(key):
+                key = "EditorType"
+            field = self._select_field(key)
+            if isinstance(field, ttk.Entry) and not field.instate(["disabled"]):
+                field.selection_range(0, "end")
+        self.notice = (code, detail)
+        self._show_notice()
 
     def save(self, reboot=False):
-        changes = {}
-        try:
-            for key, text in self.draft.items():
-                kind = self.items[key]["type"]
-                if kind == "int":
-                    changes[key] = int(text)
-                elif kind == "bool":
-                    changes[key] = {"YES":True, "NO":False}[text]
-                elif kind == "Color":
-                    changes[key] = [int(c.strip()) for c in text.split(",")]
-                else:
-                    changes[key] = text
-        except (KeyError, ValueError):
-            self.hint.set(self.items[key]["label"] + " の値を確認してください")
+        if self.saving:
             return
+        reboot = reboot and self.scope == "main"
+        changes = {}
+        for key, text in self.draft.items():
+            try:
+                changes[key] = convert(self.items[key], text)
+            except ValueError:
+                self._problem("invalid", key, key)
+                return
         if changes:
-            self.app.rpc("config.set", {"scope":self.scope, "values":changes,
-                         "save_mode":"save_reboot" if reboot else "save"},
-                         lambda _:self.dismiss(), self.show_save_error)
+            method = "config.set"
+            params = {"scope": self.scope, "values": changes, "save_mode": "save_reboot" if reboot else "save"}
         elif reboot:
-            self.app.rpc("app.invoke", {"action":"reboot"}, lambda _:self.dismiss(), self.show_save_error)
+            method, params = "app.invoke", {"action": "reboot"}
         else:
             self.dismiss()
+            return
+        if getattr(self.app, "runtime_failed", False):
+            self._problem("offline", None)
+            return
+        self.saving = True
+        self._enable_fields()
+        self._show_notice()
+        try:
+            self.app.rpc(method, params, self._saved, self.show_save_error)
+        except (OSError, ValueError, BufferError) as exc:
+            self.show_save_error(str(exc))
+        if self.saving:
+            self._check_connection()
+
+    def _check_connection(self):
+        # A pipe failure stops the client poller without a JSONL error response.
+        self.save_check = None
+        runtime = getattr(self.app, "runtime", None)
+        if getattr(self.app, "runtime_failed", False) or getattr(runtime, "error", None):
+            self._end_save()
+            self._enable_fields()
+            self._problem("offline", None)
+        else:
+            self.save_check = self.after(250, self._check_connection)
+
+    def _end_save(self):
+        self.saving = False
+        if self.save_check is not None:
+            self.after_cancel(self.save_check)
+            self.save_check = None
+
+    def _saved(self, result):
+        if not self.saving:
+            return
+        self._end_save()
+        for row in result.get("items", ()):
+            if "saved" in row and row["saved"] != row["persisted"]:
+                self._enable_fields()
+                self._problem("mismatch", row["key"], row["key"])
+                return
+        self.dismiss()
 
     def show_save_error(self, message):
-        if self.hint is not None:
-            self.hint.set(message)
+        if self.hint is None:
+            return
+        self._end_save()
+        self._enable_fields()
+        key = next((k for k in self.draft if k in message), None)
+        if not key:
+            key = self.selected if self.selected in self.draft else next(iter(self.draft), None)
+        self._problem("failed", message, key)
 
     def dismiss(self):
-        if self.winfo_exists():
+        if not self.saving and self.winfo_exists():
             self.destroy()
             self.on_close()
 
     def destroy(self):
-        # The Tcl variable trace keeps its bound Python callback alive.
-        if getattr(self, "trace", None) is not None:
-            self.value.trace_remove("write", self.trace)
-            self.trace = None
+        self._end_save()
+        for var, trace in self.traces:
+            var.trace_remove("write", trace)
+        self.traces.clear()
         super().destroy()
-        self.hint = self.value = None
+        self.variables.clear()
+        self.hint = None
 
 
-class DebugDialog(tk.Toplevel):
-    def __init__(self, app, state):
-        super().__init__(app.root)
-        self.app = app
-        self.title("デバッグ")
-        self.top = tk.BooleanVar(self, state["topmost"])
-        self.attributes("-topmost", self.top.get())
-        bar = ttk.Frame(self)
-        bar.pack(fill="x")
-        ttk.Checkbutton(bar, text="最前面", variable=self.top, command=self.change_top).pack(side="left")
-        ttk.Button(bar, text="設定", command=lambda:app.settings("debug")).pack(side="left")
-        ttk.Button(bar, text="更新", command=self.refresh).pack(side="left")
-        self.tabs = ttk.Notebook(self)
-        self.tabs.pack(fill="both", expand=True)
-        watch, trace, console = (ttk.Frame(self.tabs) for _ in range(3))
-        for title, pane in (("ウォッチ",watch),("トレース",trace),("コンソール",console)):
-            self.tabs.add(pane, text=title)
-        self.watch = tk.Text(watch, width=42, height=7, wrap="none")
-        self.watch.pack(fill="both", expand=True)
-        self.watch.bind("<Control-Return>", lambda _:self.store())
-        buttons = ttk.Frame(watch)
-        buttons.pack()
-        for title, command in (("評価", self.store), ("読込", lambda:self.invoke("watch_load", self.load_watch)),
-                               ("保存", lambda:self.store(save=True))):
-            ttk.Button(buttons,text=title,command=command).pack(side="left")
-        self.values = self.output(watch)
-        self.trace = self.output(trace)
-        self.console = self.output(console)
-        self.command = ttk.Entry(console)
-        self.command.pack(fill="x")
-        self.command.bind("<Return>", self.execute)
-        self.command.bind("<Up>", lambda _:self.recall(-1))
-        self.command.bind("<Down>", lambda _:self.recall(1))
-        self.history = []
-        self.index = 0
-        self.watch_loaded = self.loading_watch = False
-        self.tabs.bind("<<NotebookTabChanged>>", lambda _:self.refresh())
-        self.protocol("WM_DELETE_WINDOW", self.close)
-        self.load_watch()
-
-    @staticmethod
-    def output(parent):
-        widget = tk.Text(parent, width=54, height=8, state="disabled", wrap="none")
-        widget.pack(fill="both", expand=True)
-        return widget
-
-    def show(self, widget, value):
-        if self.winfo_exists():
-            widget.configure(state="normal")
-            widget.delete("1.0","end")
-            widget.insert("end",value)
-            widget.configure(state="disabled")
-
-    def invoke(self, action, done=None, **params):
-        self.app.rpc("debug.invoke", {"action":action, **params}, (lambda _:done()) if done else None)
-
-    def change_top(self):
-        self.app.rpc("debug.invoke", {"action":"topmost","value":self.top.get()},
-                     lambda s:self.attributes("-topmost", s["topmost"]) if self.winfo_exists() else None)
-
-    def recall(self, direction):
-        self.index = min(len(self.history), max(0,self.index+direction))
-        self.command.delete(0,"end")
-        if self.index < len(self.history):
-            self.command.insert(0,self.history[self.index])
-        return "break"
-
-    def execute(self, event=None):
-        text = self.command.get()
-        if text.strip():
-            self.history.append(text)
-            self.index = len(self.history)
-            self.command.delete(0,"end")
-            self.app.rpc("debug.invoke", {"action":"command","erb_text":text}, lambda _:self.refresh(),
-                         lambda _:self.refresh())
-        return "break"
-
-    def expressions(self):
-        return [line for line in self.watch.get("1.0","end-1c").splitlines() if line.strip()]
-
-    def store(self, save=False):
-        self.invoke("watch_set", (lambda:self.invoke("watch_save", self.refresh)) if save else self.refresh,
-                    expressions=self.expressions())
-        return "break"
-
-    def load_watch(self, retries=3):
-        self.watch_loaded = False
-        if not self.app.input or self.loading_watch or not self.winfo_exists():
-            return
-        self.loading_watch = True
-        wait_at_request = self.app.input
-        def load(result):
-            self.loading_watch = False
-            self.watch_loaded = True
-            if self.winfo_exists():
-                self.watch.delete("1.0","end")
-                self.watch.insert("end","\n".join(r["expression"] for r in result["rows"]))
-                self.show_values(result)
-                if self.app.input is not wait_at_request:
-                    self.refresh()
-        def unavailable(message):
-            self.loading_watch = False
-            if not self.winfo_exists():
-                return
-            if self.app.input is wait_at_request and retries:
-                self.after(100,lambda:self.load_watch(retries-1))
-            else:
-                self.show(self.values,message)
-        self.app.rpc("debug.inspect", {"kind":"watch"}, load, unavailable)
-
-    def show_values(self, result):
-        self.show(self.values,"\n".join(r["expression"] + " = " + (r["value"] if "value" in r else r["error"]["message"])
-                                        for r in result["rows"]))
-
-    def refresh(self):
-        if not self.winfo_exists():
-            return
-        index = self.tabs.index("current")
-        if index == 0:
-            if not self.watch_loaded:
-                self.load_watch()
-                return
-            if not self.app.input:
-                return
-            self.app.rpc("debug.inspect", {"kind":"watch","expressions":self.expressions()}, self.show_values)
-        elif index == 1:
-            self.app.rpc("debug.inspect", {"kind":"trace"}, lambda r:self.show(self.trace,
-                         "\n".join(f"{f['function']}  {f['file']}:{f['line']}" for f in r["frames"])))
-        else:
-            self.app.rpc("debug.inspect", {"kind":"console"},
-                         lambda r:self.show(self.console, "\n".join([*r["lines"],r["current"]])))
-
-    def close(self):
-        def closed():
-            self.app.debug_window = None
-            self.destroy()
-        self.invoke("watch_set", lambda:self.invoke("close", closed), expressions=self.expressions())
+from .debug_dialog import DebugDialog

@@ -343,6 +343,8 @@ class Client(TranslationLayout):
                 runtime.add_command(label=self.runtime_label(method), command=lambda m=method: self.operation_window(m))
             developer.add_cascade(label=self.ui_text("runtime"), menu=runtime)
             product.add_cascade(label=self.ui_text("developer"), menu=developer)
+        if getattr(self, "cli_switch", None) is not None:
+            self.cli_switch.install(product)
         bar.add_cascade(label="PyEmuera", menu=product)
         self.add_translation_menu(bar)
         self.install_menubar(bar)

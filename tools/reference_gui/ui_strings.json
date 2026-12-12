@@ -1,51 +1,330 @@
 {
-  "file": {"ja": "ファイル", "en": "File"},
-  "debug": {"ja": "デバッグ", "en": "Debug"},
-  "help": {"ja": "ヘルプ", "en": "Help"},
-  "native.settings": {"ja": "設定", "en": "Settings"},
-  "native.reboot": {"ja": "再起動", "en": "Restart"},
-  "native.output_log": {"ja": "ログを保存する...", "en": "Save log..."},
-  "native.clipboard": {"ja": "ログをクリップボードにコピー", "en": "Copy log to clipboard"},
-  "native.title": {"ja": "タイトル画面へ戻る", "en": "Return to title screen"},
-  "native.reload_all": {"ja": "全コードを読み直す", "en": "Reload all code"},
-  "native.reload_folder": {"ja": "フォルダを読み直す", "en": "Reload folder"},
-  "native.reload_files": {"ja": "ファイルを読み直す", "en": "Reload files"},
-  "native.exit": {"ja": "終了", "en": "Exit"},
-  "runtime.asset_transfer_failed": {"ja": "画像の転送に失敗したため、ゲームを停止しました。", "en": "Image transfer failed. The game has stopped."},
-  "native.confirm.reboot": {"ja": "再起動しますか？", "en": "Restart the game?"},
-  "native.confirm.title": {"ja": "タイトル画面へ戻りますか？", "en": "Return to the title screen?"},
-  "native.confirm.reload_all": {"ja": "全コードを読み直しますか？", "en": "Reload all code?"},
-  "native.confirm.exit": {"ja": "ゲームを終了します", "en": "Exit the game."},
-  "native.cancel": {"ja": "キャンセル", "en": "Cancel"},
-  "native.debug_open": {"ja": "デバッグウインドウを開く", "en": "Open debug window"},
-  "native.debug_refresh": {"ja": "デバッグ情報の更新", "en": "Refresh debug information"},
-  "native.copy": {"ja": "コピー", "en": "Copy"},
-  "message.details": {"ja": "全文", "en": "Details"},
-  "language": {"ja": "表示言語", "en": "Display language"},
-  "language.save_error": {"ja": "表示言語を保存できません。PyEmueraの gui.json の内容と書き込み権限を確認してください。", "en": "Could not save the display language. Check the contents and write permissions of PyEmuera’s gui.json."},
-  "developer": {"ja": "開発者向け機能", "en": "Developer tools"},
-  "host.yes": {"ja": "はい", "en": "Yes"},
-  "host.no": {"ja": "いいえ", "en": "No"},
-  "host.editor": {"ja": "診断箇所を開く", "en": "Open diagnostic source"},
-  "host.launch": {"ja": "次のエディターを起動しますか？", "en": "Launch this editor?"},
-  "host.disconnect": {"ja": "ランタイムとの接続が終了しました", "en": "Runtime connection closed unexpectedly"},
-  "runtime": {"ja": "ランタイム（JSONL API）", "en": "Runtime (JSONL API)"},
-  "runtime.params": {"ja": "引数（JSONオブジェクト）", "en": "Parameters (JSON object)"},
-  "runtime.expected_object": {"ja": "引数はJSONオブジェクトで入力してください。", "en": "Enter the parameters as a JSON object."},
-  "runtime.invalid_json": {"ja": "JSONの構文エラー（{line}行、{column}列）", "en": "Invalid JSON at line {line}, column {column}"},
-  "runtime.invoke": {"ja": "実行", "en": "Run"},
-  "runtime.get_state": {"ja": "実行状態の取得", "en": "Get execution state"},
-  "runtime.display.history": {"ja": "表示履歴の取得", "en": "Get display history"},
-  "runtime.input.edit": {"ja": "入力欄の編集", "en": "Edit input field"},
-  "runtime.app.state": {"ja": "アプリケーション状態の取得", "en": "Get application state"},
-  "runtime.app.actions": {"ja": "利用可能な操作の一覧", "en": "List available actions"},
-  "runtime.app.invoke": {"ja": "アプリケーション操作の実行", "en": "Run application action"},
-  "runtime.config.describe": {"ja": "設定項目の定義", "en": "Describe settings"},
-  "runtime.config.get": {"ja": "設定値の取得", "en": "Get setting"},
-  "runtime.config.set": {"ja": "設定値の変更", "en": "Change setting"},
-  "runtime.debug.describe": {"ja": "デバッグ機能の一覧", "en": "List debug operations"},
-  "runtime.debug.inspect": {"ja": "デバッグ情報の取得", "en": "Inspect debug information"},
-  "runtime.debug.invoke": {"ja": "デバッグ操作の実行", "en": "Run debug operation"},
-  "runtime.get_variable": {"ja": "変数の取得", "en": "Get variable"},
-  "runtime.get_range": {"ja": "変数範囲の取得", "en": "Get variable range"}
+  "file": {
+    "ja": "ファイル",
+    "en": "File"
+  },
+  "debug": {
+    "ja": "デバッグ",
+    "en": "Debug"
+  },
+  "help": {
+    "ja": "ヘルプ",
+    "en": "Help"
+  },
+  "native.settings": {
+    "ja": "設定",
+    "en": "Settings"
+  },
+  "native.reboot": {
+    "ja": "再起動",
+    "en": "Restart"
+  },
+  "native.output_log": {
+    "ja": "ログを保存する...",
+    "en": "Save log..."
+  },
+  "native.clipboard": {
+    "ja": "ログをクリップボードにコピー",
+    "en": "Copy log to clipboard"
+  },
+  "native.title": {
+    "ja": "タイトル画面へ戻る",
+    "en": "Return to title screen"
+  },
+  "native.reload_all": {
+    "ja": "全コードを読み直す",
+    "en": "Reload all code"
+  },
+  "native.reload_folder": {
+    "ja": "フォルダを読み直す",
+    "en": "Reload folder"
+  },
+  "native.reload_files": {
+    "ja": "ファイルを読み直す",
+    "en": "Reload files"
+  },
+  "native.exit": {
+    "ja": "終了",
+    "en": "Exit"
+  },
+  "runtime.asset_transfer_failed": {
+    "ja": "画像の転送に失敗したため、ゲームを停止しました。",
+    "en": "Image transfer failed. The game has stopped."
+  },
+  "native.confirm.reboot": {
+    "ja": "ゲームを再起動します",
+    "en": "Restart the game?"
+  },
+  "native.confirm.title": {
+    "ja": "タイトル画面へ戻ります",
+    "en": "Return to the title screen?"
+  },
+  "native.confirm.reload_all": {
+    "ja": "ERBファイルを読み直します",
+    "en": "Reload ERB files?"
+  },
+  "native.confirm.exit": {
+    "ja": "ゲームを終了します",
+    "en": "Exit the game."
+  },
+  "native.cancel": {
+    "ja": "キャンセル",
+    "en": "Cancel"
+  },
+  "native.debug_open": {
+    "ja": "デバッグウインドウを開く",
+    "en": "Open debug window"
+  },
+  "native.debug_refresh": {
+    "ja": "デバッグ情報の更新",
+    "en": "Refresh debug information"
+  },
+  "native.copy": {
+    "ja": "コピー",
+    "en": "Copy"
+  },
+  "message.details": {
+    "ja": "全文",
+    "en": "Details"
+  },
+  "language": {
+    "ja": "表示言語",
+    "en": "Display language"
+  },
+  "language.save_error": {
+    "ja": "表示言語を保存できません。PyEmueraの gui.json の内容と書き込み権限を確認してください。",
+    "en": "Could not save the display language. Check the contents and write permissions of PyEmuera’s gui.json."
+  },
+  "developer": {
+    "ja": "開発者向け機能",
+    "en": "Developer tools"
+  },
+  "host.yes": {
+    "ja": "はい",
+    "en": "Yes"
+  },
+  "host.no": {
+    "ja": "いいえ",
+    "en": "No"
+  },
+  "host.editor": {
+    "ja": "診断箇所を開く",
+    "en": "Open diagnostic source"
+  },
+  "host.launch": {
+    "ja": "次のエディターを起動しますか？",
+    "en": "Launch this editor?"
+  },
+  "host.disconnect": {
+    "ja": "ランタイムとの接続が終了しました",
+    "en": "Runtime connection closed unexpectedly"
+  },
+  "runtime": {
+    "ja": "ランタイム（JSONL API）",
+    "en": "Runtime (JSONL API)"
+  },
+  "runtime.params": {
+    "ja": "引数（JSONオブジェクト）",
+    "en": "Parameters (JSON object)"
+  },
+  "runtime.expected_object": {
+    "ja": "引数はJSONオブジェクトで入力してください。",
+    "en": "Enter the parameters as a JSON object."
+  },
+  "runtime.invalid_json": {
+    "ja": "JSONの構文エラー（{line}行、{column}列）",
+    "en": "Invalid JSON at line {line}, column {column}"
+  },
+  "runtime.invoke": {
+    "ja": "実行",
+    "en": "Run"
+  },
+  "runtime.get_state": {
+    "ja": "実行状態の取得",
+    "en": "Get execution state"
+  },
+  "runtime.display.history": {
+    "ja": "表示履歴の取得",
+    "en": "Get display history"
+  },
+  "runtime.input.edit": {
+    "ja": "入力欄の編集",
+    "en": "Edit input field"
+  },
+  "runtime.app.state": {
+    "ja": "アプリケーション状態の取得",
+    "en": "Get application state"
+  },
+  "runtime.app.actions": {
+    "ja": "利用可能な操作の一覧",
+    "en": "List available actions"
+  },
+  "runtime.app.invoke": {
+    "ja": "アプリケーション操作の実行",
+    "en": "Run application action"
+  },
+  "runtime.config.describe": {
+    "ja": "設定項目の定義",
+    "en": "Describe settings"
+  },
+  "runtime.config.get": {
+    "ja": "設定値の取得",
+    "en": "Get setting"
+  },
+  "runtime.config.set": {
+    "ja": "設定値の変更",
+    "en": "Change setting"
+  },
+  "runtime.debug.describe": {
+    "ja": "デバッグ機能の一覧",
+    "en": "List debug operations"
+  },
+  "runtime.debug.inspect": {
+    "ja": "デバッグ情報の取得",
+    "en": "Inspect debug information"
+  },
+  "runtime.debug.invoke": {
+    "ja": "デバッグ操作の実行",
+    "en": "Run debug operation"
+  },
+  "runtime.get_variable": {
+    "ja": "変数の取得",
+    "en": "Get variable"
+  },
+  "runtime.get_range": {
+    "ja": "変数範囲の取得",
+    "en": "Get variable range"
+  },
+  "native.erb_files": {
+    "ja": "ERBファイル",
+    "en": "ERB files"
+  },
+  "native.log_files": {
+    "ja": "ログファイル",
+    "en": "Log files"
+  },
+  "input.macros": {
+    "ja": "マクロ",
+    "en": "Macros"
+  },
+  "input.macro_groups": {
+    "ja": "マクログループ",
+    "en": "Macro groups"
+  },
+  "input.macro": {
+    "ja": "マクロ{number:02d}",
+    "en": "Macro {number:02d}"
+  },
+  "input.macro_saved": {
+    "ja": "マクロ{number:02d}に登録しました",
+    "en": "Stored in macro {number:02d}"
+  },
+  "input.cut": {
+    "ja": "切り取り",
+    "en": "Cut"
+  },
+  "input.copy": {
+    "ja": "コピー",
+    "en": "Copy"
+  },
+  "input.paste": {
+    "ja": "貼り付け",
+    "en": "Paste"
+  },
+  "input.delete": {
+    "ja": "削除",
+    "en": "Delete"
+  },
+  "input.execute": {
+    "ja": "実行",
+    "en": "Submit"
+  },
+  "host.editor_failed": {
+    "ja": "エディタを開くことができませんでした",
+    "en": "Could not open the editor. Check its configuration and executable."
+  },
+  "native.caption.title": {
+    "ja": "タイトル画面に戻る",
+    "en": "Return to title screen"
+  },
+  "native.caption.reload_all": {
+    "ja": "ERBファイル読み直し",
+    "en": "Reload ERB files"
+  },
+  "native.busy": {
+    "ja": "スクリプト動作中には使用できません",
+    "en": "Unavailable while the script is running"
+  },
+  "native.unavailable": {
+    "ja": "現在の状態では使用できません",
+    "en": "Unavailable in the current state"
+  },
+  "native.analysis": {
+    "ja": "解析モードのためタイトルへは飛べません",
+    "en": "The title screen is unavailable in analysis mode"
+  },
+  "native.error_title": {
+    "ja": "エラーで停止したため、タイトルへは飛べません",
+    "en": "An error prevents returning to the title screen"
+  },
+  "native.not_found": {
+    "ja": "ファイルがありません",
+    "en": "File not found"
+  },
+  "native.format_title": {
+    "ja": "ファイル形式エラー",
+    "en": "Invalid file type"
+  },
+  "native.format_error": {
+    "ja": "ERBファイル以外は読み込めません",
+    "en": "Only ERB files can be loaded."
+  },
+  "native.log_error": {
+    "ja": "ログを保存できません。ゲームフォルダー内の .log ファイルを指定し、書き込み権限を確認してください。",
+    "en": "Could not save the log. Choose a writable .log file inside the game folder."
+  },
+  "native.reload_error": {
+    "ja": "読み直せません。ゲームフォルダー内のERBファイルまたはフォルダーを確認してください。",
+    "en": "Reload failed. Check the ERB files or folder inside the game folder."
+  },
+  "native.clipboard_error": {
+    "ja": "クリップボードにコピーできませんでした。",
+    "en": "Could not copy to the clipboard."
+  },
+  "input.group": {
+    "ja": "グループ{number}",
+    "en": "Group {number}"
+  },
+  "input.group_changed": {
+    "ja": "マクログループ{number}に設定",
+    "en": "Switched to macro group {number}"
+  },
+  "input.macro_error": {
+    "ja": "macro.txt にマクロを保存できませんでした。",
+    "en": "Could not save the macros to macro.txt."
+  },
+  "host.editor_missing": {
+    "ja": "エディターが設定されていません。設定画面でエディターを指定してください。",
+    "en": "No editor is configured. Choose an editor in Settings."
+  },
+  "host.config": {
+    "ja": "設定ファイルの警告です。終了しますか？",
+    "en": "The configuration file contains errors. Exit the game?"
+  },
+  "host.replace": {
+    "ja": "_Replace.csv の警告です。終了しますか？",
+    "en": "_Replace.csv contains errors. Exit the game?"
+  },
+  "host.infinite_loop": {
+    "ja": "無限ループの可能性があります。処理を中断しますか？",
+    "en": "Possible infinite loop. Stop execution?"
+  },
+  "host.analysis": {
+    "ja": "解析結果を Analysis.log に出力しました。",
+    "en": "Analysis complete. See Analysis.log for the results."
+  },
+  "host.error": {
+    "ja": "エラーの詳細",
+    "en": "Error details"
+  }
 }
