@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import queue
+import time
 from collections import deque
 from dataclasses import dataclass
 import tkinter as tk
@@ -42,6 +43,8 @@ class TranslatedUnit:
 
 
 class Client(TranslationLayout):
+    _traffic_until = _reply_until = _yield_at = float("-inf")
+
     def __init__(self, root, runtime, translation=None, *, engine=None):
         self.root, self.runtime, self.translation = root, runtime, translation
         self.gui_settings = load_gui_settings()
@@ -1094,6 +1097,14 @@ class Client(TranslationLayout):
             reply = {"error": {"code": "host_error", "message": str(exc)}}
         self.request("host.reply", dict(request_id=msg["request_id"], **reply))
 
+    def _poll_delay(self):
+        """Yield to idle tasks even under a continuous stream of measurements."""
+        now = time.monotonic()
+        if now < self._reply_until and now < self._yield_at:
+            return 0
+        self._yield_at = now + 0.004
+        return 1 if self.frames or now < self._traffic_until else 8
+
     def poll(self):
         self.poll_job = None
         if self.closed:
@@ -1112,6 +1123,13 @@ class Client(TranslationLayout):
                     callback(msg)
                     if self.closed or self.runtime_failed:
                         return
+                    if peer is self.runtime and msg.get("event") in ("host.request", "frame.present"):
+                        now = time.monotonic()
+                        self._traffic_until = now + 0.060
+                        # A synchronous width reply often immediately unblocks another.
+                        # Give Tk short turns, never wait on the reader or touch Tk from it.
+                        if msg.get("operation") == "font.measure":
+                            self._reply_until = now + 0.0006
                 if (peer is self.runtime or peer is self.translation) and peer.error is not None and peer.incoming.empty():
                     raise peer.error
             except (KeyError, ValueError, BufferError, OSError, EOFError, tk.TclError) as exc:
@@ -1123,7 +1141,7 @@ class Client(TranslationLayout):
                         self.status.set(f"Runtime error: {exc}")
                     return
                 self.translation_failed(exc)
-        self.poll_job = self.root.after(1 if self.frames else 8, self.poll)
+        self.poll_job = self.root.after(self._poll_delay(), self.poll)
 
     def close(self):
         if self.closed:

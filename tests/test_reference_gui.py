@@ -35,6 +35,75 @@ for line in sys.stdin:
 """
 
 
+class GuiReceiveTest(unittest.TestCase):
+    """Drive the real queue dispatcher without sleeping or accessing a display."""
+
+    def setUp(self):
+        import queue
+        from unittest.mock import Mock, patch
+        from tools.reference_gui import client
+
+        self.clock = Mock()
+        self.clock.monotonic.return_value = 20.
+        timer = patch.object(client, "time", self.clock)
+        timer.start()
+        self.addCleanup(timer.stop)
+        self.app = app = client.Client.__new__(client.Client)
+        app.closed = app.runtime_failed = False
+        app.frames = []
+        app.runtime = SimpleNamespace(incoming=queue.Queue(), error=None)
+        app.translation = SimpleNamespace(incoming=queue.Queue(), error=None)
+        app.handle = Mock()
+        app.on_translation = Mock()
+        app.root = Mock()
+        app.poll()
+
+    def poll_at(self, seconds, msg=None):
+        self.clock.monotonic.return_value = 20. + seconds
+        if msg is not None:
+            self.app.runtime.incoming.put(msg)
+        self.app.poll()
+        delay, callback = self.app.root.after.call_args.args
+        self.assertEqual(callback, self.app.poll)
+        return delay
+
+    def test_measure_reply_burst_expires_even_without_input(self):
+        self.assertEqual(self.poll_at(.001, {"event":"host.request", "operation":"font.measure"}), 0)
+        self.assertEqual(self.poll_at(.002), 1)
+        self.assertEqual(self.poll_at(.062), 8)
+
+    def test_continuous_replies_yield_and_preserve_both_queues(self):
+        batch = [{"event":"host.request", "operation":"font.measure", "request_id":i} for i in range(17)]
+        for msg in batch:
+            self.app.runtime.incoming.put(msg)
+        self.app.translation.incoming.put({"event":"translation.result"})
+        self.assertEqual(self.poll_at(.002), 0)
+        self.assertEqual(self.app.handle.call_count, 16)
+        self.app.on_translation.assert_called_once_with({"event":"translation.result"})
+        self.assertEqual(self.poll_at(.005), 1)
+        self.assertEqual([c.args[0] for c in self.app.handle.call_args_list], batch)
+
+    def test_frame_cadence_and_idle_recovery(self):
+        self.assertEqual(self.poll_at(.100, {"event":"frame.present"}), 1)
+        self.app.frames.append("pending")
+        self.assertEqual(self.poll_at(.250), 1)
+        self.app.frames.clear()
+        self.assertEqual(self.poll_at(.251), 8)
+
+    def test_translation_traffic_does_not_start_a_runtime_burst(self):
+        self.app.translation.incoming.put({"event":"host.request", "operation":"font.measure"})
+        self.assertEqual(self.poll_at(.100), 8)
+        self.assertEqual(self.app.on_translation.call_count, 1)
+
+    def test_close_during_dispatch_cancels_reschedule(self):
+        self.app.handle.side_effect = lambda _: setattr(self.app, "closed", True)
+        self.app.runtime.incoming.put({"event":"host.request", "operation":"font.measure"})
+        self.app.root.after.reset_mock()
+        self.app.poll()
+        self.app.root.after.assert_not_called()
+        self.assertIsNone(self.app.poll_job)
+
+
 class WireTest(unittest.TestCase):
     def test_public_boundary_and_line_limit(self):
         for path in HERE.glob("*.py"):

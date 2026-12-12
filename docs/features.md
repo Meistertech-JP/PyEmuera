@@ -22,7 +22,7 @@ See the [CLI reference](cli.md) and `python PyEmuera.pyz --help` for launch opti
 
 ## Verification scope
 
-The 3.5.0 regression suite contains the 4,290 tests from 3.2.0 plus 109 additions, for **4,399 tests**. A separate `characterization` suite covers 22 internal behaviors. These counts describe the test inventory. Pass and skip totals are reported separately for each OS. Compatibility checks use recorded Emuera observations as the reference. Comparisons with 3.2.0 check for regressions. [Developer guide in Japanese](../README_DEVELOPERS_ja.md#製品の正式回帰)
+The 3.5.0 regression suite contains the 4,290 tests from 3.2.0 plus 114 additions, for **4,404 tests**. A separate `characterization` suite covers 22 internal behaviors. These counts describe the test inventory. Pass and skip totals are reported separately for each OS. Compatibility checks use recorded Emuera observations as the reference. Comparisons with 3.2.0 check for regressions. [Developer guide in Japanese](../README_DEVELOPERS_ja.md#製品の正式回帰)
 
 [Graphics requirements for PyPy on Linux](gui-jsonl.md)
 
@@ -50,11 +50,11 @@ The 3.2.0 baseline measurement on Linux PyPy used system Tcl/Tk 8.6.17 because t
 
 ## Results for the 3.5.0 candidate
 
-On 12 December 2026, we ran the release suite against the same `PyEmuera.pyz` (SHA-256 starting with `f6f46e8a`). CPython 3.12.10 on Windows passed 4,389 tests and skipped 10. CPython 3.14.10 on Linux passed 4,372 and skipped 27. Neither run had failures or errors. All 109 new tests passed on both systems.
+On 12 December 2026 we ran all 4,404 release tests with the same `PyEmuera.pyz` (SHA-256 prefix `623e6328`). On Windows, CPython 3.12.10 passed 4,394 tests, including one separate run with the original Emuera executable, and skipped 10. On Linux, CPython 3.14.10 passed 4,377 tests and skipped 27. Neither run had failures or errors. All 114 tests added since 3.2.0 passed on both platforms, including five for GUI message handling.
 
 ### CLI timing for the bundled ZORKERB I
 
-We replayed the same eight inputs on 3.2.0 (`091f916d`) and this candidate, timing each new process from launch to exit. The host was a Windows 10 PC with a Ryzen 7 5800X. Alpine Linux 3.24.4 ran in QEMU with four virtual CPUs. Within each environment, we alternated the order of the two versions, excluded the first pair and measured eight more pairs.
+We replayed the same eight inputs on 3.2.0 (`091f916d`) and the previous candidate (`f6f46e8a`), timing each new process from launch to exit. The host was a Windows 10 PC with a Ryzen 7 5800X. Alpine Linux 3.24.4 ran in QEMU with four virtual CPUs. Within each environment, we alternated the order of the two versions, excluded the first pair and measured eight more pairs.
 
 | Environment | 3.2.0 median | 3.5.0 median | Time saved | 95% interval |
 | --- | ---: | ---: | ---: | ---: |
