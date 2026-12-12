@@ -15,6 +15,7 @@ import os
 import shutil
 import socket
 import subprocess
+import threading
 import time
 from urllib import error, request
 from urllib.parse import urlsplit
@@ -107,10 +108,25 @@ def _http_error(exc, deadline, cancelled):
     return ProviderError(label, status)
 
 
+# urllib's default HTTPS handler can allocate a trust store even for HTTP.
+# Keep at most two openers per worker. Never cache requests, headers or bodies.
+_transport = threading.local()
+
+
+def _opener(base_url):
+    if is_loopback(base_url):
+        if not hasattr(_transport, "direct"):
+            _transport.direct = request.build_opener(request.ProxyHandler({}), _NoRedirect)
+        return _transport.direct
+    proxies = request.getproxies()
+    if getattr(_transport, "proxies", None) != proxies:
+        _transport.remote = request.build_opener(request.ProxyHandler(proxies), _NoRedirect)
+        _transport.proxies = proxies
+    return _transport.remote
+
+
 def _wire(p, path, payload, deadline, cancelled):
-    opener = request.build_opener(_NoRedirect)
-    if is_loopback(p.base_url):
-        opener = request.build_opener(request.ProxyHandler({}), _NoRedirect)
+    opener = _opener(p.base_url)
     req = request.Request(p.base_url + path, data=payload, headers=_headers(p))
     for attempt in range(p.max_attempts):
         timeout = min(p.request_timeout_seconds, _remaining(deadline, cancelled))
