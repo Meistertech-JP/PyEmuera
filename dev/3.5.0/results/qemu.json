@@ -1,0 +1,10 @@
+{
+  "qemu_sha256": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd",
+  "base_top_sha256": "3bdac36f0e73ef41032d12b634a289e5cfd14ad9cd204e4c27b5240e0015653b",
+  "acceleration": "whpx",
+  "cpu": "qemu64",
+  "vcpus": 4,
+  "memory_mib": 4096,
+  "isolated_output": true,
+  "guest_network": "none"
+}

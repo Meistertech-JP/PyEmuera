@@ -1,0 +1,727 @@
+{
+  "total": 4.288333726,
+  "self_top": [
+    [
+      "expr.py:180 tokenize",
+      69611,
+      0.6617824010000001,
+      1.5322513580000001
+    ],
+    [
+      "program.py:667 Program.expand",
+      86536,
+      0.353372022,
+      0.5825333020000001
+    ],
+    [
+      "<method 'match' of 're.Pattern' objects>",
+      657632,
+      0.21219907000000002,
+      0.21219907000000002
+    ],
+    [
+      "text.py:276 find_assignment",
+      29816,
+      0.153176697,
+      0.198278532
+    ],
+    [
+      "<built-in method builtins.len>",
+      1852267,
+      0.147522019,
+      0.147612979
+    ],
+    [
+      "<string>:2 __create_fn__.<locals>.__init__",
+      265918,
+      0.14713647400000002,
+      0.14713647400000002
+    ],
+    [
+      "load_reachability.py:177 _function_references",
+      1047,
+      0.13833979100000002,
+      1.8611322440000002
+    ],
+    [
+      "audit.py:153 _declared_variables",
+      349,
+      0.134628515,
+      0.238489114
+    ],
+    [
+      "<method 'append' of 'list' objects>",
+      896217,
+      0.10888241300000001,
+      0.10888241300000001
+    ],
+    [
+      "<method 'startswith' of 'str' objects>",
+      857260,
+      0.100658834,
+      0.100658834
+    ],
+    [
+      "program.py:559 Program._lines",
+      20081,
+      0.092948956,
+      0.371144491
+    ],
+    [
+      "<built-in method builtins.compile>",
+      44,
+      0.082022684,
+      0.082022684
+    ],
+    [
+      "expr.py:122 _number_token.<locals>.read",
+      50830,
+      0.07307585700000001,
+      0.11345335000000001
+    ],
+    [
+      "expr.py:106 _number_token",
+      50830,
+      0.071852436,
+      0.27451409400000004
+    ],
+    [
+      "load_arguments.py:728 compile_arguments",
+      1,
+      0.068488954,
+      2.4339732450000002
+    ],
+    [
+      "<method 'get' of 'mappingproxy' objects>",
+      335930,
+      0.06267824000000001,
+      0.06267824000000001
+    ],
+    [
+      "<method 'upper' of 'str' objects>",
+      422409,
+      0.060373561000000006,
+      0.060373561000000006
+    ],
+    [
+      "expr.py:288 Parser.expression",
+      34459,
+      0.059138334,
+      0.0884012
+    ],
+    [
+      "load_reachability.py:56 _expression_references",
+      55848,
+      0.057222682000000004,
+      1.212371571
+    ],
+    [
+      "audit.py:253 audit",
+      1,
+      0.056778833,
+      1.105110121
+    ],
+    [
+      "<method 'group' of 're.Match' objects>",
+      314515,
+      0.054178085,
+      0.054178085
+    ],
+    [
+      "<method 'get' of 'dict' objects>",
+      307599,
+      0.049133,
+      0.051569330000000003
+    ],
+    [
+      "registry.py:363 command_spec",
+      218251,
+      0.046951544000000005,
+      0.088034945
+    ],
+    [
+      "program.py:62 command",
+      14001,
+      0.046890876000000005,
+      0.16334711300000002
+    ],
+    [
+      "<method 'split' of 'str' objects>",
+      288545,
+      0.046634121,
+      0.046634121
+    ],
+    [
+      "audit.py:23 expression_sources",
+      18218,
+      0.04550303,
+      0.421900539
+    ],
+    [
+      "__init__.py:330 _compile",
+      98064,
+      0.044161994,
+      0.070897338
+    ],
+    [
+      "<method 'isspace' of 'str' objects>",
+      351938,
+      0.039523279,
+      0.039523279
+    ],
+    [
+      "program.py:238 Program.__init__",
+      1,
+      0.036648519000000004,
+      0.611177893
+    ],
+    [
+      "audit.py:204 _audit_expressions",
+      18218,
+      0.035071964000000004,
+      0.773788828
+    ],
+    [
+      "<method 'finditer' of 're.Pattern' objects>",
+      79379,
+      0.033259944,
+      0.033259944
+    ],
+    [
+      "text.py:191 split_args",
+      17235,
+      0.031642236000000004,
+      0.06008913900000001
+    ],
+    [
+      "<built-in method builtins.isinstance>",
+      163440,
+      0.03079443,
+      0.03135939
+    ],
+    [
+      "<frozen importlib._bootstrap>:648 ModuleSpec.parent",
+      107421,
+      0.027316521000000003,
+      0.044352668000000005
+    ],
+    [
+      "call_syntax.py:51 parse_call",
+      2976,
+      0.026571797,
+      0.067165955
+    ],
+    [
+      "errors.py:17 EraError.__init__",
+      32058,
+      0.025954543,
+      0.025954543
+    ],
+    [
+      "<method 'lstrip' of 'str' objects>",
+      162702,
+      0.024722968,
+      0.024722968
+    ],
+    [
+      "load_arguments.py:151 StaticContext.static_variable",
+      4227,
+      0.023911941000000003,
+      0.047674269000000005
+    ],
+    [
+      "__init__.py:174 search",
+      50830,
+      0.023346662,
+      0.076289329
+    ],
+    [
+      "expr.py:381 parse",
+      13292,
+      0.023168788000000003,
+      0.49745282300000004
+    ],
+    [
+      "audit.py:98 calls_in_ast",
+      46617,
+      0.023009926,
+      0.027185685
+    ],
+    [
+      "<method 'end' of 're.Match' objects>",
+      192676,
+      0.022628372,
+      0.022628372
+    ],
+    [
+      "text.py:57 quoted_end",
+      13666,
+      0.020859454000000003,
+      0.029560547000000003
+    ],
+    [
+      "audit.py:220 _audit_expressions.<locals>.<genexpr>",
+      40523,
+      0.020518306,
+      0.285568455
+    ],
+    [
+      "program.py:1073 Compiler.block",
+      3143,
+      0.020388115000000002,
+      0.120769132
+    ],
+    [
+      "<method 'search' of 're.Pattern' objects>",
+      68067,
+      0.019189446000000002,
+      0.019189446000000002
+    ],
+    [
+      "<method 'add' of 'set' objects>",
+      90701,
+      0.018825,
+      0.018825
+    ],
+    [
+      "copy.py:110 deepcopy",
+      58086,
+      0.017515746000000002,
+      0.049871969
+    ],
+    [
+      "<method 'rpartition' of 'str' objects>",
+      107603,
+      0.017075387,
+      0.017075387
+    ],
+    [
+      "expr.py:271 Parser.take",
+      69739,
+      0.016457936,
+      0.021891375
+    ],
+    [
+      "<method 'isascii' of 'str' objects>",
+      120469,
+      0.016102468,
+      0.016102468
+    ],
+    [
+      "expr.py:267 Parser.tok",
+      228274,
+      0.016067889000000002,
+      0.016067889000000002
+    ],
+    [
+      "__init__.py:164 match",
+      36317,
+      0.014492296000000002,
+      0.050803121
+    ],
+    [
+      "load_arguments.py:335 StaticContext.infer",
+      13603,
+      0.014443981000000002,
+      0.025284730000000002
+    ],
+    [
+      "load_arguments.py:75 StaticContext.__init__",
+      349,
+      0.013673830000000001,
+      0.015237239000000001
+    ],
+    [
+      "program.py:767 Compiler.emit",
+      18224,
+      0.013561148,
+      0.021407953
+    ],
+    [
+      "expr.py:38 i64",
+      50992,
+      0.013176522000000001,
+      0.013176522000000001
+    ],
+    [
+      "constant_ast.py:68 Reducer.reduce",
+      13603,
+      0.013137213,
+      0.081101934
+    ],
+    [
+      "<method 'lower' of 'str' objects>",
+      101819,
+      0.012947229000000001,
+      0.012947229000000001
+    ],
+    [
+      "<method 'strip' of 'str' objects>",
+      80011,
+      0.012384569000000002,
+      0.012384569000000002
+    ]
+  ],
+  "cumulative": [
+    [
+      "cli.py:325 main",
+      1,
+      0.00019115,
+      4.288332546
+    ],
+    [
+      "runtime.py:149 VM.__init__",
+      1,
+      0.00040172000000000005,
+      2.5383355190000003
+    ],
+    [
+      "load_arguments.py:728 compile_arguments",
+      1,
+      0.068488954,
+      2.4339732450000002
+    ],
+    [
+      "load_reachability.py:263 _walk_roots",
+      3,
+      0.0042577000000000005,
+      1.881093831
+    ],
+    [
+      "load_reachability.py:177 _function_references",
+      1047,
+      0.13833979100000002,
+      1.8611322440000002
+    ],
+    [
+      "expr.py:180 tokenize",
+      69611,
+      0.6617824010000001,
+      1.5322513580000001
+    ],
+    [
+      "load_reachability.py:56 _expression_references",
+      55848,
+      0.057222682000000004,
+      1.212371571
+    ],
+    [
+      "audit.py:253 audit",
+      1,
+      0.056778833,
+      1.105110121
+    ],
+    [
+      "audit.py:204 _audit_expressions",
+      18218,
+      0.035071964000000004,
+      0.773788828
+    ],
+    [
+      "load_arguments.py:721 analysis_functions",
+      1,
+      1.092e-05,
+      0.641488507
+    ],
+    [
+      "load_reachability.py:294 select_functions",
+      1,
+      7.947000000000001e-05,
+      0.6414764470000001
+    ],
+    [
+      "load_reachability.py:355 diagnostic_functions",
+      1,
+      0.00014615,
+      0.635681264
+    ],
+    [
+      "load_reachability.py:327 uncalled_functions",
+      1,
+      8.130000000000001e-05,
+      0.632063534
+    ],
+    [
+      "program.py:238 Program.__init__",
+      1,
+      0.036648519000000004,
+      0.611177893
+    ],
+    [
+      "program.py:667 Program.expand",
+      86536,
+      0.353372022,
+      0.5825333020000001
+    ],
+    [
+      "expr.py:381 parse",
+      13292,
+      0.023168788000000003,
+      0.49745282300000004
+    ],
+    [
+      "audit.py:23 expression_sources",
+      18218,
+      0.04550303,
+      0.421900539
+    ],
+    [
+      "expr.py:263 Parser.__init__",
+      13763,
+      0.0071560190000000004,
+      0.384258488
+    ],
+    [
+      "program.py:559 Program._lines",
+      20081,
+      0.092948956,
+      0.371144491
+    ],
+    [
+      "audit.py:220 _audit_expressions.<locals>.<genexpr>",
+      40523,
+      0.020518306,
+      0.285568455
+    ],
+    [
+      "expr.py:106 _number_token",
+      50830,
+      0.071852436,
+      0.27451409400000004
+    ],
+    [
+      "load_builders.py:232 dispatch",
+      5269,
+      0.0027186690000000004,
+      0.263034896
+    ],
+    [
+      "audit.py:153 _declared_variables",
+      349,
+      0.134628515,
+      0.238489114
+    ],
+    [
+      "<method 'match' of 're.Pattern' objects>",
+      657632,
+      0.21219907000000002,
+      0.21219907000000002
+    ],
+    [
+      "text.py:276 find_assignment",
+      29816,
+      0.153176697,
+      0.198278532
+    ],
+    [
+      "load_builders.py:15 checked_terms",
+      2150,
+      0.010505639,
+      0.190231524
+    ],
+    [
+      "load_builders.py:54 integer_terms",
+      2067,
+      0.00108668,
+      0.18864097400000002
+    ],
+    [
+      "program.py:62 command",
+      14001,
+      0.046890876000000005,
+      0.16334711300000002
+    ],
+    [
+      "<built-in method builtins.len>",
+      1852267,
+      0.147522019,
+      0.147612979
+    ],
+    [
+      "<string>:2 __create_fn__.<locals>.__init__",
+      265918,
+      0.14713647400000002,
+      0.14713647400000002
+    ],
+    [
+      "program.py:772 Compiler.compile",
+      349,
+      0.004035634000000001,
+      0.12480476600000001
+    ],
+    [
+      "program.py:1073 Compiler.block",
+      3143,
+      0.020388115000000002,
+      0.120769132
+    ],
+    [
+      "expr.py:122 _number_token.<locals>.read",
+      50830,
+      0.07307585700000001,
+      0.11345335000000001
+    ],
+    [
+      "<method 'append' of 'list' objects>",
+      896217,
+      0.10888241300000001,
+      0.10888241300000001
+    ],
+    [
+      "<frozen importlib._bootstrap>:1360 _find_and_load",
+      40,
+      0.00013659000000000002,
+      0.10683655800000001
+    ],
+    [
+      "<frozen importlib._bootstrap>:1308 _find_and_load_unlocked",
+      26,
+      0.00020059,
+      0.10616839800000001
+    ],
+    [
+      "load_arguments.py:135 StaticContext.cache_plans",
+      349,
+      0.005178818,
+      0.10551705500000001
+    ],
+    [
+      "<method 'startswith' of 'str' objects>",
+      857260,
+      0.100658834,
+      0.100658834
+    ],
+    [
+      "expr.py:288 Parser.expression",
+      34459,
+      0.059138334,
+      0.0884012
+    ],
+    [
+      "registry.py:363 command_spec",
+      218251,
+      0.046951544000000005,
+      0.088034945
+    ],
+    [
+      "<frozen zipimport>:795 _get_module_code",
+      44,
+      0.00042947600000000003,
+      0.087577308
+    ],
+    [
+      "program.py:1247 Compiler.simple",
+      13394,
+      0.006337709,
+      0.083720523
+    ],
+    [
+      "load_arguments.py:128 StaticContext.reduce",
+      4036,
+      0.0014296500000000002,
+      0.082531584
+    ],
+    [
+      "<frozen zipimport>:742 _compile_source",
+      44,
+      5.542e-05,
+      0.082493884
+    ],
+    [
+      "<built-in method builtins.compile>",
+      44,
+      0.082022684,
+      0.082022684
+    ],
+    [
+      "constant_ast.py:68 Reducer.reduce",
+      13603,
+      0.013137213,
+      0.081101934
+    ],
+    [
+      "__init__.py:174 search",
+      50830,
+      0.023346662,
+      0.076289329
+    ],
+    [
+      "__init__.py:330 _compile",
+      98064,
+      0.044161994,
+      0.070897338
+    ],
+    [
+      "<frozen importlib._bootstrap>:914 _load_unlocked",
+      26,
+      7.613e-05,
+      0.068383656
+    ],
+    [
+      "<frozen importlib._bootstrap_external>:757 _LoaderBasics.exec_module",
+      24,
+      7.601e-05,
+      0.067878336
+    ],
+    [
+      "call_syntax.py:51 parse_call",
+      2976,
+      0.026571797,
+      0.067165955
+    ],
+    [
+      "<method 'get' of 'mappingproxy' objects>",
+      335930,
+      0.06267824000000001,
+      0.06267824000000001
+    ],
+    [
+      "<method 'upper' of 'str' objects>",
+      422409,
+      0.060373561000000006,
+      0.060373561000000006
+    ],
+    [
+      "text.py:191 split_args",
+      17235,
+      0.031642236000000004,
+      0.06008913900000001
+    ],
+    [
+      "constant_ast.py:156 _binary",
+      3747,
+      0.0023857600000000002,
+      0.059410635
+    ],
+    [
+      "constant_ast.py:109 _variable",
+      4227,
+      0.005055459,
+      0.055619823000000006
+    ],
+    [
+      "<method 'group' of 're.Match' objects>",
+      314515,
+      0.054178085,
+      0.054178085
+    ],
+    [
+      "<method 'get' of 'dict' objects>",
+      307599,
+      0.049133,
+      0.051569330000000003
+    ],
+    [
+      "__init__.py:164 match",
+      36317,
+      0.014492296000000002,
+      0.050803121
+    ],
+    [
+      "copy.py:110 deepcopy",
+      58086,
+      0.017515746000000002,
+      0.049871969
+    ]
+  ]
+}

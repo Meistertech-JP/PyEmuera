@@ -1,0 +1,287 @@
+{
+  "env": {
+    "os": "Windows-10-10.0.19045-SP0",
+    "cpu_ram": [
+      "AMD Ryzen 7 5800X 8-Core Processor             ",
+      34276712448
+    ],
+    "logical": 16,
+    "python": "3.12.15 (d90944c94ad6, Oct 13 2026, 20:08:10)\n[PyPy 8.0.1 with MSC v.1941 64 bit (AMD64)]",
+    "implementation": "pypy",
+    "engine": "091f916d89ed7ba1d401739bf7c0fee962a1a17103fcac8c8f9c2f42a24018f0",
+    "assets": "d40502fb313c092e8995ac5783fc48301ddd6a083ac37fe3ea4145376634228e",
+    "hashseed": "350",
+    "time_utc": "2026-12-12T06:44:25Z"
+  },
+  "series": {
+    "z1": {
+      "args": [
+        "z1",
+        "--inputs",
+        "z1.txt",
+        "--seed",
+        "350",
+        "--no-wait",
+        "--columns",
+        "80",
+        "--renderer",
+        "stream",
+        "--color",
+        "never"
+      ],
+      "direct": [
+        {
+          "i": 0,
+          "wall": 3.6429747000001953,
+          "stdout": "a4727ebbc30380820d6ecb2504f2857843789a7b7003c0398522b09fa4f0b9ae"
+        },
+        {
+          "i": 1,
+          "wall": 3.583955199999764,
+          "stdout": "a4727ebbc30380820d6ecb2504f2857843789a7b7003c0398522b09fa4f0b9ae"
+        },
+        {
+          "i": 2,
+          "wall": 3.808508100002655,
+          "stdout": "a4727ebbc30380820d6ecb2504f2857843789a7b7003c0398522b09fa4f0b9ae"
+        },
+        {
+          "i": 3,
+          "wall": 3.594413800001348,
+          "stdout": "a4727ebbc30380820d6ecb2504f2857843789a7b7003c0398522b09fa4f0b9ae"
+        }
+      ],
+      "runs": [
+        {
+          "i": 0,
+          "vm": 0.9120459000005212,
+          "vm_cpu": 0.90625,
+          "steps": 23124,
+          "cli": 3.1883109000009426,
+          "cli_cpu": 3.15625,
+          "peak": 147603456,
+          "stdout": "a4727ebbc30380820d6ecb2504f2857843789a7b7003c0398522b09fa4f0b9ae"
+        },
+        {
+          "i": 1,
+          "vm": 0.311994899999263,
+          "vm_cpu": 0.3125,
+          "steps": 23124,
+          "cli": 1.4811110000009649,
+          "cli_cpu": 1.484375,
+          "peak": 162492416,
+          "stdout": "a4727ebbc30380820d6ecb2504f2857843789a7b7003c0398522b09fa4f0b9ae"
+        },
+        {
+          "i": 2,
+          "vm": 0.22211370000150055,
+          "vm_cpu": 0.234375,
+          "steps": 23124,
+          "cli": 1.0056856999981392,
+          "cli_cpu": 1.015625,
+          "peak": 162553856,
+          "stdout": "a4727ebbc30380820d6ecb2504f2857843789a7b7003c0398522b09fa4f0b9ae"
+        },
+        {
+          "i": 3,
+          "vm": 0.19512540000141598,
+          "vm_cpu": 0.1875,
+          "steps": 23124,
+          "cli": 0.9439999999995052,
+          "cli_cpu": 0.9375,
+          "peak": 162553856,
+          "stdout": "a4727ebbc30380820d6ecb2504f2857843789a7b7003c0398522b09fa4f0b9ae"
+        }
+      ],
+      "observation": {
+        "steps": 23124,
+        "outcome": "quit",
+        "input_responses": 8,
+        "wait_instructions": 0,
+        "sources_sha256": "2aaf3c037dee4c1325d4df5e094f0161ad5140742cf3af9d8d226130c361ec1e",
+        "mutable_state_sha256": "a4bef2ae25cd57c18fdc2b888ab4c66ff05c37d39c6c6f5f5a3dfa5c242b1dd4",
+        "rng_state_sha256": "aa4856b5fd0bd46bd3c83c8913516404f4f36decb57b5a3ecf12ecf699544275"
+      }
+    },
+    "mix": {
+      "args": [
+        "mix",
+        "--inputs",
+        "mix.txt",
+        "--seed",
+        "350",
+        "--no-wait",
+        "--columns",
+        "80",
+        "--renderer",
+        "stream",
+        "--color",
+        "never"
+      ],
+      "direct": [
+        {
+          "i": 0,
+          "wall": 1.2590848999971058,
+          "stdout": "4ee249169e556336e8c4017b9a6699dad5c8cf3867f07fcfd0e73b204c15c2e5"
+        },
+        {
+          "i": 1,
+          "wall": 1.2713387000003422,
+          "stdout": "4ee249169e556336e8c4017b9a6699dad5c8cf3867f07fcfd0e73b204c15c2e5"
+        },
+        {
+          "i": 2,
+          "wall": 1.2789731999982905,
+          "stdout": "4ee249169e556336e8c4017b9a6699dad5c8cf3867f07fcfd0e73b204c15c2e5"
+        },
+        {
+          "i": 3,
+          "wall": 1.3306744000001345,
+          "stdout": "4ee249169e556336e8c4017b9a6699dad5c8cf3867f07fcfd0e73b204c15c2e5"
+        }
+      ],
+      "runs": [
+        {
+          "i": 0,
+          "vm": 0.6224817999973311,
+          "vm_cpu": 0.625,
+          "steps": 48304,
+          "cli": 0.8275021000008564,
+          "cli_cpu": 0.828125,
+          "peak": 84013056,
+          "stdout": "4ee249169e556336e8c4017b9a6699dad5c8cf3867f07fcfd0e73b204c15c2e5"
+        },
+        {
+          "i": 1,
+          "vm": 0.1594823000014003,
+          "vm_cpu": 0.171875,
+          "steps": 48304,
+          "cli": 0.22911099999691942,
+          "cli_cpu": 0.234375,
+          "peak": 84013056,
+          "stdout": "4ee249169e556336e8c4017b9a6699dad5c8cf3867f07fcfd0e73b204c15c2e5"
+        },
+        {
+          "i": 2,
+          "vm": 0.1216604000001098,
+          "vm_cpu": 0.125,
+          "steps": 48304,
+          "cli": 0.1634209000003466,
+          "cli_cpu": 0.15625,
+          "peak": 84013056,
+          "stdout": "4ee249169e556336e8c4017b9a6699dad5c8cf3867f07fcfd0e73b204c15c2e5"
+        },
+        {
+          "i": 3,
+          "vm": 0.10655129999940982,
+          "vm_cpu": 0.09375,
+          "steps": 48304,
+          "cli": 0.14634080000178074,
+          "cli_cpu": 0.140625,
+          "peak": 84013056,
+          "stdout": "4ee249169e556336e8c4017b9a6699dad5c8cf3867f07fcfd0e73b204c15c2e5"
+        }
+      ],
+      "observation": {
+        "steps": 48304,
+        "outcome": "quit",
+        "input_responses": 0,
+        "wait_instructions": 0,
+        "sources_sha256": "f6180abdd2691e0287a013d6126e706890a643ff525782463106af955c7021b1",
+        "mutable_state_sha256": "9b73330a43a630f1dfd91d99007a3a4d08f4e2c3f18d583bfa675b10668665d6",
+        "rng_state_sha256": "aa4856b5fd0bd46bd3c83c8913516404f4f36decb57b5a3ecf12ecf699544275"
+      }
+    },
+    "raster": {
+      "args": [
+        "raster",
+        "--inputs",
+        "raster.txt",
+        "--seed",
+        "350",
+        "--no-wait",
+        "--columns",
+        "80",
+        "--renderer",
+        "stream",
+        "--color",
+        "never",
+        "--entry",
+        "DM_PREPARE"
+      ],
+      "direct": [
+        {
+          "i": 0,
+          "wall": 3.564427400000568,
+          "stdout": "1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c"
+        },
+        {
+          "i": 1,
+          "wall": 3.5088270000014745,
+          "stdout": "1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c"
+        },
+        {
+          "i": 2,
+          "wall": 3.539643399999477,
+          "stdout": "1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c"
+        },
+        {
+          "i": 3,
+          "wall": 3.790993400001753,
+          "stdout": "1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c"
+        }
+      ],
+      "runs": [
+        {
+          "i": 0,
+          "vm": 1.5949240000009013,
+          "vm_cpu": 1.59375,
+          "steps": 336329,
+          "cli": 3.1283871000014187,
+          "cli_cpu": 3.125,
+          "peak": 123023360,
+          "stdout": "1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c"
+        },
+        {
+          "i": 1,
+          "vm": 0.6025037999970664,
+          "vm_cpu": 0.59375,
+          "steps": 336329,
+          "cli": 1.3329126999997243,
+          "cli_cpu": 1.328125,
+          "peak": 130162688,
+          "stdout": "1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c"
+        },
+        {
+          "i": 2,
+          "vm": 0.3638610999987577,
+          "vm_cpu": 0.359375,
+          "steps": 336329,
+          "cli": 0.8932125999999698,
+          "cli_cpu": 0.890625,
+          "peak": 130191360,
+          "stdout": "1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c"
+        },
+        {
+          "i": 3,
+          "vm": 0.32496099999843864,
+          "vm_cpu": 0.328125,
+          "steps": 336329,
+          "cli": 0.8072102999976778,
+          "cli_cpu": 0.8125,
+          "peak": 130191360,
+          "stdout": "1f184a60d912e270fd0e3d1e089069f210de291ef5cea8fa911736cc05859b5c"
+        }
+      ],
+      "observation": {
+        "steps": 336329,
+        "outcome": "returned",
+        "input_responses": 0,
+        "wait_instructions": 0,
+        "sources_sha256": "d73874601d022fde4c60cffa8fa85a16953f855fbbc311d24cfdc1a694f7e769",
+        "mutable_state_sha256": "33976d50c98c738abb5477870200af56676fa36a92b2a1f501759634efd2673c",
+        "rng_state_sha256": "aa4856b5fd0bd46bd3c83c8913516404f4f36decb57b5a3ecf12ecf699544275"
+      }
+    }
+  }
+}
