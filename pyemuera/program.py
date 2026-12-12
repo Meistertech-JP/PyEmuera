@@ -737,6 +737,18 @@ class Program:
                 raise EraError('Macro expansion size limit', code='E_MACRO')
             text = result
 
+    def check_event_call(self, name):
+        # Only resolved statement calls pass here. CALLEVENT uses event_groups.
+        if name in EVENT_LABELS_V24 and self.config.get('CompatiCallEvent', 'NO') != 'YES':
+            from .config1824 import BY_NAME
+
+            option = BY_NAME['CompatiCallEvent'][1]
+            message = (
+                f'イベント関数@{name}に対し通常のCALLが行われました'
+                f'(このエラーは互換性オプション「{option}」により無視できます)'
+            )
+            raise EraError(message, code='E_FUNCTION', diagnostic_message=message)
+
     def event_groups(self, name):
         fs = self.functions.get(name.upper(), [])
         only = [f for f in fs if 'ONLY' in f.attributes]

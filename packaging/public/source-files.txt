@@ -3754,6 +3754,7 @@ tests/r44_jamo_contract.py
 tests/r45_frozen_jamo_contract.py
 tests/reference_gui_support.py
 tests/routing_probe_support.py
+tests/test_350_compati_call_event.py
 tests/test_350_debug_dialog.py
 tests/test_350_debug_replies.py
 tests/test_350_launch.py

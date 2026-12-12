@@ -1,4 +1,10 @@
 [
+  "test_350_compati_call_event.CompatiCallEvent.test_constant_in_skipped_branch_warns_at_call_and_continues",
+  "test_350_compati_call_event.CompatiCallEvent.test_default_and_no_stop_on_call_even_if_warning_hidden",
+  "test_350_compati_call_event.CompatiCallEvent.test_dynamic_target_and_lists_stop_on_executed_instruction",
+  "test_350_compati_call_event.CompatiCallEvent.test_no_preserves_callevent_missing_try_and_ordinary_names",
+  "test_350_compati_call_event.CompatiCallEvent.test_statement_calls_and_jumps_reject_declared_event_even_with_try",
+  "test_350_compati_call_event.CompatiCallEvent.test_yes_calls_first_definition_only_and_callevent_keeps_priority",
   "test_350_debug_dialog.DebugWindowTest.test_configured_geometry_and_independent_save",
   "test_350_debug_dialog.DebugWindowTest.test_console_keys_trace_and_config",
   "test_350_debug_dialog.DebugWindowTest.test_io_errors_keep_drafts_and_allow_retry",

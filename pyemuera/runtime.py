@@ -1419,6 +1419,7 @@ class VM:
                 raise EraError('CALLF requires #FUNCTION/#FUNCTIONS', code='E_FUNCTION')
             self.call_expr(name, nodes)
             return True
+        self.program.check_event_call(name)
         if ismethod:
             raise EraError('Use CALLF for #FUNCTION/#FUNCTIONS', code='E_FUNCTION')
         child = self._new_frame(f, nodes)

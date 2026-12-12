@@ -138,6 +138,7 @@ def call_terms(context, op, arg):
         ]
         context.infer(('call', target.upper(), tuple(nodes)))
     elif known:
+        context.vm.program.check_event_call(target.upper())
         function = context.vm.program.functions[target.upper()][0]
         check_reference_arguments(context, function, syntax.arguments, actual_types)
     return (
