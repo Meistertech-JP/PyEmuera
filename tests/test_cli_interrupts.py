@@ -10,6 +10,27 @@ from pyemuera.errors import EraError
 
 
 class InterruptContracts(unittest.TestCase):
+    def test_interrupted_wait_cannot_block_console_reader_completion(self):
+        from pyemuera.windows_input import _ReaderCompletion
+
+        done = _ReaderCompletion()
+        self.assertFalse(done.wait(0))
+        # Simulate delivery just as the lock acquisition returns. The caller
+        # cannot put the lock back, but completion must still be observable.
+        acquire = done._wake.acquire
+        def interrupt(timeout):
+            done.set()
+            self.assertTrue(acquire(timeout=timeout))
+            raise KeyboardInterrupt
+        real = done._wake
+        with patch.object(done, "_wake", wraps=real) as wake:
+            wake.acquire.side_effect = interrupt
+            with self.assertRaises(KeyboardInterrupt):
+                done.wait(0.2)
+        self.assertTrue(done.is_set())
+        self.assertTrue(done.wait(0))
+        self.assertTrue(done.wait(0))
+
     def test_console_wait_preserves_interrupt_masked_by_condition_cleanup(self):
         from pyemuera.windows_input import _wait_for_reader
 
