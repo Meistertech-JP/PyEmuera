@@ -45,6 +45,8 @@ class MainInput:
 
     def configure_input(self, cfg):
         fg, bg = ("#%02x%02x%02x" % tuple(cfg[key]) for key in ("ForeColor", "BackColor"))
+        log = "#%02x%02x%02x" % tuple(cfg.get("LogColor", cfg["ForeColor"]))
+        self._set_history_palette(fg, log)
         font = self.host.font({"family": cfg["FontName"], "size_px": cfg["FontSize"]})
         # The system Entry field in the Windows themes ignores fieldbackground.
         # Use the portable field element for this entry alone.

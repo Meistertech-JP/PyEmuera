@@ -126,6 +126,10 @@ class DisplayDocument:
             "node_id": f"{row_id}.{index}", "logical_line_id": str(logical_id),
             "type": "text", "text": text, "style": _style(mark, size),
         }
+        if mark.explicit_color and mark.element is None:
+            # HtmlManager fixes the foreground even for a font tag that
+            # explicitly repeats ForeColor. Keep it across backlog scrolling.
+            node["explicit_color"] = True
         if mark.button is not None:
             value, title, pos = mark.button
             node.update(title=title, position=pos, button_id=button_id)

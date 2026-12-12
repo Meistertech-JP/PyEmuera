@@ -36,6 +36,7 @@
   "test_350_menu.MainMenuTest.test_language_relabels_open_dialogs_without_rewriting_diagnostics",
   "test_350_menu.MainMenuTest.test_macro_groups_f10_and_reboot_reset",
   "test_350_menu.MainMenuTest.test_menu_order_mnemonics_debug_and_availability",
+  "test_350_menu.MainMenuTest.test_native_log_color_only_for_ordinary_backlog_text",
   "test_350_menu.MainMenuTest.test_popup_rechecks_selection_clipboard_empty_slots_and_expiration",
   "test_350_menu.MainMenuTest.test_shortcuts_and_primitive_priority",
   "test_350_reachability.ReferenceScan.test_expand_before_filter_and_stop_at_invalid_form_fragment",

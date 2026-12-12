@@ -97,6 +97,7 @@ class Console:
         self._display_group = None
         self.button_context = None
         self.html_focus = 0xFFFF00
+        self.html_explicit_color = False
         self.line_count = 0
         self.wait_count = 0
         self.input_count = 0
@@ -222,6 +223,8 @@ class Console:
             self.ui.get('font', 'monospace') if self.ui else 'monospace',
             self.html_focus,
             self.button_context,
+            None,  # element is attached separately below
+            self.html_explicit_color,
         )
         if signature != self._markup_signature:
             mark = MarkupStyle(*signature)

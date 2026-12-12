@@ -46,6 +46,42 @@ class MainMenuTest(unittest.TestCase):
             self.app.edit_menu(SimpleNamespace(x_root=0, y_root=0))
         return self.app.context
 
+    def test_native_log_color_only_for_ordinary_backlog_text(self):
+        from test_v2_display import PixelDisplay
+
+        display = PixelDisplay()
+        display.setUp()
+        display.html("base<font color='#CCCCCC'>explicit</font><font color='#FF0000'>red</font>")
+        display.console.button_context = (3, "select", None)
+        display.console.write("button", True)
+        display.console.button_context = None
+        for _ in range(140):
+            display.console.write("tail", True)
+        view = display.screen(260)
+        app = self.app
+        app.translation = None
+        app.render({"frame_id": "1"}, view)
+        canvas = app.canvas
+        nodes = {node["text"]: item for node, fragment, item in app.display_fragments.values()}
+        self.assertTrue({"base", "explicit", "red", "button"} <= nodes.keys())
+        app._set_history_palette("#cccccc", "#56789a")
+        app.scroll("moveto", 0)
+        self.assertLess(canvas.yview()[1], 1)
+
+        def ink(name):
+            return canvas.itemcget(nodes[name], "fill").lower()
+
+        self.assertEqual(ink("base"), "#56789a")
+        self.assertEqual(ink("explicit"), "#cccccc")
+        self.assertEqual(ink("red"), "#ff0000")
+        self.assertEqual(ink("button"), "#56789a")
+        self.assertEqual(canvas.itemcget(nodes["button"], "activefill").lower(), "#ffff00")
+        app.scroll("moveto", 1)
+        self.assertEqual(ink("base"), "#cccccc")
+        self.assertEqual(ink("button"), "#cccccc")
+        self.assertEqual(ink("red"), "#ff0000")
+        self.assertEqual(view["nodes"][0]["style"]["color"], "#cccccc")
+
     def test_menu_order_mnemonics_debug_and_availability(self):
         app = self.app
         menu = app.file_menu

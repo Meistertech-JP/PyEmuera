@@ -71,6 +71,8 @@ python PyEmuera.pyz "variant-folder" --jsonl-api --jsonl-version 2
 
 スナップショットには確定時の識別子と `width,height,content_height,scroll_y,background,history_first,nodes,rows,hit_regions,scene` が入ります。`rows` は描画領域と交差する表示行です。行と当たり判定領域の座標は文書内の px なので、画面に描く際に Y から `scroll_y` を引きます。行の `row_id,logical_line_id,y,height,alignment,pending,fragments` を使い、各フラグメントの `node_id,start,end,x,y,width,height` に従って配置します。テキストの `start` と `end` は Unicode コードポイント単位で、終端は含みません。JavaScript では UTF-16 のサロゲートペアに注意してください。折返しと測定はランタイムで確定しています。
 
+テキストやボタンの省略可能な `explicit_color: true` は HTML で明示した文字色を示します。履歴表示でもこの色を保ちます。省略時は標準色と一致する文字だけにログ色を使います。選択中のボタンでは選択色を優先します。
+
 ノードは `node_id,node_revision,logical_line_id,type,text,style` を持ちます。style にはフォント名、サイズ（px）、文字色、選択色、装飾が入ります。画像などの表示要素にも、ボタンの `button_id,value_type,value,title` が付く場合があります。文字、ボタン、画像、図形は同じ行に混在します。画像では通常・選択時の参照（`src,srcb,selected`）、切出し、符号付き寸法を扱います。`scene` は画像記述子、名前付きスプライト、表示順のレイヤー、ボタンマップ、`animation_timer_ms` を含みます。各レイヤーの位置、深度、通常・選択画像、ボタン値、ツールチップを扱い、下端基準の位置指定を適用します。アニメーションは確定した `current_frame` が指す `frames` の要素を使います。各要素は画像参照、切出し、位置、`duration_ms` を持ち、`current_frame` が null の場合は表示するコマがありません。タイマーによる追加提示はランタイムが期限なし入力待ちで発行します。通常実行中や期限付き入力中に、GUI側だけでコマを進めると画面が食い違います。
 
 ## スナップショット・履歴・画像の取得

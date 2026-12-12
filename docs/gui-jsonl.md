@@ -38,6 +38,8 @@ The runtime reads `CSV/_default.config` (or `CSV/default.config`), then `emuera.
 
 **Save** writes to `emuera.config` for the next launch. **Save and restart** restarts the game after saving. Debug settings go to `debug/debug.config` and take effect the next time the configuration is loaded. **Cancel** or the dialog's close button discards the edits. Emuera reads these shared files on its next launch from the same folder.
 
+Scroll up to see default text in the log color. Text with an explicit HTML color keeps that color. Scrolling back to the bottom restores the normal palette.
+
 ### Multiple instances and save locations
 
 When multiple instances are disabled, the new game will not start if the same user already has a GUI with the same launch name open. On Windows and Linux, the GUI uses the pyz name as the equivalent of the original executable name. Two copies named `PyEmuera.pyz` count even in different game folders. CLI, API and translation processes do not count. On Linux, the instances must share the same local `/tmp` directory.

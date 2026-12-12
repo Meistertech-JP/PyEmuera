@@ -68,6 +68,8 @@ class Client(TranslationLayout):
         self.visible = []
         self.hit_nodes = {}
         self.display_fragments = {}
+        self.history_palette = None
+        self._history_active = False
         self.display_order = []
         self.closed = False
         self.runtime_failed = False
@@ -262,8 +264,42 @@ class Client(TranslationLayout):
         else:
             self.scroll("scroll", -int(delta / 120) * 48, "units")
 
+    def _set_history_palette(self, fg, log):
+        if self._history_active:
+            self.canvas.itemconfigure("history_default", fill=self.history_palette[0])
+        self._history_active = False
+        self.history_palette = (fg, log) if fg != log else None
+        # A frame can arrive before config.describe completes.
+        if self.display_fragments:
+            self.canvas.dtag("history_default", "history_default")
+            if self.history_palette:
+                for node, _, item in self.display_fragments.values():
+                    if (node["type"] in ("text", "button", "line") and node.get("text")
+                            and self._uses_history_color(node)):
+                        self.canvas.addtag_withtag("history_default", item)
+                self._sync_history_color(staged=True)
+
+    def _uses_history_color(self, node):
+        return (self.history_palette and not node.get("explicit_color")
+                and node["style"]["color"].lower() == self.history_palette[0])
+
+    def _text_tags(self, tag, node):
+        if self.history_palette and self._uses_history_color(node):
+            return tag, "history_default"
+        return (tag,)
+
+    def _sync_history_color(self, *, staged=False):
+        # v24 EmueraConsole uses ScrollBar.Value != Maximum. The color
+        # belongs to the viewport, never to the stored ERB text or log.
+        if self.history_palette:
+            active = self.canvas.yview()[1] < 1
+            if active != self._history_active or (active and staged):
+                self.canvas.itemconfigure("history_default", fill=self.history_palette[int(active)])
+            self._history_active = active
+
     def scroll(self, *args):
         self.canvas.yview(*args)
+        self._sync_history_color()
         self.update_hover()
         if self.attached and self.frame:
             self.scroll_target = None if self.canvas.yview()[1] >= 1 else max(0, round(self.canvas.canvasy(0)))
@@ -754,14 +790,14 @@ class Client(TranslationLayout):
                         text = node["text"][fragment["start"]:fragment["end"]]
                         item = self.canvas.create_text(x, y, anchor="nw", font=self.host.font(style), text=text,
                                      fill=style["color"], activefill=style.get("focus_color", "") if kind == "button" else "",
-                                     tags=(tag,))
+                                     tags=self._text_tags(tag, node))
                         hit_nodes[item] = node
                     elif kind == "image":
                         item = pictures.inline(node, x, y, w, h)
                         hit_nodes[item] = node
                     elif kind == "line" and node.get("text"):
                         item = self.canvas.create_text(x,y,anchor="nw",font=self.host.font(style),
-                            text=node["text"][fragment["start"]:fragment["end"]],fill=style["color"],tags=(tag,))
+                            text=node["text"][fragment["start"]:fragment["end"]],fill=style["color"],tags=self._text_tags(tag, node))
                     elif kind == "line":
                         item = self.canvas.create_line(x, y, x + w, y, fill=style["color"], tags=(tag,))
                     elif kind == "shape" and node.get("shape") in ("rect", "rectangle", "space"):
@@ -796,6 +832,7 @@ class Client(TranslationLayout):
                               scrollregion=(0, 0, snapshot["width"], snapshot["content_height"]))
         if snapshot["content_height"] > 0:
             self.canvas.yview_moveto(scroll_y / snapshot["content_height"])
+        self._sync_history_color(staged=True)
         pictures.reposition(self.canvas.canvasy(0))
         self.canvas.update_idletasks()
         removed = list(self.nodes.keys() - by_id.keys())
