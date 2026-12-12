@@ -38,6 +38,62 @@ class StandaloneLaunch(unittest.TestCase):
         self.assertEqual(result.returncode, status, (result.stdout, result.stderr))
         return result
 
+    @unittest.skipUnless(sys.platform == "win32" or sys.platform.startswith("linux"),
+                         "Windows and Linux GUI instance registries")
+    def test_gui_instance_name_and_last_owner_across_processes(self):
+        from contextlib import ExitStack
+        from tools.reference_gui.instances import register
+        helper = """
+import sys
+sys.path.insert(0, sys.argv[1])
+from tools.reference_gui.instances import register
+with register(sys.argv[2]) as previous:
+    print(int(previous))
+"""
+        def other(entry):
+            return subprocess.check_output(
+                [sys.executable, "-I", "-B", "-S", "-c", helper, str(self.pyz), str(entry)],
+                env=self.env, cwd=self.cwd, timeout=15).strip()
+
+        entry = self.game / (self.base.name + ".pyz")
+        other_directory = self.cwd / entry.name.upper()
+        with ExitStack() as lifetime:
+            with register(entry) as previous:
+                self.assertFalse(previous)
+                self.assertEqual(other(other_directory), b"1")
+                self.assertEqual(other(entry.with_name("renamed-" + entry.name)), b"0")
+                self.assertTrue(lifetime.enter_context(register(entry)))
+            self.assertEqual(other(other_directory), b"1")
+        self.assertEqual(other(other_directory), b"0")
+
+    def test_startup_policy_reads_fixed_value_before_game_and_refuses_other_keys(self):
+        from tools.reference_gui.instances import startup_policy
+        with tempfile.TemporaryDirectory() as directory:
+            game = Path(directory)
+            (game / "CSV").mkdir()
+            (game / "ERB").mkdir()
+            (game / "emuera.config").write_text("AllowMultipleInstances:YES\n", encoding="ascii")
+            fixed = game / "CSV/_fixed.config"
+            for value in ("NO", "YES"):
+                fixed.write_text("AllowMultipleInstances:" + value + "\n", encoding="ascii")
+                peer = wire.Pipe(wire.engine_command(self.pyz) + [
+                    str(game), "--jsonl-api", "--jsonl-version", "2"], env=self.env)
+                try:
+                    hello = startup_policy(peer)
+                    if value == "NO":
+                        self.assertIsNone(hello)
+                    else:
+                        envelope = {k: hello[k] for k in ("protocol", "session", "epoch")}
+                        for method, params in (("config.get", {"key": "TextEditor"}),
+                                               ("config.set", {"key": "AllowMultipleInstances", "value": False})):
+                            peer.send(dict(envelope, id=method, method=method, params=params))
+                            self.assertEqual(peer.receive(5)["error"]["code"], "not_attached")
+                        peer.send(dict(envelope, id="end", method="shutdown", params={}))
+                    self.assertEqual(peer.proc.wait(timeout=5), 0)
+                finally:
+                    peer.close()
+                self.assertFalse((game / ".pyemuera").exists())
+
     def test_deterministic_and_complete_public_inputs(self):
         self.assertEqual(build_pyz.build(ROOT, self.base / "second.pyz"), self.digest)
         with zipfile.ZipFile(self.pyz) as archive:

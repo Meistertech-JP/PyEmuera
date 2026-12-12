@@ -106,7 +106,8 @@ def main(argv=None, *, root=None):
     if args.analysis and args.entry:
         parser.error("--analysis and --entry are mutually exclusive")
     base = engine_command(args.engine)
-    cmd = base + [str(args.game.resolve()), "--jsonl-api", "--jsonl-version", "2"]
+    game = args.game.resolve()
+    cmd = base + [str(game), "--jsonl-api", "--jsonl-version", "2"]
     if args.analysis:
         cmd.extend(["--analysis", *(str(p.resolve()) for p in args.analysis)])
     if args.debug:
@@ -116,31 +117,76 @@ def main(argv=None, *, root=None):
     if args.replay:
         print(replay(cmd, args.replay))
         return
-    if not args.stdio:
-        import tkinter as tk
-        from .menus import GameClient
-        if root is None:
-            root = tk.Tk()
-    trace = args.record.open("xb") if args.record else None
-    runtime = app = None
-    try:
+    from contextlib import ExitStack
+
+    with ExitStack() as cleanup:
+        if not args.stdio:
+            import tkinter as tk
+            from .menus import GameClient
+            from .instances import register, startup_policy
+            if root is None:
+                root = tk.Tk()
+            presence = cleanup.enter_context(ExitStack())
+            try:
+                previous = presence.enter_context(register(default_engine(ROOT)))
+            except (OSError, RuntimeError):
+                root.withdraw()
+                _startup_notice(root, duplicate=False)
+                return
+        trace = cleanup.enter_context(args.record.open("xb")) if args.record else None
         runtime = Pipe(cmd, trace)
-        if root is None:
+        cleanup.callback(runtime.close)
+        if args.stdio:
             relay(runtime)
             if runtime.proc.wait(timeout=2):
                 raise SystemExit(runtime.proc.returncode)
-        else:
-            app = GameClient(root, runtime, game=args.game.resolve(), engine=args.engine)
-            if args.translation_profile:
-                root.after_idle(app.switch_profile, args.translation_profile)
-            root.mainloop()
-    finally:
-        if app is not None:
-            app.stop_translation()
-        if runtime is not None:
-            runtime.close()
-        if trace:
-            trace.close()
+            return
+
+        if previous:
+            root.withdraw()
+            try:
+                hello = startup_policy(runtime)
+            except (OSError, ValueError, EOFError, BufferError):
+                runtime.finish_input()
+                cleanup.close()
+                _startup_notice(root, duplicate=False)
+                return
+            if hello is None:
+                cleanup.close()
+                _startup_notice(root, duplicate=True)
+                return
+            root.deiconify()
+
+        app = GameClient(root, runtime, game=game, engine=args.engine)
+        cleanup.callback(app.stop_translation)
+
+        def destroyed(event):
+            # A GUI -> CLI restart waits for the terminal inside mainloop.
+            if event.widget == root and runtime.proc.poll() is not None:
+                presence.close()
+
+        root.bind("<Destroy>", destroyed, add=True)
+        if previous:
+            app.handle(hello)
+        if args.translation_profile:
+            root.after_idle(app.switch_profile, args.translation_profile)
+        root.mainloop()
+
+
+def _startup_notice(root, *, duplicate):
+    from tkinter import messagebox
+    from .ui_settings import load_language
+
+    english = load_language() == "en"
+    if duplicate:
+        title = "Already running" if english else "既に起動しています"
+        body = ("Edit emuera.config to allow multiple instances." if english else
+                "多重起動を許可する場合、emuera.configを書き換えて下さい")
+        messagebox.Message(parent=root, title=title, message=body, type="ok").show()
+    else:
+        body = ("Cannot check multiple instances. Check permissions and the runtime version." if english else
+                "多重起動の可否を確認できません。アクセス権と実行環境の版を確認してください。")
+        messagebox.showerror("PyEmuera", body, parent=root)
 
 
 if __name__ == "__main__":

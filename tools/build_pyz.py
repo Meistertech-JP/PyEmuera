@@ -17,7 +17,7 @@ DOCUMENTS = (
 )
 GUI_FILES = (
     '__init__.py', '__main__.py', 'chunks.py', 'cli_switch.py', 'client.py', 'credentials.py',
-    'debug_dialog.py', 'debug_watch.py', 'diagnostics.py', 'dialogs.py', 'i18n.py',
+    'debug_dialog.py', 'debug_watch.py', 'diagnostics.py', 'dialogs.py', 'i18n.py', 'instances.py',
     'macros.py', 'main_dialogs.py', 'main_input.py', 'menus.py', 'pictures.py',
     'settings_labels.py', 'settings_values.py', 'tk_host.py', 'tooltip.py',
     'translation_dialog.py', 'translation_labels.py', 'translation_layout.py',

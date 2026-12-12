@@ -16,6 +16,8 @@ python PyEmuera.pyz "variant-folder" --jsonl-api --jsonl-version 2
 
 最初の1行 `type:"hello"` を受け取ります。ここには `protocol:"pyemuera.jsonl.2"`、起動ごとの UUID 文字列 `session`、初期値 `epoch:"1"`、ランタイムのメソッド一覧 `capabilities`、ホストに必須の操作 `required_host_capabilities`、上限 `limits` が入ります。`client.attach` の `host_capabilities` にはホストが実装している操作を、`required_capabilities` にはクライアントの動作に必要なランタイムメソッドを指定します。いずれも文字列の配列です。能力の照合に成功してからゲームが始まります。不足で拒否された場合は、未接続のまま再度 attach できます。
 
+`client.attach` 前に `config.get` で `{"scope":"main","key":"AllowMultipleInstances"}` を照会できます。通常と同じ記述子の `active` と `persisted` に、その時点で読み込んだ同じ設定値を返します。この照会ではゲームを開始せず、排他制御も行いません。旧 v2 は `not_attached` を返します。他の設定操作は従来どおり接続後に行います。
+
 次はソース版で `python run_pyemuera.py tests/fixtures/translation_runtime --entry MAIN --jsonl-api --jsonl-version 2` を起動した際の記録から、接続と最初のホスト問い合わせを抜き出したものです。`SESSION` は hello で得た文字列に置き換えます。1行目と4行目がクライアントからの要求、残りはランタイムからの応答またはイベントです。間に届いた別のイベントは省略しています。この試験ホストの描画領域は 320 × 120 px で、フォント測定値には固定値を使っています。
 
 ```jsonl

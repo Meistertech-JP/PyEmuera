@@ -16,6 +16,8 @@ The bundled GUI launches this runtime using the same Python interpreter and pyz.
 
 Read the entire `type:"hello"` record first. It contains `protocol:"pyemuera.jsonl.2"`, a fresh `session` UUID string, initial `epoch:"1"`, `capabilities` (runtime method names), `required_host_capabilities` and `limits`. An attach starts the game only after capability checks pass. Send the operations your host actually implements in `host_capabilities`. Put any runtime methods your client depends on in `required_capabilities`. Both are arrays of strings. A failed capability check leaves the session detached.
 
+Before `client.attach`, a host may send `config.get` with `{"scope":"main","key":"AllowMultipleInstances"}`. The usual descriptor reports a single startup snapshot in both `active` and `persisted`. This read starts no game and takes no lock. Older v2 runtimes respond with `not_attached`. All other configuration operations still require attachment.
+
 These complete records are selected from a source checkout running `python run_pyemuera.py tests/fixtures/translation_runtime --entry MAIN --jsonl-api --jsonl-version 2`. Replace `SESSION` with the value from hello. Lines 1 and 4 are client requests. The other three came from the runtime. The excerpt omits intervening events. The host in this run supplied a 320 × 120 viewport and deterministic font metrics.
 
 ```jsonl

@@ -34,6 +34,14 @@ The runtime reads `CSV/_default.config` (or `CSV/default.config`), then `emuera.
 
 **Save** writes to `emuera.config` for the next launch. **Save and restart** restarts the game after saving. Debug settings go to `debug/debug.config` and take effect the next time the configuration is loaded. **Cancel** or the dialog's close button discards the edits. Emuera reads these shared files on its next launch from the same folder.
 
+### Multiple instances and save locations
+
+When multiple instances are disabled, the new game will not start if the same user already has a GUI with the same launch name open. On Windows and Linux, the GUI uses the pyz name as the equivalent of the original executable name. Two copies named `PyEmuera.pyz` count even in different game folders. CLI, API and translation processes do not count. On Linux, the instances must share the same local `/tmp` directory.
+
+`UseSaveFolder` affects where original saves are read and how text files are handled. `SystemSaveInBinary` affects `SAVEDATA` declaration checks. Regular GUI saves still use JSON under `.pyemuera/saves/`. To write a native format, use `--save-format` on the CLI.
+
+The editor line argument preserves whitespace as in Emuera. It remains editable even when provided by `_fixed.config`. The value from that file takes precedence again on reload.
+
 ### Restart in a terminal
 
 Save your progress in the game, then select **PyEmuera → Restart in CLI…** at a regular input prompt. **Unsaved progress will be lost.** The switch does not autosave or transfer the running game state. Cancel is the default.

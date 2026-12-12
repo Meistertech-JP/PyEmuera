@@ -4103,6 +4103,7 @@ tools/reference_gui/debug_watch.py
 tools/reference_gui/diagnostics.py
 tools/reference_gui/dialogs.py
 tools/reference_gui/i18n.py
+tools/reference_gui/instances.py
 tools/reference_gui/macros.py
 tools/reference_gui/main_dialogs.py
 tools/reference_gui/main_input.py

@@ -292,6 +292,17 @@ class Session:
             self.phase = "starting"
             return self.state()
         if not self.attached:
+            # An attach immediately starts play. Only inspect the startup
+            # policy here. Leave enforcement to the host.
+            if (method == "config.get" and p.get("scope", "main") == "main"
+                    and p.get("key") == "AllowMultipleInstances"):
+                from .cli import resolve_game
+                from .v2_controls import Settings
+                try:
+                    root, _ = resolve_game(self.options.game)
+                    return Settings(None, root=root, encoding=self.options.encoding).dispatch(method, p)
+                except (OSError, RuntimeError) as exc:
+                    raise ProtocolError("control_io", "Cannot read startup configuration") from exc
             raise ProtocolError("not_attached", "Attach before using game operations")
         if method == "diagnostic.editor":
             return self.diagnostics.editor(p)
