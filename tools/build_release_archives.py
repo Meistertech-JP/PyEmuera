@@ -109,7 +109,7 @@ def runtime_files(source):
     }
     out = {dest: source[src] for dest, src in direct.items()}
     for name, raw in source.items():
-        if name.startswith('licenses/'):
+        if name.startswith(('licenses/', 'docs/screenshots/')):
             out[name] = raw
         elif (name.startswith('tools/reference_gui/') or name.startswith('examples/translation/')
               or name == 'tools/__init__.py'
