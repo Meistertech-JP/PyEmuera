@@ -101,6 +101,7 @@ class Console:
         self.wait_count = 0
         self.input_count = 0
         self.input_backend_status = {'backend': 'unselected', 'active': False}
+        self._reading_wait = False
         self.warning_keys = set()
         self.diagnostic_events = []
         self.skip_print = False
@@ -623,6 +624,17 @@ class Console:
                 self._flush_host()
                 return read_console_line(backend, status)
         try:
+            if self._reading_wait and not sys.stdin.isatty():
+                # On LF-only stdin input() removes LF and leaves CR behind,
+                # turning an empty WAIT into text. Inspect the terminator while
+                # it is still present. A bare CR at EOF belongs to the input.
+                status['backend'] = 'redirected wait line'
+                sys.stdout.write(prompt)
+                sys.stdout.flush()
+                line = sys.stdin.readline()
+                if not line:
+                    raise EOFError
+                return line[:-2] if line.endswith('\r\n') else line.removesuffix('\n')
             return input(prompt)
         finally:
             status['active'] = False
@@ -708,7 +720,12 @@ class Console:
             # Preserve the existing three-argument Host contract. The API
             # adapter receives the kind through _api_wait above; passing a
             # fourth positional argument would break old Host overrides.
-            text, timed_out = self._read_input_entry(deadline, one, any_key)
+            previous_wait = self._reading_wait
+            self._reading_wait = kind == 'wait'
+            try:
+                text, timed_out = self._read_input_entry(deadline, one, any_key)
+            finally:
+                self._reading_wait = previous_wait
             # Disposition belongs to this acquisition, not to a nested
             # validation/journal callback that can perform another input.
             entry_host_echo = self._host_line_echo

@@ -13,6 +13,31 @@ from tools.reference_gui import __main__ as gui, wire
 
 
 class LaunchSelection(unittest.TestCase):
+    def test_redirected_wait_distinguishes_crlf_from_data(self):
+        from pyemuera.console import Console
+        from pyemuera.errors import EraError
+
+        stream = io.TextIOWrapper(io.BytesIO(b'\r\n\nx\r\n \r\nx\ry\r\nx\r\r\nx\r'),
+                                  encoding='utf-8', newline='\n')
+        with stream, patch('sys.stdin', stream), patch('sys.stdout', new=io.StringIO()) as out:
+            console = Console(output=out)
+            for expected in ('', '', 'x', ' ', 'x\ry', 'x\r', 'x\r'):
+                self.assertEqual(console.input(string=True, kind='wait'), expected)
+            with self.assertRaises(EraError) as error:
+                console.wait()
+            self.assertEqual(error.exception.code, 'E_INPUT_EOF')
+            self.assertFalse(console.input_backend_status['active'])
+            self.assertEqual(out.getvalue().count('> '), 8)
+            with patch('builtins.input', return_value='y\r'):
+                self.assertEqual(console.input(string=True), 'y\r')
+            replay = Console(inputs=['\r'], output=out)
+            self.assertEqual(replay.input(string=True, kind='wait'), '\r')
+        with patch('sys.stdin', io.StringIO('\r\n')), patch('sys.stdout', new=io.StringIO()) as out:
+            console = Console(output=out)
+            with patch.object(console, '_input_echo') as echo:
+                console.wait()
+                echo.assert_not_called()
+
     def test_implicit_is_zipapp_only_and_positional_is_cli(self):
         with patch.object(launch, "interactive", return_value=True), \
                 patch.object(gui, "launch_gui", return_value=0) as start:

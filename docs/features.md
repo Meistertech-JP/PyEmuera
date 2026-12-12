@@ -22,7 +22,7 @@ See the [CLI reference](cli.md) and `python PyEmuera.pyz --help` for launch opti
 
 ## Verification scope
 
-The 3.5.0 regression suite contains the 4,290 tests from 3.2.0 plus 79 additions, for **4,369 tests**. A separate `characterization` suite covers 22 internal behaviors. These counts describe the test inventory. Pass and skip totals are reported separately for each OS. Compatibility checks use recorded Emuera observations as the reference. Comparisons with 3.2.0 check for regressions. [Developer guide in Japanese](../README_DEVELOPERS_ja.md#製品の正式回帰)
+The 3.5.0 regression suite contains the 4,290 tests from 3.2.0 plus 80 additions, for **4,370 tests**. A separate `characterization` suite covers 22 internal behaviors. These counts describe the test inventory. Pass and skip totals are reported separately for each OS. Compatibility checks use recorded Emuera observations as the reference. Comparisons with 3.2.0 check for regressions. [Developer guide in Japanese](../README_DEVELOPERS_ja.md#製品の正式回帰)
 
 [Graphics requirements for PyPy on Linux](gui-jsonl.md)
 
