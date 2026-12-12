@@ -18,6 +18,22 @@ ENGINE = os.environ.get("PYEMUERA_TEST_PYZ") or str(ROOT / "run_pyemuera.py")
 
 
 class DiagnosticGame(unittest.TestCase):
+    def test_optional_windows_sound_module_never_blocks_the_diagnostic(self):
+        import ctypes
+        from unittest.mock import Mock
+        from tools.reference_gui import diagnostics
+
+        root = Mock()
+        with patch.object(diagnostics.os, "name", "nt"), patch.dict(sys.modules, winsound=None), \
+                patch.object(ctypes, "WinDLL", create=True) as dll:
+            for name, value in (("hand", 0x10), ("asterisk", 0x40)):
+                diagnostics.sound(root, name)
+                dll.return_value.MessageBeep.assert_called_with(value)
+            root.bell.assert_not_called()
+            dll.side_effect = OSError("no MessageBeep")
+            diagnostics.sound(root, "hand")
+            root.bell.assert_called_once_with()
+
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)

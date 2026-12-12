@@ -53,12 +53,22 @@ def editor_command(spec):
 def sound(root, name):
     if name in ("hand", "asterisk"):
         if os.name == "nt":
-            import winsound
             try:
-                winsound.MessageBeep(winsound.MB_ICONHAND if name == "hand" else winsound.MB_ICONASTERISK)
-                return
-            except RuntimeError:
-                pass
+                import winsound
+            except ImportError:  # Some Windows PyPy distributions omit winsound.
+                import ctypes
+                try:
+                    code = 0x10 if name == "hand" else 0x40
+                    if ctypes.WinDLL("user32").MessageBeep(code):
+                        return
+                except (OSError, AttributeError):
+                    pass
+            else:
+                try:
+                    winsound.MessageBeep(winsound.MB_ICONHAND if name == "hand" else winsound.MB_ICONASTERISK)
+                    return
+                except (RuntimeError, OSError):
+                    pass
         try:
             root.bell()
         except tk.TclError:
