@@ -550,14 +550,29 @@ def indexed_variable_terms(node):
 
 def evaluate(node, vm):
     kind = node[0]
+    if kind == 'var':
+        return vm.read_node(node)
     if kind == 'lit':
         return node[1]
+    if kind == 'binary':
+        # OperatorMethod.DivIntInt/ModIntInt evaluate and validate RHS first.
+        if node[1] in ('/', '%'):
+            right = integer(evaluate(node[3], vm))
+            if right == 0:
+                raise EraError('Division by zero', code='E_ARITH')
+            return apply_binary(node[1], evaluate(node[2], vm), right)
+        op, a = node[1], evaluate(node[2], vm)
+        if op in ('&&', '!&') and integer(a) == 0:
+            return int(op == '!&')
+        if op in ('||', '!|') and integer(a) != 0:
+            return int(op == '||')
+        return apply_binary(op, a, evaluate(node[3], vm))
+    if kind == 'call':
+        return vm.call_expr(node[1], node[2])
     if kind == 'form':
         return vm.format(node[1])
     if kind == 'missing':
         return None
-    if kind == 'var':
-        return vm.read_node(node)
     if kind == 'inc':
         if getattr(vm, 'initializing_declarations', False):
             raise EraError(
@@ -571,8 +586,6 @@ def evaluate(node, vm):
         new = i64(old + delta)
         ref.set(new)
         return old if postfix else new
-    if kind == 'call':
-        return vm.call_expr(node[1], node[2])
     if kind == 'ternary':
         return evaluate(node[2] if integer(evaluate(node[1], vm)) else node[3], vm)
     if kind == 'unary':
@@ -591,19 +604,6 @@ def evaluate(node, vm):
         if op == '!':
             return int(not val)
         return i64(~val)
-    if kind == 'binary':
-        # OperatorMethod.DivIntInt/ModIntInt evaluate and validate RHS first.
-        if node[1] in ('/', '%'):
-            right = integer(evaluate(node[3], vm))
-            if right == 0:
-                raise EraError('Division by zero', code='E_ARITH')
-            return apply_binary(node[1], evaluate(node[2], vm), right)
-        op, a = node[1], evaluate(node[2], vm)
-        if op in ('&&', '!&') and integer(a) == 0:
-            return int(op == '!&')
-        if op in ('||', '!|') and integer(a) != 0:
-            return int(op == '||')
-        return apply_binary(op, a, evaluate(node[3], vm))
     raise EraError(f"Invalid AST node: {kind}")
 
 

@@ -444,7 +444,7 @@ class VM:
                     code='E_VARIABLE_FORBIDDEN',
                 )
             alias = None
-        if isinstance(alias, Ref):
+        if alias is not None and isinstance(alias, Ref):
             if var.character:
                 raise Unsupported('REF to a character array')
             if any(alias.key):
@@ -662,7 +662,7 @@ class VM:
                     )
                 alias = None
             if var is not None and not var.character:
-                if isinstance(alias, Ref) and any(alias.key):
+                if alias is not None and isinstance(alias, Ref) and any(alias.key):
                     raise Unsupported('REF with a nonzero base index')
                 rank = len(var.dims)
                 # Native Int1D/Str1D getters index array[0] directly (VariableToken.cs).
