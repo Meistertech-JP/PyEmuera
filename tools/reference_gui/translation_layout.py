@@ -92,7 +92,8 @@ class TranslationLayout:
         # its panes. Never use that allocation to size the game on reload
         # or after removing the translation pane.
         split = self.translation_split
-        height = int(self.display_area.cget("height"))
+        # Before the first configure, PyPy returns a Tcl_Obj for the default 0.
+        height = int(str(self.display_area.cget("height")))
         if len(split.panes()) == 2:
             height += self.translation_text_widget.winfo_reqheight() + 5
         split.configure(height=height)

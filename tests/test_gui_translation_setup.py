@@ -123,6 +123,8 @@ class MenuSetupTest(SetupCase):
         app.gui_settings = {"translation_visible": True, "translation_detached": False}
         app.translation_split, app.translation_slot = Mock(), Mock()
         app.translation_split.panes.return_value = ()
+        app.display_area = Mock()
+        app.display_area.cget.return_value = Mock(__str__=lambda obj: "400")
         app._was_enabled = app.translation_visible = app.translation_detached = False
         app.translation_window = None
         app.translated = {}
@@ -145,6 +147,7 @@ class MenuSetupTest(SetupCase):
                 patch.object(self.client, "DiagnosticPanel"), \
                 patch.object(GameClient, "install_menubar") as install, \
                 patch.object(self.client, "Pipe") as pipe:
+            self.client.ttk.Frame.return_value.cget.return_value = 0
             app = GameClient(root, Mock(), game=self.folder)
         widgets.Menu.return_value.add_cascade.assert_called_once_with(label="翻訳", menu=app.translation_menu)
         install.assert_called_once_with(widgets.Menu.return_value)
