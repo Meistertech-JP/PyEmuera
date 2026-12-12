@@ -67,6 +67,38 @@ class TranslationSettingsTest(unittest.TestCase):
         self.assertEqual(app.entry_text.get(), "unfinished command")
         self.assertIsNone(app.input)
 
+    def test_configured_canvas_and_pane_heights_survive_repeated_reattachment(self):
+        from tools.reference_gui.client import Client
+
+        root = create_tk_root(self)
+        peer = SimpleNamespace(send=lambda message: None, incoming=queue.Queue(), error=None,
+                               close=lambda: None)
+        app = Client(root, peer)
+        root.update()
+        # A config.describe reply arrives after the placeholder size was mapped.
+        app.set_display_size(780, 536)
+        root.resizable(False, False)
+        root.geometry("")
+        root.update()
+        self.assertEqual((app.canvas.winfo_width(), app.canvas.winfo_height()), (780, 536))
+        app.toggle_translation_visibility()
+        root.update()
+        app.translation_split.sashpos(0, 412)
+        app._save_translation_sash()
+        root.update()
+        original = (app.translation_split.winfo_height(), app.canvas.winfo_height())
+        self.assertEqual(original[1], 412)
+        for _ in range(6):
+            app.detach_translation()
+            root.update()
+            self.assertEqual(app.canvas.winfo_height(), 536)
+            app.reattach_translation()
+            root.update()
+            self.assertEqual((app.translation_split.winfo_height(), app.canvas.winfo_height()), original)
+        app.toggle_translation_visibility()
+        root.update()
+        self.assertEqual(app.canvas.winfo_height(), 536)
+
     def test_offscreen_translation_geometry_returns_to_virtual_screen(self):
         root = create_tk_root(self)
         root.withdraw()

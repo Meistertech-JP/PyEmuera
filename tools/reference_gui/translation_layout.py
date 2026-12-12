@@ -87,6 +87,16 @@ class TranslationLayout:
         if self.translation_window:
             self.translation_window.title(self._label("menu"))
 
+    def _request_split_height(self):
+        # A vertical ttk.Panedwindow remembers the previous allocation of
+        # its panes. Never use that allocation to size the game on reload
+        # or after removing the translation pane.
+        split = self.translation_split
+        height = int(self.display_area.cget("height"))
+        if len(split.panes()) == 2:
+            height += self.translation_text_widget.winfo_reqheight() + 5
+        split.configure(height=height)
+
     def _show_layout(self):
         self._layout_labels()
         split, slot = self.translation_split, self.translation_slot
@@ -100,6 +110,7 @@ class TranslationLayout:
             self.translation_pane.grid_remove()
             if str(slot) in split.panes():
                 split.forget(slot)
+        self._request_split_height()
         if self.translation_window:
             if self.translation_visible:
                 self.translation_window.deiconify()
@@ -122,7 +133,11 @@ class TranslationLayout:
         split = self.translation_split
         if len(split.panes()) == 2:
             self._restore_sash = False
-            split.sashpos(0, round(split.winfo_height() * self.gui_settings["translation_sash"]))
+            # Let the newly added pane finish requesting its natural height.
+            # The previous allocation belongs to the game alone.
+            split.update_idletasks()
+            if not self.closed and len(split.panes()) == 2:
+                split.sashpos(0, round(split.winfo_height() * self.gui_settings["translation_sash"]))
 
     def _save_translation_sash(self, event=None):
         split = self.translation_split

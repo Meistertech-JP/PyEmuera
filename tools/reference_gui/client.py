@@ -170,6 +170,7 @@ class Client(TranslationLayout):
         # Visible diagnostics use part of the viewport, within the configured window size.
         self.host.display_size = width, height
         self.display_area.configure(width=width + self.canvas_scroll.winfo_reqwidth(), height=height)
+        self._request_split_height()
 
     def show_details(self, content):
         show_copyable_text(self.root, self.ui_text("message.details"), content, self.ui_text("native.copy"))
