@@ -31,6 +31,13 @@ ERBをPython evalとして実行しません。構文・ASTを解釈し、参照
 
 通信手順と保存を伴う操作は [v2 仕様](docs/gui-protocol_ja.md)、翻訳先の選択とキーの扱いは [翻訳サービス仕様](docs/translation-jsonl_ja.md) を参照してください。
 
+## 画像の読み込みから描画まで
+
+1. 端末では一部の画像命令がメモリー上の画素やスプライトを扱います。画像を表示するには JSONL v2 と描画ホストを使います。参照 GUI は Tk クライアントです。
+2. Windows の `raster_windows.py` は GDI+ を呼び出し、対応する処理では BGRA のバッファーを利用します。ポータブル経路は `raster_stdlib.py`、`jpeg_stdlib.py`、`image_*.py` などが復号を分担します。CMYK・YCCK JPEG の表示色は `jpeg_cmyk.py` が[独立に測定した変換表](docs/cmyk-calibration_ja.md)から求めます。
+3. WMF・EMF の文字は描画命令の順に、座標変換、配置、色、背景、クリップを適用します。`metafile_text.py` と `metafile_fonts.py` は利用可能なフォントから字形を得ます。TrueType の処理は Python で行い、CFF アウトラインには利用できる場合に限りシステムの FreeType を使います。フォントの違いは字形、幅、画素に影響します。
+4. `jsonl_v2_frames.py` と `v2_assets.py` がフレーム差分と画像参照を管理します。通信する画素は RGBA8 です。`tools/reference_gui/chunks.py` が分割データを取得し、クライアントが世代を確認して描画後に `frame.ack` を送ります。取得に失敗したフレームへの応答と描画は行いません。詳しくは [転送仕様](docs/gui-protocol_ja.md)と[形式ごとの制限](docs/gui-jsonl_ja.md)を参照してください。
+
 ## 特に順序を維持する処理
 
 `registry.validate_document`はdocumentのschemaを検査し、登録時の挿入順で各entryを検査し、全entry成功後にfreezeします。JSON読込時の重複キーは`_unique`、syntax closer→expression bindingの相互参照は`_validate_cross_references`が担当します。未知キー・未知kindの既存扱いをリファクタリングで厳格化しません。同時に複数の誤りがある場合の最初の診断を保持します。

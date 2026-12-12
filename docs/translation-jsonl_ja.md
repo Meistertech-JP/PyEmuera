@@ -15,6 +15,12 @@ python run_pyemuera.py --translation-jsonl --profile examples/translation/local-
 
 `--translation-jsonl` だけでも起動できます。最初に届く `type:"hello"` には `protocol:"pyemuera.translation.1"`、7つのメソッド、状態、`profile_generation` が含まれます。profileを省略した直後の世代は `"0"`、有効なprofileを指定して起動した場合は `"1"` です。起動時のprofileが不正なら `id:null` のエラーを出力し、終了コード2で終了します。
 
+## プロバイダーと検証範囲
+
+サービスにはDeepL、OpenAIのchat/completions、OpenAI互換APIの各通信経路があります。参照GUIにはDeepL Free／Pro、OpenAI、PLaMo Translateを含むLM Studio、その他のチャットモデルを使うLM Studio、接続先を指定するOpenAI互換APIの設定があります。profileには通信経路、接続先、モデル、言語、必要なプロンプト設定を指定します。認証情報は別に渡し、GUIから書き出すprofileにはキーの実値を含めません。同梱のPLaMo 3 profileの出力上限は1,024トークンです。[GUIの設定とキーの保存](gui-jsonl_ja.md#表示文を翻訳する)
+
+開発ビルド `e821a0802ecaaac207c1a0e0c5f52e010808556dd7903c5cacbb5a087db82117` で DeepL Free、LM Studio の PLaMo Translate、OpenAI の公式 API に接続し、それぞれ双方向の翻訳を確認しました。記録はソース版の `dev/3.2.0/acceptance.jsonl` にあります。正式回帰（pyz `72db8900…`）では、ローカルの模擬サービスとテスト用の認証情報で要求と応答を確認しました。DeepL Pro や任意の互換 API への接続可否は、使用する設定で確認してください。
+
 通信はUTF-8のJSONオブジェクトを1行に一つ、末尾にLFを付けて送ります。要求ごとにflushし、標準出力は専用の読み取りスレッドなどで継続して読みます。標準エラーは別に扱います。要求にはクライアントが決める `id`（整数または256文字以内の文字列）、`method`、オブジェクト `params`（省略時は `{}`）を使います。`protocol` は省略可能で、指定する場合はサービスの値に合わせます。応答待ちの要求にはそれぞれ異なるIDを割り当ててください。1要求は改行込みで1 MiBまでです。
 
 次のPython例は、ソース版・pyz版どちらのエンジンパスでも使えます。次節の例では `start_translation(engine, None)` で起動します。GUIのイベントループで `inbox` から受信済みのメッセージを取り出します（`None` はEOF）。`send` は一つのI/O処理側から呼び、要求の順序を保ちます。

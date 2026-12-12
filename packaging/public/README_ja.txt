@@ -5,22 +5,44 @@ PyEmuera は、Emuera 用の ERB・ERH・CSV バリアントを端末または G
 Python 製の独立した互換エンジンです。参照対象は Emuera1824+v24 です。
 プレイ、バリアント開発、動作検証、外部ツールとの連携に使えます。
 
-起動
+Windows で初めて遊ぶ
 
-  Python 3.10 以上を用意し、PyEmuera-3.2.0-runtime.zip を展開します。
-  Windows では ERB と CSV が入ったバリアントフォルダーを
-  Start_PyEmuera.bat にドラッグ＆ドロップしてください。
-  端末からは次のように起動します。
+  1. Python 3.10 以上を用意します。導入方法は HOW_TO_USE_ja.txt の2章にあります。
+     https://www.python.org/downloads/windows/
+  2. PyEmuera-3.2.0-runtime.zip を右クリックして「すべて展開」を選びます。
+  3. 遊びたいゲームに PyEmuera.pyz をコピーして、ダブルクリックします。
+
+      ゲームのフォルダー
+        ├ ERB
+        ├ CSV
+        ├ emuera.config （ある場合）
+        ├ Emuera.exe    （そのまま残せます）
+        └ PyEmuera.pyz  ← ここにコピー
+
+  開くアプリを聞かれたら Python を選んでください。うまく開けないときや、
+  ゲームごとにコピーしたくないときは、ゲームのフォルダーを展開先の
+  Start_PyEmuera.bat にドラッグ＆ドロップします。
+
+画像やマウスを使う
+
+  展開先の PyEmuera.pyz、tools フォルダー全体、examples フォルダー全体
+  （翻訳の設定例）をゲームのフォルダーに置きます。そこで Shift を押しながら
+  空いている場所を右クリックして PowerShell を開くか、エクスプローラーの
+  アドレスバーに cmd と入力して Enter を押し、次の1行を実行します。
+
+      python -m tools.reference_gui . --engine PyEmuera.pyz
+
+  「.」は今いるゲームのフォルダーです。参照 GUI には Tcl/Tk と画面が必要です。
+  python -m tkinter で確認用のウィンドウが開きます。同名のフォルダーが既に
+  ある場合などは、ファイルをコピーせずに実行用 ZIP の展開先で起動できます。
+  variant-folder をゲームのパスに置き換えてください。上は文字画面、下は GUI です。
 
       python PyEmuera.pyz "variant-folder"
-
-  環境によっては python3 を使います。ウィンドウで遊ぶ場合は、Tcl/Tk を含む
-  Python と画面を用意し、実行用 ZIP の展開先で次のコマンドを実行します。
-
       python -m tools.reference_gui "variant-folder" --engine PyEmuera.pyz
 
-  参照 GUI では画像やスプライトを表示し、ボタンやマウスで操作できます。
-  音声再生は対象外です。英語での案内は README_en.txt にあります。
+  Linux では必要に応じて python3 を使います。英語版は README_en.txt です。
+  参照 GUI で「翻訳 → 翻訳設定…」を開くと、言語と翻訳エンジンを選べます。
+  設定を変える前に、ゲームのフォルダーをバックアップしてください。
 
 同梱ゲーム
 
@@ -57,9 +79,8 @@ PyPy
 
 スマートフォン
 
-  Python 3.10 以上のターミナルで PC と同じ pyz を使えます。
-  バリアントを読み込めて、保存先に書き込める場所から、
-  「起動」の python または python3 コマンドを実行してください。
+  Python 3.10 以上の端末アプリで試す場合は、読み書きできる場所から
+  文字画面用のコマンドを実行します。3.2.0 での動作は未確認です。
 
 翻訳と外部ツール
 
@@ -69,6 +90,11 @@ PyPy
   訳文が別欄に表示されます。ゲームには元の入力とボタン値が渡ります。
   PLaMoを使うときはモデルに合う種類を選び、接続確認・モデル取得を押して、
   モデルを選ぶかIDを入力します。詳しい操作は docs/gui-jsonl_ja.md を参照してください。
+
+  翻訳を有効にすると対象の表示文が自動で翻訳されます。表示文の右クリックで
+  手動翻訳もできます。メッセージ送りの待機中は Shift＋右クリックを使います。
+  INPUTMOUSEKEY の待機中はゲームが右クリックを受け取ります。外部サービスには
+  インターネット接続が必要です。送信対象に画面上の名前なども含まれます。
 
   APIキーは既存のものを使うか、伏せ字で今回だけ入力できます。
   キーを保存する場合、Windowsではユーザー環境変数に、LinuxではPyEmueraの
@@ -87,12 +113,14 @@ PyPy
   docs/translation-jsonl_ja.md、v1 仕様はソース用 ZIP の docs/jsonl-api_ja.md
   にあります。
 
-3.1.0 の変更
+3.2.0 の変更
 
-  SAVE/LOAD を含む互換性の修正、初期化・式評価・反復処理の見直し、
-  JSONL API の追加を行いました。JSONL API は --jsonl-api で起動し、
-  状態・選択肢・変数の取得と入力操作ができます。
-  3.1.0 の端末版では一部のビットマップ・スプライト内部操作に対応しました。
+  参照 GUI では背景、スプライト、アニメーション、マウスやキーでの操作に
+  対応しています。端末版の表示は文字です。音声再生は対象外です。
+  Windows 10 と Linux で CPython の正式回帰を実施しました。開発中には
+  両 OS の CPython と PyPy で画像表示や戦闘からの復帰も確認しました。
+  画像の対応範囲や制限は KNOWN_ISSUES_ja.txt と docs/gui-jsonl_ja.md、
+  入力・保存・構文などの修正は CHANGELOG_ja.txt を参照してください。
 
 セーブと GUI が保存するファイル
 

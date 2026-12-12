@@ -2,11 +2,13 @@
 
 [日本語](gui-jsonl_ja.md)
 
-Extract the runtime ZIP, open its directory, and run the following command. The GUI needs Python 3.10 or later, Tcl/Tk and a graphical display. Run `python -m tkinter` to open a test window. Rendering and clicks were verified on Windows 10 with Python 3.12.10 and Tk 8.6.15.
+Extract the runtime ZIP, open its directory, and run the following command. The GUI needs Python 3.10 or later, Tcl/Tk and a graphical display. Run `python -m tkinter` to open a test window.
 
 ```sh
 python -m tools.reference_gui "variant-folder" --engine PyEmuera.pyz
 ```
+
+On both Windows 10 and Linux, we ran the Tk client under CPython and PyPy and checked JPEG display, dialogue, combat, spell effects and the return to battle. The recorded pixel and game state checks used development build `0d22fcfc…`. We also tested translation settings and the translated text pane with local test services on both systems. The exact interactions tested varied by OS.
 
 In a source checkout, omit `--engine` to use the local Python sources. To play in a terminal, run `python PyEmuera.pyz "variant-folder"`. Terminal play and the reference client's `--stdio` and `--replay` modes work without Tk or a display.
 
@@ -78,7 +80,7 @@ Three host differences matter when comparing a recording across machines.
 | H02 · Host windows | Tk and WinForms use different window decorations, dialogs and default tooltip styling. | Compare the selected value, focus and applied setting. Use a screenshot when the appearance matters. |
 | H03 · Clocks | Timer granularity and the time it takes to display a frame can change wall-clock intervals. | Compare the first presentation acknowledgement, input ID and expiry event. |
 
-On Windows the runtime decodes images with GDI+. The standard-library path decodes PNG including 16-bit and Adam7 images, BMP including RLE4 and RLE8, the first frame of GIF images, 8-bit Huffman JPEG, and selected TIFF, ICO, WMF and EMF files. Supported TIFF inputs include some strip-based grayscale and RGB images and bilevel images with CCITT Modified Huffman, Group 3 (including mixed one- and two-dimensional rows) or Group 4 compression. The portable metafile path draws solid rectangles, ellipses, lines and polylines with supported pens, single and compound polygons with alternate or winding fill, and selected text records. It uses available system fonts for text. Font selection and rasterization can affect glyph shapes, advances and individual pixels. The reference GUI requires Tcl/Tk on the host.
+On Windows the runtime decodes images with GDI+. Linux and other non-Windows systems use the portable standard-library path, which decodes PNG including 16-bit and Adam7 images, BMP including RLE4 and RLE8, the first frame of GIF images, 8-bit Huffman JPEG, and selected TIFF, ICO, WMF and EMF files. Supported TIFF inputs include some strip-based grayscale and RGB images and bilevel images with CCITT Modified Huffman, Group 3 (including mixed one- and two-dimensional rows) or Group 4 compression. The portable metafile path draws solid rectangles, ellipses, lines and polylines with supported pens, single and compound polygons with alternate or winding fill, and selected text records. It uses available system fonts for text. Font selection and rasterization can affect glyph shapes, advances and individual pixels. The renderer can use the system FreeType library for CFF outlines when available.
 
 For uncompressed 8-bit RGB TIFF strips, the portable decoder follows Emuera's partial-read behavior. It reads a single strip using the image dimensions and displays a short strip as opaque black. A strip offset outside the available image data causes a load failure.
 

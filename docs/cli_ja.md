@@ -31,7 +31,7 @@ Windows では、実行用パッケージの `Start_PyEmuera.bat` にバリア�
 | `--debug` | `[IF_DEBUG]` ブロックを有効にします。既定では無効です。デバッグ有効で記録された JSON リプレイでも有効になります。 |
 | `--traceback` | 端末のエラー表示に Python のトレースバックやエンジン開発用のフレーム情報を追加します。既定では無効です。 |
 
-引数の解析後は `--jsonl-api`、`--describe`、`--analysis`、通常の CLI（プレイまたは `--check`）の順で実行モードが決まります。ヘルプとバージョン表示は引数の解析中に終了します。
+引数の解析後、`--translation-jsonl` は翻訳サービスを起動します。`--jsonl-api` とは同時に指定できません。それ以外は `--jsonl-api`、`--describe`、`--analysis`、通常の CLI（プレイまたは `--check`）の順で実行モードが決まります。`--jsonl-api` の既定は v1 で、`--jsonl-version 2` を指定すると v2 になります。このオプションは `--jsonl-api` と併用します。`--profile` は `--translation-jsonl` 専用です。ヘルプとバージョン表示は引数の解析中に終了します。
 
 ## 入力・リプレイ・VM の実行上限
 
@@ -99,8 +99,8 @@ python PyEmuera.pyz --analysis "対象A.ERB" "対象B.ERB" --analysis-root "バ�
 
 ## JSON Lines API
 
-`--jsonl-api` を指定すると、標準入力・標準出力で1行につき1つの JSON オブジェクトをやり取りする外部 API を起動します。既定では無効です。通常どおり `game` を指定し、入力にはプロトコル対応クライアントを使います。起動例は `python PyEmuera.pyz "バリアントフォルダー" --jsonl-api` です。入出力は API 専用の経路で処理します。プロトコル、設定、クライアント例は [JSON Lines API リファレンス](jsonl-api_ja.md) を参照してください。
+`--jsonl-api` を指定すると、標準入力・標準出力で1行につき1つの JSON オブジェクトをやり取りするランタイム API を起動します。既定では無効です。通常どおり `game` を指定し、入力にはプロトコル対応クライアントを使います。`--jsonl-version` を省略すると v1、`--jsonl-version 2` を指定するとフレーム・画像・ホスト操作・入力を扱う GUI プロトコルになります。入出力は API 専用の経路で処理します。[v1 API](jsonl-api_ja.md) と [v2 GUI プロトコル](gui-protocol_ja.md) を参照してください。
 
 ## GUI と翻訳サービス
 
-ゲームの標準入出力を GUI に接続するには `python PyEmuera.pyz "バリアントフォルダー" --jsonl-api --jsonl-version 2` を使います。`--jsonl-api` のみの起動は v1 です。翻訳は別プロセスで、たとえば `python PyEmuera.pyz --translation-jsonl --profile examples/translation/local-plamo3.json` として起動します。手動選択の `submit` と接続確認の `probe` はこのプロセスの標準入力に送る JSONL 要求です。参照 Tk GUI でプロファイルを選んで起動するオプションは `python -m tools.reference_gui` の `--translation-profile PATH` です。[GUI の操作](gui-jsonl_ja.md)・[翻訳要求と応答](translation-jsonl_ja.md)
+ゲームの標準入出力を GUI に接続するには `python PyEmuera.pyz "バリアントフォルダー" --jsonl-api --jsonl-version 2` を使います。`--jsonl-api` のみの起動は v1 です。翻訳は別プロセスで、たとえば `python PyEmuera.pyz --translation-jsonl --profile examples/translation/local-plamo3.json` として起動します。`--profile` で指定した設定は起動時に読み込みます。参照 Tk GUI では `--translation-profile PATH` で保存済み設定を指定できます。接続先の設定や有効化は GUI の **翻訳** メニューから行います。表示文やボタンを右クリックすると手動翻訳を要求しますが、`WAIT` 中は通常の右クリックがゲーム操作に使われるため、訳すときは Shift+右クリックを使います。`INPUTMOUSEKEY` 中の右クリックはゲームが受け取ります。[GUI の操作](gui-jsonl_ja.md)・[翻訳要求と応答](translation-jsonl_ja.md)

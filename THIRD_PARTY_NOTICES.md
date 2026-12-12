@@ -51,3 +51,17 @@ Test fixtures and verification data were created for PyEmuera: neutral ERB probe
 The ERB adaptations are Copyright (c) 2026 Meistertech-JP, MIT License. The original Zork I and Zork II text and source-derived material are Copyright (c) 2025 Microsoft, MIT License. Zork and Infocom may be trademarks of their respective owners. The ports are unofficial. [ZORKERB r30](https://github.com/Meistertech-JP/ZORKERB/releases/tag/r30)
 
 The runtime ZIP includes the full notices in `zorkerb/LICENSE`, `zorkerb/THIRD_PARTY_NOTICES.md`, `zorkerb/licenses/ZORK1-MIT.txt` and `zorkerb/licenses/ZORK2-MIT.txt`. The source ZIP keeps them under `examples/zorkerb/`. The upstream notices and upstream checksum list describe the original ZORKERB release, which included PyEmuera 3.0.0. Use the root checksum list to verify this distribution.
+
+## 7. Image and font resources
+
+Windows supplies GDI+ and its font and color management services. The portable
+renderer reads installed TrueType fonts. For CFF outlines it can also call
+[FreeType](https://freetype.org/) if available on the host. PyEmuera does
+not bundle these system libraries, fonts or ICC profiles. The bundled
+`cmyk-optical-rgb16be.bin` is a grid of independently measured RGB responses
+for CMYK inputs. The source archive includes the measurement procedure in
+`docs/cmyk-calibration.md`.
+
+The reference GUI uses the host Python installation of Tcl/Tk. Translation
+services and models run separately. No Tcl/Tk distribution, translation
+model or service credentials are included.

@@ -101,6 +101,12 @@ Below are four `params` objects for separate `host.reply` requests in an illustr
 
 Wait for each result. `put` returns cumulative `received_bytes`. Out-of-order chunks and identical overlaps are accepted. Dimensions are 1–8192 per axis and `total_bytes = width * height * 4`; twice this total must fit `upload_bytes`. A commit verifies coverage and destination generation before installing any bytes. Conflicting overlap, incomplete commit, stale generation, cancel (`upload:{"action":"cancel"}`), or timeout leaves the old image intact. An ordinary `result` cannot complete a pixel request. A failed operation can end ERB execution with a diagnostic. The process test uploads a 257 × 193 bitmap in reverse chunk order and checks the result through `GGETCOLOR`. See `tests/test_graphics_v2_process.py` in the source edition.
 
+### Reference GUI transfers
+
+The Windows drawing path can use a BGRA buffer directly. Pixel data on the wire uses RGBA8. When applying `display.patch`, the client checks resource identity and generation before reusing a cached image. The per-frame image budget is 128 MiB. For images of known size, the client issues up to four concurrent `asset.read` requests in chunks of 192 KiB.
+
+The client sends `frame.ack` after drawing. If image transfer fails, it withholds the ACK for the incomplete frame, clears the display and queued frames, releases image resources and stops the session.
+
 ## Host services and input
 
 Reply to `host.request` using `host.reply` with `request_id` and exactly one of `result,error,upload`. At most one host operation is active. `host.update` pushes viewport changes; initially both dimensions are required. Subsequent updates can be partial. Send `font_changed:true` after a font change. DPI changes also invalidate measurements. Focus transitions clear cached key state.

@@ -90,7 +90,12 @@ docs/gui-jsonl.md
 docs/gui-jsonl_ja.md
 docs/gui-protocol.md
 docs/gui-protocol_ja.md
+docs/images/game-cli.png
+docs/images/game-gui.png
 docs/images/gameplay-demo.webp
+docs/images/sprite-gui.png
+docs/images/translation-settings.png
+docs/images/translation.png
 docs/images/wireframe-demo.webp
 docs/jsonl-api.md
 docs/jsonl-api_ja.md

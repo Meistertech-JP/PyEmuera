@@ -4,9 +4,15 @@
 
 ## 3.2.0
 
-- Set up translation endpoints, models, languages and credentials in the Japanese or English reference GUI. PLaMo Translate presets select the model-specific prompt format.
-- Added JSONL v2 and a Tk client that receives frames, displays images and buttons, and sends input to the running game.
-- The client can translate displayed text while preserving the original button values, player input and text read by ERB. [GUI and translation setup](docs/gui-jsonl.md)
+- The new Tk reference GUI displays images, backgrounds, sprites and animations. It handles keyboard and mouse input, settings, diagnostics, restart and exit. The GUI runs in a separate process and communicates over JSONL v2. The CLI and JSONL v1 remain available.
+- [Translation settings](docs/gui-jsonl.md) let you choose the endpoint, model, languages and authentication for DeepL Free or Pro, OpenAI, LM Studio (including PLaMo Translate) and other OpenAI-compatible APIs. A separate service translates displayed text. Game input, button values, original strings and saves stay intact.
+- The GUI uses GDI+ on Windows and a portable image path on Linux and other systems. Support includes CMYK and YCCK JPEG color conversion and text in WMF and EMF files. See the [image format limits](docs/gui-jsonl.md).
+- The GUI receives frame updates as patches, checks resource generations before reusing cached images and fetches image chunks in parallel. It acknowledges frames after drawing and discards incomplete transfers. Tk now retains fewer images during continuous updates.
+- When `SWAP` operands have different types, the engine reports the error before calling functions in their subscripts. Parsing fixes cover disabled full-width spaces, continued lines and diagnostics for missing delimiters in formatted strings.
+- Character and save commands now match Emuera more closely in error location and warning count. A read-only save slot stays visible after `DELDATA` fails.
+- Waits preserve accepted text in the display history. Forced `TWAIT` still suspends execution for zero or negative durations. Fixes also cover key state, focus and mouse coordinates.
+
+See [verification scope](docs/features.md) for Windows and Linux regression results and the interactions tested in the GUI.
 
 ## 3.1.0
 

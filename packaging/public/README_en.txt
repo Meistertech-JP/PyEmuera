@@ -5,21 +5,44 @@ PyEmuera runs Emuera variants (ERB, ERH and CSV) in a terminal or GUI.
 It is an independent Python runtime based on Emuera1824+v24 behavior.
 Use it to play games, develop variants, replay inputs and connect tools.
 
-QUICK START
+FIRST GAME ON WINDOWS
 
-  Install Python 3.10 or later and extract PyEmuera-3.2.0-runtime.zip.
-  On Windows, drag a variant folder containing ERB and CSV onto
-  Start_PyEmuera.bat. To start from a terminal, run:
+  1. Install Python 3.10 or later from https://www.python.org/downloads/windows/
+  2. Right-click PyEmuera-3.2.0-runtime.zip and select Extract All.
+  3. Copy PyEmuera.pyz into your game folder and double-click it.
+
+      Game folder
+        + ERB/
+        + CSV/
+        + emuera.config  (if present)
+        + Emuera.exe     (you can keep it)
+        + PyEmuera.pyz   <- copy here
+
+  If Windows asks which app to use, choose Python. If the file does not open
+  or you prefer to keep it separate, drag the game folder onto Start_PyEmuera.bat
+  in the extracted runtime. 日本語版は README_ja.txt です。
+
+PLAY IN A WINDOW
+
+  Copy PyEmuera.pyz and the complete tools and examples folders from the
+  runtime into the game folder. The examples folder contains translation
+  profiles. In the game folder, Shift-right-click an empty area to open
+  PowerShell, or type cmd in the Explorer address bar and press Enter. Run
+
+      python -m tools.reference_gui . --engine PyEmuera.pyz
+
+  The dot means the current game folder. The GUI requires Tcl/Tk and a
+  graphical display. Run python -m tkinter to check that a window opens.
+  If the game already has folders with those names, keep the runtime separate.
+  Run either command below from the extracted runtime and replace
+  variant-folder with the path to the game. The first command starts text
+  mode and the second opens the GUI. Use python3 on Linux if needed.
 
       python PyEmuera.pyz "variant-folder"
-
-  Use python3 if needed. To play in a window, use a Python build with
-  Tcl/Tk and run this command from the extracted runtime directory:
-
       python -m tools.reference_gui "variant-folder" --engine PyEmuera.pyz
 
-  The reference GUI displays images and sprites and supports buttons
-  and mouse input. Audio playback is unsupported. 日本語版は README_ja.txt です。
+  Choose PyEmuera → 表示言語 → English, then Translation → Translation settings…
+  to select a provider and languages. Back up your game before saving settings.
 
 BUNDLED GAMES
 
@@ -56,13 +79,12 @@ PYPY
 
 SMARTPHONE TERMINALS
 
-  Use the same pyz as on a PC with a Python 3.10 or later terminal app.
-  Run the python or python3 command under Quick Start. The app needs
-  access to the variant files and permission to write saves.
+  To try the text version, use a Python 3.10 or later terminal app with
+  access to game files and permission to write saves. We have not tested
+  this environment with 3.2.0.
 
 TRANSLATION AND EXTERNAL CLIENTS
 
-  On first launch, choose PyEmuera → 表示言語 → English.
   For translation, open Translation → Translation settings… and select DeepL Free
   or Pro, OpenAI, LM Studio (PLaMo Translate or another model), or another
   OpenAI-compatible API. Choose the languages and test the connection. With
@@ -70,8 +92,14 @@ TRANSLATION AND EXTERNAL CLIENTS
   its ID. Enabling translation sends eligible visible text to the endpoint.
   The game receives the original input and button values.
 
+  Translation runs automatically when enabled. Right-click text to translate
+  a line. Use Shift + right-click during message waits. INPUTMOUSEKEY gives
+  the game priority over translation. Ordinary play works offline. Remote
+  translation needs an internet connection and may send names shown in-game.
+
   Use an existing key or enter a masked key just for this session. On Windows,
-  saving a key stores it in the current user's environment. The GUI asks before
+  saving a key stores it in the current user's environment. On Linux it goes
+  into a user-only plain-text file in the settings folder. The GUI asks before
   replacing an existing value. Other programs running as that user can read it.
   For an endpoint of your own, configure a separate key. See docs/gui-jsonl.md
   for connection setup, profile import/export and preference locations.
@@ -86,13 +114,15 @@ TRANSLATION AND EXTERNAL CLIENTS
   docs/translation-jsonl.md for the translation protocol. The source ZIP
   contains the v1 specification at docs/jsonl-api.md.
 
-CHANGES IN 3.1.0
+CHANGES IN 3.2.0
 
-  Version 3.1.0 introduced compatibility fixes for saving and loading,
-  changes to initialization, expression evaluation and loops, and a
-  JSONL API for reading state, choices and variables and sending input.
-  The 3.1.0 terminal runtime also supported some internal bitmap
-  and sprite operations.
+  The reference GUI displays backgrounds, sprites and animation and accepts
+  keyboard and mouse input. The terminal displays text. Audio is unsupported.
+  This release also fixes input history, save handling, evaluation order and
+  syntax diagnostics. The formal regression suite ran under CPython on
+  Windows 10 and Linux. During development, selected game routes covering
+  image display and the return from battle ran under CPython and PyPy on
+  both systems. See docs/gui-jsonl.md for graphics support and limitations.
 
 SAVES AND GUI FILES
 

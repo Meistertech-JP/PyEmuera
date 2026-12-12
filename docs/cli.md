@@ -31,7 +31,7 @@ For the bundled sample in the runtime ZIP, try `python PyEmuera.pyz sample --inp
 | `--debug` | Enable `[IF_DEBUG]` blocks. Off by default. A JSON replay recorded with debug enabled also enables them. |
 | `--traceback` | Add Python traceback information or engine developer frames to terminal error output. Off by default. |
 
-After argument parsing, dispatch priority is `--jsonl-api`, `--describe`, `--analysis`, then the regular CLI path (play or `--check`). Help and version exit during parsing.
+After argument parsing, `--translation-jsonl` starts the translation service; it is mutually exclusive with `--jsonl-api`. Otherwise dispatch is `--jsonl-api`, `--describe`, `--analysis`, then the regular CLI path (play or `--check`). `--jsonl-api` defaults to v1; `--jsonl-version 2` selects v2 and is only valid with `--jsonl-api`. `--profile` is only valid with `--translation-jsonl`. Help and version exit during parsing.
 
 ## Input, replay, and VM limits
 
@@ -99,8 +99,8 @@ Both path modifiers require `--analysis`. Omit the positional `game` argument, `
 
 ## JSON Lines API
 
-`--jsonl-api` starts the external API over standard input and output, one JSON object per line. It is off by default. Supply `game` as usual and use a protocol client for input. For example, run `python PyEmuera.pyz "variant-folder" --jsonl-api`. The API uses its own output and input handling. See the protocol, supported settings, and client examples in the [JSON Lines API reference](jsonl-api.md).
+`--jsonl-api` starts the external runtime API over standard input and output, one JSON object per line. It is off by default. Supply `game` as usual and use a protocol client for input. Omitting `--jsonl-version` selects v1; `--jsonl-version 2` selects the GUI protocol for frames, images, host actions and input. The API uses its own output and input handling. See the [v1 API](jsonl-api.md) and [v2 GUI protocol](gui-protocol.md).
 
 ## GUI and translation service
 
-Start the game pipe with `python PyEmuera.pyz "variant-folder" --jsonl-api --jsonl-version 2`. Using `--jsonl-api` alone selects v1. Start translation in a separate process, for example `python PyEmuera.pyz --translation-jsonl --profile examples/translation/local-plamo3.json`. Send manual selection (`submit`) and readiness checks (`probe`) as JSONL requests on that child's stdin. To select a profile at startup in the reference Tk GUI, pass `--translation-profile PATH` to `python -m tools.reference_gui`. [GUI controls](gui-jsonl.md) · [Translation requests and replies](translation-jsonl.md)
+Start the game pipe with `python PyEmuera.pyz "variant-folder" --jsonl-api --jsonl-version 2`. Using `--jsonl-api` alone selects v1. Translation runs in a separate process: for example, `python PyEmuera.pyz --translation-jsonl --profile examples/translation/local-plamo3.json`. The profile passed with `--profile` is read at startup. A reference Tk GUI can instead select a saved profile with `--translation-profile PATH`. The GUI's **Translation** menu controls service setup and enablement; right-clicking eligible text or a button requests a manual translation, except that `WAIT` prompts use Shift+right-click so an ordinary right-click can retain its game-control behavior. During `INPUTMOUSEKEY`, the game receives the right-click. [GUI controls](gui-jsonl.md) · [Translation requests and replies](translation-jsonl.md)

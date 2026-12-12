@@ -112,3 +112,22 @@ ZORKERB I・II は非公式の ERB 移植です。移植部分は Meistertech-JP
 原作に由来する文章・コードは Microsoft の著作物で、各 MIT License
 の全文を上記のパスに収録しています。本配布物の照合には ZIP 直下の
 SHA256SUMS.txt を使用します。zorkerb 内の一覧は原版 r30 の記録です。
+
+Image and font resources / 画像とフォント
+
+Windows supplies GDI+ and its font and color management services. The portable
+renderer reads installed TrueType fonts. For CFF outlines it can also call
+FreeType (https://freetype.org/) if available on the host. PyEmuera does
+not bundle these system libraries, fonts or ICC profiles. The bundled
+cmyk-optical-rgb16be.bin is a grid of independently measured RGB responses
+for CMYK inputs. The source archive includes the measurement procedure in
+docs/cmyk-calibration.md.
+
+GDI+ や任意の FreeType は OS 側にあるものを利用します。ライブラリ本体、
+フォント、ICC プロファイルは同梱していません。CMYK の色変換には独自に
+測定した RGB 応答表を収録しています。再測定の手順はソース版の
+docs/cmyk-calibration_ja.md を参照してください。
+
+The reference GUI uses the host Python installation of Tcl/Tk. Translation
+services and models run separately. No Tcl/Tk distribution, translation
+model or service credentials are included.

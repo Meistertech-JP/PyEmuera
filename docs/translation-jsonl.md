@@ -15,6 +15,12 @@ python run_pyemuera.py --translation-jsonl --profile examples/translation/local-
 
 The service also starts with `--translation-jsonl` alone. Wait for `type:"hello"`; it advertises `protocol:"pyemuera.translation.1"`, the seven methods, status and `profile_generation`. Generation starts at `"0"` without a profile and at `"1"` with a valid startup profile. An invalid startup profile produces an error with `id:null` and exit code 2.
 
+## Providers and verification scope
+
+The service has separate DeepL, OpenAI chat/completions, and OpenAI-compatible transports. The reference GUI supplies presets for DeepL Free and Pro, OpenAI, LM Studio with PLaMo Translate or other chat models, and user-configured OpenAI-compatible endpoints. A profile selects the transport, endpoint, model, languages and any provider-specific prompt settings; credentials are supplied separately and are not embedded in exported GUI profiles. The PLaMo 3 bundled profile uses a 1,024-token output limit. See [GUI setup and credential storage](gui-jsonl.md#translate-displayed-text).
+
+Development build `e821a0802ecaaac207c1a0e0c5f52e010808556dd7903c5cacbb5a087db82117` translated in both directions with DeepL Free, PLaMo Translate in LM Studio and the official OpenAI endpoint. See `dev/3.2.0/acceptance.jsonl` in the source edition. The formal regression (pyz `72db8900…`) exercised requests and responses with local test services and synthetic credentials. Check connectivity separately for DeepL Pro and other compatible endpoints.
+
 Use UTF-8 JSON, one object per line, followed by LF. Flush each request and continuously drain stdout on a reader thread or event loop. Keep stderr separate. Each request has a client-chosen `id` (integer or string of up to 256 characters), `method` and an object `params` (defaults to `{}`). The optional `protocol` must match when supplied. Use a distinct ID for each outstanding request. The request line limit is 1 MiB, including LF.
 
 The following Python adapter takes either engine path above. Call `start_translation(engine, None)` for the exchange below. Drain `inbox` on the GUI event loop (`None` means EOF); have a single I/O producer call `send` so requests stay in order.
