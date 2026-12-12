@@ -47,3 +47,20 @@ The [3.2.0 GUI inventory](../dev/3.2.0/gui-inventory.jsonl) maps the v24 source 
 | Replay Survey cases | Python 3.10 and the standard library for Survey replay modes; its `regression` mode requires Python 3.11 or later. |
 
 The 3.2.0 baseline measurement on Linux PyPy used system Tcl/Tk 8.6.17 because the bundled Tcl failed to load. Check that `pypy3 -m tkinter` opens a window with your chosen interpreter.
+
+## Results for the 3.5.0 candidate
+
+On 12 December 2026, we ran the release suite against the same `PyEmuera.pyz` (SHA-256 starting with `f6f46e8a`). CPython 3.12.10 on Windows passed 4,389 tests and skipped 10. CPython 3.14.10 on Linux passed 4,372 and skipped 27. Neither run had failures or errors. All 109 new tests passed on both systems.
+
+### CLI timing for the bundled ZORKERB I
+
+We replayed the same eight inputs on 3.2.0 (`091f916d`) and this candidate, timing each new process from launch to exit. The host was a Windows 10 PC with a Ryzen 7 5800X. Alpine Linux 3.24.4 ran in QEMU with four virtual CPUs. Within each environment, we alternated the order of the two versions, excluded the first pair and measured eight more pairs.
+
+| Environment | 3.2.0 median | 3.5.0 median | Time saved | 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| Windows CPython 3.12.10 | 2672 ms | 2305 ms | 13.5% | 9.6% to 18.6% |
+| Linux CPython 3.14.10 | 2852 ms | 2508 ms | 12.4% | 9.2% to 15.7% |
+| Windows PyPy 8.0.1 | 4787 ms | 4788 ms | 3.6% | -9.5% to 7.8% |
+| Linux PyPy 8.1.1 | 5479 ms | 5242 ms | 2.8% | -1.9% to 22.2% |
+
+Time saved uses the median of the paired ratios and can differ from the ratio of the two medians. The intervals use 20,000 bootstrap resamples of pairs. Both CPython runs were faster. Both PyPy intervals include zero, so the effect on PyPy is inconclusive. This short route does not measure GUI rendering or establish a ranking between operating systems.
