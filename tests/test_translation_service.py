@@ -152,9 +152,21 @@ class ServiceCase(unittest.TestCase):
         with self.assertRaises(ProviderError): self.submit("prompt","Old prompt")
 
     def test_group_member_revision_and_profile_cancel_waiting_and_running(self):
-        gate=self.blocked()
+        # "started" marks dequeue. Cancellation can still win before the
+        # provider is called, so synchronize with the call we intend to cancel.
+        gate = threading.Event()
+        entered = threading.Event()
+        self.addCleanup(gate.set)
+
+        def translate(text):
+            entered.set()
+            gate.wait(5)
+            return "result:" + text
+
+        self.translate = translate
         ids=self.observe(node("n","Open",paragraph_id="p"),node("t"," Door",paragraph_id="p"))["job_ids"]
         self.event("started",ids[0])
+        self.assertTrue(entered.wait(3), "provider was not entered")
         self.observe(node("t"," Sky",revision="2",paragraph_id="p"))
         self.event("cancelled",ids[0])
         j=self.submit("other","Else")
