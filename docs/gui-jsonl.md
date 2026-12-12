@@ -30,7 +30,7 @@ The interface starts in Japanese. Choose **PyEmuera → 表示言語 → English
 | Control | How to use it |
 | --- | --- |
 | File | Restart, save or copy the original log, return to the title screen, reload all code, a folder or selected files, or exit. To copy a log, select text in the preview and choose **Copy**. Some actions depend on the game state. |
-| Input field | Right-click for editing and macros. With macros enabled, switch groups with Ctrl+0 through Ctrl+9. Use Shift+F1 through Shift+F12 to store the current text and F1 through F12 to recall it. Changes are saved to `macro.txt`. |
+| Input field | Right-click for editing and macros. With macros enabled, switch groups with Ctrl+0 through Ctrl+9. Use Shift+F1 through Shift+F12 to store the current text and F1 through F12 to recall it. Changes are saved to `macro.txt`. Enter `red\nblue` to submit two successive answers. Esc stops the remaining entries. At a value prompt, Esc submits nonempty text with message skipping. |
 | Help → Settings | Edit 64 settings on eight tabs named Environment, Display, Window, Font, System, System 2, Compatibility and Analysis. The six file-only settings stay outside the dialog. |
 | Debug | Start with `python PyEmuera.pyz --gui --debug "variant-folder"` to show this menu. Press Ctrl+D to open the debug window and Ctrl+R to refresh it. Open **Configuration → Configure…** in that window to edit the seven debug settings. |
 
@@ -39,6 +39,8 @@ The runtime reads `CSV/_default.config` (or `CSV/default.config`), then `emuera.
 **Save** writes to `emuera.config` for the next launch. **Save and restart** restarts the game after saving. Debug settings go to `debug/debug.config` and take effect the next time the configuration is loaded. **Cancel** or the dialog's close button discards the edits. Emuera reads these shared files on its next launch from the same folder.
 
 Scroll up to see default text in the log color. Text with an explicit HTML color keeps that color. Scrolling back to the bottom restores the normal palette.
+
+In a sequence, `(1\n)*3` repeats the text including the separator. A trailing separator adds an empty answer. To prevent excessive expansion, the GUI limits input and intermediate strings to 1,048,576 characters and nesting to 64 levels.
 
 ### Multiple instances and save locations
 

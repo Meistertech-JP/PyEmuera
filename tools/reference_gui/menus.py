@@ -7,9 +7,9 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
 from .chunks import fetch
-from .client import Client
+from .client import Client, KEY_WAITS
 from .cli_switch import CliSwitch
-from .macros import Macros
+from .macros import InputSequence, Macros
 from .dialogs import DebugDialog, SettingsDialog, show_exit_confirmation
 from .i18n import text
 from .main_dialogs import TextPreview
@@ -84,6 +84,7 @@ class GameClient(MainInput, Client):
         self.end_reason = None
         self.debug_visible = False
         self.macros = Macros(self.game)
+        self.sequence = InputSequence(self)
         self.allow_macros = True
         self.context = None
         super().__init__(root, runtime, translation, engine=engine)
@@ -92,6 +93,7 @@ class GameClient(MainInput, Client):
 
     def destroyed(self, event):
         if event.widget == self.root:
+            self.sequence.stop()
             self.status.trace_remove("write", self.status_trace)
             if self.feedback_job is not None:
                 self.root.after_cancel(self.feedback_job)
@@ -208,6 +210,7 @@ class GameClient(MainInput, Client):
     def handle(self, msg):
         new_epoch = self.epoch is not None and int(msg.get("epoch", self.epoch)) > int(self.epoch)
         if new_epoch:
+            self.sequence.stop()
             self.errbacks.clear()
             self.available_actions.clear()
             self.end_reason = None
@@ -223,6 +226,7 @@ class GameClient(MainInput, Client):
         self.cli_switch.observe(msg)
         if self.closed or msg.get("epoch") != self.epoch:
             return
+        self.sequence.event(msg)
         if handler and msg.get("ok") is False:
             handler(msg["error"]["message"])
         event = msg.get("event")
@@ -488,7 +492,17 @@ class GameClient(MainInput, Client):
         if self.debug_window and self.debug_window.winfo_exists():
             self.debug_window.refresh()
 
-    def submit(self, event=None, value=None):
+    def entry_key_action(self, symbol, kind):
+        # Client.key still publishes down/up, but a cancellation must not consume the wait.
+        if self.sequence.parts is not None:
+            return self.sequence.stop if symbol == "Escape" else lambda: None
+        if symbol == "Escape" and kind and kind not in KEY_WAITS and self.entry_text.get():
+            return lambda: self.submit(key_skip=True)
+        return None
+
+    def submit(self, event=None, value=None, *, key_skip=False):
+        if self.sequence.parts is not None:
+            return "break"
         if value is None and self.input and self.entry.get().startswith("@") and len(self.entry.get()) > 1:
             if "one_" not in self.input["kind"] and self.input["kind"] != "mousekey":
                 if self.available_actions.get("system_command") is False:
@@ -503,4 +517,12 @@ class GameClient(MainInput, Client):
                 self.rpc("app.invoke", {"action": "system_command", "command": command,
                                         "input_id": wait["input_id"]}, clear_command)
                 return "break"
+        if value is None and self.input and self.input["kind"] != "mousekey":
+            text = self.entry_text.get()
+            if "one_" in self.input["kind"]:
+                if self.single_submitted is self.input:
+                    return "break"
+                text = text[len(self.one_prefix):]
+            if key_skip or any(token in text for token in ("(", "\\n", "\\e", "\n", "\r")):
+                return self.sequence.start(text, key_skip)
         return super().submit(event,value)

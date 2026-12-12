@@ -524,6 +524,9 @@ class Client(TranslationLayout):
                      "scroll_y": max(0,round(self.canvas.canvasy(0))), "action": action, "button": button, **extra},
                      remember)
 
+    def entry_key_action(self, symbol, kind):
+        return None
+
     def key(self, event, down):
         if not self.attached or self.runtime.error is not None:
             return
@@ -550,9 +553,14 @@ class Client(TranslationLayout):
         enter_key = return_key or event.keysym == "Escape"
         typed_wait = (down and return_key and kind in ("wait", "timed_wait")
                       and bool(self.entry_text.get()))
-        if down and (kind == "mousekey" or (enter_key and kind in KEY_WAITS and not typed_wait)):
+        action = (self.entry_key_action(event.keysym, kind)
+                  if down and enter_key and kind != "mousekey" else None)
+        if down and (kind == "mousekey" or (enter_key and kind in KEY_WAITS and not typed_wait and not action)):
             params["input_id"] = self.input["input_id"]
         self.request("input.key", params)
+        if action:
+            action()
+            return "break"
         if not down:
             return
         if kind == "mousekey":

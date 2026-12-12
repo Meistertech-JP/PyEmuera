@@ -659,7 +659,10 @@ class Session:
         if (text == "" and kind in ("timed_integer", "timed_one_integer")
                 and (self.deadline is not None or self.timer_after_paint)):
             return {"accepted":False}
-        return self.accept(text)
+        skip = p.get("message_skip", False) if method == "input.submit" else False
+        if type(skip) is not bool:
+            raise ProtocolError("invalid_params", "message_skip must be boolean")
+        return self.accept(text, message_skip=skip)
 
     def accept(self, value, *, message_skip=False):
         wait = self.wait

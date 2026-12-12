@@ -131,7 +131,7 @@ Windows の描画処理では BGRA バッファーを直接利用できる場合
 
 | メソッド | パラメーターと動作 |
 | --- | --- |
-| `input.submit` | `{"input_id":"1","value":{"type":"integer","value":"7"}}`。整数は符号付き Int64 の**十進文字列**。文字列入力やキー待ちは `type:"string"` で原文を送る。空 Enter は待機が要求する型の `""`。既定値のない整数待ちでは拒否される。主な kind は `integer,string,one_integer,one_string`、それらの `timed_` 付き、`wait,key_wait,timed_wait,mousekey`。`mousekey` はキー・ポインターイベントを使う。 |
+| `input.submit` | `{"input_id":"1","value":{"type":"integer","value":"7"}}`。整数は符号付き Int64 の**十進文字列**。文字列入力やキー待ちは `type:"string"` で原文を送る。空 Enter は待機が要求する型の `""`。既定値のない整数待ちでは拒否される。主な kind は `integer,string,one_integer,one_string`、それらの `timed_` 付き、`wait,key_wait,timed_wait,mousekey`。`mousekey` はキー・ポインターイベントを使う。 省略可能な真偽値 `message_skip` の既定は false。true なら今回の値の受理と同時に文章送りを始め、値入力や強制停止で止まる。連続入力の展開はGUIが行う。 |
 | `input.edit` | `{input_id,text}`。ホストを介して入力欄の内容を変更し、入力待ちは継続する。 |
 | `input.key` | `{keycode,down,state?,keyboard_state?,keydata?,input_id?}`。`keycode` は仮想キー 0～255、`down` は真偽値。任意の `state` は符号付き16ビット値、`keydata` は修飾ビットを含む WinForms の非負のキーコード。`input_id` を省略すると状態だけを更新する。現行待機でキーを離した場合も状態更新のみ。押下時はキー待ち・生マウスキー待ちを解除できる。 |
 | `input.pointer` | `{input_id,frame_id,layout_revision,x,y,action,button?,delta?,scroll_y?}`。**提示済み**のフレームとレイアウト世代、描画領域左上基準の px 座標を送る。`down` のボタン番号1～5は左・中央・右・X1・X2。`wheel` は符号付き `delta` を使う。通常の文字列入力待ちで数字ボタンを左クリックすると、その数値の十進文字列が ERB に渡る（例：`[ 34]` → `RESULTS == "34"`）。文字列ボタンは元の文字列を渡す。整数入力待ちでは数字ボタンの整数値が渡る。画像マップへのクリックだけでは通常入力は進まない。 |

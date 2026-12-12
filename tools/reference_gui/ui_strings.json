@@ -299,6 +299,10 @@
     "ja": "マクログループ{number}に設定",
     "en": "Switched to macro group {number}"
   },
+  "input.macro_limit": {
+    "ja": "連続入力が長すぎるか、括弧の入れ子が深すぎます。",
+    "en": "The input sequence is too long or nested too deeply."
+  },
   "input.macro_error": {
     "ja": "macro.txt にマクロを保存できませんでした。",
     "en": "Could not save the macros to macro.txt."

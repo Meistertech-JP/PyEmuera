@@ -3758,6 +3758,7 @@ tests/test_350_back_compatibility.py
 tests/test_350_compati_call_event.py
 tests/test_350_debug_dialog.py
 tests/test_350_debug_replies.py
+tests/test_350_input_sequence.py
 tests/test_350_launch.py
 tests/test_350_launch_zipapp.py
 tests/test_350_locals.py
