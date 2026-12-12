@@ -2,7 +2,7 @@
 
 [English](README_en.md) · [3.2.0 をダウンロード](https://github.com/Meistertech-JP/PyEmuera/releases/tag/v3.2.0) · [変更履歴](CHANGELOG_ja.md)
 
-PyEmuera は、Emuera 用のゲーム（バリアント）を Python で遊べる互換エンジンです。Emuera 1.824+v24 の動作をお手本にしています。Emuera 専用バリアントが動く高機能な eramaker のような感じです。
+PyEmuera は、Emuera 用のゲーム（バリアント）を Python で遊べる互換エンジンです。Emuera 1.824+v24 の動作をお手本にしています。当初は Emuera 専用バリアントが動く高機能な eramaker のような感じでしたが GUI もつきました。
 
 3.2.0 では、画像やボタンを表示するウィンドウで遊べるようになりました。翻訳を有効にするとゲームの原文と訳文を見比べられます。
 
