@@ -168,7 +168,9 @@ python -X utf8 tools/replay_survey_save_load.py --all --run --pyz PyEmuera.pyz -
 | `characterization` | 22 | Python 内部の挙動を調べる別枠 |
 | `all` | 4,445 | 上記 2 区分の合計 |
 
-この表は試験の対象数です。最終候補の合否は、同じビルドで実行した Windows・Linux の結果から判定します。3.2.0 との比較は退行検出に使い、本家互換性は Emuera の保存観測と照合します。[開発・受入計画](dev/3.5.0/README_ja.md)
+2026年12月13日の正式回帰では、Windows 10（CPython 3.12.10）で 4,413 件が合格し、10 件をスキップしました。Alpine Linux（CPython 3.14.10）では 4,393 件が合格し、30 件をスキップしました。どちらも失敗とエラーは 0 件です。両環境で合格したのは 4,383 件、片方でのみ対象となるのは 40 件です。測定時の pyz の SHA-256 は `e0a5f2a3e62880334901c2ff3f51b90ad8a015161993a309bf3dda7513868bf6` です。配布用 pyz では同梱文書を更新し、実行コードと仕様データの一致を確認しています。
+
+3.2.0 との比較は退行検出に使い、本家互換性は Emuera の保存観測と照合します。[開発・受入計画](dev/3.5.0/README_ja.md)
 
 Windows で本家の実行を伴う表示比較も含める場合は、`SURVEY_REPO` に Emuera Compatibility Survey の展開先または Git 作業ツリーを指定し、`PYEMUERA_NATIVE_DISPLAY_TEST=1` を設定してから実行してください。`vendor/emuera/Emuera1824-v24-with-notices.zip` を優先し、手元にない場合のみ Git の固定オブジェクトを読みます。ZIP と実行ファイルの両方を SHA-256 で照合します。
 

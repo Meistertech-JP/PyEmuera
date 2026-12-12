@@ -36,6 +36,8 @@ Ordinary play works offline. Translation sends eligible text, including any name
 <details>
 <summary>View translation settings and examples</summary>
 
+These screenshots use sample text and prepared translations.
+
 ![Translation service setup](docs/screenshots/translation-setup.png)
 
 ![Docked translation panel](docs/screenshots/translation-docked.png)
@@ -64,8 +66,9 @@ Choose **PyEmuera → Restart in CLI** at an ordinary input prompt to start the 
 - Loading skips redundant function searches. Expression evaluation takes a shorter path for ordinary local variables. See the [optimization trials in Japanese](dev/3.5.0/P2_ja.md) for the individual measurements.
 - Terminal play, JSONL v1 and v2, analysis and replay remain available. Audio playback is unsupported. See [features and limits](docs/features.md).
 - The GUI answers text width requests sooner. Image transfers can send just the changes or a single fill color and apply lossless compression when it saves space. On Windows, GDI+ backs up a smaller region for rollback. Tk updates can convert just the changed rows.
+- On Windows, incoming messages can wake the GUI. For images with two distant groups of changed rows, Tk can skip converting the unchanged rows in between. The engine samples several parts of a chunk to decide whether to compress it.
 
-
+In a full RASTERB run with the same inputs on Windows 10 and CPython 3.12.10, the game reported 25.84 fps with the 3.2.0 reference GUI and 34.81 fps with the 3.5.0 GUI. These are single runs, not monitor refresh rates. Average GUI process CPU use went from 19.0% to 42.0% of one logical processor. Throughput and CPU use depend on the game and environment.
 
 <details>
 <summary>View graphics and settings</summary>

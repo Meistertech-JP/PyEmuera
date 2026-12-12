@@ -34,6 +34,24 @@ See the [CLI reference](cli.md) and `python PyEmuera.pyz --help` for launch opti
 
 The **4,423 release tests** for 3.5.0 include 4,290 from 3.2.0 and 133 additions. Another 22 tests characterize Python internals and are counted separately. Compatibility checks use observations from Emuera. Comparisons with 3.2.0 check for regressions. [Developer guide in Japanese](../README_DEVELOPERS_ja.md#製品の正式回帰)
 
+On 13 December 2026, 4,413 tests passed and 10 were skipped on Windows 10 (CPython 3.12.10). On Alpine Linux (CPython 3.14.10), 4,393 passed and 30 were skipped. There were no failures or errors. Of the 4,423 tests, 4,383 passed on both systems and 40 applied to just one. The tested zipapp had SHA-256 `e0a5f2a3e62880334901c2ff3f51b90ad8a015161993a309bf3dda7513868bf6`. The distribution updates the bundled documentation. Its executable code and specification data match the tested build.
+
+For both CPython and PyPy, all 2,898 main scenarios matched the recorded Emuera behavior within the tested scope on Windows. On Linux, 2,888 matched and 10 showed environment-specific differences. We rechecked 114 display and input scenarios, including 32 image cases, and retained results from earlier builds of this version for unaffected conditions. Some checks require a separate path such as the GUI. In `TWAITZERO01`, for example, Emuera remains in the forced wait without resuming on its own.
+
+### What the game benchmarks cover
+
+We compared 3.2.0 with a development build of 3.5.0 on Windows 10 with CPython 3.12.10. Each CLI run started a new process and used the same inputs for both versions. The table gives median elapsed times after excluding the first pair.
+
+| Game | Inputs and pairs included | 3.2.0 | 3.5.0 development build |
+| --- | --- | ---: | ---: |
+| ZORKERB I | 8 inputs, 8 pairs | 2.60 s | 2.22 s |
+| eratohoW | 81 inputs up to the next input request, 8 pairs | 62.85 s | 56.91 s |
+| ZORKERB II | 7 inputs, 3 pairs | 3.38 s | 2.87 s |
+
+These measurements cover specific VM paths. We did not repeat these runs on the distribution files or time complete playthroughs. ZORKERB II had a small sample, and its PyPy results were inconclusive on both systems.
+
+In the GUI we ran the full RASTERB demo and played through dialogue and combat in 東方スペル紀行 with both normal and skipped effects. The number of frames shown and the last effect frame can vary with elapsed time. We evaluated fixed drawing sequences separately. High-entropy images may show no reduction in transfer size. Drawing many rectangles did not consistently become faster.
+
 On Windows, incoming messages can wake the GUI, reducing the CPU time spent checking an empty queue. When two regions change far apart in an image, Tk can skip converting the rows between them. The transfer code now samples more parts of each large chunk before deciding whether to compress it.
 
 [Graphics requirements for PyPy on Linux](gui-jsonl.md)

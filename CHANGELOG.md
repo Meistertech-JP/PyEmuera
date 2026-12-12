@@ -13,6 +13,8 @@
 - GUI image updates can negotiate `asset.delta` for RGBA8 spans and solid-color images. Optional `asset.zlib` compresses image-read chunks. The runtime checks image generations and CRC32, falls back to a full read when a delta cannot be applied, and the Tk client retains fewer images during continuous updates. Image-fetch and decompression work varies with image content and environment.
 - On Windows, incoming messages can wake the GUI, reducing the CPU time spent checking an empty queue. When two regions change far apart in an image, Tk can skip converting the rows between them. The transfer code now samples more parts of each large chunk before deciding whether to compress it.
 
+In a full RASTERB run with the same inputs on Windows 10 and CPython 3.12.10, the game reported 25.84 fps with the 3.2.0 reference GUI and 34.81 fps with the 3.5.0 GUI. These are single runs, not monitor refresh rates. Average GUI process CPU use went from 19.0% to 42.0% of one logical processor. Throughput and CPU use depend on the game and environment.
+
 ## 3.2.0
 
 - The new Tk reference GUI displays images, backgrounds, sprites and animations. It handles keyboard and mouse input, settings, diagnostics, restart and exit. The GUI runs in a separate process and communicates over JSONL v2. The CLI and JSONL v1 remain available.
