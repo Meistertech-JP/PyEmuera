@@ -15,9 +15,10 @@ from .dialogs import show_copyable_text
 from .chunks import fetch
 from .pictures import ByteCache, PhotoCache, Pictures, file_cache_key, key
 from .tooltip import Tooltip
+from .translation_layout import TranslationLayout
 from .translation_labels import error_text, label as translation_label
 from .i18n import text
-from .ui_settings import load_language, save_language
+from .ui_settings import load_gui_settings, save_language
 from .wire import BUNDLED_PROFILES, PROTOCOL, ROOT, Pipe, default_engine, engine_command, translation_settings
 
 
@@ -40,10 +41,11 @@ class TranslatedUnit:
                    for node_id, revision in self.source_refs)
 
 
-class Client:
+class Client(TranslationLayout):
     def __init__(self, root, runtime, translation=None, *, engine=None):
         self.root, self.runtime, self.translation = root, runtime, translation
-        self.ui_language = load_language()
+        self.gui_settings = load_gui_settings()
+        self.ui_language = self.gui_settings["language"]
         self.engine = Path(engine) if engine is not None else default_engine(ROOT)
         self.translation_credential_names = set()
         self.session = self.epoch = self.input = None
@@ -70,10 +72,12 @@ class Client:
         self.closed = False
         self.runtime_failed = False
         root.title("PyEmuera")
-        panel = self.display_area = ttk.Frame(root)
+        split = self.translation_split = ttk.Panedwindow(root, orient="vertical")
+        split.grid(row=1, column=0, sticky="nsew")
+        panel = self.display_area = ttk.Frame(split)
         root.columnconfigure(0, weight=1)
         root.rowconfigure(1, weight=1)
-        panel.grid(row=1, column=0, sticky="nsew")
+        split.add(panel, weight=4)
         self.canvas = tk.Canvas(panel, background="white", highlightthickness=0,
                                 borderwidth=0, yscrollincrement=1)
         scroll = self.canvas_scroll = ttk.Scrollbar(panel, orient="vertical", command=self.scroll)
@@ -92,20 +96,19 @@ class Client:
         self.tooltip_settings = {}
         self.canvas.bind("<Leave>", self.leave)
         self.transcript = tk.StringVar(root)
-        self.translation_pane = ttk.Frame(root)
-        self.translation_pane.grid(row=2, column=0, sticky="ew")
-        translated_text = tk.Text(self.translation_pane, height=3, width=1, wrap="word", state="disabled",
-                                  font="TkDefaultFont", borderwidth=0)
-        overlay_scroll = ttk.Scrollbar(self.translation_pane, command=translated_text.yview)
-        translated_text.configure(yscrollcommand=overlay_scroll.set)
-        overlay_scroll.pack(side="right", fill="y")
-        translated_text.pack(side="left", fill="both", expand=True)
-        def update_text(*args):
-            translated_text.configure(state="normal")
-            translated_text.delete("1.0", "end")
-            translated_text.insert("1.0", self.transcript.get())
-            translated_text.configure(state="disabled")
-        self.transcript_trace = self.transcript.trace_add("write", update_text)
+        self._was_enabled = self.translation_enabled
+        self.translation_visible = self.translation_enabled and self.gui_settings["translation_visible"]
+        self.translation_detached = self._restore_sash = False
+        self.translation_window = self._geometry_save_job = None
+        slot = self.translation_slot = ttk.Frame(split)
+        slot.columnconfigure(0, weight=1)
+        slot.rowconfigure(0, weight=1)
+        self.translation_pane = ttk.Frame(slot)
+        self.translation_pane.grid(row=0, column=0, sticky="nsew")
+        self._build_translation_view(self.translation_pane)
+        split.bind("<ButtonRelease-1>", self._save_translation_sash, add=True)
+        split.bind("<Configure>", self._apply_sash, add=True)
+        self.transcript_trace = self.transcript.trace_add("write", lambda *_: self._fill_translation_widget())
         self.add_translation_menu()
         self.update_translation_pane()
         self.input_history = [None] * 100
@@ -181,7 +184,7 @@ class Client:
         self.release_pictures()
         self.asset_cache.clear()
         self.photo_cache.clear()
-        for job in (self.viewport_job, self.poll_job, self.scroll_job):
+        for job in (self.viewport_job, self.poll_job, self.scroll_job, self._geometry_save_job):
             if job is not None:
                 self.root.after_cancel(job)
         if self.transcript_trace is not None:
@@ -555,6 +558,7 @@ class Client:
         self.translation_menu.add_command(label=translation_label(lang, "settings"), command=settings)
         self.translation_menu.add_command(label=translation_label(lang, "disable" if self.translation_enabled else "enable"),
                                           command=lambda: self.toggle_translation() if self.translation else settings())
+        self.add_layout_actions()
         menu.add_cascade(label=translation_label(lang, "menu"), menu=self.translation_menu)
         if bar is None:
             self.install_menubar(menu)
@@ -562,10 +566,19 @@ class Client:
     def update_translation_pane(self):
         lang = getattr(self, "ui_language", "ja")
         self.translation_menu.entryconfigure(1, label=translation_label(lang, "disable" if self.translation_enabled else "enable"))
-        if self.translation_enabled:
-            self.translation_pane.grid()
-        else:
-            self.translation_pane.grid_remove()
+        self._service_visibility()
+
+    def _build_translation_view(self, parent):
+        frame = ttk.Frame(parent)
+        frame.pack(fill="both", expand=True)
+        view = self.translation_text_widget = tk.Text(
+            frame, height=3, width=1, wrap="word", state="disabled", borderwidth=0, exportselection=False)
+        scroll = ttk.Scrollbar(frame, command=view.yview)
+        view.configure(yscrollcommand=scroll.set)
+        scroll.pack(side="right", fill="y")
+        view.pack(side="left", fill="both", expand=True)
+        self._apply_translation_style()
+        return view
 
     def stop_translation(self):
         peer, self.translation = self.translation, None
@@ -586,7 +599,8 @@ class Client:
 
     def translation_failed(self, error):
         self.stop_translation()
-        self.status.set(f"Translation disconnected: {error}")
+        code = error.get("code") if isinstance(error, dict) else "connection"
+        self.status.set(error_text(getattr(self, "ui_language", "ja"), code))
 
     def switch_profile(self, path=None):
         if path is None:
@@ -596,7 +610,8 @@ class Client:
         try:
             settings = translation_settings(self.root, path, self.translation_credential_names)
         except (ValueError, OSError) as exc:
-            self.status.set(str(exc))
+            key = "file_error" if isinstance(exc, OSError) else "invalid_profile"
+            self.status.set(translation_label(getattr(self, "ui_language", "ja"), key))
             return False
         if settings is None or self.closed:
             return False
@@ -1065,6 +1080,7 @@ class Client:
     def close(self):
         if self.closed:
             return
+        self._flush_translation_geometry()
         self.closed = True
         try:
             if self.session and self.runtime.error is None:

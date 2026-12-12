@@ -1,6 +1,20 @@
 """Japanese and English reference GUI translation controls."""
 STRINGS = {
     "menu": ("翻訳", "Translation"),
+    "layout_error": ("翻訳欄の表示設定を保存できませんでした", "Could not save translation pane preferences"),
+    "appearance_error": ("フォント名と文字サイズ（6～48）を確認してください", "Check the font name and size (6–48)"),
+    "show": ("翻訳欄を表示", "Show translation pane"),
+    "hide": ("翻訳欄を非表示", "Hide translation pane"),
+    "detach": ("翻訳欄を分離", "Detach translation pane"),
+    "reattach": ("翻訳欄を再結合", "Reattach translation pane"),
+    "appearance": ("翻訳表示の設定…", "Translation appearance…"),
+    "font": ("フォント", "Font"),
+    "font_size": ("文字サイズ", "Text size"),
+    "foreground": ("文字色", "Text color"),
+    "background": ("背景色", "Background color"),
+    "apply": ("適用", "Apply"),
+    "cancel": ("キャンセル", "Cancel"),
+    "position_reset": ("翻訳ウィンドウの位置を戻す", "Restore translation window position"),
     "settings": ("翻訳設定…", "Translation settings…"),
     "title": ("翻訳設定", "Translation settings"),
     "engine": ("翻訳エンジン", "Translation engine"),
@@ -69,8 +83,10 @@ def label(language, key):
 
 def error_text(language, code):
     known = {"invalid_profile", "connection", "auth", "insecure_auth", "not_found", "unsupported_model", "timeout", "truncated"}
+    if not isinstance(code, str):
+        return label(language, "failed")
     text = label(language, "auth_error" if code == "auth" else code if code in known else "failed")
     # Service error codes are stable identifiers. Do not display arbitrary remote messages.
-    if isinstance(code, str) and code.isascii() and code.replace("_", "").isalnum() and len(code) < 64:
+    if code in known or code in {"empty_output", "quota", "rate_limit", "transport", "cancelled"}:
         return f"{text} ({code})"
     return text
