@@ -19,6 +19,10 @@ Without a game path, the GUI looks for `ERB` beside the archive first, then in t
 - With no arguments, the launcher uses the CLI if Tk cannot start or if stdin or stdout is redirected. Use `--gui` to see a startup error. It requires unredirected input and output and cannot be combined with automation options.
 - `python PyEmuera.pyz "variant-folder"` still starts the CLI. To select the terminal explicitly from the variant directory, use `python PyEmuera.pyz --cli`.
 
+For PyPy on Linux, choose a build for your distribution and its matching Tkinter support. A Tkinter package for CPython alone may leave PyPy without Tk support.
+
+On Alpine Linux 3.24.4 we verified dialogue, battle and return from an animation with a test copy of PyPy 8.1.1 using system Tcl/Tk 8.6.17 and zlib 1.4. Switching only Tcl/Tk in that environment left a child process crash during PNG decompression. This test does not establish support with the original bundled libraries. Check the loaded zlib version with `pypy3 -c "import zlib; print(zlib.ZLIB_RUNTIME_VERSION)"`.
+
 ## Menus and game settings
 
 The interface starts in Japanese. Choose **PyEmuera → 表示言語 → English** to switch to English. The interface language is independent of the game's original text, Emuera's `useLanguage` setting and the source and target languages for translation. If the variant disables **Show the menu** (`UseMenu`), the menu bar stays hidden.
