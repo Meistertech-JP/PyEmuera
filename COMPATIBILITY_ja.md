@@ -2,6 +2,12 @@
 
 Emuera1824+v24 を参照し、ERB の動作を保存済みの実行結果やソースと照合しています。各条件の期待値と証拠は [Emuera-Compatibility-Survey](https://github.com/Meistertech-JP/Emuera-Compatibility-Survey) を参照してください。CLI と GUI で扱える範囲は [対応機能](docs/features_ja.md) にまとめています。
 
+## 3.5.0 の確認方法
+
+正式 GUI は本家のメニューや入力、設定の保存・取消を基準にしています。[本家画面との対応](dev/3.5.0/GUI_ja.md) と [設定の対応表](dev/3.5.0/SETTINGS_ja.md) を参照してください。Tk の外観や字形は環境によって異なります。翻訳、GUI の表示言語、端末への切替は PyEmuera 独自の機能です。
+
+[統合検証の条件](dev/3.5.0/README_ja.md) では本家の観測を互換性の基準とし、3.2.0 との比較で退行を調べます。以下の旧版の数値はそれぞれの版に対する測定結果です。
+
 ## 3.2.0 で確認した範囲
 
 本家 Emuera 1.824+v24 の観測と照合しています。PyEmuera の旧版との比較は、変更の影響を調べるために使います。
