@@ -1,4 +1,4 @@
-"""Opt-in A07 oracle. Set SURVEY_REPO to the Git repository containing the pinned blob."""
+"""Opt-in A07 oracle. Set SURVEY_REPO to the unpacked Survey or its Git checkout."""
 import ctypes
 from ctypes import wintypes as wt
 import hashlib
@@ -16,6 +16,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 SURVEY = Path(os.environ.get("SURVEY_REPO") or ROOT.parent / "Emuera-Compatibility-Survey/repo").resolve()
 BLOB = "598524a92f6f7d83d7696a627b06e042433650c8"
+BUNDLE_HASH = "b0c2bd639868728e8b0b591c3da3d323a4537209300fb74d3829def4837cea85"
 EXE_HASH = "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964"
 
 SCRIPT = """@SYSTEM_TITLE
@@ -41,11 +42,17 @@ QUIT
 
 
 def original(game):
-    blob = subprocess.check_output(["git", "-C", str(SURVEY), "cat-file", "blob", BLOB])
+    # An unpacked Survey includes the very same blob and needs no Git process.
+    bundle = SURVEY / "vendor/emuera/Emuera1824-v24-with-notices.zip"
+    blob = (bundle.read_bytes() if bundle.is_file() else
+            subprocess.check_output(["git", "-C", str(SURVEY), "cat-file", "blob", BLOB]))
+    if hashlib.sha256(blob).hexdigest() != BUNDLE_HASH:
+        raise ValueError("Unexpected Survey Emuera1824+v24 bundle")
     with zipfile.ZipFile(io.BytesIO(blob)) as outer:
         with zipfile.ZipFile(io.BytesIO(outer.read("Emuera1824+v24.zip"))) as inner:
             image = inner.read("Emuera1824+v24/Emuera1824+v24.exe")
-    assert hashlib.sha256(image).hexdigest() == EXE_HASH
+    if hashlib.sha256(image).hexdigest() != EXE_HASH:
+        raise ValueError('Unexpected Emuera1824+v24 executable')
     exe = game / "Emuera1824+v24.exe"
     exe.write_bytes(image)
     (game / "ERB").mkdir()

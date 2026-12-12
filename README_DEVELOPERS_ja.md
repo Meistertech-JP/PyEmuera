@@ -170,6 +170,8 @@ python -X utf8 tools/replay_survey_save_load.py --all --run --pyz PyEmuera.pyz -
 
 この表は試験の対象数です。最終候補の合否は、同じビルドで実行した Windows・Linux の結果から判定します。3.2.0 との比較は退行検出に使い、本家互換性は Emuera の保存観測と照合します。[開発・受入計画](dev/3.5.0/README_ja.md)
 
+Windows で本家の実行を伴う表示比較も含める場合は、`SURVEY_REPO` に Emuera Compatibility Survey の展開先または Git 作業ツリーを指定し、`PYEMUERA_NATIVE_DISPLAY_TEST=1` を設定してから実行してください。`vendor/emuera/Emuera1824-v24-with-notices.zip` を優先し、手元にない場合のみ Git の固定オブジェクトを読みます。ZIP と実行ファイルの両方を SHA-256 で照合します。
+
 ### 3.2.0 の測定結果
 
 PyEmuera 3.2.0 の実測対象は pyz SHA-256 `72db890058df19c6b98e8571809231c1b1691dc6b86bbe04413088067ead0ea6` です。3.2.0 の配布版は文書を更新したためハッシュが異なります。実行コード、仕様データ、試験資産の同一性を確認し、以下の結果を 3.2.0 の配布版に引き継ぎました。
