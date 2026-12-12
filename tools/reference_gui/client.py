@@ -14,7 +14,7 @@ from .tk_host import TkHost
 from .diagnostics import DiagnosticPanel
 from .dialogs import show_copyable_text
 from .chunks import fetch, restore_delta
-from .pictures import ByteCache, PhotoCache, Pictures, file_cache_key, key
+from .pictures import FrameAssets, ByteCache, PhotoCache, Pictures, file_cache_key, key
 from .tooltip import Tooltip
 from .translation_layout import TranslationLayout
 from .translation_labels import error_text, label as translation_label
@@ -930,7 +930,7 @@ class Client(TranslationLayout):
             collect([view["nodes"], scene.get("layers", []), scene.get("button_map")])
             if sum(descriptors[k]["total_bytes"] for k in refs) > 128 * 1024 * 1024:
                 raise ValueError("Frame asset budget exceeded")
-            raw = {}
+            raw = FrameAssets()
             identities = {}
             for k in refs:
                 meta = descriptors[k]
@@ -948,6 +948,7 @@ class Client(TranslationLayout):
                     pixels = restore_delta(meta, deltas[k[0]], self.assets)
                     if pixels is not None:
                         raw[k] = (meta, pixels)
+                        raw.updates[k] = deltas[k[0]]
             missing = deque(k for k in sorted(refs) if k not in raw)
             def load():
                 if not missing:
@@ -1021,7 +1022,7 @@ class Client(TranslationLayout):
         if msg["type"] == "hello":
             self.session, self.epoch = msg["session"], msg["epoch"]
             self.capabilities = set(msg.get("capabilities", []))
-            self.request("client.attach", {"host_capabilities": [*self.host.capabilities, "confirm", "asset.delta"],
+            self.request("client.attach", {"host_capabilities": [*self.host.capabilities, "confirm", "asset.delta", "asset.zlib"],
                                            "asset_scope": "viewport", "display_patch_view": True},
                          self.attach_done)
             return

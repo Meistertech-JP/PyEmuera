@@ -6,6 +6,7 @@ that wait. Release the store on epoch change. Coordinates are physical pixels.
 """
 from base64 import b64decode, b64encode
 import binascii
+import zlib
 from threading import RLock
 
 from .errors import EraError
@@ -311,7 +312,7 @@ class AssetStore:
                     return dict(meta)
             raise EraError('Unknown or expired asset revision', code='E_STALE_ASSET')
 
-    def read(self, asset_id, asset_revision, offset, length):
+    def read(self, asset_id, asset_revision, offset, length, *, compress=False):
         with self._lock:
             if not isinstance(asset_id, str) or not isinstance(asset_revision, str):
                 raise EraError('Expected asset ID and decimal revision strings', code='E_ARGUMENT')
@@ -322,8 +323,19 @@ class AssetStore:
                     or not 0 < length <= CHUNK_BYTES):
                 raise EraError('Invalid asset chunk range', code='E_ARGUMENT')
             data = raw[offset:offset+length]
-            return dict(asset_id=asset_id, asset_revision=asset_revision, offset=offset, length=len(data),
-                        total_bytes=len(raw), encoding='base64', data=b64encode(data).decode('ascii'))
+        payload = data
+        encoding = 'base64'
+        if compress and len(data) >= 16384:
+            # Sample across the chunk; a flat first row need not represent a scene.
+            middle = len(data) // 2
+            sample = data[:1024] + data[middle:middle+2048] + data[-1024:]
+            if len(zlib.compress(sample, 1)) <= 1024:
+                compact = zlib.compress(data, 1)
+                if len(compact) * 2 <= len(data):
+                    payload = compact
+                    encoding = 'zlib+base64'
+        return dict(asset_id=asset_id, asset_revision=asset_revision, offset=offset, length=len(data),
+                    total_bytes=len(raw), encoding=encoding, data=b64encode(payload).decode('ascii'))
 
 
 

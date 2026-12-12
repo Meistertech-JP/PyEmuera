@@ -3768,6 +3768,7 @@ tests/test_350_settings.py
 tests/test_350_switch.py
 tests/test_350_translation_settings.py
 tests/test_asset_delta.py
+tests/test_asset_transfer.py
 tests/test_assignment_v24_r2.py
 tests/test_ast_node_contracts.py
 tests/test_audit_a8.py

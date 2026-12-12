@@ -72,6 +72,8 @@ python PyEmuera.pyz "variant-folder" --jsonl-api --jsonl-version 2
 動的画像を差分で受け取るには、`asset_scope="viewport"`、`display_patch_view=true` とし、`host_capabilities` に `asset.delta` を加えます。`display.patch` に動的画像 ID をキーとする `asset_deltas` が付くことがあります。各要素の `base_revision` と `asset_revision` は同一エポックの旧世代と新世代を示します。寸法と形式が同じストレートアルファの RGBA8 画像について、`spans` に並ぶ範囲を `data` の Base64 復号結果で順に置き換えます。各範囲は先頭からのバイト位置とバイト数の組で、どちらも 4 の倍数です。範囲は昇順で重複しません。`solid=true` の場合は `spans` を空配列とし、`data` を復号した 1 画素分の RGBA8 を画像全体に繰り返します。通常の差分で範囲が空配列なら画素を保ったまま世代を進めます。復元した画像全体の符号なし `crc32` を照合します。1 回の差分で最大 16 画像、置換データは復号後の合計で最大 64 KiB です。
 
 フレームの差分と両世代を照合できた場合にだけ差分を使います。元画像や差分がない場合や検証に失敗した場合は、`asset.read` で新世代の全体を取得します。旧フレームの画素を保持し、全画像の復元と描画が済んでから ACK を送ります。
+`host_capabilities` の任意項目 `asset.zlib` は `asset.read` だけに適用します。指定しない場合は従来どおり `base64` です。指定すると、ランタイムがチャンクごとに `base64` または `zlib+base64` を選びます。後者は Base64 を復号してから単一の zlib ストリームを展開します。位置、長さ、容量制限はすべて非圧縮時のバイト数を基準にします。展開は要求範囲内に制限し、結果が正確に `length` バイトであることを確認します。未知の形式、途中で切れたストリーム、末尾の余分なデータは拒否します。未完成のフレームは表示せず、ACK も送りません。
+
 
 スナップショットには確定時の識別子と `width,height,content_height,scroll_y,background,history_first,nodes,rows,hit_regions,scene` が入ります。`rows` は描画領域と交差する表示行です。行と当たり判定領域の座標は文書内の px なので、画面に描く際に Y から `scroll_y` を引きます。行の `row_id,logical_line_id,y,height,alignment,pending,fragments` を使い、各フラグメントの `node_id,start,end,x,y,width,height` に従って配置します。テキストの `start` と `end` は Unicode コードポイント単位で、終端は含みません。JavaScript では UTF-16 のサロゲートペアに注意してください。折返しと測定はランタイムで確定しています。
 
@@ -90,7 +92,7 @@ python PyEmuera.pyz "variant-folder" --jsonl-api --jsonl-version 2
 | `display.snapshot` | 任意の `snapshot_id`（別名 `frame_id`、省略時は現行）。任意の `offset,length`。 | 小さい画面の通常取得は画面オブジェクト。それ以外は直列化した JSON のチャンク。 |
 | `display.history` | 同じ画面識別子と十進文字列の `cursor`（省略時は先頭）、1～100行の整数 `limit`（既定100）。チャンクを求める場合は `offset` を指定。 | `snapshot_id,first_cursor,next_cursor,has_more,lines,current`。`lines` は確定したログ行、`current` は未確定のログバッファ。 |
 | `asset.describe` | `asset_id` と任意の `asset_revision`（省略時は最新）。 | `asset_id,asset_revision,width,height,format,source_format,stride,alpha,total_bytes,updated_rect`。ファイル由来の画像には `source_sha256` が付く場合がある。 |
-| `asset.read` | `asset_id,asset_revision,offset,length`。 | 同じ画像識別子と `offset,length,total_bytes,encoding:"base64",data`。`length` は実際に返ったバイト数。 |
+| `asset.read` | `asset_id,asset_revision,offset,length`。 | 同じ画像識別子と `offset,length,total_bytes,encoding,data`。`length` は返されたデータの非圧縮時のバイト数。 |
 
 チャンク・履歴ページをまたいでも `snapshot_id` を固定します。履歴1ページを分割して読む間は `cursor` と `limit` も固定します。保持する最古のカーソルが進むと `history.truncated` が `snapshot_id,first_cursor` を通知します。`has_more` が true の間、次のページは `next_cursor` から読みます。画面の `history_first` は表示行モデルの値です。ログのページングには履歴 API の `first_cursor` を使います。履歴はそのフレーム確定時の内容で、行の消去・再利用と物理行の保持範囲を反映します。
 

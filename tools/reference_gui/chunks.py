@@ -1,6 +1,7 @@
 """Receive one immutable snapshot or asset without partially publishing it."""
 import base64
 import binascii
+import zlib
 
 
 CHUNK = 192 * 1024
@@ -128,9 +129,17 @@ def fetch_known_size(request, method, identity, size, byte_limit, done, *, faile
                 raise ValueError("Received a chunk of a different revision or size")
             length = pending.pop(start, None)
             if (length is None or answer.get("offset") != start or answer.get("length") != length
-                    or len(answer["data"]) != 4 * ((length + 2) // 3)):
+                    or len(answer["data"]) > 4 * ((length + 2) // 3)):
                 raise ValueError("Invalid, duplicate or unexpected chunk range")
+            encoding = answer.get("encoding", "base64")
             raw = base64.b64decode(answer["data"], validate=True)
+            if encoding == "zlib+base64" and method == "asset.read":
+                stream = zlib.decompressobj()
+                raw = stream.decompress(raw, length + 1)
+                if not stream.eof or stream.unused_data or stream.unconsumed_tail:
+                    raise ValueError("Incomplete, trailing or oversized zlib data")
+            elif encoding != "base64":
+                raise ValueError("Unexpected chunk encoding")
             if len(raw) != length:
                 raise ValueError("Invalid chunk size")
             data[start:start + length] = raw

@@ -358,7 +358,8 @@ class Session:
         if method == "display.history":
             return self.frames.history(p)
         if method == "asset.read":
-            return self.assets.read(p["asset_id"], p["asset_revision"], p["offset"], p["length"])
+            return self.assets.read(p["asset_id"], p["asset_revision"], p["offset"], p["length"],
+                                    compress="asset.zlib" in self.host_caps)
         if method == "asset.describe":
             return self.assets.describe(p["asset_id"], p.get("asset_revision"))
         if method in ("input.submit", "input.key", "input.pointer"):
