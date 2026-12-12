@@ -20,6 +20,11 @@ def restore_delta(meta, delta, assets):
         if not isinstance(spans, list) or len(spans) > 2048 or len(delta["data"]) > 87384:
             return None
         data = base64.b64decode(delta["data"], validate=True)
+        if "solid" in delta:
+            if delta["solid"] is not True or spans or len(data) != 4:
+                return None
+            output = data * (len(pixels) // 4)
+            return output if binascii.crc32(output) == delta["crc32"] else None
         if len(data) > 65536:
             return None
         pos = end = 0

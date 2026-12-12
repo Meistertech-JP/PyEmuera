@@ -69,7 +69,7 @@ python PyEmuera.pyz "variant-folder" --jsonl-api --jsonl-version 2
 
 `client.attach.params.display_patch_view` が true の場合、差分の `view` に描画領域、当たり判定、ツールチップ設定、フレーム識別子が入ります。scene は変更時に入り、省略時は基準フレームから引き継ぎます。基準と確定イベントの識別子を照合してください。差分の欠落・不一致や再取得の指示がある場合は、確定済みのスナップショットを取得します。既定のイベント形式は従来どおりです。
 
-動的画像を差分で受け取るには、`asset_scope="viewport"`、`display_patch_view=true` とし、`host_capabilities` に `asset.delta` を加えます。`display.patch` に動的画像 ID をキーとする `asset_deltas` が付くことがあります。各要素の `base_revision` と `asset_revision` は同一エポックの旧世代と新世代を示します。寸法と形式が同じストレートアルファの RGBA8 画像について、`spans` に並ぶ範囲を `data` の Base64 復号結果で順に置き換えます。各範囲は先頭からのバイト位置とバイト数の組で、どちらも 4 の倍数です。範囲は昇順で重複しません。空配列なら画素を保ったまま世代を進めます。復元した画像全体の符号なし `crc32` を照合します。1 回の差分で最大 16 画像、置換データは復号後の合計で最大 64 KiB です。
+動的画像を差分で受け取るには、`asset_scope="viewport"`、`display_patch_view=true` とし、`host_capabilities` に `asset.delta` を加えます。`display.patch` に動的画像 ID をキーとする `asset_deltas` が付くことがあります。各要素の `base_revision` と `asset_revision` は同一エポックの旧世代と新世代を示します。寸法と形式が同じストレートアルファの RGBA8 画像について、`spans` に並ぶ範囲を `data` の Base64 復号結果で順に置き換えます。各範囲は先頭からのバイト位置とバイト数の組で、どちらも 4 の倍数です。範囲は昇順で重複しません。`solid=true` の場合は `spans` を空配列とし、`data` を復号した 1 画素分の RGBA8 を画像全体に繰り返します。通常の差分で範囲が空配列なら画素を保ったまま世代を進めます。復元した画像全体の符号なし `crc32` を照合します。1 回の差分で最大 16 画像、置換データは復号後の合計で最大 64 KiB です。
 
 フレームの差分と両世代を照合できた場合にだけ差分を使います。元画像や差分がない場合や検証に失敗した場合は、`asset.read` で新世代の全体を取得します。旧フレームの画素を保持し、全画像の復元と描画が済んでから ACK を送ります。
 

@@ -19,6 +19,10 @@ class Bitmap:
     changed_pixel: tuple | None = field(default=None, compare=False)
     _bgra: bytearray | None = field(default=None, init=False, repr=False, compare=False)
 
+    def is_uniform_background(self):
+        """A clear or fresh bitmap with no overrides or raster backing."""
+        return self.rgba is None and self._bgra is None and not self.pixels
+
     def bytes_rgba(self):
         if self.rgba is not None:
             return bytes(self.rgba)

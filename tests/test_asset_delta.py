@@ -44,6 +44,25 @@ class AssetDelta(unittest.TestCase):
         self.assertIsNone(pixel_delta(self.old, self.old[:-4], DELTA_BYTES))
         self.assertIsNone(pixel_delta(self.old, self.old, 0))
 
+    def test_solid_clear_uses_converted_pixel_and_validates_reconstruction(self):
+        bitmap = Bitmap(256, 128)
+        vm = SimpleNamespace(graphics_bitmaps={1: bitmap})
+        store = AssetStore(viewport_only=True)
+        bitmap.replace_rgba(self.old)
+        base = store.bitmap_descriptor(vm, 1)
+        store.begin_deltas()
+        bitmap.clear(0x517E1234)
+        current = store.bitmap_descriptor(vm, 1)
+        patch = store.take_deltas()["g:1"]
+        self.assertIs(patch["solid"], True)
+        cache = {("g:1", base["asset_revision"]): (base, self.old)}
+        self.assertEqual(restore_delta(current, patch, cache), bitmap.bytes_rgba())
+        for bad in (dict(data=""), dict(data="AAAAAAAA"), dict(crc32=-1),
+                    dict(spans=[[0, 4]]), dict(solid=1)):
+            self.assertIsNone(restore_delta(current, dict(patch, **bad), cache))
+        bitmap.set_color(5, 2, 0xFF010203)
+        self.assertFalse(bitmap.is_uniform_background())
+
     def test_replacement_and_pinned_revisions(self):
         bmp = Bitmap(256, 128)
         vm = SimpleNamespace(graphics_bitmaps={1: bmp})

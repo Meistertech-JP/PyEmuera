@@ -111,7 +111,13 @@ class AssetStore:
                 meta['source_sha256'] = source[1]
             elif (self._delta_budget >= 256 and old and old[0] is bmp
                   and len(self._deltas) < 16):
-                delta = pixel_delta(self._versions[key], raw, self._delta_budget)
+                if bmp.is_uniform_background() and cost >= 512:
+                    # Use the converted straight RGBA8 pixel, never the ERB color
+                    # operand (notably different for partially transparent clears).
+                    delta = dict(solid=True, spans=[], data=b64encode(raw[:4]).decode('ascii'),
+                                 crc32=binascii.crc32(raw))
+                else:
+                    delta = pixel_delta(self._versions[key], raw, self._delta_budget)
                 if delta is not None:
                     delta.update(base_revision=key[1], asset_revision=rev)
                     self._deltas[aid] = delta
