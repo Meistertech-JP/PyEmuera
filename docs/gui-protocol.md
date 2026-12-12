@@ -1,6 +1,6 @@
 # PyEmuera JSONL v2 wire protocol
 
-[日本語](gui-protocol_ja.md) · [Reference GUI user guide](gui-jsonl.md)
+PyEmuera 3.5.0 development build · [日本語](gui-protocol_ja.md) · [GUI user guide](gui-jsonl.md)
 
 A frontend starts one runtime child per game, sends requests on its stdin and reads results and unsolicited events from stdout. Keep stderr separate for diagnostics. Use a continuously running reader, including while a GUI dialog is open or a request is pending. The VM may need an answer from the host to finish the very request the client is waiting for.
 
@@ -8,7 +8,9 @@ A frontend starts one runtime child per game, sends requests on its stdin and re
 python PyEmuera.pyz "variant-folder" --jsonl-api --jsonl-version 2
 ```
 
-From a checkout, substitute `run_pyemuera.py` for `PyEmuera.pyz`. Add `--debug` at launch for the debug window operations. `--jsonl-api` alone selects v1. The translation service uses its own process and protocol.
+This command starts only the runtime. `--jsonl-api` alone selects v1. Add `--jsonl-version 2` for v2. Do not combine it with `--gui`, `--cli` or `--translation-jsonl`. From a checkout, substitute `run_pyemuera.py` for `PyEmuera.pyz`. Add `--debug` at launch for debug operations.
+
+The bundled GUI launches this runtime using the same Python interpreter and pyz. Translation uses a separate child and [its own protocol](translation-jsonl.md). The frontend manages the interface language and translation pane layout and appearance locally. These preferences stay out of the game's `config.set` requests.
 
 ## Connect and identify messages
 
@@ -71,7 +73,7 @@ Nodes carry `node_id,node_revision,logical_line_id,type,text,style`. Style inclu
 
 ## Read snapshots, history and resources
 
-`client.attach.params.asset_scope` selects which images appear in `scene.assets` for the session, including after reload. The default `"all"` enumerates every live graphics slot. The reference GUI requests `"viewport"` to publish the background layers, button map, and images in visible document rows, including selected sprites and animation frames. Scrolling or changing screens can remove and later republish an image. A game can still read and draw its off-screen bitmaps. A negotiated `image.draw` request provides readable descriptors for both operands.
+`client.attach.params.asset_scope` selects which images appear in `scene.assets` for the session, including after reload. The default `"all"` enumerates every live graphics slot. The bundled GUI requests `"viewport"` to publish the background layers, button map, and images in visible document rows, including selected sprites and animation frames. Scrolling or changing screens can remove and later republish an image. A game can still read and draw its off-screen bitmaps. A negotiated `image.draw` request provides readable descriptors for both operands.
 
 Both scopes use the 134,217,728-byte RGBA8 budget. Repeated references to one asset generation share its bytes. Unacknowledged frames pin the exact generations they name. Ack the frame after painting to release those pins. If the required generations alone exceed the budget, presentation fails with `E_ASSET_LIMIT`. Start new asset and frame caches for each epoch.
 
@@ -101,7 +103,7 @@ Below are four `params` objects for separate `host.reply` requests in an illustr
 
 Wait for each result. `put` returns cumulative `received_bytes`. Out-of-order chunks and identical overlaps are accepted. Dimensions are 1–8192 per axis and `total_bytes = width * height * 4`; twice this total must fit `upload_bytes`. A commit verifies coverage and destination generation before installing any bytes. Conflicting overlap, incomplete commit, stale generation, cancel (`upload:{"action":"cancel"}`), or timeout leaves the old image intact. An ordinary `result` cannot complete a pixel request. A failed operation can end ERB execution with a diagnostic. The process test uploads a 257 × 193 bitmap in reverse chunk order and checks the result through `GGETCOLOR`. See `tests/test_graphics_v2_process.py` in the source edition.
 
-### Reference GUI transfers
+### Transfers in the bundled GUI
 
 The Windows drawing path can use a BGRA buffer directly. Pixel data on the wire uses RGBA8. When applying `display.patch`, the client checks resource identity and generation before reusing a cached image. The per-frame image budget is 128 MiB. For images of known size, the client issues up to four concurrent `asset.read` requests in chunks of 192 KiB.
 
@@ -146,9 +148,11 @@ Check `result.accepted` on submit/key/pointer responses. A handled state update 
 | `debug.inspect` | `kind` is `state,trace,console,watch`. Trace returns `frames` with function, file and line. Console returns `lines,current`. Watch evaluates the requested `expressions` in order and returns a typed value or error for each row. Each refresh evaluates them again, including any increments or ERB function side effects. |
 | `debug.invoke` | `open,close,clear,watch_load,watch_save` take `action`. `watch_set` also takes `expressions`, `topmost` takes boolean `value`, and `command` takes `erb_text` at an open debug input wait. Enter an ERB expression, assignment or permitted instruction such as `VARSET`. A successful instruction returns its name, e.g. `{"executed":"VARSET"}`. Input waits, flow control and other instructions prohibited in the v24 debugger are rejected before their arguments run. Monitor `debug.state` and `debug.output` for state and results. |
 
-Read action availability when opening menus. A reboot or return to title responds in the old epoch, then publishes `state.changed` in the new one. Drop old waits, frame/asset/patch caches and host callbacks. Successful reload enters a temporary `key_wait` in a new epoch, then restores the original wait with a fresh `input_id`. A failed reload preflight leaves the original wait active. `app.invoke exit` ends game execution. The source edition exercises these transitions in `tests/host_probe_controls_process.py`.
+When your frontend opens a menu, check which actions are available with `app.actions`. A reboot or return to title responds in the old epoch, then publishes `state.changed` in the new one. Drop old waits, frame/asset/patch caches and host callbacks. Successful reload enters a temporary `key_wait` in a new epoch, then restores the original wait with a fresh `input_id`. A failed reload preflight leaves the original wait active. `app.invoke exit` ends game execution. The source edition exercises these transitions in `tests/host_probe_controls_process.py`.
 
-In the reference GUI on Windows and Linux, File → Exit opens an OK/Cancel confirmation. It presents the interface language on Linux. Cancel preserves the pending input. The main window’s title-bar close button closes the window immediately.
+In the bundled GUI, **File → Exit** asks for confirmation. Cancel sends no exit request. The main window’s close button closes it immediately. The GUI uses `menu_visible` from `app.state` to show or hide the menu bar and `debug` to control the Debug menu.
+
+**PyEmuera → Restart in CLI…** is a frontend action. The `reboot` action of `app.invoke` restarts within the same service. To switch to the CLI, the GUI asks for confirmation, checks the launch environment, verifies the current input prompt with `get_state` and sends `shutdown`. Only after the runtime exits cleanly does the GUI start a separate process with `--cli`. No live VM state is transferred.
 
 ### Map frontend actions to a pipe
 
@@ -160,7 +164,7 @@ In the reference GUI on Windows and Linux, File → Exit opens an OK/Cancel conf
 
 ### Save a configuration dialog
 
-Use `config.describe` to populate each dialog. Submit only edited keys from the returned scope, using the exact case of `key` (for example, `useLanguage`). The display `label` is for the player. The reference GUI sends one nonempty JSON object keyed by setting name. Each line below is a separate request. Substitute the current session and epoch.
+Use `config.describe` to retrieve the 64 main settings (`scope:"main"`) or the seven debug settings (`scope:"debug"`). The bundled GUI uses eight tabs for the main settings and a separate debug dialog. Display localized captions and send the descriptor's exact, case-sensitive `key` (for example, `useLanguage`). The GUI submits only edited keys in a nonempty `values` object. Each line below is a separate request. Substitute the current session and epoch.
 
 ```jsonl
 {"protocol":"pyemuera.jsonl.2","session":"SESSION","epoch":"1","id":"settings","method":"config.describe","params":{"scope":"main"}}
@@ -169,7 +173,7 @@ Use `config.describe` to populate each dialog. Submit only edited keys from the 
 
 With the default window size, the two descriptors in `result.items` report `WindowX` with `active:760, saved:800, persisted:800` and `WindowY` with `active:480, saved:600, persisted:600`. The batch result has the shape `{scope,items}` even for one entry. The single-setting form, for example `{"key":"FontSize","value":20}` in `params`, returns the descriptor directly. `config.changed.setting` carries the corresponding save result. Validation of the entire batch precedes file replacement.
 
-Use one scope per request. For example, a debug-mode child accepts `{"scope":"debug","values":{"DebugWindowTopMost":false},"save_mode":"save"}` as `params`. When `values` is present the runtime uses that map. A file-only key such as `SkipFrame` is outside the dialog's public key set. With no edited values, the reference dialog simply closes on Save and uses `app.invoke {"action":"reboot"}` for a requested reboot.
+Use one scope per request. For example, a debug-mode child accepts `{"scope":"debug","values":{"DebugWindowTopMost":false},"save_mode":"save"}` as `params`. When `values` is present the runtime uses that map. A file-only key such as `SkipFrame` is outside the dialog's public key set. With no edited values, the GUI closes the dialog on Save and uses `app.invoke {"action":"reboot"}` for a requested reboot.
 
 | Descriptor type | JSON value accepted by `config.set` |
 | --- | --- |
@@ -221,9 +225,9 @@ When the user selects the current diagnostic source, send the following request.
 {"protocol":"pyemuera.jsonl.2","session":"SESSION","epoch":"1","id":"source","method":"diagnostic.editor","params":{}}
 ```
 
-The result supplies the resolved local `file`, one-based `line`, and the active native `TextEditor,EditorType,EditorArgument` settings. A missing source or position returns `no_source`. The frontend launches the editor. For line 73, append `-Y=73` for SAKURA, `/jl=73` for TERAPAD, or the two arguments `/l`, `73` for EMEDITOR. For USER_SETTING, concatenate the configured prefix and the decimal line number before splitting arguments, preserving significant spaces. An empty prefix supplies only the file. In all cases pass the path as one final argument. The reference GUI shows the executable and arguments for confirmation, starts the process without a shell, and reports launch failures with the error sound and the native message `エディタを開くことができませんでした`.
+The result supplies the resolved local `file`, one-based `line`, and the active native `TextEditor,EditorType,EditorArgument` settings. A missing source or position returns `no_source`. The frontend launches the editor. For line 73, append `-Y=73` for SAKURA, `/jl=73` for TERAPAD, or the two arguments `/l`, `73` for EMEDITOR. For USER_SETTING, concatenate the configured prefix and the decimal line number before splitting arguments, preserving significant spaces. An empty prefix supplies only the file. In all cases pass the path as one final argument. The bundled GUI shows the executable and arguments for confirmation, starts the process without a shell and reports launch failures with the error sound and a localized message.
 
-For an analysis session, start the child with `python PyEmuera.pyz --jsonl-api --jsonl-version 2 --analysis-root GAME --analysis GAME/ERB` and attach normally. After writing `GAME/Analysis.log` the runtime sends `diagnostic` with `code:"I_ANALYSIS_COMPLETE",severity:"info",sound:"asterisk"`, followed by `session.ended` with `phase:"exited",reason:"analysis_complete"`. Play the system information sound and display the message. The reference frontend accepts `python -m tools.reference_gui GAME --analysis GAME/ERB`.
+For an analysis session, start the child with `python PyEmuera.pyz --jsonl-api --jsonl-version 2 --analysis-root GAME --analysis GAME/ERB` and attach normally. After writing `GAME/Analysis.log` the runtime sends `diagnostic` with `code:"I_ANALYSIS_COMPLETE",severity:"info",sound:"asterisk"`, followed by `session.ended` with `phase:"exited",reason:"analysis_complete"`. Play the system information sound and display the message. To display analysis results in the GUI, run `python -m tools.reference_gui GAME --analysis GAME/ERB` from a checkout or extracted runtime ZIP. The standalone `--gui` option cannot be combined with `--analysis`.
 
 To open a caller from the fatal event's `stack`, send `diagnostic.editor` with that entry's `file,line`, for example `{"file":"ERB/MAIN.ERB","line":2}`. Analysis also emits positioned `diagnostic` events with `severity:"warning"` before the completion notice. Retain each reported location and send the same two fields when the user selects it. This includes explicitly analyzed ERB files outside the game directory. The runtime returns `no_source` for an unreported location. Clear saved positions when the epoch changes.
 
@@ -233,6 +237,7 @@ Paths below are relative to the source checkout or extracted source ZIP.
 
 | Contract | Implementation or executable example |
 | --- | --- |
+| GUI startup, child processes and switching to the CLI | `pyemuera/launch.py`, `tools/reference_gui/__main__.py`, `tools/reference_gui/wire.py`, `tools/reference_gui/cli_switch.py` |
 | Handshake, interleaving, waits and end-of-game acknowledgements | `pyemuera/jsonl_v2.py`, `tests/test_jsonl_v2_process.py` |
 | UTF-8 framing, limits and shutdown | `pyemuera/jsonl_v2_transport.py` |
 | Snapshot, patch, history and chunk assembly | `pyemuera/jsonl_v2_frames.py`, `tools/reference_gui/chunks.py` |

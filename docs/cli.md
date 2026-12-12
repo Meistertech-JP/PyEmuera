@@ -1,21 +1,42 @@
-# PyEmuera 3.2.0 command-line reference
+# PyEmuera 3.5.0 command-line reference
 
 [日本語](cli_ja.md)
 
 ## Starting a variant
 
-Use Python 3.10 or later. Run these commands from the directory containing `PyEmuera.pyz`, or give the path to the archive. Quote paths containing spaces. Use `python3` where that is the Python command on your system. A compatible PyPy can run the archive with `pypy3`.
+Use Python 3.10 or later. Run the examples from the directory containing `PyEmuera.pyz`, or specify its path. Quote paths containing spaces. Substitute `python3` or a compatible `pypy3` as appropriate.
+
+Place the 3.5.0 development build of `PyEmuera.pyz` alongside the variant's `ERB` and `CSV` directories. Running it without arguments in an interactive terminal opens the bundled GUI. On Windows you can also double-click it if `.pyz` files are associated with a compatible Python. The GUI needs Tkinter, Tcl/Tk and a graphical display.
 
 ```sh
+python PyEmuera.pyz
+python PyEmuera.pyz --gui "variant-folder"
+python PyEmuera.pyz --gui --debug "variant-folder"
+```
+
+**Passing just the game path still starts the CLI.** Use `--cli` to play in a terminal without specifying a path.
+
+```sh
+python PyEmuera.pyz --cli
+python PyEmuera.pyz --cli "variant-folder"
 python PyEmuera.pyz "variant-folder"
 python PyEmuera.pyz "variant-folder/ERB"
 python PyEmuera.pyz "variant-folder/ERB/Main.ERB" --check
 python PyEmuera.pyz -h
 ```
 
-On Windows, you can drag the variant folder onto the runtime package's `Start_PyEmuera.bat`. From the source tree, use `python -m pyemuera "variant-folder"` or `python run_pyemuera.py "variant-folder"`. If you installed the Python package, use `pyemuera "variant-folder"`.
+On Windows, dragging the variant folder onto `Start_PyEmuera.bat` in the runtime ZIP passes a positional path and starts the CLI. In a source checkout, `python -m pyemuera` and `python run_pyemuera.py` default to the CLI even without arguments. Use `python run_pyemuera.py --gui "variant-folder"` for the GUI. A regular package installation includes the runtime and the `pyemuera` command. Use the standalone pyz or a source checkout for the GUI.
 
-The optional positional argument `game` accepts one path. Give the folder containing `ERB` and `CSV`, the `ERB` folder itself, or a single `.ERB` file. An `ERB` folder selects its parent as the game root. A single file selects that file as the script target and uses its parent as the root, or the parent of `ERB` if the file is directly inside `ERB`. The root must contain `CSV`. When you omit `game`, the engine looks for a child `ERB` folder in the current working directory first and then beside the archive (the launcher directory for other entry points).
+The optional positional argument `game` accepts one path. Give the folder containing `ERB` and `CSV`, the `ERB` folder itself, or a single `.ERB` file. An `ERB` folder selects its parent as the game root. A single file selects that file as the script target and uses its parent as the root, or the parent of `ERB` if the file is directly inside `ERB`. The root must contain `CSV`. Use `--` to end option parsing before a path beginning with `--`.
+
+When you omit `game`, the launcher looks for an `ERB` subdirectory in this order.
+
+| Mode | First | Second | If neither contains `ERB` |
+| --- | --- | --- | --- |
+| Standalone GUI | Archive directory | Working directory | Choose a folder or cancel to exit without starting a game |
+| CLI | Working directory | Archive or launcher directory | `E_NO_ERB` |
+
+Without arguments, redirected stdin or stdout and unrecognized terminal conditions select the CLI. Missing streams under Windows `pythonw` or `pypyw` still allow GUI startup. If the default launch cannot load Tk or create the initial window, it falls back to the CLI and uses the CLI search order. It never automatically reruns a game after it has started.
 
 For the bundled sample in the runtime ZIP, try `python PyEmuera.pyz sample --inputs sample/replay.txt --no-wait`. In the source tree, replace both occurrences of `sample` with `examples/smoke`.
 
@@ -23,6 +44,8 @@ For the bundled sample in the runtime ZIP, try `python PyEmuera.pyz sample --inp
 
 | Option | Behavior |
 | --- | --- |
+| `--gui` | Open the GUI explicitly. You may add a game path and `--debug`. Redirected stdin or stdout and automation options such as `--inputs` cause exit status 2. If Tk cannot start, the launcher suggests a CLI command and exits with status 1. |
+| `--cli` | Run in a terminal. No Tk required. |
 | `-h`, `--help` | Print usage and the option list, then exit. |
 | `--version` | Print the engine version and exit. |
 | `--describe NAME` | Look up a bundled command, function, syntax item, or variable by name (case-insensitive) and print JSON without loading a variant. Try `--describe PRINTL`. Exit status is 0 for a match and 2 when the name is missing from the registry. |
@@ -31,7 +54,7 @@ For the bundled sample in the runtime ZIP, try `python PyEmuera.pyz sample --inp
 | `--debug` | Enable `[IF_DEBUG]` blocks. Off by default. A JSON replay recorded with debug enabled also enables them. |
 | `--traceback` | Add Python traceback information or engine developer frames to terminal error output. Off by default. |
 
-After argument parsing, `--translation-jsonl` starts the translation service; it is mutually exclusive with `--jsonl-api`. Otherwise dispatch is `--jsonl-api`, `--describe`, `--analysis`, then the regular CLI path (play or `--check`). `--jsonl-api` defaults to v1; `--jsonl-version 2` selects v2 and is only valid with `--jsonl-api`. `--profile` is only valid with `--translation-jsonl`. Help and version exit during parsing.
+`--gui`, `--cli`, `--jsonl-api` and `--translation-jsonl` are mutually exclusive. Help and version exit during parsing. After parsing, `--describe` takes precedence over services and game startup. Use `--jsonl-version` only with `--jsonl-api` and `--profile` only with `--translation-jsonl`. Static checks, analysis, input replay, recording and reports continue to work from the terminal without `--gui`. Passing `--debug` alone also keeps the CLI.
 
 ## Input, replay, and VM limits
 
@@ -103,4 +126,8 @@ Both path modifiers require `--analysis`. Omit the positional `game` argument, `
 
 ## GUI and translation service
 
-Start the game pipe with `python PyEmuera.pyz "variant-folder" --jsonl-api --jsonl-version 2`. Using `--jsonl-api` alone selects v1. Translation runs in a separate process: for example, `python PyEmuera.pyz --translation-jsonl --profile examples/translation/local-plamo3.json`. The profile passed with `--profile` is read at startup. A reference Tk GUI can instead select a saved profile with `--translation-profile PATH`. The GUI's **Translation** menu controls service setup and enablement; right-clicking eligible text or a button requests a manual translation, except that `WAIT` prompts use Shift+right-click so an ordinary right-click can retain its game-control behavior. During `INPUTMOUSEKEY`, the game receives the right-click. [GUI controls](gui-jsonl.md) · [Translation requests and replies](translation-jsonl.md)
+The GUI launches the JSONL v2 game runtime as a child from the same pyz. **Translation → Translation settings…** configures a separate translation process. There is no need to copy `tools/` or `examples/`. **PyEmuera → Restart in CLI…** starts the game from scratch. Unsaved progress is lost.
+
+Run `python PyEmuera.pyz --translation-jsonl` for the translation service alone. Add `--profile PATH` to load an external file at startup. Use `--translation-profile PATH` with `python -m tools.reference_gui` from an extracted runtime ZIP or source checkout.
+
+With translation enabled, right-click text or a button to translate it. At `WAIT` prompts use Shift+right-click, since an ordinary right-click controls the game. During `INPUTMOUSEKEY`, the game receives the right-click. [GUI controls](gui-jsonl.md) · [Translation requests and replies](translation-jsonl.md)

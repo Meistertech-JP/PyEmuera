@@ -37,6 +37,9 @@ dev/3.5.0/bench/initial.py
 dev/3.5.0/bench/inside.py
 dev/3.5.0/bench/inventory.py
 dev/3.5.0/bench/isolate.py
+dev/3.5.0/bench/lifetime.py
+dev/3.5.0/bench/lifetime_load.py
+dev/3.5.0/bench/lifetime_metrics.py
 dev/3.5.0/bench/measure.py
 dev/3.5.0/bench/native.py
 dev/3.5.0/bench/paired.py

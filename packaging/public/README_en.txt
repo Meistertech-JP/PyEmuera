@@ -1,15 +1,20 @@
-PyEmuera 3.2.0 (Pamyura)
+PyEmuera 3.5.0 (Pamyura, unreleased)
 ==============================================================
 
-PyEmuera runs Emuera variants (ERB, ERH and CSV) in a terminal or GUI.
-It is an independent Python runtime based on Emuera1824+v24 behavior.
-Use it to play games, develop variants, replay inputs and connect tools.
+PyEmuera is an independent Python engine for Emuera games (variants).
+It follows the behavior of Emuera1824+v24. 日本語版は README_ja.txt です。
 
 FIRST GAME ON WINDOWS
 
-  1. Install Python 3.10 or later from https://www.python.org/downloads/windows/
-  2. Right-click PyEmuera-3.2.0-runtime.zip and select Extract All.
-  3. Copy PyEmuera.pyz into your game folder and double-click it.
+  1. Install Python 3.10 or later with Tcl/Tk. Run python -m tkinter
+     in Command Prompt and check that a small window opens.
+     https://www.python.org/downloads/windows/
+  2. Right-click PyEmuera-3.5.0-runtime.zip and choose Extract All.
+     Try a copy of your game first. PyEmuera and Emuera share some
+     settings and macro files.
+  3. Copy just PyEmuera.pyz into the game folder. It includes the GUI
+     and translation profile templates. You can leave the tools and
+     examples folders in the extracted runtime.
 
       Game folder
         + ERB/
@@ -18,37 +23,59 @@ FIRST GAME ON WINDOWS
         + Emuera.exe     (you can keep it)
         + PyEmuera.pyz   <- copy here
 
-  If Windows asks which app to use, choose Python. If the file does not open
-  or you prefer to keep it separate, drag the game folder onto Start_PyEmuera.bat
-  in the extracted runtime. 日本語版は README_ja.txt です。
+  4. If .pyz files are associated with a Python installation that has
+     working Tk support, double-click PyEmuera.pyz to open the GUI.
+     Without a file association, run this in the game folder.
 
-PLAY IN A WINDOW
+      python PyEmuera.pyz
 
-  Copy PyEmuera.pyz and the complete tools and examples folders from the
-  runtime into the game folder. The examples folder contains translation
-  profiles. In the game folder, Shift-right-click an empty area to open
-  PowerShell, or type cmd in the Explorer address bar and press Enter. Run
+  To play without copying anything into the game folder, double-click
+  Start_PyEmuera.bat in the extracted runtime with no arguments and
+  select the game folder. Dragging a game folder onto Start_PyEmuera.bat
+  still launches the terminal (CLI). Use the GUI for images or mouse input.
 
-      python -m tools.reference_gui . --engine PyEmuera.pyz
+CHOOSING THE GUI OR CLI
 
-  The dot means the current game folder. The GUI requires Tcl/Tk and a
-  graphical display. Run python -m tkinter to check that a window opens.
-  If the game already has folders with those names, keep the runtime separate.
-  Run either command below from the extracted runtime and replace
-  variant-folder with the path to the game. The first command starts text
-  mode and the second opens the GUI. Use python3 on Linux if needed.
+  In the extracted runtime, replace variant-folder with the game path.
+  The first line opens the GUI. The second starts the CLI. Passing only
+  the path as in the third line still starts the CLI.
 
+      python PyEmuera.pyz --gui "variant-folder"
+      python PyEmuera.pyz --cli "variant-folder"
       python PyEmuera.pyz "variant-folder"
-      python -m tools.reference_gui "variant-folder" --engine PyEmuera.pyz
 
-  Choose PyEmuera → 表示言語 → English, then Translation → Translation settings…
-  to select a provider and languages. Back up your game before saving settings.
+  The GUI is the default for interactive launches without arguments.
+  It looks for ERB beside the pyz, then in the working directory. If
+  neither contains ERB, you can choose a folder. If Tk or a display is
+  unavailable, a launch without arguments falls back to the CLI. An
+  explicit --gui launch exits with an error in that case.
+  Redirecting standard input or output selects the CLI on a no-argument
+  launch and rules out --gui. The CLI works without Tk.
+
+  At a normal input prompt, choose PyEmuera → Restart in CLI… to start
+  the game over in a terminal. Save in the game first. Restarting does
+  not save automatically. Unsaved progress will be lost. Cancel is the
+  default. The GUI explains when a switch is unavailable. Even after a
+  successful switch, later scenes may require mouse input or other GUI
+  features. To return, exit the CLI and start the same game with --gui.
+
+DISPLAY LANGUAGE AND GAME SETTINGS
+
+  The GUI starts in Japanese on first use. To switch to English, choose
+  PyEmuera → 表示言語 → English. This leaves the original game text and
+  the source and target languages for translation unchanged.
+
+  Help → Settings groups 64 settings into eight tabs. A game can lock
+  some settings. Save applies changes on the next launch. Choose Save and
+  restart to apply them now. Cancel discards your edits. For the seven
+  debugger settings, start with --gui --debug, press Ctrl+D and choose
+  Configuration → Configure… in the debug window.
 
 BUNDLED GAMES
 
   ZORKERB r30 includes ERB ports of Zork I and II. Double-click
   ZORKERB-I.bat or ZORKERB-II.bat on Windows. From the extracted
-  runtime directory you can also select the game by folder:
+  runtime directory you can also select the game by folder.
 
       python PyEmuera.pyz ZORKERB-I
       python PyEmuera.pyz ZORKERB-II
@@ -56,94 +83,104 @@ BUNDLED GAMES
   Enter 0 at the title screen to start a new game. In-game commands
   are in English. For licenses and sources, see zorkerb/LICENSE,
   zorkerb/THIRD_PARTY_NOTICES.md, zorkerb/licenses/ and zorkerb/docs/SOURCES.md.
-  Upstream release: https://github.com/Meistertech-JP/ZORKERB/releases/tag/r30
+  See https://github.com/Meistertech-JP/ZORKERB/releases/tag/r30 for the original release.
 
   The guides under zorkerb/ describe the standalone r30 release.
-  Use the commands above for PyEmuera 3.2.0. The checksum file
+  Use the commands above for PyEmuera 3.5.0. The checksum file
   zorkerb/SHA256SUMS.txt describes the original r30 bundle, including
   its PyEmuera-3.0.0.pyz and its original launchers. To verify this
   runtime ZIP's contents, use SHA256SUMS.txt at the extracted root.
 
-  To replay the bundled Pamyura Walkbook sample:
+  For the Pamyura Walkbook sample, the first command opens the GUI.
+  The second replays the example inputs in the CLI.
 
+      python PyEmuera.pyz --gui sample
       python PyEmuera.pyz sample --inputs sample/replay.txt --no-wait
 
-PYPY
+LINUX, PYPY AND SMARTPHONES
 
-  PyPy implementing Python 3.10 or later can also run PyEmuera.
-  Speed depends on the game and host. In a historical PyEmuera 3.1.0
-  full-length, time-synchronized BadAppleERB v1.0.0 run, PyPy 8.0.1 averaged 29.4 fps
-  and CPython 3.12.10 averaged 5.9 fps on Windows 10 (80×25 ConPTY).
+  On Linux, use python3 if needed. For the GUI, you need a display and
+  matching versions of tkinter and Tcl/Tk for that interpreter. Install
+  any missing components with your system package manager, then run
+  python3 -m tkinter. For PyPy implementing Python 3.10 or later, check
+  its own Tk installation with pypy3 -m tkinter.
 
       pypy3 PyEmuera.pyz "variant-folder"
 
-SMARTPHONE TERMINALS
+  To try the CLI on a smartphone, use a Python 3.10 or later terminal app
+  with access to the game files and permission to write saves. Smartphone
+  terminals are untested with 3.5.0.
 
-  To try the text version, use a Python 3.10 or later terminal app with
-  access to game files and permission to write saves. We have not tested
-  this environment with 3.2.0.
+TRANSLATION
 
-TRANSLATION AND EXTERNAL CLIENTS
+  Ordinary play works offline. Open Translation → Translation settings…
+  to choose DeepL Free or Pro, OpenAI, LM Studio (including PLaMo Translate)
+  or another OpenAI-compatible API. Set the source and target languages
+  and supply the endpoint, model and API key as needed. For PLaMo, select
+  the matching version, click Test connection / list models, then select
+  a model or enter its ID.
 
-  For translation, open Translation → Translation settings… and select DeepL Free
-  or Pro, OpenAI, LM Studio (PLaMo Translate or another model), or another
-  OpenAI-compatible API. Choose the languages and test the connection. With
-  PLaMo, select the preset for your model, then choose a listed model or enter
-  its ID. Enabling translation sends eligible visible text to the endpoint.
-  The game receives the original input and button values.
+  Click Enable translation to send eligible text on screen to the selected
+  endpoint automatically. This can include names shown in the game. Remote
+  translation needs an internet connection. Right-click text to translate
+  it manually. Use Shift + right-click during message waits. INPUTMOUSEKEY
+  gives the game priority. Translation leaves the original text, game
+  input, button values and saves unchanged.
 
-  Translation runs automatically when enabled. Right-click text to translate
-  a line. Use Shift + right-click during message waits. INPUTMOUSEKEY gives
-  the game priority over translation. Ordinary play works offline. Remote
-  translation needs an internet connection and may send names shown in-game.
+  - Drag the divider to resize the pane. In the Translation menu, use
+    Hide translation pane or Show translation pane. Hiding it keeps
+    translation running. Choose Stop translation to stop new requests.
+  - Choose Detach translation pane to open a separate window. To dock it
+    again, choose Reattach translation pane or close that window. This
+    keeps the translation history intact. If the window is out of sight,
+    choose Restore translation window position.
+  - Translation appearance… lets you change the font, text size, text
+    color and background color.
 
-  Use an existing key or enter a masked key just for this session. On Windows,
-  saving a key stores it in the current user's environment. On Linux it goes
-  into a user-only plain-text file in the settings folder. The GUI asks before
-  replacing an existing value. Other programs running as that user can read it.
-  For an endpoint of your own, configure a separate key. See docs/gui-jsonl.md
-  for connection setup, profile import/export and preference locations.
+  Use an existing API key or enter a masked key for this session. Saving
+  a key stores it in your Windows user environment or in an owner-only
+  plain-text file in your Linux settings folder. The GUI asks before
+  replacing a saved key. Other programs running as that user can read it.
+  Official endpoints can use DEEPL_AUTH_KEY and OPENAI_API_KEY. Use a
+  separate key for a custom endpoint.
 
-  --jsonl-api defaults to v1 for game state, choices, variables and
-  input. A rendering and mouse-input host uses --jsonl-api --jsonl-version 2.
-  To run just the translation service with a local server and model:
+EXTERNAL CLIENTS AND RECORDING
+
+  The GUI talks to a separate runtime process over JSONL v2. Translation
+  runs in its own process. The default for --jsonl-api is v1. For rendering
+  and mouse input, use --jsonl-api --jsonl-version 2. Static checks
+  (--check), input replay (--inputs) and standalone services run without
+  opening the GUI.
+
+  With a local server and model ready, run the translation service alone
+  from the extracted runtime using the bundled example profile.
 
       python PyEmuera.pyz --translation-jsonl --profile examples/translation/local-plamo3.json
 
-  See docs/gui-jsonl.md for setup, docs/gui-protocol.md for v2 and
-  docs/translation-jsonl.md for the translation protocol. The source ZIP
-  contains the v1 specification at docs/jsonl-api.md.
+  Use the separate tools.reference_gui entry point in the extracted
+  runtime for --record. The --gui option accepts only a game path and
+  --debug. See docs/gui-jsonl.md for setup and recording, docs/gui-protocol.md
+  for v2 and docs/translation-jsonl.md for the translation protocol.
+  The source ZIP contains the v1 specification at docs/jsonl-api.md.
 
-CHANGES IN 3.2.0
+SAVES AND SETTINGS
 
-  The reference GUI displays backgrounds, sprites and animation and accepts
-  keyboard and mouse input. The terminal displays text. Audio is unsupported.
-  This release also fixes input history, save handling, evaluation order and
-  syntax diagnostics. The formal regression suite ran under CPython on
-  Windows 10 and Linux. During development, selected game routes covering
-  image display and the return from battle ran under CPython and PyPy on
-  both systems. See docs/gui-jsonl.md for graphics support and limitations.
+  New saves go under .pyemuera/ in the game folder. PyEmuera shares
+  emuera.config (main settings) and debug/debug.config (debug settings)
+  with Emuera. Changed key macros go to macro.txt on GUI restart or exit.
+  Saving the watch list writes debug/watchlist.csv. Closing the debugger
+  saves the watch list and debug/console.log. The GUI exports logs to a
+  .log file of your choice in the game folder (default emuera.log).
 
-SAVES AND GUI FILES
+  The GUI stores its language and pane appearance in gui.json and saved
+  translation settings in translation.json. The default directory is
+  %APPDATA%/PyEmuera on Windows and ~/.config/PyEmuera on Linux.
+  On Windows, Check_PyEmuera.bat checks whether a game can load and
+  Diagnose_PyEmuera.bat starts the CLI with diagnostic logging. Both
+  write to reports/ in the extracted runtime. Game audio is unsupported.
 
-  Inside the variant folder, new saves go under .pyemuera/. Saving GUI
-  settings writes emuera.config (main) or debug/debug.config (debug).
-  They take effect at the next settings load.
-  Save and reboot applies the main settings immediately by restarting
-  the game. Changed key macros go to macro.txt on GUI reboot or exit.
-  With --debug, saving the watch list writes debug/watchlist.csv.
-  Closing the debugger saves the watch list and debug/console.log. A game
-  reboot or exit from the menu also closes an open debugger.
-  The GUI's log export writes the chosen .log file inside the variant
-  (default emuera.log). The GUI's --record option takes a new file path,
-  relative to the working directory or absolute.
-  On Windows, Check_PyEmuera.bat checks whether a variant can load and
-  Diagnose_PyEmuera.bat starts it with diagnostic logging. Both write
-  to reports/ beside the batch files. For details
-  see HOW_TO_USE_ja.txt, KNOWN_ISSUES_ja.txt and CHANGELOG_ja.txt (Japanese).
-
-  Source and tests are distributed in PyEmuera-3.2.0-source.zip. Its
-  README_en.md includes the gameplay and ERB wireframe WebP demos in docs/images/.
+  For more details in Japanese, see HOW_TO_USE_ja.txt, KNOWN_ISSUES_ja.txt
+  and CHANGELOG_ja.txt. PyEmuera-3.5.0-source.zip contains source and tests.
   https://github.com/Meistertech-JP/PyEmuera
 
   PyEmuera is licensed under the MIT License (LICENSE.txt).

@@ -1,16 +1,20 @@
-PyEmuera 3.2.0（ぱみゅーら）
+PyEmuera 3.5.0（ぱみゅーら・未公開）
 ==============================================================
 
-PyEmuera は、Emuera 用の ERB・ERH・CSV バリアントを端末または GUI で動かす
-Python 製の独立した互換エンジンです。参照対象は Emuera1824+v24 です。
-プレイ、バリアント開発、動作検証、外部ツールとの連携に使えます。
+PyEmuera は Emuera 用のゲーム（バリアント）を Python で遊べる互換エンジンです。
+Emuera1824+v24 の動作をお手本にしています。英語版は README_en.txt です。
 
-Windows で初めて遊ぶ
+Windows でゲームを始める
 
-  1. Python 3.10 以上を用意します。導入方法は HOW_TO_USE_ja.txt の2章にあります。
+  1. Python 3.10 以上と Tcl/Tk を用意します。コマンド プロンプトで
+     python -m tkinter を実行し、小さなウィンドウが開くことを確認します。
+     導入手順は HOW_TO_USE_ja.txt の2章にあります。
      https://www.python.org/downloads/windows/
-  2. PyEmuera-3.2.0-runtime.zip を右クリックして「すべて展開」を選びます。
-  3. 遊びたいゲームに PyEmuera.pyz をコピーして、ダブルクリックします。
+  2. PyEmuera-3.5.0-runtime.zip を右クリックし、「すべて展開」を選びます。
+     ゲームの設定やマクロは本家 Emuera と共有するので、初めて試すときは
+     ゲームのコピーを使うと安心です。
+  3. PyEmuera.pyz だけをゲームのフォルダーにコピーします。GUI と翻訳用の
+     設定例はこのファイルに入っています。tools と examples のコピーは不要です。
 
       ゲームのフォルダー
         ├ ERB
@@ -19,30 +23,48 @@ Windows で初めて遊ぶ
         ├ Emuera.exe    （そのまま残せます）
         └ PyEmuera.pyz  ← ここにコピー
 
-  開くアプリを聞かれたら Python を選んでください。うまく開けないときや、
-  ゲームごとにコピーしたくないときは、ゲームのフォルダーを展開先の
-  Start_PyEmuera.bat にドラッグ＆ドロップします。
+  4. .pyz が Tk を使える Python に関連付け済みなら、PyEmuera.pyz を
+     ダブルクリックすると GUI が開きます。関連付けがない場合は、
+     ゲームのフォルダーで次のコマンドを実行します。
 
-画像やマウスを使う
+      python PyEmuera.pyz
 
-  展開先の PyEmuera.pyz、tools フォルダー全体、examples フォルダー全体
-  （翻訳の設定例）をゲームのフォルダーに置きます。そこで Shift を押しながら
-  空いている場所を右クリックして PowerShell を開くか、エクスプローラーの
-  アドレスバーに cmd と入力して Enter を押し、次の1行を実行します。
+  ゲームにコピーせずに遊ぶには、展開先の Start_PyEmuera.bat を引数なしで
+  ダブルクリックし、ゲームのフォルダーを選びます。ゲームのフォルダーを
+  Start_PyEmuera.bat にドラッグ＆ドロップすると、従来どおり端末（CLI）で
+  起動します。画像やマウス操作が必要なゲームには GUI を使ってください。
 
-      python -m tools.reference_gui . --engine PyEmuera.pyz
+GUI と CLI の選び方
 
-  「.」は今いるゲームのフォルダーです。参照 GUI には Tcl/Tk と画面が必要です。
-  python -m tkinter で確認用のウィンドウが開きます。同名のフォルダーが既に
-  ある場合などは、ファイルをコピーせずに実行用 ZIP の展開先で起動できます。
-  variant-folder をゲームのパスに置き換えてください。上は文字画面、下は GUI です。
+  展開先で variant-folder をゲームのパスに置き換えます。1行目は GUI、
+  2行目は CLI です。3行目のようにパスだけを渡す従来の方法も CLI です。
 
+      python PyEmuera.pyz --gui "variant-folder"
+      python PyEmuera.pyz --cli "variant-folder"
       python PyEmuera.pyz "variant-folder"
-      python -m tools.reference_gui "variant-folder" --engine PyEmuera.pyz
 
-  Linux では必要に応じて python3 を使います。英語版は README_en.txt です。
-  参照 GUI で「翻訳 → 翻訳設定…」を開くと、言語と翻訳エンジンを選べます。
-  設定を変える前に、ゲームのフォルダーをバックアップしてください。
+  引数なしの対話起動は GUI が標準です。まず pyz のあるフォルダー、次に
+  作業フォルダーで ERB を探し、どちらにもなければフォルダー選択画面を開きます。
+  Tk や画面を使えないときは CLI に移ります。--gui を明示したときは
+  エラーで終了します。標準入力または標準出力をリダイレクトする場合、
+  引数なしでは CLI になり、--gui は使えません。CLI には Tk は不要です。
+
+  GUI の「PyEmuera → CLI で再起動…」は、通常の入力待ちで選べます。
+  先にゲーム内でセーブしてください。自動保存は行いません。保存していない進行は
+  失われます。確認の既定はキャンセルです。切替が無効なときは理由を表示します。
+  切り替えられても、後の場面でマウス入力などが必要になることがあります。
+  GUI に戻るには CLI を終了し、同じゲームを --gui で起動し直します。
+
+表示言語とゲームの設定
+
+  初回は日本語です。「PyEmuera → 表示言語 → English」で英語に切り替えます。
+  ゲームの原文や翻訳元・翻訳先の言語は変わりません。
+
+  「ヘルプ → 設定」の 8 タブで通常設定 64 項目を確認できます。
+  ゲーム側で固定された項目は変更できません。「保存」は次回起動時に反映し、
+  「保存して再起動」は保存後にゲームを起動し直します。「キャンセル」で
+  変更を破棄します。デバッグ設定 7 項目を変更するには --gui --debug で起動し、
+  Ctrl+D でデバッグウインドウを開いて「設定 → コンフィグ」を選びます。
 
 同梱ゲーム
 
@@ -59,83 +81,89 @@ Windows で初めて遊ぶ
   原版の配布ページ https://github.com/Meistertech-JP/ZORKERB/releases/tag/r30
 
   zorkerb/ 内の原版文書は ZORKERB r30 単独配布用です。
-  PyEmuera 3.2.0 の同梱版では上記の手順で起動してください。
+  PyEmuera 3.5.0 の同梱版では上記の手順で起動してください。
   zorkerb/SHA256SUMS.txt は原版の PyEmuera-3.0.0.pyz とランチャーを
   含む r30 の記録です。この実行用 ZIP の内容は展開先直下の
   SHA256SUMS.txt で照合してください。
 
-  「ぱみゅーら散歩帳」の再生例
+  「ぱみゅーら散歩帳」は、1行目で GUI を開き、2行目で入力例を自動再生できます。
 
+      python PyEmuera.pyz --gui sample
       python PyEmuera.pyz sample --inputs sample/replay.txt --no-wait
 
-PyPy
+Linux・PyPy・スマートフォン
 
-  Python 3.10 以上に対応する PyPy でも起動できます。計算や反復の
-  多い ERB の速度は実行環境とゲームに依存します。過去の例では、3.1.0 で
-  BadAppleERB v1.0.0 の時間同期モードを全編再生した平均が PyPy 8.0.1 で 29.4 fps、
-  CPython 3.12.10 で 5.9 fps でした（Windows 10、80×25 の ConPTY 端末）。
+  Linux では必要に応じて python3 を使います。GUI には画面と、使う Python に
+  対応する tkinter と Tcl/Tk が必要です。足りない場合は OS のパッケージ管理で
+  導入し、python3 -m tkinter で確認します。Python 3.10 以上に対応する PyPy を
+  使う場合は pypy3 -m tkinter で別途確認してください。
 
       pypy3 PyEmuera.pyz "variant-folder"
 
-スマートフォン
+  スマートフォンで端末版を試す場合は、Python 3.10 以上の端末アプリで
+  ゲームとセーブ先を読み書きできる場所を使います。3.5.0 での動作は未確認です。
 
-  Python 3.10 以上の端末アプリで試す場合は、読み書きできる場所から
-  文字画面用のコマンドを実行します。3.2.0 での動作は未確認です。
+翻訳を使う
 
-翻訳と外部ツール
+  通常のプレイはオフラインでできます。「翻訳 → 翻訳設定…」で DeepL Free／Pro、
+  OpenAI、LM Studio（PLaMo Translate など）、その他の OpenAI 互換 API から
+  選びます。翻訳元と翻訳先の言語、必要に応じて接続先、モデル、API キーを
+  指定します。PLaMo はモデルに合う種類を選び、「接続確認・モデル取得」を
+  押してモデルを選ぶか ID を入力します。
 
-  ふだんのプレイはオフラインでできます。翻訳 → 翻訳設定… で DeepL Free／Pro、
-  OpenAI、LM Studio（PLaMo Translateなど）、その他のOpenAI互換APIを選べます。
-  翻訳を有効にすると、ゲーム画面に表示された対象文が選択したサービスに送られ、
-  訳文が別欄に表示されます。ゲームには元の入力とボタン値が渡ります。
-  PLaMoを使うときはモデルに合う種類を選び、接続確認・モデル取得を押して、
-  モデルを選ぶかIDを入力します。詳しい操作は docs/gui-jsonl_ja.md を参照してください。
+  「翻訳を有効にする」を押すと、画面の対象文が選んだ接続先に自動で送られます。
+  画面上の名前なども含まれます。外部サービスにはインターネット接続が必要です。
+  手動で翻訳するには文字を右クリックします。メッセージ送りの待機中は
+  Shift＋右クリックを使います。INPUTMOUSEKEY の待機中はゲームの操作が優先です。
+  翻訳で原文、ゲームに渡す入力やボタンの値、セーブ内容は変わりません。
 
-  翻訳を有効にすると対象の表示文が自動で翻訳されます。表示文の右クリックで
-  手動翻訳もできます。メッセージ送りの待機中は Shift＋右クリックを使います。
-  INPUTMOUSEKEY の待機中はゲームが右クリックを受け取ります。外部サービスには
-  インターネット接続が必要です。送信対象に画面上の名前なども含まれます。
+  ・境界線をドラッグすると翻訳欄の高さを調整できます。「翻訳」メニューの
+    「翻訳欄を非表示」「翻訳欄を表示」で表示を切り替えます。隠しても翻訳は
+    続きます。新たな送信を止めるには「翻訳を停止」を選びます。
+  ・「翻訳欄を分離」で別ウィンドウに移し、「翻訳欄を再結合」または別窓の × で
+    元に戻します。訳文の履歴はそのままです。別窓が見つからない場合は
+    「翻訳ウィンドウの位置を戻す」を選びます。
+  ・「翻訳表示の設定…」でフォント、文字サイズ、文字色、背景色を変更できます。
 
-  APIキーは既存のものを使うか、伏せ字で今回だけ入力できます。
-  キーを保存する場合、Windowsではユーザー環境変数に、LinuxではPyEmueraの
-  設定フォルダーに所有者専用の平文ファイルとして保存します。既存値を置き換える
-  前に確認されます。同じユーザーのアプリも保存値を読めます。公式接続先は
-  DEEPL_AUTH_KEY、OPENAI_API_KEY を使用できます。持ち込み接続先には専用のキーを
-  設定します。GUIの表示言語と翻訳設定はユーザーのPyEmuera設定に保存されます。
+  API キーは既存のものを使うか、今回だけ伏せ字で入力できます。保存を選ぶと
+  Windows ではユーザー環境変数、Linux では設定フォルダー内の所有者専用の
+  平文ファイルに記録します。既存値を置き換える前に確認されます。同じユーザーの
+  他のアプリも保存値を読めます。公式接続先には DEEPL_AUTH_KEY、OPENAI_API_KEY、
+  自分で指定した接続先には専用のキーを使います。
 
-  外部ツール向けの --jsonl-api は既定で v1（状態・選択肢・変数・入力）です。
-  描画やマウスを扱うホストは --jsonl-api --jsonl-version 2 を使います。
-  翻訳だけを独立して起動する例（ローカルサーバーとモデルを先に用意します）：
+外部ツールと記録
+
+  GUI は別プロセスのランタイムと JSONL v2 で通信します。翻訳サービスも独立して
+  動きます。--jsonl-api は既定で v1、描画やマウスを扱うホストは --jsonl-api
+  --jsonl-version 2 を使います。静的検査（--check）、入力再生（--inputs）や
+  各サービスの単独起動では GUI は開きません。
+
+  ローカルサーバーとモデルを用意し、展開先の設定例で翻訳サービスだけを起動する例
 
       python PyEmuera.pyz --translation-jsonl --profile examples/translation/local-plamo3.json
 
-  起動手順は docs/gui-jsonl_ja.md、通信仕様は docs/gui-protocol_ja.md と
-  docs/translation-jsonl_ja.md、v1 仕様はソース用 ZIP の docs/jsonl-api_ja.md
-  にあります。
+  GUI の通信を記録する --record は、展開先の tools.reference_gui 用です。
+  --gui で指定できるのはゲームのパスと --debug です。設定と記録の手順は
+  docs/gui-jsonl_ja.md、通信仕様は docs/gui-protocol_ja.md、
+  docs/translation-jsonl_ja.md とソース用 ZIP の docs/jsonl-api_ja.md にあります。
 
-3.2.0 の変更
+セーブと設定の保存先
 
-  参照 GUI では背景、スプライト、アニメーション、マウスやキーでの操作に
-  対応しています。端末版の表示は文字です。音声再生は対象外です。
-  Windows 10 と Linux で CPython の正式回帰を実施しました。開発中には
-  両 OS の CPython と PyPy で画像表示や戦闘からの復帰も確認しました。
-  画像の対応範囲や制限は KNOWN_ISSUES_ja.txt と docs/gui-jsonl_ja.md、
-  入力・保存・構文などの修正は CHANGELOG_ja.txt を参照してください。
-
-セーブと GUI が保存するファイル
-
-  セーブはバリアント内の .pyemuera/ に入ります。GUI で設定変更を保存すると
-  emuera.config または debug/debug.config に書き込み、次回の設定読込時に
-  反映します。「保存して再起動」は通常設定を保存してすぐに読み直します。
+  ゲーム内のセーブはバリアントの .pyemuera/ に入ります。本家と共有する
+  通常設定は emuera.config、デバッグ設定は debug/debug.config に保存します。
   変更したキーマクロは GUI の再起動・終了時に macro.txt に保存します。
-  --debug ではウォッチ保存時に debug/watchlist.csv、デバッグ窓を閉じるときに
-  ウォッチ一覧と debug/console.log をバリアント内に保存します。GUI のログ出力は
-  バリアント内で選んだ .log（既定名 emuera.log）、--record は指定先に保存します。
-  詳しくは HOW_TO_USE_ja.txt、KNOWN_ISSUES_ja.txt、
-  CHANGELOG_ja.txt を参照してください。
+  デバッグ時のウォッチ保存先は debug/watchlist.csv です。デバッグ窓を閉じると
+  ウォッチ一覧と debug/console.log を保存します。GUI のログ出力はゲーム内で
+  選んだ .log（既定名 emuera.log）です。
 
-  ソースとテストは PyEmuera-3.2.0-source.zip で配布します。その README_ja.md には
-  docs/images/ のゲーム画面と ERB ワイヤーフレームの WebP デモがあります。
+  GUI の表示言語と翻訳欄の外観は gui.json、保存した翻訳設定は translation.json
+  に記録します。通常の保存先は Windows では %APPDATA%/PyEmuera、Linux では
+  ~/.config/PyEmuera です。Windows の Check_PyEmuera.bat は読み込みを確認し、
+  Diagnose_PyEmuera.bat は端末で診断記録を取ります。記録は展開先の reports/ に
+  保存されます。ゲームの音声再生は対象外です。
+
+  詳しくは HOW_TO_USE_ja.txt、KNOWN_ISSUES_ja.txt、CHANGELOG_ja.txt を
+  参照してください。ソースとテストは PyEmuera-3.5.0-source.zip にあります。
   https://github.com/Meistertech-JP/PyEmuera
 
   PyEmuera は MIT License（LICENSE.txt）に従います。

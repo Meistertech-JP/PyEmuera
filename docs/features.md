@@ -1,22 +1,30 @@
-# PyEmuera 3.2.0 features
+# PyEmuera 3.5.0 features
 
 [日本語](features_ja.md)
+
+Version 3.5.0 is in development. Place `PyEmuera.pyz` alongside the variant's `ERB` and `CSV` directories and run `python PyEmuera.pyz` in an interactive terminal to open the bundled GUI. To open a game elsewhere, run `python PyEmuera.pyz --gui "variant-folder"`. [GUI guide](gui-jsonl.md)
 
 | Area | Supported operations |
 | --- | --- |
 | Variant runtime | Loads ERB, ERH, CSV and Emuera configuration. Runs event functions, expressions, arrays, control flow and text commands. Emuera1824+v24 is the reference. EE/EM-only extensions are outside scope. |
-| Terminal | Text and keyboard input, including numeric, string and timed waits. Button labels can appear as text. GUI mouse input, fonts, pixel layout and audio are outside scope. |
+| GUI | Displays text, images, sprites and backgrounds. Handles buttons, mouse and keyboard input, saving and copying the original log, code reloads and macros. The settings dialog has 64 options on eight tabs. A separate dialog has seven debug settings. The interface defaults to Japanese and can switch to English. |
+| Terminal | Use `--cli` or the existing positional game path. The CLI supports text and keyboard input, numeric, string and timed waits, and button labels as text. GUI mouse interaction, pixel layout and audio playback are unavailable. Switching from the GUI restarts the game and loses unsaved progress. |
 | CLI graphics data | Selected off-screen bitmap and sprite operations cover creation, pixel access, drawing to memory, file I/O and metadata queries. Bitmap import supports uncompressed 24-bit BMP and non-interlaced 8-bit RGB or RGBA PNG within the decoder's limits. Bitmap export uses PNG. The terminal does not display those bitmaps or sprites. |
-| Save files | JSON saves by default, with Emuera text and binary save options. The local overlay keeps new saves apart from the original files. Variant-specific save interoperability varies. |
+| Save files | Saves use JSON by default. The CLI supports Emuera text and binary formats via `--save-format`. The local overlay keeps new saves apart from the original files. Variant-specific save interoperability varies. |
 | Development | `--check` checks loading and declarations. `--analysis` writes an analysis log. `--inputs` replays recorded inputs and `--record-inputs` records accepted inputs. |
 | JSONL v1 | `--jsonl-api` exposes text, state, choices and variables over local process pipes. A tool submits input for a specific wait revision. [v1 protocol](jsonl-api.md) |
 | JSONL v2 | `--jsonl-api --jsonl-version 2` publishes frames, text and image data over local process pipes. A graphical client measures fonts, draws the frame and sends keyboard or pointer input back to the game. [v2 protocol](gui-protocol.md) |
-| Tk reference GUI | Run `python -m tools.reference_gui "variant-folder" --engine PyEmuera.pyz` from the extracted runtime ZIP. The GUI uses JSONL v2 to display text, images, sprites and backgrounds and handle keys, mouse input and menu actions. [GUI guide](gui-jsonl.md) |
-| Translation | Set up DeepL Free or Pro, OpenAI, LM Studio (including PLaMo Translate), or another OpenAI-compatible API in the reference GUI. A separate translation process receives eligible screen text and sends it to the selected endpoint. [GUI setup](gui-jsonl.md) · [Translation protocol](translation-jsonl.md) |
+| Translation | Use the **Translation** menu to set up DeepL Free or Pro, OpenAI, LM Studio (including PLaMo Translate), or another OpenAI-compatible API. Show, hide, detach, reattach or resize the pane and change its font and colors. [Translation protocol](translation-jsonl.md) |
 
-Use `python PyEmuera.pyz --help` for CLI options. Save locations and examples are in the [saving guide](../README_en.md#saving-in-emuera-formats). See [INPUTMOUSEKEY on the CLI](cli-inputmousekey.md) for its terminal behavior and the [Emuera Compatibility Survey](https://github.com/Meistertech-JP/Emuera-Compatibility-Survey) for command-level observations.
+The standalone pyz contains the GUI, runtime, translation service and sample profiles. The GUI launches the game runtime from the same archive. When you use translation, a separate child process sends eligible screen text to the selected endpoint. Interface preferences, translations and credentials stay out of game saves.
+
+See the [CLI reference](cli.md) and `python PyEmuera.pyz --help` for launch options and save formats, [INPUTMOUSEKEY on the CLI](cli-inputmousekey.md) for terminal limitations and the [Emuera Compatibility Survey](https://github.com/Meistertech-JP/Emuera-Compatibility-Survey) for command-level observations.
 
 ## Verification scope
+
+The 3.5.0 regression suite contains the 4,290 tests from 3.2.0 plus 75 additions, for **4,365 tests**. A separate `characterization` suite covers 22 internal behaviors. These counts describe the test inventory. Final acceptance and publication of 3.5.0 are pending. Compatibility checks use recorded Emuera observations as the reference. Comparisons with 3.2.0 check for regressions. [Developer guide in Japanese](../README_DEVELOPERS_ja.md#製品の正式回帰)
+
+### Verification records for 3.2.0
 
 The formal CPython suite (pyz `72db8900…`) covered 4,290 tests per OS. Windows recorded 4,279 passes and 11 skips, Linux 4,263 passes and 27 skips. Neither run had failures or errors. One display comparison with Native Emuera skipped on both systems passed separately on an isolated Windows desktop.
 
@@ -24,14 +32,16 @@ On both Windows 10 and Linux, we ran the Tk client under CPython and PyPy and ch
 
 A separate check with build `e821a080…` covered a short route in the bundled ZORKERB I on Windows 10 with CPython 3.12.10 and PyPy 8.0.1 (Python 3.12.15).
 
-Python requirements depend on the task:
+The [3.2.0 GUI inventory](../dev/3.2.0/gui-inventory.jsonl) maps the v24 source to planned operations. `PLANNED` records the status when that plan was frozen. The [3.2.0 acceptance records](../dev/3.2.0/acceptance.jsonl) give the observed results, test environments and limits for each acceptance ID.
+
+## Requirements
 
 | Task | Minimum / additional requirements |
 | --- | --- |
 | Run the CLI, zipapp or installed engine | Python 3.10; runtime has no third-party Python dependencies. |
-| Use the reference GUI | Python 3.10, Tcl/Tk and a graphical display. |
+| Use the GUI | Python 3.10 or later, Tkinter, Tcl/Tk and a graphical display. Use the standalone pyz or a source checkout. |
 | Run the product test suite and final test runner | Python 3.11; standard library. |
 | Build the zipapp and release archives | Python 3.10; standard library. Building a wheel or source distribution uses the packaging tools, including `setuptools` 77 or later. |
 | Replay Survey cases | Python 3.10 and the standard library for Survey replay modes; its `regression` mode requires Python 3.11 or later. |
 
-The [GUI inventory](../dev/3.2.0/gui-inventory.jsonl) maps the v24 source to planned operations. `PLANNED` records the status when that plan was frozen. The [3.2.0 acceptance records](../dev/3.2.0/acceptance.jsonl) give the observed results, test environments and limits for each acceptance ID.
+The 3.2.0 baseline measurement on Linux PyPy used system Tcl/Tk 8.6.17 because the bundled Tcl failed to load. Check that `pypy3 -m tkinter` opens a window with your chosen interpreter.

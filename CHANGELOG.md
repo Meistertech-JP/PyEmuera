@@ -2,6 +2,15 @@
 
 [日本語](CHANGELOG_ja.md)
 
+## 3.5.0 (Unreleased)
+
+- The standalone `PyEmuera.pyz` now includes the GUI and translation profile templates. An interactive launch without arguments opens the GUI and falls back to the CLI if Tk or a display is unavailable. Double-clicking the file in a game folder on Windows requires a .pyz association with a Python installation that has working Tk support.
+- Use `--gui` or `--cli` to choose a mode. Passing just the game path still starts the CLI. On Windows, `Start_PyEmuera.bat` opens the GUI when run interactively without arguments. Dropping a game folder onto it starts the CLI. Redirected input or output, replay, static checks, the JSONL API and the standalone translation service do not automatically open the GUI.
+- Help → Settings now groups 64 game settings into eight tabs. The debugger has a separate dialog with seven settings. Menus and the input field follow Emuera more closely. The GUI starts in Japanese on first use and can switch to English.
+- Show or hide the [translation pane](docs/gui-jsonl.md), drag its divider to change the height, or detach and reattach it without losing the translation history. Choose the font, text size, text color and background color independently of the game.
+- PyEmuera → Restart in CLI… checks the terminal and interpreter before restarting. The GUI explains when it detects an unsupported operation. A game may still require GUI features later. Restarting discards unsaved progress without an automatic save. Cancel is the default.
+- The loader skips unnecessary tokenization when scanning for function calls. The runtime also does less repeated work when resolving local variables and evaluating expressions.
+
 ## 3.2.0
 
 - The new Tk reference GUI displays images, backgrounds, sprites and animations. It handles keyboard and mouse input, settings, diagnostics, restart and exit. The GUI runs in a separate process and communicates over JSONL v2. The CLI and JSONL v1 remain available.

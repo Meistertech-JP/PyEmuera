@@ -1,18 +1,24 @@
 # JSON Lines external API
 
-PyEmuera 3.2.0 · [日本語](jsonl-api_ja.md)
+PyEmuera 3.5.0 · [日本語](jsonl-api_ja.md)
 
 Protocol version: pyemuera.jsonl.1.
 
 For a graphical frontend, use [GUI protocol v2](gui-protocol.md). For translating displayed text, see the [translation service](translation-jsonl.md).
 
-Start the existing CLI with --jsonl-api. The process reads one JSON object per line from standard input and writes one JSON object per line to standard output. Game text, prompts, and diagnostics stay inside response fields.
+In the 3.5.0 development build, start the standalone runtime service with `--jsonl-api`. Omitting the version or adding `--jsonl-version 1` selects v1. Do not combine it with `--gui`, `--cli` or `--translation-jsonl`. A game path alone starts the regular CLI. The process reads one JSON object per line from standard input and writes one JSON object per line to standard output. Game text, prompts, and diagnostics stay inside response fields.
 
 The API runs over local process pipes and uses the normal game loader, console, and VM.
 
 ## Quick start
 
-From the source tree, point the examples at the bundled Walkbook. In the runtime ZIP the same variant is at `sample`.
+To start the API for your own game, run the following command.
+
+```sh
+python PyEmuera.pyz "variant-folder" --jsonl-api
+```
+
+The source edition includes example clients for the bundled Walkbook game. The runtime ZIP has the same game at `sample`.
 
 ```sh
 python PyEmuera.pyz examples/smoke --jsonl-api

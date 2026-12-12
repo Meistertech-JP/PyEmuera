@@ -128,6 +128,11 @@ GDI+ や任意の FreeType は OS 側にあるものを利用します。ライ�
 測定した RGB 応答表を収録しています。再測定の手順はソース版の
 docs/cmyk-calibration_ja.md を参照してください。
 
-The reference GUI uses the host Python installation of Tcl/Tk. Translation
-services and models run separately. No Tcl/Tk distribution, translation
+PyEmuera.pyz includes the GUI and translation profile templates. The GUI
+uses tkinter and Tcl/Tk from the host Python environment. The translation
+service runs in a separate process. No Tcl/Tk distribution, translation
 model or service credentials are included.
+
+PyEmuera.pyz には GUI と翻訳用の設定例が含まれます。GUI は利用環境の
+Python の tkinter と Tcl/Tk を使用します。翻訳サービスは別プロセスで動きます。
+Tcl/Tk 本体、翻訳モデル、サービスの認証情報は同梱していません。
