@@ -417,14 +417,26 @@ class VM:
                 return var
         raise EraError(f'Unknown variable {name}', code='E_VARIABLE')
 
+    def _local_binding(self, name):
+        # The parser already uppercased this name and the global probe missed.
+        # Live ordinary locals need just one scope probe. Never shortcut an
+        # initializer, qualified name, REF (including unbound), or diagnostic.
+        if self.frames and not self.active_init and '@' not in name:
+            scope = self.frames[-1].scope
+            if type(scope) is dict:
+                local = scope.get(name)
+                if type(local) is Variable and not local.forbidden:
+                    return local, None
+        var = self.lookup(name)
+        return var, self.frames[-1].scope.get(name) if self.frames else None
+
     def _resolve_ref(self, node, allow_character_descriptor=False, *, allow_whole_array=False):
         if node[0] != 'var':
             raise EraError('Expected a variable reference', code='E_REFERENCE')
         name, indices = node[1], node[2]
         var = self.data.variables.get(name)
         if var is None:
-            var = self.lookup(name)
-            alias = self.frames[-1].scope.get(name) if self.frames else None
+            var, alias = self._local_binding(name)
         else:
             if var.forbidden:
                 raise EraError(
@@ -641,8 +653,7 @@ class VM:
             # Bindings and shape stay live, including zero-base REF aliases.
             var = self.data.variables.get(name)
             if var is None:
-                var = self.lookup(name)
-                alias = self.frames[-1].scope.get(name) if self.frames else None
+                var, alias = self._local_binding(name)
             else:
                 if var.forbidden:
                     raise EraError(
