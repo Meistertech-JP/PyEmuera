@@ -54,6 +54,11 @@ def method_roots(program):
 
 
 def _expression_references(program, expression, tolerate_error=True):
+    # The only call pattern below is ID followed by an ASCII '('. Scan
+    # the expanded text. Strict FORM fragments still have to tokenize:
+    # an error there stops discovery in the remaining fragments.
+    if tolerate_error and '(' not in expression:
+        return []
     try:
         tokens = tokenize(expression)
     except EraError:
