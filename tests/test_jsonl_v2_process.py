@@ -186,11 +186,15 @@ class SessionProcess(unittest.TestCase):
         self.assertEqual(p.proc.wait(timeout=3),0)
 
     def test_forced_zero_twait_presents_and_accepts_shutdown(self):
-        p = Peer(self, "A=1\nPRINTL BEFORE\nTWAIT 0,1\nA=2\nPRINTL AFTER\nQUIT")
+        p = Peer(self, "A=1\nPRINTL BEFORE\nTWAIT 0,1\nA=2\nPRINTL AFTER\nQUIT", ack=False)
         self.assertTrue(p.attach()["ok"])
         frame = p.event("frame.present")
-        snap = p.call("display.snapshot", {"snapshot_id": frame["snapshot_id"]})["result"]
-        self.assertEqual([n["text"] for n in snap["nodes"]][-1], "BEFORE")
+        # The host owns the snapshot until it acknowledges the frame.
+        reply = p.call("display.snapshot", {"snapshot_id": frame["snapshot_id"]})
+        self.assertTrue(reply["ok"], reply)
+        self.assertEqual([n["text"] for n in reply["result"]["nodes"]][-1], "BEFORE")
+        ack = p.call("frame.ack", {"frame_id": frame["frame_id"]})
+        self.assertTrue(ack["ok"], ack)
         state = p.call("get_state")["result"]
         self.assertEqual(state["phase"], "running")
         self.assertIsNone(state["input"])
