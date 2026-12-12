@@ -138,19 +138,32 @@ def stage_update(canvas, previous, w, h, delta, pixels):
     stride = w * 4
     top = spans[0][0] // stride
     bottom = (sum(spans[-1]) + stride - 1) // stride
+    bands = [(top, bottom)]
     if (bottom - top) * 4 > h:
-        return None
-    # A band includes some unchanged pixels. The copy is from the verified
-    # complete replacement, with SET so transparent pixels erase prior color.
-    band = rgba_image(canvas, w, bottom - top, pixels[top * stride:bottom * stride])
+        # A large unchanged gap need not force a full RGBA conversion. Split
+        # at the widest whole-row gap, with at most two temporary Tk images.
+        if w * h < 65536 or len(spans) < 2:
+            return None
+        gap, begin, end = 0, 0, 0
+        for i in range(1, len(spans)):
+            start = (sum(spans[i - 1]) + stride - 1) // stride
+            stop = spans[i][0] // stride
+            if stop - start > gap:
+                gap, begin, end = stop - start, start, stop
+        if (bottom - top - gap) * 4 > h:
+            return None
+        bands = [(top, begin), (end, bottom)]
+    # SET, including transparent pixels. Only the separate staged copy changes.
     image = PhotoImage(master=canvas)
-    try:
-        image.tk.call(image, "copy", previous, "-compositingrule", "set")
-        image.tk.call(image, "copy", band, "-to", 0, top, "-compositingrule", "set")
-        return image
-    finally:
-        band.tk.call("image", "delete", band.name)
-        band.name = None
+    image.tk.call(image, "copy", previous, "-compositingrule", "set")
+    for first, last in bands:
+        band = rgba_image(canvas, w, last - first, pixels[first * stride:last * stride])
+        try:
+            image.tk.call(image, "copy", band, "-to", 0, first, "-compositingrule", "set")
+        finally:
+            band.tk.call("image", "delete", band.name)
+            band.name = None
+    return image
 
 
 

@@ -1,6 +1,6 @@
 # 独自GUIから使う翻訳JSONL
 
-PyEmuera 3.5.0 開発版 · [English](translation-jsonl.md) · [正式 GUI の使い方](gui-jsonl_ja.md)
+PyEmuera 3.5.0 翻訳仕様 · [English](translation-jsonl.md) · [正式 GUI の使い方](gui-jsonl_ja.md)
 
 翻訳を有効にするフロントエンドは、ゲームと翻訳の二つの子プロセスに接続します。ゲーム側から原文の表示ノードを受け取り、プレイヤーの入力をゲーム側へ返します。翻訳側には選んだノードを通知し、非同期で返る訳文を原文に対応付けます。期限付き入力でも翻訳を待たずにゲームフレームを描画し、提示確認を返してください。[ゲーム側の GUI プロトコル](gui-protocol_ja.md)
 

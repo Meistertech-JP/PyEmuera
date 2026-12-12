@@ -155,6 +155,13 @@ docs/jsonl-api_ja.md
 docs/jsonl-example.mjs
 docs/jsonl-example.py
 docs/portable-jamo-state-machine.md
+docs/screenshots/debug.png
+docs/screenshots/graphics.png
+docs/screenshots/play.png
+docs/screenshots/settings.png
+docs/screenshots/translation-detached.png
+docs/screenshots/translation-docked.png
+docs/screenshots/translation-setup.png
 docs/translation-jsonl.md
 docs/translation-jsonl_ja.md
 examples/smoke/CSV/Abl.csv

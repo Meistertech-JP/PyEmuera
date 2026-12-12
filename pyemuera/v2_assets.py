@@ -327,8 +327,8 @@ class AssetStore:
         encoding = 'base64'
         if compress and len(data) >= 16384:
             # Sample across the chunk; a flat first row need not represent a scene.
-            middle = len(data) // 2
-            sample = data[:1024] + data[middle:middle+2048] + data[-1024:]
+            step = len(data) // 8
+            sample = b''.join(data[i:i+512] for i in range(0, 8 * step, step))
             if len(zlib.compress(sample, 1)) <= 1024:
                 compact = zlib.compress(data, 1)
                 if len(compact) * 2 <= len(data):

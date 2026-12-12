@@ -1,6 +1,6 @@
 # PyEmuera JSONL v2 wire protocol
 
-PyEmuera 3.5.0 development build · [日本語](gui-protocol_ja.md) · [GUI user guide](gui-jsonl.md)
+PyEmuera 3.5.0 GUI protocol · [日本語](gui-protocol_ja.md) · [GUI user guide](gui-jsonl.md)
 
 A frontend starts one runtime child per game, sends requests on its stdin and reads results and unsolicited events from stdout. Keep stderr separate for diagnostics. Use a continuously running reader, including while a GUI dialog is open or a request is pending. The VM may need an answer from the host to finish the very request the client is waiting for.
 

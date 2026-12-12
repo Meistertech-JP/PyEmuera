@@ -2,12 +2,13 @@
 
 [日本語](features_ja.md)
 
-Version 3.5.0 is in development. Place `PyEmuera.pyz` alongside the variant's `ERB` and `CSV` directories and run `python PyEmuera.pyz` in an interactive terminal to open the bundled GUI. To open a game elsewhere, run `python PyEmuera.pyz --gui "variant-folder"`. [GUI guide](gui-jsonl.md)
+PyEmuera 3.5.0 is a Python engine referencing Emuera1824+v24. Place the standalone `PyEmuera.pyz` beside the variant’s `ERB` and `CSV` directories and run `python PyEmuera.pyz` in an interactive terminal to open the GUI. Use `python PyEmuera.pyz --gui "variant-folder"` to open a game elsewhere. See the [GUI guide](gui-jsonl.md).
 
 | Area | Supported operations |
 | --- | --- |
 | Variant runtime | Loads ERB, ERH, CSV and Emuera configuration. Runs event functions, expressions, arrays, control flow and text commands. Emuera1824+v24 is the reference. EE/EM-only extensions are outside scope. |
 | GUI | Displays text, images, sprites and backgrounds. Handles buttons, mouse and keyboard input, saving and copying the original log, code reloads and macros. The settings dialog has 64 options on eight tabs. A separate dialog has seven debug settings. The interface defaults to Japanese and can switch to English. |
+| GUI image updates | `asset.delta` supports changed RGBA8 spans and a solid-pixel representation when negotiated; optional `asset.zlib` compresses image-read chunks. The Tk client keeps fewer image references during updates. See [v2 protocol](gui-protocol.md). |
 | Terminal | Use `--cli` or the existing positional game path. The CLI supports text and keyboard input, numeric, string and timed waits, and button labels as text. GUI mouse interaction, pixel layout and audio playback are unavailable. Switching from the GUI restarts the game and loses unsaved progress. |
 | CLI graphics data | Selected off-screen bitmap and sprite operations cover creation, pixel access, drawing to memory, file I/O and metadata queries. Bitmap import supports uncompressed 24-bit BMP and non-interlaced 8-bit RGB or RGBA PNG within the decoder's limits. Bitmap export uses PNG. The terminal does not display those bitmaps or sprites. |
 | Save files | Saves use JSON by default. The CLI supports Emuera text and binary formats via `--save-format`. The local overlay keeps new saves apart from the original files. Variant-specific save interoperability varies. |
@@ -18,11 +19,22 @@ Version 3.5.0 is in development. Place `PyEmuera.pyz` alongside the variant's `E
 
 The standalone pyz contains the GUI, runtime, translation service and sample profiles. The GUI launches the game runtime from the same archive. When you use translation, a separate child process sends eligible screen text to the selected endpoint. Interface preferences, translations and credentials stay out of game saves.
 
+## Loading, expression evaluation and image updates
+
+Version 3.5.0 skips unnecessary tokenization while checking possible function calls and reduces repeated work in ordinary local-variable lookup and expression evaluation. Synchronous communication between the GUI and runtime has also been revised.
+
+For GUI image updates, a client that advertises `asset.delta` and uses viewport-scoped assets can receive changed byte spans for RGBA8 images. A solid-color image can be represented by applying one pixel across the image. When a client advertises `asset.zlib`, each image-read chunk can select a compressed representation. If a delta cannot be applied, the client reads the complete image; CRC32 and frame generations are checked before presentation. The Tk client retains fewer image references during continuous updates. See the [JSONL v2 protocol](gui-protocol.md) for formats and limits.
+
+Workload varies with the amount and compressibility of image changes, OS, Python and Tk/GDI+. Large deltas or poorly compressible images can require more image-fetch and decompression work. These feature descriptions do not guarantee a particular whole-game FPS or a uniform speedup.
+
+
 See the [CLI reference](cli.md) and `python PyEmuera.pyz --help` for launch options and save formats, [INPUTMOUSEKEY on the CLI](cli-inputmousekey.md) for terminal limitations and the [Emuera Compatibility Survey](https://github.com/Meistertech-JP/Emuera-Compatibility-Survey) for command-level observations.
 
 ## Verification scope
 
-The 3.5.0 regression suite contains the 4,290 tests from 3.2.0 plus 128 additions, for **4,418 tests**. A separate `characterization` suite covers 22 internal behaviors. These counts describe the test inventory. Pass and skip totals are reported separately for each OS. Compatibility checks use recorded Emuera observations as the reference. Comparisons with 3.2.0 check for regressions. [Developer guide in Japanese](../README_DEVELOPERS_ja.md#製品の正式回帰)
+The **4,423 release tests** for 3.5.0 include 4,290 from 3.2.0 and 133 additions. Another 22 tests characterize Python internals and are counted separately. Compatibility checks use observations from Emuera. Comparisons with 3.2.0 check for regressions. [Developer guide in Japanese](../README_DEVELOPERS_ja.md#製品の正式回帰)
+
+On Windows, incoming messages can wake the GUI, reducing the CPU time spent checking an empty queue. When two regions change far apart in an image, Tk can skip converting the rows between them. The transfer code now samples more parts of each large chunk before deciding whether to compress it.
 
 [Graphics requirements for PyPy on Linux](gui-jsonl.md)
 
@@ -48,7 +60,7 @@ The [3.2.0 GUI inventory](../dev/3.2.0/gui-inventory.jsonl) maps the v24 source 
 
 The 3.2.0 baseline measurement on Linux PyPy used system Tcl/Tk 8.6.17 because the bundled Tcl failed to load. Check that `pypy3 -m tkinter` opens a window with your chosen interpreter.
 
-## Results for the 3.5.0 candidate
+## 3.5.0 candidate test record (12 December 2026)
 
 On 12 December 2026 we ran all 4,404 release tests with the same `PyEmuera.pyz` (SHA-256 prefix `623e6328`). On Windows, CPython 3.12.10 passed 4,394 tests, including one separate run with the original Emuera executable, and skipped 10. On Linux, CPython 3.14.10 passed 4,377 tests and skipped 27. Neither run had failures or errors. All 114 tests added since 3.2.0 passed on both platforms, including five for GUI message handling.
 

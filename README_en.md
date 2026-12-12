@@ -4,17 +4,47 @@
 
 PyEmuera runs Emuera games (variants) in Python. It is an independent implementation that follows the behavior of Emuera 1.824+v24.
 
-## Start a game
-
-1. Install Python 3.10 or later with Tcl/Tk. Run `python -m tkinter` in a terminal. A small window should appear.
-2. Extract `PyEmuera-3.5.0-runtime.zip` and copy **only `PyEmuera.pyz`** into the game folder, beside the `ERB` directory. You can keep the existing `Emuera.exe`.
-3. On Windows, **double-click `PyEmuera.pyz`** if Python handles `.pyz` files. You can also run `python PyEmuera.pyz` in a terminal in the game folder. Use `python3` where appropriate on Linux.
+PyEmuera 3.5.0 opens the graphical interface by default for interactive play. It supports images, mouse controls and keyboard input.
 
 ![Playing the bundled sample with the English interface in PyEmuera 3.5.0](docs/images/pyemuera-350-en.png)
 
-The interface starts in Japanese. Choose **PyEmuera → 表示言語 → English** to switch languages. Saving game settings or macros updates files shared with Emuera. Try a copy of your game first.
+## Start a game
 
-### Launch a game elsewhere
+**Put `PyEmuera.pyz` in your game folder and double-click it** to start the GUI. On Windows, follow these steps.
+
+1. **Install Python**
+   Use [Python for Windows](https://www.python.org/downloads/windows/) 3.10 or later with Tcl/Tk. If you already have Python, make sure Windows opens `.pyz` files with a Python installation that includes Tk.
+2. **Copy one file**
+   Get `PyEmuera.pyz` from [Releases](https://github.com/Meistertech-JP/PyEmuera/releases) or extract it from the runtime ZIP. Place it beside the game's `ERB` and `CSV` folders. You can keep `Emuera.exe`. The GUI is built in, so you can leave out the separate `tools` and `examples` folders required by the 3.2.0 reference GUI.
+3. **Double-click `PyEmuera.pyz`**
+   If a folder picker appears, select the folder containing the game's `ERB` directory. The interface starts in Japanese. Choose **PyEmuera → 表示言語 → English** to switch languages.
+
+Saving game settings or macros updates files shared with Emuera. Try a copy of your game first.
+
+On Linux, install Python and Tkinter, then run `python3 PyEmuera.pyz` in the game folder. To check for Tk support, run `python -m tkinter` (`python3 -m tkinter` on Linux) and look for a small test window.
+
+## Translate on-screen text
+
+Choose **PyEmuera → 表示言語 → English**, then **Translation → Translation settings…**. Select DeepL Free or Pro, OpenAI, LM Studio (including PLaMo Translate), or your own OpenAI-compatible API. Choose the languages and supply the endpoint, model and API key as needed. Check the connection and enable translation to translate eligible text automatically.
+
+Drag the divider above the translation pane to resize it. Under **Translation**, you can hide the pane, detach it and reattach it. **Translation appearance…** controls the font, size and colors. Hiding the pane leaves the service running. Stop translation in the settings to stop sending text.
+
+Right-click text to translate a specific line. Use Shift + right-click while waiting to advance a message. During `INPUTMOUSEKEY`, the game receives the right-click. Translation leaves the original text, player input, button values and saves unchanged.
+
+Ordinary play works offline. Translation sends eligible text, including any names displayed in it, to the selected endpoint. Remote services require internet access. Use an existing API key or enter one for this session. If you choose to save a key, Windows stores it in your user environment and Linux uses a private plain-text file in your settings directory. The GUI asks before replacing an existing value. Programs running as the same user can read saved keys. [Translation setup](docs/gui-jsonl.md)
+
+<details>
+<summary>View translation settings and examples</summary>
+
+![Translation service setup](docs/screenshots/translation-setup.png)
+
+![Docked translation panel](docs/screenshots/translation-docked.png)
+
+![Separate translation window](docs/screenshots/translation-detached.png)
+
+</details>
+
+## Use the terminal or open another game folder
 
 In the extracted runtime directory, replace `variant-folder` with the path to your game. The first command opens the GUI. The second runs in the terminal.
 
@@ -27,22 +57,26 @@ The existing `python PyEmuera.pyz "variant-folder"` command and dropping a game 
 
 Choose **PyEmuera → Restart in CLI** at an ordinary input prompt to start the game over in a terminal. Cancel is the default. If you confirm, you lose unsaved progress. The option may be unavailable when a game requires mouse input or other GUI features.
 
-## Translate on-screen text
-
-Choose **PyEmuera → 表示言語 → English**, then **Translation → Translation settings…**. Select DeepL Free or Pro, OpenAI, LM Studio (including PLaMo Translate), or your own OpenAI-compatible API. Choose the languages and supply the endpoint, model and API key as needed. Check the connection and enable translation to translate eligible text automatically.
-
-Drag the divider above the translation pane to resize it. Under **Translation**, you can hide the pane, detach it and reattach it. **Translation appearance…** controls the font, size and colors. Hiding the pane leaves the service running. Stop translation in the settings to stop sending text.
-
-Right-click text to translate a specific line. Use Shift + right-click while waiting to advance a message. During `INPUTMOUSEKEY`, the game receives the right-click. Translation leaves the original text, player input, button values and saves unchanged.
-
-Ordinary play works offline. Translation sends eligible text, including any names displayed in it, to the selected endpoint. Remote services require internet access. Use an existing API key or enter one for this session. If you choose to save a key, Windows stores it in your user environment and Linux uses a private plain-text file in your settings directory. The GUI asks before replacing an existing value. Programs running as the same user can read saved keys. [Translation setup](docs/gui-jsonl.md)
-
 ## What's new in 3.5.0
 
 - The standalone archive contains the GUI, runtime and translation profiles. The GUI talks to the runtime over JSONL v2. Translation runs in its own process.
 - The eight settings tabs follow Emuera's layout. Debug settings have a separate dialog. The interface language and translation pane preferences are stored separately from the game.
 - Loading skips redundant function searches. Expression evaluation takes a shorter path for ordinary local variables. See the [optimization trials in Japanese](dev/3.5.0/P2_ja.md) for the individual measurements.
 - Terminal play, JSONL v1 and v2, analysis and replay remain available. Audio playback is unsupported. See [features and limits](docs/features.md).
+- The GUI answers text width requests sooner. Image transfers can send just the changes or a single fill color and apply lossless compression when it saves space. On Windows, GDI+ backs up a smaller region for rollback. Tk updates can convert just the changed rows.
+
+
+
+<details>
+<summary>View graphics and settings</summary>
+
+![Images and sprites](docs/screenshots/graphics.png)
+
+![Eight tabs for game settings](docs/screenshots/settings.png)
+
+![Separate debug settings](docs/screenshots/debug.png)
+
+</details>
 
 ## Bundled games
 

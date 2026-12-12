@@ -6,7 +6,7 @@
 
 Use Python 3.10 or later. Run the examples from the directory containing `PyEmuera.pyz`, or specify its path. Quote paths containing spaces. Substitute `python3` or a compatible `pypy3` as appropriate.
 
-Place the 3.5.0 development build of `PyEmuera.pyz` alongside the variant's `ERB` and `CSV` directories. Running it without arguments in an interactive terminal opens the bundled GUI. On Windows you can also double-click it if `.pyz` files are associated with a compatible Python. The GUI needs Tkinter, Tcl/Tk and a graphical display.
+Place the 3.5.0 `PyEmuera.pyz` alongside the variant's `ERB` and `CSV` directories. Running it without arguments in an interactive terminal opens the bundled GUI. On Windows you can also double-click it if `.pyz` files are associated with a compatible Python. The GUI needs Tkinter, Tcl/Tk and a graphical display.
 
 ```sh
 python PyEmuera.pyz

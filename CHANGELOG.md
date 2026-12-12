@@ -10,6 +10,8 @@
 - Show or hide the [translation pane](docs/gui-jsonl.md), drag its divider to change the height, or detach and reattach it without losing the translation history. Choose the font, text size, text color and background color independently of the game.
 - PyEmuera → Restart in CLI… checks the terminal and interpreter before restarting. The GUI explains when it detects an unsupported operation. A game may still require GUI features later. Restarting discards unsaved progress without an automatic save. Cancel is the default.
 - The loader skips unnecessary tokenization when scanning for function calls. The runtime also does less repeated work when resolving local variables and evaluating expressions.
+- GUI image updates can negotiate `asset.delta` for RGBA8 spans and solid-color images. Optional `asset.zlib` compresses image-read chunks. The runtime checks image generations and CRC32, falls back to a full read when a delta cannot be applied, and the Tk client retains fewer images during continuous updates. Image-fetch and decompression work varies with image content and environment.
+- On Windows, incoming messages can wake the GUI, reducing the CPU time spent checking an empty queue. When two regions change far apart in an image, Tk can skip converting the rows between them. The transfer code now samples more parts of each large chunk before deciding whether to compress it.
 
 ## 3.2.0
 

@@ -4,6 +4,8 @@ PyEmuera 3.5.0 (Pamyura, unreleased)
 PyEmuera is an independent Python engine for Emuera games (variants).
 It follows the behavior of Emuera1824+v24. 日本語版は README_ja.txt です。
 
+Version 3.5.0 reduces unnecessary tokenization while loading games, repeated work in variable-expression evaluation and synchronous GUI/runtime communication. It also supports image deltas, a compact representation for solid-color regions, optional per-chunk compression and lower image retention during Tk updates. Processing cost varies with image content; fetching and decompressing deltas may add work.
+
 FIRST GAME ON WINDOWS
 
   1. Install Python 3.10 or later with Tcl/Tk. Run python -m tkinter

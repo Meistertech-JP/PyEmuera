@@ -120,3 +120,52 @@ INPUT"""
         self.assertEqual(decode_png(photo.tk.call(photo, "data", "-format", "png")).rgba_bytes(), data)
         self.assertIsNone(stage_update(root, base, w, h, solid, bytes(w*h*4)))
         self.assertIsNone(stage_update(root, base, w, h, dict(spans=[[0, 4], [len(data)-4, 4]]), data))
+
+    def test_separated_bands_and_failed_staging_preserve_visible_pixels(self):
+        from unittest.mock import patch
+        from tools.reference_gui import pictures
+
+        root = create_tk_root(self)
+        root.withdraw()
+        w, h = 320, 256
+        raw = b"\x64\x78\x90\xff" * (w * h)
+        visible = pictures.rgba_image(root, w, h, raw)
+        changed = bytearray(raw)
+        changed[:8] = b"\0" * 8
+        changed[-8:] = b"\x12\x23\x34\x80" * 2
+        data = bytes(changed)
+        spans = [[0, 8], [len(raw) - 8, 8]]
+
+        def stage():
+            return pictures.stage_update(root, visible, w, h, dict(spans=spans), data)
+
+        def readback(photo):
+            return decode_png(photo.tk.call(photo, "data", "-format", "png")).rgba_bytes()
+
+        self.assertEqual(readback(stage()), readback(pictures.rgba_image(root, w, h, data)))
+        self.assertEqual(readback(visible), raw)
+        with patch.object(pictures, "rgba_image", side_effect=[
+                pictures.rgba_image(root, w, 1, data[:w*4]), ValueError("second band")]):
+            with self.assertRaisesRegex(ValueError, "second band"):
+                stage()
+        self.assertEqual(readback(visible), raw)
+        spans.insert(1, [len(raw)//2, 32])
+        self.assertIsNone(stage())
+        self.assertEqual(readback(visible), raw)
+
+    def test_incompressible_payload_with_uniform_margins(self):
+        from unittest.mock import patch
+        import zlib
+        from pyemuera import v2_assets
+
+        content = bytearray(random.Random(13).randbytes(CHUNK_BYTES))
+        for index in (0, len(content)//2, len(content)-2048):
+            content[index:index+2048] = bytes(2048)
+        store = AssetStore()
+        store._versions["g:1", "1"] = bytes(content)
+        with patch.object(v2_assets.zlib, "compress", wraps=zlib.compress) as encode:
+            result = store.read("g:1", "1", 0, len(content), compress=True)
+        self.assertEqual(result["encoding"], "base64")
+        self.assertEqual(base64.b64decode(result["data"]), content)
+        self.assertEqual(encode.call_count, 1)
+        self.assertEqual(len(encode.call_args.args[0]), 4096)

@@ -1,6 +1,6 @@
 # Translation JSONL for GUI clients
 
-PyEmuera 3.5.0 development build · [日本語](translation-jsonl_ja.md) · [GUI guide](gui-jsonl.md)
+PyEmuera 3.5.0 translation protocol · [日本語](translation-jsonl_ja.md) · [GUI guide](gui-jsonl.md)
 
 A frontend that enables translation uses a game pipe and a separate translation pipe. The game publishes original display nodes and accepts player input. The frontend observes selected nodes on the translation pipe and receives text overlays asynchronously. Draw and acknowledge each game frame without waiting for translation, including at timed prompts. [Runtime GUI protocol](gui-protocol.md)
 

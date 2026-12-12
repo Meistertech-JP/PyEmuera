@@ -131,7 +131,43 @@ def read_record(stream, limit):
     return value
 
 
+# Optional wake-up for the message queue of the Tk owner. WM_NULL carries
+# no data. The bounded Python queue is the only source of protocol records.
+_user = None
+if sys.platform == "win32":
+    try:
+        import ctypes
+        _user = ctypes.WinDLL("user32")
+        _user.PostThreadMessageW.argtypes = (ctypes.c_uint, ctypes.c_uint,
+                                             ctypes.c_size_t, ctypes.c_ssize_t)
+        _user.MsgWaitForMultipleObjectsEx.argtypes = (ctypes.c_uint, ctypes.c_void_p,
+                                                       ctypes.c_uint, ctypes.c_uint, ctypes.c_uint)
+    except (ImportError, AttributeError, OSError):
+        _user = None
+
+
 class Pipe:
+    _waiter = None
+
+    def wait_for_activity(self):
+        """Give the VM a turn, interruptible by either a record or Windows input.
+
+        None means use the portable scheduler. Never dispatch a window procedure
+        here. A failed or late post is harmless because the timeout is 1 ms.
+        """
+        if _user is None:
+            return None
+        self._waiter = threading.get_native_id()
+        try:
+            # Publish the waiter first so enqueue cannot fall between checks.
+            if not self.incoming.empty() or self.error is not None:
+                return True
+            # Zero kernel handles, QS_ALLINPUT, MWMO_INPUTAVAILABLE.
+            result = _user.MsgWaitForMultipleObjectsEx(0, None, 1, 0x04FF, 4)
+            return {0: True, 258: False}.get(result)
+        finally:
+            self._waiter = None
+
     def __init__(self, command, trace=None, *, env=None):
         self.incoming = queue.Queue(8)
         self.outgoing = queue.Queue(8)
@@ -160,6 +196,9 @@ class Pipe:
                 while not self.stopped.is_set():
                     try:
                         self.incoming.put(message, timeout=0.05)
+                        waiter = self._waiter
+                        if waiter is not None:
+                            _user.PostThreadMessageW(waiter, 0, 0, 0)
                         break
                     except queue.Full:
                         pass

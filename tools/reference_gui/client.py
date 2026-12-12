@@ -1104,7 +1104,14 @@ class Client(TranslationLayout):
 
     def _poll_delay(self):
         """Yield to idle tasks even under a continuous stream of measurements."""
-        now = time.monotonic()
+        now = time.perf_counter()
+        if now < self._traffic_until and now < self._yield_at and isinstance(self.runtime, Pipe):
+            if self.translation is None or self.translation.incoming.empty():
+                ready = self.runtime.wait_for_activity()
+                if ready is not None:
+                    now = time.perf_counter()
+                    if now < self._yield_at:
+                        return 0
         if now < self._reply_until and now < self._yield_at:
             return 0
         self._yield_at = now + 0.004
@@ -1129,10 +1136,10 @@ class Client(TranslationLayout):
                     if self.closed or self.runtime_failed:
                         return
                     if peer is self.runtime and msg.get("event") in ("host.request", "frame.present"):
-                        now = time.monotonic()
+                        now = time.perf_counter()
                         self._traffic_until = now + 0.060
                         # A synchronous width reply often immediately unblocks another.
-                        # Give Tk short turns, never wait on the reader or touch Tk from it.
+                        # On the portable path use short Tk turns, without waiting for I/O.
                         if msg.get("operation") == "font.measure":
                             self._reply_until = now + 0.0006
                 if (peer is self.runtime or peer is self.translation) and peer.error is not None and peer.incoming.empty():

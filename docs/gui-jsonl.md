@@ -2,7 +2,7 @@
 
 [日本語](gui-jsonl_ja.md)
 
-**Place the 3.5.0 development build of `PyEmuera.pyz` alongside the variant's `ERB` and `CSV` directories.** On Windows, double-click the file if `.pyz` files are associated with a compatible Python. You can leave `Emuera.exe` in place. The archive includes the GUI, Japanese and English interface strings and translation presets. You do not need to copy `tools/` or `examples/`.
+**Place the 3.5.0 `PyEmuera.pyz` alongside the variant's `ERB` and `CSV` directories.** On Windows, double-click the file if `.pyz` files are associated with a compatible Python. You can leave `Emuera.exe` in place. The archive includes the GUI, Japanese and English interface strings and translation presets. You do not need to copy `tools/` or `examples/`.
 
 In an interactive terminal, run the first command from the variant directory. Use the second command to open a game elsewhere.
 
@@ -22,6 +22,8 @@ Without a game path, the GUI looks for `ERB` beside the archive first, then in t
 For PyPy on Linux, choose a build for your distribution and its matching Tkinter support. A Tkinter package for CPython alone may leave PyPy without Tk support.
 
 On Alpine Linux 3.24.4 we verified dialogue, battle and return from an animation with a test copy of PyPy 8.1.1 using system Tcl/Tk 8.6.17 and zlib 1.4. Switching only Tcl/Tk in that environment left a child process crash during PNG decompression. This test does not establish support with the original bundled libraries. Check the loaded zlib version with `pypy3 -c "import zlib; print(zlib.ZLIB_RUNTIME_VERSION)"`.
+
+![Game with a choice of actions](screenshots/play.png)
 
 ## Menus and game settings
 
@@ -58,6 +60,15 @@ During an `INPUTMOUSEKEY` wait or after detecting an operation the CLI cannot pe
 
 After confirmation, the GUI checks the Python installation, terminal, game and current input prompt. It starts the CLI only after the old runtime exits cleanly. Windows opens a new console. Linux requires a foreground terminal. To return to the GUI, wait for the CLI to exit and launch the game with `--gui`.
 
+<details>
+<summary>Settings examples</summary>
+
+![Eight game settings tabs](screenshots/settings.png)
+
+![Debug settings](screenshots/debug.png)
+
+</details>
+
 ## Translate displayed text
 
 Open **Translation → Translation settings…** and select the engine and source and target languages. Ordinary play works offline. **Test connection / list models** contacts the selected endpoint. **Enable translation** starts sending eligible screen text, including text queued automatically at input prompts. This can include a player's name if the game displays it.
@@ -93,6 +104,17 @@ Preferences live in `%APPDATA%/PyEmuera` on Windows and `$XDG_CONFIG_HOME/PyEmue
 
 **To translate a sentence manually, enable translation and right-click its text or button label on the game canvas.** For example, clicking the number in a score label can select the sentence that contains it. A click on empty space sends no translation request. During a `WAIT`-style prompt, right-click advances the game and skips subsequent message waits up to a value input or `FORCEWAIT`. Use Shift+right-click to translate text at these prompts. An `INPUTMOUSEKEY` wait sends the right button to the game. The translation pane shows the result while the original game buttons retain their values. The client discards stale translations after a page or profile change.
 
+<details>
+<summary>Translation examples with sample translations</summary>
+
+![Configure a service](screenshots/translation-setup.png)
+
+![Docked translation panel](screenshots/translation-docked.png)
+
+![Separate translation window](screenshots/translation-detached.png)
+
+</details>
+
 ## Connect a frontend
 
 The GUI uses the same Python interpreter and pyz to run the game runtime and, when needed, the translation service as separate child processes. It handles display and input without direct access to the VM or saves. The following command starts the JSONL v2 game service alone.
@@ -121,6 +143,10 @@ python -m tools.reference_gui "variant-folder" --engine PyEmuera.pyz --replay se
 ```
 
 Recordings include screen content, inputs and host replies. Use the same variant, starting saves and runtime to replay a session. Wall-clock time and randomness can affect comparisons when the game depends on them.
+
+## Image updates in 3.5.0
+
+A client can advertise `asset.delta` to receive viewport image deltas and `asset.zlib` to enable compressed read chunks. Solid-color images have a compact representation; clients validate generations and CRC32 after applying a delta and can fall back to a complete image. The Tk client retains fewer images during continuous updates. Fetch and rendering costs vary with image content, update size, Python, OS and Tk/GDI+. See the [JSONL v2 wire protocol](gui-protocol.md) for negotiation and limits.
 
 ## Differences between hosts
 

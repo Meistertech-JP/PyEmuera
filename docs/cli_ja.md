@@ -6,7 +6,7 @@
 
 Python 3.10 以上が必要です。`PyEmuera.pyz` のあるフォルダーで実行するか、アーカイブへのパスを指定してください。空白を含むパスは引用符で囲みます。環境に応じて `python3` を、対応する PyPy では `pypy3` を使えます。
 
-3.5.0 開発版の `PyEmuera.pyz` をバリアントの `ERB`・`CSV` と同じ階層に置き、対話端末から引数なしで起動すると、正式 GUI が開きます。Windows で `.pyz` が対応する Python に関連付けられていれば、ダブルクリックでも起動できます。GUI には Tkinter、Tcl/Tk と画面表示環境が必要です。
+3.5.0 の `PyEmuera.pyz` をバリアントの `ERB`・`CSV` と同じ階層に置き、対話端末から引数なしで起動すると、正式 GUI が開きます。Windows で `.pyz` が対応する Python に関連付けられていれば、ダブルクリックでも起動できます。GUI には Tkinter、Tcl/Tk と画面表示環境が必要です。
 
 ```sh
 python PyEmuera.pyz

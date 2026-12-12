@@ -44,7 +44,7 @@ class GuiReceiveTest(unittest.TestCase):
         from tools.reference_gui import client
 
         self.clock = Mock()
-        self.clock.monotonic.return_value = 20.
+        self.clock.perf_counter.return_value = 20.
         timer = patch.object(client, "time", self.clock)
         timer.start()
         self.addCleanup(timer.stop)
@@ -59,7 +59,7 @@ class GuiReceiveTest(unittest.TestCase):
         app.poll()
 
     def poll_at(self, seconds, msg=None):
-        self.clock.monotonic.return_value = 20. + seconds
+        self.clock.perf_counter.return_value = 20. + seconds
         if msg is not None:
             self.app.runtime.incoming.put(msg)
         self.app.poll()
@@ -102,6 +102,87 @@ class GuiReceiveTest(unittest.TestCase):
         self.app.poll()
         self.app.root.after.assert_not_called()
         self.assertIsNone(self.app.poll_job)
+
+    def test_interrupted_turn_never_dispatches_inside_the_wait(self):
+        import queue
+        from unittest.mock import Mock, patch
+        from tools.reference_gui import wire
+
+        runtime = self.app.runtime = Pipe.__new__(Pipe)
+        runtime.incoming, runtime.error = queue.Queue(), None
+        first = {"event": "host.request", "operation": "font.measure"}
+        second = {"event": "frame.present"}
+        user = Mock()
+
+        def wake(*args):
+            self.assertIsNotNone(runtime._waiter)
+            self.assertEqual(args, (0, None, 1, 0x04FF, 4))
+            runtime.incoming.put(second)
+            self.app.handle.assert_called_once_with(first)
+            return 0
+
+        user.MsgWaitForMultipleObjectsEx.side_effect = wake
+        with patch.object(wire, "_user", user):
+            self.assertEqual(self.poll_at(.001, first), 0)
+            self.assertIsNone(runtime._waiter)
+            self.app.handle.assert_called_once_with(first)
+            self.assertEqual(self.poll_at(.006), 1)
+            self.assertEqual([c.args[0] for c in self.app.handle.call_args_list], [first, second])
+            user.MsgWaitForMultipleObjectsEx.assert_called_once()
+
+    def test_deadline_and_portable_fallback(self):
+        import queue
+        from unittest.mock import Mock, patch
+        from tools.reference_gui import wire
+
+        runtime = self.app.runtime = Pipe.__new__(Pipe)
+        runtime.incoming, runtime.error = queue.Queue(), None
+        with patch.object(wire, "_user", None):
+            self.assertIsNone(runtime.wait_for_activity())
+            self.assertEqual(self.poll_at(.001, {"event": "frame.present"}), 1)
+        user = Mock()
+        with patch.object(wire, "_user", user):
+            user.MsgWaitForMultipleObjectsEx.return_value = -1
+            self.assertIsNone(runtime.wait_for_activity())
+            self.assertIsNone(runtime._waiter)
+            user.MsgWaitForMultipleObjectsEx.return_value = 258
+            self.clock.perf_counter.side_effect = [20.004, 20.006]
+            self.assertEqual(self.poll_at(.004), 1)
+            self.assertIsNone(runtime._waiter)
+            self.clock.perf_counter.side_effect = None
+            self.assertEqual(self.poll_at(.09), 8)
+            runtime.incoming.put({})
+            self.assertTrue(runtime.wait_for_activity())
+            self.assertIsNone(runtime._waiter)
+            self.assertEqual(user.MsgWaitForMultipleObjectsEx.call_count, 2)
+
+    def test_reader_wakes_owner_after_publication_only(self):
+        from unittest.mock import Mock, patch
+        import queue
+        import threading
+        from tools.reference_gui import wire
+
+        runtime = Pipe.__new__(Pipe)
+        runtime.incoming, runtime.stopped = queue.Queue(), threading.Event()
+        runtime.proc = SimpleNamespace(stdout=None)
+        runtime._waiter, runtime.trace = 1234, None
+        message = {"event": "host.request"}
+        user = Mock()
+
+        def signal(tid, *params):
+            self.assertEqual((tid, params), (1234, (0, 0, 0)))
+            self.assertIs(runtime.incoming.get_nowait(), message)
+            runtime._waiter = None
+            return 0  # A missed signal must never cause a duplicate enqueue.
+
+        user.PostThreadMessageW.side_effect = signal
+        with patch.object(wire, "_user", user), patch.object(
+                wire, "read_record", side_effect=[message, {"next": 1}, EOFError()]):
+            runtime._read()
+        user.PostThreadMessageW.assert_called_once()
+        self.assertIsInstance(runtime.error, EOFError)
+        self.assertEqual(runtime.incoming.get_nowait(), {"next": 1})
+        self.assertTrue(runtime.incoming.empty())
 
 
 class WireTest(unittest.TestCase):
