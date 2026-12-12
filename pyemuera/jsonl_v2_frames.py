@@ -85,7 +85,8 @@ class Frames:
         config = self.owner.vm.data.config
         return dict(font_size=int(config.get("フォントサイズ", 18)),
                     line_height=int(config.get("一行の高さ", 19)),
-                    button_wrap=config.get("ボタンの途中で行を折りかえさない") == "YES")
+                    button_wrap=config.get("ボタンの途中で行を折りかえさない") == "YES",
+                    linefeed_as_1739=config.get("ver1739以前の非ボタン折り返しを再現する") == "YES")
 
     def build(self):
         owner = self.owner

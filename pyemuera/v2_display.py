@@ -179,12 +179,13 @@ class DisplayDocument:
             node = self._node(row_id, logical_id, i, text, mark, font_size, button_id, rule)
             yield node, mark
 
-    def split_runs(self, runs, group, width, *, font_size, line_height, button_wrap, alignment):
+    def split_runs(self, runs, group, width, *, font_size, line_height, button_wrap, alignment,
+                   linefeed_as_1739=False):
         """Apply native wrapping once as the buffered line is committed."""
         by_id = {n["node_id"]: (n, m) for n, m in self._line_parts(runs, group, "commit", 0, font_size)}
         nodes = [node for node, _ in by_id.values()]
         for row in self._rows(nodes, 0, width, 0, line_height, alignment,
-                              getattr(group, "nobr", False), button_wrap):
+                              getattr(group, "nobr", False), button_wrap, linefeed_as_1739):
             parts = []
             for f in row["fragments"]:
                 node, mark = by_id[f["node_id"]]
@@ -206,7 +207,7 @@ class DisplayDocument:
         return "".join(pieces)
 
     def printed_html(self, console, index, width, *, font_size, line_height, button_wrap,
-                     default_color, default_font):
+                     default_color, default_font, linefeed_as_1739=False):
         """Serialize a completed logical line from the same fragments the host paints.
 
         HtmlManager.DisplayLine2Html uses one wrapper per button per physical row.
@@ -230,13 +231,13 @@ class DisplayDocument:
         for (runs, alignment), group in reversed(selected):
             rows = (runs,) if isinstance(runs, CommittedRuns) else self.split_runs(
                 runs, group, width, font_size=font_size, line_height=line_height,
-                button_wrap=button_wrap, alignment=alignment)
+                button_wrap=button_wrap, alignment=alignment, linefeed_as_1739=linefeed_as_1739)
             for row in rows:
                 body.append(self.serialize_row(row, default_color, default_font))
         alignment = selected[-1][0][1].lower()
         return f"<p align='{alignment}'><nobr>{'<br>'.join(body)}</nobr></p>"
 
-    def _rows(self, nodes, logical_id, width, y, step, alignment, nobr, button_wrap):
+    def _rows(self, nodes, logical_id, width, y, step, alignment, nobr, button_wrap, linefeed_as_1739):
         # v24 splits against Config.DrawableWidth but aligns against WindowX.
         # A narrower host canvas is an additional limit on soft wraps.
         wrap_width = width if self.drawable_width is None else min(width, self.drawable_width)
@@ -262,13 +263,14 @@ class DisplayDocument:
         carry = 0.0
         for index, node in enumerate(nodes):
             group = node.get("button_id")
-            new_button = group is not None and (not index or nodes[index - 1].get("button_id") != group)
-            if node.get("position") is not None and new_button:
+            new_group = not index or nodes[index - 1].get("button_id") != group
+            if node.get("position") is not None and new_group:
                 position = node["position"] * node["style"]["size_px"] / 100
                 x = int(position)
                 carry = position - x
-            if button_wrap and new_button and "value" in node and fragments and not nobr:
-                # ButtonWrap moves a complete button (including font/style boundaries).
+            if button_wrap and new_group and fragments and not nobr and ("value" in node or linefeed_as_1739):
+                # v24 ButtonsToDisplayLines treats a non-clickable group like a button
+                # in 1739 mode. Adjacent untagged styles share the same group (None).
                 span_width = 0
                 for j in range(index, len(nodes)):
                     part = nodes[j]
@@ -330,7 +332,7 @@ class DisplayDocument:
         return rows
 
     def update(self, console, width, height, *, font_size=18, line_height=19,
-               button_wrap=False, prepare_view=None):
+               button_wrap=False, linefeed_as_1739=False, prepare_view=None):
         if min(width, height, font_size, line_height) < 1:
             raise ValueError("viewport and font dimensions must be positive")
         install_row_ids(console)
@@ -352,7 +354,7 @@ class DisplayDocument:
             nobr = isinstance(runs, CommittedRuns) or getattr(group, "nobr", False)
             logical_rows.append((row_id, logical_id, alignment, nobr, pending))
             display_rows = self._rows(line, logical_id, width, len(rows) * line_height,
-                                      line_height, alignment, nobr, button_wrap)
+                                      line_height, alignment, nobr, button_wrap, linefeed_as_1739)
             for i, row in enumerate(display_rows):
                 row.update(row_id=f"{row_id}:{i}", pending=pending, alignment=alignment)
             rows.extend(display_rows)
