@@ -168,7 +168,13 @@ def function(vm, name, values, *, match_range_validated=False):
                 diagnostic_message=f'{name}関数の範囲指定がキャラクタ配列の範囲を超えています({start}～{end})',
             )
     elif not (0 <= start <= size and 0 <= end <= size) or (start > end and not aggregate):
-        raise EraError(f'{name}: invalid range {start}:{end}', code='E_INDEX')
+        raise EraError(
+            f'{name}: invalid range {start}:{end}', code='E_INDEX',
+            diagnostic_message=(
+                f'{name}関数の範囲指定がキャラクタ配列の範囲を超えています({start}～{end})'
+                if character_axis and aggregate else None
+            ),
+        )
     if character_axis and not variable.character:
         raise EraError('Character variable required', code='E_TYPE')
     if character_axis and start >= size:

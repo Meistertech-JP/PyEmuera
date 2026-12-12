@@ -175,27 +175,43 @@ def _indexed(vm, name: str, argument: str) -> None:
         _expect(indices, 0, 0, name)
         vm.data.reorder_characters([], remap_roles=False)
     elif name == 'DELCHARA':
-        if any(not 0 <= index < count for index in indices) or len(set(indices)) != len(
-            indices
-        ):
-            raise EraError('Invalid/duplicate character index', code='E_CHARACTER')
-        remaining = [index for index in range(count) if index not in set(indices)]
+        selected = set()
+        for index in indices:
+            if not 0 <= index < count:
+                # The Native multi-argument overload formats the array object.
+                value = index if len(indices) == 1 else 'System.Int64[]'
+                diagnostic = f'存在しない登録キャラクタ({value})を削除しようとしました'
+            elif index in selected:
+                diagnostic = f'同一の登録キャラクタ番号({index})が複数回指定されました'
+            else:
+                selected.add(index)
+                continue
+            raise EraError(
+                'Invalid/duplicate character index', code='E_CHARACTER',
+                diagnostic_message=diagnostic,
+            )
+        remaining = [index for index in range(count) if index not in selected]
         vm.data.reorder_characters(remaining, remap_roles=False)
     elif name == 'SWAPCHARA':
         _expect(indices, 2, 2, name)
-        _validate_indices(indices, count)
+        if any(not 0 <= index < count for index in indices):
+            raise EraError(
+                'Invalid character index', code='E_CHARACTER',
+                diagnostic_message='存在しない登録キャラクタを入れ替えようとしました',
+            )
         order = list(range(count))
         order[indices[0]], order[indices[1]] = order[indices[1]], order[indices[0]]
         vm.data.reorder_characters(order, remap_roles=False)
     else:
         _expect(indices, 2, 2, name)
-        _validate_indices(indices, count)
-        _copy_character(vm.data, indices[0], indices[1])
-
-
-def _validate_indices(indices: list[int], count: int) -> None:
-    if any(not 0 <= index < count for index in indices):
-        raise EraError('Invalid character index', code='E_CHARACTER')
+        source, destination = indices
+        for index, role in ((source, '元'), (destination, '先')):
+            if not 0 <= index < count:
+                raise EraError(
+                    'Invalid character index', code='E_CHARACTER',
+                    diagnostic_message=f'コピー{role}のキャラクタが存在しません',
+                )
+        _copy_character(vm.data, source, destination)
 
 
 def _pickup(vm, indices: list[int], count: int) -> None:

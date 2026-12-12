@@ -3,6 +3,7 @@ from unittest.mock import patch
 from test_core import Harness
 from pyemuera.commands import execute_command
 from pyemuera import dispatcher, character_commands
+from pyemuera.errors import EraError
 
 
 class MigratedDispatch(Harness):
@@ -37,3 +38,27 @@ class MigratedDispatch(Harness):
         from pyemuera.commands import expect
         from pyemuera.argument_counts import expect as owner
         self.assertIs(expect, owner)
+
+    def test_swap_checks_operand_types_before_index_effects(self):
+        body = '''@MAIN
+A:0=11
+B:0=23
+SWAP A:SWAPINDEX(), {destination}
+RETURN
+@SWAPINDEX
+#FUNCTION
+C:0+=1
+RETURNF 0
+'''
+        vm = self.make(body.format(destination='STR:0'))
+        with self.assertRaises(EraError) as failure:
+            vm.call('MAIN')
+        self.assertEqual(failure.exception.code, 'E_TYPE')
+        self.assertEqual(failure.exception.diagnostic_message, 'SWAP命令:引数の型が異なります')
+        self.assertEqual(vm.get('C:0'), 0)
+        self.assertEqual(vm.get('A:0'), 11)
+
+        vm = self.make(body.format(destination='B:0'))
+        vm.call('MAIN')
+        self.assertEqual(vm.get('C:0'), 1)
+        self.assertEqual((vm.get('A:0'), vm.get('B:0')), (23, 11))

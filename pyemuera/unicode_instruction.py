@@ -17,16 +17,7 @@ def execute(vm, spec, arg):
         )
     # ScriptProc calls ConvertToUtf32 at every UTF-16 index before writing
     # RESULT. A low surrogate is invalid even after a valid leading pair.
-    codes = []
-    for i, unit in enumerate(code_units):
-        if 0xDC00 <= unit <= 0xDFFF:
-            raise EraError(
-                f'System.ArgumentException:インデックス: {i} で、上位サロゲートに先導されない'
-                '下位サロゲート文字が見つかりました。入力がこのエンコードにないか、'
-                '有効な Unicode (UTF-16) 文字が含まれていません。\nパラメーター名:s',
-                code='E_ARGUMENT',
-            )
-        codes.append(scalar_from_units(code_units, i))
+    codes = [scalar_from_units(code_units, index) for index in range(count)]
     for i, v in enumerate([count] + codes):
         result.set((i,), v)
     return True

@@ -89,6 +89,8 @@ class Console:
         self.display_elements = []
         self.input_buffer = ''
         self.markup_current = []
+        self.history_layout = None
+        self._wrap_pending_text = True
         self.markup_lines = deque(maxlen=10000)
         self._markup_line_groups = deque(maxlen=self.markup_lines.maxlen)
         self._display_line_groups = deque(maxlen=self.lines.maxlen)
@@ -226,28 +228,41 @@ class Console:
             self._markup_signature = signature
             self._markup_style = mark
         mark = self._markup_style
+        wrapped_logs = None
+        # A later empty flush can be issued by INPUT, OUTPUTLOG or PRINTL.
+        # Wrap eligibility belongs to the buffered text until commit/discard.
+        ordinary = self.history_layout is not None and self.history_layout.ordinary_print
         chunks = text.split('\n')
         if markup_element is not None:
             from dataclasses import replace
 
             self.markup_current.append((chunks[0], replace(mark, element=markup_element)))
+            self._wrap_pending_text = False
             chunks[0] = ''
         for index, chunk in enumerate(chunks):
             if chunk:
+                if not ordinary or '\r' in chunk or '\t' in chunk:
+                    self._wrap_pending_text = False
                 if self.markup_current and self.markup_current[-1][1] == mark:
                     previous = self.markup_current[-1][0]
                     self.markup_current[-1] = (previous + chunk, mark)
                 else:
                     self.markup_current.append((chunk, mark))
             if index < len(chunks) - 1:
-                self.markup_lines.append(
-                    (
-                        tuple(self.markup_current),
-                        self.ui.get('alignment', 'LEFT') if self.ui else 'LEFT',
-                    )
-                )
+                alignment = self.ui.get('alignment', 'LEFT') if self.ui else 'LEFT'
+                runs = tuple(self.markup_current)
+                if self.history_layout is not None and self._wrap_pending_text:
+                    wrapped = self.history_layout.wrapped_line(runs, alignment)
+                    if wrapped is not None:
+                        runs = wrapped
+                        if wrapped_logs is None:
+                            wrapped_logs = {}
+                        wrapped_logs[index] = wrapped.log_text
+                self.markup_lines.append((runs, alignment))
                 self._markup_line_groups.append(self._display_group)
                 self.markup_current = []
+                self._wrap_pending_text = True
+        return wrapped_logs
 
     def markup_display_lines(self, index):
         """Read one logical HTML history line in physical display order."""
@@ -261,9 +276,10 @@ class Console:
                 group = row_group
             if index == -1:
                 rows.append(row)
-        return tuple(reversed(rows))
+        return tuple((parts, alignment) for runs, alignment in reversed(rows)
+                     for parts in getattr(runs, 'physical', (runs,)))
 
-    def _emit_text(self, text, rendered, style, rule):
+    def _emit_text(self, text, rendered, style, rule, *, raw_host=False):
         """Update retained projection or emit to the selected host backend.
 
         Rule provenance fits a terminal row; ordinary PRINT remains uncut.
@@ -307,7 +323,7 @@ class Console:
                     self._sink(projected)
             self._flush_host()
             self._row_has_output = False
-        elif self.layout == 'terminal':
+        elif self.layout == 'terminal' and not raw_host:
             # Buffer a logical row across PRINT calls so corridor padding can
             # inspect the following glyph, even across function/style changes.
             for c in text:
@@ -321,8 +337,12 @@ class Console:
             if len(self._pending) > 1_000_000:
                 raise EraError('Display line limit', code='E_LIMIT')
         else:
+            if raw_host and self._pending:
+                self.flush()
             self._set_style(style)
             self._sink(rendered)
+            if raw_host and '\n' in text:
+                self._row_has_output = False
             if not self.batch_output or '\n' in text:
                 self._flush_host()
 
@@ -336,7 +356,7 @@ class Console:
         if 'shape_remainder' in self.__dict__:
             self.shape_remainder = (None, 0)
 
-    def _append_history(self, text, newline, log_text, rule, style):
+    def _append_history(self, text, newline, log_text, rule, style, *, wrapped_logs=None):
         """Append logical history after emission; keep raw and log text distinct.
 
         OUTPUTLOG may retain data such as CR beyond the display projection.
@@ -345,7 +365,9 @@ class Console:
         """
         logged = text if log_text is None else log_text + ('\n' if newline else '')
         log_parts = (self.log_current + logged).split('\n')
-        for item in log_parts[:-1]:
+        for index, item in enumerate(log_parts[:-1]):
+            if wrapped_logs and index in wrapped_logs and item == wrapped_logs[index]:
+                item = wrapped_logs[index]
             self.log_lines.append(item if item else ' ')
         self.log_current = log_parts[-1]
         pieces = (self.current + text).split('\n')
@@ -383,14 +405,17 @@ class Console:
         if '\n' in text:
             self._reset_shape_projection()
 
-    def system_line(self, text):
+    def system_line(self, text, *, literal_redirect=False):
         """Native system notices are independent of script SKIPDISP."""
         skipped = self.skip_print
         self.skip_print = False
         try:
             if self.current and not self.temporary_line:
                 self.write('', True)
-            self.write(text, True)
+            if literal_redirect and self.layout == 'terminal' and not self.is_terminal():
+                self.write(text, True, raw_host=True)
+            else:
+                self.write(text, True)
         finally:
             self.skip_print = skipped
 
@@ -445,7 +470,7 @@ class Console:
         self._native_print_buffer = (committed, builder, previous)
         return ''.join(out)
 
-    def write(self, text: str, newline=False, *, log_text=None, markup_element=None):
+    def write(self, text: str, newline=False, *, log_text=None, markup_element=None, raw_host=False):
         """Sanitize, prepare markup, emit/present, then commit logical history.
 
         skip_print exits before conversion. A temporary row is discarded before
@@ -491,7 +516,7 @@ class Console:
         from .layout import project, terminal_width
 
         rendered = (
-            project(text, self.ambiguous_width) if self.layout == 'terminal' else text
+            project(text, self.ambiguous_width) if self.layout == 'terminal' and not raw_host else text
         )
         # Keep raw source text in history. A line read by ERB must not contain
         # the output adapter's spacing characters.
@@ -503,16 +528,19 @@ class Console:
         markup_text = text
         if carriage_return_text is not None:
             markup_text = carriage_return_text + ('\n' if newline else '')
-        self._append_markup(markup_text, style, markup_element)
+        wrapped_logs = self._append_markup(markup_text, style, markup_element)
         try:
-            self._emit_text(text, rendered, style, rule)
+            self._emit_text(text, rendered, style, rule, raw_host=raw_host)
         except (OSError, ValueError) as exc:
             self._record_output_failure(exc)
             raise
         self.emitted_columns = terminal_width(
             rendered.rsplit('\n', 1)[-1], self.ambiguous_width
         ) + (self.emitted_columns if '\n' not in rendered else 0)
-        self._append_history(text, newline, log_text, rule, style)
+        if wrapped_logs:
+            self._append_history(text, newline, log_text, rule, style, wrapped_logs=wrapped_logs)
+        else:
+            self._append_history(text, newline, log_text, rule, style)
         if text.endswith('\n'):
             self._native_print_buffer = (0, 0, None)
 
@@ -901,6 +929,7 @@ class Console:
             self.current = ''
             self.log_current = ''
             self.markup_current = []
+            self._wrap_pending_text = True
             self.line_count += 1
             self._reset_shape_projection()
         if echo_call is not None:
@@ -915,13 +944,19 @@ class Console:
                 self._system_input_row = owner
                 echo_call.owner = owner
 
+    @property
+    def message_skip(self):
+        return self.no_wait
+
     def wait(self, force=False):
         self.flush(force=True)
         self.wait_count += 1
         if self.skip_print and not force:
             return
         if not self.no_wait:
-            self.input(string=True, kind='wait', force=force)
+            text = self.input(string=True, kind='wait', force=force)
+            if text:
+                self._input_echo(text)
 
     def _read_key(self, seconds=None, *, any_key=False):
         """Read one terminal key without an Enter requirement or reader thread.
@@ -1076,12 +1111,22 @@ class Console:
         self.wait_count += 1
         if self.no_wait or (skippable and self.skip_print):
             return
-        if force:
+        if force and milliseconds <= 0:
+            self._wait_without_input()
+        elif force:
             time.sleep(milliseconds / 1000)
         else:
-            self.input(
+            text = self.input(
                 string=True, default='', kind='timed_wait', timeout_ms=milliseconds
             )
+            if text:
+                self._input_echo(text)
+
+    def _wait_without_input(self):
+        # Native TWAIT with a nonpositive time and a nonzero flag has no
+        # deadline and ignores ordinary input. Keep the CLI interruptible.
+        while True:
+            time.sleep(1)
 
     def warning(self, key, message):
         if key not in self.warning_keys:
@@ -1223,7 +1268,7 @@ class Console:
         if self.is_terminal() and self.vt_enabled:
             self._write_host('\r\x1b[2K' + ('\x1b[1A\x1b[2K' * physical) + '\r')
             self._flush_host()
-        elif count:
+        elif count and not getattr(self, 'gui_html', False):
             self.warning(
                 'rewrite',
                 'Redirected output is append-only; CLEARLINE updates VM history without emitting fake game text.',
@@ -1254,6 +1299,7 @@ class Console:
         self.current = ''
         self.log_current = ''
         self.markup_current = []
+        self._wrap_pending_text = True
         self.emitted_columns = 0
         self._pending.clear()
         self._row_has_output = False
@@ -1264,7 +1310,7 @@ class Console:
             pass
         elif self.is_terminal() and self.vt_enabled:
             self._write_host('\r\x1b[2K')
-        else:
+        elif not getattr(self, 'gui_html', False):
             self.warning(
                 'reuse',
                 'Redirected output cannot erase earlier bytes; REUSELASTLINE replaces only pending VM text.',
@@ -1279,6 +1325,7 @@ class Console:
         self.current = ''
         self.log_current = ''
         self.markup_current = []
+        self._wrap_pending_text = True
         self.emitted_columns = 0
         self._pending.clear()
         self._row_has_output = False

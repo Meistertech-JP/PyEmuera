@@ -2,9 +2,8 @@
 
 from hashlib import sha256
 import json
-from unittest.mock import Mock, patch
+from unittest.mock import patch
 
-from pyemuera.errors import EraError
 from pyemuera.text import read_text
 from test_core import Harness, ROOT
 
@@ -57,18 +56,6 @@ class SurveyNativeWaitBoundary(Harness):
             material[path] = raw
         return folder, case, material
 
-    def assert_refusal_without_wait(self, vm, line):
-        operations = {name: Mock(side_effect=AssertionError(name))
-                      for name in ('input', 'wait', 'timed_wait')}
-        with patch.multiple(vm.console, **operations):
-            with self.assertRaises(EraError) as caught:
-                vm.run()
-        for operation in operations.values():
-            operation.assert_not_called()
-        self.assertEqual(caught.exception.code, 'E_UNSUPPORTED')
-        self.assertEqual(caught.exception.location.line, line)
-        return caught.exception.message
-
     def test_saved_inputmousekey_timeout_cases_evaluate_once_before_gui_wait(self):
         for suffix in ('timeout100', 'timeout100-skip', 'timeout100-skip-presnapshot'):
             with self.subTest(condition=suffix):
@@ -97,6 +84,7 @@ class SurveyNativeWaitBoundary(Harness):
                 self.assertIn('DONE239', output)
 
     def test_saved_nonpositive_forced_twait_refuses_at_the_wait_statement(self):
+        # Keep the published test ID. Native suspends here instead of returning a diagnostic.
         folder, case, files = self.material('TWAITZERO01')
         self.assertEqual(files['fixture/inputs.txt'], b'')
         config, _ = read_text(folder / 'fixture/emuera.config')
@@ -104,8 +92,14 @@ class SurveyNativeWaitBoundary(Harness):
         self.assertEqual(script.splitlines()[case['line'] - 1], 'TWAIT 0,1')
         vm = self.make(script, config=config)
         vm.console.no_wait = False
-        message = self.assert_refusal_without_wait(vm, case['line'])
-        self.assertEqual(message, case['original_cli_diagnostic'].split('E_UNSUPPORTED: ', 1)[1])
+        with patch.object(vm.console, 'input') as host_input, patch(
+            'pyemuera.console.time.sleep', side_effect=KeyboardInterrupt
+        ) as sleep:
+            with self.assertRaises(KeyboardInterrupt):
+                vm.run()
+        sleep.assert_called_once_with(1)
+        host_input.assert_not_called()
+        self.assertEqual(vm.console.wait_count, 1)
         output = self.output.getvalue().splitlines()
         self.assertIn(case['before'], output)
         self.assertNotIn('AFTER_TWAIT_ZERO', output)

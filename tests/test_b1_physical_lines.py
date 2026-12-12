@@ -53,6 +53,64 @@ class PhysicalSourceReaders(Harness):
         vm.call('MAIN')
         self.assertEqual(vm.get('STR'), value)
 
+    def test_comment_markers_keep_expression_and_literal_boundaries(self):
+        source = (
+            'PRINTL LITERAL;!;bang;#;debug\n'
+            'PRINTFORML QUOTED=%"VALUE;!;bang;#;debug"%\n'
+            'STR:0 = X;!;Y;#;Z\nPRINTFORML RAW=[%STR:0%]\n'
+            'STR:0 = {1;!;+2}\nPRINTFORML RAW_FORM=[%STR:0%]\n'
+            'STR:0 = X;TAIL\nPRINTFORML RAW_ORDINARY=[%STR:0%]\n'
+            'A=1;!;+2\nPRINTFORML EXPR={A}\n'
+            'A=1;#;+2\nPRINTFORML DEBUG={A}\n'
+            ';#;;!;PRINTL LEADING_DEBUG_BANG\n'
+            ';!;;#;PRINTL LEADING_BANG_DEBUG\n'
+            'PRINTFORML FORM_BANG={1;!;+2}\n'
+            ';#;PRINTFORML FORM_DEBUG={1;#;+2}\nRETURN'
+        )
+        common = (
+            'LITERAL;!;bang;#;debug\nQUOTED=VALUE;!;bang;#;debug\n'
+            'RAW=[X;!;Y;#;Z]\nRAW_FORM=[3]\nRAW_ORDINARY=[X;TAIL]\nEXPR=3\n'
+        )
+        expected = {
+            False: common + 'DEBUG=1\nFORM_BANG=3\n',
+            True: common + 'DEBUG=3\nLEADING_DEBUG_BANG\nLEADING_BANG_DEBUG\nFORM_BANG=3\nFORM_DEBUG=3\n',
+        }
+        for debug, output in expected.items():
+            with self.subTest(debug=debug):
+                self.script(source, debug=debug)
+                self.assertEqual(self.output.getvalue(), output)
+
+    def test_comment_markers_preserve_diagnostic_stop(self):
+        cases = {
+            'PRINTFORML FORM_DEBUG={1;#;+2}': "'{'が使われましたが対応する'}'が見つかりません",
+            'A=1;!;2': '式が異常です',
+        }
+        for statement, reason in cases.items():
+            with self.subTest(statement=statement):
+                vm = self.make('@MAIN\nPRINTL START\n' + statement + '\nPRINTL UNREACHABLE')
+                with self.assertRaises(EraError) as caught:
+                    vm.call('MAIN')
+                error = caught.exception
+                self.assertEqual(error.diagnostic_message or error.message, reason)
+                self.assertEqual(error.location.line, 3)
+                self.assertEqual(self.output.getvalue(), 'START\n')
+
+    def test_form_conditional_reports_the_first_missing_delimiter(self):
+        cases = {
+            r'\@1': r"'\@'が使われましたが対応する'?'が見つかりません",
+            r'\@1?LEFT': r"'\@','?'が使われましたが対応する'#'が見つかりません",
+            r'\@1?LEFT#RIGHT': r"'\@','?','#'が使われましたが対応する'\@'が見つかりません",
+            r'[\@1?OK#%\@]': "字句解析中に対応する'['のない']'を発見しました",
+        }
+        for text, reason in cases.items():
+            with self.subTest(text=text):
+                vm = self.make('@MAIN\nPRINTL BEFORE\nPRINTFORML ' + text + '\nPRINTL AFTER')
+                with self.assertRaises(EraError) as caught:
+                    vm.call('MAIN')
+                self.assertEqual(caught.exception.diagnostic_message, reason)
+                self.assertEqual(caught.exception.location.line, 3)
+                self.assertEqual(self.output.getvalue(), 'BEFORE\n')
+
     def test_erb_diagnostic_uses_physical_line_after_unicode_data(self):
         vm = self.make('@MAIN\r\nPRINTL A\u2028B\u2029C\r\n\r\nTHROW failure\r\n')
         with self.assertRaises(EraError) as caught:
@@ -69,6 +127,72 @@ class PhysicalSourceReaders(Harness):
                     self.assertEqual(vm.get('A'), 7)
                     self.assertEqual(vm.program.original_source['ERB/Main.ERB'],
                                      ['@MAIN', '', 'A=7', 'RETURN'])
+
+    def test_joined_body_keeps_physical_whitespace(self):
+        vm = self.make('@MAIN\n{\n}\n{\nPRINTL\n\n  \n{ \n{X}\n}\nPRINTL AFTER_BODY\nRETURN')
+        vm.call('MAIN')
+        self.assertEqual(self.output.getvalue(), '    {  {X} \nAFTER_BODY\n')
+
+    def test_joined_body_validates_braces_only_in_active_source(self):
+        vm = self.make('@MAIN\n[SKIPSTART]\n}\n{ ;tail\n[SKIPEND]\n{\nPRINTL\nAFTER_SKIP\n}\nRETURN')
+        vm.call('MAIN')
+        self.assertEqual(self.output.getvalue(), 'AFTER_SKIP \n')
+
+    def test_joined_body_diagnostics_use_native_physical_positions(self):
+        cases = [
+            ('}', 2, "予期しない行連結終端記号'}'が見つかりました"),
+            ('{ ;tail\nQUIT', 2, "行連結始端記号'{'の行に'{'以外の文字を含めることはできません"),
+            ('{\nPRINTL line\n} ;tail', 4, "行連結終端記号'}'の行に'}'以外の文字を含めることはできません"),
+            ('{\n{\n}', 3, "予期しない行連結始端記号'{'が見つかりました"),
+            ('{\nPRINTL line', 2, "行連結始端記号'{'が使われましたが終端記号'}'が見つかりません"),
+        ]
+        for body, line, message in cases:
+            with self.subTest(body=body):
+                with self.assertRaises(EraError) as caught:
+                    self.make('@MAIN\n' + body)
+                self.assertEqual(caught.exception.code, 'E_SYNTAX')
+                self.assertEqual(caught.exception.location.line, line)
+                self.assertEqual(caught.exception.message, message)
+
+    def test_erb_preprocessor_recovers_from_bracket_warnings_in_normal_play(self):
+        vm = self.make('@SYSTEM_TITLE\n[ENDIF]\n[IF_NDEBUG]\nPRINTL PLAYED\nQUIT')
+        vm.run()
+        output = self.output.getvalue()
+        self.assertIn('警告Lv1:Main.ERB:2行目:対応する[IF]のない[ENDIF]です\n[ENDIF]\n', output)
+        self.assertIn('警告Lv1:Main.ERB:[ENDIF]がありません\n', output)
+        self.assertTrue(output.endswith('PLAYED\n'))
+
+    def test_duplicate_function_warning_uses_native_configuration_and_source_name(self):
+        source = ('@SYSTEM_TITLE\nCALL F\nQUIT\n@F\nPRINTL FIRST\nRETURN\n'
+                  '@F\nPRINTL SECOND\nRETURN\n')
+        for setting in ('YES', 'NO'):
+            with self.subTest(setting=setting):
+                vm = self.make(source, csv={'_fixed.config':
+                    '同名の非イベント関数が複数定義されたとき警告する:' + setting})
+                vm.run()
+                actual = self.output.getvalue()
+                warning = '警告Lv1:Main.ERB:7行目:関数@Fは既に定義(Main.ERBの4行目)されています'
+                self.assertEqual(warning in actual, setting == 'YES')
+                self.assertTrue(actual.endswith('FIRST\n'))
+
+    def test_bad_label_stops_before_game_input(self):
+        cases = [('@', '関数名が不正であるか存在しません'),
+                 ('$BROKEN (', "字句解析中に対応する')'のない'('を発見しました")]
+        for label, message in cases:
+            with self.subTest(label=label):
+                vm = self.make('@SYSTEM_TITLE\nPRINTL UNREACHABLE\nQUIT\n' + label)
+                with self.assertRaises(EraError) as caught:
+                    vm.run()
+                self.assertEqual(caught.exception.code, 'E_LOAD')
+                self.assertEqual(caught.exception.location.line, 4)
+                self.assertIn(message, self.output.getvalue())
+                self.assertNotIn('UNREACHABLE', self.output.getvalue())
+
+    def test_inner_erb_preprocessor_state_can_enable_an_inactive_outer_branch(self):
+        vm = self.make('@SYSTEM_TITLE\n[IF NO_MACRO]\n[IF_NDEBUG]\nPRINTL INNER\n'
+                       '[ENDIF]\n[ELSE]\nPRINTL OUTER\n[ENDIF]\nQUIT')
+        vm.run()
+        self.assertTrue(self.output.getvalue().endswith('INNER\nOUTER\n'))
 
     def test_empty_erb_and_erh_have_no_synthetic_lines(self):
         vm = self.make('')
@@ -129,6 +253,26 @@ class PhysicalSourceReaders(Harness):
         self.assertEqual(vm.program.renames['TOKEN'], value)
         vm.call('MAIN')
         self.assertEqual(self.output.getvalue(), value + '\n')
+
+    def test_rename_csv_chains_in_row_order(self):
+        cases = [
+            ('[[B]],A\nSECOND,B\n', '<SECOND>\n'),
+            ('SECOND,B\n[[B]],A\n', '<[[B]]>\n'),
+        ]
+        for rows, expected in cases:
+            with self.subTest(rows=rows):
+                vm = self.make('@MAIN\nPRINTL <[[A]]>\nRETURN\n',
+                               csv={'_fixed.config': '_Rename.csvを利用する:YES',
+                                    '_Rename.csv': rows})
+                vm.call('MAIN')
+                self.assertEqual(self.output.getvalue(), expected)
+
+    def test_rename_csv_reads_escaped_comma_and_empty_key(self):
+        vm = self.make('@MAIN\nPRINTL <[[Probe]]>\nPRINTL <[[]]>\nRETURN\n',
+                       csv={'_fixed.config': '_Rename.csvを利用する:YES',
+                            '_Rename.csv': 'LEFT\\,RIGHT,Probe\nEMPTY_KEY,\n'})
+        vm.call('MAIN')
+        self.assertEqual(self.output.getvalue(), '<LEFT,RIGHT>\n<EMPTY_KEY>\n')
 
     def test_replace_csv_startup_and_settings_use_same_physical_value(self):
         value = 'A\u2028B\u2029C'

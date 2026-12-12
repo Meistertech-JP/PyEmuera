@@ -227,32 +227,6 @@
       "written_files": {
         ".pyemuera/text-root/txt07.txt": "3c3d758dba3e30091e3aa6aa0491c96fb38a39d239a7d53c5a47f2cb169650d5"
       },
-      "native_wrap_joins": [
-        [
-          "AFTER SAVETEXT_EXPR_E0 C=1 INT=777 STR=[SENTINEL] OUT=[OUT_SENTINEL] COUNT=4 ORDER=1",
-          "234"
-        ],
-        [
-          "AFTER SAVETEXT_EXPR_E1 C=1 INT=777 STR=[SENTINEL] OUT=[OUT_SENTINEL] COUNT=4 ORDER=1",
-          "234"
-        ],
-        [
-          "AFTER SAVETEXT_CMD_E0 C=-999 INT=1 STR=[SENTINEL] OUT=[OUT_SENTINEL] COUNT=4 ORDER=1",
-          "234"
-        ],
-        [
-          "AFTER SAVETEXT_CMD_E1 C=-999 INT=1 STR=[SENTINEL] OUT=[OUT_SENTINEL] COUNT=4 ORDER=1",
-          "234"
-        ],
-        [
-          "AFTER LOADTEXT_CMD_E0 C=-999 INT=777 STR=[ASCII] OUT=[OUT_SENTINEL] COUNT=3 ORDER=12",
-          "3"
-        ],
-        [
-          "AFTER LOADTEXT_CMD_E1 C=-999 INT=777 STR=[ASCII] OUT=[OUT_SENTINEL] COUNT=3 ORDER=12",
-          "3"
-        ]
-      ],
       "cli_arguments": [
         "--debug",
         "."

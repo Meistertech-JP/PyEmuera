@@ -68,7 +68,7 @@ That revision is not authenticated as the official Emuera 1.824 build. Decisions
 - CALLTRAIN installs a queue and the script continues with the following statements. Zero-count and replacement-of-active-queue cases are rejected instead of reproducing the legacy edge cases.
 - NEXTCOM is set to zero after selection; the resulting loop can be stopped by the instruction budget.
 - TRAIN menu positions and Train.csv ids are distinct. Disabled entries keep their positions; queues use CSV ids.
-- MESSKIP/MOUSESKIP and display are adapted to a text terminal; mouse and GUI compatibility are not claimed.
+- The CLI adapts MESSKIP/MOUSESKIP to a text terminal. The [reference GUI](docs/gui-jsonl.md) handles pointer events through JSONL v2.
 
 ## 5. Random numbers (SFMT19937)
 
@@ -95,4 +95,14 @@ That revision is not authenticated as the official Emuera 1.824 build. Decisions
 
 ## 9. Variants used for local checks
 
-Several existing Emuera variants were run locally, unchanged, to find language features and to check play routes: 東方触手宮 Ver1.18.2修正版 and Ver1.02.1, eratohoJ+ v1.05.5, eratohoYM Mk-3改8proto6, eratohoM3S and eratohoW. The checked ranges are listed in `COMPATIBILITY_ja.md`. Their files, text, saves and output logs are not included. The unit tests use small independent scripts that reproduce language features, not variant content.
+Several existing Emuera variants were run locally, unchanged, to find language features and to check play routes: 東方触手宮 Ver1.18.2修正版 and Ver1.02.1, eratohoJ+ v1.05.5, eratohoYM Mk-3改8proto6, eratohoM3S and eratohoW. Their files, text, saves and output logs are not included. The unit tests use small independent scripts that reproduce language features, not variant content.
+
+## 10. Image decoding, color conversion and text
+
+The portable paths in `pyemuera/raster_stdlib.py`, `jpeg_stdlib.py` and `image_*.py` implement selected format features in Python. The PNG reader cites the [PNG specification](https://www.w3.org/TR/png-3/). The JPEG inverse transform refers to Intel AP-922, sections 3–4. The bilevel TIFF decoder uses the run-length codes specified in ITU-T T.4 and T.6. The MS-WMF and MS-EMF specifications describe the drawing records. The WMF and EMF readers interpret supported records and use installed fonts. The reference for observable output is Emuera 1.824+v24 on Windows. See [supported inputs and limits](docs/gui-jsonl.md).
+
+[CMYK calibration](docs/cmyk-calibration.md) documents the measurements and how to regenerate the RGB grid using the Windows color management API. The distribution contains measured responses. It includes no system ICC profile or font files.
+
+The README screenshots show the bundled walking game and an original ERB scene made for the documentation. The latter draws sprites with the runtime and shows an example translation from PLaMo 3 Translate in LM Studio.
+
+The SHA-256 in the header of `pyemuera/graphics_draw.py` identifies the original `raster_stdlib.py` imported from the project’s experimental GUI (build C, commit `79bbafe`, MIT, Copyright 2026 Meistertech-JP). Commit `eac208a` subsequently extended the portable implementation. Use the source archive’s checksum list for the current file.

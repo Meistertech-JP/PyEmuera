@@ -19,12 +19,20 @@ def read_text(path: Path, encoding: str = "auto") -> tuple[str, str]:
     return decode_source(data)
 
 
-def strip_comment(text: str) -> str:
-    """Semicolons outside quoted strings end a logical line; ;!; enables it."""
-    if text.lstrip().startswith(';!;'):
-        text = text[: len(text) - len(text.lstrip())] + text.lstrip()[3:]
+def active_comment_marker(text: str, offset=0, *, debug=False) -> bool:
+    return text.startswith(';!;', offset) or (debug and text.startswith(';#;', offset))
+
+
+def strip_comment(text: str, *, debug=False) -> str:
+    """Apply Emuera's comment rules outside quoted text."""
+    if ';' not in text:
+        return text
+    indentation = len(text) - len(text.lstrip())
+    pieces = []
+    i = start = 0
     quoted = escaped = False
-    for i, c in enumerate(text):
+    while i < len(text):
+        c = text[i]
         if escaped:
             escaped = False
         elif c == '\\':
@@ -32,8 +40,18 @@ def strip_comment(text: str) -> str:
         elif c == '"':
             quoted = not quoted
         elif c == ';' and not quoted:
-            return text[:i]
-    return text
+            if not active_comment_marker(text, i, debug=debug):
+                break
+            pieces.append(text[start:i])
+            # The marker separates tokens, even when it touches both of them.
+            if i != indentation:
+                pieces.append(' ')
+            i += 3
+            start = i
+            continue
+        i += 1
+    pieces.append(text[start:i])
+    return ''.join(pieces)
 
 
 def quoted_end(text: str, start: int, formatted=False, level=0) -> int:
@@ -57,7 +75,7 @@ def quoted_end(text: str, start: int, formatted=False, level=0) -> int:
             )
             continue
         i += 1
-    raise EraError('Unclosed quoted string', code='E_SYNTAX')
+    raise EraError('Unclosed quoted string', code='E_SYNTAX', diagnostic_message='"が閉じられていません')
 
 
 def placeholder_end(text: str, start: int, close: str, level=0) -> int:
@@ -86,32 +104,33 @@ def placeholder_end(text: str, start: int, close: str, level=0) -> int:
         elif c == close and depth == 0:
             return i
         i += 1
-    raise EraError(
-        "'"
-        + ('{' if close == '}' else '%')
-        + "'が使われましたが対応する'"
-        + close
-        + "'が見つかりません",
-        code='E_FORMAT',
-    )
+    raise unclosed_placeholder(close)
+
+
+def unclosed_placeholder(close):
+    opening = '{' if close == '}' else '%'
+    return EraError(f"'{opening}'が使われましたが対応する'{close}'が見つかりません", code='E_FORMAT')
 
 
 def conditional_end(text: str, start: int, level=0) -> int:
-    # A bare conditional is a single string expression. Placeholders can contain
-    # further quoted/conditional expressions; those are skipped recursively.
+    # A YenAt in a condition is another expression. In either output arm it
+    # ends that arm. In the true arm the missing hash is then a warning.
     if level > 64:
         raise EraError('String nesting limit', code='E_LIMIT')
     i = start + 2
-    branch = False
-    depth = 0
+    expected = '?'
+    parentheses = brackets = 0
     while i < len(text):
         if text.startswith('\\@', i):
-            return i + 2
+            if expected != '?':
+                return i + 2
+            i = conditional_end(text, i, level + 1)
+            continue
         c = text[i]
         if c == '\\':
             i += 2
             continue
-        if not branch:
+        if expected == '?':
             if text.startswith('@"', i):
                 i = quoted_end(text, i, True, level + 1)
                 continue
@@ -119,29 +138,64 @@ def conditional_end(text: str, start: int, level=0) -> int:
                 i = quoted_end(text, i, False, level + 1)
                 continue
             if c == '(':
-                depth += 1
+                parentheses += 1
             elif c == ')':
-                depth -= 1
-            elif c == '?' and depth == 0:
-                branch = True
+                parentheses -= 1
+            elif c == '[':
+                brackets += 1
+            elif c == ']':
+                brackets -= 1
+            elif c == '?' and parentheses == brackets == 0:
+                expected = '#'
         elif c in '{%':
             i = placeholder_end(text, i + 1, '}' if c == '{' else '%', level + 1) + 1
             continue
+        elif c == '#' and expected == '#':
+            expected = '@'
         i += 1
-    raise EraError('Unclosed FORM conditional', code='E_FORMAT')
+    for count, opening, closing in ((parentheses, '(', ')'), (brackets, '[', ']')):
+        if count:
+            if count < 0:
+                opening, closing = closing, opening
+            message = f"字句解析中に対応する'{closing}'のない'{opening}'を発見しました"
+            raise EraError('Unclosed FORM conditional', code='E_FORMAT', diagnostic_message=message)
+    message = {
+        '?': r"'\@'が使われましたが対応する'?'が見つかりません",
+        '#': r"'\@','?'が使われましたが対応する'#'が見つかりません",
+        '@': r"'\@','?','#'が使われましたが対応する'\@'が見つかりません",
+    }[expected]
+    raise EraError('Unclosed FORM conditional', code='E_FORMAT', diagnostic_message=message)
 
 
 # Only commas can separate fields when the text contains no quoting or nesting.
 _ARGUMENT_SYNTAX = re.compile(r'["\\()\[\]{}]')
+_OTHER_WHITESPACE_EDGES = re.compile(r'\A[^\S\u3000]+|[^\S\u3000]+\Z')
 
 
-def split_args(text: str, sep: str = ',') -> list[str]:
+def strip_except_full_space(text: str) -> str:
+    """Leave U+3000 in strict expression operands so the lexer can reject it."""
+    return _OTHER_WHITESPACE_EDGES.sub('', text)
+
+
+def unresolved_rename_message(text, start, rename_enabled):
+    if not rename_enabled:
+        return '字句解析中に予期しない文字"[["を発見しました'
+    end = text.find(']]', start + 2)
+    if end < 0:
+        return '対応する"]]"のない"[["です'
+    if end == start + 2:
+        return '空の[[]]です'
+    return f'字句解析中に置換(rename)できない符号{text[start : end + 2]}を発見しました'
+
+
+def split_args(text: str, sep: str = ',', *, allow_full_space=True, rename_enabled=None) -> list[str]:
     """Split expression arguments, retaining nested quoted FORM tokens."""
+    trim = str.strip if allow_full_space else strip_except_full_space
     if sep == ',' and not _ARGUMENT_SYNTAX.search(text):
-        return [field.strip() for field in text.split(',')]
+        return [trim(field) for field in text.split(',')]
     out = []
     start = 0
-    depth = 0
+    openings = []
     i = 0
     while i < len(text):
         c = text[i]
@@ -154,25 +208,40 @@ def split_args(text: str, sep: str = ',') -> list[str]:
         if c == '\\':
             i = conditional_end(text, i) if text.startswith('\\@', i) else i + 2
             continue
+        if c == '[' and rename_enabled is not None and text.startswith('[[', i):
+            raise EraError(
+                f'Unresolved rename marker at column {i+1}: {text}', code='E_SYNTAX',
+                diagnostic_message=unresolved_rename_message(text, i, rename_enabled),
+            )
         if c in '({[':
-            depth += 1
+            openings.append(c)
         elif c in ')}]':
-            depth -= 1
-            if depth < 0:
-                raise EraError('Unbalanced delimiters: ' + text, code='E_SYNTAX')
-        elif c == sep and depth == 0:
-            out.append(text[start:i].strip())
+            if not openings:
+                expected = {')': '(', ']': '['}.get(c)
+                message = (
+                    f"字句解析中に対応する'{expected}'のない'{c}'を発見しました" if expected else None
+                )
+                raise EraError('Unbalanced delimiters: ' + text, code='E_SYNTAX',
+                               diagnostic_message=message)
+            openings.pop()
+        elif c == sep and not openings:
+            out.append(trim(text[start:i]))
             start = i + 1
         i += 1
-    if depth:
-        raise EraError('Unclosed delimiter: ' + text, code='E_SYNTAX')
-    out.append(text[start:].strip())
+    if openings:
+        messages = {
+            '(': "字句解析中に対応する')'のない'('を発見しました",
+            '[': "字句解析中に対応する']'のない'['を発見しました",
+        }
+        message = next((value for mark, value in messages.items() if mark in openings), None)
+        raise EraError('Unclosed delimiter: ' + text, code='E_SYNTAX', diagnostic_message=message)
+    out.append(trim(text[start:]))
     return out
 
 
-def split_assignment_values(text: str) -> list[str]:
+def split_assignment_values(text: str, *, allow_full_space=True, rename_enabled=None) -> list[str]:
     """Split SP_SET expression operands, allowing a final list terminator."""
-    values = split_args(text)
+    values = split_args(text, allow_full_space=allow_full_space, rename_enabled=rename_enabled)
     if len(values) > 1 and values[-1] == '':
         values.pop()
     return values

@@ -9,7 +9,7 @@ set, so later reconciliation sees only successfully accepted declarations.
 from importlib.resources import files
 import json
 import re
-from .errors import EraError, LoadDiagnostic
+from .errors import EraError, LoadDiagnostic, VarSizeDimensionReadError
 
 _TARGETS = json.loads(
     files('pyemuera').joinpath('specs/variable_sizes.json').read_text(encoding='utf-8')
@@ -28,9 +28,8 @@ def varsize_length(name, descriptor, axis, *, reference=False):
         # UserDefinedVariableToken tests only dimension < Dimension. Negative
         # dimensions consequently reach the CLR array access.
         if axis < 0:
-            diagnostic = 'System.IndexOutOfRangeException:インデックスが配列の境界外です。'
-        else:
-            diagnostic = f'配列型変数{name}の存在しない次元の長さを取得しようとしました'
+            raise VarSizeDimensionReadError()
+        diagnostic = f'配列型変数{name}の存在しない次元の長さを取得しようとしました'
     raise EraError('VARSIZE axis outside rank', code='E_INDEX', diagnostic_message=diagnostic)
 
 

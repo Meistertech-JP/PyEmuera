@@ -327,6 +327,8 @@ def clear_selection_temporaries(vm):
 
 
 def select_from_menu(vm):
+    from .printing import column_text
+
     if vm.train_queue is not None:
         vm.console.skip_print = True
     phase_call(vm, 'SHOW_STATUS')
@@ -334,6 +336,7 @@ def select_from_menu(vm):
     ids = vm.data.train_ids
     menu = {}
     available_csv = set()
+    per_line = int(vm.data.config.get('PRINTCを並べる数', '3'))
     for ordinal, csv_id in enumerate(ids):
         test = 'COM_ABLE' + str(csv_id)
         enabled = (
@@ -345,8 +348,13 @@ def select_from_menu(vm):
             menu[ordinal] = csv_id
             available_csv.add(csv_id)
             if vm.train_queue is None:
-                vm.console.write(f'[{ordinal}] {names.get((csv_id,))}  ')
-    if vm.train_queue is None:
+                label = column_text(vm, f'{names.get((csv_id,))}[{ordinal:3d}]', 'right')
+                end_row = per_line > 0 and len(menu) % per_line == 0
+                if hasattr(vm.console, 'gui_write_segment'):
+                    vm.console.gui_write_segment(label, value=None, plain=False, newline=end_row)
+                else:
+                    vm.console.write(vm.console.print_buffer_text(label), end_row)
+    if vm.console.current:
         vm.console.write('', True)
     phase_call(vm, 'SHOW_USERCOM')
     # The legacy flow turns suppression off after SHOW_USERCOM.

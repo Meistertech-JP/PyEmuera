@@ -4757,7 +4757,7 @@
       ],
       "old_actual54_status": "FAIL",
       "run_normally_no_skip_or_xfail": true,
-      "current_file_sha256": "3778607a4db5bb4b89a15d32a4a7ad506dba560d02798c46b5c5510f0405893c"
+      "current_file_sha256": "da8933b39cf195984ba035d31904f009885af754ceca46742dbab246fe8e0e9b"
     },
     {
       "id": "test_raw_string_whitespace.RawStringWhitespace.test_single_argument_forwarding_hook_retains_native_boundary_policy",
@@ -4808,7 +4808,7 @@
       ],
       "old_actual54_status": "FAIL",
       "run_normally_no_skip_or_xfail": true,
-      "current_file_sha256": "3778607a4db5bb4b89a15d32a4a7ad506dba560d02798c46b5c5510f0405893c"
+      "current_file_sha256": "da8933b39cf195984ba035d31904f009885af754ceca46742dbab246fe8e0e9b"
     },
     {
       "id": "test_raw_string_whitespace.RawStringWhitespace.test_vm_class_host_override_is_called_once",
@@ -4859,7 +4859,7 @@
       ],
       "old_actual54_status": "FAIL",
       "run_normally_no_skip_or_xfail": true,
-      "current_file_sha256": "3778607a4db5bb4b89a15d32a4a7ad506dba560d02798c46b5c5510f0405893c"
+      "current_file_sha256": "da8933b39cf195984ba035d31904f009885af754ceca46742dbab246fe8e0e9b"
     },
     {
       "id": "test_raw_string_whitespace.RawStringWhitespace.test_subclass_host_override_can_delegate_to_super",
@@ -4910,7 +4910,7 @@
       ],
       "old_actual54_status": "FAIL",
       "run_normally_no_skip_or_xfail": true,
-      "current_file_sha256": "3778607a4db5bb4b89a15d32a4a7ad506dba560d02798c46b5c5510f0405893c"
+      "current_file_sha256": "da8933b39cf195984ba035d31904f009885af754ceca46742dbab246fe8e0e9b"
     },
     {
       "id": "test_raw_string_whitespace.RawStringWhitespace.test_host_hook_error_is_not_retried_and_precedes_lhs",
@@ -4961,7 +4961,7 @@
       ],
       "old_actual54_status": "FAIL",
       "run_normally_no_skip_or_xfail": true,
-      "current_file_sha256": "3778607a4db5bb4b89a15d32a4a7ad506dba560d02798c46b5c5510f0405893c"
+      "current_file_sha256": "da8933b39cf195984ba035d31904f009885af754ceca46742dbab246fe8e0e9b"
     },
     {
       "id": "test_raw_string_whitespace.RawStringWhitespace.test_nested_ordinary_format_has_no_assignment_trim_context",
@@ -5012,7 +5012,7 @@
       ],
       "old_actual54_status": "FAIL",
       "run_normally_no_skip_or_xfail": true,
-      "current_file_sha256": "3778607a4db5bb4b89a15d32a4a7ad506dba560d02798c46b5c5510f0405893c"
+      "current_file_sha256": "da8933b39cf195984ba035d31904f009885af754ceca46742dbab246fe8e0e9b"
     },
     {
       "id": "test_raw_string_whitespace.RawStringWhitespace.test_host_descriptor_is_read_once_before_rhs_and_lhs_effects",
@@ -5063,7 +5063,7 @@
       ],
       "old_actual54_status": "FAIL",
       "run_normally_no_skip_or_xfail": true,
-      "current_file_sha256": "3778607a4db5bb4b89a15d32a4a7ad506dba560d02798c46b5c5510f0405893c"
+      "current_file_sha256": "da8933b39cf195984ba035d31904f009885af754ceca46742dbab246fe8e0e9b"
     }
   ],
   "characterization_native_contract_outside_count": 22,

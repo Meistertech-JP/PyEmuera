@@ -647,7 +647,7 @@
     },
     "textfile-invocation": {
       "manifest": "tests/fixtures/survey-textfile-invocation/manifest.json",
-      "manifest_sha256": "87a0f5aa1d588f6e6d6469cbaddeaabeaf631f590f37c0f02896066a3970209d",
+      "manifest_sha256": "b030517ae30c07de058f57eef77bb641545e9a33f098a8d99cc677c6d1158bba",
       "case_count": 12,
       "historical_differences": 6,
       "implementation_or_replay_commit": "f0f0740603c68af492a894da9b009965a5993d26",
@@ -1026,7 +1026,7 @@
     },
     "printwait-mixed": {
       "manifest": "tests/fixtures/survey-printwait-mixed/manifest.json",
-      "manifest_sha256": "1d19c4826df5498434c5e484374a6c52d18398bcab3d8ab7a1b9c9f88c0f5c7f",
+      "manifest_sha256": "f114344132ffbb20f2996c9a45b454344f669273ac187fe18ad79e82d969dd67",
       "case_count": 2,
       "historical_differences": 0,
       "replay": "python -X utf8 -m unittest discover -s tests -p test_survey_printwait_mixed.py",
@@ -1162,7 +1162,7 @@
     },
     "train-skip-call-original-batches": {
       "manifest": "tests/fixtures/survey-train-skip-call/manifest.json",
-      "manifest_sha256": "672f0caacd125e07dfdfe2a7b48aa6bbc1bed27bb2a3831770da11a7bcb85066",
+      "manifest_sha256": "bdbe0677c7d2270fa512c0f0f32bf5a80f8f0e14989a36a31f273cc6bd52672a",
       "case_count": 53,
       "historical_differences": 0,
       "formal_test_ids": [

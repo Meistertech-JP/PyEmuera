@@ -107,7 +107,11 @@ def _unchanged(reducer, node):
 
 
 def _variable(reducer, node):
-    result = ('var', node[1], tuple(reducer.reduce(x) for x in node[2]))
+    indices = tuple(reducer.reduce(x) for x in node[2])
+    if node[1] == 'RAND' and indices == (('lit', 0),):
+        # A literal zero is rejected while parsing; a computed zero fails at evaluation.
+        indices = node[2]
+    result = ('var', node[1], indices)
     if reducer.constant_resolver is not None:
         literal = reducer.constant_resolver(result)
         if literal is not None:
@@ -258,7 +262,7 @@ def validate_declaration_constant(vm, node, evaluate_base):
                 from .formatting import form_expression_sources
 
                 text = evaluate_base(args[0])
-                for expression, _ in form_expression_sources(text):
+                for expression, _ in form_expression_sources(text, debug=vm.program.debug):
                     check(parse(expression))
             return
         if kind in {'unary', 'binary', 'ternary'}:
@@ -270,7 +274,7 @@ def validate_declaration_constant(vm, node, evaluate_base):
             from .expr import parse
             from .formatting import form_expression_sources
 
-            for expression, _ in form_expression_sources(node[1]):
+            for expression, _ in form_expression_sources(node[1], debug=vm.program.debug):
                 check(parse(expression))
             return
         raise EraError('配列の初期値には定数のみ指定できます', code='E_DECLARATION')

@@ -10,6 +10,8 @@ from .text import (
     placeholder_end,
     conditional_end,
     quoted_end,
+    strip_comment,
+    unclosed_placeholder,
 )
 
 
@@ -18,11 +20,33 @@ _end = placeholder_end
 
 _FORM_PARTS_MAX_TEXT = 4096
 _FORM_PARTS_CACHE_SIZE = 1024
+_TRIPLE_SYMBOLS = {
+    symbol: (f'{variable}:{role}', ('var', variable, (('var', role, ()),)))
+    for symbol, (variable, role) in {
+        '***': ('NAME', 'TARGET'),
+        '+++': ('CALLNAME', 'MASTER'),
+        '===': ('CALLNAME', 'PLAYER'),
+        '///': ('NAME', 'ASSI'),
+        '$$$': ('CALLNAME', 'TARGET'),
+    }.items()
+}
+_TRIPLE_PREFIXES = frozenset(symbol[0] for symbol in _TRIPLE_SYMBOLS)
 
 
-def _parse_placeholder_parts(text, start, close):
+def triple_symbols_expand(config):
+    return config is None or config.get('SystemIgnoreTripleSymbol', 'NO') != 'YES'
+
+
+def _parse_placeholder_parts(text, start, close, debug=False):
     end = _end(text, start, close)
-    return end, tuple(split_args(text[start:end]))
+    source = text[start:end]
+    if ';' in source:
+        # A normal comment consumes the closing delimiter as well.
+        visible = strip_comment(source + close, debug=debug)
+        if not visible.endswith(close):
+            raise unclosed_placeholder(close)
+        source = visible[:-1]
+    return end, tuple(split_args(source))
 
 
 _cached_placeholder_parts = lru_cache(maxsize=_FORM_PARTS_CACHE_SIZE)(
@@ -30,17 +54,17 @@ _cached_placeholder_parts = lru_cache(maxsize=_FORM_PARTS_CACHE_SIZE)(
 )
 
 
-def _placeholder_parts(text, start, close):
+def _placeholder_parts(text, start, close, debug=False):
     # Cache only lexical work reached by the existing lazy walk, never an entire
     # FORM pre-scan: without frames, a later parse error must follow earlier
     # operand effects. Failed scans are not retained by lru_cache. The immutable
     # result contains source strings only, with no VM/value/validation state.
     if type(text) is str and len(text) <= _FORM_PARTS_MAX_TEXT:
-        return _cached_placeholder_parts(text, start, close)
-    return _parse_placeholder_parts(text, start, close)
+        return _cached_placeholder_parts(text, start, close, debug)
+    return _parse_placeholder_parts(text, start, close, debug)
 
 
-def form_components(text, level=0):
+def form_components(text, level=0, *, include_triple_symbols=False, debug=False):
     """Non-executing FORM walk; uses the same delimiters as render()."""
     if level > 32:
         raise EraError('FORM nesting limit', code='E_LIMIT')
@@ -49,8 +73,12 @@ def form_components(text, level=0):
         if text.startswith('\\@', i):
             end, condition, yes, no, _ = _conditional_lexical_parts(text, i)
             yield condition, 'Int64', 'condition'
-            yield from form_components(yes, level + 1)
-            yield from form_components(no, level + 1)
+            yield from form_components(
+                yes, level + 1, include_triple_symbols=include_triple_symbols, debug=debug
+            )
+            yield from form_components(
+                no, level + 1, include_triple_symbols=include_triple_symbols, debug=debug
+            )
             i = end + 2
             continue
         c = text[i]
@@ -58,17 +86,23 @@ def form_components(text, level=0):
             i += 2
             continue
         if c in '{%':
-            end, parts = _placeholder_parts(text, i + 1, '}' if c == '{' else '%')
+            end, parts = _placeholder_parts(text, i + 1, '}' if c == '{' else '%', debug)
             yield parts[0], 'Int64' if c == '{' else 'string', c
             if len(parts) > 1 and parts[1]:
                 yield parts[1], 'Int64', 'width'
             i = end + 1
             continue
+        if include_triple_symbols and c in _TRIPLE_PREFIXES:
+            binding = _TRIPLE_SYMBOLS.get(text[i : i + 3])
+            if binding is not None:
+                yield binding[0], 'string', 'role-name'
+                i += 3
+                continue
         i += 1
 
 
-def form_expression_sources(text, level=0):
-    for expression, expected, role in form_components(text, level):
+def form_expression_sources(text, level=0, *, debug=False):
+    for expression, expected, role in form_components(text, level, debug=debug):
         yield expression, expected
 
 
@@ -80,7 +114,7 @@ def type_error(role):
     )
 
 
-def validate_types(text, vm):
+def validate_types(text, vm, debug=False):
     """Parse/infer every FORM operand before any substitution side effect."""
     if not getattr(vm, 'frames', None):
         return
@@ -92,12 +126,22 @@ def validate_types(text, vm):
     from .load_arguments import StaticContext
 
     context = StaticContext(vm, fn)
-    for expression, expected, role in form_components(text):
-        actual = context.infer(vm.expression_node(expression))
+    reducer = None
+    for expression, expected, role in form_components(text, debug=debug):
+        node = vm.expression_node(expression)
+        actual = context.infer(node)
         if actual is not None and actual != expected:
             if role in ('{', '%'):
                 raise EraError(type_error(role), code='E_TYPE')
             context.require(actual, expected)
+        if role == 'condition' and reducer is None:
+            from .constant_ast import Reducer
+
+            # StrForm.cs:168–179 reduces both arms of FormatYenAt before
+            # GetStrValue selects one (FunctionMethodTerm.cs:33–50).
+            reducer = Reducer(vm.program.functions)
+        if reducer is not None:
+            reducer.reduce(node)
     if len(cache) >= 131072:
         cache.clear()
     cache.add(key)
@@ -111,6 +155,9 @@ def _conditional_parts(body: str):
     depth = 0
     q = -1
     while i < len(body):
+        if body.startswith('\\@', i):
+            i = conditional_end(body, i)
+            continue
         if body.startswith('@"', i):
             i = quoted_end(body, i, True)
             continue
@@ -194,7 +241,8 @@ def _conditional_lexical_parts(text, start, _render=False):
 def render(text: str, vm, level=0, trim_edges=False) -> str:
     if level > 32:
         raise EraError('FORM nesting limit', code='E_LIMIT')
-    validate_types(text, vm)
+    debug = getattr(getattr(vm, 'program', None), 'debug', False)
+    validate_types(text, vm, debug=debug)
     out = []
     literal = []
     i = 0
@@ -234,7 +282,7 @@ def render(text: str, vm, level=0, trim_edges=False) -> str:
             continue
         if c in '{%':
             close = '}' if c == '{' else '%'
-            end, parts = _placeholder_parts(text, i + 1, close)
+            end, parts = _placeholder_parts(text, i + 1, close, debug)
             val = vm.eval(parts[0])
             if (c == '{' and not isinstance(val, int)) or (
                 c == '%' and not isinstance(val, str)
@@ -254,6 +302,17 @@ def render(text: str, vm, level=0, trim_edges=False) -> str:
             out.append(val)
             i = end + 1
             continue
+        if c in _TRIPLE_PREFIXES:
+            binding = _TRIPLE_SYMBOLS.get(text[i : i + 3])
+            if binding is not None:
+                config = getattr(getattr(vm, 'program', None), 'config', None)
+                if config is not None and triple_symbols_expand(config):
+                    # StrForm binds these reads outside macro expansion.
+                    value = vm.read_node(binding[1])
+                    flush()
+                    out.append(value)
+                    i += 3
+                    continue
         literal.append(c)
         i += 1
     flush(final=True)

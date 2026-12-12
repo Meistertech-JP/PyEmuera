@@ -66,6 +66,31 @@ for operation in ['CALL', 'CALLFORM', 'TRYCALL', 'TRYCALLFORM', 'JUMP', 'JUMPFOR
 
 
 class WarningFamilies(Harness):
+    def test_static_ref_mismatch_warns_and_blocks_the_call_before_operand_evaluation(self):
+        for declaration, reason in (
+            ('#DIMS AUD_SOURCE, 2', '型'),
+            ('#DIM AUD_SOURCE, 2, 2', '次元数'),
+        ):
+            with self.subTest(declaration=declaration):
+                vm = self.make(
+                    f'@SYSTEM_TITLE\n{declaration}\nPRINTL before\n'
+                    'CALL CHILD, A++, AUD_SOURCE\nPRINTL after\nQUIT\n'
+                    '@CHILD(ARG:0, REF_ARG)\n#DIM REF REF_ARG, 0\n'
+                    'PRINTL body\nRETURN\n',
+                    csv={'_fixed.config': 'ReduceArgumentOnLoad:NO\nDisplayWarningLevel:1\n'},
+                )
+                message = f'"@CHILD"の2番目の引数:{reason}が異なる変数は参照できません'
+                with self.assertRaises(EraError) as caught:
+                    vm.run()
+                self.assertEqual(caught.exception.code, 'E_REFERENCE')
+                self.assertEqual(caught.exception.location.line, 4)
+                self.assertEqual(caught.exception.diagnostic_message, message)
+                output = self.output.getvalue()
+                self.assertLess(output.index(message), output.index('\nbefore\n'))
+                self.assertNotIn('\nafter\n', output)
+                self.assertNotIn('\nbody\n', output)
+                self.assertEqual(vm.get('A'), 0)
+
     def make_policy(self, mode='IGNORE', other='IGNORE', level=1, analysis=False):
         source='@SYSTEM_TITLE\nRETURN\n@UNUSED\nCALL FIRST\nCALL FIRST\nCALL SECOND\nRETURN\n@ALSO_UNUSED\nRETURN\n'
         config=f'IgnoreUncalledFunction:NO\nFunctionNotFoundWarning:{mode}\nFunctionNotCalledWarning:{other}\nDisplayWarningLevel:{level}\n'

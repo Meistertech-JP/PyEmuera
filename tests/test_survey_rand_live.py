@@ -14,6 +14,39 @@ from pyemuera.runtime import VM
 
 
 class RandLive(unittest.TestCase):
+    def test_eramaker_compatibility_preserves_zero_draws_and_uses_15_bits(self):
+        # The seeded values were observed with Emuera 1.824+v24.
+        with tempfile.TemporaryDirectory() as tmp:
+            game = Path(tmp)
+            (game / 'CSV').mkdir()
+            (game / 'ERB').mkdir()
+            (game / 'emuera.config').write_text(
+                '擬似変数RANDの仕様をeramakerに合わせる:YES\n', encoding='utf-8-sig')
+            (game / 'ERB/MAIN.ERB').write_text(
+                '@SYSTEM_TITLE\n'
+                'RANDOMIZE 12345\n'
+                'PRINTFORML FIRST={RAND:32768}\n'
+                'PRINTFORML SECOND={RAND:32768}\n'
+                'RANDOMIZE 12345\n'
+                'PRINTFORML BARE={RAND}\n'
+                'PRINTFORML ZERO={RAND:0}\n'
+                'PRINTFORML AFTER_FIRST={RAND:32768}\n'
+                'PRINTFORML AFTER_SECOND={RAND:32768}\n'
+                'RANDOMIZE 12345\n'
+                'PRINTFORML POS={RAND:19}\n'
+                'RANDOMIZE 12345\n'
+                'PRINTFORML NEG={RAND:(-19)}\n'
+                'RANDOMIZE 12345\n'
+                'PRINTFORML LIMIT={RAND:65536}\n'
+                'RETURN\n', encoding='utf-8-sig')
+            output = io.StringIO()
+            vm = VM(Program(game), GameData(game), Console([], output, no_wait=True), seed=0)
+            vm.call('SYSTEM_TITLE')
+            self.assertEqual(output.getvalue().splitlines(), [
+                'FIRST=15847', 'SECOND=22557', 'BARE=0', 'ZERO=0',
+                'AFTER_FIRST=15847', 'AFTER_SECOND=22557', 'POS=1', 'NEG=1', 'LIMIT=15847',
+            ])
+
     def test_rejected_draw_preserves_state(self):
         folder = Path(__file__).parent / 'fixtures/survey-rand-live'
         manifest = json.loads((folder / 'manifest.json').read_bytes())

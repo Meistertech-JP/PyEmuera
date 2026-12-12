@@ -402,8 +402,7 @@ class Saves:
         # interruption cannot resurrect an older original/alternate slot.
         if type(slot) is not int or not 0 <= slot <= 99999:
             raise EraError('DELDATA slot must be 0..99999', code='E_ARGUMENT')
-        marker = self._tombstone(slot)
-        self.atomic_write(marker, b'{"format":"PyEmueraDeletedSave1"}\n')
+        overlays = []
         for p in (self.path(slot), self.native_path(slot)):
             try:
                 info = p.stat()
@@ -418,7 +417,12 @@ class Saves:
                     slot_name = p.relative_to(self.vm.data.root).as_posix()
                     message = f'指定されたファイル"{slot_name}"は読み込み専用のため削除できません'
                     raise EraError(message, code='E_SAVE_IO', diagnostic_message=message)
-            p.unlink()
+            overlays.append(p)
+        # A read-only refusal leaves the slot visible after restarting.
+        marker = self._tombstone(slot)
+        self.atomic_write(marker, b'{"format":"PyEmueraDeletedSave1"}\n')
+        for path in overlays:
+            path.unlink(missing_ok=True)
         self.vm.console.warning(
             'delete-original-policy',
             'DELDATA removes private saves and masks the original in .pyemuera/deleted-saves; original .sav files are not deleted.',

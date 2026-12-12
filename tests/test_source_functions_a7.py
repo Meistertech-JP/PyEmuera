@@ -6,6 +6,39 @@ from pyemuera.errors import EraError
 from pyemuera.compat1824 import units,scalar_at
 
 class SourceFunctionsA7(Harness):
+    def test_toint_malformed_numeric_prefix_stops(self):
+        missing_digits = '数値として認識できる文字が必要です'
+        invalid_binary = '二進法表記の中で使用できない文字が使われています'
+        for value, reason in (
+            ('2p', missing_digits),
+            ('-2E', missing_digits),
+            ('0xFp', missing_digits),
+            ('0b102', invalid_binary),
+            ('0B10P2', invalid_binary),
+            ('0b102p', invalid_binary),
+        ):
+            with self.subTest(value=value):
+                vm = self.make('@MAIN\nA=906\nA=TOINT(STR)\nPRINTL UNREACHED\n')
+                vm.set('STR', value)
+                with self.assertRaises(EraError) as caught:
+                    vm.call('MAIN')
+                self.assertEqual(caught.exception.code, 'E_ARITH')
+                self.assertEqual(caught.exception.diagnostic_message, reason)
+                self.assertEqual(caught.exception.location.line, 3)
+                self.assertEqual(vm.get('A'), 906)
+                self.assertNotIn('UNREACHED', self.output.getvalue())
+
+    def test_toint_ordinary_invalid_strings_and_adjacent_values(self):
+        vm = self.make()
+        for value, expected in (
+            ('', 0), ('words', 0), ('12tail', 0), (' 2p', 0), ('２p', 0),
+            ('0x', 0), ('0b', 0), ('0b10tail', 0), ('0b10.2', 2),
+            ('2p3', 16), ('0b10p10', 8), ('0x1e2', 482), ('-12.34', -12),
+        ):
+            with self.subTest(value=value):
+                vm.set('STR', value)
+                self.assertEqual(vm.eval('TOINT(STR)'), expected)
+
     def test_currentalign_returns_string(self):
         vm=self.script('ALIGNMENT RIGHT');self.assertEqual(vm.eval('CURRENTALIGN()'),'RIGHT')
     def test_getstyle(self):

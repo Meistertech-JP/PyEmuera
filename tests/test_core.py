@@ -12,7 +12,7 @@ from pyemuera.text import read_text,split_args,find_assignment,strip_comment
 ROOT=Path(__file__).resolve().parents[1]
 
 class Harness(unittest.TestCase):
-    def make(self,source='@MAIN\nRETURN\n',headers='',csv=None,encoding='utf-8-sig',inputs=None,config=None,**kw):
+    def make(self,source='@MAIN\nRETURN\n',headers='',csv=None,encoding='utf-8-sig',inputs=None,config=None,debug=False,**kw):
         temp=tempfile.TemporaryDirectory();self.addCleanup(temp.cleanup);root=Path(temp.name)
         (root/'ERB').mkdir();(root/'CSV').mkdir()
         (root/'ERB'/'Main.ERB').write_text(source,encoding=encoding,newline='\n')
@@ -20,7 +20,7 @@ class Harness(unittest.TestCase):
         if config is not None:(root/'emuera.config').write_text(config,encoding=encoding,newline='\n')
         for name,content in (csv or {}).items():(root/'CSV'/name).write_text(content,encoding=encoding,newline='\n')
         self.output=io.StringIO();console=Console(inputs,self.output,no_wait=True)
-        vm=VM(Program(root),GameData(root),console,seed=123,**kw)
+        vm=VM(Program(root, debug=debug),GameData(root),console,seed=123,**kw)
         self.vm=vm;return vm
     def script(self,body,**kw):
         vm=self.make('@MAIN\n'+body+'\n',**kw);vm.call('MAIN');return vm
@@ -45,6 +45,35 @@ EXPR_CASES=[
 ('empty_arguments','RAND(1)',0),('clamp','LIMIT(100,2,5)',5),('range','INRANGE(2,2,4)',1),
 ('replace','REPLACE("abcabc","b","B")','aBcaBc'),('toint','TOINT("0xff")',255)]
 class Expressions(Harness):
+    def test_numeric_sign_after_radix_prefix(self):
+        vm = self.make()
+        self.assertEqual(vm.eval('0x+1 + 0b+1'), 2)
+        self.assertEqual(vm.eval('-0x1 + -0b1'), -2)
+        for expression in ('0x-1', '0b-1'):
+            with self.subTest(expression=expression), self.assertRaises(EraError) as caught:
+                vm.eval(expression)
+            self.assertEqual(caught.exception.diagnostic_message,
+                             'ベースが 10 でない場合、文字列にマイナス記号を含めることはできません。')
+
+    def test_invalid_rand_indices_preserve_state(self):
+        cases = {
+            'RAND': 'RANDの引数が省略されています',
+            'RAND:0': 'RANDの引数に0が与えられています',
+            'RAND:(1-1)': 'RANDの引数に0以下の値(0)が指定されました',
+            'RAND:A': 'RANDの引数に0以下の値(0)が指定されました',
+            'RAND:(A++):1': '一次元配列変数RANDの引数が多すぎます',
+        }
+        for expression, reason in cases.items():
+            with self.subTest(expression=expression):
+                vm = self.make('@MAIN\nB=' + expression + '\nRETURN',
+                               config='CompatiRAND:NO\n')
+                state = vm.rng.getstate()
+                with self.assertRaises(EraError) as caught:
+                    vm.call('MAIN')
+                self.assertEqual(caught.exception.diagnostic_message, reason)
+                self.assertEqual(vm.get('A'), 0)
+                self.assertEqual(vm.rng.getstate(), state)
+
     def test_type_error(self):self.make();self.error('1+"x"','E_TYPE')
     def test_div_zero(self):self.make();self.error('1/0','E_ARITH')
     def test_bad_syntax(self):self.make();self.error('1 +','E_SYNTAX')
@@ -198,6 +227,25 @@ class Runtime(Harness):
         self.script('PRINTDATAL\nDATALIST\nDATA first\nDATAFORM {2+3}\nENDLIST\nENDDATA');self.assertEqual(self.output.getvalue(),'first\n5\n')
     def test_macro_precedence(self):
         vm=self.script('A=TOKEN*3',headers='#DEFINE TOKEN 1+2');self.assertEqual(vm.get('A'),7)
+    def test_macro_limit_counts_substitutions_in_one_expression(self):
+        for count in (100, 101):
+            with self.subTest(count=count):
+                expression = '+'.join(['UNIT'] * count)
+                vm = self.make(
+                    '@SYSTEM_TITLE\nPRINTL before\nPRINTFORML {' + expression
+                    + '}\nPRINTL after\nQUIT',
+                    headers='#DEFINE UNIT 1',
+                )
+                if count == 100:
+                    vm.run()
+                    self.assertIn('before\n100\nafter\n', self.output.getvalue())
+                else:
+                    with self.assertRaises(EraError) as error:
+                        vm.run()
+                    self.assertEqual(error.exception.code, 'E_MACRO')
+                    self.assertEqual(error.exception.location.line, 3)
+                    self.assertTrue(self.output.getvalue().endswith('before\n'))
+
     def test_preprocessor_macro(self):
         vm=self.make('@MAIN\n[IF EXIST]\nA=7\n[ELSE]\nA=8\n[ENDIF]\nRETURN',headers='#DEFINE EXIST 1');vm.call('MAIN');self.assertEqual(vm.get('A'),7)
     def test_preprocessor_skip(self):

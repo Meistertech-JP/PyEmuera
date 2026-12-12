@@ -5,6 +5,19 @@ from pyemuera.errors import EraError
 from pyemuera.program import parse_signature
 
 class LoadSyntaxContracts(Harness):
+    def test_subname_error_is_reported_at_call_after_registration(self):
+        vm = self.make(
+            '@SYSTEM_TITLE\nPRINTL before\nCALL WORK\nPRINTL after\nQUIT\n'
+            '@WORK[1]\nPRINTL body\nRETURN',
+        )
+        self.assertFalse(vm.program.lexical_diagnostics)
+        self.assertEqual(vm.program.definition_diagnostics[0].location.line, 6)
+        with self.assertRaises(EraError) as error:
+            vm.run()
+        self.assertEqual(error.exception.location.line, 3)
+        self.assertEqual(error.exception.message, 'ロード時に解析に失敗した関数が呼び出されました')
+        self.assertTrue(self.output.getvalue().endswith('before\n'))
+
     def test_header_ascii_space(self):
         vm=self.make('@ MAIN(ARG:0)\nA=ARG:0\nRETURN');vm.call('MAIN',[7]);self.assertEqual(vm.get('A'),7)
 
@@ -215,7 +228,18 @@ class EncodingInstructionFORM(Harness):
         vm=self.script('ENCODETOUNI あ');self.assertEqual(vm.get('RESULT:1'),0x3042)
 
     def test_expression_remains_different_contract(self):
-        self.assertEqual(self.make().eval('ENCODETOUNI("A",0)'),65)
+        vm = self.make()
+        self.assertEqual(vm.eval('ENCODETOUNI("A",0)'), 65)
+        for expression, index, description in (
+            ('ENCODETOUNI("😀",1)', 1, '上位サロゲートに先導されない下位サロゲート文字'),
+            ('ENCODETOUNI(SUBSTRINGU("𐐗",0,1),0)', 0, '下位サロゲートを後ろに伴わない上位サロゲート文字'),
+        ):
+            with self.subTest(expression=expression), self.assertRaises(EraError) as caught:
+                vm.eval(expression)
+            self.assertEqual(caught.exception.code, 'E_ARGUMENT')
+            diagnostic = caught.exception.as_dict()['diagnostic_message']
+            self.assertTrue(diagnostic.startswith(f'System.ArgumentException:インデックス: {index} で、{description}'))
+            self.assertTrue(diagnostic.endswith('\nパラメーター名:s'))
 
     def test_command_result_limit_preserves_result(self):
         vm=self.make('@MAIN\nENCODETOUNI ' + 'A'*101,csv={'VariableSize.csv':'RESULT,100\n'});vm.set('RESULT',9)

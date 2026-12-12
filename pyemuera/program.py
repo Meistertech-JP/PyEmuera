@@ -6,10 +6,13 @@ from pathlib import Path
 import re
 from functools import lru_cache
 from .errors import EraError, HeaderDeclarationError, LoadDiagnostic, Location, Unsupported
-from .text import read_text, strip_comment, split_args, find_assignment, load_config
+from .text import active_comment_marker, read_text, strip_comment, split_args, find_assignment, load_config
 from .source_lines import source_lines
 from .expr import IDENT
 from .registry import command_spec, SYNTAX_SPECS
+
+
+_MACRO_LIMIT_MESSAGE = 'マクロの展開数が1文あたりの上限100を超えました(自己参照・循環参照のおそれ)'
 
 
 # IdentifierDictionary.IsEventLabelName in Emuera1824+v24.
@@ -23,6 +26,7 @@ EVENT_LABELS_V24 = frozenset({
 class SourceLine:
     text: str
     location: Location
+    registration_error: EraError | None = None
 
 
 @dataclass
@@ -51,6 +55,7 @@ class Function:
     locals_size: str = ''
     uid: int = 0
     entry_error: EraError | None = None
+    parameter_error: str | None = None
     structure_diagnostics: list = field(default_factory=list)
 
 
@@ -131,16 +136,36 @@ def command(text: str) -> tuple[str, str]:
     return first.upper(), rest
 
 
+class FunctionSubnameError(EraError):
+    def __init__(self, name, cause):
+        super().__init__(cause.message, code=cause.code)
+        self.name = name
+
+
 def parse_signature(text: str):
     # ParseLabelLine removes one @, then LexicalAnalyzer skips ERB whitespace.
     text = text.strip(' \t\u3000')
     if text.startswith('@'):
         text = text[1:].lstrip(' \t\u3000')
-    m = re.match(r'([^\s,(]+)\s*(.*)$', text)
+    m = re.match(r'([^\s,(\[]+)\s*(.*)$', text)
     if not m:
-        raise EraError('Invalid function header', code='E_SYNTAX')
+        raise EraError('Invalid function header', code='E_SYNTAX',
+                       diagnostic_message='関数名が不正であるか存在しません')
     name, tail = m.group(1).upper(), m.group(2).strip()
     if not IDENT.fullmatch(name) or '@' in name:
+        raise EraError('Invalid function header', code='E_SYNTAX',
+                       diagnostic_message='関数名が不正であるか存在しません')
+    if tail.startswith('['):
+        # ErbLoader.cs:453–474 and 513–527. The label survives lexing and
+        # the argument pass marks it as failed when a subname terminator fails.
+        from .call_syntax import SubnameTerminatorError, parse_call
+
+        try:
+            parse_call(name + tail)
+        except SubnameTerminatorError as error:
+            raise FunctionSubnameError(name, error) from error
+        except EraError:
+            pass
         raise EraError('Invalid function header', code='E_SYNTAX',
                        diagnostic_message='関数名が不正であるか存在しません')
     if tail.startswith('('):
@@ -219,6 +244,7 @@ class Program:
         analysis_mode=False,
         *,
         analysis_files=None,
+        source_snapshot=None,
     ):
         self.root = root.resolve()
         self.encoding = encoding
@@ -239,12 +265,14 @@ class Program:
         self.argument_coverage = []
         self.original_source = {}
         self.config = load_config(self.root, encoding, analysis_mode=analysis_mode)
+        self.allow_full_space = self.config.get('SystemAllowFullSpace', 'YES') != 'NO'
+        self.rename_enabled = self.config.get('_Rename.csvを利用する', 'NO').upper() == 'YES'
         self.renames = {}
         csv = next(
             (p for p in self.root.iterdir() if p.is_dir() and p.name.upper() == 'CSV'),
             None,
         )
-        if csv and self.config.get('_Rename.csvを利用する', 'NO').upper() == 'YES':
+        if csv and self.rename_enabled:
             rename = next(
                 (
                     p
@@ -257,11 +285,15 @@ class Program:
                 if not rename.resolve().is_relative_to(self.root):
                     raise EraError('Rename leaves root', code='E_PATH')
                 for line in source_lines(read_text(rename, encoding)[0]):
-                    if not line.strip() or line.lstrip().startswith(';'):
+                    if not line or line.startswith(';'):
                         continue
-                    parts = line.split(',')
-                    if len(parts) >= 2:
-                        self.renames[parts[1].strip()] = parts[0].strip()
+                    # Emuera treats escaped commas as part of the replacement.
+                    # It splits the final fragment on ordinary commas.
+                    fragments = line.split(r'\,')
+                    columns = fragments[-1].split(',', 2)
+                    if len(columns) >= 2:
+                        fragments[-1] = columns[0]
+                        self.renames[columns[1].strip()] = ','.join(fragments).strip()
         self.load_errors: list[EraError] = []
         folder = next(
             (p for p in self.root.iterdir() if p.is_dir() and p.name.upper() == 'ERB'),
@@ -276,6 +308,9 @@ class Program:
             from .analysis_mode import directory_files
 
             erh = list(directory_files(folder, self.config, '.erh')) if folder else []
+        elif source_snapshot is not None:
+            erb = [p for p in source_snapshot if p.suffix.upper() == '.ERB']
+            erh = [p for p in source_snapshot if p.suffix.upper() == '.ERH']
         elif single_file:
             erb = [single_file.resolve()]
             erh = sorted(
@@ -297,6 +332,7 @@ class Program:
             raise EraError(f'ERB directory not found in {self.root}', code='E_NO_ERB')
         if not erb:
             raise EraError('No .ERB files found', code='E_NO_ERB')
+        self._reload_sources = source_snapshot
         headers = []
         for path in erh:
             try:
@@ -314,6 +350,12 @@ class Program:
                 self.load_errors.append(
                     Unsupported(f'ERH directive {line.text.split()[0]}', line.location)
                 )
+        from .load_registration import full_width_prefix_error, register
+
+        warn_duplicate_functions = self.analysis_driver or (
+            self.config.get('同名の非イベント関数が複数定義されたとき警告する', 'NO').upper() == 'YES'
+        )
+
         uid = 0
         for path in erb:
             batch = []
@@ -324,15 +366,33 @@ class Program:
                 for raw in self._lines(path):
                     if not raw.text.startswith('#'):
                         self.enabled_line_count += 1
+                    if not self.allow_full_space:
+                        error = full_width_prefix_error(raw)
+                        if error is not None:
+                            if current is None:
+                                register(self, raw, error)
+                            else:
+                                # Compile an invalid line, never the instruction
+                                # whose name or leading space failed registration.
+                                current.lines.append(SourceLine('', raw.location, error))
+                            continue
                     if raw.text.startswith('@'):
+                        parameter_error = None
                         try:
                             from .load_registration import header_delimiters
 
                             header_delimiters(self.expand(raw.text))
                             name, params = parse_signature(self.expand(raw.text))
+                        except FunctionSubnameError as error:
+                            name, params = error.name, []
+                            parameter_error = error.message
+                            source = self.original_source[raw.location.path][raw.location.line - 1]
+                            self.definition_diagnostics.append(LoadDiagnostic(
+                                2, 'function_arguments', raw.location, source,
+                                f'関数@{name} の引数のエラー:{parameter_error}',
+                                len(self.definition_diagnostics), phase='load-time',
+                            ))
                         except EraError as e:
-                            from .load_registration import register
-
                             register(self, raw, e)
                             # InvalidLabelLine is retained for the native uncalled
                             # warning pass; it is never an executable function.
@@ -344,16 +404,19 @@ class Program:
 
                         function_definition_warning(self, name, raw.location)
                         if (
-                            self.analysis_driver
+                            warn_duplicate_functions
                             and name in self.functions
                             and name not in EVENT_LABELS_V24
                         ):
                             senior = self.functions[name][0]
+                            senior_file = senior.location.path
+                            if not self.analysis_driver:
+                                senior_file = Path(senior_file).name
                             message = (
                                 '関数@'
                                 + name
                                 + 'は既に定義('
-                                + senior.location.path
+                                + senior_file
                                 + 'の'
                                 + str(senior.location.line)
                                 + '行目)されています'
@@ -369,7 +432,8 @@ class Program:
                                     phase='lexical-registration',
                                 )
                             )
-                        current = Function(name, params, raw.location, uid=uid)
+                        current = Function(name, params, raw.location, uid=uid,
+                                           parameter_error=parameter_error)
                         batch.append(current)
                         uid += 1
                         self.functions.setdefault(name, []).append(current)
@@ -437,7 +501,10 @@ class Program:
                     f'Duplicate non-event function @{name}; using first definition at {funcs[0].location}; later definitions retained for diagnostics.'
                 )
             for func in funcs:
-                compiler = Compiler(func, self.warnings, self.definition_diagnostics)
+                compiler = Compiler(
+                    func, self.warnings, self.definition_diagnostics,
+                    original_source=self.original_source,
+                )
                 try:
                     compiler.compile()
                 except EraError as e:
@@ -492,135 +559,129 @@ class Program:
     def _lines(self, path):
         if not self.analysis_driver and not path.resolve().is_relative_to(self.root):
             raise EraError(f'Source leaves root: {path}', code='E_PATH')
-        text, encoding = read_text(path, self.encoding)
         source_file = (
             str(path.resolve())
             if self.analysis_driver
             else path.relative_to(self.root).as_posix()
         )
-        physical_lines = source_lines(text)
+        saved = self._reload_sources.get(path) if self._reload_sources is not None else None
+        if saved is None:
+            text, encoding = read_text(path, self.encoding)
+            physical_lines = source_lines(text)
+            metadata = {'file': source_file, 'encoding': encoding, 'bytes': path.stat().st_size}
+        else:
+            physical_lines, metadata = saved
         self.original_source[source_file] = physical_lines
-        self.files.append(
-            {'file': source_file, 'encoding': encoding, 'bytes': path.stat().st_size}
-        )
-        conditions = []
-        skipping = 0
+        self.files.append(metadata)
+        header = path.suffix.lower() == '.erh'
+        preprocessor = None
+        if not header:
+            from .erb_preprocessor import ErbPreprocessor
+
+            preprocessor = ErbPreprocessor(self, source_file)
+        indentation = ' \t\u3000' if self.allow_full_space or header else ' \t'
         continued = []
         begin = None
         for no, raw in enumerate(physical_lines, 1):
-            if '[[' in raw and self.renames:
-                raw = re.sub(
-                    r'\[\[([^\]]+)\]\]', lambda m: self.renames.get(m[1], m[0]), raw
-                )
+            if self.renames and '[[' in raw and ']]' in raw:
+                # Apply each entry once in CSV order, on each physical line.
+                for key, replacement in self.renames.items():
+                    raw = raw.replace('[[' + key + ']]', replacement)
+            loc = Location(source_file, no)
+            joined = begin is not None
+            if joined:
+                # EraStreamReader appends each body line verbatim, then one space.
+                boundary = raw.lstrip()
+                if boundary.startswith('}'):
+                    if boundary.rstrip() != '}':
+                        raise EraError(
+                            "行連結終端記号'}'の行に'}'以外の文字を含めることはできません",
+                            loc, 'E_SYNTAX',
+                        )
+                    raw = ' '.join(continued) + ' ' if continued else ''
+                    loc = begin
+                    continued.clear()
+                    begin = None
+                else:
+                    if boundary == '{':
+                        raise EraError("予期しない行連結始端記号'{'が見つかりました", loc, 'E_SYNTAX')
+                    continued.append(raw)
+                    continue
             # Reference Emuera skips leading whitespace but keeps the rest of
-            # the physical line intact.  Do not `.strip()` here: PRINT/PRINTFORM
+            # the logical line intact.  Do not `.strip()` here: PRINT/PRINTFORM
             # can intentionally use trailing or full-width spaces as display data.
-            from .registry import command_spec
-
-            raw_line = raw.lstrip(' \t\u3000')
-            if raw_line.startswith(';!;'):
-                raw_line = raw_line[3:].lstrip(' \t\u3000')
+            raw_line = raw.lstrip(indentation)
+            while active_comment_marker(raw_line, debug=self.debug):
+                raw_line = raw_line[3:].lstrip(indentation)
             raw_match = re.match(r'[A-Za-z_][A-Za-z_0-9]*', raw_line)
             raw_op = raw_match[0].upper() if raw_match else ''
             raw_spec = command_spec(raw_op) or {}
             line = (
                 raw_line
                 if raw_spec.get('preserve_raw_semicolons')
-                else strip_comment(raw_line)
+                else strip_comment(raw_line, debug=self.debug)
             )
-            loc = Location(source_file, no)
-            up = line.rstrip(' \t\u3000').upper()
-            if up == '[SKIPSTART]':
-                skipping += 1
-                continue
-            if up == '[SKIPEND]':
-                if not skipping:
-                    raise EraError('Unmatched SKIPEND', loc, 'E_SYNTAX')
-                skipping -= 1
-                continue
-            if skipping:
-                continue
-            cond = re.fullmatch(r'\[IF\s+([^\]]+)\]', up)
-            if up in ('[IF_DEBUG]', '[IF_NDEBUG]') or cond:
-                active = (
-                    (cond[1].strip() in self.macros)
-                    if cond
-                    else self.debug if up == '[IF_DEBUG]' else not self.debug
-                )
-                conditions.append([active, active, False])
-                continue
-            elseif = re.fullmatch(r'\[ELSEIF\s+([^\]]+)\]', up)
-            if up == '[ELSE]' or elseif:
-                if not conditions:
+            if preprocessor is not None:
+                if preprocessor.consume(
+                    line.rstrip(' \t\u3000'), loc.line, physical_lines[loc.line - 1],
+                ):
+                    continue
+            if not joined and raw_line.startswith('}'):
+                raise EraError("予期しない行連結終端記号'}'が見つかりました", loc, 'E_SYNTAX')
+            if not joined and raw_line.startswith('{'):
+                if raw.strip() != '{':
                     raise EraError(
-                        'Unmatched preprocessor ELSE/ELSEIF', loc, 'E_SYNTAX'
+                        "行連結始端記号'{'の行に'{'以外の文字を含めることはできません",
+                        loc, 'E_SYNTAX',
                     )
-                top = conditions[-1]
-                if top[2]:
-                    raise EraError('Duplicate preprocessor ELSE', loc, 'E_SYNTAX')
-                active = not top[1] and (
-                    True if not elseif else elseif[1].strip() in self.macros
-                )
-                top[0] = active
-                top[1] |= active
-                top[2] = not bool(elseif)
-                continue
-            if up == '[ENDIF]':
-                if not conditions:
-                    raise EraError('Unmatched preprocessor ENDIF', loc, 'E_SYNTAX')
-                conditions.pop()
-                continue
-            if not all(c[0] for c in conditions):
+                begin = loc
                 continue
             try:
                 line_op, line_arg = command(line)
             except EraError as e:
                 e.location = e.location or loc
                 raise
-            if line_op == '#DEFINE' and path.suffix.lower() != '.erh':
+            if line_op == '_ASSIGN' and ';' in raw_line:
+                assignment = find_assignment(raw_line, legacy=True, preserve_rhs=True)
+                if assignment is not None and assignment[1] in ('=', '=='):
+                    # SP_SET selects an expression or raw FORM after resolving the lvalue.
+                    lhs, operator, rhs = assignment
+                    line = strip_comment(lhs, debug=self.debug).rstrip() + operator + rhs
+            if line_op == '#DEFINE' and not header:
                 rest = line_arg.strip()
                 m = IDENT.match(rest)
                 if m and not rest[m.end() :].startswith('('):
                     self.macros[m.group().upper()] = rest[m.end() :].strip()
-            if not line.rstrip(' \t\u3000'):
+            if not line.rstrip(indentation):
                 continue
-            structural = line.rstrip(' \t\u3000')
-            if structural == '{':
-                if continued:
-                    raise EraError('Nested line-continuation block', loc, 'E_SYNTAX')
-                begin = loc
-                continued = ['']
-                continue
-            if structural == '}' and continued:
-                yield SourceLine(' '.join(continued).strip(), begin)
-                continued = []
-                begin = None
-                continue
-            if continued:
-                continued.append(line)
-                continue
-            if structural.startswith('['):
-                raise Unsupported(f'Preprocessor {structural}', loc)
+            if header and not line.startswith('#'):
+                raise HeaderDeclarationError('ヘッダーの中に#で始まらない行があります', loc, 'E_SYNTAX')
             yield SourceLine(line, loc)
-        if conditions or skipping or continued:
+        if begin is not None:
             raise EraError(
-                'Unclosed preprocessor/continuation block',
-                Location(source_file, len(physical_lines)),
-                'E_SYNTAX',
+                "行連結始端記号'{'が使われましたが終端記号'}'が見つかりません", begin, 'E_SYNTAX',
             )
+        if preprocessor is not None:
+            preprocessor.finish()
 
     def expand(self, text: str) -> str:
         """Object-like macros outside quoted strings; FORMs expand their expressions at runtime."""
         if not self.macros:
             return text
-        for _ in range(64):
+        # src1824+v24 LexicalAnalyzer.cs:1047–1078 counts expansions,
+        # including substitutions expanded again, for this token sequence.
+        expansion_count = 0
+        while True:
             if '"' not in text and '\\' not in text:
                 pieces = []
                 end = 0
                 for match in IDENT.finditer(text):
                     word = match.group()
-                    replacement = self.macros.get(word.upper(), word)
-                    if replacement != word:
+                    replacement = self.macros.get(word.upper())
+                    if replacement is not None:
+                        expansion_count += 1
+                        if expansion_count > 100:
+                            raise EraError(_MACRO_LIMIT_MESSAGE, code='E_MACRO')
                         pieces.extend((text[end:match.start()], replacement))
                         end = match.end()
                 if not pieces:
@@ -656,9 +717,15 @@ class Program:
                     m = IDENT.match(text, i)
                     if m:
                         word = m.group()
-                        replacement = self.macros.get(word.upper(), word)
-                        output.append(replacement)
-                        changed |= replacement != word
+                        replacement = self.macros.get(word.upper())
+                        if replacement is None:
+                            output.append(word)
+                        else:
+                            expansion_count += 1
+                            if expansion_count > 100:
+                                raise EraError(_MACRO_LIMIT_MESSAGE, code='E_MACRO')
+                            output.append(replacement)
+                            changed = True
                         i = m.end()
                         continue
                 output.append(c)
@@ -669,7 +736,6 @@ class Program:
             if len(result) > 1_000_000:
                 raise EraError('Macro expansion size limit', code='E_MACRO')
             text = result
-        raise EraError('Recursive macro expansion', code='E_MACRO')
 
     def event_groups(self, name):
         fs = self.functions.get(name.upper(), [])
@@ -686,15 +752,17 @@ class Program:
 
 
 class Compiler:
-    def __init__(self, func, warnings=None, definition_diagnostics=None):
+    def __init__(self, func, warnings=None, definition_diagnostics=None, *, original_source=None):
         self.warnings = warnings if warnings is not None else []
         self.definition_diagnostics = definition_diagnostics if definition_diagnostics is not None else []
+        self.original_source = original_source if original_source is not None else {}
         self.func = func
         self.lines = func.lines
         self.i = 0
         self.code = func.code
         self.loops = []
         self.location = func.location
+        self.label_locations: dict[str, Location] | None = None
 
     def emit(self, op, arg, loc, jump=-1, data=None):
         n = len(self.code)
@@ -839,8 +907,10 @@ class Compiler:
         previous = None
         while self.i < len(self.lines):
             mark = self.lines[self.i]
-            case, val = command(mark.text)
             self.i += 1
+            if mark.registration_error is not None:
+                continue
+            case, val = command(mark.text)
             if case == 'ENDSELECT':
                 break
             if case not in ('CASE', 'CASEELSE'):
@@ -881,6 +951,8 @@ class Compiler:
         while self.i < len(self.lines):
             d = self.lines[self.i]
             self.i += 1
+            if d.registration_error is not None:
+                continue
             dop, darg = command(d.text)
             if dop == 'ENDDATA':
                 if nested is not None:
@@ -951,6 +1023,53 @@ class Compiler:
                 d.location,
             ))
 
+    def _compile_goto_label(self, line):
+        def warn(level, category, message):
+            physical_lines = self.original_source.get(line.location.path)
+            source = line.text if physical_lines is None else physical_lines[line.location.line - 1]
+            self.definition_diagnostics.append(LoadDiagnostic(
+                level, category, line.location, source, message,
+                len(self.definition_diagnostics), phase='lexical-registration',
+            ))
+
+        # LogicalLineParser.ParseLabelLine in src1824+v24, lines 288–319.
+        label = line.text[1:].strip()
+        match = IDENT.match(label)
+        if match and match.end() < len(label):
+            from .expr import tokenize
+            from .load_registration import header_delimiters
+
+            tail = label[match.end():]
+            try:
+                header_delimiters(tail)
+                tokenize(tail)
+            except EraError as error:
+                # A malformed label has no destination. Keep the invalid line
+                # so execution can still diagnose it if compatibility permits loading.
+                line.registration_error = error
+                self.emit('_INVALID', line.text, line.location)
+                return
+            else:
+                warn(1, 'goto_label_arguments', '$で始まるラベルに引数が設定されています')
+                label = match[0]
+
+        label = label.upper()
+        if label in self.func.labels:
+            # ErbLoader.cs:391–398 warns. LabelDictionary.cs:211–220
+            # keeps the first definition in the current function.
+            first = self.label_locations.get(label) if self.label_locations else None
+            if first is None or not IDENT.fullmatch(label):
+                raise EraError(f'Duplicate label ${label}', line.location, 'E_DUPLICATE')
+            warn(
+                2, 'duplicate_goto_label',
+                f'ラベル名${label}は既に同じ関数内({Path(first.path).name}の{first.line}行目)で使用されています',
+            )
+            return
+        self.func.labels[label] = len(self.code)
+        if self.label_locations is None:
+            self.label_locations = {}
+        self.label_locations[label] = line.location
+
     def block(self, stops):
         """Consume source lines until an unconsumed stop marker or EOF.
 
@@ -966,12 +1085,7 @@ class Compiler:
                 return op
             self.i += 1
             if line.text.startswith('$'):
-                label = line.text[1:].strip().upper()
-                if label in self.func.labels:
-                    raise EraError(
-                        f'Duplicate label ${label}', line.location, 'E_DUPLICATE'
-                    )
-                self.func.labels[label] = len(self.code)
+                self._compile_goto_label(line)
                 continue
             construct = SYNTAX_SPECS.get(op)
             kind = construct['kind'] if construct else None
@@ -1070,6 +1184,8 @@ class Compiler:
                 while self.i < len(self.lines):
                     d = self.lines[self.i]
                     self.i += 1
+                    if d.registration_error is not None:
+                        continue
                     dop, darg = command(d.text)
                     if dop == 'ENDFUNC':
                         break

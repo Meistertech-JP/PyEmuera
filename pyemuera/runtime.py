@@ -13,18 +13,22 @@ import random
 import re
 import os
 from . import builtins
-from .config1824 import packed_color
+from .config1824 import boolean, packed_color
 from .console import Console
 from .data import GameData, Variable, Ref
 from .array_diagnostics import (
     MissingElementIndices,
     PartialArrayIndices,
     check_multidimensional_indices,
+    require_rand_index,
+    too_many_indices_message,
 )
 from .errors import (
+    CharacterSaveDeclarationError,
     EraError,
     HeaderDeclarationError,
     InternalError,
+    LocalPersistenceDeclarationError,
     ReferenceDeclarationError,
     Unsupported,
     FlowSignal,
@@ -34,6 +38,7 @@ from .errors import (
 )
 from .expr import (
     parse,
+    UnexpectedFullWidthSpace,
     indexed_variable_terms,
     parse_case_condition,
     check_increment_target,
@@ -46,7 +51,11 @@ from .expr import (
 )
 from .formatting import render
 from .program import Program, Function, Instruction
-from .text import split_args, split_assignment_values, split_form_args, split_dynamic_call, find_assignment
+from .text import (
+    split_args, split_assignment_values, split_form_args, split_dynamic_call,
+    find_assignment, strip_except_full_space,
+    strip_comment,
+)
 from .persistence import Saves
 
 from .registry import COMMAND_SPECS, SYNTAX_SPECS
@@ -158,6 +167,10 @@ class VM:
         from .random1824 import EngineRandom
 
         self.rng = EngineRandom(seed)
+        self._compat_rand = boolean(data.config.get('CompatiRAND', 'NO'))
+        program_config = getattr(program, 'config', {})
+        self.allow_full_space = boolean(program_config.get('SystemAllowFullSpace', 'YES'))
+        self.require_character_index = boolean(data.config.get('SystemNoTarget', 'NO'))
         self.frames: list[Frame] = []
         self.steps = 0
         self.max_steps = max_steps
@@ -206,6 +219,10 @@ class VM:
             'kana': 0,
         }
         self.console.ui = self.ui
+        if isinstance(self.console, Console) and not getattr(self.console, 'gui_html', False):
+            from .cli_history import CliHistoryLayout
+
+            self.console.history_layout = CliHistoryLayout(data.config)
         self.journal = journal
         self.train_context = None
         self.train_phase = None
@@ -248,7 +265,8 @@ class VM:
     def expression_node(self, text):
         node = self._expression_cache.get(text)
         if node is None:
-            node = parse(self.program.expand(text))
+            node = parse(self.program.expand(text), allow_full_space=self.allow_full_space,
+                         rename_enabled=getattr(self.program, 'rename_enabled', None))
             terms = self.partial_index_terms(node)
             if terms:
                 self._validate_index_terms(terms)
@@ -284,13 +302,14 @@ class VM:
         if not arities:
             for name, variable in self.data.variables.items():
                 rank = len(variable.dims)
-                if rank > 1:
+                if rank > 1 or (rank == 1 and variable.character and self.require_character_index):
                     arities[name] = rank + variable.character
             for declarations in self.declarations.values():
                 for declaration in declarations:
                     rank = len(declaration.dims)
-                    if rank > 1:
-                        count = rank + ('CHARADATA' in declaration.flags)
+                    character = 'CHARADATA' in declaration.flags
+                    if rank > 1 or (rank == 1 and character and self.require_character_index):
+                        count = rank + character
                         arities[declaration.name] = max(arities.get(declaration.name, 0), count)
         # A cached AST may be shared by several functions. Cache it only
         # when the index counts are sufficient in every declaring scope.
@@ -315,8 +334,10 @@ class VM:
             if var is None or var.forbidden:
                 continue
             rank = len(var.dims)
-            if rank > 1:
-                check_multidimensional_indices(name, rank, var.character, count)
+            check_multidimensional_indices(
+                name, rank, var.character, count,
+                require_character_index=self.require_character_index,
+            )
 
     def eval_get_value(self, text):
         """GetValue preserves a root method's actual RETURNF payload."""
@@ -383,7 +404,10 @@ class VM:
             v = self.frames[-1].scope.get(name, _LOOKUP_MISSING)
             if v is not _LOOKUP_MISSING:
                 if v is None:
-                    raise EraError(f'Unbound REF variable {name}', code='E_REFERENCE')
+                    raise EraError(
+                        f'Unbound REF variable {name}', code='E_REFERENCE',
+                        diagnostic_message=f'参照型変数{name}は何も参照していません',
+                    )
                 var = v.variable if isinstance(v, Ref) else v
                 if var.forbidden:
                     raise EraError(
@@ -414,6 +438,11 @@ class VM:
             if any(alias.key):
                 raise Unsupported('REF with a nonzero base index')
         rank = len(var.dims)
+        no_target = var.character and self.require_character_index
+        if no_target and rank < 2:
+            if not indices and (not allow_whole_array or allow_character_descriptor):
+                raise MissingElementIndices(name)
+            check_multidimensional_indices(name, rank, True, len(indices), require_character_index=True)
         # Ordinary scalar/literal references have no evaluated operands. Keep
         # lookup and REF-base checks above this shortcut: bindings, forbidden
         # variables and shape metadata remain live on every access. Character
@@ -495,11 +524,17 @@ class VM:
             total = rank + bool(var.character)
             implicit = bool(var.character and len(indices) <= rank)
             if len(indices) + implicit > total:
-                raise EraError(f'{name}: too many array indices', code='E_INDEX')
+                raise EraError(
+                    f'{name}: too many array indices', code='E_INDEX',
+                    diagnostic_message=too_many_indices_message(
+                        name, rank, var.character, len(indices),
+                        script_declared=var.script_declared, string=var.string,
+                    ),
+                )
             values = []
             if implicit:
                 descriptor = allow_character_descriptor or (
-                    allow_whole_array and rank > 1 and not indices
+                    allow_whole_array and not indices and (rank > 1 or no_target)
                 )
                 values.append(
                     0 if descriptor else self.lookup('TARGET').get((0,))
@@ -563,13 +598,21 @@ class VM:
         name = node[1]
         indices = node[2]
         if name == 'RAND':
-            a = [integer(self.eval_node(x)) for x in indices]
-            if len(a) != 1 or a[0] <= 0:
-                raise EraError('RAND:n requires n > 0', code='E_ARGUMENT')
-            return self.rng.randrange(a[0])
+            require_rand_index(indices, self._compat_rand)
+            bound = integer(self.eval_node(indices[0])) if indices else 0
+            if self._compat_rand:
+                bound = abs(bound)
+                return self.rng.randrange(32768) % bound if bound else 0
+            if bound <= 0:
+                message = f'RANDの引数に0以下の値({bound})が指定されました'
+                raise EraError('RAND:n requires n > 0', code='E_ARGUMENT', diagnostic_message=message)
+            return self.rng.randrange(bound)
         if name in _SPECIAL_NAMES:
             if indices:
-                raise EraError(f'{name} is scalar', code='E_INDEX')
+                raise EraError(
+                    f'{name} is scalar', code='E_INDEX',
+                    diagnostic_message=too_many_indices_message(name, 0, False, len(indices)),
+                )
             if name == 'CHARANUM':
                 return self.data.character_count
             if name == 'LINECOUNT':
@@ -650,7 +693,9 @@ class VM:
                     raise EraError('STATICとDYNAMICキーワードは同時に指定できません', code='E_DECLARATION')
                 if flag == 'STATIC' and 'REF' in flags:
                     raise EraError('STATICとREFキーワードは同時に指定できません', code='E_DECLARATION')
-            if private and flag in ('GLOBAL', 'CHARADATA'):
+            if private and flag in ('CHARADATA', 'SAVEDATA'):
+                raise LocalPersistenceDeclarationError(flag)
+            if private and flag == 'GLOBAL':
                 raise EraError(f'ローカル変数の宣言に{flag}キーワードは指定できません', code='E_DECLARATION')
             # UserDefinedVariable checks each keyword as it is read,
             # before evaluating the declaration's dimensions or initializer.
@@ -662,15 +707,12 @@ class VM:
                         raise HeaderDeclarationError(message, code='E_DECLARATION')
                     raise EraError(message, code='E_DECLARATION')
             if flag in ('CHARADATA', 'CONST', 'REF') and flag in flags:
+                if flag == 'CHARADATA':
+                    raise HeaderDeclarationError('CHARADATAキーワードが二重に指定されています', code='E_DECLARATION')
                 raise EraError(f'{flag}キーワードが二重に指定されています', code='E_DECLARATION')
             if not rest:
                 raise EraError('Missing declaration name', code='E_DECLARATION')
             if flag == 'SAVEDATA':
-                if private:
-                    raise EraError(
-                        'ローカル変数の宣言にSAVEDATAキーワードは指定できません',
-                        code='E_DECLARATION',
-                    )
                 if 'REF' in flags:
                     raise EraError(
                         'SAVEDATAとREFキーワードは同時に指定できません',
@@ -682,7 +724,7 @@ class VM:
                         code='E_DECLARATION',
                     )
                 if 'SAVEDATA' in flags:
-                    raise EraError(
+                    raise HeaderDeclarationError(
                         'SAVEDATAキーワードが二重に指定されています',
                         code='E_DECLARATION',
                     )
@@ -716,6 +758,7 @@ class VM:
             raise EraError(f'Invalid variable name {name}', code='E_DECLARATION')
         if not private and flags & {'DYNAMIC', 'REF'}:
             raise Unsupported('Global DYNAMIC / REF declarations')
+        size_error = EraError if private else HeaderDeclarationError
         if 'REF' in flags:
             from .constant_ast import validate_declaration_constant
 
@@ -751,16 +794,16 @@ class VM:
             for expression in parts[1:]:
                 size = integer(self.eval(expression))
                 if not 1 <= size <= 1_000_000:
-                    raise EraError('ユーザー定義変数のサイズは1以上1000000以下でなければなりません', code='E_DECLARATION')
+                    raise size_error('ユーザー定義変数のサイズは1以上1000000以下でなければなりません', code='E_DECLARATION')
                 sizes.append(size)
             dims = tuple(sizes) or (max(1, len(initializers)),)
             if 'CHARADATA' in flags:
                 if assign:
                     if len(dims) > 1:
-                        raise EraError('多次元変数には初期値を設定できません', code='E_DECLARATION')
-                    raise EraError('キャラ型変数には初期値を設定できません', code='E_DECLARATION')
+                        raise HeaderDeclarationError('多次元変数には初期値を設定できません', code='E_DECLARATION')
+                    raise HeaderDeclarationError('キャラ型変数には初期値を設定できません', code='E_DECLARATION')
                 if len(dims) > 2:
-                    raise EraError('3次元以上のキャラ型変数を宣言することはできません', code='E_DECLARATION')
+                    raise HeaderDeclarationError('3次元以上のキャラ型変数を宣言することはできません', code='E_DECLARATION')
             if not 1 <= len(dims) <= 3:
                 raise EraError(
                     f'Invalid dimensions of {name}: {dims}', code='E_DECLARATION'
@@ -786,18 +829,18 @@ class VM:
                 raise EraError('変数の型と初期値の型が一致していません', code='E_TYPE')
             vals.append(value)
         if 'REF' not in flags and math.prod(dims) > 1_000_000:
-            raise EraError('ユーザー定義変数のサイズは1以上1000000以下でなければなりません', code='E_DECLARATION')
+            raise size_error('ユーザー定義変数のサイズは1以上1000000以下でなければなりません', code='E_DECLARATION')
         if (
             'SAVEDATA' in flags
             and self.data.config.get('SystemSaveInBinary', 'NO').upper() != 'YES'
         ):
             if string and len(dims) > 1:
-                raise EraError(
+                raise HeaderDeclarationError(
                     '文字列型の多次元配列変数にSAVEDATAフラグを付ける場合には「バイナリ型セーブ」オプションが必須です',
                     code='E_DECLARATION',
                 )
             if 'CHARADATA' in flags:
-                raise EraError(
+                raise CharacterSaveDeclarationError(
                     'キャラ型変数にSAVEDATAフラグを付ける場合には「バイナリ型セーブ」オプションが必須です',
                     code='E_DECLARATION',
                 )
@@ -821,24 +864,40 @@ class VM:
         while pending:
             later = []
             errors = []
+            first_character_save_error = None
+            additional_locations = []
             progress = False
             for line in pending:
                 self.location = line.location
                 try:
                     d = self._declaration(line.text)
+                except CharacterSaveDeclarationError as error:
+                    if first_character_save_error is None:
+                        error.location = error.location or line.location
+                        first_character_save_error = error
+                    else:
+                        additional_locations.append(error.location or line.location)
+                    continue
                 except EraError as e:
                     if e.code in {'E_VARIABLE', 'E_SYMBOL'}:
                         later.append(line)
                         errors.append(e)
                         continue
+                    if first_character_save_error is not None:
+                        break
                     e.location = e.location or line.location
                     raise
                 if d.name in self.data.variables:
+                    if first_character_save_error is not None:
+                        break
                     raise EraError(
                         f'Duplicate variable {d.name}', line.location, 'E_DUPLICATE'
                     )
                 self.data.variables[d.name] = d.make()
                 progress = True
+            if first_character_save_error is not None:
+                first_character_save_error.additional_locations = tuple(additional_locations)
+                raise first_character_save_error
             if later and not progress:
                 errors[0].location = later[0].location
                 raise errors[0]
@@ -892,7 +951,7 @@ class VM:
                         self.location = line.location
                         try:
                             d = self._private_declaration(line)
-                        except ReferenceDeclarationError as error:
+                        except (ReferenceDeclarationError, LocalPersistenceDeclarationError) as error:
                             from .load_registration import register
 
                             register(self.program, line, error)
@@ -919,7 +978,7 @@ class VM:
         Defaults are deliberately deferred until the callee scope is active.
         """
         captured = []
-        for p, node in zip(f.parameters, actuals):
+        for position, (p, node) in enumerate(zip(f.parameters, actuals), 1):
             ass = find_assignment(p)
             lhs = ass[0] if ass else p
             target = parse(lhs)
@@ -932,8 +991,10 @@ class VM:
                 var = self.lookup(node[1])
                 if var.character:
                     raise Unsupported('REF requires a complete non-character array')
-                if var.string != d.string or len(var.dims) != len(d.dims):
-                    raise EraError('REF type/rank mismatch', code='E_REFERENCE')
+                from .function_resolution import reference_argument_mismatch
+
+                if error := reference_argument_mismatch(f, position, var, d):
+                    raise error
                 if node[2] and self.frames:
                     from .load_arguments import StaticContext
 
@@ -1011,6 +1072,8 @@ class VM:
         Frame-limit checks stay after actual evaluation and scope allocation.
         Binding failure pops this frame while keeping prior storage effects.
         """
+        if f.parameter_error is not None:
+            raise EraError('ロード時に解析に失敗した関数が呼び出されました', code='E_FUNCTION')
         actuals = actuals or []
         if len(actuals) > len(f.parameters):
             raise EraError(f'@{f.name}: too many arguments', code='E_ARGUMENT')
@@ -1042,8 +1105,11 @@ class VM:
             self.journal.enter(frame)
         return frame
 
+    def _function_group(self, name, caller=None, op=None):
+        return self.program.functions.get(name)
+
     def function(self, name):
-        fs = self.program.functions.get(name.upper())
+        fs = self._function_group(name.upper())
         if not fs:
             raise EraError(f'Unknown function @{name}', code='E_FUNCTION')
         return fs[0]
@@ -1294,7 +1360,8 @@ class VM:
                 for term in parts[1:]
             ]
         isgoto = 'GOTO' in op
-        exists = name in (frame.function.labels if isgoto else self.program.functions)
+        targets = None if isgoto else self._function_group(name, frame.function, op)
+        exists = name in frame.function.labels if isgoto else bool(targets)
         if not exists:
             if op.startswith('TRY'):
                 # GOTO_Instruction returns at an unresolved constant label.
@@ -1309,6 +1376,8 @@ class VM:
                         parts[0], self.program.functions,
                         constant_resolver(self.program, frame.function),
                         getattr(self.program, 'load_form_methods', None),
+                        config=self.program.config,
+                        debug=self.program.debug,
                     ) is not None:
                         return False
                 if jump >= 0:
@@ -1332,7 +1401,7 @@ class VM:
             frame.pc = frame.function.labels[name]
             return True
         iscallf = op.endswith('F')
-        f = self.function(name)
+        f = targets[0]
         ismethod = bool(f.attributes & {'FUNCTION', 'FUNCTIONS'})
         if iscallf:
             if not ismethod:
@@ -1377,13 +1446,22 @@ class VM:
                     None,
                 ]
             else:
-                found = find_assignment(raw)
+                if self.allow_full_space:
+                    found = find_assignment(raw)
+                else:
+                    # Keep U+3000 in the original RHS, including at its edges.
+                    found = find_assignment(text, preserve_rhs=True)
                 if not found:
                     raise EraError('Invalid assignment', code='E_SYNTAX')
                 lhs, op, rhs = found
+                if ';' in rhs:
+                    rhs = strip_comment(rhs, debug=self.program.debug)
                 # ReduceArguments accepts a final separator after the compound operand.
-                if op not in ('=', "'=") and rhs.endswith(','):
-                    rhs = rhs[:-1].rstrip()
+                if op not in ('=', "'="):
+                    if not self.allow_full_space:
+                        rhs = strip_except_full_space(rhs)
+                    if rhs.endswith(','):
+                        rhs = rhs[:-1].rstrip() if self.allow_full_space else strip_except_full_space(rhs[:-1])
                 plan = [op, self.expression_node(lhs), rhs, None]
             # Keep a shared plan only if the left side also parses in every
             # scope. In particular a matching name can be 1D in one function
@@ -1417,10 +1495,39 @@ class VM:
             return
         if op in ('=', "'="):
             if nodes is None:
-                nodes = tuple(split_assignment_values(rhs))
+                nodes = tuple(split_assignment_values(
+                    rhs, allow_full_space=self.allow_full_space,
+                    rename_enabled=getattr(self.program, 'rename_enabled', None),
+                ))
+                if '' in nodes:
+                    from .assignment1824 import restructure, rhs_omission_error, rhs_type_diagnostic
+
+                    # ReduceArguments parses the whole list before SP_SET checks
+                    # for holes, without evaluating any of the operands.
+                    sources = [
+                        self.expression_node(expression) if expression else None
+                        for expression in nodes
+                    ]
+                    for index, source in enumerate(sources):
+                        if source is None:
+                            raise rhs_omission_error(first=index == 0)
+                        if source[0] == 'lit' and variable.string != isinstance(source[1], str):
+                            raise EraError(
+                                'Invalid assignment type/readonly destination', code='E_TYPE',
+                                diagnostic_message=rhs_type_diagnostic(variable.string),
+                            )
+                        # A prior constant term can fault during Restructure.
+                        restructure(source, self)
                 plan[3] = nodes
             if len(nodes) == 1:
                 value = self.eval(nodes[0])
+                if variable.string != isinstance(value, str):
+                    from .assignment1824 import rhs_type_diagnostic
+
+                    raise EraError(
+                        'Invalid assignment type/readonly destination', code='E_TYPE',
+                        diagnostic_message=rhs_type_diagnostic(variable.string),
+                    )
                 ref = self.ref_node(lhs)
                 # ref_node checks the live key; Ref.set retains write-time validation.
                 if ref.variable.readonly or ref.variable.string != isinstance(
@@ -1436,7 +1543,7 @@ class VM:
             try:
                 for expression in nodes:
                     self.expression_node(expression)
-            except PartialArrayIndices:
+            except (PartialArrayIndices, UnexpectedFullWidthSpace):
                 raise
             except EraError:
                 pass
@@ -1454,7 +1561,39 @@ class VM:
 
             write_many(refs, vals)
         else:
-            source = self.expression_node(rhs)
+            if variable.string and op not in ('+=', '*='):
+                from .assignment1824 import INVALID_STRING_OPERATOR
+
+                raise EraError(
+                    'Integer required, got str', code='E_TYPE',
+                    diagnostic_message=INVALID_STRING_OPERATOR,
+                )
+            try:
+                source = self.expression_node(rhs)
+            except EraError as exc:
+                if not variable.string and exc.diagnostic_message == "構文解釈中に予期しない記号','を発見しました":
+                    from .assignment1824 import COMPOUND_MULTIPLE_VALUES
+
+                    # This RHS already had its optional final comma removed.
+                    # Keep parser failures in the remaining operands ahead of
+                    # the argument builder's count check.
+                    values = split_args(
+                        rhs, allow_full_space=self.allow_full_space,
+                        rename_enabled=getattr(self.program, 'rename_enabled', None),
+                    )
+                    if len(values) > 1:
+                        for expression in values[1:]:
+                            if expression:
+                                self.expression_node(expression)
+                        exc.diagnostic_message = COMPOUND_MULTIPLE_VALUES
+                raise
+            if not variable.string and source[0] == 'lit' and isinstance(source[1], str):
+                from .assignment1824 import rhs_type_diagnostic
+
+                raise EraError(
+                    'Integer required, got str', code='E_TYPE',
+                    diagnostic_message=rhs_type_diagnostic(False),
+                )
             if not variable.string and op in ('+=', '-='):
                 from .assignment1824 import restructure
 

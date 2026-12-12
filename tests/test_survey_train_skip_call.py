@@ -11,10 +11,6 @@ import unittest
 import pyemuera
 
 FIXTURE = Path(__file__).parent/'fixtures/survey-train-skip-call'
-WRAPPED_O14 = (
-    'O14 N=8 COUNT=1 ORDER=1 PRE=7 I=7 NO=10 NAME=[SPECIAL10] SP=1 F1=110 STR=[SPECIAL10_\r\nSTR]'
-).encode('utf-16-le')
-CONTINUOUS_O14 = WRAPPED_O14.replace('\r\n'.encode('utf-16-le'), b'', 1)
 
 
 class TrainSkipCall(unittest.TestCase):
@@ -36,9 +32,6 @@ class TrainSkipCall(unittest.TestCase):
                     target.write_bytes(raw)
                 native = (FIXTURE/name/'native.log').read_bytes()
                 self.assertEqual(sha256(native).hexdigest(),batch['native_sha256'])
-                if name == 'addspchara-lifecycle-20261113-215':
-                    self.assertEqual(native.count(WRAPPED_O14),1)
-                    native = native.replace(WRAPPED_O14,CONTINUOUS_O14,1)
                 run = subprocess.run(
                     [sys.executable,'-X','utf8',str(entry),'.','--debug'],
                     cwd=game,input=b'',capture_output=True,timeout=45,

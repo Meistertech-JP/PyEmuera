@@ -1,0 +1,114 @@
+{
+  "survey_commit": "a7da3263559a2f9723f3d79daf6e3327c49e818e",
+  "source": "evidence/array-and-colormatrix-20261201/",
+  "upstream_license": "MIT, Copyright (c) 2026 Meistertech-JP",
+  "config": "描画インターフェース:GRAPHICS\nウィンドウ幅:1300\nウィンドウ高さ:760\nウィンドウの高さを可変にする:NO\nメニューを使用する:NO\nフレーム毎秒:60\n最大スキップフレーム数:0\n無限ループ警告までのミリ秒数:120000\nオートセーブを行なう:NO\nキーボードマクロを使用する:NO\nフォントサイズ:16\n一行の高さ:20\n文字色:240,240,240\n背景色:9,20,35\nロード時にレポートを表示する:NO\n呼び出されなかった関数を無視する:NO\nサブディレクトリを検索する:YES\n読み込み順をファイル名順にソートする:YES\n",
+  "cases": {
+    "matrix_2d_explicit_origin": {
+      "source": "@MATRIX_AUDIT\n#DIM PF_RET\n#DIM MAT, 5, 5\nMAT:0:0 = 256\nMAT:1:1 = 256\nMAT:2:2 = 256\nMAT:3:3 = 256\nMAT:4:4 = 256\nPF_RET = GCREATE(10, 1, 1)\nPF_RET = GCLEAR(10, 0xFFFF0000)\nPF_RET = GCREATE(11, 1, 1)\nPF_RET = GCLEAR(11, 0xFF0000FF)\nPF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT:0:0)\nPRINTFORML OBSERVED,{PF_RET},{GGETCOLOR(11, 0, 0)}\nPRINTL PROBE_COMPLETED\nQUIT\n",
+      "native_log_sha256": "943ffe2a5f16400d04422c0ce4146bde31881c260e51b251c4a438d6718e20e9",
+      "values": [
+        "OBSERVED,1,4294901760"
+      ]
+    },
+    "matrix_2d_bare": {
+      "source": "@MATRIX_AUDIT\n#DIM PF_RET\n#DIM MAT, 5, 5\nMAT:0:0 = 256\nMAT:1:1 = 256\nMAT:2:2 = 256\nMAT:3:3 = 256\nMAT:4:4 = 256\nPF_RET = GCREATE(10, 1, 1)\nPF_RET = GCLEAR(10, 0xFFFF0000)\nPF_RET = GCREATE(11, 1, 1)\nPF_RET = GCLEAR(11, 0xFF0000FF)\nPF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT)\nPRINTFORML OBSERVED,{PF_RET},{GGETCOLOR(11, 0, 0)}\nPRINTL PROBE_COMPLETED\nQUIT\n",
+      "native_log_sha256": "542e57f819d92a742606f5ed569ae42001cbbef3525e73fb32a1738b96f7d4ba",
+      "values": [],
+      "diagnostic": "変数MATに必要な引数が不足しています",
+      "line": 13
+    },
+    "matrix_2d_partial": {
+      "source": "@MATRIX_AUDIT\n#DIM PF_RET\n#DIM MAT, 5, 5\nMAT:0:0 = 256\nMAT:1:1 = 256\nMAT:2:2 = 256\nMAT:3:3 = 256\nMAT:4:4 = 256\nPF_RET = GCREATE(10, 1, 1)\nPF_RET = GCLEAR(10, 0xFFFF0000)\nPF_RET = GCREATE(11, 1, 1)\nPF_RET = GCLEAR(11, 0xFF0000FF)\nPF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT:0)\nPRINTFORML OBSERVED,{PF_RET},{GGETCOLOR(11, 0, 0)}\nPRINTL PROBE_COMPLETED\nQUIT\n",
+      "native_log_sha256": "6d1827ddd74b869abf8c35fde87de8181213db15578437477a701c60a7337233",
+      "values": [],
+      "diagnostic": "二次元配列変数MATの引数は省略できません",
+      "line": 13
+    },
+    "matrix_2d_offset": {
+      "source": "@MATRIX_AUDIT\n#DIM PF_RET\n#DIM MAT, 10, 10\nMAT:0:0 = 256\nMAT:1:1 = 256\nMAT:2:2 = 256\nMAT:3:3 = 256\nMAT:4:4 = 256\nMAT:5:5 = 256\nMAT:6:6 = 256\nMAT:7:7 = 256\nMAT:8:8 = 0\nMAT:9:9 = 256\nPF_RET = GCREATE(10, 1, 1)\nPF_RET = GCLEAR(10, 0xFFFF0000)\nPF_RET = GCREATE(11, 1, 1)\nPF_RET = GCLEAR(11, 0xFF0000FF)\nPF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT:5:5)\nPRINTFORML OBSERVED,{PF_RET},{GGETCOLOR(11, 0, 0)}\nPRINTL PROBE_COMPLETED\nQUIT\n",
+      "native_log_sha256": "89d5250cd3bd799a3e9d648069f4b3a0ec569ff0aad1fe93b608508fcaf59257",
+      "values": [
+        "OBSERVED,1,4278190335"
+      ]
+    },
+    "matrix_2d_window_out_of_bounds": {
+      "source": "@MATRIX_AUDIT\n#DIM PF_RET\n#DIM MAT, 10, 10\nMAT:0:0 = 256\nMAT:1:1 = 256\nMAT:2:2 = 256\nMAT:3:3 = 256\nMAT:4:4 = 256\nPF_RET = GCREATE(10, 1, 1)\nPF_RET = GCLEAR(10, 0xFFFF0000)\nPF_RET = GCREATE(11, 1, 1)\nPF_RET = GCLEAR(11, 0xFF0000FF)\nPF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT:6:6)\nPRINTFORML OBSERVED,{PF_RET},{GGETCOLOR(11, 0, 0)}\nPRINTL PROBE_COMPLETED\nQUIT\n",
+      "native_log_sha256": "35bfaadb7b6b439b6ae90d6c0d1f3bb589389245b47d5965476800284241513f",
+      "values": [],
+      "diagnostic": "GDRAWG関数:ColorMatrixの指定された要素(6, 6)が不適切であるか5x5に足りていません",
+      "line": 13
+    },
+    "matrix_3d_plane_control": {
+      "source": "@MATRIX_AUDIT\n#DIM PF_RET\n#DIM MAT, 2, 5, 5\nMAT:0:0:0 = 256\nMAT:0:1:1 = 256\nMAT:0:2:2 = 256\nMAT:0:3:3 = 256\nMAT:0:4:4 = 256\nMAT:1:0:0 = 256\nMAT:1:1:1 = 256\nMAT:1:2:2 = 256\nMAT:1:3:3 = 0\nMAT:1:4:4 = 256\nPF_RET = GCREATE(10, 1, 1)\nPF_RET = GCLEAR(10, 0xFFFF0000)\nPF_RET = GCREATE(11, 1, 1)\nPF_RET = GCLEAR(11, 0xFF0000FF)\nPF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT:1:0:0)\nPRINTFORML OBSERVED,{PF_RET},{GGETCOLOR(11, 0, 0)}\nPRINTL PROBE_COMPLETED\nQUIT\n",
+      "native_log_sha256": "89d5250cd3bd799a3e9d648069f4b3a0ec569ff0aad1fe93b608508fcaf59257",
+      "values": [
+        "OBSERVED,1,4278190335"
+      ]
+    },
+    "matrix_3d_bare": {
+      "source": "@MATRIX_AUDIT\n#DIM PF_RET\n#DIM MAT, 2, 5, 5\nMAT:0:0:0 = 256\nMAT:0:1:1 = 256\nMAT:0:2:2 = 256\nMAT:0:3:3 = 256\nMAT:0:4:4 = 256\nPF_RET = GCREATE(10, 1, 1)\nPF_RET = GCLEAR(10, 0xFFFF0000)\nPF_RET = GCREATE(11, 1, 1)\nPF_RET = GCLEAR(11, 0xFF0000FF)\nPF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT)\nPRINTFORML OBSERVED,{PF_RET},{GGETCOLOR(11, 0, 0)}\nPRINTL PROBE_COMPLETED\nQUIT\n",
+      "native_log_sha256": "542e57f819d92a742606f5ed569ae42001cbbef3525e73fb32a1738b96f7d4ba",
+      "values": [],
+      "diagnostic": "変数MATに必要な引数が不足しています",
+      "line": 13
+    },
+    "matrix_3d_partial": {
+      "source": "@MATRIX_AUDIT\n#DIM PF_RET\n#DIM MAT, 2, 5, 5\nMAT:0:0:0 = 256\nMAT:0:1:1 = 256\nMAT:0:2:2 = 256\nMAT:0:3:3 = 256\nMAT:0:4:4 = 256\nMAT:1:0:0 = 256\nMAT:1:1:1 = 256\nMAT:1:2:2 = 256\nMAT:1:3:3 = 0\nMAT:1:4:4 = 256\nPF_RET = GCREATE(10, 1, 1)\nPF_RET = GCLEAR(10, 0xFFFF0000)\nPF_RET = GCREATE(11, 1, 1)\nPF_RET = GCLEAR(11, 0xFF0000FF)\nPF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT:1)\nPRINTFORML OBSERVED,{PF_RET},{GGETCOLOR(11, 0, 0)}\nPRINTL PROBE_COMPLETED\nQUIT\n",
+      "native_log_sha256": "3160358296510c65ee24c8e6e6fb7b1ce3951a9808d4d1b45a1eaff22f4d417f",
+      "values": [],
+      "diagnostic": "三次元配列変数MATの引数は省略できません",
+      "line": 18
+    },
+    "matrix_3d_offset": {
+      "source": "@MATRIX_AUDIT\n#DIM PF_RET\n#DIM MAT, 2, 10, 10\nMAT:1:0:0 = 256\nMAT:1:1:1 = 256\nMAT:1:2:2 = 256\nMAT:1:3:3 = 256\nMAT:1:4:4 = 256\nMAT:1:5:5 = 256\nMAT:1:6:6 = 256\nMAT:1:7:7 = 256\nMAT:1:8:8 = 0\nMAT:1:9:9 = 256\nPF_RET = GCREATE(10, 1, 1)\nPF_RET = GCLEAR(10, 0xFFFF0000)\nPF_RET = GCREATE(11, 1, 1)\nPF_RET = GCLEAR(11, 0xFF0000FF)\nPF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT:1:5:5)\nPRINTFORML OBSERVED,{PF_RET},{GGETCOLOR(11, 0, 0)}\nPRINTL PROBE_COMPLETED\nQUIT\n",
+      "native_log_sha256": "89d5250cd3bd799a3e9d648069f4b3a0ec569ff0aad1fe93b608508fcaf59257",
+      "values": [
+        "OBSERVED,1,4278190335"
+      ]
+    },
+    "matrix_uncreated_images_small_matrix": {
+      "source": "@MATRIX_AUDIT\n#DIM PF_RET\n#DIM MAT, 4, 4\nPF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT:0:0)\nPRINTFORML OBSERVED,{PF_RET},{GGETCOLOR(11, 0, 0)}\nPRINTL PROBE_COMPLETED\nQUIT\n",
+      "native_log_sha256": "9e189af512b01d4f1a4fb65237fe7ecea80d8e5b357889109e3fe020da9ddce5",
+      "values": [
+        "OBSERVED,0,-1"
+      ]
+    },
+    "matrix_character_2d_select_character": {
+      "source": "@MATRIX_AUDIT\n#DIM PF_RET\nADDVOIDCHARA\nADDVOIDCHARA\nTARGET = 0\nMAT:0:0:0 = 256\nMAT:0:1:1 = 256\nMAT:0:2:2 = 256\nMAT:0:3:3 = 256\nMAT:0:4:4 = 256\nMAT:1:0:0 = 256\nMAT:1:1:1 = 256\nMAT:1:2:2 = 256\nMAT:1:3:3 = 0\nMAT:1:4:4 = 256\nPF_RET = GCREATE(10, 1, 1)\nPF_RET = GCLEAR(10, 0xFFFF0000)\nPF_RET = GCREATE(11, 1, 1)\nPF_RET = GCLEAR(11, 0xFF0000FF)\nPF_RET = GDRAWG(11, 10, 0, 0, 1, 1, 0, 0, 1, 1, MAT:1:0:0)\nPRINTFORML OBSERVED,{PF_RET},{GGETCOLOR(11, 0, 0)}\nPRINTL PROBE_COMPLETED\nQUIT\n",
+      "native_log_sha256": "89d5250cd3bd799a3e9d648069f4b3a0ec569ff0aad1fe93b608508fcaf59257",
+      "values": [
+        "OBSERVED,1,4278190335"
+      ],
+      "header": "#DIM CHARADATA MAT, 5, 5\n"
+    },
+    "core_2d_bare_scalar_read": {
+      "source": "@MATRIX_AUDIT\n#DIM PF_RET\n#DIM MAT, 2, 2\nMAT:0:0 = 77\nPF_RET = MAT\nPRINTFORML OBSERVED,{PF_RET}\nPRINTL PROBE_COMPLETED\nQUIT\n",
+      "native_log_sha256": "b23c06e59ef85e89afa8d6495da3ddcb7740f723fc8e446273b67075ec18a1fd",
+      "values": [],
+      "diagnostic": "変数MATに必要な引数が不足しています",
+      "line": 5
+    },
+    "core_2d_partial_scalar_read": {
+      "source": "@MATRIX_AUDIT\n#DIM PF_RET\n#DIM MAT, 2, 2\nMAT:1:0 = 77\nPF_RET = MAT:1\nPRINTFORML OBSERVED,{PF_RET}\nPRINTL PROBE_COMPLETED\nQUIT\n",
+      "native_log_sha256": "7c5aebeef1ded63c70ca06f3cef3a91eedb70ba43142f2055c8bd226ce3ee1ae",
+      "values": [],
+      "diagnostic": "二次元配列変数MATの引数は省略できません",
+      "line": 5
+    },
+    "control_complete_2d_scalar_read": {
+      "source": "@MATRIX_AUDIT\n#DIM PF_RET\n#DIM MAT, 2, 2\nMAT:1:0 = 77\nPF_RET = MAT:1:0\nPRINTFORML OBSERVED,{PF_RET}\nPRINTL PROBE_COMPLETED\nQUIT\n",
+      "native_log_sha256": "f53fcdbe78bfc1436fc7af07f397cce6ad91f39d92639e3cd309b3b285dcef37",
+      "values": [
+        "OBSERVED,77"
+      ]
+    },
+    "control_whole_array_varset": {
+      "source": "@MATRIX_AUDIT\n#DIM PF_RET\n#DIM MAT, 2, 2\nVARSET MAT, 31\nPF_RET = MAT:1:1\nPRINTFORML OBSERVED,{PF_RET}\nPRINTL PROBE_COMPLETED\nQUIT\n",
+      "native_log_sha256": "f138752e4c4f25637114143b211326e1f0dabae08e22de046ef79f4ae5f88272",
+      "values": [
+        "OBSERVED,31"
+      ]
+    }
+  }
+}

@@ -28,18 +28,18 @@ def show(vm):
     console = vm.console
     divider(vm)
     vm.ui['alignment'] = 'CENTER'
-    title = vm.get('GAMEBASE_TITLE')
-    version = vm.get('GAMEBASE_VERSION')
-    rows = [title]
+    base = vm.data.gamebase
+    version = int(base.get('VERSION', 0))
+    rows = [base.get('TITLE', '')]
     if version:
         rows.append(version_text(version))
-    rows.extend([vm.get('GAMEBASE_AUTHOR'), '(' + vm.get('GAMEBASE_YEAR') + ')'])
+    rows.extend([base.get('AUTHOR', ''), '(' + base.get('YEAR', '') + ')'])
     for text in rows:
         # PrintSingleLine omits null/empty strings, but the year is always ().
         if text:
             console.write(text, True)
     console.write('', True)
-    information = vm.get('GAMEBASE_INFO')
+    information = base.get('INFO')
     if information:
         console.write(information, True)
     vm.ui['alignment'] = 'LEFT'

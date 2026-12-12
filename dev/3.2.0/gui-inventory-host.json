@@ -1,0 +1,97 @@
+{
+  "python": "3.12.10",
+  "os": "Windows-10-10.0.19045-SP0",
+  "tk": "8.6.15",
+  "font": {
+    "text": "Wii 日本",
+    "actual": {
+      "family": "Segoe UI",
+      "size": 15,
+      "weight": "normal",
+      "slant": "roman",
+      "underline": 0,
+      "overstrike": 0
+    },
+    "advance_px": 74,
+    "advances_px": [
+      20,
+      76
+    ],
+    "metrics": {
+      "ascent": 23,
+      "descent": 5,
+      "linespace": 28,
+      "fixed": 0
+    },
+    "canvas_bbox": [
+      -1,
+      0,
+      75,
+      28
+    ],
+    "dpi": 96.04726735598227
+  },
+  "png": {
+    "png_sha256": "04ba126e18394ae6f072505923706a469945f7c396fa265b61d51129d9d49206",
+    "size": [
+      3,
+      1
+    ],
+    "source_rgba": [
+      11,
+      22,
+      33,
+      255,
+      255,
+      0,
+      0,
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "composited_rgb": [
+      [
+        11,
+        22,
+        33
+      ],
+      [
+        128,
+        0,
+        127
+      ],
+      [
+        0,
+        0,
+        255
+      ]
+    ],
+    "transparent_pixel": 2
+  },
+  "input": {
+    "route": "Win32 pointer motion and injected F8 down/up to the focused Tk canvas",
+    "client": [
+      260,
+      120
+    ],
+    "pointer_top_left": [
+      24,
+      45
+    ],
+    "key_transitions": [
+      [
+        "down",
+        119,
+        true
+      ],
+      [
+        "up",
+        119,
+        false
+      ]
+    ],
+    "foreground_checked": true
+  }
+}

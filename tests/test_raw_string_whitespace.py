@@ -79,7 +79,7 @@ class RawStringWhitespace(Harness):
 
     def test_comments_stay_source_comments(self):
         vm = self.script('STR = \u3000X\u3000 \t; comment\nA = 3 ; numeric\nA++\u3000 ; postfix')
-        self.assertEqual(vm.get('STR'), '\u3000X\u3000')
+        self.assertEqual(vm.get('STR'), '\u3000X\u3000 \t; comment')
         self.assertEqual(vm.get('A'), 4)
 
     def test_rhs_runs_before_destination_once_on_cold_and_warm_cache(self):

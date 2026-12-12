@@ -1,0 +1,320 @@
+{
+  "requirement": "A08",
+  "scope": "A08 runtime configuration, debugger and application controls, including reference Tk menus and pinned WinForms comparisons",
+  "status": "PASS",
+  "product_base": "182e9dea6deb243f9db81795ea7a080606769d33",
+  "survey_commit": "a7da3263559a2f9723f3d79daf6e3327c49e818e",
+  "environment": {
+    "os": "Windows 10 build 19045",
+    "python": "CPython 3.12.10",
+    "runtime": "-B -S; isolated game directories and sequential GUI probes on the interactive desktop"
+  },
+  "reproduce": {
+    "entry": "tests/host_probe_a08_rc.py",
+    "powershell": [
+      "$env:SURVEY_REPO = (Resolve-Path 'path/to/Emuera-Compatibility-Survey').Path",
+      "python -X utf8 -B -S tests/host_probe_a08_rc.py --pyz ./PyEmuera.pyz --sha256 e821a0802ecaaac207c1a0e0c5f52e010808556dd7903c5cacbb5a087db82117"
+    ],
+    "source_zip": "The suite was run from a relocated extraction assembled by the release packager's source inventory and archive writer. SURVEY_REPO selected the separate checkout; --pyz selected the original root file. The extracted zipapp was also byte-equal to it.",
+    "source_zip_test_snapshot_sha256": "85505fe7d7da87608a00ebd4f1f49c8b5683f1247b3fc464555258d93119e43f"
+  },
+  "native_observation": {
+    "survey_commit": "a7da3263559a2f9723f3d79daf6e3327c49e818e",
+    "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "first_start": {
+      "caption": "A08 native (Debug Mode)",
+      "topmost": [
+        true,
+        false,
+        true
+      ],
+      "log": [
+        "A08_START width=760 font=18",
+        "A08_END A=9 width=760 font=18"
+      ],
+      "console": [
+        "原文=7",
+        "A + 1",
+        "8",
+        "A = 9",
+        "INPUT",
+        "INPUT命令は使用できません"
+      ],
+      "native_save_button": true,
+      "watch_bytes_hex": "410d0a",
+      "output_log_bom": "fffe"
+    },
+    "second_start": {
+      "caption": "A08 native (Debug Mode)",
+      "topmost": [
+        true,
+        false,
+        true
+      ],
+      "log": [
+        "A08_START width=800 font=18",
+        "A08_END A=9 width=800 font=18"
+      ],
+      "console": [
+        "原文=7",
+        "A + 1",
+        "8",
+        "A = 9",
+        "INPUT",
+        "INPUT命令は使用できません"
+      ],
+      "native_save_button": false,
+      "watch_bytes_hex": "410d0a",
+      "output_log_bom": "fffe"
+    }
+  },
+  "effects": [
+    {
+      "inventory": [
+        "config.main",
+        "config.debug",
+        "config.ui"
+      ],
+      "test": "host_probe_controls.Effects.test_every_native_setting_persists_with_native_apply_timing",
+      "observed": "64 main and 7 debug settings changed to non-default values, checked on disk and at current VM, loaded into a fresh VM. UTF-8 BOM and unrelated lines retained.",
+      "status": "PASS_RUNTIME"
+    },
+    {
+      "inventory": [
+        "A08.config.save",
+        "app.reboot",
+        "app.title",
+        "app.exit",
+        "app.titletext",
+        "A08.log"
+      ],
+      "test": "host_probe_controls_process.PublicControls.test_config_reboot_then_title_and_exit",
+      "observed": "760 -> saved 800, active 760 -> 800 after reboot, fixed FontSize 18, stale epoch rejected, prior display history cleared on title, @SYSTEM_TITLE reached, confirmed exit ends session.",
+      "status": "PASS_WIRE"
+    },
+    {
+      "inventory": [
+        "A08.debug-command",
+        "debug.inspect",
+        "debug.watch",
+        "debug.local",
+        "app.titletext"
+      ],
+      "test": "host_probe_controls_process.PublicControls.test_debug_console_watch_trace_files_and_window_title",
+      "observed": "DEBUGPRINT/CLEAR output, nested location, A=7 -> expression 8 -> write 9, INPUT refused, watch readback, immediate topmost, unchanged wait, persisted watch/console, caption matching WINDOW_TITLE. Watches returned 9, 9 and 日本 for A, A++ and a string literal; the VM then reported A=10.",
+      "status": "PASS_WIRE"
+    },
+    {
+      "inventory": [
+        "app.reload.all",
+        "app.reload.files",
+        "app.reload.folder"
+      ],
+      "test": "host_probe_controls_process.PublicControls.test_reload_files_folder_and_all_read_new_erb_at_preserved_wait",
+      "observed": "Three selectors; invalid selection rejected before mutation, confirmation key, prior wait republished with fresh input id, later CALL uses replacement code with existing A=41 to produce 48. Selected-file reload restored timed_string and its original default. Static target B was 7 when replacing just the callee and 1 when also replacing the suspended caller.",
+      "status": "PASS_WIRE"
+    },
+    {
+      "inventory": [
+        "A08.config.save",
+        "A08.debug-command",
+        "debug.inspect",
+        "debug.watch",
+        "debug.local",
+        "app.titletext",
+        "app.log"
+      ],
+      "test": "host_probe_a08_native.sample",
+      "observed": "Original EXE: clicked Save on the native Window tab after editing 760 to 800. The file contained 800; live width stayed 760, second process width 800; fixed font stayed 18. Executed A + 1, A = 9 and refused INPUT. Subsequent ERB recorded A=9. Main caption, separate debug log and watchlist bytes were read back; wire test compares transcript with this native sample.",
+      "status": "PASS_NATIVE_SAMPLE"
+    },
+    {
+      "inventory": [
+        "app.system",
+        "config.main"
+      ],
+      "test": "host_probe_controls_process.PublicControls.test_system_commands_preserve_wait_and_respect_debug_config",
+      "observed": "Scoped @CONFIG and @OUTPUT actions, UTF-16 log, disabled debug expression and stale input errors, Save-and-reboot applying UseDebugCommand, permitted @ assignment and expression preserving live input.",
+      "status": "PASS_WIRE"
+    },
+    {
+      "inventory": [
+        "app.reload.folder",
+        "app.reload.all",
+        "app.reload.files",
+        "app.title",
+        "app.reboot",
+        "app.exit",
+        "app.log",
+        "app.cliplog"
+      ],
+      "test": [
+        "host_probe_a08_actions.run",
+        "host_probe_a08_reload_edges.run",
+        "host_probe_controls_process.PublicControls.test_folder_recursion_and_timed_default_after_modal",
+        "host_probe_a08_tk.run"
+      ],
+      "observed": "File, folder and full reloads produced successive dynamic sums 43, 46 and 50 with a static target of 2. The native log preview and visible Tk canvas showed the temporary reload confirmation. Cancelled title kept the sum at 54; confirmed title replaced the old display. Native and wire probes observed recursion off/on at 0/17 and the expired timed default after modal acknowledgement.",
+      "status": "PASS"
+    },
+    {
+      "inventory": [
+        "config.ui",
+        "config.main",
+        "config.debug",
+        "debug.open",
+        "debug.inspect",
+        "debug.watch",
+        "debug.local",
+        "app.menu",
+        "app.system",
+        "app.titletext"
+      ],
+      "test": "host_probe_a08_tk.run",
+      "observed": "Mapped Tk dialogs, real entry and canvas. Cancel kept the file, Save wrote 800 while live width stayed 760, Save-and-reboot applied 824. Debug startup loaded A=41; reopening reevaluated A+2=43. Trace, original debug output, command reply, rejection, topmost restoration, @CONFIG, macro recall/persistence, file output and log preview were checked.",
+      "status": "PASS"
+    },
+    {
+      "inventory": [
+        "debug.command",
+        "debug.inspect",
+        "debug.watch",
+        "app.system"
+      ],
+      "test": "test_v2_debug_commands.DebugCommands",
+      "observed": "Four public-process cases exercised commands and assignments, rejections before argument evaluation, watch method effects and per-row error recovery, and main input echo/output/error destinations.",
+      "status": "PASS"
+    },
+    {
+      "inventory": [
+        "app.reload.files",
+        "app.reload.folder",
+        "app.reload.all"
+      ],
+      "test": "host_probe_controls.Effects.test_cli_static_dynamic_trycall_and_goto",
+      "observed": "The same zipapp's normal CLI performed CALL, CALLFORM, optional missing TRYCALL and GOTO and printed CLI=42.",
+      "status": "PASS"
+    }
+  ],
+  "remaining": [],
+  "test_result": {
+    "status": "PASS",
+    "suite_cases": 17,
+    "pyz_imported_vm": 5,
+    "pyz_cli": 1,
+    "pyz_jsonl_controls": 5,
+    "pyz_jsonl_debug_commands": 4,
+    "pinned_source_inventory": 2,
+    "failures": 0,
+    "skipped": 0,
+    "native_process_starts": 5,
+    "tk_reference_sessions": 1,
+    "rc_exit_code": 0
+  },
+  "artifact": {
+    "file": "PyEmuera.pyz",
+    "bytes": 796623,
+    "sha256": "e821a0802ecaaac207c1a0e0c5f52e010808556dd7903c5cacbb5a087db82117",
+    "verification": "The selected root zipapp was hashed before and after the RC run. In-process VM tests imported pyemuera from its zip importer. CLI, JSONL and reference GUI child processes used its absolute path."
+  },
+  "native_actions": {
+    "menu_reboot": true,
+    "exit_code": 0,
+    "saved_log_bom": "fffe",
+    "clipboard_preview_result": 54,
+    "replacement_calls": {
+      "reload_files": {
+        "dynamic_sum": 43,
+        "static_target": 2
+      },
+      "reload_folder": {
+        "dynamic_sum": 46,
+        "static_target": 2
+      },
+      "reload_all": {
+        "dynamic_sum": 50,
+        "static_target": 2
+      }
+    },
+    "after_title_cancel": 54,
+    "title_history": [
+      "Now Loading...",
+      "A08_TITLE",
+      "A08_WIDTH=824"
+    ],
+    "save_reboot_width": 824
+  },
+  "native_reload_edges": {
+    "top_only": 0,
+    "timed_default": "expired",
+    "deadline_elapsed_while_modal": true,
+    "recursive": 17
+  },
+  "reference_gui": {
+    "caption": "A08 actions (Debug Mode)",
+    "saved_width": 800,
+    "live_after_save": 760,
+    "reboot_width": 824,
+    "static_targets": {
+      "reload_files": 2,
+      "reload_folder": 2,
+      "reload_all": 2
+    },
+    "reload_sums": {
+      "reload_files": 43,
+      "reload_folder": 46,
+      "reload_all": 50
+    },
+    "cancelled_title_sum": 54,
+    "menu_reboot": true,
+    "exit_closed": true,
+    "debug_console": [
+      "probe",
+      "A + 1",
+      "42",
+      "A = 41",
+      "INPUT",
+      "INPUT命令は使用できません",
+      ""
+    ],
+    "watch_file": "A / A+2",
+    "modal_topmost_restored": true
+  },
+  "coverage_limits": [
+    "Windows interactive desktop with CPython 3.12.10. Native and reference observations above cover the specific interactions in the fixtures.",
+    "The original WinForms observation covers the preview text. The supplemental Tk copy-button probe virtualized the clipboard host command and recorded its arguments."
+  ],
+  "supplemental_probes": {
+    "app.cliplog": {
+      "status": "PASS",
+      "test": "host_probe_a08_tk.probe_cliplog",
+      "pyz_sha256": "e821a0802ecaaac207c1a0e0c5f52e010808556dd7903c5cacbb5a087db82117",
+      "powershell": [
+        "$env:PYEMUERA_TEST_PYZ = (Resolve-Path './PyEmuera.pyz').Path",
+        "python -X utf8 -B -S tests/host_probe_a08_tk.py --cliplog-only"
+      ],
+      "method": "The real menu loaded display.history from the selected engine process into a mapped Tk Text widget. The real copy button ran twice. The test intercepted the Tcl clipboard command in this Tk interpreter before opening the preview.",
+      "preview_source_line": "前【未翻訳の原文】後",
+      "tk_host_calls": {
+        "opened_calls": [],
+        "unselected_calls": [],
+        "selected_calls": [
+          [
+            "clear",
+            "-displayof",
+            "."
+          ],
+          [
+            "append",
+            "-displayof",
+            ".",
+            "--",
+            "未翻訳の原文"
+          ]
+        ]
+      },
+      "native_reference": "The earlier WinForms run read A08_RESULT=54 from the original preview and closed it. This supplemental run exercised only the reference Tk copy button.",
+      "os_clipboard_access": false
+    }
+  }
+}

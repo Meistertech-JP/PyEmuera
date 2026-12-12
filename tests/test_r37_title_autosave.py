@@ -20,6 +20,13 @@ class Title(Harness):
         self.assertEqual(list(vm.console.log_lines),['-'*100,'()',' ','-'*100,'[0] 最初からはじめる','[1] ロードしてはじめる'])
         self.assertNotIn('PyEmuera',self.output.getvalue())
 
+    def test_builtin_title_uses_gamebase_even_if_an_erb_macro_has_its_name(self):
+        vm = self.make(headers='#DEFINE GAMEBASE_TITLE "macro title"\n',
+                       csv={'GameBase.csv': 'タイトル,CSV title\n'})
+        show(vm)
+        self.assertIn('CSV title', vm.console.log_lines)
+        self.assertEqual(vm.eval('GAMEBASE_TITLE'), 'macro title')
+
     def test_new_game_uses_csv_filename_and_pseudo_fallback(self):
         vm=self.make('@EVENTFIRST\nQUIT',csv={'GameBase.csv':'最初からいるキャラ,9\n','Chara0.csv':'NO,7\nNAME,master\n'},inputs=['0'])
         vm.run();self.assertEqual(vm.data.character_count,2)

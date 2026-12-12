@@ -19546,7 +19546,7 @@
       ],
       "fixture_or_condition": {
         "manifest": "tests/fixtures/survey-textfile-invocation/manifest.json",
-        "manifest_sha256": "87a0f5aa1d588f6e6d6469cbaddeaabeaf631f590f37c0f02896066a3970209d",
+        "manifest_sha256": "b030517ae30c07de058f57eef77bb641545e9a33f098a8d99cc677c6d1158bba",
         "pointer": "/cases/6",
         "condition_sha256": "e600b72deed9e462dd1b04521336161a86289a83c9a74d87adc38702229e1f14"
       },
@@ -19565,7 +19565,7 @@
       ],
       "fixture_or_condition": {
         "manifest": "tests/fixtures/survey-textfile-invocation/manifest.json",
-        "manifest_sha256": "87a0f5aa1d588f6e6d6469cbaddeaabeaf631f590f37c0f02896066a3970209d",
+        "manifest_sha256": "b030517ae30c07de058f57eef77bb641545e9a33f098a8d99cc677c6d1158bba",
         "pointer": "/cases/7",
         "condition_sha256": "de9770377d66cd605432f299c570f1bf4c9d109bd9a693bd5e6c6977460d57e3"
       },
@@ -19584,7 +19584,7 @@
       ],
       "fixture_or_condition": {
         "manifest": "tests/fixtures/survey-textfile-invocation/manifest.json",
-        "manifest_sha256": "87a0f5aa1d588f6e6d6469cbaddeaabeaf631f590f37c0f02896066a3970209d",
+        "manifest_sha256": "b030517ae30c07de058f57eef77bb641545e9a33f098a8d99cc677c6d1158bba",
         "pointer": "/cases/3",
         "condition_sha256": "e79435df11f3a2850a864bbc2e2316a961d6d21977de42b35117836f68ff6b5c"
       },
@@ -19603,7 +19603,7 @@
       ],
       "fixture_or_condition": {
         "manifest": "tests/fixtures/survey-textfile-invocation/manifest.json",
-        "manifest_sha256": "87a0f5aa1d588f6e6d6469cbaddeaabeaf631f590f37c0f02896066a3970209d",
+        "manifest_sha256": "b030517ae30c07de058f57eef77bb641545e9a33f098a8d99cc677c6d1158bba",
         "pointer": "/cases/2",
         "condition_sha256": "1db5abd689c5419dd00c66007411c88c7f1eb85eed4d6043b7001c1a5948108e"
       },
@@ -19622,7 +19622,7 @@
       ],
       "fixture_or_condition": {
         "manifest": "tests/fixtures/survey-textfile-invocation/manifest.json",
-        "manifest_sha256": "87a0f5aa1d588f6e6d6469cbaddeaabeaf631f590f37c0f02896066a3970209d",
+        "manifest_sha256": "b030517ae30c07de058f57eef77bb641545e9a33f098a8d99cc677c6d1158bba",
         "pointer": "/cases/1",
         "condition_sha256": "57f1d9f7c2346ac379fb02d0dee1146cc19fda8ff694c41f17cff67a7d60942d"
       },
@@ -19641,7 +19641,7 @@
       ],
       "fixture_or_condition": {
         "manifest": "tests/fixtures/survey-textfile-invocation/manifest.json",
-        "manifest_sha256": "87a0f5aa1d588f6e6d6469cbaddeaabeaf631f590f37c0f02896066a3970209d",
+        "manifest_sha256": "b030517ae30c07de058f57eef77bb641545e9a33f098a8d99cc677c6d1158bba",
         "pointer": "/cases/0",
         "condition_sha256": "e101b3bb301537234061beb2f2b455202054bbaaf6d99c7fcc7b437f787b28f7"
       },

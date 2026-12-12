@@ -31,7 +31,8 @@
         "1|ああｱ ヴｳﾞ  X|3",
         "AFTER_EMPTY_PRINTVKW",
         "STATE A=123 R=701 RS=[sentinel]",
-        "SERIALIZED [<p align='left'><nobr><font color='#00FF00'>1|ああｱ ヴｳﾞ  X|3</font></nobr></p>]"
+        "SERIALIZED [<p align='left'><nobr><font color='#00FF00'>1|ああｱ ヴｳﾞ  X|3</font></no",
+        "br></p>]"
       ]
     },
     "PRINTVKW-kana3": {
@@ -45,7 +46,8 @@
         "１｜あああ　ヴヴ　　Ｘ｜３",
         "AFTER_EMPTY_PRINTVKW",
         "STATE A=123 R=701 RS=[sentinel]",
-        "SERIALIZED [<p align='left'><nobr><font color='#00FF00'>１｜あああ　ヴヴ　　Ｘ｜３</font></nobr></p>]"
+        "SERIALIZED [<p align='left'><nobr><font color='#00FF00'>１｜あああ　ヴヴ　　Ｘ｜３</",
+        "font></nobr></p>]"
       ]
     },
     "PRINTVDW-kana0": {

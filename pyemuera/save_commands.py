@@ -146,6 +146,7 @@ def _source_only(vm, name, arg):
         name
         + ' is NotImplCodeEE in the supplied src1824; no fake success implementation',
         code='E_SOURCE_UNIMPLEMENTED',
+        diagnostic_message='この機能は現バージョンでは使えません',
     )
 
 

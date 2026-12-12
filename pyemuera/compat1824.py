@@ -8,8 +8,8 @@ import datetime
 import math
 import re
 from pathlib import Path
-from .errors import EraError, Unsupported
-from .expr import _number_token, integer, evaluate, i64
+from .errors import EraError, UnicodeByteIndexError, Unsupported, Utf16ScalarError
+from .expr import NUMBER, _number_token, integer, evaluate, i64
 from .text import display_width, legacy_substring
 
 from .registry import FUNCTION_SPECS
@@ -56,10 +56,10 @@ def scalar_from_units(a, index):
     n = a[index]
     if 0xD800 <= n <= 0xDBFF:
         if index + 1 >= len(a) or not 0xDC00 <= a[index + 1] <= 0xDFFF:
-            raise error('Unpaired UTF-16 high surrogate')
+            raise Utf16ScalarError(index, high=True)
         return 0x10000 + ((n - 0xD800) << 10) + (a[index + 1] - 0xDC00)
     if 0xDC00 <= n <= 0xDFFF:
-        raise error('Index points at a UTF-16 low surrogate')
+        raise Utf16ScalarError(index)
     return n
 
 
@@ -67,6 +67,9 @@ def rule_string(vm, pattern):
     pattern = string(pattern)
     if not pattern or display_width(pattern) <= 0:
         raise error('GETLINESTR関数の引数が空文字列です')
+    measure_rule = getattr(vm.console, 'gui_rule_string', None)
+    if measure_rule is not None:
+        return measure_rule(pattern, vm.data.config)
     width = getattr(vm.console, 'columns', 100)
     return legacy_substring(
         pattern * (width // max(1, display_width(pattern)) + 1), 0, width
@@ -77,6 +80,37 @@ def digit_overflow(token):
     # LexicalAnalyzer.readDigits reports the consumed digits, without a radix prefix.
     return EraError('Int64 text overflow', code='E_ARITH',
                     diagnostic_message=f'"{token}"は64ビット符号付き整数の範囲を超えています')
+
+
+def _reject_malformed_toint_number(text):
+    # ReadInt64 can fail before ToIntMethod checks for trailing text.
+    if not text.isascii():
+        return
+    start = int(text.startswith(('+', '-')))
+    if start and text[1:3].lower() in ('0x', '0b'):
+        return  # ReadInt64 checks for a radix prefix before consuming a sign.
+    match = NUMBER.match(text, start)
+    if match is None:
+        return
+
+    token = text[:match.end()]
+    radix = token[:2].lower()
+    scale = re.search('[pP]' if radix == '0x' else '[pPeE]', token)
+    significand = token[:scale.start()] if scale else token
+    if significand.lower() in ('0x', '0b'):
+        return  # A radix prefix by itself takes ReadInt64's retZero route.
+
+    missing_exponent = scale is not None and scale.end() == len(token)
+    invalid_binary = radix == '0b' and any(digit in '23456789' for digit in token[2:])
+    if missing_exponent or invalid_binary:
+        try:
+            _number_token(significand if missing_exponent else token)
+        except EraError as exc:
+            raise EraError(exc.message, code='E_ARITH',
+                           diagnostic_message=exc.diagnostic_message) from exc
+    if missing_exponent:
+        reason = '数値として認識できる文字が必要です'
+        raise EraError(reason, code='E_ARITH', diagnostic_message=reason)
 
 
 def int_text(text):
@@ -94,9 +128,10 @@ def int_text(text):
             raise EraError('Int64 text overflow', code='E_ARITH',
                            diagnostic_message=exc.diagnostic_message) from exc
     if (
-        re.fullmatch(r'[+-]?(?:0[xX][0-9a-fA-F]+|0[bB][01]+|[0-9]+)(?:\.[0-9]*)?', text)
+        re.fullmatch(r'(?:0[xX][0-9a-fA-F]+|0[bB][01]+|[+-]?[0-9]+)(?:\.[0-9]*)?', text)
         is None
     ):
+        _reject_malformed_toint_number(text)
         return None
     head = text.split('.', 1)[0]
     sign = -1 if head.startswith('-') else 1
@@ -327,7 +362,7 @@ def call(vm, name, nodes):
     if name == 'UNICODEBYTE':
         s = string(a[0])
         if not s:
-            raise error('UNICODEBYTE requires a nonempty string')
+            raise UnicodeByteIndexError()
         # .NET UTF32 encoder replaces an unpaired surrogate.
         try:
             return scalar_at(s, 0)

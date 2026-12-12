@@ -9,7 +9,7 @@ from .function_resolution import expression_user_method
 from .program import command
 from .runtime import supported_command, DISPLAY_OPS, CALL_OPS
 from .registry import COMMAND_SPECS, SYNTAX_SPECS, command_spec
-from .text import split_args, split_assignment_values, find_assignment, split_printv
+from .text import split_args, split_assignment_values, find_assignment, split_printv, strip_comment
 
 COMPOUNDS = frozenset(SYNTAX_SPECS)
 PARTIAL = (
@@ -20,7 +20,7 @@ PARTIAL = (
 )
 
 
-def expression_sources(op, arg, numeric_names=None):
+def expression_sources(op, arg, numeric_names=None, *, debug=False):
     if (command_spec(op) or {}).get('family') == 'text_length':
         return []
     if (command_spec(op) or {}).get('argument_mode') == 'raw_form_default':
@@ -39,7 +39,8 @@ def expression_sources(op, arg, numeric_names=None):
         # The RHS of '=' may be raw string content. Runtime type is needed to decide.
         name = parse(lhs)[1]
         return [lhs] + (
-            split_assignment_values(rhs) if sign != '=' or name in (numeric_names or set()) else []
+            split_assignment_values(strip_comment(rhs, debug=debug))
+            if sign != '=' or name in (numeric_names or set()) else []
         )
     if op in {
         'IF',
@@ -215,7 +216,11 @@ def _audit_expressions(
 
             validate_literals(op, nodes)
         else:
-            nodes = (parse(program.expand(text)) for text in expression_sources(op, arg, numeric_names))
+            debug = getattr(program, 'debug', False)
+            nodes = (
+                parse(program.expand(text))
+                for text in expression_sources(op, arg, numeric_names, debug=debug)
+            )
         for node in nodes:
             if data and spec and spec.get('argument_mode') in ('string', 'string_form'):
                 for variable in top_level_variables(node):

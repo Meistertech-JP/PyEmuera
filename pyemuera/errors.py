@@ -62,12 +62,90 @@ class HeaderDeclarationError(EraError):
     """A native header diagnostic that ends loading before script execution."""
 
 
+class CharacterSaveDeclarationError(HeaderDeclarationError):
+    """A character SAVEDATA declaration rejected in nonbinary mode."""
+
+    additional_locations: tuple[Location, ...] = ()
+
+
 class ReferenceDeclarationError(EraError):
     """An invalid private REF declaration reported by the ERB loader."""
 
 
+class LocalPersistenceDeclarationError(EraError):
+    """A local declaration cannot use a persistence keyword."""
+
+    def __init__(self, flag):
+        super().__init__(f'ローカル変数の宣言に{flag}キーワードは指定できません', code='E_DECLARATION')
+
+
 class SpriteAnimationTargetError(EraError):
     """Native SPRITEANIMEADDFRAME fails before reading the bitmap ID."""
+
+
+class GraphicsPenWidthReadError(EraError):
+    """Native GSETPEN reads a third argument from a two-argument array."""
+
+    def __init__(self):
+        super().__init__(
+            'GSETPEN pen width argument index is out of range', code='E_INTERNAL',
+            diagnostic_message='System.IndexOutOfRangeException:インデックスが配列の境界外です。',
+        )
+
+
+class Utf16ScalarError(EraError):
+    """Native UTF-16 conversion cannot read a scalar at this code-unit index."""
+
+    def __init__(self, index, *, high=False):
+        if high:
+            internal = 'Unpaired UTF-16 high surrogate'
+            reason = ('下位サロゲートを後ろに伴わない上位サロゲート文字が見つかりました。'
+                      '入力がこのエンコードにないか、または')
+        else:
+            internal = 'Index points at a UTF-16 low surrogate'
+            reason = ('上位サロゲートに先導されない下位サロゲート文字が見つかりました。'
+                      '入力がこのエンコードにないか、')
+        super().__init__(
+            internal, code='E_ARGUMENT',
+            diagnostic_message=(
+                f'System.ArgumentException:インデックス: {index} で、{reason}'
+                '有効な Unicode (UTF-16) 文字が含まれていません。\nパラメーター名:s'
+            ),
+        )
+
+
+class UnicodeByteIndexError(EraError):
+    """Native UNICODEBYTE reads a 32-bit value from an empty UTF-32 buffer."""
+
+    def __init__(self):
+        super().__init__(
+            'UNICODEBYTE requires a nonempty string', code='E_ARGUMENT',
+            diagnostic_message=(
+                'System.ArgumentOutOfRangeException:インデックスが範囲を超えています。'
+                '負でない値で、コレクションのサイズよりも小さくなければなりません。'
+                '\nパラメーター名:startIndex'
+            ),
+        )
+
+
+class VarSizeMacroReadError(EraError):
+    """Native VARSIZE's identifier reader dereferences a missing macro IDWord."""
+
+    def __init__(self, name):
+        super().__init__(
+            f'VARSIZE cannot read macro {name} as an identifier', code='E_MACRO',
+            diagnostic_message='System.NullReferenceException:オブジェクト参照がオブジェクト インスタンスに設定されていません。',
+        )
+
+
+class VarSizeDimensionReadError(EraError):
+    """A negative VARSIZE axis reaches the native array dimension read."""
+
+    def __init__(self):
+        super().__init__(
+            'VARSIZE axis outside rank', code='E_INDEX',
+            diagnostic_message='System.IndexOutOfRangeException:インデックスが配列の境界外です。',
+        )
 
 
 class Unsupported(EraError):
@@ -85,9 +163,10 @@ class LoadDiagnostic:
     display_order: int
     phase: str = 'load-time'
     internal_message: str | None = None
+    reference_stack: tuple[str, ...] = ()
 
     def as_dict(self):
-        return {
+        result = {
             'kind': 'warning',
             'severity': self.severity,
             'category': self.category,
@@ -99,6 +178,9 @@ class LoadDiagnostic:
             'display_order': self.display_order,
             'internal_message': self.internal_message,
         }
+        if self.reference_stack:
+            result['reference_stack'] = list(self.reference_stack)
+        return result
 
 
 class InternalError(EraError):

@@ -228,6 +228,18 @@ class LiveVMTests(Harness):
         self.assertEqual((vm.get('B'), vm.get('C:0')), (0, 2))
         self.assertEqual(vm.rng.getstate(), before)
 
+    def test_conditional_form_reduces_unselected_literal_fault_before_effects(self):
+        vm = self.make()
+        text = r'{A:0++}\@1?OK#{1/0}\@'
+        vm.frames.append(Frame(vm.function('MAIN'), {}))
+        try:
+            with self.assertRaises(EraError) as caught:
+                vm.format(text)
+            self.assertEqual(caught.exception.code, 'E_ARITH')
+            self.assertEqual(vm.get('A:0'), 0)
+        finally:
+            vm.frames.pop()
+
     def test_frame_type_validation_still_precedes_all_side_effects_when_warm(self):
         vm = self.make()
         text = '{A:0++}{RAND:1000}{STR}'

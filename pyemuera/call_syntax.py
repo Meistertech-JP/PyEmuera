@@ -18,6 +18,10 @@ from .text import (
 )
 
 
+class SubnameTerminatorError(EraError):
+    """The lexer accepted the subname but its argument parser did not."""
+
+
 @dataclass(frozen=True)
 class CallSyntax:
     target: str
@@ -121,7 +125,7 @@ def parse_call(text, form=False, validate_subname=None):
                 # or evaluation. Never execute ++, functions, or RNG here.
                 validate_subname(node)
             separator = ',' if len(split_args(inner)) > 1 else ']'
-            raise EraError(
+            raise SubnameTerminatorError(
                 "構文解釈中に予期しない記号'" + separator + "'を発見しました",
                 code='E_SYNTAX',
             )
@@ -148,7 +152,8 @@ def parse_call(text, form=False, validate_subname=None):
 
 
 def constant_form_name(
-    target, user_methods=(), constant_resolver=None, methods=None, *, trim_edges=True
+    target, user_methods=(), constant_resolver=None, methods=None, *,
+    trim_edges=True, config=None, debug=False
 ):
     """Pure FORM restructure: operators/literals only, never live VM evaluation.
 
@@ -156,7 +161,7 @@ def constant_form_name(
     stay dynamic; user method overrides are not treated as pure builtins.
     """
     from .constant_ast import Reducer, FORM_METHODS
-    from .formatting import form_expression_sources, render
+    from .formatting import form_components, render, triple_symbols_expand
     from .expr import parse
     from types import SimpleNamespace
 
@@ -166,7 +171,11 @@ def constant_form_name(
         methods=FORM_METHODS if methods is None else methods,
         constant_resolver=constant_resolver,
     )
-    for expression, expected in form_expression_sources(target):
+    for expression, expected, role in form_components(
+        target, include_triple_symbols=triple_symbols_expand(config), debug=debug
+    ):
+        if role == 'role-name':
+            return None
         node = reducer.reduce(parse(expression))
         if node[0] != 'lit':
             return None
@@ -177,7 +186,8 @@ def constant_form_name(
     # render uses only this closed literal mapping; no variables, RNG, callbacks
     # or game state can be read by this deliberately minimal adapter.
     adapter = SimpleNamespace(
-        eval=values.__getitem__, console=SimpleNamespace(warning=lambda *args: None)
+        eval=values.__getitem__, console=SimpleNamespace(warning=lambda *args: None),
+        program=SimpleNamespace(debug=debug)
     )
     return render(target, adapter, trim_edges=trim_edges)
 

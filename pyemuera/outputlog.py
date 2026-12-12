@@ -82,7 +82,7 @@ def write(vm):
     # Keep indexed UTF-8 captures separately for the CLI replay manifest.
     native_lines = getattr(vm.console, 'log_lines', vm.console.lines)
     native_content = (
-        (''.join(line + '\r\n' for line in native_lines))
+        (''.join(getattr(line, 'outputlog_text', line) + '\r\n' for line in native_lines))
         .encode('utf-16-le', errors='surrogatepass')
         .decode('utf-16-le', errors='replace')
         .encode('utf-16')
@@ -98,7 +98,7 @@ def write(vm):
             raise
         vm.console.warning('outputlog-failed', 'ログの出力に失敗しました')
         return
-    vm.console.system_line('※※※ログファイルをemuera.logに出力しました※※※')
+    vm.console.system_line('※※※ログファイルをemuera.logに出力しました※※※', literal_redirect=True)
     try:
         _write_capture(vm)
     except (OSError, EraError) as exc:

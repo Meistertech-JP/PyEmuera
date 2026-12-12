@@ -1,0 +1,151 @@
+{
+  "acceptance": "A07",
+  "date": "2026-12-03",
+  "base": "182e9dea6deb243f9db81795ea7a080606769d33",
+  "original": {
+    "runner": "tests/a07_native_windows.py",
+    "survey_repo_env": "SURVEY_REPO",
+    "survey_blob": "598524a92f6f7d83d7696a627b06e042433650c8",
+    "original_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+    "observed_erb": {
+      "SIZE": [
+        760,
+        461
+      ],
+      "CLICK": [
+        1,
+        1048576,
+        69,
+        -417,
+        -1
+      ],
+      "MOUSE": [
+        69,
+        -417
+      ],
+      "WHEEL": [
+        2,
+        120,
+        31,
+        -409,
+        0
+      ],
+      "KEY": [
+        3,
+        119,
+        119,
+        0,
+        0
+      ],
+      "HELD": [
+        1,
+        1,
+        0
+      ],
+      "RELEASED": [
+        0,
+        0
+      ],
+      "TIMER": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "product": {
+    "runner": "tests/a07_host_windows.py",
+    "route": "Win32 user32 input -> foreground reference Tk window -> public JSONL v2 -> ERB -> canvas",
+    "initial_canvas": [
+      760,
+      461
+    ],
+    "resized_canvas": [
+      503,
+      280
+    ],
+    "visible_erb": [
+      "Start",
+      "click=1,1048576,69,-417,-1",
+      "wheel=2,120,31,-409,0",
+      "held=1,1,0",
+      "key=3,119,119,0,0",
+      "inactive=0,0,0",
+      "released=1,0,0",
+      "client=503,280",
+      "pointer=22,-229",
+      "timer=4,0,0,0,0"
+    ],
+    "pointer_samples_top_left": [
+      {
+        "x": 22,
+        "y": 51
+      },
+      {
+        "x": 22,
+        "y": 51
+      }
+    ],
+    "input_edit_confirmed": true,
+    "font_measure": {
+      "width": 45,
+      "height": 18,
+      "ascent": 15,
+      "descent": 3
+    },
+    "canvas_text_bbox": [
+      -1,
+      19,
+      46,
+      37
+    ],
+    "actions": [
+      "left click",
+      "wheel +120",
+      "F8 down",
+      "transfer to owned window",
+      "F8 up outside client",
+      "restore focus",
+      "resize",
+      "move pointer"
+    ]
+  },
+  "same_viewport": {
+    "click": true,
+    "wheel": true,
+    "key": true,
+    "timer": true,
+    "held": true
+  },
+  "windows_raw_key": {
+    "status": "PASS",
+    "input": "Win32 keybd_event, F8 (VK 119), no modifiers, targeted by checking the owned foreground window",
+    "focused_tk_probe": {
+      "evidence": "dev/3.2.0/gui-inventory-host.json#/input/key_transitions",
+      "get_key_state_high_bit_at_keypress": true,
+      "get_key_state_high_bit_at_keyrelease": false
+    },
+    "native_and_product": {
+      "INPUTMOUSEKEY_RESULT_0_to_4": [3, 119, 119, 0, 0],
+      "while_held": {"queries": ["GETKEYTRIGGERED", "GETKEY", "GETKEYTRIGGERED"], "values": [1, 1, 0]},
+      "after_release": {"queries": ["GETKEY", "GETKEYTRIGGERED"], "values": [0, 0]}
+    },
+    "product_focus_loss": {
+      "while_inactive": {"queries": ["ISACTIVE()", "GETKEY(A++)", "A"], "values": [0, 0, 0]},
+      "release_location": "second owned window",
+      "after_refocus": {"queries": ["ISACTIVE()", "GETKEY(119)", "GETKEYTRIGGERED(119)"], "values": [1, 0, 0]}
+    },
+    "toggle_bit": {"method": "fixed signed GetKeyState samples in VM tests", "hardware_toggle_measured": false,
+                   "test": "tests/test_v2_host_input.py::HostQueries::test_each_key_query_updates_one_native_latch"}
+  },
+  "regression_tests": {
+    "test_v2_host_input.py": 3,
+    "test_cli_inputmousekey.py": 6,
+    "test_platform_a8.py": 14,
+    "test_jsonl_api.py": 42,
+    "test_jsonl_v2_process.py": 11
+  },
+  "coverage": "Toggle-bit changes were exercised with explicit signed GetKeyState samples in the VM tests. F8 down/up and focus loss were exercised on Windows. Original and reference windows received left click, wheel +120 and F8. Reference input was released outside the main window."
+}

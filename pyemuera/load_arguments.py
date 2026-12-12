@@ -11,18 +11,64 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 import re
-from .errors import EraError, LoadDiagnostic
-from .array_diagnostics import check_multidimensional_indices
-from .expr import parse, BP, parse_case_condition, check_increment_target, binary_result_type, INT, STR
+from .errors import EraError, LoadDiagnostic, VarSizeMacroReadError
+from .array_diagnostics import (
+    check_multidimensional_indices, require_rand_index, too_many_indices_message,
+)
+from .expr import (
+    parse, BP, IDENT, parse_case_condition, check_increment_target, binary_result_type,
+    INT, STR, UnexpectedFullWidthSpace,
+)
 from .program import command
 from .registry import FUNCTION_SPECS, command_spec
-from .text import split_args, split_assignment_values, split_printv, find_assignment, split_case_args
+from .text import (
+    split_args, split_assignment_values, split_printv, find_assignment,
+    split_case_args, strip_comment,
+)
 
 TYPE_CONTRACTS = json.loads(
     files('pyemuera')
     .joinpath('specs/argument_types_v24.json')
     .read_text(encoding='utf-8')
 )['functions']
+
+
+_VARSIZE_MACRO_ANALYSIS_STACK = (
+    'MinorShift.Emuera.Sub.LexicalAnalyzer.ReadSingleIdentifierWord(StringStream st)',
+    'MinorShift.Emuera.GameProc.Function.ArgumentParser.SP_VAR_ArgumentBuilder.CreateArgument(InstructionLine line, ExpressionMediator exm)',
+    'MinorShift.Emuera.GameProc.Function.ArgumentParser.SetArgumentTo(InstructionLine line)',
+    'MinorShift.Emuera.GameProc.ErbLoader.setArgument(FunctionLabelLine label)',
+    'MinorShift.Emuera.GameProc.ErbLoader.checkFunctionWithCatch(FunctionLabelLine label)',
+)
+
+
+def variable_descriptor(vm, function, name):
+    """Find declared metadata without reading a value or resolving a REF binding."""
+    if name in ('__INT_MAX__', '__INT_MIN__'):
+        return SimpleNamespace(readonly=True)
+    if function is not None:
+        for declaration in vm.declarations.get(function.uid, []):
+            if declaration.name == name:
+                variable = vm.static.get(function.uid, {}).get(name)
+                if variable is not None:
+                    return variable
+                return SimpleNamespace(
+                    readonly='CONST' in declaration.flags,
+                    dims=declaration.dims,
+                    string=declaration.string,
+                    character='CHARADATA' in declaration.flags,
+                    reference='REF' in declaration.flags,
+                    name=name,
+                    script_declared=True,
+                )
+    if '@' in name:
+        base, owner = name.split('@', 1)
+        return vm.legacy.get(owner, {}).get(base)
+    if function is not None:
+        local = vm.legacy.get(function.name, {}).get(name)
+        if local is not None:
+            return local
+    return vm.data.variables.get(name)
 
 
 class StaticContext:
@@ -90,33 +136,17 @@ class StaticContext:
         for text, node in self.plans:
             # Folding may hide a reference that has a different declaration
             # in another function. Check the original syntax before sharing.
-            original = parse(text) if text else node
+            try:
+                original = parse(text, allow_full_space=self.vm.allow_full_space) if text else node
+            except UnexpectedFullWidthSpace:
+                # A legacy builder may have used the default lexer. Leave the
+                # operand uncached so lazy evaluation applies the VM's rule.
+                continue
             if not self.vm.partial_index_terms(original):
                 self.vm._expression_cache[text] = node
 
     def descriptor(self, name):
-        if name in ('__INT_MAX__', '__INT_MIN__'):
-            return SimpleNamespace(readonly=True)
-        for declaration in self.vm.declarations.get(self.function.uid, []):
-            if declaration.name == name:
-                variable = self.vm.static.get(self.function.uid, {}).get(name)
-                if variable is not None:
-                    return variable
-                return SimpleNamespace(
-                    readonly='CONST' in declaration.flags,
-                    dims=declaration.dims,
-                    string=declaration.string,
-                    character='CHARADATA' in declaration.flags,
-                    reference='REF' in declaration.flags,
-                    name=name,
-                    script_declared=True,
-                )
-        if '@' in name:
-            base, owner = name.split('@', 1)
-            return self.vm.legacy.get(owner, {}).get(base)
-        return self.vm.legacy.get(self.function.name, {}).get(
-            name
-        ) or self.vm.data.variables.get(name)
+        return variable_descriptor(self.vm, self.function, name)
 
     def static_variable(self, node):
         """VariableTerm.Restructure: check constant axes without live values.
@@ -133,8 +163,12 @@ class StaticContext:
         if dims is None:
             return None
         character = getattr(descriptor, 'character', False)
-        if len(dims) > 1:
-            check_multidimensional_indices(name, len(dims), character, len(indices))
+        require_character_index = self.vm.require_character_index
+        if len(dims) > 1 or (character and require_character_index):
+            check_multidimensional_indices(
+                name, len(dims), character, len(indices),
+                require_character_index=require_character_index,
+            )
             if not indices:
                 return None
         declaration = next(
@@ -164,7 +198,15 @@ class StaticContext:
                 values.append(None)
         sizes = (None,) + tuple(dims) if character else tuple(dims)
         if len(values) > len(sizes):
-            raise EraError(f'{name}: too many array indices', code='E_INDEX')
+            raise EraError(
+                f'{name}: too many array indices',
+                code='E_INDEX',
+                diagnostic_message=too_many_indices_message(
+                    name, len(dims), character, len(indices),
+                    script_declared=getattr(descriptor, 'script_declared', False),
+                    string=getattr(descriptor, 'string', False),
+                ),
+            )
         values.extend((0,) * (len(sizes) - len(values)))
         for axis, (value, size) in enumerate(zip(values, sizes)):
             # Native deliberately excludes ARG/ARGS (resized by signatures)
@@ -261,14 +303,19 @@ class StaticContext:
             if events is not None:
                 events.append(diagnostic)
 
-    def expression(self, text, expected=None):
+    def expression_syntax(self, text):
         expanded = self.vm.program.expand(text)
         try:
-            node = parse(expanded)
+            node = parse(expanded, allow_full_space=self.vm.allow_full_space,
+                         rename_enabled=getattr(self.vm.program, 'rename_enabled', None))
         except EraError as exc:
             if exc.code == 'E_SYNTAX' and exc.diagnostic_message is None:
                 raise EraError('式が異常です', code='E_SYNTAX') from exc
             raise
+        return expanded, node
+
+    def expression(self, text, expected=None):
+        expanded, node = self.expression_syntax(text)
         actual = self.infer(node)
         self.require(actual, expected)
         node = self.reduce(node)
@@ -296,6 +343,8 @@ class StaticContext:
             return STR
         if kind == 'var':
             name, indices = node[1:]
+            if name == 'RAND':
+                require_rand_index(indices, self.vm._compat_rand)
             if name not in self.types:
                 # Function-qualified legacy variables have a statically known
                 # descriptor, while the value remains a runtime lookup.
@@ -317,9 +366,12 @@ class StaticContext:
             if indices:
                 descriptor = self.descriptor(name)
                 dims = getattr(descriptor, 'dims', ())
-                if len(dims) > 1:
+                character = getattr(descriptor, 'character', False)
+                require_character_index = self.vm.require_character_index
+                if len(dims) > 1 or (character and require_character_index):
                     check_multidimensional_indices(
-                        name, len(dims), descriptor.character, len(indices)
+                        name, len(dims), character, len(indices),
+                        require_character_index=require_character_index,
                     )
             for index in indices:
                 if index[0] == 'var' and not index[2] and index[1] not in self.types:
@@ -442,7 +494,7 @@ class StaticContext:
     def form(self, text):
         from .formatting import form_components, type_error
 
-        for expression, expected, role in form_components(text):
+        for expression, expected, role in form_components(text, debug=self.vm.program.debug):
             actual = self.expression(expression)
             if actual is not None and actual != expected and role in ('{', '%'):
                 raise EraError(type_error(role), code='E_TYPE')
@@ -464,7 +516,7 @@ class StaticContext:
                 check_increment_target(descriptor, None, False, statement=True)
             self.expression(target.strip(), INT)
             return
-        found = find_assignment(text, legacy=True)
+        found = find_assignment(text, legacy=True, preserve_rhs=not self.vm.allow_full_space)
         if not found:
             raise EraError('代入文が不正です', code='E_SYNTAX')
         lhs, op, rhs = found
@@ -472,19 +524,54 @@ class StaticContext:
         if target == STR and op in ('=', '=='):
             self.form(rhs)
             return
-        for value in split_assignment_values(rhs):
+        from .assignment1824 import (
+            COMPOUND_MULTIPLE_VALUES, INVALID_STRING_OPERATOR, rhs_omission_error,
+            rhs_type_diagnostic,
+        )
+
+        plain = op in ('=', '==', "'=")
+        if target == STR and not plain and op not in ('+=', '*='):
+            raise EraError(INVALID_STRING_OPERATOR, code='E_TYPE')
+        if ';' in rhs:
+            rhs = strip_comment(rhs, debug=self.vm.program.debug)
+        values = split_assignment_values(
+            rhs, allow_full_space=self.vm.allow_full_space,
+            rename_enabled=getattr(self.vm.program, 'rename_enabled', None),
+        )
+        multiple = target == INT and not plain and len(values) > 1
+        if multiple or (plain and '' in values):
+            operands = [self.expression_syntax(value)[1] if value else None for value in values]
+            types = [self.infer(node) if node is not None else None for node in operands]
+            if operands[0] is None:
+                raise rhs_omission_error(first=True)
+            if multiple:
+                raise EraError(COMPOUND_MULTIPLE_VALUES, code='E_SYNTAX')
+            for node, actual in zip(operands, types):
+                if node is None:
+                    raise rhs_omission_error(first=False)
+                try:
+                    self.require(actual, target)
+                except EraError as exc:
+                    exc.diagnostic_message = rhs_type_diagnostic(target == STR)
+                    raise
+                self.reduce(node)
+        for value in values:
             actual = self.expression(value)
-            if op in ('=', '==', "'="):
-                self.require(actual, target)
+            if plain:
+                try:
+                    self.require(actual, target)
+                except EraError as exc:
+                    exc.diagnostic_message = rhs_type_diagnostic(target == STR)
+                    raise
             elif target is not None and actual is not None:
-                self.infer(
-                    (
-                        'binary',
-                        op[:-1],
-                        ('lit', '' if target == STR else 0),
-                        ('lit', '' if actual == STR else 0),
-                    )
-                )
+                if target == INT and actual == STR:
+                    try:
+                        binary_result_type(op[:-1], target, actual)
+                    except EraError as exc:
+                        exc.diagnostic_message = rhs_type_diagnostic(False)
+                        raise
+                    raise EraError(rhs_type_diagnostic(False), code='E_TYPE')
+                binary_result_type(op[:-1], target, actual)
 
     def statement(self, op, arg):
         if op == 'SAVEVAR' and self.vm.program.analysis_mode:
@@ -709,6 +796,7 @@ def compile_arguments(vm):
                 _guard_uncalled_entry(program, fn)
             continue
         context = StaticContext(vm, fn)
+        analysis_fault = False
         instructions = {}
         for ins in fn.code:
             instructions.setdefault(ins.location, []).append(ins)
@@ -760,12 +848,31 @@ def compile_arguments(vm):
                 from .load_builders import dispatch
                 from .command_arguments import check
 
+                if program.analysis_driver and op == 'VARSIZE':
+                    from .array_commands import check_varsize_macro
+
+                    check_varsize_macro(program, arg)
                 checked = check(context, op, arg, contract)
                 row['status'] = checked or (
                     dispatch(context, op, arg, contract)
                     if contract.get('load_argument_contract')
                     else context.statement(op, arg)
                 )
+            except VarSizeMacroReadError as fault:
+                origin = fn.location
+                source = program.original_source[origin.path][origin.line - 1]
+                message = f'@{fn.name} の解析中にエラー:{fault.diagnostic_message}'
+                diagnostic = LoadDiagnostic(
+                    2, 'E_MACRO', origin, source, message,
+                    len(program.argument_diagnostics), phase='function-analysis',
+                    reference_stack=_VARSIZE_MACRO_ANALYSIS_STACK,
+                )
+                program.argument_diagnostics.append(diagnostic)
+                program.load_diagnostic_events.append(diagnostic)
+                row['status'] = 'function_analysis_error'
+                program.argument_coverage.append(row)
+                analysis_fault = True
+                break
             except EraError as exc:
                 if exc.code == 'E_UNSUPPORTED':
                     row.update(status='handler_contract_pending', reason=exc.message)
@@ -806,7 +913,7 @@ def compile_arguments(vm):
                 ins.argument_plan = plans
             program.argument_coverage.append(row)
         # The loader checks nesting and SIF destinations after argument binding.
-        for index, severity, message, *site in fn.structure_diagnostics:
+        for index, severity, message, *site in (() if analysis_fault else fn.structure_diagnostics):
             instruction = fn.code[index]
             if instruction.argument_error is not None:
                 continue
@@ -907,8 +1014,9 @@ def display_diagnostics(vm):
 
     def emit(diagnostic):
         loc = diagnostic.location
+        line = f'{loc.line}行目:' if loc.line >= 0 else ''
         vm.console.write(
-            f'警告Lv{diagnostic.severity}:{Path(loc.path).name}:{loc.line}行目:'
+            f'警告Lv{diagnostic.severity}:{Path(loc.path).name}:{line}'
             + diagnostic.reference_message,
             newline=True,
         )

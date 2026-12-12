@@ -18,6 +18,22 @@ CONTRACTS = json.loads(
 )
 CONSTANT_METHODS = frozenset(CONTRACTS['eligible_methods'])
 
+COMPOUND_MULTIPLE_VALUES = '複合代入演算では右辺に複数の値を含めることはできません'
+INVALID_STRING_OPERATOR = '代入式に使用できない演算子が使われました'
+
+
+def rhs_omission_error(first):
+    return EraError(
+        'Expected expression at column 1: ', code='E_SYNTAX',
+        diagnostic_message=(
+            '代入文の右辺の読み取りに失敗しました' if first else '代入式の右辺の値は省略できません'
+        ),
+    )
+
+
+def rhs_type_diagnostic(string_target):
+    return '文字列変数に数値型は代入できません' if string_target else '数値型変数に文字列は代入できません'
+
 
 def restructure(node, vm):
     kind = node[0]

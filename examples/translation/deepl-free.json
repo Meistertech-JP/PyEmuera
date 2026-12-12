@@ -1,0 +1,9 @@
+{
+  "source_lang": "ja",
+  "target_lang": "en-US",
+  "max_attempts": 1,
+  "id": "deepl-free",
+  "transport": "deepl",
+  "base_url": "https://api-free.deepl.com",
+  "api_key_env": "DEEPL_AUTH_KEY"
+}

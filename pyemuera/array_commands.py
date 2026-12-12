@@ -4,9 +4,26 @@ Source-reviewed fixes: CVARSET name indices, full VARSIZE dimension output,
 SPLIT destination-token semantics/truncation, and reversed VARSET ranges.
 """
 
-from .errors import EraError, Unsupported
-from .expr import integer, parse
+from .errors import EraError, Unsupported, VarSizeMacroReadError
+from .expr import IDENT, integer, parse
 from .text import split_args
+
+
+def check_varsize_macro(program, arg):
+    """Apply the Native identifier reader used by the VARSIZE command."""
+    if not program.macros or (token := IDENT.match(arg.lstrip())) is None:
+        return
+    name = token[0].upper()
+    replacement = program.macros.get(name)
+    if replacement is None:
+        return
+    # ReadSingleIdentifierWord in v24 has the IDWord test reversed.
+    if IDENT.fullmatch(replacement):
+        raise EraError(
+            f'マクロ{name}はこの文脈では使用できません(1単語に置き換えるマクロのみが使用できます)',
+            code='E_MACRO',
+        )
+    raise VarSizeMacroReadError(name)
 
 
 def _bulk_modules():
@@ -25,6 +42,14 @@ def _bulk_modules():
 def expect(args, lo, hi, name):
     if not lo <= len(args) <= hi:
         raise EraError(name + ' argument count', code='E_ARGUMENT')
+
+
+def _check_swap_types(left, right):
+    if left is not None and right is not None and left != right:
+        raise EraError(
+            'SWAP type mismatch', code='E_TYPE',
+            diagnostic_message='SWAP命令:引数の型が異なります',
+        )
 
 
 def _int32(value):
@@ -210,18 +235,29 @@ def execute(vm, spec, arg, *, direct=False):
     if op == 'CVARSET':
         return _set_character_range(vm, arg)
     if op == 'SWAP':
-        p = split_args(arg)
-        expect(p, 2, 2, op)
-        a, b = map(vm.ref, p)
+        from .load_arguments import variable_descriptor
+
+        parts = split_args(arg)
+        expect(parts, 2, 2, op)
+        left, right = map(vm.expression_node, parts)
+        # Native rejects different variable types while building the argument,
+        # before either subscript can call a function or change live state.
+        if left[0] == right[0] == 'var':
+            function = vm.frames[-1].function if vm.frames else None
+            a_type = variable_descriptor(vm, function, left[1])
+            b_type = variable_descriptor(vm, function, right[1])
+            _check_swap_types(getattr(a_type, 'string', None), getattr(b_type, 'string', None))
+        a, b = vm.ref_node(left), vm.ref_node(right)
         av, bv = a.get(), b.get()
-        if a.variable.string != b.variable.string:
-            raise EraError('SWAP type mismatch', code='E_TYPE')
+        _check_swap_types(a.variable.string, b.variable.string)
         if a.variable.readonly or b.variable.readonly:
             raise EraError('SWAP read-only', code='E_READONLY')
         a.set(bv)
         b.set(av)
         return True
     if op == 'VARSIZE':
+        if not direct:
+            check_varsize_macro(vm.program, arg)
         p = split_args(arg)
         expect(p, 1, 1, op)
         name = p[0].strip()

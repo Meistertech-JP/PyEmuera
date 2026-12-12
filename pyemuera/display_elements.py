@@ -85,17 +85,22 @@ def execute(vm, spec, arg):
             tip['delay' if n.endswith('DELAY') else 'duration'] = (
                 v if n.endswith('DELAY') else min(v, 32767)
             )
-        con.warning(
-            'tooltip-backend',
-            'Tooltip settings are retained; terminal hover popup is unsupported.',
-        )
+        if not getattr(con, 'gui_html', False):
+            con.warning(
+                'tooltip-backend',
+                'Tooltip settings are retained; terminal hover popup is unsupported.',
+            )
         return True
     if n == 'PRINT_IMG':
         if len(a) != 1 or not isinstance(a[0], str):
             raise EraError('PRINT_IMG requires one string expression', code='E_TYPE')
         name = a[0]
         res = image_resource(vm, name)
-        tag = "<img src='" + name + "'>"
+        if getattr(con, 'gui_html', False):
+            from .v2_elements import DisplayTag
+            tag = DisplayTag("img", {"src": name})
+        else:
+            tag = "<img src='" + name + "'>"
         con.display_elements.append(
             dict(
                 kind='image',

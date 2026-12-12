@@ -27,6 +27,18 @@ class OutputlogB1(Harness):
             vm.call('MAIN')
         return stderr.getvalue()
 
+    def test_success_notice_keeps_native_text_on_redirected_terminal_layout(self):
+        vm = self.make_log_vm()
+        vm.console.layout = 'terminal'
+        vm.console.ambiguous_width = 1
+
+        self.run_quiet(vm)
+
+        self.assertEqual(self.output.getvalue(), 'before\n' + SUCCESS + '\n')
+        self.assertEqual(vm.console.log_lines[-1], SUCCESS)
+        self.assertEqual((self.log_directory(vm) / 'emuera.log').read_bytes().decode('utf-16'),
+                         'before\r\n')
+
     def assert_native_failure(self, vm, warning):
         self.assertEqual(vm.get('A'), 7)
         self.assertIn('ログの出力に失敗しました', warning)

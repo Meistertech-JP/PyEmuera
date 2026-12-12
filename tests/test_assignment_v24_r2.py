@@ -50,6 +50,72 @@ RETURNF OR_IDX==0 ? 0 # 99
 '''
 
 class AssignmentV24(Harness):
+    def test_assignment_stop_diagnostics(self):
+        cases = (
+            ('OR_ARR:0 =', 'E_SYNTAX', '代入文の右辺の読み取りに失敗しました'),
+            ('OR_ARR:0 = 7,,7', 'E_SYNTAX', '代入式の右辺の値は省略できません'),
+            ('OR_ARR:0 = "ab"', 'E_TYPE', '数値型変数に文字列は代入できません'),
+            ("OR_STR:0 '=", 'E_SYNTAX', '代入文の右辺の読み取りに失敗しました'),
+            ('OR_STR:0 \'= "ab",,"ab"', 'E_SYNTAX', '代入式の右辺の値は省略できません'),
+            ("OR_STR:0 '= 7", 'E_TYPE', '文字列変数に数値型は代入できません'),
+            ('OR_ARR:0 *= 1,2', 'E_SYNTAX', '複合代入演算では右辺に複数の値を含めることはできません'),
+            ('OR_ARR:0 += "x"', 'E_TYPE', '数値型変数に文字列は代入できません'),
+            ('LOCALS -= 1', 'E_TYPE', '代入式に使用できない演算子が使われました'),
+        )
+        for load in ('NO', 'YES'):
+            for statement, code, reason in cases:
+                with self.subTest(load=load, statement=statement):
+                    vm = self.make(
+                        f'@SYSTEM_TITLE\nPRINTL BEFORE\n{statement}\nPRINTL AFTER\nQUIT\n',
+                        headers=HEADER, config=f'ロード時に引数を解析する:{load}',
+                    )
+                    with self.assertRaises(EraError) as caught:
+                        vm.run()
+                    error = caught.exception.as_dict()
+                    self.assertEqual((error['code'], error['line'], error['diagnostic_message']),
+                                     (code, 3, reason))
+                    output = self.output.getvalue().splitlines()
+                    self.assertIn('BEFORE', output)
+                    self.assertNotIn('AFTER', output)
+                    self.assertEqual([d.reference_message for d in vm.program.argument_diagnostics],
+                                     [reason] if load == 'YES' else [])
+
+    def test_parenthesized_assignment_stops_at_lexical_registration(self):
+        vm = self.make('@SYSTEM_TITLE\nPRINTL BEFORE\n(A+1)=7\nQUIT\n')
+        with self.assertRaises(EraError) as caught:
+            vm.run()
+        self.assertEqual((caught.exception.code, caught.exception.location.line), ('E_LOAD', 3))
+        self.assertEqual(vm.steps, 0)
+        self.assertEqual(self.output.getvalue().splitlines()[-3:], [
+            '警告Lv2:Main.ERB:3行目:不正な文字で行が始まっています',
+            '(A+1)=7',
+            'ERBコードに解釈不可能な行があるためEmueraを終了します',
+        ])
+
+    def test_assignment_diagnostic_order(self):
+        cases = (
+            ('OR_ARR:0 = OR_LEFT(),,7', '代入式の右辺の値は省略できません'),
+            ('OR_ARR:0 = 7,,2+', '式が異常です'),
+            ('OR_ARR:0 = 1/0,,7', '0による除算が行なわれました'),
+            ('OR_ARR:0 = "x",,7', '数値型変数に文字列は代入できません'),
+            ('OR_ARR:0 *= 1,2+', '式が異常です'),
+            ('OR_ARR:0 *= 1,1/0', '複合代入演算では右辺に複数の値を含めることはできません'),
+            ('OR_ARR:OR_NEXT() += "x"', '数値型変数に文字列は代入できません'),
+            ('OR_ARR:OR_NEXT() = "x"', '数値型変数に文字列は代入できません'),
+            ('LOCALS -= 1+', '代入式に使用できない演算子が使われました'),
+        )
+        for load in ('NO', 'YES'):
+            for statement, reason in cases:
+                with self.subTest(load=load, statement=statement):
+                    vm = self.make(
+                        f'@SYSTEM_TITLE\n{statement}\nQUIT\n' + FUNCTIONS,
+                        headers=HEADER, config=f'ロード時に引数を解析する:{load}',
+                    )
+                    with self.assertRaises(EraError) as caught:
+                        vm.run()
+                    self.assertEqual(caught.exception.as_dict()['diagnostic_message'], reason)
+                    self.assertEqual((vm.get('OR_TRACE'), vm.get('OR_IDX')), (0, 0))
+
     def vm_ready(self):
         vm=self.make('@MAIN\nRETURN\n'+FUNCTIONS,headers=HEADER)
         vm.set('OR_IDX',-1);vm.set('OR_ARR:0',3);vm.set('OR_ARR:1',7)

@@ -77,13 +77,16 @@ class SurveyConstBoundaries(unittest.TestCase):
                 stdout = result.stdout.decode("utf-8").splitlines()
                 stderr = result.stderr.decode("utf-8").splitlines()
                 native = (FIXTURES / case["native_log"]).read_bytes().decode("utf-16").splitlines()
-                self.assertEqual(stdout, expected["stdout"])
                 self.assertEqual(stderr, expected["stderr"])
                 if expected["exit"] == 0:
                     # OUTPUTLOG captures the game history before its console acknowledgement.
-                    self.assertEqual(stdout[:len(native)], native)
+                    self.assertEqual(expected["stdout"], [
+                        *native, "※ ※ ※ ログファイルをemuera.logに出力しました※ ※ ※ ",
+                    ])
+                    self.assertEqual(stdout, [*native, "※※※ログファイルをemuera.logに出力しました※※※"])
                     continue
 
+                self.assertEqual(stdout, expected["stdout"])
                 stop = next(i for i, line in enumerate(native) if line.startswith("警告Lv")
                             or "行目でエラーが発生しました:" in line)
                 self.assertEqual(stdout, native[:stop])

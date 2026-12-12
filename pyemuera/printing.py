@@ -82,6 +82,9 @@ def column_text(vm, text, column):
     from .builtins import call
 
     width = call(vm, 'PRINTCLENGTH', ())
+    measure_column = getattr(vm.console, 'gui_column_text', None)
+    if measure_column is not None:
+        return measure_column(text, column, width)
     used = display_width(text)
     if column == 'right':
         return ' ' * max(0, width - used) + text
@@ -104,10 +107,20 @@ def print_style(vm, spec):
             vm.ui['style'],
         )
         vm.console.style_override = (fg, bg, 0)
+    layout = getattr(vm.console, 'history_layout', None)
+    if layout is not None:
+        previous_print = layout.ordinary_print
+        layout.ordinary_print = (
+            spec.get('argument_mode') in ('raw', 'form', 'string', 'string_form', 'values')
+            and not (spec.get('single') or spec.get('column'))
+            and spec.get('name') not in ('PRINTPLAIN', 'PRINTPLAINFORM')
+        )
     try:
         yield
     finally:
         vm.console.style_override = old
+        if layout is not None:
+            layout.ordinary_print = previous_print
 
 
 def check_rule_argument(mode, arg):
@@ -186,13 +199,15 @@ def execute(vm, spec, arg):
     if spec['column']:
         text = column_text(vm, text, spec['column'])
     if spec['single']:
-        console.warning(
-            'single',
-            'PRINTSINGLE is a logical single line; pixel clipping is not reproduced.',
-        )
-        if console.current:
+        if not hasattr(console, 'gui_write_single'):
+            console.warning(
+                'single',
+                'PRINTSINGLE is a logical single line; pixel clipping is not reproduced.',
+            )
+        if console.current or (getattr(console, 'gui_html', False) and console.markup_current):
             console.write('', True)
     previous_button = console.button_context
+    plain = spec.get('name') in ('PRINTPLAIN', 'PRINTPLAINFORM')
     if mode == 'button':
         console.button_context = (a[1], None, None)
     try:
@@ -204,6 +219,11 @@ def execute(vm, spec, arg):
                     console.write(text, True)
                 else:
                     console.write_rule(text)
+            elif spec['single'] and hasattr(console, 'gui_write_single'):
+                console.gui_write_single(text)
+            elif hasattr(console, 'gui_write_segment') and (mode == 'button' or spec['column'] or plain):
+                console.gui_write_segment(text, value=a[1] if mode == 'button' else None,
+                                          plain=plain, newline=spec['newline'])
             else:
                 console.write(
                     console.print_buffer_text(text, button=mode == 'button'),

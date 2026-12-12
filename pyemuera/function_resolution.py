@@ -37,7 +37,10 @@ def resolve_expression_method(functions, name, builtins):
             )
     if rows:
         raise EraError('@' + name + ' is not #FUNCTION/#FUNCTIONS', code='E_FUNCTION')
-    raise EraError(f'Unknown function @{name}', code='E_FUNCTION')
+    raise EraError(
+        f'Unknown function @{name}', code='E_FUNCTION',
+        diagnostic_message=f'"{name}"は解釈できない識別子です',
+    )
 
 
 def parameter_type(vm, fn, node):
@@ -51,3 +54,14 @@ def parameter_type(vm, fn, node):
             return 'string' if declaration.string else 'Int64'
     value = vm.legacy[fn.name].get(name) or vm.data.variables.get(name)
     return ('string' if value.string else 'Int64') if value is not None else None
+
+
+def reference_argument_mismatch(function, position, supplied, declared):
+    wrong_type = supplied.string != declared.string
+    if wrong_type or len(supplied.dims) != len(declared.dims):
+        reason = '型' if wrong_type else '次元数'
+        return EraError(
+            'REF type/rank mismatch', code='E_REFERENCE',
+            diagnostic_message=f'"@{function.name}"の{position}番目の引数:{reason}が異なる変数は参照できません',
+        )
+    return None

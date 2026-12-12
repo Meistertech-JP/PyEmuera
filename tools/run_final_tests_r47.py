@@ -1,5 +1,6 @@
 """Test the exact zipapp, preserving every ID, outcome and skip reason."""
 import argparse
+import gc
 import hashlib
 import json
 import os
@@ -27,6 +28,7 @@ parser.add_argument('--out', type=Path, required=True)
 parser.add_argument('--suite', choices=('all','release','characterization'), default='all')
 args = parser.parse_args()
 pyz = args.pyz.resolve()
+os.environ['PYEMUERA_TEST_PYZ'] = str(pyz)
 sys.path[:0] = [str(pyz), str(ROOT / 'tests'), str(ROOT)]
 import pyemuera
 assert pyemuera.__file__.replace('\\', '/').startswith(str(pyz).replace('\\', '/') + '/')
@@ -44,7 +46,11 @@ def flatten(suite):
         else:
             yield item.id()
 ids = list(flatten(suite))
-assert sorted(ids) == json.loads((PUBLIC_SUITE/'expected-3678-ids.json').read_text(encoding='utf-8')), 'Exact test ID union mismatch'
+previous_ids = json.loads((PUBLIC_SUITE/'expected-3678-ids.json').read_bytes())
+additions_path = PUBLIC_SUITE / 'release-3.2.0-additions.json'
+additions = json.loads(additions_path.read_bytes())
+assert additions == sorted(set(additions)) and not set(previous_ids).intersection(additions)
+assert sorted(ids) == sorted(previous_ids + additions), 'Exact test ID union mismatch'
 all_discovered_ids=ids[:]
 scope_path=PUBLIC_SUITE/'test-scope-native56-v2.json'
 scope=json.loads(scope_path.read_text(encoding='utf-8'))
@@ -53,7 +59,10 @@ initial_path=PUBLIC_SUITE/'initial-3384-ids.json'
 assert hashlib.sha256(initial_path.read_bytes()).hexdigest()==scope['initial3384_sha256']
 initial=set(json.loads(initial_path.read_text(encoding='utf-8')))
 char=set(scope['characterization_ids']); release=set(scope['release_ids']); discovered=set(ids)
-assert len(ids)==len(discovered)==scope['all_count']==3947 and len(char)==22 and len(release)==scope['release_count']==3925
+assert len(previous_ids)==scope['all_count']==3947 and len(char)==22 and len(release)==scope['release_count']==3925
+assert release | char == set(previous_ids)
+release.update(additions)
+assert len(ids) == len(discovered) == scope['all_count'] + len(additions)
 assert char=={entry['id'] for entry in scope['entries']} and char<=discovered
 assert not initial&char and initial<=release and not release&char and release|char==discovered
 for entry in scope['entries']:
@@ -75,6 +84,14 @@ assert not missing, missing
 rows = {}
 
 class Recorded(unittest.TextTestResult):
+
+    def startTest(self, test):
+        # Tk values can be part of cycles after a window is destroyed.
+        # Collect on the owner thread between tests rather than in a pipe worker.
+        if self.testsRun % 64 == 0 or test.id().startswith(('test_gui_', 'test_reference_gui',
+                                                           'test_translation_dialog')):
+            gc.collect()
+        super().startTest(test)
 
     def addSuccess(self, test):
         super().addSuccess(test)
@@ -109,7 +126,14 @@ sys.stdin = open(os.devnull, encoding='utf-8')
 started = time.monotonic()
 args.out.parent.mkdir(parents=True, exist_ok=True)
 with args.out.with_suffix('.log').open('w', encoding='utf-8') as log:
-    result = unittest.TextTestRunner(stream=log, verbosity=2, resultclass=Recorded).run(suite)
+    automatic_gc = gc.isenabled()
+    gc.disable()
+    try:
+        result = unittest.TextTestRunner(stream=log, verbosity=2, resultclass=Recorded).run(suite)
+    finally:
+        gc.collect()
+        if automatic_gc:
+            gc.enable()
 # unittest counts failing subtest events separately; these totals count final IDs.
 outcome_counts = {
     outcome: sum(row['outcome'] == outcome for row in rows.values())
@@ -122,6 +146,7 @@ summary = {
     'suite': args.suite,
     'all_discovered_test_ids': all_discovered_ids,
     'scope_manifest_sha256': hashlib.sha256(scope_path.read_bytes()).hexdigest(),
+    'release_additions_sha256': hashlib.sha256(additions_path.read_bytes()).hexdigest(),
     'unique_passed': outcome_counts['PASS'],
     'version': pyemuera.__version__,
     'pyz_sha256': hashlib.sha256(pyz.read_bytes()).hexdigest(),
