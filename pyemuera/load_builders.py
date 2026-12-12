@@ -18,7 +18,7 @@ def checked_terms(context, op, arg, expected):
         if expected == INT:
             suffix = (
                 ''
-                if command_spec(op)['load_argument_contract'].get('is_extended')
+                if command_spec(op).get('load_argument_contract', {}).get('is_extended')
                 else 'がeramakerの動作は不定です'
             )
             context.warning(
