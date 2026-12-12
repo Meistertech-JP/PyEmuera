@@ -3767,6 +3767,7 @@ tests/test_350_reachability.py
 tests/test_350_settings.py
 tests/test_350_switch.py
 tests/test_350_translation_settings.py
+tests/test_asset_delta.py
 tests/test_assignment_v24_r2.py
 tests/test_ast_node_contracts.py
 tests/test_audit_a8.py
@@ -3841,6 +3842,7 @@ tests/test_framework_independent_development.py
 tests/test_framework_inline_candidate_regressions.py
 tests/test_framework_separator_regression_controls.py
 tests/test_fullwidth_space_syntax.py
+tests/test_gdi_copy04.py
 tests/test_graphics_v2.py
 tests/test_graphics_v2_process.py
 tests/test_graphics_v2_window.py

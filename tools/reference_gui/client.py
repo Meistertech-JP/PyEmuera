@@ -13,7 +13,7 @@ from tkinter import filedialog, messagebox, ttk
 from .tk_host import TkHost
 from .diagnostics import DiagnosticPanel
 from .dialogs import show_copyable_text
-from .chunks import fetch
+from .chunks import fetch, restore_delta
 from .pictures import ByteCache, PhotoCache, Pictures, file_cache_key, key
 from .tooltip import Tooltip
 from .translation_layout import TranslationLayout
@@ -912,7 +912,7 @@ class Client(TranslationLayout):
             self.frames.popleft()
             if self.frames:
                 self.next_frame()
-        def received(view):
+        def received(view, deltas=None):
             if any(view[k] != frame[k] for k in ("document_revision", "layout_revision", "frame_id")):
                 raise ValueError("Snapshot generation differs from frame")
             scene = view.get("scene", {})
@@ -944,6 +944,10 @@ class Client(TranslationLayout):
                     raw[k] = cached
                 elif identity is not None and (pixels := self.asset_cache.get(identity)) is not None:
                     raw[k] = (meta, pixels)
+                elif isinstance(deltas, dict) and k[0] in deltas:
+                    pixels = restore_delta(meta, deltas[k[0]], self.assets)
+                    if pixels is not None:
+                        raw[k] = (meta, pixels)
             missing = deque(k for k in sorted(refs) if k not in raw)
             def load():
                 if not missing:
@@ -968,7 +972,7 @@ class Client(TranslationLayout):
         if "nodes" in frame and "rows" in frame:
             received(frame)
         elif (view := self.apply_patch(frame, patch)) is not None:
-            received(view)
+            received(view, patch.get("asset_deltas"))
         else:
             fetch(self.request, "display.snapshot", {"snapshot_id": frame["snapshot_id"]},
                   8 * 1024 * 1024, lambda data: received(json.loads(data.decode("utf-8"))))
@@ -1017,7 +1021,7 @@ class Client(TranslationLayout):
         if msg["type"] == "hello":
             self.session, self.epoch = msg["session"], msg["epoch"]
             self.capabilities = set(msg.get("capabilities", []))
-            self.request("client.attach", {"host_capabilities": [*self.host.capabilities, "confirm"],
+            self.request("client.attach", {"host_capabilities": [*self.host.capabilities, "confirm", "asset.delta"],
                                            "asset_scope": "viewport", "display_patch_view": True},
                          self.attach_done)
             return

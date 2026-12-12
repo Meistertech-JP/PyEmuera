@@ -69,6 +69,10 @@ python PyEmuera.pyz "variant-folder" --jsonl-api --jsonl-version 2
 
 `client.attach.params.display_patch_view` が true の場合、差分の `view` に描画領域、当たり判定、ツールチップ設定、フレーム識別子が入ります。scene は変更時に入り、省略時は基準フレームから引き継ぎます。基準と確定イベントの識別子を照合してください。差分の欠落・不一致や再取得の指示がある場合は、確定済みのスナップショットを取得します。既定のイベント形式は従来どおりです。
 
+動的画像を差分で受け取るには、`asset_scope="viewport"`、`display_patch_view=true` とし、`host_capabilities` に `asset.delta` を加えます。`display.patch` に動的画像 ID をキーとする `asset_deltas` が付くことがあります。各要素の `base_revision` と `asset_revision` は同一エポックの旧世代と新世代を示します。寸法と形式が同じストレートアルファの RGBA8 画像について、`spans` に並ぶ範囲を `data` の Base64 復号結果で順に置き換えます。各範囲は先頭からのバイト位置とバイト数の組で、どちらも 4 の倍数です。範囲は昇順で重複しません。空配列なら画素を保ったまま世代を進めます。復元した画像全体の符号なし `crc32` を照合します。1 回の差分で最大 16 画像、置換データは復号後の合計で最大 64 KiB です。
+
+フレームの差分と両世代を照合できた場合にだけ差分を使います。元画像や差分がない場合や検証に失敗した場合は、`asset.read` で新世代の全体を取得します。旧フレームの画素を保持し、全画像の復元と描画が済んでから ACK を送ります。
+
 スナップショットには確定時の識別子と `width,height,content_height,scroll_y,background,history_first,nodes,rows,hit_regions,scene` が入ります。`rows` は描画領域と交差する表示行です。行と当たり判定領域の座標は文書内の px なので、画面に描く際に Y から `scroll_y` を引きます。行の `row_id,logical_line_id,y,height,alignment,pending,fragments` を使い、各フラグメントの `node_id,start,end,x,y,width,height` に従って配置します。テキストの `start` と `end` は Unicode コードポイント単位で、終端は含みません。JavaScript では UTF-16 のサロゲートペアに注意してください。折返しと測定はランタイムで確定しています。
 
 テキストやボタンの省略可能な `explicit_color: true` は HTML で明示した文字色を示します。履歴表示でもこの色を保ちます。省略時は標準色と一致する文字だけにログ色を使います。選択中のボタンでは選択色を優先します。

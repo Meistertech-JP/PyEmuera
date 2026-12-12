@@ -14,6 +14,34 @@ from .graphics_scene import scene
 from .resources1824 import _lookup, clock_ms, current_frame, source_bitmap
 
 CHUNK_BYTES = 192 * 1024
+DELTA_BYTES = 64 * 1024
+
+
+def pixel_delta(before, after, budget):
+    """Find changed spans in straight RGBA8. Never rely on a drawing hint."""
+    # Bound scan overhead on dense changes and JSON overhead on sparse ones.
+    budget = min(budget, len(after) // 2)
+    if budget < 256 or len(before) != len(after):
+        return None
+    spans = []
+    data = bytearray()
+    if before != after:
+        for pos in range(0, len(after), 16384):
+            end = min(pos + 16384, len(after))
+            if before.startswith(after[pos:end], pos):
+                continue
+            for offset in range(pos, end, 128):
+                block = after[offset:offset + 128]
+                if before.startswith(block, offset):
+                    continue
+                if spans and sum(spans[-1]) == offset:
+                    spans[-1][1] += len(block)
+                else:
+                    spans.append([offset, len(block)])
+                data.extend(block)
+                if len(data) + 32 * len(spans) > budget:
+                    return None
+    return dict(spans=spans, data=b64encode(data).decode('ascii'), crc32=binascii.crc32(after))
 
 
 class AssetStore:
@@ -27,6 +55,18 @@ class AssetStore:
         self._metadata = {}
         self._pins = {}
         self._pending_sprites = set()
+        self._deltas = {}
+        self._delta_budget = 0
+
+    def begin_deltas(self):
+        """Only collect replacements during a negotiated viewport build."""
+        self._deltas.clear()
+        self._delta_budget = DELTA_BYTES
+
+    def take_deltas(self):
+        result, self._deltas = self._deltas, {}
+        self._delta_budget = 0
+        return result
 
     def _collect(self):
         live = {(asset, row[2]['asset_revision']) for asset, row in self._latest.items()}
@@ -69,6 +109,13 @@ class AssetStore:
                         total_bytes=cost, updated_rect=updated)
             if not dynamic:
                 meta['source_sha256'] = source[1]
+            elif (self._delta_budget >= 256 and old and old[0] is bmp
+                  and len(self._deltas) < 16):
+                delta = pixel_delta(self._versions[key], raw, self._delta_budget)
+                if delta is not None:
+                    delta.update(base_revision=key[1], asset_revision=rev)
+                    self._deltas[aid] = delta
+                    self._delta_budget -= 128 + len(delta['data']) + 32 * len(delta['spans'])
             if replaceable:
                 del self._versions[key]
                 del self._metadata[key]

@@ -1,8 +1,46 @@
 """Receive one immutable snapshot or asset without partially publishing it."""
 import base64
+import binascii
 
 
 CHUNK = 192 * 1024
+
+
+def restore_delta(meta, delta, assets):
+    """Return complete immutable pixels or fall back to reading the pinned revision."""
+    try:
+        aid = meta["asset_id"]
+        if not aid.startswith("g:") or delta["asset_revision"] != meta["asset_revision"]:
+            return None
+        old, pixels = assets[aid, delta["base_revision"]]
+        if (any(old[k] != meta[k] for k in ("width", "height", "format", "stride", "alpha"))
+                or len(pixels) != meta["total_bytes"]):
+            return None
+        spans = delta["spans"]
+        if not isinstance(spans, list) or len(spans) > 2048 or len(delta["data"]) > 87384:
+            return None
+        data = base64.b64decode(delta["data"], validate=True)
+        if len(data) > 65536:
+            return None
+        pos = end = 0
+        # Join slices directly into the next immutable buffer. Avoid allocating
+        # a second full-size mutable copy of a potentially large background.
+        source = memoryview(pixels)
+        pieces = []
+        for start, size in spans:
+            if (type(start) is not int or type(size) is not int or start < end or size <= 0
+                    or start % 4 or size % 4 or start + size > len(pixels) or pos + size > len(data)):
+                return None
+            pieces.extend((source[end:start], data[pos:pos + size]))
+            end = start + size
+            pos += size
+        pieces.append(source[end:])
+        output = b"".join(pieces) if spans else pixels
+        if pos == len(data) and binascii.crc32(output) == delta["crc32"]:
+            return output
+    except (KeyError, TypeError, ValueError, binascii.Error):
+        pass
+    return None
 
 
 def fetch(request, method, identity, byte_limit, done, *, size=None, failed=None):

@@ -100,7 +100,7 @@ python -X utf8 -B tools/run_final_tests_r47.py --pyz PyEmuera.pyz --suite releas
 
 - ランナーは `--pyz` のアーカイブを優先し、エンジンと GUI を読み込みます。ビルド補助モジュールはソースツリーの `tools/` から補います。`test_r35_diagnostics` などは直下の `PyEmuera.pyz` を直接使います。変更を検証するときは、作業用コピーで直下の pyz と `--pyz` の指定を同じビルドに揃えてください。
 - `tests/fixtures/public_suite/` の一覧で ID の削除・改名・重複を検出します。`--baseline-ids` を省略すると初期 3,384 件を使います。
-- 3.1.0 の 3,947 件（`release` 3,925 件、`characterization` 22 件）に、`release-3.2.0-additions.json` の 365 件と `release-3.5.0-additions.json` の 114 件を加え、検出した全 ID と照合します。[正式回帰と別枠の内訳](#製品の正式回帰)
+- 3.1.0 の 3,947 件（`release` 3,925 件、`characterization` 22 件）に、`release-3.2.0-additions.json` の 365 件と `release-3.5.0-additions.json` の 122 件を加え、検出した全 ID と照合します。[正式回帰と別枠の内訳](#製品の正式回帰)
 - 結果は `--out` の JSON（全テストID・成否・スキップ理由・失敗の詳細）と、同名の `.log`（詳細なログ）に保存されます。`--out` はこのフォルダーの外を指定することをおすすめします。
 - 画面の最後に要約が表示され、`"successful": true` で終了コード 0 なら、選択したsuiteで失敗・エラーはありません。失敗・エラーが1件でもあれば終了コードは 1 です。SKIPの有無と理由は結果JSONで別に確認してください。
 - テストはテストデータを UTF-8 として読みます。runner はUTF-8モードでの実行を確保し、子プロセスにも `PYTHONUTF8=1` を引き継ぎます。既に `-X utf8` などでUTF-8モードになっている場合は再起動せず、そのまま実行します。
@@ -115,7 +115,7 @@ python -X utf8 -B tools/run_final_tests_r47.py --pyz PyEmuera.pyz --suite charac
 
 この22件はPython内部のメソッド置き換え・呼び出し回数など、NativeのERB互換契約外の条件を記録します。元のテストID・本文を残して実行し、FAIL・ERRORはそのまま出力して終了コード1を返します。スキップ・xfailによって成功扱いにはしません。releaseの成否と混ぜず、元の失敗ログも保存してください。新規状態のsentinelを0とする検証はreleaseに含み、この22件には含めません。
 
-全 4,426 件を実行するときは `--suite all` を指定します。これは省略時の動作で、`characterization` の失敗も集計に含まれます。通常の `unittest` による探索では展開したソース内の実装を使用します。
+全 4,434 件を実行するときは `--suite all` を指定します。これは省略時の動作で、`characterization` の失敗も集計に含まれます。通常の `unittest` による探索では展開したソース内の実装を使用します。
 
 ### 一部のテストだけを実行する
 
@@ -164,9 +164,9 @@ python -X utf8 tools/replay_survey_save_load.py --all --run --pyz PyEmuera.pyz -
 
 | 区分 | ID 数 | 内訳 |
 | --- | ---: | --- |
-| `release` | 4,404 | 3.2.0 の 4,290 件 ＋ 3.5.0 の追加 114 件 |
+| `release` | 4,412 | 3.2.0 の 4,290 件 ＋ 3.5.0 の追加 122 件 |
 | `characterization` | 22 | Python 内部の挙動を調べる別枠 |
-| `all` | 4,426 | 上記 2 区分の合計 |
+| `all` | 4,434 | 上記 2 区分の合計 |
 
 この表は試験の対象数です。最終候補の合否は、同じビルドで実行した Windows・Linux の結果から判定します。3.2.0 との比較は退行検出に使い、本家互換性は Emuera の保存観測と照合します。[開発・受入計画](dev/3.5.0/README_ja.md)
 

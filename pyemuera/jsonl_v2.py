@@ -718,6 +718,8 @@ class Session:
         self.vm.console.rule_text_width = document.text_width
         self.frames = Frames(self,self.assets,document)
         self.frames.patch_view = self.patch_view
+        self.frames.asset_deltas = (self.patch_view and self.assets.viewport_only
+                                    and "asset.delta" in self.host_caps)
         self.vm.console.configure_history(int(self.vm.data.config.get("履歴ログの行数", 5000)))
         self.last_present = time.monotonic()
         self.last_line = self.vm.console.log_lines.generation

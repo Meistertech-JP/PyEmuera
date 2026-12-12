@@ -87,12 +87,53 @@ def surface(bitmap, data):
 
 def draw(dest, source, target, crop, matrix):
     api = library()
-    # Keep a private destination until GDI+ succeeds. This also preserves the
-    # source pixels when a draw overlaps its own input.
-    pixels = dest.native_pixels().copy()
+    pixels = dest.native_pixels()
+    x, y, width, height = target
+    end_x, end_y = x + width, y + height
+    # Keep uncertain GDI+ integer conversions, mirrored rectangles, self-draws,
+    # and broad writes on the established full-copy transaction path.
+    safe = (source is not dest and width > 0 and height > 0
+            and all(-(1 << 20) <= n <= (1 << 20) for n in (x, y, width, height, end_x, end_y)))
+    if safe:
+        left, right = max(0, x), min(dest.width, end_x)
+        top, bottom = max(0, y), min(dest.height, end_y)
+        area = max(0, right - left) * max(0, bottom - top)
+        safe = area * 2 < dest.width * dest.height
+    if not safe:
+        _draw_copy(api, dest, source, target, crop, matrix, pixels)
+        return
+
+    # GDI+ draws within this clipped destination rectangle; keep a bounded
+    # rollback snapshot with a one-pixel guard for raster edge coverage.
+    left, right = max(0, x - 1), min(dest.width, end_x + 1)
+    top, bottom = max(0, y - 1), min(dest.height, end_y + 1)
+    backup = ([bytes(pixels[(row * dest.width + left) * 4:
+                            (row * dest.width + right) * 4])
+               for row in range(top, bottom)] if right > left and bottom > top else [])
+    source_pixels = source.native_pixels()
+    try:
+        _draw_surface(api, dest, source, target, crop, matrix, pixels, source_pixels)
+    except BaseException:
+        # Dispose GDI+ handles before rewriting the backing buffer.
+        for row, saved in enumerate(backup, top):
+            start = (row * dest.width + left) * 4
+            pixels[start:start + len(saved)] = saved
+        raise
+    dest.replace_native_pixels(pixels)
+
+
+def _draw_copy(api, dest, source, target, crop, matrix, original_pixels):
+    """Legacy atomic path for geometries where bounded rollback is uncertain."""
+    pixels = original_pixels.copy()
+    _draw_surface(api, dest, source, target, crop, matrix, pixels, source.native_pixels())
+    dest.replace_native_pixels(pixels)
+
+
+def _draw_surface(api, dest, source, target, crop, matrix, pixels, source_pixels):
+    """Render one GDI+ draw; both transactional paths share these semantics."""
     with ExitStack() as stack:
         dst, _ = stack.enter_context(surface(dest, pixels))
-        src, _ = stack.enter_context(surface(source, source.native_pixels()))
+        src, _ = stack.enter_context(surface(source, source_pixels))
         graphics, attrs = P(), P()
         status(api.GdipGetImageGraphicsContext(dst, C.byref(graphics)))
         stack.callback(api.GdipDeleteGraphics, graphics)
@@ -106,7 +147,6 @@ def draw(dest, source, target, crop, matrix):
             coeff = (C.c_float * 25)(*(v / 256 for row in matrix for v in row))
             status(api.GdipSetImageAttributesColorMatrix(attrs, 1, 1, coeff, None, 0))
         status(api.GdipDrawImageRectRectI(graphics, src, *target, *crop, 2, attrs, None, None))
-    dest.replace_native_pixels(pixels)
 
 
 def decode(raw, *, canvas=False):
