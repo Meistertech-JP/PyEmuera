@@ -38,7 +38,58 @@ def relay(peer):
         sys.stdout.buffer.flush()
 
 
-def main(argv=None):
+class GuiUnavailable(Exception):
+    """Only a failed Tk startup permits an implicit fallback to the CLI."""
+
+
+def _game_folder(engine):
+    for folder in (engine.parent, Path.cwd()):
+        try:
+            if any(p.name.upper() == "ERB" and p.is_dir() for p in folder.iterdir()):
+                return folder
+        except OSError:
+            continue
+    return None
+
+
+def launch_gui(game=None, *, debug=False):
+    """Open the standalone GUI. Never retry CLI after starting a game."""
+    try:
+        import tkinter as tk
+        from tkinter import filedialog
+    except (ImportError, OSError) as exc:
+        raise GuiUnavailable(str(exc)) from exc
+    try:
+        root = tk.Tk()
+    except (tk.TclError, OSError) as exc:
+        raise GuiUnavailable(str(exc)) from exc
+    engine = default_engine(ROOT)
+    try:
+        folder = Path(game).expanduser().resolve() if game else _game_folder(engine)
+        if folder is None:
+            from .ui_settings import load_language
+            root.withdraw()
+            title = "Select the game folder" if load_language() == "en" else "ゲームフォルダーを選択"
+            selected = filedialog.askdirectory(parent=root, mustexist=True, title=title)
+            if not selected:
+                return 0
+            folder = Path(selected).resolve()
+            root.deiconify()
+        if folder.is_dir() and folder.name.upper() == "ERB":
+            folder = folder.parent
+        argv = [str(folder), "--engine", str(engine)]
+        if debug:
+            argv.append("--debug")
+        main(argv, root=root)
+        return 0
+    finally:
+        try:
+            root.destroy()
+        except tk.TclError:
+            pass  # GameClient normally destroys its root on shutdown.
+
+
+def main(argv=None, *, root=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("game", type=Path)
     parser.add_argument("--engine", type=Path, default=default_engine(ROOT))
@@ -65,11 +116,11 @@ def main(argv=None):
     if args.replay:
         print(replay(cmd, args.replay))
         return
-    root = None
     if not args.stdio:
         import tkinter as tk
         from .menus import GameClient
-        root = tk.Tk()
+        if root is None:
+            root = tk.Tk()
     trace = args.record.open("xb") if args.record else None
     runtime = app = None
     try:

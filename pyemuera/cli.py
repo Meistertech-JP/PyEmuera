@@ -1,6 +1,5 @@
 from __future__ import annotations
-import argparse
-import json
+from contextlib import ExitStack
 import os
 from pathlib import Path
 import secrets
@@ -9,12 +8,13 @@ import tempfile
 import traceback
 from . import __version__
 from .audit import audit
+from .runtime import VM
 from .console import Console
 from .data import GameData
 from .errors import EraError, InternalError
 from .journal import RunJournal, load_replay
+from .launch import parser, prepare
 from .program import Program
-from .runtime import VM
 
 
 def resolve_game(value):
@@ -88,198 +88,6 @@ def write_report(path, obj, root=None, *, overwrite=False):
             temporary.unlink()
 
 
-def parser():
-    p = argparse.ArgumentParser(
-        prog='PyEmuera',
-        description='ぱみゅーら - text-only independent Python implementation for Emuera1824+v24 variants.',
-    )
-    p.add_argument(
-        'game', nargs='?', help='Game folder with ERB/CSV, ERB folder, or one ERB file'
-    )
-    p.add_argument('--version', action='version', version='PyEmuera ' + __version__)
-    p.add_argument(
-        '--describe',
-        metavar='NAME',
-        help='Print the bundled command/function/syntax/variable contract without loading a game',
-    )
-    p.add_argument(
-        '--analysis',
-        nargs='+',
-        metavar='ERB_OR_FOLDER',
-        help='Native-style analysis only; writes UTF-16 Analysis.log without game flow',
-    )
-    p.add_argument(
-        '--analysis-root',
-        metavar='GAME',
-        help='Configuration/CSV root for --analysis (default inferred from first target)',
-    )
-    p.add_argument(
-        '--analysis-log',
-        metavar='FILE.log',
-        help='Analysis transcript destination (default GAME/Analysis.log)',
-    )
-    p.add_argument(
-        '--check',
-        action='store_true',
-        help='Static inventory and declaration validation; no game flow',
-    )
-    p.add_argument(
-        '--report', metavar='FILE.json', help='Write static compatibility report'
-    )
-    p.add_argument(
-        '--error-report',
-        metavar='FILE.json',
-        help='Write error details if the run fails',
-    )
-    p.add_argument(
-        '--session-report',
-        metavar='FILE.json',
-        help='Record source hashes, reached functions, bounded instruction history and outcome',
-    )
-    p.add_argument(
-        '--record-inputs',
-        metavar='FILE.json',
-        help='Opt in to recording actual input text for replay; review before sharing',
-    )
-    p.add_argument(
-        '--profile-vm',
-        metavar='FILE.json',
-        help='Opt-in instrumented VM time/back-edge report; affects real-time speed',
-    )
-    p.add_argument(
-        '--trace-vars',
-        help='Comma-separated watched variables; requires --trace-report',
-    )
-    p.add_argument(
-        '--trace-functions', help='Comma-separated function-entry watchpoints'
-    )
-    p.add_argument(
-        '--trace-report',
-        metavar='FILE.json',
-        help='Opt-in variable values/character names; review before sharing',
-    )
-    p.add_argument(
-        '--unbuffered-output',
-        action='store_true',
-        help='Disable terminal write coalescing for diagnostics',
-    )
-    p.add_argument(
-        '--overwrite-reports',
-        action='store_true',
-        help='Explicitly allow replacing existing JSON reports (never ERB/CSV/save files)',
-    )
-    p.add_argument(
-        '--save-format',
-        choices=('json', 'emuera-text', 'emuera-binary'),
-        help='Writable format in .pyemuera only; existing native .sav files are read automatically',
-    )
-    p.add_argument(
-        '--native-rng',
-        choices=('source', 'restore'),
-        default=None,
-        help='source: only ERB INITRAND/DUMPRAND synchronizes native RANDDATA; restore: automatically roundtrip it',
-    )
-    p.add_argument(
-        '--allow-rng-reseed',
-        action='store_true',
-        help='Explicitly allow a fresh SFMT state when exporting a legacy Python-RNG JSON save',
-    )
-    p.add_argument(
-        '--color',
-        choices=('auto', 'always', 'never'),
-        default='auto',
-        help='ANSI text color/style; auto enables it only on a terminal',
-    )
-    p.add_argument(
-        '--renderer',
-        choices=('auto', 'diff', 'stream'),
-        default='auto',
-        help='auto: retained frame when repaint is needed; diff: force; stream: append until a global background repaint, then retain the main-screen viewport',
-    )
-    p.add_argument(
-        '--columns',
-        type=int,
-        default=100,
-        help='Logical text width for rule strings; default 100',
-    )
-    p.add_argument(
-        '--layout',
-        choices=('terminal', 'raw'),
-        default='terminal',
-        help='Project CP932 logical cells for a modern terminal (default), or emit original characters',
-    )
-    p.add_argument(
-        '--ambiguous-width',
-        type=int,
-        choices=(1, 2),
-        default=1,
-        help='Actual terminal width of Unicode ambiguous characters, normally 1',
-    )
-    p.add_argument(
-        '--encoding',
-        default='auto',
-        help='auto: Emuera BOM/CP932 contract; explicit cp932/utf-8/etc. is a strict override',
-    )
-    p.add_argument(
-        '--entry',
-        help='Run one @function first; BEGIN/LOADDATA still enter system flow',
-    )
-    p.add_argument(
-        '--inputs', type=Path, help='UTF-8 lines or a PyEmueraInput1 JSON replay'
-    )
-    waits = p.add_mutually_exclusive_group()
-    waits.add_argument(
-        '--no-wait',
-        dest='no_wait',
-        action='store_const',
-        const=True,
-        default=None,
-        help='WAIT does not consume input',
-    )
-    waits.add_argument(
-        '--wait',
-        dest='no_wait',
-        action='store_const',
-        const=False,
-        help='WAIT consumes input (default for a new session)',
-    )
-    p.add_argument(
-        '--seed',
-        type=int,
-        help='Emuera SFMT seed (low 32 bits); old Python JSON retains its old RNG stream',
-    )
-    p.add_argument(
-        '--allow-replay-mismatch',
-        action='store_true',
-        help='Allow changed source/engine/settings for diagnostics; prints a warning',
-    )
-    p.add_argument(
-        '--max-steps',
-        type=int,
-        default=0,
-        help='Cumulative instruction limit; default 0 is unlimited, N > 0 stops at the configured limit',
-    )
-    p.add_argument('--max-frames', type=int, default=4096, help='ERB call-stack budget')
-    p.add_argument('--expression-backend', choices=('legacy', 'closures'), default=None,
-                   help='Expression evaluator (default: legacy; experimental closures are opt-in)')
-    p.add_argument('--debug', action='store_true', help='Enable [IF_DEBUG] blocks')
-    p.add_argument(
-        '--traceback',
-        action='store_true',
-        help='Show Python tracebacks for engine debugging',
-    )
-    services = p.add_mutually_exclusive_group()
-    services.add_argument('--jsonl-api', action='store_true', help='Serve the JSON Lines external API on stdin/stdout')
-    services.add_argument('--translation-jsonl', action='store_true', help='Serve the independent translation JSONL service')
-    p.add_argument('--jsonl-version', type=int, choices=(1, 2), help='Runtime JSONL protocol version (default 1)')
-    p.add_argument('--profile', type=Path, help='JSON profile for --translation-jsonl')
-    return p
-
-
-def _jsonl_requested(argv):
-    return any(arg in ('--jsonl-api', '--translation-jsonl') for arg in (sys.argv[1:] if argv is None else argv))
-
-
 def normalize_error(exc):
     if isinstance(exc, EraError):
         return exc
@@ -322,12 +130,27 @@ def _print_host_notice(text):
     return None
 
 
-def main(argv=None, *, interrupts=None):
-    options = parser().parse_args(argv)
-    if options.jsonl_version is not None and not options.jsonl_api:
-        parser().error('--jsonl-version requires --jsonl-api')
-    if options.profile is not None and not options.translation_jsonl:
-        parser().error('--profile requires --translation-jsonl')
+def main(argv=None, *, interrupts=None, options=None):
+    if options is None:
+        options = prepare(argv)
+    if isinstance(options, int):
+        return options
+    # Windowed interpreters can lack one or more standard handles. JSONL v2
+    # needs real descriptors, even for EOF. Leave actual pipes untouched.
+    with ExitStack() as stack:
+        for name, mode in (('stdin', 'r'), ('stdout', 'w'), ('stderr', 'w')):
+            if getattr(sys, name) is None:
+                stream = stack.enter_context(open(os.devnull, mode, encoding='utf-8'))
+                stack.callback(setattr, sys, name, None)
+                setattr(sys, name, stream)
+        if interrupts is not None and (options.jsonl_api or options.translation_jsonl):
+            for stream in (sys.stdin, sys.stdout):
+                if hasattr(stream, 'reconfigure'):
+                    stream.reconfigure(encoding='utf-8', errors='strict' if stream is sys.stdin else 'backslashreplace')
+        return _run(options, interrupts)
+
+
+def _run(options, interrupts):
     if options.translation_jsonl:
         from .translation import run_translation_jsonl
         return run_translation_jsonl(options.profile)
@@ -337,18 +160,13 @@ def main(argv=None, *, interrupts=None):
         else:
             from .jsonl_api import serve
         return serve(options, interrupts=interrupts)
-    if options.describe:
-        from .registry import describe
-
-        details = describe(options.describe)
-        print(json.dumps(details, ensure_ascii=False, indent=2))
-        return 0 if len(details) > 2 else 2
     if options.analysis:
         from .analysis_mode import cli_analysis
 
         return cli_analysis(options)
     if options.analysis_root or options.analysis_log:
         parser().error('--analysis-root/--analysis-log require --analysis')
+
     root = None
     vm = None
     console = None
@@ -833,17 +651,13 @@ def main(argv=None, *, interrupts=None):
     return result
 
 
-def entrypoint():
+def entrypoint(options=None):
     from .cli_interrupts import CLIInterrupts
 
-    if _jsonl_requested(None):
-        for stream in (sys.stdin, sys.stdout):
-            if hasattr(stream, "reconfigure"):
-                stream.reconfigure(encoding="utf-8", errors="strict" if stream is sys.stdin else "backslashreplace")
     interrupts = CLIInterrupts()
     try:
         with interrupts:
-            result = main(interrupts=interrupts)
+            result = main(interrupts=interrupts, options=options)
     except KeyboardInterrupt:
         result = 130
     # Include a receipt during input-mode or Python-handler restoration. After

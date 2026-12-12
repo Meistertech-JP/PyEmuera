@@ -64,7 +64,10 @@ def key_name(profile):
 
 
 def read_profile(path):
-    with Path(path).open("rb") as stream:
+    # Bundled resources may be Traversables inside the running zipapp.
+    if isinstance(path, (str, os.PathLike)):
+        path = Path(path)
+    with path.open("rb") as stream:
         raw = stream.read(1024 * 1024)
         if len(raw) == 1024 * 1024:
             raise ValueError("Profile too large")

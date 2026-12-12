@@ -16,7 +16,7 @@ from tools.reference_gui.wire import Pipe, PROTOCOL, read_record, replay
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "tools/reference_gui"
-WORK = ROOT / ".work/3.2.0/reference-gui-tests"
+WORK = ROOT / ".work/3.5.0/reference-gui-tests"
 
 # Deliberately a wire fixture. The separate integration test launches the product.
 WIRE_FIXTURE = """

@@ -19,7 +19,7 @@ from tools.reference_gui.__main__ import default_engine
 from tools.reference_gui.wire import Pipe, replay
 
 ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT / ".work/3.2.0/reference-gui-tests"
+WORK = ROOT / ".work/3.5.0/reference-gui-tests"
 
 
 def backend_path():
@@ -102,7 +102,22 @@ def native_capture(canvas, path):
 class ProductTest(unittest.TestCase):
     def test_source_and_packaged_launchers(self):
         from tools.build_pyz import build
-        self.assertEqual(default_engine(ROOT), ROOT/"run_pyemuera.py")
+        embedded = getattr(sys.modules[default_engine.__module__].__loader__, "archive", None)
+        if embedded:
+            self.assertEqual(default_engine(ROOT), backend_path())
+
+        def check_folder(folder, expected):
+            # Check source / extracted runtime resolution independently of
+            # the GUI embedded in the executable running this suite.
+            actual = subprocess.check_output(
+                [sys.executable, "-B", "-S", "-c",
+                 "import sys; from pathlib import Path; "
+                 "from tools.reference_gui.wire import default_engine; "
+                 "print(default_engine(Path(sys.argv[1])).name)", str(folder)],
+                cwd=ROOT, text=True)
+            self.assertEqual(actual.strip(), expected)
+
+        check_folder(ROOT, "run_pyemuera.py")
         WORK.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=WORK) as temp:
             root = Path(temp)
@@ -112,7 +127,7 @@ class ProductTest(unittest.TestCase):
                 build(ROOT, root/"PyEmuera.pyz")
             client = root/"tools/reference_gui"
             shutil.copytree(ROOT/"tools/reference_gui", client)
-            self.assertEqual(default_engine(root), root/"PyEmuera.pyz")
+            check_folder(root, "PyEmuera.pyz")
             trace = root/"record.jsonl"
             cmd = [sys.executable, "-B", "-S", "-u", str(client), str(root)]
             peer = Pipe(cmd + ["--stdio", "--record", str(trace)])

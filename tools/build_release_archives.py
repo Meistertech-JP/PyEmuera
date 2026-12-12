@@ -15,7 +15,7 @@ import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '3.2.0'
+VERSION = '3.5.0'
 STAMP = (2026, 10, 28, 0, 0, 0)
 
 

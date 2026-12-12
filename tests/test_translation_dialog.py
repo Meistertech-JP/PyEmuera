@@ -276,7 +276,10 @@ class DialogTest(unittest.TestCase):
         self.assertTrue(all(valid for _, valid in self.requests))
 
     def test_profile_round_trip_and_game_file_separation(self):
-        source = BUNDLED_PROFILES / "local-plamo3.json"
+        # The file picker returns filesystem paths. A bundled profile can
+        # also be a zipfile.Path inside the executable.
+        source = self.folder / "local-plamo3.json"
+        source.write_bytes((BUNDLED_PROFILES / source.name).read_bytes())
         self.assertEqual(self.choose_file("import", source), self.d.t("imported"))
         self.assertEqual(self.run_action("save"), self.d.t("saved"))
         out = self.folder / "export.json"
