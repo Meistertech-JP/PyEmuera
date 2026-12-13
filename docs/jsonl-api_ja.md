@@ -1,10 +1,12 @@
-# PyEmuera 3.2.0 JSONL API v1
+# PyEmuera 3.5.0 JSONL API v1
 
 [English](jsonl-api.md)
 
 画像やマウス入力を扱うフロントエンドには [GUI プロトコル v2](gui-protocol_ja.md) を使用します。表示テキストの翻訳には[翻訳サービス](translation-jsonl_ja.md)を利用できます。
 
 ## 起動と通信
+
+3.5.0 開発版の単体 pyz では、`--jsonl-api` でランタイムだけを起動します。版の指定を省略した場合も `--jsonl-version 1` を付けた場合も v1 です。`--gui`、`--cli`、`--translation-jsonl` は併用できません。ゲームのパスだけを渡すと通常の CLI で起動します。
 
 ```sh
 python PyEmuera.pyz "variant-folder" --jsonl-api
@@ -50,11 +52,12 @@ python PyEmuera.pyz "variant-folder" --jsonl-api
 
 ## Python と Node.js の実行例
 
-[Python](jsonl-example.py) と [Node.js](jsonl-example.mjs) のクライアントは、同梱の「ぱみゅーら散歩帳」の最初の入力待ちで状態・選択肢・`RESULT` を読み、整数 9 を送信して終了します。タイトルメニューは文字出力なので、選択肢一覧は空です。ソースのルートで次のように実行します。実行用 ZIP ではバリアントのパスは `sample` です。
+[Python](jsonl-example.py) と [Node.js](jsonl-example.mjs) のクライアントは、同梱の「ぱみゅーら散歩帳」の最初の入力待ちで状態・選択肢・`RESULT` を読み、整数 9 を送信して終了します。タイトルメニューは文字出力なので、選択肢一覧は空です。ソースのルートで実行してください。1 行目は API の直接起動、2 行目と 3 行目は各クライアントの実行例です。実行用 ZIP ではバリアントのパスは `sample` です。クライアントのサンプルコードはソース版にあります。
 
 ```sh
+python PyEmuera.pyz examples/smoke --jsonl-api
 python docs/jsonl-example.py PyEmuera.pyz examples/smoke
 node docs/jsonl-example.mjs python PyEmuera.pyz examples/smoke
 ```
 
-環境に応じて `python` を `python3` に置き換えてください。
+環境に応じて `python` を `python3` に置き換えてください。API の回帰試験は `python -X utf8 -m unittest discover -s tests -p test_jsonl_api.py` で実行できます。

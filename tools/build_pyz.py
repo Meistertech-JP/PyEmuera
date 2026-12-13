@@ -15,6 +15,16 @@ DOCUMENTS = (
     'SOURCES.md', 'THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_MS_NLS_NOTICE_ja.md',
     'SOURCE_AUDIT_1824.json', 'SOURCE_AUDIT_1824_v24.json',
 )
+GUI_FILES = (
+    '__init__.py', '__main__.py', 'chunks.py', 'cli_switch.py', 'client.py', 'credentials.py',
+    'debug_dialog.py', 'debug_watch.py', 'diagnostics.py', 'dialogs.py', 'i18n.py', 'instances.py',
+    'macros.py', 'main_dialogs.py', 'main_input.py', 'menus.py', 'pictures.py',
+    'settings_labels.py', 'settings_values.py', 'tk_host.py', 'tooltip.py',
+    'translation_dialog.py', 'translation_labels.py', 'translation_layout.py',
+    'translation_profiles.py', 'ui_settings.py',
+    'ui_strings.json', 'virtual_keys.py', 'wire.py',
+)
+PROFILES = ('deepl-free.json', 'local-plamo2.json', 'local-plamo3.json', 'openai.json')
 
 
 def source_members(root):
@@ -25,8 +35,13 @@ def source_members(root):
                 raise ValueError('Build input symlink: ' + str(path))
             if path.is_file() and '__pycache__' not in path.parts and path.suffix not in ('.pyc', '.pyo'):
                 files[path.relative_to(root).as_posix()] = path.read_bytes()
-    for name in DOCUMENTS:
-        files[name] = (root / name).read_bytes()
+    for name in (*DOCUMENTS, 'tools/__init__.py',
+                 *('tools/reference_gui/' + f for f in GUI_FILES),
+                 *('examples/translation/' + f for f in PROFILES)):
+        path = root / name
+        if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
+            raise ValueError('Build input symlink: ' + str(path))
+        files[name] = path.read_bytes()
     files['__main__.py'] = (root / 'tools/zipapp_inputs/__main__.py').read_bytes()
     return files
 

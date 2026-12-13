@@ -31,6 +31,10 @@ pyz = args.pyz.resolve()
 os.environ['PYEMUERA_TEST_PYZ'] = str(pyz)
 sys.path[:0] = [str(pyz), str(ROOT / 'tests'), str(ROOT)]
 import pyemuera
+import tools
+# The standalone pyz owns the GUI. Build/release helpers used only by
+# tests remain source-only. Resolve these after the archive members.
+tools.__path__.append(str(ROOT / 'tools'))
 assert pyemuera.__file__.replace('\\', '/').startswith(str(pyz).replace('\\', '/') + '/')
 suite = unittest.defaultTestLoader.discover(
     str(ROOT / 'tests'),
@@ -47,9 +51,15 @@ def flatten(suite):
             yield item.id()
 ids = list(flatten(suite))
 previous_ids = json.loads((PUBLIC_SUITE/'expected-3678-ids.json').read_bytes())
-additions_path = PUBLIC_SUITE / 'release-3.2.0-additions.json'
-additions = json.loads(additions_path.read_bytes())
-assert additions == sorted(set(additions)) and not set(previous_ids).intersection(additions)
+baseline_320 = PUBLIC_SUITE / 'release-3.2.0-additions.json'
+assert hashlib.sha256(baseline_320.read_bytes()).hexdigest() == '021c74ba371374131c9490514fcbb95e4ed9c029814ab074faac644d65bebef7'
+added_320 = json.loads(baseline_320.read_bytes())
+assert len(added_320) == 365 and added_320 == sorted(set(added_320))
+additions_path = PUBLIC_SUITE / 'release-3.5.0-additions.json'
+added_350 = json.loads(additions_path.read_bytes())
+assert added_350 == sorted(set(added_350)) and not set(added_350).intersection(added_320)
+additions = added_320 + added_350
+assert not set(previous_ids).intersection(additions)
 assert sorted(ids) == sorted(previous_ids + additions), 'Exact test ID union mismatch'
 all_discovered_ids=ids[:]
 scope_path=PUBLIC_SUITE/'test-scope-native56-v2.json'
@@ -61,7 +71,9 @@ initial=set(json.loads(initial_path.read_text(encoding='utf-8')))
 char=set(scope['characterization_ids']); release=set(scope['release_ids']); discovered=set(ids)
 assert len(previous_ids)==scope['all_count']==3947 and len(char)==22 and len(release)==scope['release_count']==3925
 assert release | char == set(previous_ids)
-release.update(additions)
+release.update(added_320)
+assert len(release) == 4290
+release.update(added_350)
 assert len(ids) == len(discovered) == scope['all_count'] + len(additions)
 assert char=={entry['id'] for entry in scope['entries']} and char<=discovered
 assert not initial&char and initial<=release and not release&char and release|char==discovered
@@ -89,7 +101,7 @@ class Recorded(unittest.TextTestResult):
         # Tk values can be part of cycles after a window is destroyed.
         # Collect on the owner thread between tests rather than in a pipe worker.
         if self.testsRun % 64 == 0 or test.id().startswith(('test_gui_', 'test_reference_gui',
-                                                           'test_translation_dialog')):
+                                                           'test_translation_dialog', 'test_350_')):
             gc.collect()
         super().startTest(test)
 
@@ -146,6 +158,7 @@ summary = {
     'suite': args.suite,
     'all_discovered_test_ids': all_discovered_ids,
     'scope_manifest_sha256': hashlib.sha256(scope_path.read_bytes()).hexdigest(),
+    'release_320_additions_sha256': hashlib.sha256(baseline_320.read_bytes()).hexdigest(),
     'release_additions_sha256': hashlib.sha256(additions_path.read_bytes()).hexdigest(),
     'unique_passed': outcome_counts['PASS'],
     'version': pyemuera.__version__,

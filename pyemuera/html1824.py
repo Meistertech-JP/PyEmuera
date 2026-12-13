@@ -99,6 +99,7 @@ class MarkupStyle:
     focus: int = 0xFFFF00
     button: tuple | None = None
     element: str | None = None
+    explicit_color: bool = False
 
 
 def shape_tag(vm, name, parameters):
@@ -197,6 +198,7 @@ def parse_html(text, default_color=0xC0C0C0, default_font='monospace', *, gui=Fa
             f.get('bcolor', 0xFFFF00),
             button,
             element,
+            explicit_color=gui and "color" in f,
         )
         runs.append((value, st))
         seen_text = True
@@ -407,6 +409,7 @@ def execute(vm, spec, arg):
         old_button = con.button_context
         old_style = con.style_override
         old_focus = con.html_focus
+        old_explicit = con.html_explicit_color
         old_group = con._display_group
         try:
             # Emuera marks only the first display row from HTML_PRINT as a
@@ -421,6 +424,7 @@ def execute(vm, spec, arg):
                 con.style_override = (st.color, old['bgcolor'], st.bits)
                 vm.ui['font'] = st.font
                 con.html_focus = st.focus
+                con.html_explicit_color = st.explicit_color
                 con.button_context = st.button
                 if st.element is None:
                     con.write(text)
@@ -433,6 +437,7 @@ def execute(vm, spec, arg):
             con.style_override = old_style
             con.button_context = old_button
             con.html_focus = old_focus
+            con.html_explicit_color = old_explicit
             con._display_group = old_group
         return True
     return False

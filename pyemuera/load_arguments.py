@@ -613,12 +613,15 @@ class StaticContext:
         spec = command_spec(op) or {}
         if op == '_ASSIGN':
             self.assignment(arg)
+        elif op == 'REPEAT':
+            from .load_builders import integer_terms
+
+            return integer_terms(self, op, arg)
         elif op in (
             'IF',
             'ELSEIF',
             'SIF',
             'WHILE',
-            'REPEAT',
             'LOOP',
             'ASSERT',
             'SKIPDISP',
@@ -704,6 +707,7 @@ class StaticContext:
             self.expression(op + '(' + arg + ')')
         elif op in (
             'RETURN',
+            'PRINT_RECT',
             'ADDCHARA',
             'DELCHARA',
             'SWAPCHARA',
@@ -716,6 +720,36 @@ class StaticContext:
         else:
             return 'handler_contract_pending'
         return 'syntax_and_known_types_checked'
+
+
+_BACK_COMPAT_ARGUMENTS = frozenset({
+    'REPEAT', 'RETURN', 'PRINT_RECT', 'ADDCHARA', 'ADDSPCHARA', 'DELCHARA',
+    'ADDCOPYCHARA', 'PICKUPCHARA',
+})
+
+
+def _compatibility_warning(context, op, arg, start):
+    # ArgumentBuilder.cs checks after type checking and constant reduction.
+    # The load pass owns these warnings. Never evaluate a live operand here.
+    count = len(context.plans) - start
+    if not count:
+        return
+    node = context.plans[start][1]
+    if op == 'REPEAT':
+        if node[0] != 'lit' or node[1] > 0:
+            return
+        text = '0回以下のREPEATです。(eramakerではエラーになります)'
+    elif not all(split_args(arg)[:-1]):
+        return  # A missing interior operand is not a successful INT_ANY.
+    elif count > 1:
+        text = op + 'の引数に複数の値が与えられています(eramaker：非対応です)'
+    elif op != 'RETURN' or node[0] == 'lit':
+        return
+    elif node[0] == 'var':
+        text = 'RETURNの引数に変数が渡されています(eramaker：常に0を返します)'
+    else:
+        text = 'RETURNの引数に数式が渡されています(eramaker：Emueraとは異なる値を返します)'
+    context.warning(0, op + '命令:' + text, 'eramaker_compatibility')
 
 
 def analysis_functions(program):
@@ -858,6 +892,8 @@ def compile_arguments(vm):
                     if contract.get('load_argument_contract')
                     else context.statement(op, arg)
                 )
+                if op in _BACK_COMPAT_ARGUMENTS and program.warn_back_compatibility:
+                    _compatibility_warning(context, op, arg, before)
             except VarSizeMacroReadError as fault:
                 origin = fn.location
                 source = program.original_source[origin.path][origin.line - 1]

@@ -18,7 +18,7 @@ def checked_terms(context, op, arg, expected):
         if expected == INT:
             suffix = (
                 ''
-                if command_spec(op)['load_argument_contract'].get('is_extended')
+                if command_spec(op).get('load_argument_contract', {}).get('is_extended')
                 else 'がeramakerの動作は不定です'
             )
             context.warning(
@@ -138,6 +138,7 @@ def call_terms(context, op, arg):
         ]
         context.infer(('call', target.upper(), tuple(nodes)))
     elif known:
+        context.vm.program.check_event_call(target.upper())
         function = context.vm.program.functions[target.upper()][0]
         check_reference_arguments(context, function, syntax.arguments, actual_types)
     return (

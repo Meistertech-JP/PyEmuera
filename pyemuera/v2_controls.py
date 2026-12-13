@@ -131,11 +131,11 @@ def serialization(row, value, current):
 
 
 class Settings:
-    def __init__(self, vm):
+    def __init__(self, vm, *, root=None, encoding=None):
         self.vm = vm
-        self.root = vm.root.resolve()
-        self.encoding = vm.data.encoding
-        self.debug_active = self.debug_values() if vm.program.debug else {}
+        self.root = vm.root.resolve() if vm is not None else root
+        self.encoding = vm.data.encoding if vm is not None else encoding
+        self.debug_active = self.debug_values() if vm is not None and vm.program.debug else {}
 
     def debug_values(self):
         _, text, _, _ = config_file(self.root, "debug/debug.config", self.encoding)
@@ -164,13 +164,19 @@ class Settings:
 
     def dispatch(self, method, p):
         scope = p.get("scope", "main")
+        if self.vm is None and not (method == "config.get" and scope == "main"
+                                    and p.get("key") == "AllowMultipleInstances"):
+            raise ProtocolError("not_attached", "Attach before using game operations")
         if scope not in ("main", "debug"):
             raise ProtocolError("invalid_scope", "Use main or debug")
         if scope == "debug" and not self.vm.program.debug:
             raise ProtocolError("debug_disabled", "Debug mode required")
         table = MAIN if scope == "main" else DEBUG
-        active = self.vm.data.config if scope == "main" else self.debug_active
         persisted = self.main_values() if scope == "main" else self.debug_values()
+        if self.vm is None:
+            active = persisted  # Startup snapshot. No program or VM has been created.
+        else:
+            active = self.vm.data.config if scope == "main" else self.debug_active
         locked = self.fixed_keys() if scope == "main" else set()
         relative = "debug/debug.config"
         if scope == "main":

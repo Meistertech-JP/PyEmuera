@@ -1,75 +1,85 @@
 # PyEmuera (Pamyura)
 
-[日本語](README_ja.md) · [Download 3.2.0](https://github.com/Meistertech-JP/PyEmuera/releases/tag/v3.2.0) · [Changelog](CHANGELOG.md)
+[日本語](README_ja.md) · [Releases](https://github.com/Meistertech-JP/PyEmuera/releases) · [Changelog](CHANGELOG.md)
 
-PyEmuera runs Emuera games (variants) in Python. It is an independent implementation that follows the behavior of Emuera 1.824+v24.
+PyEmuera runs Emuera games (variants) in Python. PyEmuera targets compatibility with Emuera 1.824+v24. Extensions specific to EE and EM are outside its scope.
 
-In 3.2.0 you can play in a window with graphics and clickable buttons. Turn on translation to read the original text and a translation together.
+PyEmuera 3.5.0 opens the graphical interface by default for interactive play. It supports images, mouse controls and keyboard input.
 
-![The reference GUI displays a lake scene and the English translation below the Japanese dialogue.](docs/images/translation.png)
+![Playing the bundled sample with the English interface in PyEmuera 3.5.0](docs/images/pyemuera-350-en.png)
 
-## Play your first game on Windows
+## Start a game
 
-1. Install [Python for Windows](https://www.python.org/downloads/windows/) 3.10 or later. You can check the version by opening Python from the Start menu.
-2. Download `PyEmuera-3.2.0-runtime.zip` from the [release page](https://github.com/Meistertech-JP/PyEmuera/releases/tag/v3.2.0). Right-click the ZIP and select **Extract All**.
-3. Open your game folder. Copy `PyEmuera.pyz` from the extracted files into the folder that contains `ERB` and `CSV`. **Double-click `PyEmuera.pyz`** to play in a text window. You can keep the original `Emuera.exe`.
+**Put `PyEmuera.pyz` in your game folder and double-click it** to start the GUI. On Windows, follow these steps.
 
-```text
-Game folder
-├─ ERB/
-├─ CSV/
-├─ emuera.config    (if present)
-├─ Emuera.exe       (if present)
-└─ PyEmuera.pyz     ← copy here
-```
+1. **Install Python**
+   Use [Python for Windows](https://www.python.org/downloads/windows/) 3.10 or later with Tcl/Tk. If you already have Python, make sure Windows opens `.pyz` files with a Python installation that includes Tk.
+2. **Copy one file**
+   Get `PyEmuera.pyz` from [Releases](https://github.com/Meistertech-JP/PyEmuera/releases) or extract it from the runtime ZIP. Place it beside the game's `ERB` and `CSV` folders. You can keep `Emuera.exe`. The GUI is built in, so you can leave out the separate `tools` and `examples` folders required by the 3.2.0 reference GUI.
+3. **Double-click `PyEmuera.pyz`**
+   If a folder picker appears, select the folder containing the game's `ERB` directory. The interface starts in Japanese. Choose **PyEmuera → 表示言語 → English** to switch languages.
 
-If Windows asks which app to use, choose Python under **Open with**. If double-clicking fails or you prefer to keep the files separate, **drag the entire game folder onto `Start_PyEmuera.bat`** in the extracted runtime.
+Saving game settings or macros updates files shared with Emuera. Try a copy of your game first.
 
-![Playing the bundled Walkbook sample in a Windows console](docs/images/game-cli.png)
-
-## Play in a window with graphics and mouse controls
-
-1. Place `PyEmuera.pyz`, the entire `tools` folder and the `examples` folder (translation profiles) from the same runtime ZIP in your game folder. If those folders already exist, use the alternative below.
-2. In that folder, Shift-right-click an empty area and open PowerShell. You can also type `cmd` in the File Explorer address bar and press Enter.
-3. Enter the following command. The dot means the game folder you just opened.
-
-```console
-python -m tools.reference_gui . --engine PyEmuera.pyz
-```
-
-The GUI needs Python with Tcl/Tk and a graphical display. Run `python -m tkinter` to check that a small window opens. Try a copy of the game first if you want to keep settings and macros untouched. Saving them in the GUI can update files shared with Emuera.
-
-| Pamyura Walkbook, included in the runtime | Sprite rendering in a short ERB example |
-| --- | --- |
-| ![Buying a map and walking in the park](docs/images/game-gui.png) | ![A sunset over a lake in a scene written for these screenshots](docs/images/sprite-gui.png) |
-
-### Run from the extracted runtime folder
-
-To keep the game separate, run either command below from the extracted runtime folder. Replace `variant-folder` with the path to your game. The first command opens the text version and the second starts the GUI. On Linux, use `python3` if needed.
-
-```sh
-python PyEmuera.pyz "variant-folder"
-python -m tools.reference_gui "variant-folder" --engine PyEmuera.pyz
-```
+On Linux, install Python and Tkinter, then run `python3 PyEmuera.pyz` in the game folder. To check for Tk support, run `python -m tkinter` (`python3 -m tkinter` on Linux) and look for a small test window.
 
 ## Translate on-screen text
 
 Choose **PyEmuera → 表示言語 → English**, then **Translation → Translation settings…**. Select DeepL Free or Pro, OpenAI, LM Studio (including PLaMo Translate), or your own OpenAI-compatible API. Choose the languages and supply the endpoint, model and API key as needed. Check the connection and enable translation to translate eligible text automatically.
 
-![Translation settings for PLaMo 3 Translate in LM Studio](docs/images/translation-settings.png)
+Drag the divider above the translation pane to resize it. Under **Translation**, you can hide the pane, detach it and reattach it. **Translation appearance…** controls the font, size and colors. Hiding the pane leaves the service running. Stop translation in the settings to stop sending text.
 
 Right-click text to translate a specific line. Use Shift + right-click while waiting to advance a message. During `INPUTMOUSEKEY`, the game receives the right-click. Translation leaves the original text, player input, button values and saves unchanged.
 
 Ordinary play works offline. Translation sends eligible text, including any names displayed in it, to the selected endpoint. Remote services require internet access. Use an existing API key or enter one for this session. If you choose to save a key, Windows stores it in your user environment and Linux uses a private plain-text file in your settings directory. The GUI asks before replacing an existing value. Programs running as the same user can read saved keys. [Translation setup](docs/gui-jsonl.md)
 
-## What's new in 3.2.0
+<details>
+<summary>View translation settings and examples</summary>
 
-- The independent reference GUI supports backgrounds, sprites, animation, mouse and keyboard input, settings, diagnostics, restart and exit. It serves as a reference for a future full GUI. Audio playback is unsupported.
-- Windows uses GDI+ for graphics. Linux and other systems can use a portable implementation. JPEG and metafile support depends on the encoding and drawing commands. Glyphs and text widths depend on the installed fonts.
-- Fixes bring input history during waits, save handling, expression evaluation order and syntax diagnostics closer to the behavior observed in Emuera.
-- Terminal play and JSONL v1 remain available. JSONL v2 lets external clients display frames and images and handle input. Translation runs in a separate process.
+These screenshots use sample text and prepared translations.
 
-We ran the formal CPython suite on Windows 10 and Linux. During development we also tested image display, dialogue and the return from battle in selected games with CPython and PyPy on both systems. See [features and tested scope](docs/features.md).
+![Translation service setup](docs/screenshots/translation-setup.png)
+
+![Docked translation panel](docs/screenshots/translation-docked.png)
+
+![Separate translation window](docs/screenshots/translation-detached.png)
+
+</details>
+
+## Use the terminal or open another game folder
+
+In the extracted runtime directory, replace `variant-folder` with the path to your game. The first command opens the GUI. The second runs in the terminal.
+
+```sh
+python PyEmuera.pyz --gui "variant-folder"
+python PyEmuera.pyz --cli "variant-folder"
+```
+
+The existing `python PyEmuera.pyz "variant-folder"` command and dropping a game folder onto `Start_PyEmuera.bat` on Windows both start the terminal version. With no arguments, interactive startup looks for a game and opens a folder picker if needed. It falls back to the terminal if Tk or a display is unavailable. Redirecting standard input or output also selects terminal mode.
+
+Choose **PyEmuera → Restart in CLI** at an ordinary input prompt to start the game over in a terminal. Cancel is the default. If you confirm, you lose unsaved progress. The option may be unavailable when a game requires mouse input or other GUI features.
+
+## What's new in 3.5.0
+
+- The standalone archive contains the GUI, runtime and translation profiles. The GUI talks to the runtime over JSONL v2. Translation runs in its own process.
+- The eight settings tabs follow Emuera's layout. Debug settings have a separate dialog. The interface language and translation pane preferences are stored separately from the game.
+- Loading skips redundant function searches. Expression evaluation takes a shorter path for ordinary local variables. See the [optimization trials in Japanese](dev/3.5.0/P2_ja.md) for the individual measurements.
+- Terminal play, JSONL v1 and v2, analysis and replay remain available. See [features and limits](docs/features.md).
+- The GUI answers text width requests sooner. Image transfers can send just the changes or a single fill color and apply lossless compression when it saves space. On Windows, GDI+ backs up a smaller region for rollback. Tk updates can convert just the changed rows.
+- On Windows, incoming messages can wake the GUI. For images with two distant groups of changed rows, Tk can skip converting the unchanged rows in between. The engine samples several parts of a chunk to decide whether to compress it.
+
+In a full RASTERB run with the same inputs on Windows 10 and CPython 3.12.10, the game reported 25.84 fps with the 3.2.0 reference GUI and 34.81 fps with the 3.5.0 GUI. These are single runs, not monitor refresh rates. Average GUI process CPU use went from 19.0% to 42.0% of one logical processor. Throughput and CPU use depend on the game and environment.
+
+<details>
+<summary>View graphics and settings</summary>
+
+![Images and sprites](docs/screenshots/graphics.png)
+
+![Eight tabs for game settings](docs/screenshots/settings.png)
+
+![Separate debug settings](docs/screenshots/debug.png)
+
+</details>
 
 ## Bundled games
 
@@ -93,13 +103,15 @@ For terminal play, you can also use PyPy with a supported Python version. Its JI
 pypy3 PyEmuera.pyz "variant-folder"
 ```
 
+For the GUI, test the same interpreter with `pypy3 -m tkinter`. On Linux, use a PyPy build with working Tk bindings and matching Tcl/Tk libraries and script files. A working CPython Tk installation alone is insufficient.
+
 [BadAppleERB v1.0.0](https://github.com/Meistertech-JP/BadAppleERB/releases/tag/v1.0.0) reconstructs the Bad Apple!! silhouettes in ERB and draws them as text in a 79-column by 24-row terminal. Its 6,573 frames span 3 minutes 39.1 seconds on a 30 fps timeline. The published Windows and Linux bundles ship with PyEmuera 3.0.0 and PyPy 8.0.1 (Python 3.12.15).
 
 With PyEmuera 3.1.0, the full time-synchronized playback averaged **29.4 fps with PyPy 8.0.1** and **5.9 fps with CPython 3.12.10** in an 80×25 Windows 10 ConPTY terminal.
 
 ## Smartphones
 
-To try the text version in a Python 3.10 or later terminal app, run `python PyEmuera.pyz "variant-folder"` where the app can read game files and write saves. We have not tested 3.2.0 on smartphones.
+To try the text version in a Python 3.10 or later terminal app, run `python PyEmuera.pyz "variant-folder"` where the app can read game files and write saves. We have not tested 3.5.0 on smartphones.
 
 ## Saving in Emuera formats
 
@@ -118,10 +130,10 @@ Saving settings from the GUI writes `emuera.config` or `debug/debug.config` in t
 
 - [Command-line options](docs/cli.md) · [GUI controls](docs/gui-jsonl.md) · [Features](docs/features.md) · [Changelog](CHANGELOG.md)
 - [JSONL v1](docs/jsonl-api.md) · [JSONL v2](docs/gui-protocol.md) · [Translation service](docs/translation-jsonl.md)
-- [Compatibility notes in Japanese](COMPATIBILITY_ja.md) · [Architecture in Japanese](ARCHITECTURE_ja.md) · [Emuera Compatibility Survey](https://github.com/Meistertech-JP/Emuera-Compatibility-Survey)
+- [Compatibility notes in Japanese](COMPATIBILITY_ja.md) · [Architecture in Japanese](ARCHITECTURE_ja.md) · [Emuera Compatibility Survey](https://github.com/Meistertech-JP/Emuera-Compatibility-Survey/releases/tag/v1.3.0)
 - [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Sources](SOURCES.md)
 
-The source code and tests are in `PyEmuera-3.2.0-source.zip`. These recordings show earlier terminal examples.
+For the source and tests, download `PyEmuera-3.5.0-source.zip` from the release assets. GitHub’s automatic “Source code” archives have different contents. These recordings show earlier terminal examples.
 
 ![Terminal gameplay](docs/images/gameplay-demo.webp)
 ![Real-time wireframe rendering in ERB](docs/images/wireframe-demo.webp)

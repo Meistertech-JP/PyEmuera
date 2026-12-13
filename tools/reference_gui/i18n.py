@@ -1,9 +1,9 @@
 """Look up interface text independently of the ERB and translation languages."""
 import json
-from pathlib import Path
+from importlib.resources import files
 
 
-MESSAGES = json.loads(Path(__file__).with_name("ui_strings.json").read_text(encoding="utf-8"))
+MESSAGES = json.loads((files(__package__) / "ui_strings.json").read_text(encoding="utf-8"))
 
 
 def text(language, key, **values):

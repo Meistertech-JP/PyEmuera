@@ -1,8 +1,52 @@
 """Receive one immutable snapshot or asset without partially publishing it."""
 import base64
+import binascii
+import zlib
 
 
 CHUNK = 192 * 1024
+
+
+def restore_delta(meta, delta, assets):
+    """Return complete immutable pixels or fall back to reading the pinned revision."""
+    try:
+        aid = meta["asset_id"]
+        if not aid.startswith("g:") or delta["asset_revision"] != meta["asset_revision"]:
+            return None
+        old, pixels = assets[aid, delta["base_revision"]]
+        if (any(old[k] != meta[k] for k in ("width", "height", "format", "stride", "alpha"))
+                or len(pixels) != meta["total_bytes"]):
+            return None
+        spans = delta["spans"]
+        if not isinstance(spans, list) or len(spans) > 2048 or len(delta["data"]) > 87384:
+            return None
+        data = base64.b64decode(delta["data"], validate=True)
+        if "solid" in delta:
+            if delta["solid"] is not True or spans or len(data) != 4:
+                return None
+            output = data * (len(pixels) // 4)
+            return output if binascii.crc32(output) == delta["crc32"] else None
+        if len(data) > 65536:
+            return None
+        pos = end = 0
+        # Join slices directly into the next immutable buffer. Avoid allocating
+        # a second full-size mutable copy of a potentially large background.
+        source = memoryview(pixels)
+        pieces = []
+        for start, size in spans:
+            if (type(start) is not int or type(size) is not int or start < end or size <= 0
+                    or start % 4 or size % 4 or start + size > len(pixels) or pos + size > len(data)):
+                return None
+            pieces.extend((source[end:start], data[pos:pos + size]))
+            end = start + size
+            pos += size
+        pieces.append(source[end:])
+        output = b"".join(pieces) if spans else pixels
+        if pos == len(data) and binascii.crc32(output) == delta["crc32"]:
+            return output
+    except (KeyError, TypeError, ValueError, binascii.Error):
+        pass
+    return None
 
 
 def fetch(request, method, identity, byte_limit, done, *, size=None, failed=None):
@@ -85,9 +129,17 @@ def fetch_known_size(request, method, identity, size, byte_limit, done, *, faile
                 raise ValueError("Received a chunk of a different revision or size")
             length = pending.pop(start, None)
             if (length is None or answer.get("offset") != start or answer.get("length") != length
-                    or len(answer["data"]) != 4 * ((length + 2) // 3)):
+                    or len(answer["data"]) > 4 * ((length + 2) // 3)):
                 raise ValueError("Invalid, duplicate or unexpected chunk range")
+            encoding = answer.get("encoding", "base64")
             raw = base64.b64decode(answer["data"], validate=True)
+            if encoding == "zlib+base64" and method == "asset.read":
+                stream = zlib.decompressobj()
+                raw = stream.decompress(raw, length + 1)
+                if not stream.eof or stream.unused_data or stream.unconsumed_tail:
+                    raise ValueError("Incomplete, trailing or oversized zlib data")
+            elif encoding != "base64":
+                raise ValueError("Unexpected chunk encoding")
             if len(raw) != length:
                 raise ValueError("Invalid chunk size")
             data[start:start + length] = raw

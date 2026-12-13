@@ -119,6 +119,14 @@ class MenuSetupTest(SetupCase):
         app.translation = app.change_profile_id = app.translation_generation = None
         app.next_id = 0
         app.status, app.transcript, app.translation_pane, app.translation_menu = Mock(), Mock(), Mock(), Mock()
+        app.ui_language = "ja"
+        app.gui_settings = {"translation_visible": True, "translation_detached": False}
+        app.translation_split, app.translation_slot = Mock(), Mock()
+        app.translation_split.panes.return_value = ()
+        app.display_area = Mock()
+        app.display_area.cget.return_value = Mock(__str__=lambda obj: "400")
+        app._was_enabled = app.translation_visible = app.translation_detached = False
+        app.translation_window = None
         app.translated = {}
         app.update_hover = Mock()
         app.session, app.epoch = "game", "1"
@@ -134,10 +142,12 @@ class MenuSetupTest(SetupCase):
         root.bindtags.return_value = ()
         root.winfo_children.return_value = []
         with patch.object(self.client, "tk") as widgets, patch.object(self.client, "ttk"), \
+                patch("tools.reference_gui.main_input.ttk"), \
                 patch.object(self.client, "TkHost"), patch.object(self.client, "Tooltip"), \
                 patch.object(self.client, "DiagnosticPanel"), \
                 patch.object(GameClient, "install_menubar") as install, \
                 patch.object(self.client, "Pipe") as pipe:
+            self.client.ttk.Frame.return_value.cget.return_value = 0
             app = GameClient(root, Mock(), game=self.folder)
         widgets.Menu.return_value.add_cascade.assert_called_once_with(label="翻訳", menu=app.translation_menu)
         install.assert_called_once_with(widgets.Menu.return_value)
@@ -150,8 +160,11 @@ class MenuSetupTest(SetupCase):
         with patch.object(self.client.tk, "Menu", side_effect=[bar, submenu]):
             app.add_translation_menu()
         bar.add_cascade.assert_called_once_with(label="翻訳", menu=submenu)
-        actions = {c.kwargs["label"]: c.kwargs["command"] for c in submenu.add_command.call_args_list}
+        actions = {c.kwargs["label"]: c.kwargs["command"] for c in submenu.add_command.call_args_list if "label" in c.kwargs}
         self.assertEqual(list(actions), ["翻訳設定…", "翻訳を有効にする"])
+        # Layout commands are constructed once. Their language and state
+        # are applied by entryconfigure, including after every profile swap.
+        self.assertEqual(submenu.add_command.call_count, 6)
         workers = []
         def launch(command, *, env):
             if workers:

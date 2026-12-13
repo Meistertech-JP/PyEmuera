@@ -1,6 +1,6 @@
 """Render RGBA8 views of immutable wire assets, including sprite crops."""
 from collections import OrderedDict
-from tkinter import TclError
+from tkinter import PhotoImage, TclError
 from .tk_host import rgba_image
 
 
@@ -117,6 +117,56 @@ def crop_pixels(asset, source, width, height):
     return bytes(out)
 
 
+class FrameAssets(dict):
+    """Only the deltas already validated against the current immutable frame."""
+    def __init__(self):
+        super().__init__()
+        self.updates = {}
+
+
+def stage_update(canvas, previous, w, h, delta, pixels):
+    """Prepare a separate Tk image. Never modify a visible or cached photo."""
+    spans = delta['spans']
+    if not spans and not delta.get("solid"):
+        return previous
+    if delta.get("solid"):
+        if pixels[3] != 255:
+            return None
+        image = PhotoImage(master=canvas, width=w, height=h)
+        image.put('#' + pixels[:3].hex(), to=(0, 0, w, h))
+        return image
+    stride = w * 4
+    top = spans[0][0] // stride
+    bottom = (sum(spans[-1]) + stride - 1) // stride
+    bands = [(top, bottom)]
+    if (bottom - top) * 4 > h:
+        # A large unchanged gap need not force a full RGBA conversion. Split
+        # at the widest whole-row gap, with at most two temporary Tk images.
+        if w * h < 65536 or len(spans) < 2:
+            return None
+        gap, begin, end = 0, 0, 0
+        for i in range(1, len(spans)):
+            start = (sum(spans[i - 1]) + stride - 1) // stride
+            stop = spans[i][0] // stride
+            if stop - start > gap:
+                gap, begin, end = stop - start, start, stop
+        if (bottom - top - gap) * 4 > h:
+            return None
+        bands = [(top, begin), (end, bottom)]
+    # SET, including transparent pixels. Only the separate staged copy changes.
+    image = PhotoImage(master=canvas)
+    image.tk.call(image, "copy", previous, "-compositingrule", "set")
+    for first, last in bands:
+        band = rgba_image(canvas, w, last - first, pixels[first * stride:last * stride])
+        try:
+            image.tk.call(image, "copy", band, "-to", 0, first, "-compositingrule", "set")
+        finally:
+            band.tk.call("image", "delete", band.name)
+            band.name = None
+    return image
+
+
+
 class Pictures:
     def __init__(self, canvas, raw, photo_cache=None, previous_images=None):
         self.canvas = canvas
@@ -146,7 +196,16 @@ class Pictures:
             if photo is None and self.photo_cache is not None and file_key is not None:
                 photo = self.photo_cache.get(cache_key)
             if photo is None:
-                photo = rgba_image(self.canvas, abs(w), abs(h), crop_pixels(asset, source, w, h))
+                if (self.previous_images and isinstance(self.raw, FrameAssets)
+                        and key(source) in self.raw.updates and w*h >= 16384
+                        and tuple(crop) == (0, 0, w, h) and (w, h) == (asset[0]["width"], asset[0]["height"])):
+                    delta = self.raw.updates[key(source)]
+                    old_key = (source["asset_id"], delta["base_revision"]), tuple(crop), w, h
+                    base = self.previous_images.get(old_key)
+                    if base is not None:
+                        photo = stage_update(self.canvas, base, w, h, delta, asset[1])
+                if photo is None:
+                    photo = rgba_image(self.canvas, abs(w), abs(h), crop_pixels(asset, source, w, h))
                 if self.photo_cache is not None:
                     # Dynamic revisions are reusable from the previous frame.
                     # Only content-addressed resources enter the long-lived LRU.

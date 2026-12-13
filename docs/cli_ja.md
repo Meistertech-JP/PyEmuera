@@ -1,4 +1,4 @@
-# PyEmuera 3.2.0 コマンドラインリファレンス
+# PyEmuera 3.5.0 コマンドラインリファレンス
 
 [English](cli.md)
 
@@ -6,16 +6,37 @@
 
 Python 3.10 以上が必要です。`PyEmuera.pyz` のあるフォルダーで実行するか、アーカイブへのパスを指定してください。空白を含むパスは引用符で囲みます。環境に応じて `python3` を、対応する PyPy では `pypy3` を使えます。
 
+3.5.0 の `PyEmuera.pyz` をバリアントの `ERB`・`CSV` と同じ階層に置き、対話端末から引数なしで起動すると、正式 GUI が開きます。Windows で `.pyz` が対応する Python に関連付けられていれば、ダブルクリックでも起動できます。GUI には Tkinter、Tcl/Tk と画面表示環境が必要です。
+
 ```sh
+python PyEmuera.pyz
+python PyEmuera.pyz --gui "バリアントフォルダー"
+python PyEmuera.pyz --gui --debug "バリアントフォルダー"
+```
+
+**従来どおり、ゲームのパスだけを渡すと CLI で起動します。** パスを省略して端末で遊ぶ場合は `--cli` を指定します。
+
+```sh
+python PyEmuera.pyz --cli
+python PyEmuera.pyz --cli "バリアントフォルダー"
 python PyEmuera.pyz "バリアントフォルダー"
 python PyEmuera.pyz "バリアントフォルダー/ERB"
 python PyEmuera.pyz "バリアントフォルダー/ERB/Main.ERB" --check
 python PyEmuera.pyz -h
 ```
 
-Windows では、実行用パッケージの `Start_PyEmuera.bat` にバリアントフォルダーをドラッグ＆ドロップできます。ソースツリーからは `python -m pyemuera "バリアントフォルダー"` または `python run_pyemuera.py "バリアントフォルダー"` で起動できます。Python パッケージとしてインストール済みなら `pyemuera "バリアントフォルダー"` も使えます。
+Windows で実行用 ZIP の `Start_PyEmuera.bat` にバリアントフォルダーをドラッグ＆ドロップすると、パスが位置引数として渡り、CLI で起動します。ソースツリーの `python -m pyemuera` と `python run_pyemuera.py` は引数なしでも CLI です。ソースから GUI を起動するには `python run_pyemuera.py --gui "バリアントフォルダー"` を使います。通常のパッケージインストールにはランタイムと `pyemuera` コマンドが含まれます。正式 GUI は単体 pyz またはソースから利用してください。
 
-位置引数 `game` は省略でき、指定する場合はパスを1つ渡します。`ERB` と `CSV` を含むフォルダー、`ERB` フォルダーそのもの、または単一の `.ERB` ファイルを指定できます。`ERB` フォルダーを渡すとその親がバリアントのルートになります。単一ファイルを渡すとそのファイルがスクリプトの対象になり、ファイルの親がルートになります。ファイルが `ERB` 直下にある場合は `ERB` の親がルートです。ルートには `CSV` が必要です。省略時は、現在の作業フォルダー、次にアーカイブのあるフォルダー（その他の起動方法では起動ファイルのあるフォルダー）の順で、直下に `ERB` がある場所を探します。
+位置引数 `game` は省略でき、指定する場合はパスを1つ渡します。`ERB` と `CSV` を含むフォルダー、`ERB` フォルダーそのもの、または単一の `.ERB` ファイルを指定できます。`ERB` フォルダーを渡すとその親がバリアントのルートになります。単一ファイルを渡すとそのファイルがスクリプトの対象になり、ファイルの親がルートになります。ファイルが `ERB` 直下にある場合は `ERB` の親がルートです。ルートには `CSV` が必要です。パスの先頭が `--` の場合は `--` でオプションを区切ります。
+
+`game` を省略した場合は、直下に `ERB` があるフォルダーを次の順で探します。
+
+| 起動方法 | 最初に探す場所 | 次に探す場所 | どちらにもない場合 |
+| --- | --- | --- | --- |
+| 単体 pyz の GUI | pyz のあるフォルダー | 作業フォルダー | フォルダーを選択。キャンセルするとゲームを起動せず終了 |
+| CLI | 作業フォルダー | pyz または起動ファイルのあるフォルダー | `E_NO_ERB` |
+
+引数なしで標準入力か標準出力をリダイレクトした場合や、対話端末か判定できない場合は CLI になります。Windows の `pythonw`・`pypyw` で標準ストリーム自体がない場合は GUI を起動できます。引数なしの GUI 起動時に Tk を読み込めないか、初期ウィンドウを作れない場合は CLI の規則で探し直します。ゲーム開始後に CLI で自動再実行することはありません。
 
 実行用 ZIP の同梱サンプルは `python PyEmuera.pyz sample --inputs sample/replay.txt --no-wait` で試せます。ソースツリーでは2か所の `sample` を `examples/smoke` に置き換えます。
 
@@ -23,6 +44,8 @@ Windows では、実行用パッケージの `Start_PyEmuera.bat` にバリア�
 
 | オプション | 動作 |
 | --- | --- |
+| `--gui` | GUI を明示的に起動します。ゲームのパスと `--debug` を追加できます。標準入力・出力のリダイレクトや `--inputs` などの自動処理との併用は終了コード 2 になります。Tk を起動できない場合は CLI の使い方を表示して終了コード 1 を返します。 |
+| `--cli` | 端末で実行します。Tk は不要です。 |
 | `-h`、`--help` | 使い方とオプション一覧を表示して終了します。 |
 | `--version` | エンジンのバージョンを表示して終了します。 |
 | `--describe NAME` | バリアントを読み込まず、指定した命令・関数・構文・変数の同梱仕様を JSON で表示します。名前の大文字と小文字は区別しません。例は `--describe PRINTL`。登録があれば終了コードは 0、見つからなければ 2 です。 |
@@ -31,7 +54,7 @@ Windows では、実行用パッケージの `Start_PyEmuera.bat` にバリア�
 | `--debug` | `[IF_DEBUG]` ブロックを有効にします。既定では無効です。デバッグ有効で記録された JSON リプレイでも有効になります。 |
 | `--traceback` | 端末のエラー表示に Python のトレースバックやエンジン開発用のフレーム情報を追加します。既定では無効です。 |
 
-引数の解析後、`--translation-jsonl` は翻訳サービスを起動します。`--jsonl-api` とは同時に指定できません。それ以外は `--jsonl-api`、`--describe`、`--analysis`、通常の CLI（プレイまたは `--check`）の順で実行モードが決まります。`--jsonl-api` の既定は v1 で、`--jsonl-version 2` を指定すると v2 になります。このオプションは `--jsonl-api` と併用します。`--profile` は `--translation-jsonl` 専用です。ヘルプとバージョン表示は引数の解析中に終了します。
+`--gui`、`--cli`、`--jsonl-api`、`--translation-jsonl` は相互排他です。ヘルプと版表示は引数の解析中に終了し、`--describe` は解析後、サービスやゲームの起動前に処理します。`--jsonl-version` は `--jsonl-api` 専用、`--profile` は `--translation-jsonl` 専用です。`--gui` を付けない静的検査・解析・入力再生・記録・レポート出力などはこれまでどおり端末で実行できます。`--debug` だけでも GUI は開きません。
 
 ## 入力・リプレイ・VM の実行上限
 
@@ -103,4 +126,8 @@ python PyEmuera.pyz --analysis "対象A.ERB" "対象B.ERB" --analysis-root "バ�
 
 ## GUI と翻訳サービス
 
-ゲームの標準入出力を GUI に接続するには `python PyEmuera.pyz "バリアントフォルダー" --jsonl-api --jsonl-version 2` を使います。`--jsonl-api` のみの起動は v1 です。翻訳は別プロセスで、たとえば `python PyEmuera.pyz --translation-jsonl --profile examples/translation/local-plamo3.json` として起動します。`--profile` で指定した設定は起動時に読み込みます。参照 Tk GUI では `--translation-profile PATH` で保存済み設定を指定できます。接続先の設定や有効化は GUI の **翻訳** メニューから行います。表示文やボタンを右クリックすると手動翻訳を要求しますが、`WAIT` 中は通常の右クリックがゲーム操作に使われるため、訳すときは Shift+右クリックを使います。`INPUTMOUSEKEY` 中の右クリックはゲームが受け取ります。[GUI の操作](gui-jsonl_ja.md)・[翻訳要求と応答](translation-jsonl_ja.md)
+正式 GUI は同じ pyz からゲーム用の JSONL v2 ランタイムを子プロセスとして起動します。翻訳は **翻訳 → 翻訳設定…** で設定し、別の子プロセスで処理します。`tools/` や `examples/` のコピーは不要です。**PyEmuera → CLI で再起動…** はゲームを最初から起動し直します。未保存の進行は失われます。
+
+翻訳サービスだけを起動するには `python PyEmuera.pyz --translation-jsonl` を使います。起動時に外部ファイルを読む場合は `--profile PATH` を追加します。`--translation-profile PATH` は、実行用 ZIP の展開先やソースツリーで `python -m tools.reference_gui` を使う場合のオプションです。
+
+翻訳を有効にすると、表示文やボタンを右クリックして手動で翻訳できます。`WAIT` 中は通常の右クリックでゲームが進むため、翻訳には Shift+右クリックを使います。`INPUTMOUSEKEY` 中の右クリックはゲームが受け取ります。[GUI の操作](gui-jsonl_ja.md)・[翻訳要求と応答](translation-jsonl_ja.md)

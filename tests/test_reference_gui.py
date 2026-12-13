@@ -16,7 +16,7 @@ from tools.reference_gui.wire import Pipe, PROTOCOL, read_record, replay
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "tools/reference_gui"
-WORK = ROOT / ".work/3.2.0/reference-gui-tests"
+WORK = ROOT / ".work/3.5.0/reference-gui-tests"
 
 # Deliberately a wire fixture. The separate integration test launches the product.
 WIRE_FIXTURE = """
@@ -33,6 +33,156 @@ for line in sys.stdin:
     if req['method'] == 'shutdown':
         break
 """
+
+
+class GuiReceiveTest(unittest.TestCase):
+    """Drive the real queue dispatcher without sleeping or accessing a display."""
+
+    def setUp(self):
+        import queue
+        from unittest.mock import Mock, patch
+        from tools.reference_gui import client
+
+        self.clock = Mock()
+        self.clock.perf_counter.return_value = 20.
+        timer = patch.object(client, "time", self.clock)
+        timer.start()
+        self.addCleanup(timer.stop)
+        self.app = app = client.Client.__new__(client.Client)
+        app.closed = app.runtime_failed = False
+        app.frames = []
+        app.runtime = SimpleNamespace(incoming=queue.Queue(), error=None)
+        app.translation = SimpleNamespace(incoming=queue.Queue(), error=None)
+        app.handle = Mock()
+        app.on_translation = Mock()
+        app.root = Mock()
+        app.poll()
+
+    def poll_at(self, seconds, msg=None):
+        self.clock.perf_counter.return_value = 20. + seconds
+        if msg is not None:
+            self.app.runtime.incoming.put(msg)
+        self.app.poll()
+        delay, callback = self.app.root.after.call_args.args
+        self.assertEqual(callback, self.app.poll)
+        return delay
+
+    def test_measure_reply_burst_expires_even_without_input(self):
+        self.assertEqual(self.poll_at(.001, {"event":"host.request", "operation":"font.measure"}), 0)
+        self.assertEqual(self.poll_at(.002), 1)
+        self.assertEqual(self.poll_at(.062), 8)
+
+    def test_continuous_replies_yield_and_preserve_both_queues(self):
+        batch = [{"event":"host.request", "operation":"font.measure", "request_id":i} for i in range(17)]
+        for msg in batch:
+            self.app.runtime.incoming.put(msg)
+        self.app.translation.incoming.put({"event":"translation.result"})
+        self.assertEqual(self.poll_at(.002), 0)
+        self.assertEqual(self.app.handle.call_count, 16)
+        self.app.on_translation.assert_called_once_with({"event":"translation.result"})
+        self.assertEqual(self.poll_at(.005), 1)
+        self.assertEqual([c.args[0] for c in self.app.handle.call_args_list], batch)
+
+    def test_frame_cadence_and_idle_recovery(self):
+        self.assertEqual(self.poll_at(.100, {"event":"frame.present"}), 1)
+        self.app.frames.append("pending")
+        self.assertEqual(self.poll_at(.250), 1)
+        self.app.frames.clear()
+        self.assertEqual(self.poll_at(.251), 8)
+
+    def test_translation_traffic_does_not_start_a_runtime_burst(self):
+        self.app.translation.incoming.put({"event":"host.request", "operation":"font.measure"})
+        self.assertEqual(self.poll_at(.100), 8)
+        self.assertEqual(self.app.on_translation.call_count, 1)
+
+    def test_close_during_dispatch_cancels_reschedule(self):
+        self.app.handle.side_effect = lambda _: setattr(self.app, "closed", True)
+        self.app.runtime.incoming.put({"event":"host.request", "operation":"font.measure"})
+        self.app.root.after.reset_mock()
+        self.app.poll()
+        self.app.root.after.assert_not_called()
+        self.assertIsNone(self.app.poll_job)
+
+    def test_interrupted_turn_never_dispatches_inside_the_wait(self):
+        import queue
+        from unittest.mock import Mock, patch
+        from tools.reference_gui import wire
+
+        runtime = self.app.runtime = Pipe.__new__(Pipe)
+        runtime.incoming, runtime.error = queue.Queue(), None
+        first = {"event": "host.request", "operation": "font.measure"}
+        second = {"event": "frame.present"}
+        user = Mock()
+
+        def wake(*args):
+            self.assertIsNotNone(runtime._waiter)
+            self.assertEqual(args, (0, None, 1, 0x04FF, 4))
+            runtime.incoming.put(second)
+            self.app.handle.assert_called_once_with(first)
+            return 0
+
+        user.MsgWaitForMultipleObjectsEx.side_effect = wake
+        with patch.object(wire, "_user", user):
+            self.assertEqual(self.poll_at(.001, first), 0)
+            self.assertIsNone(runtime._waiter)
+            self.app.handle.assert_called_once_with(first)
+            self.assertEqual(self.poll_at(.006), 1)
+            self.assertEqual([c.args[0] for c in self.app.handle.call_args_list], [first, second])
+            user.MsgWaitForMultipleObjectsEx.assert_called_once()
+
+    def test_deadline_and_portable_fallback(self):
+        import queue
+        from unittest.mock import Mock, patch
+        from tools.reference_gui import wire
+
+        runtime = self.app.runtime = Pipe.__new__(Pipe)
+        runtime.incoming, runtime.error = queue.Queue(), None
+        with patch.object(wire, "_user", None):
+            self.assertIsNone(runtime.wait_for_activity())
+            self.assertEqual(self.poll_at(.001, {"event": "frame.present"}), 1)
+        user = Mock()
+        with patch.object(wire, "_user", user):
+            user.MsgWaitForMultipleObjectsEx.return_value = -1
+            self.assertIsNone(runtime.wait_for_activity())
+            self.assertIsNone(runtime._waiter)
+            user.MsgWaitForMultipleObjectsEx.return_value = 258
+            self.clock.perf_counter.side_effect = [20.004, 20.006]
+            self.assertEqual(self.poll_at(.004), 1)
+            self.assertIsNone(runtime._waiter)
+            self.clock.perf_counter.side_effect = None
+            self.assertEqual(self.poll_at(.09), 8)
+            runtime.incoming.put({})
+            self.assertTrue(runtime.wait_for_activity())
+            self.assertIsNone(runtime._waiter)
+            self.assertEqual(user.MsgWaitForMultipleObjectsEx.call_count, 2)
+
+    def test_reader_wakes_owner_after_publication_only(self):
+        from unittest.mock import Mock, patch
+        import queue
+        import threading
+        from tools.reference_gui import wire
+
+        runtime = Pipe.__new__(Pipe)
+        runtime.incoming, runtime.stopped = queue.Queue(), threading.Event()
+        runtime.proc = SimpleNamespace(stdout=None)
+        runtime._waiter, runtime.trace = 1234, None
+        message = {"event": "host.request"}
+        user = Mock()
+
+        def signal(tid, *params):
+            self.assertEqual((tid, params), (1234, (0, 0, 0)))
+            self.assertIs(runtime.incoming.get_nowait(), message)
+            runtime._waiter = None
+            return 0  # A missed signal must never cause a duplicate enqueue.
+
+        user.PostThreadMessageW.side_effect = signal
+        with patch.object(wire, "_user", user), patch.object(
+                wire, "read_record", side_effect=[message, {"next": 1}, EOFError()]):
+            runtime._read()
+        user.PostThreadMessageW.assert_called_once()
+        self.assertIsInstance(runtime.error, EOFError)
+        self.assertEqual(runtime.incoming.get_nowait(), {"next": 1})
+        self.assertTrue(runtime.incoming.empty())
 
 
 class WireTest(unittest.TestCase):

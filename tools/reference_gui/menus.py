@@ -1,4 +1,5 @@
 """Native-style application menus for the reference Tk client."""
+from datetime import datetime
 import json
 import sys
 from pathlib import Path
@@ -6,15 +7,45 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
 from .chunks import fetch
-from .client import Client
-from .macros import Macros
-from .dialogs import DebugDialog, SettingsDialog, show_copyable_text, show_exit_confirmation
+from .client import Client, KEY_WAITS
+from .cli_switch import CliSwitch
+from .macros import InputSequence, Macros
+from .dialogs import DebugDialog, SettingsDialog, show_exit_confirmation
 from .i18n import text
+from .main_dialogs import TextPreview
+from .main_input import MainInput
 
 
 ACTIONS = {key: text("ja", "native." + key) for key in (
     "reboot", "output_log", "title", "reload_all", "reload_folder", "reload_files", "exit"
 )}
+# MainWindow.Designer.cs intentionally assigns C to both log copy and reload.
+FILE_KEYS = {"reboot": "R", "output_log": "S", "clipboard": "C", "title": "T",
+             "reload_all": "C", "reload_folder": "F", "reload_files": "A", "exit": "X"}
+WAIT_ACTIONS = ("title", "reload_all", "reload_folder", "reload_files")
+
+
+def mnemonic(label, letter):
+    index = label.upper().find(letter)
+    if index < 0:
+        index = len(label) + 1
+        label += f"({letter})"
+    return dict(label=label, underline=index)
+
+
+class CommandMenu(tk.Menu):
+    """Keep programmatic invocation by the original, unadorned command name."""
+
+    def add_action(self, title, letter, command):
+        self.add_command(**mnemonic(title, letter), command=command)
+        self.commands[title] = self.index("end")
+
+    def __init__(self, parent):
+        super().__init__(parent, tearoff=False)
+        self.commands = {}
+
+    def invoke(self, index):
+        return super().invoke(self.commands.get(index, index))
 
 
 def confirm_exit(parent, title, message, cancel_label):
@@ -37,7 +68,7 @@ def confirm_exit(parent, title, message, cancel_label):
     return show(owner, message, title, 0x0001) == 1  # MB_OKCANCEL, IDOK
 
 
-class GameClient(Client):
+class GameClient(MainInput, Client):
     def __init__(self, root, runtime, translation=None, *, game, engine=None):
         self.game = Path(game)
         self.errbacks = {}
@@ -49,18 +80,27 @@ class GameClient(Client):
         self.state_info = {}
         self.available_actions = {}
         self.exiting = False
+        self.phase = "starting"
+        self.end_reason = None
+        self.debug_visible = False
         self.macros = Macros(self.game)
+        self.sequence = InputSequence(self)
         self.allow_macros = True
         self.context = None
         super().__init__(root, runtime, translation, engine=engine)
-        self.entry.bind("<Button-3>", self.edit_menu)
-        for i in range(12):
-            self.root.bind(f"<F{i+1}>", lambda e,n=i:self.macro(n,False))
-            self.root.bind(f"<Shift-F{i+1}>", lambda e,n=i:self.macro(n,True))
-        self.root.bind("<F10>", self.focus_menu, add=True)
-        for i in range(10):
-            self.root.bind(f"<Control-Key-{i}>",lambda e,n=i:self.macro_group(n))
-        self.root.protocol("WM_DELETE_WINDOW", self.close)
+        self.cli_switch = CliSwitch(self)
+        self.install_input()
+
+    def destroyed(self, event):
+        if event.widget == self.root:
+            self.sequence.stop()
+            self.status.trace_remove("write", self.status_trace)
+            if self.feedback_job is not None:
+                self.root.after_cancel(self.feedback_job)
+        super().destroyed(event)
+
+    def show_details(self, content):
+        TextPreview(self, "message.details", content)
 
     def rpc(self, method, params=None, callback=None, error=None):
         self.request(method, params, callback)
@@ -79,19 +119,30 @@ class GameClient(Client):
             self.version_label.pack(side="right", anchor="n")
             self.menu_buttons = ttk.Frame(self.menu_row)
             self.menu_buttons.pack(side="left", fill="x", expand=True)
-            if sys.platform != "win32":
-                self.menu_buttons.bind("<Configure>", self.reflow_menu_buttons)
+            self.menu_buttons.bind("<Configure>", self.reflow_menu_buttons)
+            # A menu strip has no drop-down arrows between neighbouring titles.
+            style = ttk.Style(self.root)
+            style.layout("Bar.TMenubutton", [("Menubutton.border", {"sticky": "nswe", "children": [
+                ("Menubutton.padding", {"sticky": "nswe", "children": [
+                    ("Menubutton.label", {"sticky": "nswe"})]})]})])
+            style.configure("Bar.TMenubutton", padding=(6, 3))
         self.refresh_menu_buttons(bar)
 
     def refresh_menu_buttons(self, bar):
         for child in self.menu_buttons.winfo_children():
             child.destroy()
         buttons = []
+        self.access_buttons = {}
+        access = {self.ui_text(key): key[0].upper() for key in ("file", "debug", "help")}
         for index in range(bar.index("end") + 1):
-            button = ttk.Menubutton(self.menu_buttons, text=bar.entrycget(index, "label"),
-                                    menu=bar.entrycget(index, "menu"), direction="below", takefocus=True)
-            if sys.platform == "win32":
-                button.pack(side="left")
+            label = bar.entrycget(index, "label")
+            letter = access.get(label)
+            display = mnemonic(label, letter) if letter else dict(label=label, underline=-1)
+            button = ttk.Menubutton(self.menu_buttons, text=display["label"], underline=display["underline"],
+                                    menu=bar.entrycget(index, "menu"), direction="below",
+                                    style="Bar.TMenubutton", takefocus=True)
+            if letter:
+                self.access_buttons[letter.lower()] = button
             button.bind("<Return>", lambda e: e.widget.event_generate("<<Invoke>>"))
             button.bind("<Down>", lambda e: e.widget.event_generate("<<Invoke>>"))
             button.bind("<Escape>", lambda e: self.entry.focus_set())
@@ -99,8 +150,7 @@ class GameClient(Client):
         for index, button in enumerate(buttons):
             button.bind("<Left>", lambda e, other=buttons[index - 1]: other.focus_set())
             button.bind("<Right>", lambda e, other=buttons[(index + 1) % len(buttons)]: other.focus_set())
-        if sys.platform != "win32":
-            self.reflow_menu_buttons()
+        self.reflow_menu_buttons()
 
     def reflow_menu_buttons(self, _event=None):
         """Keep every menu reachable when the host theme requests wider buttons."""
@@ -124,43 +174,79 @@ class GameClient(Client):
             return "break"
 
     def add_compatible_menus(self, bar):
-        self.file_menu = tk.Menu(bar, tearoff=False)
+        self.file_menu = CommandMenu(bar)
         bar.add_cascade(label=self.ui_text("file"), menu=self.file_menu)
-        for action in ACTIONS:
-            label = self.ui_text("native." + action)
-            self.file_menu.add_command(label=label, command=lambda a=action:self.action(a))
-        self.file_menu.insert_command(2, label=self.ui_text("native.clipboard"), command=self.copy_log)
+        for action, letter in FILE_KEYS.items():
+            command = self.copy_log if action == "clipboard" else lambda a=action: self.action(a)
+            self.file_menu.add_action(self.ui_text("native." + action), letter, command)
         self.debug_menu = tk.Menu(bar, tearoff=False)
-        self.debug_menu.add_command(label=self.ui_text("native.debug_open"), command=self.open_debug)
-        self.debug_menu.add_command(label=self.ui_text("native.debug_refresh"), command=self.refresh_debug)
+        self.debug_menu.add_command(label=self.ui_text("native.debug_open"),
+                                    accelerator="Ctrl+D", command=self.open_debug)
+        self.debug_menu.add_command(label=self.ui_text("native.debug_refresh"),
+                                    accelerator="Ctrl+R", command=self.refresh_debug)
         self.debug_visible = False
-        self.help_menu = tk.Menu(bar, tearoff=False)
-        self.help_menu.add_command(label=self.ui_text("native.settings"), command=self.settings)
+        self.help_menu = CommandMenu(bar)
+        self.help_menu.add_action(self.ui_text("native.settings"), "C", self.settings)
         bar.add_cascade(label=self.ui_text("help"), menu=self.help_menu)
+
+    def set_ui_language(self, language):
+        """Rebuild native menus and update already-open P3-owned dialogs."""
+        if language == self.ui_language:
+            return
+        super().set_ui_language(language)
+        if self.ui_language != language:
+            return
+        self.diagnostics.set_language(language)
+        for window in self.root.winfo_children():
+            if isinstance(window, TextPreview):
+                window.set_language(language)
+        for window in (self.settings_window, self.debug_window):
+            if window is not None and window.winfo_exists():
+                set_language = getattr(window, "set_language", None)
+                if set_language is not None:
+                    set_language(language)
+        self.update_menu()
 
     def handle(self, msg):
         new_epoch = self.epoch is not None and int(msg.get("epoch", self.epoch)) > int(self.epoch)
         if new_epoch:
+            self.sequence.stop()
             self.errbacks.clear()
             self.available_actions.clear()
+            self.end_reason = None
             if msg.get("reason") == "reboot":
                 self.geometry_pending = True
                 self.viewport_request = None
-                if self.allow_macros:
-                    self.macros.save()
-                self.macros = Macros(self.game)
+                if self.save_macros():
+                    self.macros = Macros(self.game)
                 self.dismiss_dialogs()
         rid = str(msg.get("id"))
         handler = self.errbacks.pop(rid,None) if "ok" in msg else None
         super().handle(msg)
-        if not self.root.winfo_exists() or msg.get("epoch") != self.epoch:
+        self.cli_switch.observe(msg)
+        if self.closed or msg.get("epoch") != self.epoch:
             return
+        self.sequence.event(msg)
         if handler and msg.get("ok") is False:
             handler(msg["error"]["message"])
         event = msg.get("event")
-        if event == "app.state":
+        if new_epoch:
+            if msg.get("reason") == "reboot":
+                self.entry_text.set("")
+                self.input_history[:] = [None] * len(self.input_history)
+                self.history_index = self.last_history_index = len(self.input_history)
+                self.single_submitted = None
+                self.one_prefix = ""
+                self.composing = False
+        if event in ("input.requested", "state.changed", "session.ended"):
+            # Keep the wire phase for callers, but never show internal kind names.
+            self.status_slot.place_forget()
+        if event == "state.changed":
+            self.phase = msg["phase"]
+            self.update_menu()
+        elif event == "app.state":
             self.state_info = msg
-            self.root.title(msg["caption"])
+            self.root.title(msg["caption"] or msg.get("engine") or "PyEmuera")
             self.update_menu()
             if self.boot_epoch != self.epoch:
                 self.boot_epoch = self.epoch
@@ -168,10 +254,19 @@ class GameClient(Client):
                 if msg["debug"]:
                     self.rpc("debug.describe", {}, lambda s:self.show_debug(s) if s["open"] else None)
         elif event in ("input.requested","input.accepted","input.expired","session.ended"):
+            if event in ("input.accepted", "input.expired") and self.input:
+                return  # A late event for a different wait must not disable this one.
             self.available_actions.clear()
+            if event == "session.ended":
+                self.end_reason = msg.get("reason")
+                self.input = None
+                self.phase = msg["phase"]
+            else:
+                self.phase = "input" if self.input else "running"
             self.update_menu()
             if event == "input.requested":
-                self.rpc("app.actions", {}, self.enable_actions)
+                wait = self.input
+                self.rpc("app.actions", {}, lambda data: self.enable_actions(data) if self.input is wait else None)
                 self.refresh_debug()
             if event == "session.ended" and self.exiting:
                 self.close()
@@ -207,10 +302,22 @@ class GameClient(Client):
             self.debug_visible = debug
             self.refresh_menu_buttons(self.menubar)
         self.version_label.configure(text=f"{info.get('engine', 'PyEmuera')} {info.get('version', '')}".strip())
-        for action in ACTIONS:
-            default = bool(self.input) or action not in ("title","reload_all","reload_folder","reload_files")
-            enabled = self.available_actions.get(action, default)
-            self.file_menu.entryconfigure(self.ui_text("native." + action), state="normal" if enabled else "disabled")
+        for index, action in enumerate(FILE_KEYS):
+            reason = self.action_blocked(action)
+            self.file_menu.entryconfigure(index, state="disabled" if reason else "normal",
+                                          accelerator=self.ui_text(reason) if reason else "")
+        self.help_menu.entryconfigure(0, state="normal" if info else "disabled")
+
+    def action_blocked(self, action):
+        if action == "exit" and not self.state_info:
+            return None  # A load failure can leave the runtime without a VM.
+        if action == "title" and self.end_reason in ("analysis_complete", "game_error"):
+            return "native.analysis" if self.end_reason == "analysis_complete" else "native.error_title"
+        if action in WAIT_ACTIONS and not self.input:
+            return "native.busy" if self.phase == "running" else "native.unavailable"
+        if not self.state_info or self.available_actions.get(action) is False:
+            return "native.unavailable"
+        return None
 
     def enable_actions(self, result):
         self.available_actions = {item["action"]: item["enabled"] for item in result["actions"]}
@@ -219,12 +326,13 @@ class GameClient(Client):
     def apply_geometry(self, result):
         cfg = {i["key"]: i["active"] for i in result["items"]}
         self.allow_macros = cfg["UseKeyMacro"]
+        self.configure_input(cfg)
         self.set_display_size(cfg["WindowX"], max(1, cfg["WindowY"]-cfg["LineHeight"]))
         self.root.resizable(False,cfg["SizableWindow"])
         self.root.geometry("")
         if cfg["SetWindowPos"]:
             self.root.geometry(f"+{cfg['WindowPosX']}+{cfg['WindowPosY']}")
-        if cfg["WindowMaximixed"]:
+        if cfg["SizableWindow"] and cfg["WindowMaximixed"]:
             if self.root.tk.call("tk", "windowingsystem") == "x11":
                 self.root.attributes("-zoomed", True)
             else:
@@ -257,34 +365,60 @@ class GameClient(Client):
         super().reply_host_request(msg)
 
     def action(self, action):
-        if not self.attached:
+        if not self.attached or self.action_blocked(action):
             return
-        params = {"action":action}
-        if action == "exit":
-            if not confirm_exit(self.root, self.ui_text("native.exit"), self.ui_text("native.confirm.exit"),
+        epoch, wait = self.epoch, self.input
+        params = {"action": action}
+        caption = ("native.caption." if action in ("title", "reload_all") else "native.") + action
+        title = self.ui_text(caption)
+        if action in ("exit", "reboot", "title", "reload_all"):
+            if not confirm_exit(self.root, title, self.ui_text("native.confirm." + action),
                                 self.ui_text("native.cancel")):
                 return
-        elif action in ("reboot","title","reload_all"):
-            if not messagebox.askokcancel(self.ui_text("native." + action), self.ui_text("native.confirm." + action), parent=self.root):
+            if action == "exit" and not self.state_info:
+                self.close()
                 return
         elif action == "reload_files":
-            paths = filedialog.askopenfilenames(parent=self.root, initialdir=self.game/"ERB",
-                                                filetypes=[("ERB","*.erb")])
+            paths = filedialog.askopenfilenames(parent=self.root, initialdir=self.game / "ERB",
+                                                title=title, filetypes=[(self.ui_text("native.erb_files"),
+                                                                         ("*.erb", "*.ERB"))])
             if not paths:
                 return
+            for name in paths:
+                path = Path(name)
+                if not path.is_file():
+                    messagebox.showerror("File Not Found", self.ui_text("native.not_found"), parent=self.root)
+                    return
+                if path.suffix.lower() != ".erb":
+                    messagebox.showerror(self.ui_text("native.format_title"), self.ui_text("native.format_error"),
+                                         parent=self.root)
+                    return
             params["paths"] = list(paths)
         elif action == "reload_folder":
-            path = filedialog.askdirectory(parent=self.root, initialdir=self.game/"ERB",mustexist=True)
+            path = filedialog.askdirectory(parent=self.root, initialdir=self.game / "ERB", mustexist=True, title=title)
             if not path:
                 return
             params["directory"] = path
         elif action == "output_log":
-            path = filedialog.asksaveasfilename(parent=self.root, initialdir=self.game,defaultextension=".log",
-                                                initialfile="emuera.log",filetypes=[("ログ","*.log")])
+            path = filedialog.asksaveasfilename(parent=self.root, initialdir=self.game, defaultextension=".log",
+                                                initialfile=datetime.now().strftime("%Y%m%d-%H%M%S.log"), title=title,
+                                                filetypes=[(self.ui_text("native.log_files"), "*.log")])
             if not path:
                 return
             params["path"] = path
-        self.rpc("app.invoke", params, lambda _:setattr(self,"exiting",True) if action=="exit" else None)
+        # Native file dialogs run a nested event loop. The original timed
+        # wait or even the entire runtime epoch may have finished by now.
+        if self.closed or epoch != self.epoch or (action in WAIT_ACTIONS and wait is not self.input):
+            return
+        if self.action_blocked(action):
+            return
+
+        def failed(message):
+            key = ("native.log_error" if action == "output_log" else
+                   "native.reload_error" if action.startswith("reload_") else "native.unavailable")
+            self.status.set(self.ui_text(key) + "\n" + message)
+
+        self.rpc("app.invoke", params, error=failed)
 
     def copy_log(self):
         lines = []
@@ -297,57 +431,22 @@ class GameClient(Client):
             if page["has_more"]:
                 self.rpc("display.history", {"snapshot_id":page["snapshot_id"],"cursor":page["next_cursor"]}, receive)
                 return
-            show_copyable_text(self.root, self.ui_text("native.clipboard"), "\n".join(lines), self.ui_text("native.copy"))
+            TextPreview(self, "native.clipboard", "\n".join(lines))
         self.rpc("display.history", {}, receive)
 
-    def edit_menu(self,event):
-        if self.context:
-            self.context.destroy()
-        menu = self.context = tk.Menu(self.entry,tearoff=False)
-        groups = tk.Menu(menu,tearoff=False)
-        keys = tk.Menu(menu,tearoff=False)
-        for i,name in enumerate(self.macros.names):
-            groups.add_command(label=name,command=lambda n=i:self.macro_group(n))
-        for i,value in enumerate(self.macros.slots[self.macros.group]):
-            keys.add_command(label=f"マクロ{i+1:02d}",command=lambda n=i:self.macro(n,False),
-                             state="normal" if value else "disabled")
-        enabled = "normal" if self.input and self.allow_macros else "disabled"
-        menu.add_cascade(label="マクロ",menu=keys,state=enabled)
-        menu.add_cascade(label="マクログループ",menu=groups,state=enabled)
-        selected = self.entry.selection_present()
-        for title, cmd, enabled in (("切り取り","<<Cut>>",selected),("コピー","<<Copy>>",selected),
-                                    ("貼り付け","<<Paste>>",True),("削除","<<Clear>>",selected)):
-            menu.add_command(label=title,state="normal" if enabled else "disabled",
-                             command=lambda c=cmd:self.entry.event_generate(c))
-        menu.add_command(label="実行",state="normal" if self.input else "disabled",command=self.enter_from_menu)
-        try:
-            menu.tk_popup(event.x_root,event.y_root)
-        finally:
-            menu.grab_release()
-
-    def macro_group(self, index):
-        if self.allow_macros and self.input:
-            self.macros.group = index
-            self.status.set(self.macros.names[index])
-            return "break"
-
-    def macro(self, index, store):
-        if self.allow_macros and self.input:
-            if store:
-                self.macros.set(index,self.entry.get())
-            else:
-                self.entry.delete(0,"end")
-                self.entry.insert(0,self.macros.slots[self.macros.group][index])
-                self.entry.icursor("end")
-            return "break"
+    def save_macros(self):
+        if self.allow_macros:
+            try:
+                self.macros.save()
+            except OSError as exc:
+                self.status.set(self.ui_text("input.macro_error") + "\n" + str(exc))
+                return False
+        return True
 
     def close(self):
-        if self.allow_macros:
-            self.macros.save()
-        super().close()
-
-    def enter_from_menu(self):
-        self.enter(None)
+        if not self.closed:
+            self.save_macros()
+            super().close()
 
     def settings(self, scope="main"):
         if self.settings_window and self.settings_window.winfo_exists():
@@ -393,10 +492,37 @@ class GameClient(Client):
         if self.debug_window and self.debug_window.winfo_exists():
             self.debug_window.refresh()
 
-    def submit(self, event=None, value=None):
+    def entry_key_action(self, symbol, kind):
+        # Client.key still publishes down/up, but a cancellation must not consume the wait.
+        if self.sequence.parts is not None:
+            return self.sequence.stop if symbol == "Escape" else lambda: None
+        if symbol == "Escape" and kind and kind not in KEY_WAITS and self.entry_text.get():
+            return lambda: self.submit(key_skip=True)
+        return None
+
+    def submit(self, event=None, value=None, *, key_skip=False):
+        if self.sequence.parts is not None:
+            return "break"
         if value is None and self.input and self.entry.get().startswith("@") and len(self.entry.get()) > 1:
             if "one_" not in self.input["kind"] and self.input["kind"] != "mousekey":
-                self.rpc("app.invoke", {"action":"system_command","command":self.entry.get(),
-                                        "input_id":self.input["input_id"]}, lambda _: self.entry.delete(0,"end"))
+                if self.available_actions.get("system_command") is False:
+                    self.status.set(self.ui_text("native.unavailable"))
+                    return "break"
+                wait, command = self.input, self.entry.get()
+
+                def clear_command(_):
+                    if self.input is wait and self.entry.get() == command:
+                        self.entry.delete(0, "end")
+
+                self.rpc("app.invoke", {"action": "system_command", "command": command,
+                                        "input_id": wait["input_id"]}, clear_command)
                 return "break"
+        if value is None and self.input and self.input["kind"] != "mousekey":
+            text = self.entry_text.get()
+            if "one_" in self.input["kind"]:
+                if self.single_submitted is self.input:
+                    return "break"
+                text = text[len(self.one_prefix):]
+            if key_skip or any(token in text for token in ("(", "\\n", "\\e", "\n", "\r")):
+                return self.sequence.start(text, key_skip)
         return super().submit(event,value)

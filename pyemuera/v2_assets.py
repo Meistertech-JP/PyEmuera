@@ -6,6 +6,7 @@ that wait. Release the store on epoch change. Coordinates are physical pixels.
 """
 from base64 import b64decode, b64encode
 import binascii
+import zlib
 from threading import RLock
 
 from .errors import EraError
@@ -14,6 +15,34 @@ from .graphics_scene import scene
 from .resources1824 import _lookup, clock_ms, current_frame, source_bitmap
 
 CHUNK_BYTES = 192 * 1024
+DELTA_BYTES = 64 * 1024
+
+
+def pixel_delta(before, after, budget):
+    """Find changed spans in straight RGBA8. Never rely on a drawing hint."""
+    # Bound scan overhead on dense changes and JSON overhead on sparse ones.
+    budget = min(budget, len(after) // 2)
+    if budget < 256 or len(before) != len(after):
+        return None
+    spans = []
+    data = bytearray()
+    if before != after:
+        for pos in range(0, len(after), 16384):
+            end = min(pos + 16384, len(after))
+            if before.startswith(after[pos:end], pos):
+                continue
+            for offset in range(pos, end, 128):
+                block = after[offset:offset + 128]
+                if before.startswith(block, offset):
+                    continue
+                if spans and sum(spans[-1]) == offset:
+                    spans[-1][1] += len(block)
+                else:
+                    spans.append([offset, len(block)])
+                data.extend(block)
+                if len(data) + 32 * len(spans) > budget:
+                    return None
+    return dict(spans=spans, data=b64encode(data).decode('ascii'), crc32=binascii.crc32(after))
 
 
 class AssetStore:
@@ -27,6 +56,18 @@ class AssetStore:
         self._metadata = {}
         self._pins = {}
         self._pending_sprites = set()
+        self._deltas = {}
+        self._delta_budget = 0
+
+    def begin_deltas(self):
+        """Only collect replacements during a negotiated viewport build."""
+        self._deltas.clear()
+        self._delta_budget = DELTA_BYTES
+
+    def take_deltas(self):
+        result, self._deltas = self._deltas, {}
+        self._delta_budget = 0
+        return result
 
     def _collect(self):
         live = {(asset, row[2]['asset_revision']) for asset, row in self._latest.items()}
@@ -69,6 +110,19 @@ class AssetStore:
                         total_bytes=cost, updated_rect=updated)
             if not dynamic:
                 meta['source_sha256'] = source[1]
+            elif (self._delta_budget >= 256 and old and old[0] is bmp
+                  and len(self._deltas) < 16):
+                if bmp.is_uniform_background() and cost >= 512:
+                    # Use the converted straight RGBA8 pixel, never the ERB color
+                    # operand (notably different for partially transparent clears).
+                    delta = dict(solid=True, spans=[], data=b64encode(raw[:4]).decode('ascii'),
+                                 crc32=binascii.crc32(raw))
+                else:
+                    delta = pixel_delta(self._versions[key], raw, self._delta_budget)
+                if delta is not None:
+                    delta.update(base_revision=key[1], asset_revision=rev)
+                    self._deltas[aid] = delta
+                    self._delta_budget -= 128 + len(delta['data']) + 32 * len(delta['spans'])
             if replaceable:
                 del self._versions[key]
                 del self._metadata[key]
@@ -258,7 +312,7 @@ class AssetStore:
                     return dict(meta)
             raise EraError('Unknown or expired asset revision', code='E_STALE_ASSET')
 
-    def read(self, asset_id, asset_revision, offset, length):
+    def read(self, asset_id, asset_revision, offset, length, *, compress=False):
         with self._lock:
             if not isinstance(asset_id, str) or not isinstance(asset_revision, str):
                 raise EraError('Expected asset ID and decimal revision strings', code='E_ARGUMENT')
@@ -269,8 +323,19 @@ class AssetStore:
                     or not 0 < length <= CHUNK_BYTES):
                 raise EraError('Invalid asset chunk range', code='E_ARGUMENT')
             data = raw[offset:offset+length]
-            return dict(asset_id=asset_id, asset_revision=asset_revision, offset=offset, length=len(data),
-                        total_bytes=len(raw), encoding='base64', data=b64encode(data).decode('ascii'))
+        payload = data
+        encoding = 'base64'
+        if compress and len(data) >= 16384:
+            # Sample across the chunk; a flat first row need not represent a scene.
+            step = len(data) // 8
+            sample = b''.join(data[i:i+512] for i in range(0, 8 * step, step))
+            if len(zlib.compress(sample, 1)) <= 1024:
+                compact = zlib.compress(data, 1)
+                if len(compact) * 2 <= len(data):
+                    payload = compact
+                    encoding = 'zlib+base64'
+        return dict(asset_id=asset_id, asset_revision=asset_revision, offset=offset, length=len(data),
+                    total_bytes=len(raw), encoding=encoding, data=b64encode(payload).decode('ascii'))
 
 
 

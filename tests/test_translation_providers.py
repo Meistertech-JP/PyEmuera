@@ -128,6 +128,41 @@ class WireTest(unittest.TestCase):
             {"role":"system","content":"Translate ja > en\nReference context:\nweather"},{"role":"user","content":"sample"}]})
         self.assertNotIn("fixture-auth",repr(p))
 
+    def test_worker_reuses_local_transport_without_reusing_auth_or_body(self):
+        from pyemuera.translation import providers
+        profile = self.profile(api_key_env="TEST_PROVIDER_KEY")
+        with patch.object(providers, "_transport", threading.local()), \
+             patch.object(providers.request, "build_opener", wraps=providers.request.build_opener) as build, \
+             patch.object(providers.request, "getproxies", side_effect=AssertionError("local proxy")):
+            translate(profile, ["first"])
+            with patch.dict(os.environ, {"TEST_PROVIDER_KEY": "replacement"}):
+                translate(profile, ["second"])
+            translate(self.profile(), ["third"])
+            self.assertEqual(build.call_count, 1)
+        self.assertEqual([r[1] for r in self.server.requests],
+                         ["Bearer fixture-auth", "Bearer replacement", None])
+        self.assertEqual([r[2]["messages"][-1]["content"] for r in self.server.requests],
+                         ["first", "second", "third"])
+
+    def test_transport_isolated_by_worker_and_proxy_policy(self):
+        from pyemuera.translation import providers
+        external = "https://example.invalid"
+        proxy = {"https": "http://127.0.0.1:8888"}
+        with patch.object(providers, "_transport", threading.local()), \
+             patch.object(providers.request, "getproxies", side_effect=[{}, {}, proxy]):
+            local = providers._opener(self.server.base)
+            remote = providers._opener(external)
+            self.assertIsNot(remote, local)
+            self.assertIs(remote, providers._opener(external))
+            self.assertIsNot(remote, providers._opener(external))
+            self.assertIs(local, providers._opener(self.server.base))
+            other = []
+            t = threading.Thread(target=lambda: other.append(providers._opener(self.server.base)))
+            t.start()
+            t.join(5)
+            self.assertEqual(len(other), 1)
+            self.assertIsNot(local, other[0])
+
     def test_raw_plamo_templates(self):
         p=self.profile("openai_completions",max_tokens=32)
         self.assertEqual(translate(p,["風"]),["translated"])

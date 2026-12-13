@@ -265,6 +265,7 @@ class Program:
         self.argument_coverage = []
         self.original_source = {}
         self.config = load_config(self.root, encoding, analysis_mode=analysis_mode)
+        self.warn_back_compatibility = self.config.get('WarnBackCompatibility', 'YES') == 'YES'
         self.allow_full_space = self.config.get('SystemAllowFullSpace', 'YES') != 'NO'
         self.rename_enabled = self.config.get('_Rename.csvを利用する', 'NO').upper() == 'YES'
         self.renames = {}
@@ -504,6 +505,7 @@ class Program:
                 compiler = Compiler(
                     func, self.warnings, self.definition_diagnostics,
                     original_source=self.original_source,
+                    warn_back_compatibility=self.warn_back_compatibility,
                 )
                 try:
                     compiler.compile()
@@ -737,6 +739,18 @@ class Program:
                 raise EraError('Macro expansion size limit', code='E_MACRO')
             text = result
 
+    def check_event_call(self, name):
+        # Only resolved statement calls pass here. CALLEVENT uses event_groups.
+        if name in EVENT_LABELS_V24 and self.config.get('CompatiCallEvent', 'NO') != 'YES':
+            from .config1824 import BY_NAME
+
+            option = BY_NAME['CompatiCallEvent'][1]
+            message = (
+                f'イベント関数@{name}に対し通常のCALLが行われました'
+                f'(このエラーは互換性オプション「{option}」により無視できます)'
+            )
+            raise EraError(message, code='E_FUNCTION', diagnostic_message=message)
+
     def event_groups(self, name):
         fs = self.functions.get(name.upper(), [])
         only = [f for f in fs if 'ONLY' in f.attributes]
@@ -752,7 +766,9 @@ class Program:
 
 
 class Compiler:
-    def __init__(self, func, warnings=None, definition_diagnostics=None, *, original_source=None):
+    def __init__(self, func, warnings=None, definition_diagnostics=None, *, original_source=None,
+                 warn_back_compatibility=True):
+        self.warn_back_compatibility = warn_back_compatibility
         self.warnings = warnings if warnings is not None else []
         self.definition_diagnostics = definition_diagnostics if definition_diagnostics is not None else []
         self.original_source = original_source if original_source is not None else {}
@@ -1127,6 +1143,11 @@ class Compiler:
                     )
                 self.simple(nop, narg, n.location)
                 self.code[cond].jump = len(self.code)
+                # SIF_Instruction.SetJumpTo checks physical lines only after a valid jump.
+                if self.warn_back_compatibility and n.location.line != line.location.line + 1:
+                    self.func.structure_diagnostics.append((
+                        cond, 0, 'SIF文の次の行が空行またはコメント行です(eramaker:SIF文は意味を失います)'
+                    ))
                 continue
             if kind == 'loop':
                 self._compile_loop(line, op, arg, construct)

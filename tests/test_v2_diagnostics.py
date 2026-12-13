@@ -18,6 +18,22 @@ ENGINE = os.environ.get("PYEMUERA_TEST_PYZ") or str(ROOT / "run_pyemuera.py")
 
 
 class DiagnosticGame(unittest.TestCase):
+    def test_optional_windows_sound_module_never_blocks_the_diagnostic(self):
+        import ctypes
+        from unittest.mock import Mock
+        from tools.reference_gui import diagnostics
+
+        root = Mock()
+        with patch.object(diagnostics.os, "name", "nt"), patch.dict(sys.modules, winsound=None), \
+                patch.object(ctypes, "WinDLL", create=True) as dll:
+            for name, value in (("hand", 0x10), ("asterisk", 0x40)):
+                diagnostics.sound(root, name)
+                dll.return_value.MessageBeep.assert_called_with(value)
+            root.bell.assert_not_called()
+            dll.side_effect = OSError("no MessageBeep")
+            diagnostics.sound(root, "hand")
+            root.bell.assert_called_once_with()
+
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
@@ -242,14 +258,19 @@ class DiagnosticGame(unittest.TestCase):
         app.diagnostics.no.invoke()
         wait(lambda: app.diagnostics.open_button.winfo_ismapped() and app.diagnostics.ended)
         self.assertIn("日本 語.ERB:2", app.diagnostics.notice.cget("text"))
-        with patch("tools.reference_gui.diagnostics.messagebox.askyesno", return_value=True):
+        # The Linux GUI supplies its own localized confirmation dialog.
+        ask = ("tools.reference_gui.diagnostics.messagebox.askyesno" if os.name == "nt"
+               else "tools.reference_gui.diagnostics.ask_explicit_yes_no")
+        with patch(ask, return_value=True) as confirm:
             app.diagnostics.open_button.invoke()
             wait(lambda: result.is_file() and result.stat().st_size > 0)
+        confirm.assert_called_once()
         self.assertEqual(json.loads(result.read_text()), ["2", str(self.source)])
         with patch("tools.reference_gui.diagnostics.subprocess.Popen", side_effect=OSError), \
-             patch("tools.reference_gui.diagnostics.messagebox.askyesno", return_value=True):
+             patch(ask, return_value=True) as confirm:
             app.diagnostics.open_button.invoke()
             wait(lambda: app.status.get() == "エディタを開くことができませんでした")
+        confirm.assert_called_once()
         app.status.set("")
         self.source.unlink()
         app.diagnostics.open_button.invoke()

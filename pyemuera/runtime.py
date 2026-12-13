@@ -417,14 +417,26 @@ class VM:
                 return var
         raise EraError(f'Unknown variable {name}', code='E_VARIABLE')
 
+    def _local_binding(self, name):
+        # The parser already uppercased this name and the global probe missed.
+        # Live ordinary locals need just one scope probe. Never shortcut an
+        # initializer, qualified name, REF (including unbound), or diagnostic.
+        if self.frames and not self.active_init and '@' not in name:
+            scope = self.frames[-1].scope
+            if type(scope) is dict:
+                local = scope.get(name)
+                if type(local) is Variable and not local.forbidden:
+                    return local, None
+        var = self.lookup(name)
+        return var, self.frames[-1].scope.get(name) if self.frames else None
+
     def _resolve_ref(self, node, allow_character_descriptor=False, *, allow_whole_array=False):
         if node[0] != 'var':
             raise EraError('Expected a variable reference', code='E_REFERENCE')
         name, indices = node[1], node[2]
         var = self.data.variables.get(name)
         if var is None:
-            var = self.lookup(name)
-            alias = self.frames[-1].scope.get(name) if self.frames else None
+            var, alias = self._local_binding(name)
         else:
             if var.forbidden:
                 raise EraError(
@@ -432,7 +444,7 @@ class VM:
                     code='E_VARIABLE_FORBIDDEN',
                 )
             alias = None
-        if isinstance(alias, Ref):
+        if alias is not None and isinstance(alias, Ref):
             if var.character:
                 raise Unsupported('REF to a character array')
             if any(alias.key):
@@ -641,8 +653,7 @@ class VM:
             # Bindings and shape stay live, including zero-base REF aliases.
             var = self.data.variables.get(name)
             if var is None:
-                var = self.lookup(name)
-                alias = self.frames[-1].scope.get(name) if self.frames else None
+                var, alias = self._local_binding(name)
             else:
                 if var.forbidden:
                     raise EraError(
@@ -651,7 +662,7 @@ class VM:
                     )
                 alias = None
             if var is not None and not var.character:
-                if isinstance(alias, Ref) and any(alias.key):
+                if alias is not None and isinstance(alias, Ref) and any(alias.key):
                     raise Unsupported('REF with a nonzero base index')
                 rank = len(var.dims)
                 # Native Int1D/Str1D getters index array[0] directly (VariableToken.cs).
@@ -1408,6 +1419,7 @@ class VM:
                 raise EraError('CALLF requires #FUNCTION/#FUNCTIONS', code='E_FUNCTION')
             self.call_expr(name, nodes)
             return True
+        self.program.check_event_call(name)
         if ismethod:
             raise EraError('Use CALLF for #FUNCTION/#FUNCTIONS', code='E_FUNCTION')
         child = self._new_frame(f, nodes)

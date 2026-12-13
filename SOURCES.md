@@ -68,7 +68,7 @@ That revision is not authenticated as the official Emuera 1.824 build. Decisions
 - CALLTRAIN installs a queue and the script continues with the following statements. Zero-count and replacement-of-active-queue cases are rejected instead of reproducing the legacy edge cases.
 - NEXTCOM is set to zero after selection; the resulting loop can be stopped by the instruction budget.
 - TRAIN menu positions and Train.csv ids are distinct. Disabled entries keep their positions; queues use CSV ids.
-- The CLI adapts MESSKIP/MOUSESKIP to a text terminal. The [reference GUI](docs/gui-jsonl.md) handles pointer events through JSONL v2.
+- The CLI adapts MESSKIP/MOUSESKIP to a text terminal. The [GUI](docs/gui-jsonl.md) handles pointer events through JSONL v2.
 
 ## 5. Random numbers (SFMT19937)
 

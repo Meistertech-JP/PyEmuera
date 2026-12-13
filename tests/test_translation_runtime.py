@@ -17,7 +17,7 @@ FIXTURE = ROOT / "tests/fixtures/translation_runtime"
 
 class RuntimeTranslation(unittest.TestCase):
     def setUp(self):
-        work = ROOT / ".work/3.2.0/translation-tests"
+        work = ROOT / ".work/3.5.0/translation-tests"
         work.mkdir(parents=True, exist_ok=True)
         temp = tempfile.TemporaryDirectory(dir=work)
         self.addCleanup(temp.cleanup)

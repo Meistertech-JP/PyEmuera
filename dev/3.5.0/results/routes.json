@@ -1,0 +1,28 @@
+{
+  "z1": {
+    "count": 48,
+    "files_sha256": "459d01ddb6f9fa629b0a6b919e9eec2f5c1b33a1a71d5e88eaaeb53026110f1f",
+    "tape_sha256": "2cb7dc76807923b04938e7b957b78b8e7f7967773b78cf9ae826e663e0520e62"
+  },
+  "z2": {
+    "count": 23,
+    "files_sha256": "d24f8bccbcc61bbdc32597ba2bd0273f216157d4d44ec6ccda652c3118ce0307",
+    "tape_sha256": "6d798c21aacde384d768842e54ea45592fed21d7941df9f0f1cafbcc46055011"
+  },
+  "raster": {
+    "count": 28,
+    "files_sha256": "eaf3b9e252b7c5fd7b56cf11205199c99e3655e09a662f02b46f344dc34d64ea",
+    "tape_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "mix": {
+    "count": 2,
+    "files_sha256": "0e8dc222309ee6a7a281156181a060ed608bcd78637cf683cfcc26dfa885e9ab",
+    "tape_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "w": {
+    "count": 1221,
+    "files_sha256": "5674a41682e882a877dfe89fb30f9da7ff3127b985dbdab038c7cfff8dc996e5",
+    "tape_sha256": "250202d9bc3caa59178e7aaf62d92f0e32e848ef1d789a38c12f401090771606",
+    "short_tape_sha256": "f7244fc72ae415910486e7bfa56a458da11f27798bf288fb8b3ca45d8b14e68e"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "Emuera-Compatibility-Survey-1.2.0.zip": {
+    "size": 188762246,
+    "sha256": "6513c50605680a1b5f71348d1496856f062ffa8009bfe2890d9bc3fea4dcf021",
+    "members": 35170,
+    "tag_blobs": 35170,
+    "shared": 35170,
+    "different_bytes": 0,
+    "archive_only": 0,
+    "git_only": 0
+  },
+  "PyEmuera-3.2.0-source.zip": {
+    "size": 11764432,
+    "sha256": "f2a688f6759d31860503341410b20798c2e2a62df2cfa52d3e7a6f31ec13a276",
+    "members": 4123,
+    "tag_blobs": 4122,
+    "shared": 4122,
+    "different_bytes": 0,
+    "archive_only": 1,
+    "git_only": 0
+  },
+  "PyEmuera-3.2.0-runtime.zip": {
+    "size": 1917304,
+    "sha256": "3ee22ec2f49617fe511e3d7d526525e83871e85364e9f7a02bd511fb49a38ac1",
+    "members": 193,
+    "tag_blobs": 4122,
+    "shared": 35,
+    "different_bytes": 0,
+    "archive_only": 158,
+    "git_only": 4087
+  },
+  "PyEmuera.pyz": {
+    "sha256": "091f916d89ed7ba1d401739bf7c0fee962a1a17103fcac8c8f9c2f42a24018f0",
+    "size": 1299417
+  },
+  "formal": {
+    "sha256": "72db890058df19c6b98e8571809231c1b1691dc6b86bbe04413088067ead0ea6",
+    "inherited": true,
+    "results": {
+      "linux": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "PASS": 4263,
+        "SKIP": 27
+      },
+      "windows": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "PASS": 4279,
+        "SKIP": 11
+      }
+    },
+    "separate": {
+      "id": "test_v2_display_boundaries.DisplayBoundaries.test_pinned_native_erb_observations",
+      "outcome": "PASS",
+      "platform": "windows"
+    },
+    "new_execution": false
+  },
+  "doc_change": [
+    "ARCHITECTURE_ja.md",
+    "COMPATIBILITY_ja.md",
+    "README_ja.md",
+    "SOURCES.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "native_sha256": "fd0dd5b83ab3f929e69de0b9af739fa9bf785b6f510b30d11aaf44db35af182a",
+  "native_exe_sha256": "14cf28c137c6b76396c4d02fcb23ba6a31132301ce1fe0fcbab8c9f1c29d8964",
+  "qemu": {
+    "01": {
+      "guest_exit": 0,
+      "job_script": "2ef9baf733e73d115968ea0cb9c664e58bbd29b6a3bc2108757de783f78bf23c",
+      "payload": "d7b73f63ccb7cf33779687457ee07ba6e6e229133da60f30895b5d313aa04ecf",
+      "raw_output": "c6cbe96665c7c8f8fecee06ec3db69ad12b7b54ddb3c9a97d650c557d9de52f0"
+    },
+    "04": {
+      "guest_exit": 0,
+      "job_script": "0600db11526c6eb5a2cdfa5cd329f00c84f26e6129d60132e852ae471814bcc9",
+      "payload": "d7b73f63ccb7cf33779687457ee07ba6e6e229133da60f30895b5d313aa04ecf",
+      "raw_output": "537584b7e3b63b272df24d2763321aa21369949609abd128535ea2bf785d69b7"
+    }
+  }
+}

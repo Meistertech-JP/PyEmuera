@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import queue
+import time
 from collections import deque
 from dataclasses import dataclass
 import tkinter as tk
@@ -12,12 +13,13 @@ from tkinter import filedialog, messagebox, ttk
 from .tk_host import TkHost
 from .diagnostics import DiagnosticPanel
 from .dialogs import show_copyable_text
-from .chunks import fetch
-from .pictures import ByteCache, PhotoCache, Pictures, file_cache_key, key
+from .chunks import fetch, restore_delta
+from .pictures import FrameAssets, ByteCache, PhotoCache, Pictures, file_cache_key, key
 from .tooltip import Tooltip
+from .translation_layout import TranslationLayout
 from .translation_labels import error_text, label as translation_label
 from .i18n import text
-from .ui_settings import load_language, save_language
+from .ui_settings import load_gui_settings, save_language
 from .wire import BUNDLED_PROFILES, PROTOCOL, ROOT, Pipe, default_engine, engine_command, translation_settings
 
 
@@ -40,10 +42,13 @@ class TranslatedUnit:
                    for node_id, revision in self.source_refs)
 
 
-class Client:
+class Client(TranslationLayout):
+    _traffic_until = _reply_until = _yield_at = float("-inf")
+
     def __init__(self, root, runtime, translation=None, *, engine=None):
         self.root, self.runtime, self.translation = root, runtime, translation
-        self.ui_language = load_language()
+        self.gui_settings = load_gui_settings()
+        self.ui_language = self.gui_settings["language"]
         self.engine = Path(engine) if engine is not None else default_engine(ROOT)
         self.translation_credential_names = set()
         self.session = self.epoch = self.input = None
@@ -66,14 +71,18 @@ class Client:
         self.visible = []
         self.hit_nodes = {}
         self.display_fragments = {}
+        self.history_palette = None
+        self._history_active = False
         self.display_order = []
         self.closed = False
         self.runtime_failed = False
         root.title("PyEmuera")
-        panel = self.display_area = ttk.Frame(root)
+        split = self.translation_split = ttk.Panedwindow(root, orient="vertical")
+        split.grid(row=1, column=0, sticky="nsew")
+        panel = self.display_area = ttk.Frame(split)
         root.columnconfigure(0, weight=1)
         root.rowconfigure(1, weight=1)
-        panel.grid(row=1, column=0, sticky="nsew")
+        split.add(panel, weight=4)
         self.canvas = tk.Canvas(panel, background="white", highlightthickness=0,
                                 borderwidth=0, yscrollincrement=1)
         scroll = self.canvas_scroll = ttk.Scrollbar(panel, orient="vertical", command=self.scroll)
@@ -92,20 +101,19 @@ class Client:
         self.tooltip_settings = {}
         self.canvas.bind("<Leave>", self.leave)
         self.transcript = tk.StringVar(root)
-        self.translation_pane = ttk.Frame(root)
-        self.translation_pane.grid(row=2, column=0, sticky="ew")
-        translated_text = tk.Text(self.translation_pane, height=3, width=1, wrap="word", state="disabled",
-                                  font="TkDefaultFont", borderwidth=0)
-        overlay_scroll = ttk.Scrollbar(self.translation_pane, command=translated_text.yview)
-        translated_text.configure(yscrollcommand=overlay_scroll.set)
-        overlay_scroll.pack(side="right", fill="y")
-        translated_text.pack(side="left", fill="both", expand=True)
-        def update_text(*args):
-            translated_text.configure(state="normal")
-            translated_text.delete("1.0", "end")
-            translated_text.insert("1.0", self.transcript.get())
-            translated_text.configure(state="disabled")
-        self.transcript_trace = self.transcript.trace_add("write", update_text)
+        self._was_enabled = self.translation_enabled
+        self.translation_visible = self.translation_enabled and self.gui_settings["translation_visible"]
+        self.translation_detached = self._restore_sash = False
+        self.translation_window = self._geometry_save_job = None
+        slot = self.translation_slot = ttk.Frame(split)
+        slot.columnconfigure(0, weight=1)
+        slot.rowconfigure(0, weight=1)
+        self.translation_pane = ttk.Frame(slot)
+        self.translation_pane.grid(row=0, column=0, sticky="nsew")
+        self._build_translation_view(self.translation_pane)
+        split.bind("<ButtonRelease-1>", self._save_translation_sash, add=True)
+        split.bind("<Configure>", self._apply_sash, add=True)
+        self.transcript_trace = self.transcript.trace_add("write", lambda *_: self._fill_translation_widget())
         self.add_translation_menu()
         self.update_translation_pane()
         self.input_history = [None] * 100
@@ -167,6 +175,7 @@ class Client:
         # Visible diagnostics use part of the viewport, within the configured window size.
         self.host.display_size = width, height
         self.display_area.configure(width=width + self.canvas_scroll.winfo_reqwidth(), height=height)
+        self._request_split_height()
 
     def show_details(self, content):
         show_copyable_text(self.root, self.ui_text("message.details"), content, self.ui_text("native.copy"))
@@ -181,7 +190,7 @@ class Client:
         self.release_pictures()
         self.asset_cache.clear()
         self.photo_cache.clear()
-        for job in (self.viewport_job, self.poll_job, self.scroll_job):
+        for job in (self.viewport_job, self.poll_job, self.scroll_job, self._geometry_save_job):
             if job is not None:
                 self.root.after_cancel(job)
         if self.transcript_trace is not None:
@@ -258,8 +267,42 @@ class Client:
         else:
             self.scroll("scroll", -int(delta / 120) * 48, "units")
 
+    def _set_history_palette(self, fg, log):
+        if self._history_active:
+            self.canvas.itemconfigure("history_default", fill=self.history_palette[0])
+        self._history_active = False
+        self.history_palette = (fg, log) if fg != log else None
+        # A frame can arrive before config.describe completes.
+        if self.display_fragments:
+            self.canvas.dtag("history_default", "history_default")
+            if self.history_palette:
+                for node, _, item in self.display_fragments.values():
+                    if (node["type"] in ("text", "button", "line") and node.get("text")
+                            and self._uses_history_color(node)):
+                        self.canvas.addtag_withtag("history_default", item)
+                self._sync_history_color(staged=True)
+
+    def _uses_history_color(self, node):
+        return (self.history_palette and not node.get("explicit_color")
+                and node["style"]["color"].lower() == self.history_palette[0])
+
+    def _text_tags(self, tag, node):
+        if self.history_palette and self._uses_history_color(node):
+            return tag, "history_default"
+        return (tag,)
+
+    def _sync_history_color(self, *, staged=False):
+        # v24 EmueraConsole uses ScrollBar.Value != Maximum. The color
+        # belongs to the viewport, never to the stored ERB text or log.
+        if self.history_palette:
+            active = self.canvas.yview()[1] < 1
+            if active != self._history_active or (active and staged):
+                self.canvas.itemconfigure("history_default", fill=self.history_palette[int(active)])
+            self._history_active = active
+
     def scroll(self, *args):
         self.canvas.yview(*args)
+        self._sync_history_color()
         self.update_hover()
         if self.attached and self.frame:
             self.scroll_target = None if self.canvas.yview()[1] >= 1 else max(0, round(self.canvas.canvasy(0)))
@@ -340,6 +383,8 @@ class Client:
                 runtime.add_command(label=self.runtime_label(method), command=lambda m=method: self.operation_window(m))
             developer.add_cascade(label=self.ui_text("runtime"), menu=runtime)
             product.add_cascade(label=self.ui_text("developer"), menu=developer)
+        if getattr(self, "cli_switch", None) is not None:
+            self.cli_switch.install(product)
         bar.add_cascade(label="PyEmuera", menu=product)
         self.add_translation_menu(bar)
         self.install_menubar(bar)
@@ -482,6 +527,9 @@ class Client:
                      "scroll_y": max(0,round(self.canvas.canvasy(0))), "action": action, "button": button, **extra},
                      remember)
 
+    def entry_key_action(self, symbol, kind):
+        return None
+
     def key(self, event, down):
         if not self.attached or self.runtime.error is not None:
             return
@@ -508,9 +556,14 @@ class Client:
         enter_key = return_key or event.keysym == "Escape"
         typed_wait = (down and return_key and kind in ("wait", "timed_wait")
                       and bool(self.entry_text.get()))
-        if down and (kind == "mousekey" or (enter_key and kind in KEY_WAITS and not typed_wait)):
+        action = (self.entry_key_action(event.keysym, kind)
+                  if down and enter_key and kind != "mousekey" else None)
+        if down and (kind == "mousekey" or (enter_key and kind in KEY_WAITS and not typed_wait and not action)):
             params["input_id"] = self.input["input_id"]
         self.request("input.key", params)
+        if action:
+            action()
+            return "break"
         if not down:
             return
         if kind == "mousekey":
@@ -555,6 +608,7 @@ class Client:
         self.translation_menu.add_command(label=translation_label(lang, "settings"), command=settings)
         self.translation_menu.add_command(label=translation_label(lang, "disable" if self.translation_enabled else "enable"),
                                           command=lambda: self.toggle_translation() if self.translation else settings())
+        self.add_layout_actions()
         menu.add_cascade(label=translation_label(lang, "menu"), menu=self.translation_menu)
         if bar is None:
             self.install_menubar(menu)
@@ -562,10 +616,19 @@ class Client:
     def update_translation_pane(self):
         lang = getattr(self, "ui_language", "ja")
         self.translation_menu.entryconfigure(1, label=translation_label(lang, "disable" if self.translation_enabled else "enable"))
-        if self.translation_enabled:
-            self.translation_pane.grid()
-        else:
-            self.translation_pane.grid_remove()
+        self._service_visibility()
+
+    def _build_translation_view(self, parent):
+        frame = ttk.Frame(parent)
+        frame.pack(fill="both", expand=True)
+        view = self.translation_text_widget = tk.Text(
+            frame, height=3, width=1, wrap="word", state="disabled", borderwidth=0, exportselection=False)
+        scroll = ttk.Scrollbar(frame, command=view.yview)
+        view.configure(yscrollcommand=scroll.set)
+        scroll.pack(side="right", fill="y")
+        view.pack(side="left", fill="both", expand=True)
+        self._apply_translation_style()
+        return view
 
     def stop_translation(self):
         peer, self.translation = self.translation, None
@@ -586,7 +649,8 @@ class Client:
 
     def translation_failed(self, error):
         self.stop_translation()
-        self.status.set(f"Translation disconnected: {error}")
+        code = error.get("code") if isinstance(error, dict) else "connection"
+        self.status.set(error_text(getattr(self, "ui_language", "ja"), code))
 
     def switch_profile(self, path=None):
         if path is None:
@@ -596,7 +660,8 @@ class Client:
         try:
             settings = translation_settings(self.root, path, self.translation_credential_names)
         except (ValueError, OSError) as exc:
-            self.status.set(str(exc))
+            key = "file_error" if isinstance(exc, OSError) else "invalid_profile"
+            self.status.set(translation_label(getattr(self, "ui_language", "ja"), key))
             return False
         if settings is None or self.closed:
             return False
@@ -736,14 +801,14 @@ class Client:
                         text = node["text"][fragment["start"]:fragment["end"]]
                         item = self.canvas.create_text(x, y, anchor="nw", font=self.host.font(style), text=text,
                                      fill=style["color"], activefill=style.get("focus_color", "") if kind == "button" else "",
-                                     tags=(tag,))
+                                     tags=self._text_tags(tag, node))
                         hit_nodes[item] = node
                     elif kind == "image":
                         item = pictures.inline(node, x, y, w, h)
                         hit_nodes[item] = node
                     elif kind == "line" and node.get("text"):
                         item = self.canvas.create_text(x,y,anchor="nw",font=self.host.font(style),
-                            text=node["text"][fragment["start"]:fragment["end"]],fill=style["color"],tags=(tag,))
+                            text=node["text"][fragment["start"]:fragment["end"]],fill=style["color"],tags=self._text_tags(tag, node))
                     elif kind == "line":
                         item = self.canvas.create_line(x, y, x + w, y, fill=style["color"], tags=(tag,))
                     elif kind == "shape" and node.get("shape") in ("rect", "rectangle", "space"):
@@ -778,6 +843,7 @@ class Client:
                               scrollregion=(0, 0, snapshot["width"], snapshot["content_height"]))
         if snapshot["content_height"] > 0:
             self.canvas.yview_moveto(scroll_y / snapshot["content_height"])
+        self._sync_history_color(staged=True)
         pictures.reposition(self.canvas.canvasy(0))
         self.canvas.update_idletasks()
         removed = list(self.nodes.keys() - by_id.keys())
@@ -846,7 +912,7 @@ class Client:
             self.frames.popleft()
             if self.frames:
                 self.next_frame()
-        def received(view):
+        def received(view, deltas=None):
             if any(view[k] != frame[k] for k in ("document_revision", "layout_revision", "frame_id")):
                 raise ValueError("Snapshot generation differs from frame")
             scene = view.get("scene", {})
@@ -864,7 +930,7 @@ class Client:
             collect([view["nodes"], scene.get("layers", []), scene.get("button_map")])
             if sum(descriptors[k]["total_bytes"] for k in refs) > 128 * 1024 * 1024:
                 raise ValueError("Frame asset budget exceeded")
-            raw = {}
+            raw = FrameAssets()
             identities = {}
             for k in refs:
                 meta = descriptors[k]
@@ -878,6 +944,11 @@ class Client:
                     raw[k] = cached
                 elif identity is not None and (pixels := self.asset_cache.get(identity)) is not None:
                     raw[k] = (meta, pixels)
+                elif isinstance(deltas, dict) and k[0] in deltas:
+                    pixels = restore_delta(meta, deltas[k[0]], self.assets)
+                    if pixels is not None:
+                        raw[k] = (meta, pixels)
+                        raw.updates[k] = deltas[k[0]]
             missing = deque(k for k in sorted(refs) if k not in raw)
             def load():
                 if not missing:
@@ -902,7 +973,7 @@ class Client:
         if "nodes" in frame and "rows" in frame:
             received(frame)
         elif (view := self.apply_patch(frame, patch)) is not None:
-            received(view)
+            received(view, patch.get("asset_deltas"))
         else:
             fetch(self.request, "display.snapshot", {"snapshot_id": frame["snapshot_id"]},
                   8 * 1024 * 1024, lambda data: received(json.loads(data.decode("utf-8"))))
@@ -951,7 +1022,7 @@ class Client:
         if msg["type"] == "hello":
             self.session, self.epoch = msg["session"], msg["epoch"]
             self.capabilities = set(msg.get("capabilities", []))
-            self.request("client.attach", {"host_capabilities": [*self.host.capabilities, "confirm"],
+            self.request("client.attach", {"host_capabilities": [*self.host.capabilities, "confirm", "asset.delta", "asset.zlib"],
                                            "asset_scope": "viewport", "display_patch_view": True},
                          self.attach_done)
             return
@@ -1031,6 +1102,21 @@ class Client:
             reply = {"error": {"code": "host_error", "message": str(exc)}}
         self.request("host.reply", dict(request_id=msg["request_id"], **reply))
 
+    def _poll_delay(self):
+        """Yield to idle tasks even under a continuous stream of measurements."""
+        now = time.perf_counter()
+        if now < self._traffic_until and now < self._yield_at and isinstance(self.runtime, Pipe):
+            if self.translation is None or self.translation.incoming.empty():
+                ready = self.runtime.wait_for_activity()
+                if ready is not None:
+                    now = time.perf_counter()
+                    if now < self._yield_at:
+                        return 0
+        if now < self._reply_until and now < self._yield_at:
+            return 0
+        self._yield_at = now + 0.004
+        return 1 if self.frames or now < self._traffic_until else 8
+
     def poll(self):
         self.poll_job = None
         if self.closed:
@@ -1049,6 +1135,13 @@ class Client:
                     callback(msg)
                     if self.closed or self.runtime_failed:
                         return
+                    if peer is self.runtime and msg.get("event") in ("host.request", "frame.present"):
+                        now = time.perf_counter()
+                        self._traffic_until = now + 0.060
+                        # A synchronous width reply often immediately unblocks another.
+                        # On the portable path use short Tk turns, without waiting for I/O.
+                        if msg.get("operation") == "font.measure":
+                            self._reply_until = now + 0.0006
                 if (peer is self.runtime or peer is self.translation) and peer.error is not None and peer.incoming.empty():
                     raise peer.error
             except (KeyError, ValueError, BufferError, OSError, EOFError, tk.TclError) as exc:
@@ -1060,11 +1153,12 @@ class Client:
                         self.status.set(f"Runtime error: {exc}")
                     return
                 self.translation_failed(exc)
-        self.poll_job = self.root.after(1 if self.frames else 8, self.poll)
+        self.poll_job = self.root.after(self._poll_delay(), self.poll)
 
     def close(self):
         if self.closed:
             return
+        self._flush_translation_geometry()
         self.closed = True
         try:
             if self.session and self.runtime.error is None:

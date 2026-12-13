@@ -79,13 +79,15 @@ class Frames:
         self.number = 0
         self.subscribed = True
         self.patch_view = False
+        self.asset_deltas = False
         self.scroll_y = None
 
     def layout_options(self):
         config = self.owner.vm.data.config
         return dict(font_size=int(config.get("フォントサイズ", 18)),
                     line_height=int(config.get("一行の高さ", 19)),
-                    button_wrap=config.get("ボタンの途中で行を折りかえさない") == "YES")
+                    button_wrap=config.get("ボタンの途中で行を折りかえさない") == "YES",
+                    linefeed_as_1739=config.get("ver1739以前の非ボタン折り返しを再現する") == "YES")
 
     def build(self):
         owner = self.owner
@@ -146,6 +148,9 @@ class Frames:
             owner.set_viewport(owner.host_request("viewport", {}))
         while True:
             owner.resize_pending = False
+            collect = self.asset_deltas and self.subscribed and self.current is not None
+            if collect:
+                self.assets.begin_deltas()
             try:
                 record = self.build()
                 if not owner.resize_pending:
@@ -156,6 +161,8 @@ class Frames:
                 count = len(self.pending)
                 while len(self.pending) == count:
                     owner.pump(0.05)
+            finally:
+                deltas = self.assets.take_deltas() if collect else {}
         while sum(len(r.raw) for r in self.pending.values()) + len(record.raw) > SNAPSHOT_BYTES:
             owner.pump(0.05)
         view = record.view
@@ -169,8 +176,13 @@ class Frames:
         if record.first > previous_first:
             owner.event("history.truncated", snapshot_id=fid, first_cursor=str(record.first))
         prior_assets = {a["asset_id"]:a for a in old.get("scene",{}).get("assets",[])}
+        replacements = {}
         for meta in view["scene"]["assets"]:
             previous = prior_assets.pop(meta["asset_id"], None)
+            delta = deltas.get(meta["asset_id"])
+            if (delta and previous and previous["asset_revision"] == delta["base_revision"]
+                    and meta["asset_revision"] == delta["asset_revision"]):
+                replacements[meta["asset_id"]] = delta
             if previous != meta:
                 owner.event("asset.created" if previous is None else "asset.changed", **meta)
         for meta in prior_assets.values():
@@ -183,7 +195,10 @@ class Frames:
                 patch["view"] = {k: v for k, v in view.items() if k not in ("nodes", "rows", "scene")}
                 if view["scene"] != old.get("scene"):
                     patch["view"]["scene"] = view["scene"]
-            if len(encode(patch)) >= LINE - 1024:
+                if replacements:
+                    patch["asset_deltas"] = replacements
+            if (len(encode(patch)) >= LINE - 1024
+                    and (not patch.pop("asset_deltas", None) or len(encode(patch)) >= LINE - 1024)):
                 patch = dict(header,operation="snapshot", base_frame_id=old.get("frame_id"))
             owner.event("display.patch",**patch)
         # Keep frame commits small. The snapshot contains all viewport metadata

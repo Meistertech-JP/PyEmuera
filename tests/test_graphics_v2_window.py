@@ -12,7 +12,7 @@ from tools.reference_gui.wire import Pipe
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTIFACTS = ROOT / '.work/3.2.0/graphics-window'
+ARTIFACTS = ROOT / '.work/3.5.0/graphics-window'
 # The click and colors are the Native graphics-interaction-20261126 observations.
 GAME = """@MAIN
 A=GCREATE(10,6,6)

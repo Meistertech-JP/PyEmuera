@@ -62,6 +62,6 @@ not bundle these system libraries, fonts or ICC profiles. The bundled
 for CMYK inputs. The source archive includes the measurement procedure in
 `docs/cmyk-calibration.md`.
 
-The reference GUI uses the host Python installation of Tcl/Tk. Translation
+The GUI uses the host Python installation of Tcl/Tk. Translation
 services and models run separately. No Tcl/Tk distribution, translation
 model or service credentials are included.

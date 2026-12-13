@@ -53,10 +53,12 @@ RESULTS:14 '= HTML_GETPRINTEDSTR()
 
 
 class DisplayBoundaries(unittest.TestCase):
-    def process(self, program, mode="TEXTRENDERER", width=760, configured_width=760, ack=True):
+    def process(self, program, mode="TEXTRENDERER", width=760, configured_width=760, ack=True,
+                *, extra_config=""):
         peer = Peer(self, "REDRAW 0\n" + program + "\nINPUT\nQUIT", width=width, ack=ack)
         (peer.game / "emuera.config").write_text(
-            f"描画インターフェース:{mode}\nウィンドウ幅:{configured_width}\nフォントサイズ:18\n", encoding="utf-8-sig")
+            f"描画インターフェース:{mode}\nウィンドウ幅:{configured_width}\nフォントサイズ:18\n"
+            + extra_config, encoding="utf-8-sig")
         self.assertTrue(peer.attach()["ok"])
         peer.event("input.requested")
         return peer
@@ -103,6 +105,53 @@ class DisplayBoundaries(unittest.TestCase):
                                  [(720 - 9 * len(part), 9 * len(part)) for part in pieces])
                 log = peer.call("display.history")["result"]["lines"]
                 self.assertEqual(log[-len(pieces):], pieces)
+
+    def test_1739_nonbutton_wrap_requires_button_wrap_and_a_prior_segment(self):
+        # v24 TextRenderer fits 84 half-cells. A style change alone starts no segment.
+        prefix = "x" * 82
+        left = f"<button value='1'>{prefix}</button>"
+        styled = "A<font color='#ff0000'>BCD</font>"
+        program = f"""PRINTL START1739
+A = LINECOUNT
+PRINTBUTTON "{prefix}",1
+PRINTL ABCD
+B = LINECOUNT - A
+RESULTS:0 '= HTML_GETPRINTEDSTR()
+PRINTBUTTON "{prefix}",1
+PRINT ABCD
+REDRAW 2
+RESULTS:1 '= HTML_POPPRINTINGSTR()
+PRINTPLAIN {prefix}
+PRINTL ABCD
+HTML_PRINT "{left}{styled}"
+HTML_PRINT "{prefix}<nonbutton title='t'>{styled}</nonbutton>"
+HTML_PRINT "{prefix}{styled}"
+HTML_PRINT "{prefix}<button value='2'>ABCD</button>"
+HTML_PRINT "<nobr>{left}ABCD</nobr>"
+PRINTBUTTON "{prefix}",1
+PRINTL AB
+PRINTBUTTON "{prefix}",1
+PRINTL {'z' * 86}"""
+        split, moved = [prefix + "AB", "CD"], [prefix, "ABCD"]
+        for wrap, legacy in (("NO", "NO"), ("NO", "YES"), ("YES", "NO"), ("YES", "YES")):
+            with self.subTest(wrap=wrap, legacy=legacy):
+                peer = self.process(program, ack=False, extra_config=(
+                    f"ButtonWrap:{wrap}\nCompatiLinefeedAs1739:{legacy}\n"))
+                move = wrap == legacy == "YES"
+                body = left + ("<br>ABCD" if move else "AB<br>CD")
+                self.assertEqual(self.value(peer, "B"), "1")
+                self.assertEqual(self.value(peer, "RESULTS:0"), markup(body))
+                self.assertEqual(self.value(peer, "RESULTS:1"), body)
+                frame = next(m for m in peer.seen if m.get("event") == "frame.present")
+                view = peer.call("display.snapshot", {"snapshot_id": frame["frame_id"]})["result"]
+                pending = [sum(f["width"] for f in r["fragments"]) for r in view["rows"] if r["pending"]]
+                self.assertEqual(pending, [9 * len(s) for s in (moved if move else split)])
+                log = peer.call("display.history")["result"]["lines"]
+                tail = [prefix, "z" * 84, "zz"] if move else [prefix + "zz", "z" * 84]
+                self.assertEqual(log[log.index("START1739") + 1:],
+                                 (moved if move else split) * 4 + split
+                                 + (moved if wrap == "YES" else split)
+                                 + [prefix + "ABCD", prefix + "AB"] + tail)
 
     def test_wrap_readback_history_and_geometry_on_either_side_of_limit(self):
         for mode, width, limit in (("TEXTRENDERER", 760, 757), ("WINAPI", 760, 760),

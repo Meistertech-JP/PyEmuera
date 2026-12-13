@@ -5,8 +5,17 @@ PyEmuera の動作確認用に作った、短いサンプルバリアントで�
 既存のバリアントの文章や素材は含んでいません。
 
 遊び方
-  この「sample」フォルダーを、PyEmuera のフォルダーにある
-  Start_PyEmuera.bat の上にドラッグ＆ドロップします。
+  GUI では、実行用 ZIP の展開先で Start_PyEmuera.bat をダブルクリックし、
+  フォルダー選択で「sample」を選びます。コマンドで起動する場合は、
+  同じ展開先で次の1行を実行してください（Python 3.10 以上と Tcl/Tk が必要です）。
+
+    python PyEmuera.pyz --gui sample
+
+  端末（CLI）で遊ぶには、sample を Start_PyEmuera.bat にドラッグ＆ドロップするか、
+  展開先で次のどちらかを実行します。
+
+    python PyEmuera.pyz --cli sample
+    python PyEmuera.pyz sample
 
   [0] はじめる  … 新しく始めます
   お店の画面
@@ -20,6 +29,6 @@ PyEmuera の動作確認用に作った、短いサンプルバリアントで�
   replay.txt には、入力の順番が書かれています。コマンド プロンプトで
   次のように起動すると、入力を自動で行い最後まで進みます。
 
-    Start_PyEmuera.bat sample --inputs sample\replay.txt --no-wait
+    python PyEmuera.pyz sample --inputs sample/replay.txt --no-wait
 
   （PyEmuera のフォルダーでコマンド プロンプトを開いて実行してください）

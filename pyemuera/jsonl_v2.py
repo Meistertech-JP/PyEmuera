@@ -292,6 +292,17 @@ class Session:
             self.phase = "starting"
             return self.state()
         if not self.attached:
+            # An attach immediately starts play. Only inspect the startup
+            # policy here. Leave enforcement to the host.
+            if (method == "config.get" and p.get("scope", "main") == "main"
+                    and p.get("key") == "AllowMultipleInstances"):
+                from .cli import resolve_game
+                from .v2_controls import Settings
+                try:
+                    root, _ = resolve_game(self.options.game)
+                    return Settings(None, root=root, encoding=self.options.encoding).dispatch(method, p)
+                except (OSError, RuntimeError) as exc:
+                    raise ProtocolError("control_io", "Cannot read startup configuration") from exc
             raise ProtocolError("not_attached", "Attach before using game operations")
         if method == "diagnostic.editor":
             return self.diagnostics.editor(p)
@@ -347,7 +358,8 @@ class Session:
         if method == "display.history":
             return self.frames.history(p)
         if method == "asset.read":
-            return self.assets.read(p["asset_id"], p["asset_revision"], p["offset"], p["length"])
+            return self.assets.read(p["asset_id"], p["asset_revision"], p["offset"], p["length"],
+                                    compress="asset.zlib" in self.host_caps)
         if method == "asset.describe":
             return self.assets.describe(p["asset_id"], p.get("asset_revision"))
         if method in ("input.submit", "input.key", "input.pointer"):
@@ -648,7 +660,10 @@ class Session:
         if (text == "" and kind in ("timed_integer", "timed_one_integer")
                 and (self.deadline is not None or self.timer_after_paint)):
             return {"accepted":False}
-        return self.accept(text)
+        skip = p.get("message_skip", False) if method == "input.submit" else False
+        if type(skip) is not bool:
+            raise ProtocolError("invalid_params", "message_skip must be boolean")
+        return self.accept(text, message_skip=skip)
 
     def accept(self, value, *, message_skip=False):
         wait = self.wait
@@ -704,6 +719,8 @@ class Session:
         self.vm.console.rule_text_width = document.text_width
         self.frames = Frames(self,self.assets,document)
         self.frames.patch_view = self.patch_view
+        self.frames.asset_deltas = (self.patch_view and self.assets.viewport_only
+                                    and "asset.delta" in self.host_caps)
         self.vm.console.configure_history(int(self.vm.data.config.get("履歴ログの行数", 5000)))
         self.last_present = time.monotonic()
         self.last_line = self.vm.console.log_lines.generation

@@ -1,8 +1,10 @@
 # PyEmueraの実行経路と責務
 
-PyEmuera 3.2.0 の入口から、評価・状態変更・出力・保存・失敗を追うための案内です。文字列の直接比較は二つの文字列の文脈を同時に評価するモデル、並べ替えは .NET Framework 相当の実装を使います。以下のパスは、ソース一式のフォルダー（`pyemuera/` があるフォルダー）からの位置です。
+PyEmuera 3.5.0 の入口から、評価・状態変更・出力・保存・失敗を追うための案内です。文字列の直接比較は二つの文字列の文脈を同時に評価するモデル、並べ替えは .NET Framework 相当の実装を使います。以下のパスは、ソース一式のフォルダー（`pyemuera/` があるフォルダー）からの位置です。
 
 ## 入口から実行まで
+
+単体 pyz は内蔵の `__main__.py` から `pyemuera/launch.py` に入ります。対話的な引数なし起動と明示した GUI は Tk を開き、同じ処理系と pyz で JSONL v2 の子を起動します。通常の位置引数、リダイレクト、解析、自動処理、サービスは Tk の初期化前に分岐します。暗黙起動時だけ、Tk 初期化失敗から端末版へ移ります。GUI から CLI への切替では、利用者の確認と端末・起動先の事前確認を行い、元のランタイムの終了を確認してからゲームを起動し直します。VM の状態は引き継ぎません。
 
 | 段階 | 主な担当モジュール | 読むべき契約 |
 |---|---|---|
@@ -26,17 +28,25 @@ ERBをPython evalとして実行しません。構文・ASTを解釈し、参照
 | CLI | VM がバリアントを実行し、Console が論理履歴を管理して端末へ出力します。 |
 | JSONL v1 | `pyemuera/jsonl_api.py` が標準入出力でテキストの状態・選択肢・変数と入力操作を公開します。 |
 | JSONL v2 | `pyemuera/jsonl_v2.py` がセッションを管理します。VM は原文・待機・入力判定を保持し、ホストに表示領域や文字幅を問い合わせてフレームとクリック範囲を決定します。設定保存・デバッグ操作は `v2_controls.py` と `v2_debug.py` が扱います。 |
-| 参照 GUI | `tools/reference_gui/` は別プロセスの Tk クライアントです。ランタイムとは v2 で通信し、フォント測定、描画、入力イベント、ダイアログ、診断への応答、外部エディターの起動、マクロと翻訳表示を担当します。GUIの言語と翻訳設定はユーザーのPyEmuera設定に保存します。 |
+| GUI | `tools/reference_gui/` は別プロセスの Tk クライアントです。ランタイムとは v2 で通信し、フォント測定、描画、入力イベント、ダイアログ、診断への応答、外部エディターの起動、マクロと翻訳表示を担当します。GUIの言語と翻訳設定はユーザーのPyEmuera設定に保存します。 |
 | 独立翻訳サービス | `--translation-jsonl` は別プロセスで `pyemuera/translation/` を起動します。GUI が翻訳対象の表示文を渡し、サービスが選択した接続先へ要求します。訳文は GUI の表示に使い、ERB の原文・入力値・保存状態を保持します。 |
 
 通信手順と保存を伴う操作は [v2 仕様](docs/gui-protocol_ja.md)、翻訳先の選択とキーの扱いは [翻訳サービス仕様](docs/translation-jsonl_ja.md) を参照してください。
 
 ## 画像の読み込みから描画まで
 
-1. 端末では一部の画像命令がメモリー上の画素やスプライトを扱います。画像を表示するには JSONL v2 と描画ホストを使います。参照 GUI は Tk クライアントです。
+1. 端末では一部の画像命令がメモリー上の画素やスプライトを扱います。画像を表示するには JSONL v2 と描画ホストを使います。GUI は Tk クライアントです。
 2. Windows の `raster_windows.py` は GDI+ を呼び出し、対応する処理では BGRA のバッファーを利用します。ポータブル経路は `raster_stdlib.py`、`jpeg_stdlib.py`、`image_*.py` などが復号を分担します。CMYK・YCCK JPEG の表示色は `jpeg_cmyk.py` が[独立に測定した変換表](docs/cmyk-calibration_ja.md)から求めます。
 3. WMF・EMF の文字は描画命令の順に、座標変換、配置、色、背景、クリップを適用します。`metafile_text.py` と `metafile_fonts.py` は利用可能なフォントから字形を得ます。TrueType の処理は Python で行い、CFF アウトラインには利用できる場合に限りシステムの FreeType を使います。フォントの違いは字形、幅、画素に影響します。
 4. `jsonl_v2_frames.py` と `v2_assets.py` がフレーム差分と画像参照を管理します。通信する画素は RGBA8 です。`tools/reference_gui/chunks.py` が分割データを取得し、クライアントが世代を確認して描画後に `frame.ack` を送ります。取得に失敗したフレームへの応答と描画は行いません。詳しくは [転送仕様](docs/gui-protocol_ja.md)と[形式ごとの制限](docs/gui-jsonl_ja.md)を参照してください。
+
+## GUI の受信と再描画
+
+Windows では、通信が続く間だけ、Tk を所有するスレッドが入力やメッセージを待ちます。受信スレッドは上限付きキューへ格納した後、待機中のスレッドに WM_NULL を送ります。通知にはデータを載せません。待機の指定は最長 1 ms で、実際の遅延は OS のスケジューリングにも依存します。待機中に Tk のコールバックは呼びません。Windows の通知を使えない場合は Tk のタイマーで受信を確認します。連続処理中も約 4 ms ごとにタイマーへ戻り、アイドル処理に順番を渡します。
+
+Tk 画像の更新は別の画像を用意してから反映します。変更箇所が上下に離れた大きな画像では、変更のない行が最も長く続く部分を境に分け、合計が高さの 4 分の 1 以内なら最大 2 領域だけを変換します。元の画像の複写は残ります。処理が失敗しても、表示中の画像に書き込みません。
+
+圧縮を使うかどうかはチャンク内の 8 か所を標本として見積もります。復元後の画像の検査、全量への切替、描画完了後の ACK は同じ手順です。
 
 ## 特に順序を維持する処理
 
@@ -45,6 +55,8 @@ ERBをPython evalとして実行しません。構文・ASTを解釈し、参照
 `custom_function_arguments`の個数境界は、CSV scalar→CSV numeric/STRFIND→RANGE→FINDELEMENT→既定の先勝ち順です。集合の重なりを考慮し、辞書へ機械的に置き換えません。count検査を型・REF・動的評価より後へ移しません。
 
 通常の代入、複合代入、命令の順次更新はそれぞれ本家の評価順を持ちます。途中で配列範囲外となった場合の先行書き込み、RNGの消費、RESULTの保持まで試験対象です。後置演算子やREFは値キャッシュへ変換しません。
+
+3.5.0 の画像経路では、viewport が選択された接続でクライアントが `asset.delta` を通知すると、変更範囲または単色画素表現で動的 RGBA8 画像を転送できます。`asset.zlib` は明示的に対応したクライアントへのチャンク圧縮です。差分世代と CRC32 を照合し、適用できない場合は全画像を読み直します。Tk の画面更新では画像オブジェクトの保持を抑えます。差分量や圧縮率によって転送・展開コストが変わるので、これは単一の描画速度値へ換算できません。
 
 ## Consoleの二層
 
@@ -78,4 +90,4 @@ VM/Consoleの遅延キャッシュと補助属性は、creator・reader・writer
 
 ## 再現可能ビルド
 
-`tools/build_pyz.py` と互換CLI `build_zipapp.py` は同じビルダーを使用します。`pyemuera/`、`licenses/`、同梱文書9点（`LICENSE`、`README_ja.md`、`ARCHITECTURE_ja.md`、`COMPATIBILITY_ja.md`、`SOURCES.md`、`THIRD_PARTY_NOTICES.md`、`THIRD_PARTY_MS_NLS_NOTICE_ja.md`、`SOURCE_AUDIT_1824.json`、`SOURCE_AUDIT_1824_v24.json`）、固定の`tools/zipapp_inputs/__main__.py`を読み、順序・時刻・ZIP属性・DEFLATE level 9を固定します。pyzに自身のSHAや生成時刻を埋め込みません。同一Python/zlibをビルド条件とし、異なるクリーンディレクトリで全バイトを照合します。
+`tools/build_pyz.py` と互換CLI `build_zipapp.py` は同じビルダーを使用します。`pyemuera/`、`licenses/`、同梱文書9点（`LICENSE`、`README_ja.md`、`ARCHITECTURE_ja.md`、`COMPATIBILITY_ja.md`、`SOURCES.md`、`THIRD_PARTY_NOTICES.md`、`THIRD_PARTY_MS_NLS_NOTICE_ja.md`、`SOURCE_AUDIT_1824.json`、`SOURCE_AUDIT_1824_v24.json`）、GUI の固定ファイル一覧、翻訳プロファイル 4 点、固定の`tools/zipapp_inputs/__main__.py`を読み、順序・時刻・ZIP属性・DEFLATE level 9を固定します。pyzに自身のSHAや生成時刻を埋め込みません。同一Python/zlibをビルド条件とし、異なるクリーンディレクトリで全バイトを照合します。

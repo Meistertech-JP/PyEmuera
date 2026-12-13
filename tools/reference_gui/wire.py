@@ -9,23 +9,38 @@ import subprocess
 import sys
 import threading
 import time
+from importlib.resources import files
 from pathlib import Path
 from urllib.parse import urlsplit
 
 MAX_LINE = 1024 * 1024
 PROTOCOL = "pyemuera.jsonl.2"
 CLOUD_KEYS = {"DEEPL_AUTH_KEY", "OPENAI_API_KEY"}
-ROOT = Path(__file__).resolve().parents[2]
-BUNDLED_PROFILES = ROOT / "examples" / "translation"
+_ARCHIVE = getattr(__spec__.loader, "archive", None)
+ROOT = Path(_ARCHIVE).resolve().parent if _ARCHIVE else Path(__file__).resolve().parents[2]
+BUNDLED_PROFILES = files(__package__).parent.parent / "examples" / "translation"
+
+# A profile can name an arbitrary credential variable. Do not forward the
+# GUI's entire environment to either child, even before selecting a profile.
+_CHILD_VARS = {
+    "SYSTEMROOT", "WINDIR", "SYSTEMDRIVE", "COMSPEC", "PATHEXT", "PATH",
+    "HOME", "USERPROFILE", "HOMEDRIVE", "HOMEPATH", "APPDATA", "LOCALAPPDATA",
+    "TEMP", "TMP", "TMPDIR", "LANG", "LANGUAGE", "TZ", "TZDIR",
+    "PYTHONHOME", "PYTHONHASHSEED", "PYTHONSAFEPATH", "PYTHONNOUSERSITE",
+    "SSL_CERT_FILE", "SSL_CERT_DIR", "PYEMUERA_CONFIG_HOME",
+    "TERM", "COLORTERM", "NO_COLOR", "COLUMNS", "LINES", "PYTHONUTF8", "PYTHONIOENCODING",
+}
 
 
 def child_environment(*exclude):
     private = CLOUD_KEYS.union(name.upper() for name in exclude)
     return {name: os.environ[name] for name in os.environ
-            if name.upper() not in private and not name.upper().startswith("PYEMUERA_TRANSLATION_")}
+            if name.upper() not in private and (name.upper() in _CHILD_VARS or name.upper().startswith("LC_"))}
 
 
 def default_engine(root):
+    if _ARCHIVE:
+        return Path(_ARCHIVE).resolve()
     source = root / "run_pyemuera.py"
     return source if source.is_file() else root / "PyEmuera.pyz"
 
@@ -36,7 +51,8 @@ def engine_command(engine):
 
 def translation_settings(parent, path, previous_credentials=()):
     """Return the checked profile snapshot and a private child environment."""
-    profile = json.loads(Path(path).read_text(encoding="utf-8-sig"))
+    from .translation_profiles import read_profile
+    profile = read_profile(path)
     official = credential_provider(profile)
     env_name = profile.get("api_key_env")
     scoped = (env_name or "").upper().startswith("PYEMUERA_TRANSLATION_")
@@ -52,6 +68,8 @@ def translation_settings(parent, path, previous_credentials=()):
             if selected is None:
                 return None
             environment[env_name] = selected
+        elif env_name and env_name in os.environ:
+            environment[env_name] = os.environ[env_name]
         return profile, environment
     label, key_name = official
     from .credentials import choose_key
@@ -113,7 +131,43 @@ def read_record(stream, limit):
     return value
 
 
+# Optional wake-up for the message queue of the Tk owner. WM_NULL carries
+# no data. The bounded Python queue is the only source of protocol records.
+_user = None
+if sys.platform == "win32":
+    try:
+        import ctypes
+        _user = ctypes.WinDLL("user32")
+        _user.PostThreadMessageW.argtypes = (ctypes.c_uint, ctypes.c_uint,
+                                             ctypes.c_size_t, ctypes.c_ssize_t)
+        _user.MsgWaitForMultipleObjectsEx.argtypes = (ctypes.c_uint, ctypes.c_void_p,
+                                                       ctypes.c_uint, ctypes.c_uint, ctypes.c_uint)
+    except (ImportError, AttributeError, OSError):
+        _user = None
+
+
 class Pipe:
+    _waiter = None
+
+    def wait_for_activity(self):
+        """Give the VM a turn, interruptible by either a record or Windows input.
+
+        None means use the portable scheduler. Never dispatch a window procedure
+        here. A failed or late post is harmless because the timeout is 1 ms.
+        """
+        if _user is None:
+            return None
+        self._waiter = threading.get_native_id()
+        try:
+            # Publish the waiter first so enqueue cannot fall between checks.
+            if not self.incoming.empty() or self.error is not None:
+                return True
+            # Zero kernel handles, QS_ALLINPUT, MWMO_INPUTAVAILABLE.
+            result = _user.MsgWaitForMultipleObjectsEx(0, None, 1, 0x04FF, 4)
+            return {0: True, 258: False}.get(result)
+        finally:
+            self._waiter = None
+
     def __init__(self, command, trace=None, *, env=None):
         self.incoming = queue.Queue(8)
         self.outgoing = queue.Queue(8)
@@ -142,6 +196,9 @@ class Pipe:
                 while not self.stopped.is_set():
                     try:
                         self.incoming.put(message, timeout=0.05)
+                        waiter = self._waiter
+                        if waiter is not None:
+                            _user.PostThreadMessageW(waiter, 0, 0, 0)
                         break
                     except queue.Full:
                         pass

@@ -1,12 +1,14 @@
 # 独自GUIから使う翻訳JSONL
 
-[English](translation-jsonl.md)
+PyEmuera 3.5.0 翻訳仕様 · [English](translation-jsonl.md) · [正式 GUI の使い方](gui-jsonl_ja.md)
 
 翻訳を有効にするフロントエンドは、ゲームと翻訳の二つの子プロセスに接続します。ゲーム側から原文の表示ノードを受け取り、プレイヤーの入力をゲーム側へ返します。翻訳側には選んだノードを通知し、非同期で返る訳文を原文に対応付けます。期限付き入力でも翻訳を待たずにゲームフレームを描画し、提示確認を返してください。[ゲーム側の GUI プロトコル](gui-protocol_ja.md)
 
 ## 起動
 
-配布物を展開したディレクトリでは1行目、ソースツリーでは2行目を使います。実行中のゲームごとに翻訳サービスを一つ起動し、標準入力を開いたまま使います。
+正式 GUI は同じ Python と単体 pyz から、接続確認や翻訳の有効化に合わせて `--translation-jsonl` で翻訳用の子プロセスを起動し、`configure` で設定を渡します。内蔵のプロファイルを使う場合、ゲーム側に `examples/` は不要です。翻訳欄の表示・非表示、分離・再結合、書体や色の変更は GUI 内の操作です。欄を隠しても翻訳要求は止まりません。
+
+以下は外部プロファイルを読み込んで翻訳サービスだけを起動する例です。1 行目は実行用 ZIP の展開先、2 行目はソースツリーから実行します。`--profile` はファイルシステム上のパスを受け取ります。`--gui`、`--cli`、`--jsonl-api` は併用できません。実行中のゲームごとに翻訳サービスを一つ起動し、標準入力を開いたまま使います。
 
 ```sh
 python PyEmuera.pyz --translation-jsonl --profile examples/translation/local-plamo3.json
@@ -17,9 +19,9 @@ python run_pyemuera.py --translation-jsonl --profile examples/translation/local-
 
 ## プロバイダーと検証範囲
 
-サービスにはDeepL、OpenAIのchat/completions、OpenAI互換APIの各通信経路があります。参照GUIにはDeepL Free／Pro、OpenAI、PLaMo Translateを含むLM Studio、その他のチャットモデルを使うLM Studio、接続先を指定するOpenAI互換APIの設定があります。profileには通信経路、接続先、モデル、言語、必要なプロンプト設定を指定します。認証情報は別に渡し、GUIから書き出すprofileにはキーの実値を含めません。同梱のPLaMo 3 profileの出力上限は1,024トークンです。[GUIの設定とキーの保存](gui-jsonl_ja.md#表示文を翻訳する)
+サービスは DeepL、OpenAI の chat/completions、OpenAI 互換 API に対応します。正式 GUI では DeepL Free／Pro、OpenAI、LM Studio（PLaMo Translate または他のチャットモデル）、その他の OpenAI 互換 API を選べます。`profile` には通信方式、接続先、モデル、言語、必要なプロンプトを指定します。認証情報は別に渡し、GUI から書き出すプロファイルにはキーの実値を含めません。同梱の PLaMo 3 プロファイルの出力上限は 1,024 トークンです。[GUIの設定とキーの保存](gui-jsonl_ja.md#表示文を翻訳する)
 
-開発ビルド `e821a0802ecaaac207c1a0e0c5f52e010808556dd7903c5cacbb5a087db82117` で DeepL Free、LM Studio の PLaMo Translate、OpenAI の公式 API に接続し、それぞれ双方向の翻訳を確認しました。記録はソース版の `dev/3.2.0/acceptance.jsonl` にあります。正式回帰（pyz `72db8900…`）では、ローカルの模擬サービスとテスト用の認証情報で要求と応答を確認しました。DeepL Pro や任意の互換 API への接続可否は、使用する設定で確認してください。
+3.2.0 の開発ビルド `e821a0802ecaaac207c1a0e0c5f52e010808556dd7903c5cacbb5a087db82117` で DeepL Free、LM Studio の PLaMo Translate、OpenAI の公式 API に接続し、それぞれ双方向の翻訳を確認しました。記録はソース版の `dev/3.2.0/acceptance.jsonl` にあります。3.2.0 の正式回帰（pyz `72db8900…`）では、ローカルの模擬サービスとテスト用の認証情報で要求と応答を確認しました。3.5.0 での接続可否は、DeepL Pro やその他の互換 API も含め、使用する設定で個別に確認してください。
 
 通信はUTF-8のJSONオブジェクトを1行に一つ、末尾にLFを付けて送ります。要求ごとにflushし、標準出力は専用の読み取りスレッドなどで継続して読みます。標準エラーは別に扱います。要求にはクライアントが決める `id`（整数または256文字以内の文字列）、`method`、オブジェクト `params`（省略時は `{}`）を使います。`protocol` は省略可能で、指定する場合はサービスの値に合わせます。応答待ちの要求にはそれぞれ異なるIDを割り当ててください。1要求は改行込みで1 MiBまでです。
 
@@ -128,7 +130,7 @@ def overlay_for(event, session, epoch, generation, current_nodes):
 
 ### 右クリックと手動要求の応答
 
-翻訳を有効にしてキャンバス上の表示ノードを右クリックすると、参照 GUI はそのノードの `target` を翻訳子プロセスへ送ります。`WAIT` 系の待機で翻訳を要求するには Shift+右クリックを使います。`INPUTMOUSEKEY` 待ちではゲーム側が右ボタンを受け取ります。独自 GUI では同じ要求をメニューやショートカットに割り当てられます。手動要求だけを使う場合は翻訳サービスの `configure` の `params` に `"auto":false` を指定し、表示ノードは引き続き `observe` で渡します。
+翻訳を有効にしてキャンバス上の表示ノードを右クリックすると、正式 GUI はそのノードの `target` を翻訳子プロセスへ送ります。`WAIT` 系の待機で翻訳を要求するには Shift+右クリックを使います。`INPUTMOUSEKEY` 待ちではゲーム側が右ボタンを受け取ります。独自 GUI では同じ要求をメニューやショートカットに割り当てられます。手動要求だけを使う場合は翻訳サービスの `configure` の `params` に `"auto":false` を指定し、表示ノードは引き続き `observe` で渡します。
 
 上例の数値側のノードを選ぶ要求が1行目です。2行目以降は取消、ページ削除の通知、状態照会、終了の各要求です。
 
@@ -191,13 +193,15 @@ LM Studio が公開するモデル ID をプロファイルに指定します。
 {"protocol":"pyemuera.translation.1","type":"result","id":"check","ok":true,"result":{"lms_available":true,"lms_server_running":true,"lms_server_port":1234,"http_ready":true,"model_available":false}}
 ```
 
-参照 GUI は「接続確認・モデル取得」を押すと `probe` を送ります。パラメーターに `{"include_models":true}` を指定すると、OpenAI互換の一覧取得に成功した場合に `models` も返ります。表示可能なモデルIDを各256文字、一覧のJSON表現を約128 KiBまで返します。モデルIDは直接入力もできます。DeepLは対応する翻訳元・翻訳先言語の一覧を返します。「翻訳を有効にする」を押すとゲームの表示ノードの通知が始まります。`lms_start` の指定場所はプロファイル内です。付属の PLaMo プロファイルでは既定の `false` が使われます。CLI を調べるのは raw completions でホストが `localhost` またはループバック IP リテラルのときです。状態が不明なら開始命令を省きます。CLI が別のポートを報告しても、モデル一覧はプロファイルの URL に問い合わせます。`lms` が見つからない場合は `lms_available:false` となり、CLI のサーバー状態・ポートのフィールドは省略されます。
+正式 GUI で「接続確認・モデル取得」を押すと、GUI は `probe` を送ります。パラメーターに `{"include_models":true}` を指定すると、OpenAI互換の一覧取得に成功した場合に `models` も返ります。表示可能なモデルIDを各256文字、一覧のJSON表現を約128 KiBまで返します。モデルIDは直接入力もできます。DeepLは対応する翻訳元・翻訳先言語の一覧を返します。「翻訳を有効にする」を押すとゲームの表示ノードの通知が始まります。`lms_start` の指定場所はプロファイル内です。付属の PLaMo プロファイルでは既定の `false` が使われます。CLI を調べるのは raw completions でホストが `localhost` またはループバック IP リテラルのときです。状態が不明なら開始命令を省きます。CLI が別のポートを報告しても、モデル一覧はプロファイルの URL に問い合わせます。`lms` が見つからない場合は `lms_available:false` となり、CLI のサーバー状態・ポートのフィールドは省略されます。
 
 ### 認証情報と送信される本文
 
 `api_key_env` には `DEEPL_AUTH_KEY` や `OPENAI_API_KEY` のように、子プロセスが継承する**環境変数名**を書きます。アダプターはHTTP要求時にその値を読み、Authorizationヘッダーに入れます。キャッシュ用のprofile識別値には環境変数名も鍵の値も入りません。認証付きの非ループバック接続にはHTTPSが必要です。リダイレクトは拒否し、ループバックへの要求はプロキシを経由しません。
 
-参照 GUI では既存のキーを利用するか、マスクされた入力欄に一時キーを入力できます。「設定保存時にキーも保存」を選んで「設定を保存」を押すと、Windows では `HKEY_CURRENT_USER\Environment`、Linux では PyEmuera 設定フォルダー内の `translation-keys/` に保存します。Linux のキーファイルは平文で、所有者のみがアクセスできます。同じユーザーで動く他のプログラムも保存値を読み取れます。GUI は保存値を優先し、保存値がなければ起動時の環境変数を参照します。公式設定では `DEEPL_AUTH_KEY` または `OPENAI_API_KEY`、独自接続先では接続先と通信形式から決まる環境変数名を使います。既存値を変更するときは確認を求めます。既存プロファイルで指定した独自の環境変数名も利用できます。単体起動の翻訳サービスは起動時の環境を参照します。GUIは選択したエンジンとプロファイルをPyEmuera独自設定フォルダーの `translation.json` に保存します。書き出したJSONは再度読み込みできます。
+各翻訳ワーカーは、ループバック用と外部接続用の HTTP ハンドラーを分けて再利用します。ループバックではプロキシを使いません。検出したプロキシ設定が変わると、次の外部リクエストでハンドラーを作り直します。認証ヘッダーと本文は毎回生成します。信頼する CA 証明書を変更した場合は、翻訳サービスを再起動してください。
+
+正式 GUI では既存のキーを利用するか、マスクされた入力欄に一時キーを入力できます。「設定保存時にキーも保存」を選んで「設定を保存」を押すと、Windows では `HKEY_CURRENT_USER\Environment`、Linux では PyEmuera 設定フォルダー内の `translation-keys/` に保存します。Linux のキーファイルは平文で、所有者のみがアクセスできます。同じユーザーで動く他のプログラムも保存値を読み取れます。GUI は保存値を優先し、保存値がなければ起動時の環境変数を参照します。公式設定では `DEEPL_AUTH_KEY` または `OPENAI_API_KEY`、独自接続先では接続先と通信形式から決まる環境変数名を使います。初回保存と既存値の置き換えには確認を求めます。既存プロファイルで指定した独自の環境変数名も利用できます。単体起動の翻訳サービスは起動時の環境を参照します。正式 GUI の「設定を保存」はエンジンとプロファイルを `translation.json` に保存します。「JSONを書き出す…」で出力したプロファイルは再度読み込めるほか、サービスの `--profile` にも指定できます。表示言語と翻訳欄の設定は `gui.json` に保存します。
 
 選択したproviderには、保護処理後の表示本文と指定した文脈が送られます。`protected_terms` は表示本文内の一致箇所に効きます。別途指定した `context` は、文脈対応のproviderにそのまま渡ります。通信記録や `translation.result` には原文と訳文が含まれます。本文の確認が不要な診断ではjob IDとエラーコードで追跡できます。
 

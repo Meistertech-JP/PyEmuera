@@ -1,20 +1,77 @@
-# Run a variant in the reference GUI
+# Play a variant in the PyEmuera 3.5.0 GUI
 
 [日本語](gui-jsonl_ja.md)
 
-Extract the runtime ZIP, open its directory, and run the following command. The GUI needs Python 3.10 or later, Tcl/Tk and a graphical display. Run `python -m tkinter` to open a test window.
+**Place the 3.5.0 `PyEmuera.pyz` alongside the variant's `ERB` and `CSV` directories.** On Windows, double-click the file if `.pyz` files are associated with a compatible Python. You can leave `Emuera.exe` in place. The archive includes the GUI, Japanese and English interface strings and translation presets. You do not need to copy `tools/` or `examples/`.
+
+In an interactive terminal, run the first command from the variant directory. Use the second command to open a game elsewhere.
 
 ```sh
-python -m tools.reference_gui "variant-folder" --engine PyEmuera.pyz
+python PyEmuera.pyz
+python PyEmuera.pyz --gui "variant-folder"
 ```
 
-On both Windows 10 and Linux, we ran the Tk client under CPython and PyPy and checked JPEG display, dialogue, combat, spell effects and the return to battle. The recorded pixel and game state checks used development build `0d22fcfc…`. We also tested translation settings and the translated text pane with local test services on both systems. The exact interactions tested varied by OS.
+Without a game path, the GUI looks for `ERB` beside the archive first, then in the working directory. If neither has it, choose a folder or cancel to exit without starting a game.
 
-In a source checkout, omit `--engine` to use the local Python sources. To play in a terminal, run `python PyEmuera.pyz "variant-folder"`. Terminal play and the reference client's `--stdio` and `--replay` modes work without Tk or a display.
+### If the GUI does not open
+
+- You need Python 3.10 or later, Tkinter, Tcl/Tk and a graphical display. Run `python -m tkinter` with the same Python you use for the game and check for a test window. On Windows, enable Tcl/Tk in the Python installation. On Linux, install Tkinter and Tcl/Tk for your interpreter. For PyPy, check with `pypy3 -m tkinter`. The 3.2.0 baseline measurement on Linux PyPy used system Tcl/Tk 8.6.17 because the bundled Tcl failed to load.
+- With no arguments, the launcher uses the CLI if Tk cannot start or if stdin or stdout is redirected. Use `--gui` to see a startup error. It requires unredirected input and output and cannot be combined with automation options.
+- `python PyEmuera.pyz "variant-folder"` still starts the CLI. To select the terminal explicitly from the variant directory, use `python PyEmuera.pyz --cli`.
+
+For PyPy on Linux, choose a build for your distribution and its matching Tkinter support. A Tkinter package for CPython alone may leave PyPy without Tk support.
+
+On Alpine Linux 3.24.4 we verified dialogue, battle and return from an animation with a test copy of PyPy 8.1.1 using system Tcl/Tk 8.6.17 and zlib 1.4. Switching only Tcl/Tk in that environment left a child process crash during PNG decompression. This test does not establish support with the original bundled libraries. Check the loaded zlib version with `pypy3 -c "import zlib; print(zlib.ZLIB_RUNTIME_VERSION)"`.
+
+![Game with a choice of actions](screenshots/play.png)
+
+## Menus and game settings
+
+The interface starts in Japanese. Choose **PyEmuera → 表示言語 → English** to switch to English. The interface language is independent of the game's original text, Emuera's `useLanguage` setting and the source and target languages for translation. If the variant disables **Show the menu** (`UseMenu`), the menu bar stays hidden.
+
+| Control | How to use it |
+| --- | --- |
+| File | Restart, save or copy the original log, return to the title screen, reload all code, a folder or selected files, or exit. To copy a log, select text in the preview and choose **Copy**. Some actions depend on the game state. |
+| Input field | Right-click for editing and macros. With macros enabled, switch groups with Ctrl+0 through Ctrl+9. Use Shift+F1 through Shift+F12 to store the current text and F1 through F12 to recall it. Changes are saved to `macro.txt`. Enter `red\nblue` to submit two successive answers. Esc stops the remaining entries. At a value prompt, Esc submits nonempty text with message skipping. |
+| Help → Settings | Edit 64 settings on eight tabs named Environment, Display, Window, Font, System, System 2, Compatibility and Analysis. The six file-only settings stay outside the dialog. |
+| Debug | Start with `python PyEmuera.pyz --gui --debug "variant-folder"` to show this menu. Press Ctrl+D to open the debug window and Ctrl+R to refresh it. Open **Configuration → Configure…** in that window to edit the seven debug settings. |
+
+The runtime reads `CSV/_default.config` (or `CSV/default.config`), then `emuera.config` in the game root, then `CSV/_fixed.config` (or `CSV/fixed.config`). Fixed settings are locked. Choosing a preset only changes the draft.
+
+**Save** writes to `emuera.config` for the next launch. **Save and restart** restarts the game after saving. Debug settings go to `debug/debug.config` and take effect the next time the configuration is loaded. **Cancel** or the dialog's close button discards the edits. Emuera reads these shared files on its next launch from the same folder.
+
+Scroll up to see default text in the log color. Text with an explicit HTML color keeps that color. Scrolling back to the bottom restores the normal palette.
+
+In a sequence, `(1\n)*3` repeats the text including the separator. A trailing separator adds an empty answer. To prevent excessive expansion, the GUI limits input and intermediate strings to 1,048,576 characters and nesting to 64 levels.
+
+### Multiple instances and save locations
+
+When multiple instances are disabled, the new game will not start if the same user already has a GUI with the same launch name open. On Windows and Linux, the GUI uses the pyz name as the equivalent of the original executable name. Two copies named `PyEmuera.pyz` count even in different game folders. CLI, API and translation processes do not count. On Linux, the instances must share the same local `/tmp` directory.
+
+`UseSaveFolder` affects where original saves are read and how text files are handled. `SystemSaveInBinary` affects `SAVEDATA` declaration checks. Regular GUI saves still use JSON under `.pyemuera/saves/`. To write a native format, use `--save-format` on the CLI.
+
+The editor line argument preserves whitespace as in Emuera. It remains editable even when provided by `_fixed.config`. The value from that file takes precedence again on reload.
+
+### Restart in a terminal
+
+Save your progress in the game, then select **PyEmuera → Restart in CLI…** at a regular input prompt. **Unsaved progress will be lost.** The switch does not autosave or transfer the running game state. Cancel is the default.
+
+During an `INPUTMOUSEKEY` wait or after detecting an operation the CLI cannot perform, such as reading pointer coordinates, the menu disables the switch and gives the reason. An enabled menu item does not guarantee that you can finish the game in the CLI.
+
+After confirmation, the GUI checks the Python installation, terminal, game and current input prompt. It starts the CLI only after the old runtime exits cleanly. Windows opens a new console. Linux requires a foreground terminal. To return to the GUI, wait for the CLI to exit and launch the game with `--gui`.
+
+<details>
+<summary>Settings examples</summary>
+
+![Eight game settings tabs](screenshots/settings.png)
+
+![Debug settings](screenshots/debug.png)
+
+</details>
 
 ## Translate displayed text
 
-On first launch, choose **PyEmuera → 表示言語 → English**. Open **Translation → Translation settings…** and choose the engine and the source and target languages. Ordinary play works offline. Once translation is enabled, eligible visible text is sent to the selected service, including text queued automatically during input waits. A name entered by the player may be part of that text.
+Open **Translation → Translation settings…** and select the engine and source and target languages. Ordinary play works offline. **Test connection / list models** contacts the selected endpoint. **Enable translation** starts sending eligible screen text, including text queued automatically at input prompts. This can include a player's name if the game displays it.
 
 | Translation engine | Initial setup |
 | --- | --- |
@@ -31,21 +88,36 @@ On first launch, choose **PyEmuera → 表示言語 → English**. Open **Transl
 3. Select the source and target languages and click **Test connection / list models**. Choose a listed model or enter the ID advertised by the server. If the server is offline, start it in LM Studio or select the option to start it with `lms` when testing the connection.
 4. Choose **Enable translation**. Use **Save settings** to keep this setup for next time. **Import JSON…** opens an existing profile and **Export JSON…** writes a portable copy.
 
+### Arrange the translation pane
+
+- Choose **Translation → Show translation pane** and drag the divider up or down to adjust the height. Translation continues when you choose **Hide translation pane**. Choose **Stop translation** to stop new requests.
+- **Detach translation pane** opens a separate window that you can resize or move to another monitor. Choose **Reattach translation pane** or close the detached window to put it back. Detaching and reattaching preserve the transcript, text being entered and the pending game input. If the window is out of sight, choose **Restore translation window position**.
+- Open **Translation appearance…**, select a font, text size (6–48), text color and background color, then choose **Apply**. The game's own text settings stay unchanged.
+
 ### Credentials and preferences
 
-Under **API key**, select **Use existing key** or **Use temporarily**. The second option opens the masked field for a session key. To save a key, select **Store key when saving settings** and then **Save settings**. Windows stores the key in the current user's environment. Linux stores it as plain text in the `translation-keys/` subdirectory of the PyEmuera settings directory, with access restricted to the owner. Other programs running as the same user can read saved keys. The GUI asks before replacing an existing value. Saved settings and exported profiles omit the secret value.
+Under **API key**, select **Use existing key** or **Use temporarily**. The second option opens the masked field for a session key. To save a key, select **Store key when saving settings** and then **Save settings**. Windows stores the key in the current user's environment. Linux stores it as plain text in the `translation-keys/` subdirectory of the PyEmuera settings directory, with access restricted to the owner. Other programs running as the same user can read saved keys. The GUI asks before saving a key for the first time or replacing an existing value. Saved settings and exported profiles omit the secret value.
 
-The display language applies to menus and controls. The variant controls its own language. The translation dialog sets the languages used by the translation service. On Windows the GUI saves its language in `%APPDATA%/PyEmuera/gui.json` and the translation setup in `translation.json` alongside it. Other systems use `$XDG_CONFIG_HOME/PyEmuera`, defaulting to `~/.config/PyEmuera`. Set `PYEMUERA_CONFIG_HOME` to override that directory. The variant keeps its Emuera-compatible settings in `emuera.config`, macros in `macro.txt`, and debug settings under `debug/`.
+Preferences live in `%APPDATA%/PyEmuera` on Windows and `$XDG_CONFIG_HOME/PyEmuera` (default `~/.config/PyEmuera`) elsewhere. `gui.json` holds the interface language, pane layout and appearance. `translation.json` holds the translation engine and profile. Set `PYEMUERA_CONFIG_HOME` to choose a different directory. On Windows, saved keys still use the current user's environment.
 
-Translation runs in a separate process. To start the translation service on its own with an existing profile:
+### Translate manually
 
-```sh
-python PyEmuera.pyz --translation-jsonl --profile examples/translation/local-plamo3.json
-```
+**To translate a sentence manually, enable translation and right-click its text or button label on the game canvas.** For example, clicking the number in a score label can select the sentence that contains it. A click on empty space sends no translation request. During a `WAIT`-style prompt, right-click advances the game and skips subsequent message waits up to a value input or `FORCEWAIT`. Use Shift+right-click to translate text at these prompts. An `INPUTMOUSEKEY` wait sends the right button to the game. The translation pane shows the result while the original game buttons retain their values. The client discards stale translations after a page or profile change.
 
-**To translate a sentence manually, enable translation and right-click its text or button label on the game canvas.** For example, clicking the number in a score label can select the sentence that contains it. A click on empty space sends no translation request. During a `WAIT`-style prompt, right-click advances the game and skips subsequent message waits up to a value input or `FORCEWAIT`. Use Shift+right-click to translate text at these prompts. An `INPUTMOUSEKEY` wait sends the right button to the game. The translation pane shows the result while the original game buttons retain their values. The client discards stale translations after a page or profile change. Use **Stop translation** to stop sending new requests.
+<details>
+<summary>Translation examples with sample translations</summary>
+
+![Configure a service](screenshots/translation-setup.png)
+
+![Docked translation panel](screenshots/translation-docked.png)
+
+![Separate translation window](screenshots/translation-detached.png)
+
+</details>
 
 ## Connect a frontend
+
+The GUI uses the same Python interpreter and pyz to run the game runtime and, when needed, the translation service as separate child processes. It handles display and input without direct access to the VM or saves. The following command starts the JSONL v2 game service alone.
 
 ```sh
 python PyEmuera.pyz "variant-folder" --jsonl-api --jsonl-version 2
@@ -55,13 +127,15 @@ Use one UTF-8 JSON object per line on standard input and output. Read the sessio
 
 The host measures its own fonts and viewport. Draw at the coordinates supplied by the runtime and include the displayed frame and layout revisions in pointer requests. Identify an image by its ID and revision. Retrieve its pixels in chunks using `asset.read`, present the complete frame and then send `frame.ack`. Font and DPI differences can change line breaks.
 
-For message formats and working examples, see the [GUI protocol](gui-protocol.md) and the [translation protocol](translation-jsonl.md).
+Run `python PyEmuera.pyz --translation-jsonl` for the translation service alone. From an extracted runtime ZIP, you can specify an external profile with `python PyEmuera.pyz --translation-jsonl --profile examples/translation/local-plamo3.json`. For message formats and examples, see the [GUI protocol](gui-protocol.md) and [translation protocol](translation-jsonl.md).
 
-For example, editing the window dimensions and choosing **保存** (Save) in the reference settings dialog sends `config.set` to the game child with `{"WindowX":800,"WindowY":600}` in `params.values`. An ordinary save takes effect on the next game startup. **保存して再起動** (Save and reboot) advances to a new epoch after saving. The frontend owns unsaved dialog edits, file selection, the clipboard and translation profile/key selection. The game runtime writes the configuration file and owns ERB input waits, history and saves. A manual translation `submit` goes to the translation child.
+For example, changing the window width to 800 and the height to 600 and choosing **Save** in the settings dialog sends `config.set` to the game child with `{"WindowX":800,"WindowY":600}` in `params.values`. An ordinary save takes effect on the next game startup. **Save and restart** advances to a new epoch after saving. The frontend owns unsaved dialog edits, file selection, the clipboard and translation profile/key selection. The game runtime writes the configuration file and owns ERB input waits, history and saves. A manual translation `submit` goes to the translation child.
 
 The **PyEmuera → Developer tools → Runtime (JSONL API)** menu includes `get_state`. Choose **Help → Settings** for Emuera-compatible settings.
 
 ## Record and replay
+
+Use the developer module from an extracted runtime ZIP or a source checkout. In a checkout, omit `--engine` to use the local `run_pyemuera.py`. The options `--record`, `--replay`, `--stdio` and `--translation-profile PATH` belong to this module. The `--stdio` and `--replay` modes work without Tk or a display.
 
 ```sh
 python -m tools.reference_gui "variant-folder" --engine PyEmuera.pyz --record session.jsonl
@@ -69,6 +143,10 @@ python -m tools.reference_gui "variant-folder" --engine PyEmuera.pyz --replay se
 ```
 
 Recordings include screen content, inputs and host replies. Use the same variant, starting saves and runtime to replay a session. Wall-clock time and randomness can affect comparisons when the game depends on them.
+
+## Image updates in 3.5.0
+
+A client can advertise `asset.delta` to receive viewport image deltas and `asset.zlib` to enable compressed read chunks. Solid-color images have a compact representation; clients validate generations and CRC32 after applying a delta and can fall back to a complete image. The Tk client retains fewer images during continuous updates. Fetch and rendering costs vary with image content, update size, Python, OS and Tk/GDI+. See the [JSONL v2 wire protocol](gui-protocol.md) for negotiation and limits.
 
 ## Differences between hosts
 
@@ -94,4 +172,4 @@ The portable renderer supports dashed, dotted, dash-dot, and dash-dot-dot cosmet
 
 EMF wide text records can address glyphs by number in the selected font. Glyph numbers are specific to each font, so a substitute font can display different glyphs. Numbers outside the selected font's range use its missing-glyph outline.
 
-The portable decoder uses the bundled independent calibration to convert CMYK and YCCK JPEG display colors. Verification compared ERB pixel readbacks with Emuera for the retained CMYK fixture and three independent images. Some TIFF and ICO variants and advanced metafile operations, including arbitrary world transforms, remain unsupported.
+The portable decoder uses the bundled independent calibration to convert CMYK and YCCK JPEG display colors. Verification through 3.2.0 compared ERB pixel readbacks with Emuera for the retained CMYK fixture and three independent images. Some TIFF and ICO variants and advanced metafile operations, including arbitrary world transforms, remain unsupported.

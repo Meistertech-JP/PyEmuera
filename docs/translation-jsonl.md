@@ -1,12 +1,14 @@
 # Translation JSONL for GUI clients
 
-[日本語](translation-jsonl_ja.md)
+PyEmuera 3.5.0 translation protocol · [日本語](translation-jsonl_ja.md) · [GUI guide](gui-jsonl.md)
 
 A frontend that enables translation uses a game pipe and a separate translation pipe. The game publishes original display nodes and accepts player input. The frontend observes selected nodes on the translation pipe and receives text overlays asynchronously. Draw and acknowledge each game frame without waiting for translation, including at timed prompts. [Runtime GUI protocol](gui-protocol.md)
 
 ## Start the service
 
-Use the first command from an extracted runtime package, or the second from a source checkout. Start one translation process per active game and keep its standard input open.
+When testing a connection or enabling translation, the GUI starts a child with the same Python interpreter and standalone pyz, passes `--translation-jsonl` and sends the profile with `configure`. The built-in presets need no `examples/` directory beside the game. The GUI handles showing, hiding, detaching, reattaching and styling the pane locally. Hiding the pane leaves translation requests enabled.
+
+These examples start only the translation service with an external profile. Use the first command from an extracted runtime ZIP or the second from a source checkout. `--profile` takes a filesystem path. Do not combine `--translation-jsonl` with `--gui`, `--cli` or `--jsonl-api`. Start one translation process per active game and keep its standard input open.
 
 ```sh
 python PyEmuera.pyz --translation-jsonl --profile examples/translation/local-plamo3.json
@@ -17,9 +19,9 @@ The service also starts with `--translation-jsonl` alone. Wait for `type:"hello"
 
 ## Providers and verification scope
 
-The service has separate DeepL, OpenAI chat/completions, and OpenAI-compatible transports. The reference GUI supplies presets for DeepL Free and Pro, OpenAI, LM Studio with PLaMo Translate or other chat models, and user-configured OpenAI-compatible endpoints. A profile selects the transport, endpoint, model, languages and any provider-specific prompt settings; credentials are supplied separately and are not embedded in exported GUI profiles. The PLaMo 3 bundled profile uses a 1,024-token output limit. See [GUI setup and credential storage](gui-jsonl.md#translate-displayed-text).
+The service has separate DeepL, OpenAI chat/completions, and OpenAI-compatible transports. The bundled GUI supplies presets for DeepL Free and Pro, OpenAI, LM Studio with PLaMo Translate or other chat models, and user-configured OpenAI-compatible endpoints. A profile selects the transport, endpoint, model, languages and any provider-specific prompt settings; credentials are supplied separately and are not embedded in exported GUI profiles. The PLaMo 3 bundled profile uses a 1,024-token output limit. See [GUI setup and credential storage](gui-jsonl.md#translate-displayed-text).
 
-Development build `e821a0802ecaaac207c1a0e0c5f52e010808556dd7903c5cacbb5a087db82117` translated in both directions with DeepL Free, PLaMo Translate in LM Studio and the official OpenAI endpoint. See `dev/3.2.0/acceptance.jsonl` in the source edition. The formal regression (pyz `72db8900…`) exercised requests and responses with local test services and synthetic credentials. Check connectivity separately for DeepL Pro and other compatible endpoints.
+The 3.2.0 development build `e821a0802ecaaac207c1a0e0c5f52e010808556dd7903c5cacbb5a087db82117` translated in both directions with DeepL Free, PLaMo Translate in LM Studio and the official OpenAI endpoint. See `dev/3.2.0/acceptance.jsonl` in the source edition. The 3.2.0 formal regression (pyz `72db8900…`) exercised requests and responses with local test services and synthetic credentials. For 3.5.0, check each target configuration separately, including DeepL Pro and other compatible endpoints.
 
 Use UTF-8 JSON, one object per line, followed by LF. Flush each request and continuously drain stdout on a reader thread or event loop. Keep stderr separate. Each request has a client-chosen `id` (integer or string of up to 256 characters), `method` and an object `params` (defaults to `{}`). The optional `protocol` must match when supplied. Use a distinct ID for each outstanding request. The request line limit is 1 MiB, including LF.
 
@@ -128,7 +130,7 @@ Use strings for `session` and `node_id` (1–256 characters). Use unsigned decim
 
 ### Right-click and manual submission
 
-With translation enabled, the reference GUI handles a right-click on a displayed canvas node by sending its `target` to the translation child. During a `WAIT`-style prompt, use Shift+right-click to send a translation request. An `INPUTMOUSEKEY` wait sends the right button to the game. A custom frontend can bind the same translation request to a menu or shortcut. For manual-only translation, set `"auto":false` in the service's `configure` params and continue to `observe` displayed nodes.
+With translation enabled, the bundled GUI handles a right-click on a displayed canvas node by sending its `target` to the translation child. During a `WAIT`-style prompt, use Shift+right-click to send a translation request. An `INPUTMOUSEKEY` wait sends the right button to the game. A custom frontend can bind the same translation request to a menu or shortcut. For manual-only translation, set `"auto":false` in the service's `configure` params and continue to `observe` displayed nodes.
 
 The first line selects the numeric contributor to the score sentence above. Subsequent lines illustrate cancellation, page removal, status and shutdown.
 
@@ -191,13 +193,15 @@ For example, this reply means the server returned a model list but the configure
 {"protocol":"pyemuera.translation.1","type":"result","id":"check","ok":true,"result":{"lms_available":true,"lms_server_running":true,"lms_server_port":1234,"http_ready":true,"model_available":false}}
 ```
 
-The reference GUI sends `probe` when the user chooses **Test connection / list models**. Clients can supply `{"include_models":true}` in the probe parameters to also receive `models`, a list of printable model IDs from a successful OpenAI-compatible listing. IDs are limited to 256 characters each and 128 KiB for the encoded list. Direct model entry remains available. DeepL returns its source and target language lists. Enabling translation starts observation of the game. Put `lms_start` in the profile. The bundled PLaMo profiles use the default false. The CLI branch recognizes `localhost` and loopback IP literals and only runs for raw completions. Unknown CLI status skips startup. The model query uses the configured URL even if the CLI reports a different port. When the CLI is absent, the result includes `lms_available:false` and omits the CLI server status and port.
+The bundled GUI sends `probe` when the user chooses **Test connection / list models**. Clients can supply `{"include_models":true}` in the probe parameters to also receive `models`, a list of printable model IDs from a successful OpenAI-compatible listing. IDs are limited to 256 characters each and 128 KiB for the encoded list. Direct model entry remains available. DeepL returns its source and target language lists. Enabling translation starts observation of the game. Put `lms_start` in the profile. The bundled PLaMo profiles use the default false. The CLI branch recognizes `localhost` and loopback IP literals and only runs for raw completions. Unknown CLI status skips startup. The model query uses the configured URL even if the CLI reports a different port. When the CLI is absent, the result includes `lms_available:false` and omits the CLI server status and port.
 
 ### Credentials and text leaving the GUI
 
 Set `api_key_env` to the **name** of an environment variable inherited by the child, such as `DEEPL_AUTH_KEY` or `OPENAI_API_KEY`. The adapter reads the value for the HTTP request and sends it in the Authorization header. The profile fingerprint omits the credential variable name and value. Authenticated non-loopback endpoints require HTTPS; redirects are rejected and loopback requests bypass proxies.
 
-The reference GUI can use an existing key or a masked temporary entry. To save a key, choose **Store key when saving settings** and then **Save settings**. The GUI writes to `HKEY_CURRENT_USER\Environment` on Windows and to `translation-keys/` under the PyEmuera settings directory on Linux. Linux stores keys as plain text in owner-only files. Other programs running as that user can read the value. The GUI checks the saved value before falling back to its process environment. Official presets use `DEEPL_AUTH_KEY` or `OPENAI_API_KEY`; custom endpoints get a name derived from the endpoint and transport. A different existing value requires confirmation before replacement. Imported profiles can use their own named environment variable. The standalone translation service reads its process environment. The GUI saves the engine choice and profile to `translation.json` in the PyEmuera settings directory. JSON exports contain the profile and can be imported again.
+Each translation worker reuses separate HTTP handlers for loopback and external endpoints. Local requests bypass proxies. A change to the detected proxy settings replaces the external handler on its next request. Every request gets fresh headers and a new body. Restart the translation service after changing the trusted CA certificates.
+
+The bundled GUI can use an existing key or a masked temporary entry. To save a key, choose **Store key when saving settings** and then **Save settings**. The GUI writes to `HKEY_CURRENT_USER\Environment` on Windows and to `translation-keys/` under the PyEmuera settings directory on Linux. Linux stores keys as plain text in owner-only files. Other programs running as that user can read the value. The GUI checks the saved value before falling back to its process environment. Official presets use `DEEPL_AUTH_KEY` or `OPENAI_API_KEY`; custom endpoints get a name derived from the endpoint and transport. The GUI asks before first saving a key or replacing a different value. Imported profiles can use their own named environment variable. The standalone translation service reads its process environment. **Save settings** writes the engine choice and profile to `translation.json`. **Export JSON…** writes a profile that can be imported again or passed to the service with `--profile`. The interface language and translation pane preferences go to `gui.json`.
 
 The selected provider receives the protected display text and any supplied context. `protected_terms` masks literal matches in the display text; separately supplied context goes to providers that accept it. Request traces and `translation.result` can contain the original and translated text. For diagnostics, record job IDs and error codes when the text itself is unnecessary.
 

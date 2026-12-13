@@ -1,6 +1,6 @@
 # PyEmuera JSONL v2 ワイヤ仕様
 
-[English](gui-protocol.md) · [参照GUIの使い方](gui-jsonl_ja.md)
+PyEmuera 3.5.0 開発版 · [English](gui-protocol.md) · [正式 GUI の使い方](gui-jsonl_ja.md)
 
 フロントエンドはゲームごとに子プロセスを1個起動し、標準入力に要求を書き、標準出力から応答とイベントを読みます。診断用の標準エラー出力は別に受け取ります。GUIのダイアログ表示中や要求の応答待ちでも、標準出力の読取りを続けてください。実行中の要求を完了させるため、VMからホストへ問い合わせが届くことがあります。
 
@@ -8,11 +8,15 @@
 python PyEmuera.pyz "variant-folder" --jsonl-api --jsonl-version 2
 ```
 
-ソースツリーからは `PyEmuera.pyz` の位置に `run_pyemuera.py` を指定します。デバッグウィンドウの操作を使う場合は起動時に `--debug` を付けます。`--jsonl-api` のみの場合は v1 です。翻訳サービスには専用のプロセスとプロトコルがあります。
+このコマンドはランタイムだけを起動します。`--jsonl-api` のみなら v1、`--jsonl-version 2` を加えると v2 です。`--gui`、`--cli`、`--translation-jsonl` は併用できません。ソースツリーでは `PyEmuera.pyz` を `run_pyemuera.py` に置き換えます。デバッグ操作には `--debug` を追加します。
+
+単体 pyz の正式 GUI は、同じ Python と pyz を使って上記のランタイムを起動します。翻訳には別の子プロセスと[専用のプロトコル](translation-jsonl_ja.md)を使います。GUI の表示言語や翻訳欄の位置・書式はフロントエンドが管理し、ゲームの `config.set` には渡しません。
 
 ## 接続とメッセージの識別
 
 最初の1行 `type:"hello"` を受け取ります。ここには `protocol:"pyemuera.jsonl.2"`、起動ごとの UUID 文字列 `session`、初期値 `epoch:"1"`、ランタイムのメソッド一覧 `capabilities`、ホストに必須の操作 `required_host_capabilities`、上限 `limits` が入ります。`client.attach` の `host_capabilities` にはホストが実装している操作を、`required_capabilities` にはクライアントの動作に必要なランタイムメソッドを指定します。いずれも文字列の配列です。能力の照合に成功してからゲームが始まります。不足で拒否された場合は、未接続のまま再度 attach できます。
+
+`client.attach` 前に `config.get` で `{"scope":"main","key":"AllowMultipleInstances"}` を照会できます。通常と同じ記述子の `active` と `persisted` に、その時点で読み込んだ同じ設定値を返します。この照会ではゲームを開始せず、排他制御も行いません。旧 v2 は `not_attached` を返します。他の設定操作は従来どおり接続後に行います。
 
 次はソース版で `python run_pyemuera.py tests/fixtures/translation_runtime --entry MAIN --jsonl-api --jsonl-version 2` を起動した際の記録から、接続と最初のホスト問い合わせを抜き出したものです。`SESSION` は hello で得た文字列に置き換えます。1行目と4行目がクライアントからの要求、残りはランタイムからの応答またはイベントです。間に届いた別のイベントは省略しています。この試験ホストの描画領域は 320 × 120 px で、フォント測定値には固定値を使っています。
 
@@ -65,13 +69,21 @@ python PyEmuera.pyz "variant-folder" --jsonl-api --jsonl-version 2
 
 `client.attach.params.display_patch_view` が true の場合、差分の `view` に描画領域、当たり判定、ツールチップ設定、フレーム識別子が入ります。scene は変更時に入り、省略時は基準フレームから引き継ぎます。基準と確定イベントの識別子を照合してください。差分の欠落・不一致や再取得の指示がある場合は、確定済みのスナップショットを取得します。既定のイベント形式は従来どおりです。
 
+動的画像を差分で受け取るには、`asset_scope="viewport"`、`display_patch_view=true` とし、`host_capabilities` に `asset.delta` を加えます。`display.patch` に動的画像 ID をキーとする `asset_deltas` が付くことがあります。各要素の `base_revision` と `asset_revision` は同一エポックの旧世代と新世代を示します。寸法と形式が同じストレートアルファの RGBA8 画像について、`spans` に並ぶ範囲を `data` の Base64 復号結果で順に置き換えます。各範囲は先頭からのバイト位置とバイト数の組で、どちらも 4 の倍数です。範囲は昇順で重複しません。`solid=true` の場合は `spans` を空配列とし、`data` を復号した 1 画素分の RGBA8 を画像全体に繰り返します。通常の差分で範囲が空配列なら画素を保ったまま世代を進めます。復元した画像全体の符号なし `crc32` を照合します。1 回の差分で最大 16 画像、置換データは復号後の合計で最大 64 KiB です。
+
+フレームの差分と両世代を照合できた場合にだけ差分を使います。元画像や差分がない場合や検証に失敗した場合は、`asset.read` で新世代の全体を取得します。旧フレームの画素を保持し、全画像の復元と描画が済んでから ACK を送ります。
+`host_capabilities` の任意項目 `asset.zlib` は `asset.read` だけに適用します。指定しない場合は従来どおり `base64` です。指定すると、ランタイムがチャンクごとに `base64` または `zlib+base64` を選びます。後者は Base64 を復号してから単一の zlib ストリームを展開します。位置、長さ、容量制限はすべて非圧縮時のバイト数を基準にします。展開は要求範囲内に制限し、結果が正確に `length` バイトであることを確認します。未知の形式、途中で切れたストリーム、末尾の余分なデータは拒否します。未完成のフレームは表示せず、ACK も送りません。
+
+
 スナップショットには確定時の識別子と `width,height,content_height,scroll_y,background,history_first,nodes,rows,hit_regions,scene` が入ります。`rows` は描画領域と交差する表示行です。行と当たり判定領域の座標は文書内の px なので、画面に描く際に Y から `scroll_y` を引きます。行の `row_id,logical_line_id,y,height,alignment,pending,fragments` を使い、各フラグメントの `node_id,start,end,x,y,width,height` に従って配置します。テキストの `start` と `end` は Unicode コードポイント単位で、終端は含みません。JavaScript では UTF-16 のサロゲートペアに注意してください。折返しと測定はランタイムで確定しています。
+
+テキストやボタンの省略可能な `explicit_color: true` は HTML で明示した文字色を示します。履歴表示でもこの色を保ちます。省略時は標準色と一致する文字だけにログ色を使います。選択中のボタンでは選択色を優先します。
 
 ノードは `node_id,node_revision,logical_line_id,type,text,style` を持ちます。style にはフォント名、サイズ（px）、文字色、選択色、装飾が入ります。画像などの表示要素にも、ボタンの `button_id,value_type,value,title` が付く場合があります。文字、ボタン、画像、図形は同じ行に混在します。画像では通常・選択時の参照（`src,srcb,selected`）、切出し、符号付き寸法を扱います。`scene` は画像記述子、名前付きスプライト、表示順のレイヤー、ボタンマップ、`animation_timer_ms` を含みます。各レイヤーの位置、深度、通常・選択画像、ボタン値、ツールチップを扱い、下端基準の位置指定を適用します。アニメーションは確定した `current_frame` が指す `frames` の要素を使います。各要素は画像参照、切出し、位置、`duration_ms` を持ち、`current_frame` が null の場合は表示するコマがありません。タイマーによる追加提示はランタイムが期限なし入力待ちで発行します。通常実行中や期限付き入力中に、GUI側だけでコマを進めると画面が食い違います。
 
 ## スナップショット・履歴・画像の取得
 
-`client.attach.params.asset_scope` で、そのセッションの `scene.assets` に列挙する画像を選ぶ。指定は再読み込み後も有効。既定の `"all"` は生存する全グラフィックススロットを列挙する。参照GUIが指定する `"viewport"` は背景レイヤー、ボタンマップ、表示行の画像を対象とし、選択時のスプライトとアニメーションの各コマも含む。スクロールや画面切替で対象を外れた画像は、再表示時に再び公開される。ゲームは画面外のビットマップも読み取り・描画できる。`image.draw` を引き受けたホストには、描画元と描画先の両方を読める記述子が渡る。
+`client.attach.params.asset_scope` で、そのセッションの `scene.assets` に列挙する画像を選ぶ。指定は再読み込み後も有効。既定の `"all"` は生存する全グラフィックススロットを列挙する。正式 GUI が指定する `"viewport"` は背景レイヤー、ボタンマップ、表示行の画像を対象とし、選択時のスプライトとアニメーションの各コマも含む。スクロールや画面切替で対象を外れた画像は、再表示時に再び公開される。ゲームは画面外のビットマップも読み取り・描画できる。`image.draw` を引き受けたホストには、描画元と描画先の両方を読める記述子が渡る。
 
 どちらの指定でもRGBA8の上限は134,217,728バイト。同じ画像の同じ世代を複数箇所で参照した場合は一度だけ計上する。未応答フレームが参照する世代は描画後の `frame.ack` まで保持する。必要な世代だけで上限を超えると、提示は `E_ASSET_LIMIT` になる。新しいepochでは画像とフレームのキャッシュを作り直す。
 
@@ -80,7 +92,7 @@ python PyEmuera.pyz "variant-folder" --jsonl-api --jsonl-version 2
 | `display.snapshot` | 任意の `snapshot_id`（別名 `frame_id`、省略時は現行）。任意の `offset,length`。 | 小さい画面の通常取得は画面オブジェクト。それ以外は直列化した JSON のチャンク。 |
 | `display.history` | 同じ画面識別子と十進文字列の `cursor`（省略時は先頭）、1～100行の整数 `limit`（既定100）。チャンクを求める場合は `offset` を指定。 | `snapshot_id,first_cursor,next_cursor,has_more,lines,current`。`lines` は確定したログ行、`current` は未確定のログバッファ。 |
 | `asset.describe` | `asset_id` と任意の `asset_revision`（省略時は最新）。 | `asset_id,asset_revision,width,height,format,source_format,stride,alpha,total_bytes,updated_rect`。ファイル由来の画像には `source_sha256` が付く場合がある。 |
-| `asset.read` | `asset_id,asset_revision,offset,length`。 | 同じ画像識別子と `offset,length,total_bytes,encoding:"base64",data`。`length` は実際に返ったバイト数。 |
+| `asset.read` | `asset_id,asset_revision,offset,length`。 | 同じ画像識別子と `offset,length,total_bytes,encoding,data`。`length` は返されたデータの非圧縮時のバイト数。 |
 
 チャンク・履歴ページをまたいでも `snapshot_id` を固定します。履歴1ページを分割して読む間は `cursor` と `limit` も固定します。保持する最古のカーソルが進むと `history.truncated` が `snapshot_id,first_cursor` を通知します。`has_more` が true の間、次のページは `next_cursor` から読みます。画面の `history_first` は表示行モデルの値です。ログのページングには履歴 API の `first_cursor` を使います。履歴はそのフレーム確定時の内容で、行の消去・再利用と物理行の保持範囲を反映します。
 
@@ -101,11 +113,11 @@ python PyEmuera.pyz "variant-folder" --jsonl-api --jsonl-version 2
 
 各応答を確認して次へ進みます。`put` の `received_bytes` は受信済みの累計です。順序が逆のチャンクや同じ内容の重複も受理されます。幅・高さはそれぞれ1～8192で、`total_bytes = width * height * 4` の2倍が `upload_bytes` に収まる必要があります。commit では全範囲の受信と出力先世代を検証してから画素を反映します。矛盾する重複、欠落したままの commit、世代違い、取消（`upload:{"action":"cancel"}`）、タイムアウトでは旧画像が保持されます。画素転送は通常の `result` では完了できません。処理失敗が ERB の診断・終了に至る場合もあります。実プロセス試験では 257 × 193 の画像を逆順の2チャンクで返し、`GGETCOLOR` の結果を確認しています。試験はソース版の `tests/test_graphics_v2_process.py` にあります。
 
-### 参照 GUI の転送処理
+### 正式 GUI の転送処理
 
 Windows の描画処理では BGRA バッファーを直接利用できる場合があります。通信上の画素順は RGBA8 です。`display.patch` で更新したフレームでは、画像の識別子と世代を確認してキャッシュを再利用します。1 フレームの画像資源は最大 128 MiB です。サイズが分かっている画像の `asset.read` は 192 KiB ずつ、最大 4 要求を並行して送ります。
 
-参照 GUI は描画後に `frame.ack` を送ります。画像取得に失敗すると、不完全なフレームに ACK を返さず、画面と保留中のフレームを消去して画像資源を解放し、そのセッションを停止します。
+正式 GUI は描画後に `frame.ack` を送ります。画像取得に失敗すると、不完全なフレームに ACK を返さず、画面と保留中のフレームを消去して画像資源を解放し、そのセッションを停止します。
 
 ## ホスト操作と入力
 
@@ -125,7 +137,7 @@ Windows の描画処理では BGRA バッファーを直接利用できる場合
 
 | メソッド | パラメーターと動作 |
 | --- | --- |
-| `input.submit` | `{"input_id":"1","value":{"type":"integer","value":"7"}}`。整数は符号付き Int64 の**十進文字列**。文字列入力やキー待ちは `type:"string"` で原文を送る。空 Enter は待機が要求する型の `""`。既定値のない整数待ちでは拒否される。主な kind は `integer,string,one_integer,one_string`、それらの `timed_` 付き、`wait,key_wait,timed_wait,mousekey`。`mousekey` はキー・ポインターイベントを使う。 |
+| `input.submit` | `{"input_id":"1","value":{"type":"integer","value":"7"}}`。整数は符号付き Int64 の**十進文字列**。文字列入力やキー待ちは `type:"string"` で原文を送る。空 Enter は待機が要求する型の `""`。既定値のない整数待ちでは拒否される。主な kind は `integer,string,one_integer,one_string`、それらの `timed_` 付き、`wait,key_wait,timed_wait,mousekey`。`mousekey` はキー・ポインターイベントを使う。 省略可能な真偽値 `message_skip` の既定は false。true なら今回の値の受理と同時に文章送りを始め、値入力や強制停止で止まる。連続入力の展開はGUIが行う。 |
 | `input.edit` | `{input_id,text}`。ホストを介して入力欄の内容を変更し、入力待ちは継続する。 |
 | `input.key` | `{keycode,down,state?,keyboard_state?,keydata?,input_id?}`。`keycode` は仮想キー 0～255、`down` は真偽値。任意の `state` は符号付き16ビット値、`keydata` は修飾ビットを含む WinForms の非負のキーコード。`input_id` を省略すると状態だけを更新する。現行待機でキーを離した場合も状態更新のみ。押下時はキー待ち・生マウスキー待ちを解除できる。 |
 | `input.pointer` | `{input_id,frame_id,layout_revision,x,y,action,button?,delta?,scroll_y?}`。**提示済み**のフレームとレイアウト世代、描画領域左上基準の px 座標を送る。`down` のボタン番号1～5は左・中央・右・X1・X2。`wheel` は符号付き `delta` を使う。通常の文字列入力待ちで数字ボタンを左クリックすると、その数値の十進文字列が ERB に渡る（例：`[ 34]` → `RESULTS == "34"`）。文字列ボタンは元の文字列を渡す。整数入力待ちでは数字ボタンの整数値が渡る。画像マップへのクリックだけでは通常入力は進まない。 |
@@ -146,9 +158,11 @@ submit/key/pointer の応答では `result.accepted` を確認します。状態
 | `debug.inspect` | `kind` は `state,trace,console,watch`。trace は関数・ファイル・行を含む `frames`、console は `lines,current` を返す。watch は `expressions` を順に評価し、行ごとに型付き値またはエラーを返す。更新のたびに再評価するので、インクリメントや ERB 関数内の代入もその都度実行される。 |
 | `debug.invoke` | `open,close,clear,watch_load,watch_save` は `action` のみ。`watch_set` は `expressions`、`topmost` は真偽値 `value`、デバッグウィンドウを開いた入力待ちで使う `command` は `erb_text` を取る。ERB の式・代入のほか、`VARSET` などデバッガーで許可された命令を実行できる。命令が成功すると `{"executed":"VARSET"}` のように命令名が返る。入力待ち、フロー制御など本家 v24 のデバッガーが禁止する命令は引数評価の前に拒否する。状態と結果は `debug.state`、`debug.output` で確認できる。 |
 
-メニューを開く際に操作の実行可否を照会します。再起動・タイトル復帰は旧 epoch で応答を返した後、新 epoch の `state.changed` を送ります。旧待機、フレーム、画像、差分キャッシュ、ホスト応答のコールバックを破棄します。再読込成功時は新 epoch で一時的な `key_wait` を経て、新しい `input_id` で元の入力待ちに戻ります。再読込の事前検証が失敗した場合は元の入力待ちが有効です。`app.invoke exit` はゲーム実行を終了します。これらの遷移はソース版の `tests/host_probe_controls_process.py` で確認できます。
+独自のフロントエンドでは、メニューを開くときに `app.actions` で操作の実行可否を確認してください。再起動・タイトル復帰は旧 epoch で応答を返した後、新 epoch の `state.changed` を送ります。旧待機、フレーム、画像、差分キャッシュ、ホスト応答のコールバックを破棄します。再読込成功時は新 epoch で一時的な `key_wait` を経て、新しい `input_id` で元の入力待ちに戻ります。再読込の事前検証が失敗した場合は元の入力待ちが有効です。`app.invoke exit` はゲーム実行を終了します。これらの遷移はソース版の `tests/host_probe_controls_process.py` で確認できます。
 
-WindowsとLinuxの参照GUIでは、ファイルメニューの「終了」で「ゲームを終了します」と表示し、OKで終了します。キャンセルは同じ入力待ちに戻ります。ウィンドウ右上の閉じるボタンでは確認なしで閉じます。
+正式 GUI で **ファイル → 終了** を選ぶと、確認画面が開きます。キャンセルするとゲームに終了要求を送りません。メインウィンドウの × では確認なしで閉じます。メニューの表示は `app.state` の `menu_visible`、デバッグメニューの有無は `debug` に従います。
+
+**PyEmuera → CLI で再起動…** はフロントエンドの操作です。`app.invoke` の `reboot` は同じサービス内の再起動に使います。CLI への切替では、利用者の確認と起動環境の点検後に `get_state` で入力待ちを再確認し、`shutdown` を送ります。ランタイムの正常終了を確認してから `--cli` で別プロセスを起動します。VM の実行状態は移送しません。
 
 ### 画面の操作と要求の送り先
 
@@ -160,7 +174,7 @@ WindowsとLinuxの参照GUIでは、ファイルメニューの「終了」で�
 
 ### 設定ダイアログから保存する
 
-`config.describe` で対象スコープの設定一覧を取得し、変更した項目だけを送ります。画面には `label` を表示し、通信には大文字・小文字も含めて記述子の `key`（例 `useLanguage`）を使います。参照 GUI は設定名をキーとする空でない JSON オブジェクトを一括送信します。次の各行は独立した要求です。`SESSION` と `epoch` は接続中の値に置き換えてください。
+`config.describe` で通常設定（`scope:"main"`、64 項目）またはデバッグ設定（`scope:"debug"`、7 項目）を取得します。正式 GUI は通常設定を 8 タブ、デバッグ設定を独立した画面に配置します。画面には各言語の項目名を表示し、通信には大文字・小文字も含めて記述子の `key`（例 `useLanguage`）を使います。保存時は変更した項目だけを空でない `values` オブジェクトにまとめます。次の各行は独立した要求です。`SESSION` と `epoch` は接続中の値に置き換えてください。
 
 ```jsonl
 {"protocol":"pyemuera.jsonl.2","session":"SESSION","epoch":"1","id":"settings","method":"config.describe","params":{"scope":"main"}}
@@ -169,7 +183,7 @@ WindowsとLinuxの参照GUIでは、ファイルメニューの「終了」で�
 
 既定のウィンドウサイズから保存した場合、`result.items` の `WindowX` は `active:760, saved:800, persisted:800`、`WindowY` は `active:480, saved:600, persisted:600` になります。`values` を使うと1項目でも結果は `{scope,items}` です。単項目形式では、たとえば `params` に `{"key":"FontSize","value":20}` を渡すと、その記述子が直接返ります。`config.changed` イベントの `setting` にも保存結果が同じ形式で入ります。一括保存ではファイルを書き替える前に全項目を検証します。
 
-一つの要求で扱うスコープは一つです。たとえばデバッグ起動時の `params` は `{"scope":"debug","values":{"DebugWindowTopMost":false},"save_mode":"save"}` です。`values` があればそのオブジェクトを使います。`SkipFrame` のようなファイル専用キーはダイアログの公開キーに含まれません。変更がないときの参照ダイアログは「保存」で閉じ、「保存して再起動」では `app.invoke` に `{"action":"reboot"}` を送ります。
+一つの要求で扱うスコープは一つです。たとえばデバッグ起動時の `params` は `{"scope":"debug","values":{"DebugWindowTopMost":false},"save_mode":"save"}` です。`values` があればそのオブジェクトを使います。`SkipFrame` のようなファイル専用キーはダイアログの公開キーに含まれません。変更がないとき、正式 GUI は「保存」で閉じ、「保存して再起動」では `app.invoke` に `{"action":"reboot"}` を送ります。
 
 | 記述子の型 | `config.set` に渡す JSON 値 |
 | --- | --- |
@@ -221,9 +235,9 @@ WindowsとLinuxの参照GUIでは、ファイルメニューの「終了」で�
 {"protocol":"pyemuera.jsonl.2","session":"SESSION","epoch":"1","id":"source","method":"diagnostic.editor","params":{}}
 ```
 
-結果にはローカルの絶対パス `file`、1 始まりの `line`、本家設定の有効値 `TextEditor,EditorType,EditorArgument` が入ります。位置がない場合やファイルが見つからない場合は `no_source` です。エディターはフロントエンドが起動します。例えば 73 行目なら、SAKURA は `-Y=73`、TERAPAD は `/jl=73`、EMEDITOR は `/l` と `73` の 2 引数です。USER_SETTING は指定の引数文字列に行番号を連結してから引数に分解します。末尾の空白も有効です。空指定ならファイルだけを渡します。全方式でファイルパスは末尾の 1 引数として渡します。参照 GUI は実行ファイルと引数を表示し、利用者の確認後に起動します。起動に失敗した場合はエラー音と本家のメッセージ「エディタを開くことができませんでした」を表示します。
+結果にはローカルの絶対パス `file`、1 始まりの `line`、本家設定の有効値 `TextEditor,EditorType,EditorArgument` が入ります。位置がない場合やファイルが見つからない場合は `no_source` です。エディターはフロントエンドが起動します。例えば 73 行目なら、SAKURA は `-Y=73`、TERAPAD は `/jl=73`、EMEDITOR は `/l` と `73` の 2 引数です。USER_SETTING は指定の引数文字列に行番号を連結してから引数に分解します。末尾の空白も有効です。空指定ならファイルだけを渡します。全方式でファイルパスは末尾の 1 引数として渡します。正式 GUI は実行ファイルと引数を表示し、利用者の確認後にシェルを介さず起動します。起動に失敗した場合はエラー音を鳴らし、表示言語に応じた案内を出します。
 
-解析には `python PyEmuera.pyz --jsonl-api --jsonl-version 2 --analysis-root GAME --analysis GAME/ERB` で子を起動し、通常どおり attach します。`GAME/Analysis.log` の出力後に `code:"I_ANALYSIS_COMPLETE",severity:"info",sound:"asterisk"` の `diagnostic`、続いて `phase:"exited",reason:"analysis_complete"` の `session.ended` が届きます。ホストは OS の情報音を鳴らし、原文を表示します。参照 GUI からは `python -m tools.reference_gui GAME --analysis GAME/ERB` で利用できます。
+解析には `python PyEmuera.pyz --jsonl-api --jsonl-version 2 --analysis-root GAME --analysis GAME/ERB` で子を起動し、通常どおり attach します。`GAME/Analysis.log` の出力後に `code:"I_ANALYSIS_COMPLETE",severity:"info",sound:"asterisk"` の `diagnostic`、続いて `phase:"exited",reason:"analysis_complete"` の `session.ended` が届きます。ホストは OS の情報音を鳴らし、原文を表示します。ソースツリーや実行用 ZIP の展開先で解析結果を GUI に表示するには `python -m tools.reference_gui GAME --analysis GAME/ERB` を使います。単体 pyz の `--gui` に `--analysis` は指定できません。
 
 呼び出し元を開く場合は、エラーイベントの `stack` で選んだ行の `file,line` を `diagnostic.editor` に渡します。例えば `{"file":"ERB/MAIN.ERB","line":2}` です。解析で位置のある警告が発生した場合は、完了通知の前に `severity:"warning"` の `diagnostic` が届きます。利用者が選んだ警告の `file,line` を同じ方法で渡せます。ゲームフォルダー外で明示的に解析した ERB も対象です。通知されていない位置には `no_source` が返ります。epoch が変わったときは保持していた位置を破棄します。
 
@@ -233,6 +247,7 @@ WindowsとLinuxの参照GUIでは、ファイルメニューの「終了」で�
 
 | 確認する内容 | 実装・実行例 |
 | --- | --- |
+| GUI の起動、子プロセスと CLI への切替 | `pyemuera/launch.py`、`tools/reference_gui/__main__.py`、`tools/reference_gui/wire.py`、`tools/reference_gui/cli_switch.py` |
 | 接続、応答とイベントの交差、入力待ち、ゲーム終了後の ack | `pyemuera/jsonl_v2.py`、`tests/test_jsonl_v2_process.py` |
 | UTF-8 のレコード境界、上限、終了処理 | `pyemuera/jsonl_v2_transport.py` |
 | 画面・差分・履歴の取得とチャンクの組立て | `pyemuera/jsonl_v2_frames.py`、`tools/reference_gui/chunks.py` |

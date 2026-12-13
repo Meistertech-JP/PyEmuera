@@ -2,7 +2,7 @@
 
 ReadConsoleW remains responsible for editing, Unicode and IME composition. A
 dedicated native reader avoids the Python stdin buffer lock. The main thread
-blocks on an event for at most 50 ms before returning to Python signal checks.
+blocks on a completion signal for at most 50 ms before returning to Python signal checks.
 CancelSynchronousIo targets only that reader, never a VM or a pooled thread.
 """
 
@@ -206,6 +206,30 @@ def _preserve_wait_interrupt(wait, *args):
         raise
 
 
+class _ReaderCompletion:
+    """One worker, one waiting owner, one publication.
+
+    An asynchronous KeyboardInterrupt can strand Event.wait's condition lock
+    during entry. The worker would then block in Event.set and even cancellation
+    would wait on that same lock. Here the worker only releases a pre-acquired
+    lock. It never needs the waiting thread to unwind or release anything.
+    """
+    def __init__(self):
+        self._wake = threading.Lock()
+        self._wake.acquire()
+        self._complete = False
+
+    def set(self):
+        self._complete = True
+        self._wake.release()
+
+    def is_set(self):
+        return self._complete
+
+    def wait(self, timeout):
+        return self._complete or self._wake.acquire(timeout=timeout)
+
+
 def _wait_for_reader(done, timeout):
     return _preserve_wait_interrupt(done.wait, timeout)
 
@@ -224,7 +248,7 @@ def read_console_line(backend, status):
             'Previous Windows console input cancellation is incomplete.',
             code='E_CONSOLE',
         )
-    done, cancelled = threading.Event(), threading.Event()
+    done, cancelled = _ReaderCompletion(), threading.Event()
     result = {}
 
     def read():
@@ -252,7 +276,7 @@ def read_console_line(backend, status):
         start_completed = True
         status['reader_start_completed'] = True
         while not _wait_for_reader(done, CHECKPOINT_SECONDS):
-            pass  # Every iteration slept in an event wait; Python checks signals.
+            pass  # Every iteration blocked on the reader; Python checks signals.
         observation = getattr(backend, 'read_observation', None)
         if observation and observation['classification'] == 'empty_read':
             # The last empty read can follow earlier full-size chunks too.

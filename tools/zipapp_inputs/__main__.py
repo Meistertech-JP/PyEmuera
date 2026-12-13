@@ -1,3 +1,3 @@
-# -*- coding: utf-8 -*-
-import pyemuera.cli
-pyemuera.cli.entrypoint()
+from pyemuera.launch import entrypoint
+
+entrypoint()
