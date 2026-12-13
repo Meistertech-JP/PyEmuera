@@ -1,8 +1,9 @@
-PyEmuera 3.5.0 (Pamyura, unreleased)
+PyEmuera 3.5.0 (Pamyura)
 ==============================================================
 
 PyEmuera is an independent Python engine for Emuera games (variants).
-It follows the behavior of Emuera1824+v24. 日本語版は README_ja.txt です。
+PyEmuera targets compatibility with Emuera 1.824+v24. Extensions specific to EE and EM are outside its scope.
+日本語版は README_ja.txt です。
 
 Version 3.5.0 reduces unnecessary tokenization while loading games, repeated work in variable-expression evaluation and synchronous GUI/runtime communication. It also supports image deltas, a compact representation for solid-color regions, optional per-chunk compression and lower image retention during Tk updates. Processing cost varies with image content; fetching and decompressing deltas may add work.
 
@@ -179,7 +180,7 @@ SAVES AND SETTINGS
   %APPDATA%/PyEmuera on Windows and ~/.config/PyEmuera on Linux.
   On Windows, Check_PyEmuera.bat checks whether a game can load and
   Diagnose_PyEmuera.bat starts the CLI with diagnostic logging. Both
-  write to reports/ in the extracted runtime. Game audio is unsupported.
+  write to reports/ in the extracted runtime.
 
   For more details in Japanese, see HOW_TO_USE_ja.txt, KNOWN_ISSUES_ja.txt
   and CHANGELOG_ja.txt. PyEmuera-3.5.0-source.zip contains source and tests.

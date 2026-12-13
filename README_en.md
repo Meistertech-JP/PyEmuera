@@ -2,7 +2,7 @@
 
 [日本語](README_ja.md) · [Releases](https://github.com/Meistertech-JP/PyEmuera/releases) · [Changelog](CHANGELOG.md)
 
-PyEmuera runs Emuera games (variants) in Python. It is an independent implementation that follows the behavior of Emuera 1.824+v24.
+PyEmuera runs Emuera games (variants) in Python. PyEmuera targets compatibility with Emuera 1.824+v24. Extensions specific to EE and EM are outside its scope.
 
 PyEmuera 3.5.0 opens the graphical interface by default for interactive play. It supports images, mouse controls and keyboard input.
 
@@ -64,7 +64,7 @@ Choose **PyEmuera → Restart in CLI** at an ordinary input prompt to start the 
 - The standalone archive contains the GUI, runtime and translation profiles. The GUI talks to the runtime over JSONL v2. Translation runs in its own process.
 - The eight settings tabs follow Emuera's layout. Debug settings have a separate dialog. The interface language and translation pane preferences are stored separately from the game.
 - Loading skips redundant function searches. Expression evaluation takes a shorter path for ordinary local variables. See the [optimization trials in Japanese](dev/3.5.0/P2_ja.md) for the individual measurements.
-- Terminal play, JSONL v1 and v2, analysis and replay remain available. Audio playback is unsupported. See [features and limits](docs/features.md).
+- Terminal play, JSONL v1 and v2, analysis and replay remain available. See [features and limits](docs/features.md).
 - The GUI answers text width requests sooner. Image transfers can send just the changes or a single fill color and apply lossless compression when it saves space. On Windows, GDI+ backs up a smaller region for rollback. Tk updates can convert just the changed rows.
 - On Windows, incoming messages can wake the GUI. For images with two distant groups of changed rows, Tk can skip converting the unchanged rows in between. The engine samples several parts of a chunk to decide whether to compress it.
 
@@ -130,10 +130,10 @@ Saving settings from the GUI writes `emuera.config` or `debug/debug.config` in t
 
 - [Command-line options](docs/cli.md) · [GUI controls](docs/gui-jsonl.md) · [Features](docs/features.md) · [Changelog](CHANGELOG.md)
 - [JSONL v1](docs/jsonl-api.md) · [JSONL v2](docs/gui-protocol.md) · [Translation service](docs/translation-jsonl.md)
-- [Compatibility notes in Japanese](COMPATIBILITY_ja.md) · [Architecture in Japanese](ARCHITECTURE_ja.md) · [Emuera Compatibility Survey](https://github.com/Meistertech-JP/Emuera-Compatibility-Survey)
+- [Compatibility notes in Japanese](COMPATIBILITY_ja.md) · [Architecture in Japanese](ARCHITECTURE_ja.md) · [Emuera Compatibility Survey](https://github.com/Meistertech-JP/Emuera-Compatibility-Survey/releases/tag/v1.3.0)
 - [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Sources](SOURCES.md)
 
-The source code and tests are in `PyEmuera-3.5.0-source.zip`. These recordings show earlier terminal examples.
+For the source and tests, download `PyEmuera-3.5.0-source.zip` from the release assets. GitHub’s automatic “Source code” archives have different contents. These recordings show earlier terminal examples.
 
 ![Terminal gameplay](docs/images/gameplay-demo.webp)
 ![Real-time wireframe rendering in ERB](docs/images/wireframe-demo.webp)

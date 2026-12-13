@@ -1,8 +1,9 @@
-PyEmuera 3.5.0（ぱみゅーら・未公開）
+PyEmuera 3.5.0（ぱみゅーら）
 ==============================================================
 
 PyEmuera は Emuera 用のゲーム（バリアント）を Python で遊べる互換エンジンです。
-Emuera1824+v24 の動作をお手本にしています。英語版は README_en.txt です。
+PyEmuera は Emuera 1.824+v24 を互換性の対象としています。EE・EM 固有の拡張機能は対象外です。
+英語版は README_en.txt です。
 
 3.5.0 では、ゲーム読込時の不要な字句解析、変数式の反復処理、GUI とランタイム間の同期通信を見直しました。画像差分と単色領域の転送、任意のチャンク圧縮、Tk 更新時の画像保持量削減にも対応しています。画像の更新量や形式によって処理負荷は変わり、差分取得・展開に追加時間がかかる場合があります。
 
@@ -162,7 +163,7 @@ Linux・PyPy・スマートフォン
   に記録します。通常の保存先は Windows では %APPDATA%/PyEmuera、Linux では
   ~/.config/PyEmuera です。Windows の Check_PyEmuera.bat は読み込みを確認し、
   Diagnose_PyEmuera.bat は端末で診断記録を取ります。記録は展開先の reports/ に
-  保存されます。ゲームの音声再生は対象外です。
+  保存されます。
 
   詳しくは HOW_TO_USE_ja.txt、KNOWN_ISSUES_ja.txt、CHANGELOG_ja.txt を
   参照してください。ソースとテストは PyEmuera-3.5.0-source.zip にあります。

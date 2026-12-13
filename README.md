@@ -2,7 +2,7 @@
 
 [English](README_en.md) · [配布ページ](https://github.com/Meistertech-JP/PyEmuera/releases) · [変更履歴](CHANGELOG_ja.md)
 
-PyEmuera は、Emuera 用のゲーム（バリアント）を Python で遊べる互換エンジンです。Emuera 1.824+v24 を互換性の基準としています。
+PyEmuera は、Emuera 用のゲーム（バリアント）を Python で遊べる互換エンジンです。互換性の対象は Emuera 1.824+v24 です。EE・EM 固有の拡張機能は対象外です。
 
 PyEmuera 3.5.0 では、画像やマウス操作に対応した GUI が標準の起動画面になりました。
 
@@ -64,7 +64,7 @@ GUI の **PyEmuera → CLI で再起動** は、通常の入力待ちで利用�
 - GUI、ランタイム、翻訳設定例を単体の pyz に収録しました。GUI は JSONL v2 でランタイムと通信し、翻訳サービスも独立したプロセスで動きます。
 - 本家の配置に合わせて通常設定を 8 タブにまとめ、デバッグ設定を別画面にしました。表示言語と翻訳欄の設定はゲームの設定と分けて保存します。
 - 読み込み時の重複する関数検索を減らし、式評価では通常のローカル変数を少ない手順で参照できるようにしました。[変更ごとの測定結果](dev/3.5.0/P2_ja.md)
-- 端末版、JSONL v1・v2、解析、入力再生も引き続き使えます。音声再生には対応していません。[対応機能と制限](docs/features_ja.md)
+- 端末版、JSONL v1・v2、解析、入力再生も引き続き使えます。[対応機能と制限](docs/features_ja.md)
 - 文字列の幅を測るときの応答待ちを短縮しました。画像は変更箇所や単色の情報を優先して送り、十分に小さくなるデータには可逆圧縮を使います。Windows の GDI+ で描画をやり直すために複製する範囲を絞り、Tk でも変更された行を部分的に更新します。
 - Windows では通信中に新しいメッセージが届くと GUI に通知します。画像の上下に離れた変更があるときは、間の行の変換を省きます。圧縮に向くかどうかは画像の複数箇所から見積もります。
 
@@ -118,10 +118,10 @@ Python 3.10 以上の端末アプリで試す場合は、ゲームを読み込�
 - [起動オプション](docs/cli_ja.md) · [セーブ](README_ja.md#セーブ) · [GUI の操作](docs/gui-jsonl_ja.md)
 - [対応機能](docs/features_ja.md) · [互換性と検証範囲](COMPATIBILITY_ja.md) · [変更履歴](CHANGELOG_ja.md)
 - [JSONL v1](docs/jsonl-api_ja.md) · [JSONL v2](docs/gui-protocol_ja.md) · [翻訳サービス](docs/translation-jsonl_ja.md)
-- [開発者ガイド](README_DEVELOPERS_ja.md) · [アーキテクチャ](ARCHITECTURE_ja.md) · [Emuera Compatibility Survey](https://github.com/Meistertech-JP/Emuera-Compatibility-Survey)
+- [開発者ガイド](README_DEVELOPERS_ja.md) · [アーキテクチャ](ARCHITECTURE_ja.md) · [Emuera Compatibility Survey](https://github.com/Meistertech-JP/Emuera-Compatibility-Survey/releases/tag/v1.3.0)
 - [ライセンス](LICENSE) · [第三者の権利表示](THIRD_PARTY_NOTICES.md) · [出典](SOURCES.md)
 
-ソースとテストは `PyEmuera-3.5.0-source.zip` に収録しています。以下の動画は従来の端末表示の例です。
+ソースとテストは Release に添付した `PyEmuera-3.5.0-source.zip` に収録しています。GitHub が自動生成する「Source code」とは内容が異なります。以下の動画は従来の端末表示の例です。
 
 ![端末でのゲームプレイ](docs/images/gameplay-demo.webp)
 ![ERBによるリアルタイムのワイヤーフレーム描画](docs/images/wireframe-demo.webp)

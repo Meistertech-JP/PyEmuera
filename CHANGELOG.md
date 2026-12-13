@@ -2,7 +2,7 @@
 
 [日本語](CHANGELOG_ja.md)
 
-## 3.5.0 (Unreleased)
+## 3.5.0
 
 - The standalone `PyEmuera.pyz` now includes the GUI and translation profile templates. An interactive launch without arguments opens the GUI and falls back to the CLI if Tk or a display is unavailable. Double-clicking the file in a game folder on Windows requires a .pyz association with a Python installation that has working Tk support.
 - Use `--gui` or `--cli` to choose a mode. Passing just the game path still starts the CLI. On Windows, `Start_PyEmuera.bat` opens the GUI when run interactively without arguments. Dropping a game folder onto it starts the CLI. Redirected input or output, replay, static checks, the JSONL API and the standalone translation service do not automatically open the GUI.
