@@ -1,18 +1,33 @@
-PyEmuera 3.5.0 (Pamyura)
+PyEmuera 3.6.0 (Pamyura)
 ==============================================================
 
 PyEmuera is an independent Python engine for Emuera games (variants).
 PyEmuera targets compatibility with Emuera 1.824+v24. Extensions specific to EE and EM are outside its scope.
 日本語版は README_ja.txt です。
 
-Version 3.5.0 reduces unnecessary tokenization while loading games, repeated work in variable-expression evaluation and synchronous GUI/runtime communication. It also supports image deltas, a compact representation for solid-color regions, optional per-chunk compression and lower image retention during Tk updates. Processing cost varies with image content; fetching and decompressing deltas may add work.
+In 3.6.0, a missing font can be replaced with a font for the game's language.
+For Japanese punctuation on Linux, check for a Japanese face such as Noto Sans CJK JP.
+Open PyEmuera > Environment report to inspect the selected face. From a terminal,
+use python PyEmuera.pyz --diagnose for a report without opening a window.
+
+We tested the GUI on Windows 10 and Alpine Linux under QEMU. The release suite
+covers 4,461 tests. All applicable tests passed on both systems.
+
+Use Save format (next launch) to set the format for one game. Changing this option
+does not move or convert saves. JSON (the default) uses .pyemuera/saves. Emuera text
+and binary share .pyemuera/native-saves and can overwrite the same slot. Test any
+transfer on a copy first. User-defined SAVEDATA CHARADATA requires binary saves.
+Line breaks in SAVESTR can shift elements when loading a text save.
+
+Variable and array reads take fewer steps. If you disconnect a monitor,
+PyEmuera can bring an off-screen game or debug window back into view.
 
 FIRST GAME ON WINDOWS
 
   1. Install Python 3.10 or later with Tcl/Tk. Run python -m tkinter
      in Command Prompt and check that a small window opens.
      https://www.python.org/downloads/windows/
-  2. Right-click PyEmuera-3.5.0-runtime.zip and choose Extract All.
+  2. Right-click PyEmuera-3.6.0-runtime.zip and choose Extract All.
      Try a copy of your game first. PyEmuera and Emuera share some
      settings and macro files.
   3. Copy just PyEmuera.pyz into the game folder. It includes the GUI
@@ -89,7 +104,7 @@ BUNDLED GAMES
   See https://github.com/Meistertech-JP/ZORKERB/releases/tag/r30 for the original release.
 
   The guides under zorkerb/ describe the standalone r30 release.
-  Use the commands above for PyEmuera 3.5.0. The checksum file
+  Use the commands above for PyEmuera 3.6.0. The checksum file
   zorkerb/SHA256SUMS.txt describes the original r30 bundle, including
   its PyEmuera-3.0.0.pyz and its original launchers. To verify this
   runtime ZIP's contents, use SHA256SUMS.txt at the extracted root.
@@ -112,7 +127,7 @@ LINUX, PYPY AND SMARTPHONES
 
   To try the CLI on a smartphone, use a Python 3.10 or later terminal app
   with access to the game files and permission to write saves. Smartphone
-  terminals are untested with 3.5.0.
+  terminals are untested with 3.6.0.
 
 TRANSLATION
 
@@ -183,7 +198,7 @@ SAVES AND SETTINGS
   write to reports/ in the extracted runtime.
 
   For more details in Japanese, see HOW_TO_USE_ja.txt, KNOWN_ISSUES_ja.txt
-  and CHANGELOG_ja.txt. PyEmuera-3.5.0-source.zip contains source and tests.
+  and CHANGELOG_ja.txt. PyEmuera-3.6.0-source.zip contains source and tests.
   https://github.com/Meistertech-JP/PyEmuera
 
   PyEmuera is licensed under the MIT License (LICENSE.txt).

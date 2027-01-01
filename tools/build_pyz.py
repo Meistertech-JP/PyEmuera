@@ -16,6 +16,7 @@ DOCUMENTS = (
     'SOURCE_AUDIT_1824.json', 'SOURCE_AUDIT_1824_v24.json',
 )
 GUI_FILES = (
+    'environment_report.py', 'font_choice.py', 'save_options.py',
     '__init__.py', '__main__.py', 'chunks.py', 'cli_switch.py', 'client.py', 'credentials.py',
     'debug_dialog.py', 'debug_watch.py', 'diagnostics.py', 'dialogs.py', 'i18n.py', 'instances.py',
     'macros.py', 'main_dialogs.py', 'main_input.py', 'menus.py', 'pictures.py',

@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import functools
 import math
+import os
 import queue
 import re
 import sys
@@ -33,7 +34,7 @@ from .errors import EraError
 from .jsonl_api import JsonlSession, ProtocolError, _input_text
 from .jsonl_v2_frames import CHUNK, FRAME_WINDOW, HISTORY_BYTES, SNAPSHOT_BYTES, Frames, LogHistory
 from .jsonl_v2_input import HostInput, integer, keyboard_snapshot
-from .jsonl_v2_transport import LINE, PENDING, RESERVE, SHUTDOWN_SECONDS, Stopped, Writer, read_requests
+from .jsonl_v2_transport import LINE, PENDING, RESERVE, SHUTDOWN_SECONDS, Stopped, Writer, encode, read_requests
 from .program import Program
 from .runtime import VM
 from .v2_controls import CONTROL_METHODS, Controls
@@ -182,6 +183,19 @@ def string_list(value, label):
     return set(value)
 
 
+def _tk_image_interval():
+    # The interpreter setting is process-wide. Only a dedicated Tk child can
+    # opt in, never the GUI process, a translation service or standalone JSONL.
+    if (sys.platform == "linux" and sys.implementation.name == "pypy"
+            and os.environ.get("PYEMUERA_TK_PARENT") == str(os.getppid())
+            and hasattr(sys, "setswitchinterval") and hasattr(sys, "getswitchinterval")):
+        os.environ.pop("PYEMUERA_TK_PARENT", None)
+        interval = sys.getswitchinterval()
+        if interval > 0.001:
+            return interval
+    return None
+
+
 class Session:
     # Share v1's read-only Int64/variable rules. Calls run on the VM owner.
     _pure_ref = JsonlSession._pure_ref
@@ -190,6 +204,8 @@ class Session:
 
     def __init__(self, options, writer):
         self.options, self.writer = options, writer
+        self._normal_interval = _tk_image_interval()
+        self._image_active = False
         self.session = str(uuid.uuid4())
         self.epoch = "1"
         self.seq = self.input_number = self.host_number = 0
@@ -216,6 +232,17 @@ class Session:
     def event(self, name, **fields):
         self.seq += 1
         self.writer.send(self.envelope("event", event=name, seq=str(self.seq), **fields))
+
+    def try_display_patch(self, patch):
+        # The wire record includes the envelope, so a small record always fits.
+        # Near the limit check the original payload exactly, before consuming seq.
+        seq = self.seq + 1
+        data = encode(self.envelope("event", event="display.patch", seq=str(seq), **patch))
+        if len(data) >= LINE - 1024 and len(encode(patch)) >= LINE - 1024:
+            return False
+        self.seq = seq
+        self.writer.send_encoded(data)
+        return True
 
     def response(self, rid, result):
         return self.envelope("result", id=rid, ok=True, result=result)
@@ -337,6 +364,7 @@ class Session:
             return {"range":self._range(p)}
         if method == "frame.ack":
             result = self.frames.ack(p)
+            self._sync_image_window()
             if self.timer_after_paint and self.timer_after_paint[0] == result["frame_id"]:
                 self.deadline = time.monotonic() + self.timer_after_paint[1] / 1000
                 self.timer_after_paint = None
@@ -492,11 +520,24 @@ class Session:
                 h["transfer"].cancel()
             self.host_pending = None
 
+    def _sync_image_window(self):
+        # Let the pipe threads run while the GUI can be waiting for pixels.
+        # Only the owner changes this hint, after a present or a validated ACK.
+        # Do not move the VM's command checkpoints or wait for a reader here.
+        if self._normal_interval is None:
+            return
+        active = self.frames is not None and any(
+            record.image_update for record in self.frames.pending.values())
+        if active != self._image_active:
+            sys.setswitchinterval(0.001 if active else self._normal_interval)
+            self._image_active = active
+
     def present(self):
         self.rendering = True
         try:
             self.resize_pending = False
             self.frames.present()
+            self._sync_image_window()
             self.last_present = time.monotonic()
             self.last_line = self.vm.console.log_lines.generation
         finally:
@@ -688,7 +729,7 @@ class Session:
         data = GameData(root,opt.encoding)
         console = GuiConsole(self)
         # GETLINESTR can be folded while GuiVM is still loading arguments.
-        document = self.measurement_document()
+        document = self.measurement_document(data.config)
         console.rule_text_width = document.text_width
         kwargs = {} if opt.expression_backend is None else {"expression_backend":opt.expression_backend}
         self.vm = GuiVM(program,data,console,opt.seed,opt.max_steps,opt.max_frames,**kwargs)
@@ -704,17 +745,20 @@ class Session:
         self.controls = Controls(self)
         self.init_frames(document)
 
-    def measurement_document(self):
+    def measurement_document(self, config):
         from .v2_display import DisplayDocument
 
-        return DisplayDocument(lambda text,style:self.host_request("font.measure", {"text":text,"style":style}))
+        document = DisplayDocument(lambda text,style:self.host_request("font.measure", {"text":text,"style":style}))
+        if "font.language" in self.host_caps:
+            document.font_language = config.get("内部で使用する東アジア言語", "JAPANESE")
+        return document
 
     def init_frames(self, document=None):
         from .v2_assets import AssetStore
 
         self.assets = AssetStore(viewport_only=self.asset_scope == "viewport")
         if document is None:
-            document = self.measurement_document()
+            document = self.measurement_document(self.vm.data.config)
         document.resolve_element = functools.partial(self.assets.resolve_element,self.vm)
         self.vm.console.rule_text_width = document.text_width
         self.frames = Frames(self,self.assets,document)
@@ -745,6 +789,7 @@ class Session:
         self.message_skip = False
         self.reload_modal = self.resize_pending = False
         self.frames = None
+        self._sync_image_window()
         self.vm.host_adapter.keys.clear()
         self.vm.host_adapter.sync_keys()
         self.event("state.changed", phase=self.phase, reason=action)
@@ -819,6 +864,10 @@ class Session:
                         self.begin_epoch(action)
         except Stopped:
             pass
+        finally:
+            if self._image_active:
+                sys.setswitchinterval(self._normal_interval)
+                self._image_active = False
 
 
 def serve(options, *, stdin=None, stdout=None, interrupts=None):
@@ -834,7 +883,9 @@ def serve(options, *, stdin=None, stdout=None, interrupts=None):
               "history_bytes":HISTORY_BYTES, "asset_pin_bytes":128*1024*1024,
               "upload_bytes":128*1024*1024, "upload_timeout_ms":30000,
               "host_timeout_ms":int(HOST_TIMEOUT*1000), "shutdown_ms":int(SHUTDOWN_SECONDS*1000)}
-    writer.send(session.envelope("hello", capabilities=session.methods(), required_host_capabilities=sorted(REQUIRED_HOST),
+    from .graphics_draw import image_backend
+    writer.send(session.envelope("hello", capabilities=session.methods(), image_backend=image_backend(),
+                                 required_host_capabilities=sorted(REQUIRED_HOST),
                                  limits=limits))
     owner.start()
     reader.start()

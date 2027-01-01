@@ -4,7 +4,7 @@
 
 PyEmuera は、Emuera 用のゲーム（バリアント）を Python で遊べる互換エンジンです。互換性の対象は Emuera 1.824+v24 です。EE・EM 固有の拡張機能は対象外です。
 
-PyEmuera 3.5.0 では、画像やマウス操作に対応した GUI が標準の起動画面になりました。
+PyEmuera 3.6.0 は通常、画像やマウス操作に対応した GUI で起動します。下の画面例は 3.5.0 のものです。
 
 ![PyEmuera 3.5.0 で同梱ゲーム「ぱみゅーら散歩帳」をプレイ](docs/images/pyemuera-350-ja.png)
 
@@ -59,7 +59,18 @@ python PyEmuera.pyz --cli "variant-folder"
 
 GUI の **PyEmuera → CLI で再起動** は、通常の入力待ちで利用できます。確認の既定はキャンセルです。実行するとゲームが最初から始まり、未保存の進行は失われます。マウス操作などが必須の場面では利用できないことがあります。
 
-## 3.5.0 の変更
+## 3.6.0 の変更
+
+- Linux などでゲームの指定フォントが見つからないとき、ゲームの言語に合う書体を探します。日本語の「、」「。」が中央に出る場合は、[フォントの確認方法](docs/platforms_ja.md)をご覧ください。
+- **PyEmuera → 保存形式（次回起動）** でゲームごとに JSON、Emuera テキスト、Emuera バイナリを選べます。既定は JSON のままです。選択だけで既存のセーブが書き換わることはありません。
+- **PyEmuera → 実行環境レポート** でフォントや描画方式を確認できます。端末では `python PyEmuera.pyz --diagnose` を使えます。
+- 変数や配列の参照と、変数の型を調べる処理を高速化しました。画面の変更箇所を効率よく送るようにし、Linux で PyPy を使う場合は画像取得の待ち時間も短縮しました。効果はゲームと環境で異なります。
+
+動作を確認したのは Windows 10 と QEMU 上の Alpine Linux です。Windows 11 と macOS はソース上の移植性を調べましたが、実機での確認はしていません。Ubuntu と Android でも今回は実行していません。Linux では日本語用のフォントを用意し、実行環境レポートで実際に選ばれた書体を確認できます。
+
+[Emuera Compatibility Survey 1.4.0](https://github.com/Meistertech-JP/Emuera-Compatibility-Survey/releases/tag/v1.4.0) の主シナリオ 2,898 件のうち、観測した範囲で Windows は全件、Linux は 2,896 件が本家と一致しました。Linux の残り 2 件は Arial の有無による違いです。過去の観測を含む集計です。
+
+## 前版（3.5.0）の変更
 
 - GUI、ランタイム、翻訳設定例を単体の pyz に収録しました。GUI は JSONL v2 でランタイムと通信し、翻訳サービスも独立したプロセスで動きます。
 - 本家の配置に合わせて通常設定を 8 タブにまとめ、デバッグ設定を別画面にしました。表示言語と翻訳欄の設定はゲームの設定と分けて保存します。
@@ -67,8 +78,6 @@ GUI の **PyEmuera → CLI で再起動** は、通常の入力待ちで利用�
 - 端末版、JSONL v1・v2、解析、入力再生も引き続き使えます。[対応機能と制限](docs/features_ja.md)
 - 文字列の幅を測るときの応答待ちを短縮しました。画像は変更箇所や単色の情報を優先して送り、十分に小さくなるデータには可逆圧縮を使います。Windows の GDI+ で描画をやり直すために複製する範囲を絞り、Tk でも変更された行を部分的に更新します。
 - Windows では通信中に新しいメッセージが届くと GUI に通知します。画像の上下に離れた変更があるときは、間の行の変換を省きます。圧縮に向くかどうかは画像の複数箇所から見積もります。
-
-Windows 10 の CPython 3.12.10 で RASTERB 全編を同じ入力で再生したところ、ゲーム内の平均フレームレートは 3.2.0 の参照 GUI で 25.84 fps、3.5.0 の GUI で 34.81 fps でした。各版 1 回の測定で、ディスプレイの更新頻度とは異なります。論理 CPU 1 個を 100% とすると、GUI プロセスの平均使用率は 19.0% から 42.0% になりました。処理量や CPU 負荷はゲームや環境によって変わります。
 
 <details>
 <summary>画像表示と設定画面を見る</summary>
@@ -111,17 +120,29 @@ PyEmuera 3.1.0 で時間同期モードを全編再生したときの平均は�
 
 ## スマートフォン
 
-Python 3.10 以上の端末アプリで試す場合は、ゲームを読み込めて保存先に書き込める場所から `python PyEmuera.pyz "variant-folder"` を実行してください。3.5.0 のスマートフォンでの動作は未確認です。
+Python 3.10 以上の端末アプリで試す場合は、ゲームを読み込めて保存先に書き込める場所から `python PyEmuera.pyz "variant-folder"` を実行してください。3.6.0 のスマートフォンでの動作は未確認です。
+
+## どうしてPythonで？
+
+本家EmueraはWindowsを中心に発展してきたため、Windows以外の環境で動かすにはいくつかのハードルがありました。細かな挙動を調べたり修正したりするにもC#コードの変更と再ビルドが必要で、文字列処理など一部の動作は.NETランタイムやOSの実装に依存するため、アプリケーションのソースコードだけでは追いきれないこともあります。
+
+PyEmueraは、既存のEmuera用バリアントを活かしながら、**動作を読み、変更し、試しやすい実行環境**を目指して作られました。Pythonならソースを変更して再コンパイルなしに試すことができ、Pythonの標準ライブラリを中心とした実装によって、特定のOSに依存しない実行環境を目指すことができます。
+
+現在のPyEmueraは、端末とGUIの両方でゲームを実行できます。標準入出力やJSONL APIを通じて、外部プログラムからゲームの状態を取得したり、入力を行ったりすることもできます。
+
+AIを活用したバリアントの制作・動作検証、プレイの自動化、外部ツールとの連携、そして新しい遊び方の開拓にも使えます。
+
+**PyEmueraは、Emueraを遊ぶためだけでなく、Emueraで新しいことをするための実行環境です。**
 
 ## ドキュメント
 
 - [起動オプション](docs/cli_ja.md) · [セーブ](README_ja.md#セーブ) · [GUI の操作](docs/gui-jsonl_ja.md)
 - [対応機能](docs/features_ja.md) · [互換性と検証範囲](COMPATIBILITY_ja.md) · [変更履歴](CHANGELOG_ja.md)
 - [JSONL v1](docs/jsonl-api_ja.md) · [JSONL v2](docs/gui-protocol_ja.md) · [翻訳サービス](docs/translation-jsonl_ja.md)
-- [開発者ガイド](README_DEVELOPERS_ja.md) · [アーキテクチャ](ARCHITECTURE_ja.md) · [Emuera Compatibility Survey](https://github.com/Meistertech-JP/Emuera-Compatibility-Survey/releases/tag/v1.3.0)
+- [開発者ガイド](README_DEVELOPERS_ja.md) · [アーキテクチャ](ARCHITECTURE_ja.md) · [Emuera Compatibility Survey](https://github.com/Meistertech-JP/Emuera-Compatibility-Survey/releases)
 - [ライセンス](LICENSE) · [第三者の権利表示](THIRD_PARTY_NOTICES.md) · [出典](SOURCES.md)
 
-ソースとテストは Release に添付した `PyEmuera-3.5.0-source.zip` に収録しています。GitHub が自動生成する「Source code」とは内容が異なります。以下の動画は従来の端末表示の例です。
+ソースとテストは Release に添付した `PyEmuera-3.6.0-source.zip` に収録しています。GitHub が自動生成する「Source code」とは内容が異なります。以下の動画は従来の端末表示の例です。
 
 ![端末でのゲームプレイ](docs/images/gameplay-demo.webp)
 ![ERBによるリアルタイムのワイヤーフレーム描画](docs/images/wireframe-demo.webp)

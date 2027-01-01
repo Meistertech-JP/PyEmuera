@@ -8,6 +8,7 @@ array reads in the same order as the former builtins.call implementation.
 
 from .errors import EraError, Unsupported
 from .expr import integer, i64
+from .data import Variable
 
 
 CHARACTER_FUNCTIONS = frozenset(
@@ -198,24 +199,28 @@ def function(vm, name, values, *, match_range_validated=False):
     if aggregate and start >= end and not name.startswith('SUM'):
         key = (start,) + ref.key[1:] if character_axis else ref.key[:-1] + (start,)
         return variable.get(key)
-    items = [
-        (
-            index,
-            variable.get(
-                (index,) + ref.key[1:] if character_axis else ref.key[:-1] + (index,)
-            ),
-        )
-        for index in range(start, end)
-    ]
+    # For a plain one-dimensional slice, the validated endpoints cover every
+    # element. Keep the ordered reads, including absent sparse entries. A
+    # descriptor with custom accessors must still see each individual call.
+    if (not character_axis and type(variable) is Variable and not variable.character
+            and len(variable.dims) == len(ref.key) == 1 and 0 <= start <= end <= variable.dims[0]
+            and type(variable.values) is dict and 'get' not in vars(variable)
+            and 'validate' not in vars(variable)):
+        get, default = variable.values.get, variable.default
+        elements = [get((index,), default) for index in range(start, end)]
+    else:
+        elements = [
+            variable.get((index,) + ref.key[1:] if character_axis else ref.key[:-1] + (index,))
+            for index in range(start, end)
+        ]
     if matching:
-        hits = [index for index, value in items if value == values[1]]
+        hits = [index for index, value in enumerate(elements, start) if value == values[1]]
         if not hits:
             return -1
         return hits[-1] if 'LAST' in name else hits[0]
     if in_range:
-        return sum(values[1] <= value < values[2] for _, value in items)
+        return sum(values[1] <= value < values[2] for value in elements)
 
-    elements = [value for _, value in items]
     if name.startswith('SUM'):
         return i64(sum(elements))
     if not elements:

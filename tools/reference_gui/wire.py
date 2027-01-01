@@ -148,6 +148,7 @@ if sys.platform == "win32":
 
 class Pipe:
     _waiter = None
+    receive_notifications = _user is not None
 
     def wait_for_activity(self):
         """Give the VM a turn, interruptible by either a record or Windows input.
@@ -168,7 +169,7 @@ class Pipe:
         finally:
             self._waiter = None
 
-    def __init__(self, command, trace=None, *, env=None):
+    def __init__(self, command, trace=None, *, env=None, tk_runtime=False):
         self.incoming = queue.Queue(8)
         self.outgoing = queue.Queue(8)
         self.stopped = threading.Event()
@@ -176,6 +177,9 @@ class Pipe:
         self.trace = trace
         self.trace_lock = threading.Lock()
         environment = child_environment() if env is None else env
+        if tk_runtime and sys.platform == "linux" and sys.implementation.name == "pypy":
+            # Opt in only this Tk client's VM. Never export the hint to the parent.
+            environment = dict(environment, PYEMUERA_TK_PARENT=str(os.getpid()))
         self.proc = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                      env=dict(environment, PYTHONIOENCODING="utf-8", PYTHONUTF8="1"))
         self.threads = [threading.Thread(target=fn, daemon=True) for fn in (self._read, self._write)]

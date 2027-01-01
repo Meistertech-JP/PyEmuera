@@ -49,6 +49,7 @@ class Client(TranslationLayout):
         self.root, self.runtime, self.translation = root, runtime, translation
         self.gui_settings = load_gui_settings()
         self.ui_language = self.gui_settings["language"]
+        self.translation_language = "en"
         self.engine = Path(engine) if engine is not None else default_engine(ROOT)
         self.translation_credential_names = set()
         self.session = self.epoch = self.input = None
@@ -136,6 +137,8 @@ class Client(TranslationLayout):
         self.status_label = ttk.Label(status_bar, textvariable=self.status, anchor="nw", justify="left")
         self.status_label.pack(side="left", expand=True, fill="both")
         self.host = TkHost(root, self.canvas, self.entry)
+        self.host.selection.interface(self.ui_language)
+        self._apply_translation_style()
         self.set_display_size(720, 400)
         self.diagnostics = DiagnosticPanel(self)
         self.entry.bind("<Return>", self.enter)
@@ -358,6 +361,7 @@ class Client(TranslationLayout):
             messagebox.showerror(self.ui_text("language"), self.ui_text("language.save_error"), parent=self.root)
             return
         self.ui_language = language
+        self.host.selection.interface(language)
         self.add_runtime_menu()
         self.root.event_generate("<<PyEmueraLanguageChanged>>")
         for child in self.root.winfo_children():
@@ -385,6 +389,12 @@ class Client(TranslationLayout):
             product.add_cascade(label=self.ui_text("developer"), menu=developer)
         if getattr(self, "cli_switch", None) is not None:
             self.cli_switch.install(product)
+        if getattr(self, "game", None) is not None:
+            from .save_options import add_save_options_menu
+            add_save_options_menu(product, self.game, self.ui_language)
+        from .environment_report import show_report
+        product.add_command(label="Environment report" if self.ui_language == "en" else "実行環境レポート",
+                            command=lambda: show_report(self))
         bar.add_cascade(label="PyEmuera", menu=product)
         self.add_translation_menu(bar)
         self.install_menubar(bar)
@@ -673,6 +683,7 @@ class Client(TranslationLayout):
             self.translation = Pipe(engine_command(self.engine) + ["--translation-jsonl"], env=environment)
             # Configure once, using the validated snapshot (the file can change while the dialog is open).
             self.change_profile_id = "setup"
+            self._pending_language = profile.get("target_lang", "en")
             self.translation.send({"id":"setup", "method":"configure", "params":{"profile":profile}})
         except (ValueError, BufferError, OSError) as exc:
             self.translation_failed(exc)
@@ -730,6 +741,9 @@ class Client(TranslationLayout):
             self.change_profile_id = None
             if msg.get("ok"):
                 self.translation_generation = msg["result"]["profile_generation"]
+                if hasattr(self, "_pending_language"):
+                    self.translation_language = self._pending_language
+                    self._apply_translation_style()
                 self.observe_translation()
             else:
                 self.translation_failed(msg.get("error", "Invalid translation profile"))
@@ -1022,6 +1036,7 @@ class Client(TranslationLayout):
         if msg["type"] == "hello":
             self.session, self.epoch = msg["session"], msg["epoch"]
             self.capabilities = set(msg.get("capabilities", []))
+            self.image_backend = msg.get("image_backend")
             self.request("client.attach", {"host_capabilities": [*self.host.capabilities, "confirm", "asset.delta", "asset.zlib"],
                                            "asset_scope": "viewport", "display_patch_view": True},
                          self.attach_done)

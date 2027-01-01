@@ -99,6 +99,7 @@ class DisplayDocument:
         self.layout_revision = 0
         self._previous_nodes = {}
         self._metrics = OrderedDict()
+        self.font_language = None
         self._screen = None
 
     def invalidate_metrics(self):
@@ -112,6 +113,8 @@ class DisplayDocument:
         if key in self._metrics:
             self._metrics.move_to_end(key)
             return self._metrics[key]
+        if self.font_language:
+            style = dict(style, language=self.font_language)
         width = self.measure(text, style)["width"]
         if type(width) is not int or width < 0:
             raise ValueError("font.measure must return a nonnegative integer width")
@@ -126,6 +129,8 @@ class DisplayDocument:
             "node_id": f"{row_id}.{index}", "logical_line_id": str(logical_id),
             "type": "text", "text": text, "style": _style(mark, size),
         }
+        if self.font_language:
+            node["style"]["language"] = self.font_language
         if mark.explicit_color and mark.element is None:
             # HtmlManager fixes the foreground even for a font tag that
             # explicitly repeats ForeColor. Keep it across backlog scrolling.

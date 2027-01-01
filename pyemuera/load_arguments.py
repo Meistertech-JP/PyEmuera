@@ -71,10 +71,22 @@ def variable_descriptor(vm, function, name):
     return vm.data.variables.get(name)
 
 
+class _DeclaredTypes(dict):
+    """Resolve globals on demand; local declarations and builtins shadow them."""
+    def __init__(self, variables):
+        self.variables = variables
+
+    def __contains__(self, name):
+        return dict.__contains__(self, name) or name in self.variables
+
+    def __missing__(self, name):
+        return STR if self.variables[name].string else INT
+
+
 class StaticContext:
     def __init__(self, vm, function):
         self.vm, self.function = vm, function
-        self.types = {n: STR if v.string else INT for n, v in vm.data.variables.items()}
+        self.types = _DeclaredTypes(vm.data.variables)
         self.types.update(
             {
                 n: STR if v.string else INT

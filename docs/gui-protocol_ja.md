@@ -1,6 +1,6 @@
 # PyEmuera JSONL v2 ワイヤ仕様
 
-PyEmuera 3.5.0 開発版 · [English](gui-protocol.md) · [正式 GUI の使い方](gui-jsonl_ja.md)
+PyEmuera 3.6.0 · [English](gui-protocol.md) · [正式 GUI の使い方](gui-jsonl_ja.md)
 
 フロントエンドはゲームごとに子プロセスを1個起動し、標準入力に要求を書き、標準出力から応答とイベントを読みます。診断用の標準エラー出力は別に受け取ります。GUIのダイアログ表示中や要求の応答待ちでも、標準出力の読取りを続けてください。実行中の要求を完了させるため、VMからホストへ問い合わせが届くことがあります。
 
@@ -14,7 +14,7 @@ python PyEmuera.pyz "variant-folder" --jsonl-api --jsonl-version 2
 
 ## 接続とメッセージの識別
 
-最初の1行 `type:"hello"` を受け取ります。ここには `protocol:"pyemuera.jsonl.2"`、起動ごとの UUID 文字列 `session`、初期値 `epoch:"1"`、ランタイムのメソッド一覧 `capabilities`、ホストに必須の操作 `required_host_capabilities`、上限 `limits` が入ります。`client.attach` の `host_capabilities` にはホストが実装している操作を、`required_capabilities` にはクライアントの動作に必要なランタイムメソッドを指定します。いずれも文字列の配列です。能力の照合に成功してからゲームが始まります。不足で拒否された場合は、未接続のまま再度 attach できます。
+最初の1行 `type:"hello"` を受け取ります。ここには `protocol:"pyemuera.jsonl.2"`、起動ごとの UUID 文字列 `session`、初期値 `epoch:"1"`、ランタイムのメソッド一覧 `capabilities`、ホストに必須の操作 `required_host_capabilities`、上限 `limits` と、任意の `image_backend` が入ります。`image_backend` は `"GDI+"` または `"portable"` で、ランタイムが選択したビットマップ合成経路を示します。Windows では GDI+、それ以外ではポータブルなラスタ経路が選ばれます。これは経路の表示であり、ネイティブライブラリのロード成功やビットマップ操作の動作試験結果を示しません。旧 v2 ランタイムでは省略される場合があるため、クライアントはフィールドがない場合も扱える必要があります。`client.attach` の `host_capabilities` にはホストが実装している操作を、`required_capabilities` にはクライアントの動作に必要なランタイムメソッドを指定します。いずれも文字列の配列です。能力の照合に成功してからゲームが始まります。不足で拒否された場合は、未接続のまま再度 attach できます。
 
 `client.attach` 前に `config.get` で `{"scope":"main","key":"AllowMultipleInstances"}` を照会できます。通常と同じ記述子の `active` と `persisted` に、その時点で読み込んだ同じ設定値を返します。この照会ではゲームを開始せず、排他制御も行いません。旧 v2 は `not_attached` を返します。他の設定操作は従来どおり接続後に行います。
 
@@ -254,3 +254,7 @@ submit/key/pointer の応答では `result.accepted` を確認します。状態
 | px 単位の配置、ホスト測定と生入力 | `pyemuera/v2_display.py`、`pyemuera/jsonl_v2_input.py`、`tools/reference_gui/tk_host.py` |
 | 画像世代と上り転送 | `pyemuera/v2_assets.py`、`tests/test_graphics_v2_process.py` |
 | アプリ・設定・デバッグ操作 | `pyemuera/v2_controls.py`、`pyemuera/v2_debug.py`、`tests/host_probe_controls_process.py` |
+
+## フォント選択の言語情報
+
+ホストが `font.language` を宣言したときだけ、ランタイムは表示ノードの `style.language` にゲーム設定「内部で使用する東アジア言語」の値（既定 `JAPANESE`）を添えます。指定書体があるときはそれを優先し、見つからない場合に代替候補を絞るために使います。UI や翻訳の言語は別に選びます。従来のクライアントにはこのフィールドを要求しません。

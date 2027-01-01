@@ -1,4 +1,4 @@
-# PyEmuera 3.5.0 command-line reference
+# PyEmuera 3.6.0 command-line reference
 
 [日本語](cli_ja.md)
 
@@ -6,7 +6,7 @@
 
 Use Python 3.10 or later. Run the examples from the directory containing `PyEmuera.pyz`, or specify its path. Quote paths containing spaces. Substitute `python3` or a compatible `pypy3` as appropriate.
 
-Place the 3.5.0 `PyEmuera.pyz` alongside the variant's `ERB` and `CSV` directories. Running it without arguments in an interactive terminal opens the bundled GUI. On Windows you can also double-click it if `.pyz` files are associated with a compatible Python. The GUI needs Tkinter, Tcl/Tk and a graphical display.
+Place the 3.6.0 `PyEmuera.pyz` alongside the variant's `ERB` and `CSV` directories. Running it without arguments in an interactive terminal opens the bundled GUI. On Windows you can also double-click it if `.pyz` files are associated with a compatible Python. The GUI needs Tkinter, Tcl/Tk and a graphical display.
 
 ```sh
 python PyEmuera.pyz
@@ -48,6 +48,7 @@ For the bundled sample in the runtime ZIP, try `python PyEmuera.pyz sample --inp
 | `--cli` | Run in a terminal. No Tk required. |
 | `-h`, `--help` | Print usage and the option list, then exit. |
 | `--version` | Print the engine version and exit. |
+| `--diagnose` | Print an environment report as JSON to stdout and exit. Available in the standalone `.pyz` and a source checkout; a pip-only installation does not include the report collector. Values requiring a live GUI host can remain unknown. The bitmap route is a selected path, not a bitmap drawing test. The report does not send data externally. |
 | `--describe NAME` | Look up a bundled command, function, syntax item, or variable by name (case-insensitive) and print JSON without loading a variant. Try `--describe PRINTL`. Exit status is 0 for a match and 2 when the name is missing from the registry. |
 | `--check` | Load and inventory scripts and data, and check declarations and initialization without running game flow. Exit status is 0 for a clean check, 2 for reported issues, or 1 on a fatal error. Use `--report` to save the compatibility results. |
 | `--entry NAME` | Call the named ERB function first. Give the function name as in `--entry MAIN` for `@MAIN`. If the function returns, the run ends. `BEGIN` and `LOADDATA` can hand control to system flow. By default the engine starts its normal game flow, or uses the entry stored in a JSON replay. |

@@ -154,6 +154,8 @@ docs/jsonl-api.md
 docs/jsonl-api_ja.md
 docs/jsonl-example.mjs
 docs/jsonl-example.py
+docs/platforms_en.md
+docs/platforms_ja.md
 docs/portable-jamo-state-machine.md
 docs/screenshots/debug.png
 docs/screenshots/graphics.png
@@ -164,6 +166,7 @@ docs/screenshots/translation-docked.png
 docs/screenshots/translation-setup.png
 docs/translation-jsonl.md
 docs/translation-jsonl_ja.md
+docs/validation.md
 examples/smoke/CSV/Abl.csv
 examples/smoke/CSV/Base.csv
 examples/smoke/CSV/CFlag.csv
@@ -781,6 +784,7 @@ tests/fixtures/public_suite/expected-3678-ids.json
 tests/fixtures/public_suite/initial-3384-ids.json
 tests/fixtures/public_suite/release-3.2.0-additions.json
 tests/fixtures/public_suite/release-3.5.0-additions.json
+tests/fixtures/public_suite/release-3.6.0-additions.json
 tests/fixtures/public_suite/test-scope-native56-v2.json
 tests/fixtures/r39_routing_cases.json
 tests/fixtures/r39_routing_expected.json
@@ -3829,13 +3833,16 @@ tests/test_core_execution_contracts.py
 tests/test_csv_template_indices.py
 tests/test_csvnum_native_contract.py
 tests/test_current_status.py
+tests/test_desktop_recovery.py
 tests/test_diagnostic_projection.py
 tests/test_diagnostic_projection_contracts.py
 tests/test_diagnostics_parser_r4.py
 tests/test_direct_jamo_state.py
 tests/test_dispatch_contracts.py
 tests/test_dispatch_ownership.py
+tests/test_display_patch_encoding.py
 tests/test_distribution.py
+tests/test_environment_report.py
 tests/test_evidence_r10.py
 tests/test_evidence_r11.py
 tests/test_evidence_r12.py
@@ -3844,6 +3851,7 @@ tests/test_evidence_r7.py
 tests/test_evidence_r8.py
 tests/test_evidence_r9.py
 tests/test_execution_adapter_contracts.py
+tests/test_font_language.py
 tests/test_form_implicit_target_name.py
 tests/test_framework_decisive_jamo_development.py
 tests/test_framework_independent_development.py
@@ -3856,6 +3864,7 @@ tests/test_graphics_v2_process.py
 tests/test_graphics_v2_window.py
 tests/test_gui_bundled_route.py
 tests/test_gui_distribution.py
+tests/test_gui_save_options.py
 tests/test_gui_tooltip.py
 tests/test_gui_translation_credentials.py
 tests/test_gui_translation_setup.py
@@ -4057,6 +4066,7 @@ tests/test_terminal_a7.py
 tests/test_terminal_prompt.py
 tests/test_terminal_suffix.py
 tests/test_test_inventory.py
+tests/test_tk_image_scheduling.py
 tests/test_translation_dialog.py
 tests/test_translation_providers.py
 tests/test_translation_runtime.py
@@ -4068,6 +4078,7 @@ tests/test_v2_display_boundaries.py
 tests/test_v2_host_input.py
 tests/test_v2_startup_buttons.py
 tests/test_variable_sizes.py
+tests/test_vm_sparse_read.py
 tests/test_width_load_oracle_r5.py
 tests/test_windows_run13_r14.py
 tests/translation_provider_live.py
@@ -4115,6 +4126,8 @@ tools/reference_gui/debug_dialog.py
 tools/reference_gui/debug_watch.py
 tools/reference_gui/diagnostics.py
 tools/reference_gui/dialogs.py
+tools/reference_gui/environment_report.py
+tools/reference_gui/font_choice.py
 tools/reference_gui/i18n.py
 tools/reference_gui/instances.py
 tools/reference_gui/macros.py
@@ -4122,6 +4135,7 @@ tools/reference_gui/main_dialogs.py
 tools/reference_gui/main_input.py
 tools/reference_gui/menus.py
 tools/reference_gui/pictures.py
+tools/reference_gui/save_options.py
 tools/reference_gui/settings_labels.py
 tools/reference_gui/settings_values.py
 tools/reference_gui/tk_host.py

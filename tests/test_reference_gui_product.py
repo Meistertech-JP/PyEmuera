@@ -196,7 +196,7 @@ class ProductTest(unittest.TestCase):
             self.addCleanup(translation.close)
             self.assertEqual((peer.proc.args[4], translation.proc.args[4]), (str(engine), str(engine)))
             app = Client(root, peer, translation)
-            def wait(predicate):
+            def wait(predicate, *, waiting_for_exit=False):
                 deadline=time.monotonic()+12
                 while time.monotonic()<deadline:
                     root.update()
@@ -204,7 +204,9 @@ class ProductTest(unittest.TestCase):
                         return
                     if app.status.get().startswith("Runtime error:"):
                         self.fail(app.status.get())
-                    if peer.proc.poll() is not None:
+                    # When exit is itself the predicate, a second poll can see
+                    # the transition between checks and report a false failure.
+                    if not waiting_for_exit and peer.proc.poll() is not None:
                         break
                     time.sleep(.003)
                 self.fail(f"Runtime/Tk did not reach checkpoint; status={app.status.get()}, frame={app.frame.get('frame_id')}")
@@ -254,7 +256,7 @@ class ProductTest(unittest.TestCase):
                 capture.update(result=node["text"], result_frame=app.frame["frame_id"], result_pixels=len(cyan),
                                result_rgb_sha256=hashlib.sha256(rgb).hexdigest())
             app.request("shutdown")
-            wait(lambda: peer.proc.poll() is not None)
+            wait(lambda: peer.proc.poll() is not None, waiting_for_exit=True)
             self.assertEqual(peer.proc.returncode,0)
             peer.close()
             trace.flush()

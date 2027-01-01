@@ -14,6 +14,18 @@ from .dialogs import DebugDialog, SettingsDialog, show_exit_confirmation
 from .i18n import text
 from .main_dialogs import TextPreview
 from .main_input import MainInput
+from .translation_layout import work_areas
+
+
+def visible_origin(x, y, areas):
+    """Preserve the game size and all usable origins, including left monitors."""
+    if not any(left <= x < right - 64 and top <= y < bottom - 48
+               for left, top, right, bottom in areas):
+        # A monitor may have been disconnected since the settings were saved.
+        # Move only the window, without rewriting emuera.config or the viewport.
+        primary = next((a for a in areas if a[0] <= 0 < a[2] and a[1] <= 0 < a[3]), areas[0])
+        x, y = primary[0] + 8, primary[1] + 8
+    return f"+{x}+{y}"
 
 
 ACTIONS = {key: text("ja", "native." + key) for key in (
@@ -331,7 +343,7 @@ class GameClient(MainInput, Client):
         self.root.resizable(False,cfg["SizableWindow"])
         self.root.geometry("")
         if cfg["SetWindowPos"]:
-            self.root.geometry(f"+{cfg['WindowPosX']}+{cfg['WindowPosY']}")
+            self.root.geometry(visible_origin(cfg["WindowPosX"], cfg["WindowPosY"], work_areas(self.root)))
         if cfg["SizableWindow"] and cfg["WindowMaximixed"]:
             if self.root.tk.call("tk", "windowingsystem") == "x11":
                 self.root.attributes("-zoomed", True)
@@ -484,7 +496,7 @@ class GameClient(MainInput, Client):
                 window.minsize(320,240)
                 geometry = f"{max(320,cfg['DebugWindowWidth'])}x{max(240,cfg['DebugWindowHeight'])}"
                 if cfg["DebugSetWindowPos"]:
-                    geometry += f"+{cfg['DebugWindowPosX']}+{cfg['DebugWindowPosY']}"
+                    geometry += visible_origin(cfg["DebugWindowPosX"], cfg["DebugWindowPosY"], work_areas(window))
                 window.geometry(geometry)
             self.rpc("config.describe",{"scope":"debug"},size)
 

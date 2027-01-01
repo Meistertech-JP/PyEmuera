@@ -1,8 +1,8 @@
-# PyEmuera 3.5.0 開発者向けガイド
+# PyEmuera 3.6.0 開発者向けガイド
 
-このガイドは PyEmuera 3.5.0 を対象とします。ソース用 ZIP にはソースコード、単体テスト、試験データ、ビルド用スクリプトを収録します。正式回帰の測定後に同梱文書を更新したため、測定版と配布版の pyz の SHA-256 は異なります。実行コード、仕様データ、試験資産の一致を照合し、測定結果を引き継ぎました。
+このガイドは PyEmuera 3.6.0 を対象とします。ソース用 ZIP にはソースコード、単体テスト、試験データ、ビルド用スクリプトを収録します。正式回帰の測定後に同梱文書を更新したため、測定版と配布版の pyz の SHA-256 は異なります。実行コード、仕様データ、試験資産の一致を照合し、測定結果を引き継ぎました。
 
-ゲームを遊ぶときは、バリアントの `ERB`・`CSV` と同じ階層に 3.5.0 の `PyEmuera.pyz` を置き、対話端末で `python PyEmuera.pyz` を実行します。Windows で `.pyz` が対応する Python に関連付けられていればダブルクリックでも起動できます。[正式 GUI の使い方](docs/gui-jsonl_ja.md)・[CLI リファレンス](docs/cli_ja.md)
+ゲームを遊ぶときは、バリアントの `ERB`・`CSV` と同じ階層に 3.6.0 の `PyEmuera.pyz` を置き、対話端末で `python PyEmuera.pyz` を実行します。Windows で `.pyz` が対応する Python に関連付けられていればダブルクリックでも起動できます。[正式 GUI の使い方](docs/gui-jsonl_ja.md)・[CLI リファレンス](docs/cli_ja.md)
 
 以下のコマンドは、特に断りがなければ、`pyproject.toml` のあるソースのフォルダー（GitHubでcloneした場合も同じ）で実行します。Windows では `python` の代わりに `py -3` も使えます。
 
@@ -94,13 +94,15 @@ python run_pyemuera.py examples/smoke --inputs examples/smoke/replay.txt --no-wa
 
 ### 正式回帰（release）
 
+本家の観測原票を照合するテストには Survey の展開先が必要です。環境変数 `SURVEY_REPO` に Survey のルートの絶対パスを設定して実行してください。
+
 ```console
 python -X utf8 -B tools/run_final_tests_r47.py --pyz PyEmuera.pyz --suite release --out ../test-result/release.json
 ```
 
 - ランナーは `--pyz` のアーカイブを優先し、エンジンと GUI を読み込みます。ビルド補助モジュールはソースツリーの `tools/` から補います。`test_r35_diagnostics` などは直下の `PyEmuera.pyz` を直接使います。変更を検証するときは、作業用コピーで直下の pyz と `--pyz` の指定を同じビルドに揃えてください。
 - `tests/fixtures/public_suite/` の一覧で ID の削除・改名・重複を検出します。`--baseline-ids` を省略すると初期 3,384 件を使います。
-- 3.1.0 の 3,947 件（`release` 3,925 件、`characterization` 22 件）に、`release-3.2.0-additions.json` の 365 件と `release-3.5.0-additions.json` の 133 件を加え、検出した全 ID と照合します。[正式回帰と別枠の内訳](#製品の正式回帰)
+- 3.1.0 の 3,947 件（`release` 3,925 件、`characterization` 22 件）に、`release-3.2.0-additions.json` の 365 件、`release-3.5.0-additions.json` の 133 件、`release-3.6.0-additions.json` の 38 件を加え、検出した全 ID と照合します。[正式回帰と別枠の内訳](#製品の正式回帰)
 - 結果は `--out` の JSON（全テストID・成否・スキップ理由・失敗の詳細）と、同名の `.log`（詳細なログ）に保存されます。`--out` はこのフォルダーの外を指定することをおすすめします。
 - 画面の最後に要約が表示され、`"successful": true` で終了コード 0 なら、選択したsuiteで失敗・エラーはありません。失敗・エラーが1件でもあれば終了コードは 1 です。SKIPの有無と理由は結果JSONで別に確認してください。
 - テストはテストデータを UTF-8 として読みます。runner はUTF-8モードでの実行を確保し、子プロセスにも `PYTHONUTF8=1` を引き継ぎます。既に `-X utf8` などでUTF-8モードになっている場合は再起動せず、そのまま実行します。
@@ -115,7 +117,7 @@ python -X utf8 -B tools/run_final_tests_r47.py --pyz PyEmuera.pyz --suite charac
 
 この22件はPython内部のメソッド置き換え・呼び出し回数など、NativeのERB互換契約外の条件を記録します。元のテストID・本文を残して実行し、FAIL・ERRORはそのまま出力して終了コード1を返します。スキップ・xfailによって成功扱いにはしません。releaseの成否と混ぜず、元の失敗ログも保存してください。新規状態のsentinelを0とする検証はreleaseに含み、この22件には含めません。
 
-全 4,445 件を実行するときは `--suite all` を指定します。これは省略時の動作で、`characterization` の失敗も集計に含まれます。通常の `unittest` による探索では展開したソース内の実装を使用します。
+全 4,483 件を実行するときは `--suite all` を指定します。これは省略時の動作で、`characterization` の失敗も集計に含まれます。通常の `unittest` による探索では展開したソース内の実装を使用します。
 
 ### 一部のテストだけを実行する
 
@@ -160,15 +162,23 @@ python -X utf8 tools/replay_survey_save_load.py --all --run --pyz PyEmuera.pyz -
 
 ## 製品の正式回帰
 
-### 3.5.0 の試験対象
+### 3.6.0 の試験対象
 
 | 区分 | ID 数 | 内訳 |
 | --- | ---: | --- |
-| `release` | 4,423 | 3.2.0 の 4,290 件 ＋ 3.5.0 の追加 133 件 |
+| `release` | 4,461 | 3.5.0 の 4,423 件 ＋ 3.6.0 の追加 38 件 |
 | `characterization` | 22 | Python 内部の挙動を調べる別枠 |
-| `all` | 4,445 | 上記 2 区分の合計 |
+| `all` | 4,483 | 上記 2 区分の合計 |
 
-2026年12月13日の正式回帰では、Windows 10（CPython 3.12.10）で 4,413 件が合格し、10 件をスキップしました。Alpine Linux（CPython 3.14.10）では 4,393 件が合格し、30 件をスキップしました。どちらも失敗とエラーは 0 件です。両環境で合格したのは 4,383 件、片方でのみ対象となるのは 40 件です。測定時の pyz の SHA-256 は `e0a5f2a3e62880334901c2ff3f51b90ad8a015161993a309bf3dda7513868bf6` です。配布用 pyz では同梱文書を更新し、実行コードと仕様データの一致を確認しています。
+[3.6.0 の回帰結果・適用範囲](COMPATIBILITY_ja.md) · [プラットフォーム別の確認](docs/platforms_ja.md) · [English](docs/validation.md)
+
+Windows 10 は 4,451 件合格・10 件対象外、Alpine Linux は 4,431 件合格・30 件対象外です。両 OS で 4,421 件が合格し、失敗とエラーは各 0 件です。正式配布用に文書を更新し、実測版からコード・仕様・試験資産の同一性を確認して結果を引き継ぎます。
+
+公開版を原バイトで再現するには、Windows 10 の CPython 3.12.10（zlib 1.3.1）または Alpine Linux の CPython 3.14.10（zlib 1.4）で、配布した source ZIP からビルドします。圧縮は DEFLATE のレベル 9 です。zlib-ng では展開内容が同じでもアーカイブのハッシュが異なることがあります。
+
+### 前版の記録
+
+3.5.0 の正式回帰では、Windows 10（CPython 3.12.10）で 4,413 件が合格し、10 件をスキップしました。Alpine Linux（CPython 3.14.10）では 4,393 件が合格し、30 件をスキップしました。どちらも失敗とエラーは 0 件です。両環境で合格したのは 4,383 件、片方でのみ対象となるのは 40 件です。測定時の pyz の SHA-256 は `e0a5f2a3e62880334901c2ff3f51b90ad8a015161993a309bf3dda7513868bf6` です。配布用 pyz では同梱文書を更新し、実行コードと仕様データの一致を確認しています。
 
 3.2.0 との比較は退行検出に使い、本家互換性は Emuera の保存観測と照合します。[開発・受入計画](dev/3.5.0/README_ja.md)
 
@@ -245,7 +255,7 @@ python -m build --outdir ../dist
 `../dist` に `.whl`（wheel）と `.tar.gz`（sdist）ができます。
 
 ```console
-python -m pip install ../dist/pyemuera_experimental-3.5.0-py3-none-any.whl
+python -m pip install ../dist/pyemuera_experimental-3.6.0-py3-none-any.whl
 ```
 
 インストールした PyEmuera で、文字列の並べ替えが本家の記録と一致するかを確認できます（インストールした仮想環境の Python で実行します。ソースの `pyemuera/` ではなく、インストールされたものを使って確認します）。
@@ -263,7 +273,7 @@ python tools/build_pyz.py --out PyEmuera.pyz
 python tools/build_release_archives.py --out ../release3-dist
 ```
 
-生成物は `PyEmuera-3.5.0-runtime.zip`、`PyEmuera-3.5.0-source.zip`、単体の `PyEmuera.pyz`、`SHA256SUMS.txt`、ビルド記録 `BUILD_REPORT.json` です。`packaging/public/source-files.txt` でソース用 ZIP の収録対象を指定し、`tools/build_release_archives.py` の `runtime_files` で実行用 ZIP の構成を決めます。ビルダーは pyz 内の各ファイルをソースと照合します。
+生成物は `PyEmuera-3.6.0-runtime.zip`、`PyEmuera-3.6.0-source.zip`、単体の `PyEmuera.pyz`、`SHA256SUMS.txt`、ビルド記録 `BUILD_REPORT.json` です。`packaging/public/source-files.txt` でソース用 ZIP の収録対象を指定し、`tools/build_release_archives.py` の `runtime_files` で実行用 ZIP の構成を決めます。ビルダーは pyz 内の各ファイルをソースと照合します。
 
 実行用 ZIP には、単体 pyz に加えて起動用バッチ、同梱ゲーム、利用案内、権利表示、モジュール起動用の GUI とプロファイル例も収録します。`docs/` から収録するのは GUI ガイド、JSONL v2 仕様、翻訳仕様の日英 6 ファイルです。`test_gui_distribution.py` はこの 6 ファイルのリンク先が実行用 ZIP に含まれるかを検査します。
 
@@ -290,6 +300,15 @@ python tools/replay_new_framework_r49.py --out ../collation-replay.json
 - `verify_arraysort_native.py` は、既定の照合（Windows では OS、それ以外では互換実装）と、互換実装を強制した場合の両方を実行し、`summary.json` に実行した OS を記録します。Windows で互換実装を強制した結果は、Linux での実行結果の代わりにはなりません。
 - `replay_new_framework_r49.py` は互換実装を使います。結果と終了コードは実行した版の記録で確認してください。比較結果の記録では、実行した版とfixtureを必ず明示してください。
 - `.cs` の測定プログラムは、ビルドやテストには必要ありません。各ファイル冒頭のコメントにコンパイル方法があります。生成した実行ファイルは配布していません。
+
+## 3.6.0 の変更と検証方法
+
+- `pyemuera/runtime.py` と `reference_functions.py` はスカラーと一次元配列の参照で重複する作業を減らします。添字の評価、境界検査、未設定時の値や例外、参照先への書き込みは既存の契約に従います。`load_arguments.py` では宣言型の探索を必要な範囲に絞っています。
+- `tools/reference_gui/font_choice.py` は Tk のインスタンスごとに書体を調べます。ゲームの表示には `font.language` の情報を使い、メニューと翻訳欄にはそれぞれの設定を使います。[JSONL v2](docs/gui-protocol_ja.md)
+- `tools/reference_gui/save_options.py` は正規化した絶対パスの SHA-256 をファイル名に使い、ゲームごとの設定をユーザー設定の `save-options` に保存します。ゲームを移すと別設定になります。保存形式をランタイムに伝えるのは次回起動時です。
+- GUI で実行環境レポートを開くと、実際の書体と通信方式を確認できます。端末では `python PyEmuera.pyz --diagnose` で JSON を出力します。問い合わせの前に内容を確認してください。レポートは自動送信されません。
+
+性能を比較するときは、同じ負荷、画像、入力、処理系、表示条件で実行順を入れ替えます。起動から終了までと VM 内、GUI のフレーム提示から描画後の応答までを分けます。判定には本家の観測を使い、3.5.0 との比較は退行の検出に使います。以前のアーキテクチャ文書と測定記録は記載された版の資料です。
 
 ## 3.5.0 のランタイム変更
 

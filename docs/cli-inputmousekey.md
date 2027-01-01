@@ -1,4 +1,4 @@
-# INPUTMOUSEKEY on the PyEmuera 3.5.0 CLI
+# INPUTMOUSEKEY on the PyEmuera 3.6.0 CLI
 
 `INPUTMOUSEKEY` accepts an optional integer expression. PyEmuera evaluates it before checking whether the requested wait is available. The default is zero. Following Emuera1824+v24, a positive value is narrowed to a signed 32-bit integer.
 

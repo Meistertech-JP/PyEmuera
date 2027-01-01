@@ -1,6 +1,6 @@
 # PyEmuera JSONL v2 wire protocol
 
-PyEmuera 3.5.0 GUI protocol · [日本語](gui-protocol_ja.md) · [GUI user guide](gui-jsonl.md)
+PyEmuera 3.6.0 GUI protocol · [日本語](gui-protocol_ja.md) · [GUI user guide](gui-jsonl.md)
 
 A frontend starts one runtime child per game, sends requests on its stdin and reads results and unsolicited events from stdout. Keep stderr separate for diagnostics. Use a continuously running reader, including while a GUI dialog is open or a request is pending. The VM may need an answer from the host to finish the very request the client is waiting for.
 
@@ -14,7 +14,7 @@ The bundled GUI launches this runtime using the same Python interpreter and pyz.
 
 ## Connect and identify messages
 
-Read the entire `type:"hello"` record first. It contains `protocol:"pyemuera.jsonl.2"`, a fresh `session` UUID string, initial `epoch:"1"`, `capabilities` (runtime method names), `required_host_capabilities` and `limits`. An attach starts the game only after capability checks pass. Send the operations your host actually implements in `host_capabilities`. Put any runtime methods your client depends on in `required_capabilities`. Both are arrays of strings. A failed capability check leaves the session detached.
+Read the entire `type:"hello"` record first. It contains `protocol:"pyemuera.jsonl.2"`, a fresh `session` UUID string, initial `epoch:"1"`, `capabilities` (runtime method names), `required_host_capabilities`, `limits`, and the optional `image_backend` field. `image_backend` is `"GDI+"` or `"portable"` and reports the bitmap compositing route selected by the runtime: Windows selects GDI+ and other platforms select the portable raster path. It is a route indicator only; it does not confirm that the selected native library loaded or that bitmap operations passed a runtime test. Older v2 runtimes may omit it, so clients must tolerate its absence. An attach starts the game only after capability checks pass. Send the operations your host actually implements in `host_capabilities`. Put any runtime methods your client depends on in `required_capabilities`. Both are arrays of strings. A failed capability check leaves the session detached.
 
 Before `client.attach`, a host may send `config.get` with `{"scope":"main","key":"AllowMultipleInstances"}`. The usual descriptor reports a single startup snapshot in both `active` and `persisted`. This read starts no game and takes no lock. Older v2 runtimes respond with `not_attached`. All other configuration operations still require attachment.
 
@@ -254,3 +254,7 @@ Paths below are relative to the source checkout or extracted source ZIP.
 | Pixel layout, host measurement and primitive input | `pyemuera/v2_display.py`, `pyemuera/jsonl_v2_input.py`, `tools/reference_gui/tk_host.py` |
 | Image generations and uploads | `pyemuera/v2_assets.py`, `tests/test_graphics_v2_process.py` |
 | Application, configuration and debug actions | `pyemuera/v2_controls.py`, `pyemuera/v2_debug.py`, `tests/host_probe_controls_process.py` |
+
+## Language hint for fonts
+
+Hosts may advertise `font.language`. Only then does the runtime add the game's East Asian language setting (default `JAPANESE`) to `style.language` on display nodes. Use this hint to find a fallback when the requested face is missing. Interface and translation languages are independent. Older clients need no changes.

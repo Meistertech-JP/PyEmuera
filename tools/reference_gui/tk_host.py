@@ -9,6 +9,7 @@ import tkinter.font as tkfont
 import zlib
 
 from .virtual_keys import VirtualKeys
+from .font_choice import TkFonts
 
 
 def rgba_image(widget, width, height, data):
@@ -36,6 +37,9 @@ class TkHost:
         self.owner = threading.get_ident()
         self.display_size = (canvas.winfo_width(), canvas.winfo_height())
         self.default_font = tkfont.nametofont("TkDefaultFont", root=root)
+        self.selection = TkFonts(root)
+        self.game_language = "JAPANESE"
+        self.game_face = "ＭＳ ゴシック"
         self.fonts = {}
         self.get_key_state = None
         self.get_keyboard_state = None
@@ -109,13 +113,19 @@ class TkHost:
 
     @property
     def capabilities(self):
-        names = ["viewport", "font.measure", "input.edit", "pointer.position"]
+        names = ["viewport", "font.measure", "font.language", "input.edit", "pointer.position"]
         if self.get_key_state is not None or self.virtual_keys is not None:
             names.append("key.state")
         return names
 
+    def font_report(self):
+        family, reason = self.selection.resolve(self.game_face, self.game_language)
+        actual = self.font({"family": self.game_face}).actual("family")
+        return {"requested": self.game_face, "selected": family, "resolved": actual,
+                "reason": reason, "language": self.game_language}
+
     def font(self, style):
-        family = style.get("family") or self.default_font.actual("family")
+        family, _ = self.selection.resolve(style.get("family") or "", style.get("language", self.game_language))
         size = style.get("size_px")
         size = self.default_font.actual("size") if size is None else -max(1, int(size))
         key = (family, size, bool(style.get("bold")), bool(style.get("italic")),

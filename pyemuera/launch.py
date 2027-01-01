@@ -189,6 +189,8 @@ def parser():
         help='Show Python tracebacks for engine debugging',
     )
     modes = p.add_mutually_exclusive_group()
+    modes.add_argument('--diagnose', action='store_true',
+                       help='Show local environment information as JSON (standalone pyz or source tree)')
     modes.add_argument('--gui', action='store_true',
                        help='Open the GUI (optional --debug and GAME). Default for interactive zipapp launch without arguments')
     modes.add_argument('--cli', action='store_true', help='Use the terminal even without a game argument')
@@ -238,6 +240,14 @@ def prepare(argv=None, *, zipapp=False):
         p.error('--jsonl-version requires --jsonl-api')
     if options.profile is not None and not options.translation_jsonl:
         p.error('--profile requires --translation-jsonl')
+    if options.diagnose:
+        if not zipapp and not (Path(__file__).resolve().parents[1] / 'tools/reference_gui/environment_report.py').is_file():
+            p.error('For the environment report, run python PyEmuera.pyz --diagnose')
+        import json
+        from tools.reference_gui.environment_report import collect
+        from .graphics_draw import image_backend
+        print(json.dumps(collect(version=__version__, backend=image_backend()), indent=2))
+        return 0
 
     if options.gui:
         # argparse already identified the mode and positional path. Reject

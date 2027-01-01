@@ -1,8 +1,8 @@
-# Play a variant in the PyEmuera 3.5.0 GUI
+# Play a variant in the PyEmuera 3.6.0 GUI
 
 [日本語](gui-jsonl_ja.md)
 
-**Place the 3.5.0 `PyEmuera.pyz` alongside the variant's `ERB` and `CSV` directories.** On Windows, double-click the file if `.pyz` files are associated with a compatible Python. You can leave `Emuera.exe` in place. The archive includes the GUI, Japanese and English interface strings and translation presets. You do not need to copy `tools/` or `examples/`.
+**Place the 3.6.0 `PyEmuera.pyz` alongside the variant's `ERB` and `CSV` directories.** On Windows, double-click the file if `.pyz` files are associated with a compatible Python. You can leave `Emuera.exe` in place. The archive includes the GUI, Japanese and English interface strings and translation presets. You do not need to copy `tools/` or `examples/`.
 
 In an interactive terminal, run the first command from the variant directory. Use the second command to open a game elsewhere.
 
@@ -173,3 +173,11 @@ The portable renderer supports dashed, dotted, dash-dot, and dash-dot-dot cosmet
 EMF wide text records can address glyphs by number in the selected font. Glyph numbers are specific to each font, so a substitute font can display different glyphs. Numbers outside the selected font's range use its missing-glyph outline.
 
 The portable decoder uses the bundled independent calibration to convert CMYK and YCCK JPEG display colors. Verification through 3.2.0 compared ERB pixel readbacks with Emuera for the retained CMYK fixture and three independent images. Some TIFF and ICO variants and advanced metafile operations, including arbitrary world transforms, remain unsupported.
+
+## Save format per game
+
+**PyEmuera → Save format (next launch)** takes effect the next time you start that game. JSON uses `.pyemuera/saves`. Both Emuera formats use `.pyemuera/native-saves` and overwrite the same slot there. Reads check the selected directory first, the other directory next and the original saves last. Deleted slots stay hidden.
+
+Changing formats does not convert or export saves. To test a save in Emuera, use a separate copy of the same game and an empty slot. User-defined `SAVEDATA CHARADATA` requires binary saves. Embedded line breaks in `SAVESTR` can shift elements when reloading text saves. Check the restored data before relying on a transfer.
+
+Open **PyEmuera → Environment report** to inspect selected fonts. On Linux, the available fonts depend on your installation. For details on font selection, see `docs/platforms_en.md` in the source archive.

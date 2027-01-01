@@ -44,6 +44,8 @@ class MainInput:
         self.feedback_job = None
 
     def configure_input(self, cfg):
+        self.host.game_language = cfg.get("useLanguage", "JAPANESE")
+        self.host.game_face = cfg["FontName"]
         fg, bg = ("#%02x%02x%02x" % tuple(cfg[key]) for key in ("ForeColor", "BackColor"))
         log = "#%02x%02x%02x" % tuple(cfg.get("LogColor", cfg["ForeColor"]))
         self._set_history_palette(fg, log)

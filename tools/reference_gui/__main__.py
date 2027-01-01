@@ -94,6 +94,8 @@ def main(argv=None, *, root=None):
     parser.add_argument("game", type=Path)
     parser.add_argument("--engine", type=Path, default=default_engine(ROOT))
     parser.add_argument("--entry")
+    parser.add_argument("--save-format", choices=("json", "emuera-text", "emuera-binary"),
+                        help="Writable save format; applies to new saves on the next runtime start")
     parser.add_argument("--analysis", nargs="+", type=Path, metavar="ERB_OR_FOLDER",
                         help="Analyze these sources with the game's configuration and write Analysis.log")
     parser.add_argument("--debug", action="store_true", help="Enable the ERB debug window")
@@ -107,7 +109,14 @@ def main(argv=None, *, root=None):
         parser.error("--analysis and --entry are mutually exclusive")
     base = engine_command(args.engine)
     game = args.game.resolve()
+    if args.save_format is None:
+        from .save_options import load_save_format
+        save_format = load_save_format(game, default=None)
+    else:
+        save_format = args.save_format
     cmd = base + [str(game), "--jsonl-api", "--jsonl-version", "2"]
+    if save_format is not None:
+        cmd.extend(("--save-format", save_format))
     if args.analysis:
         cmd.extend(["--analysis", *(str(p.resolve()) for p in args.analysis)])
     if args.debug:
@@ -134,7 +143,7 @@ def main(argv=None, *, root=None):
                 _startup_notice(root, duplicate=False)
                 return
         trace = cleanup.enter_context(args.record.open("xb")) if args.record else None
-        runtime = Pipe(cmd, trace)
+        runtime = Pipe(cmd, trace, tk_runtime=not args.stdio)
         cleanup.callback(runtime.close)
         if args.stdio:
             relay(runtime)

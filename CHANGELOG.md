@@ -2,6 +2,17 @@
 
 [日本語](CHANGELOG_ja.md)
 
+## 3.6.0
+
+- When the requested font is missing, PyEmuera looks for a fallback that matches the game's language. See [Fonts and platforms](docs/platforms_en.md) if Japanese punctuation appears centered.
+- Choose **PyEmuera → Save format (next launch)** to select JSON, Emuera text or Emuera binary for each game. JSON remains the default. Selecting a format leaves existing saves untouched.
+- Open **PyEmuera → Environment report** to check fonts and rendering. From a terminal, run `python PyEmuera.pyz --diagnose`.
+- Font fallback now considers Japanese, Chinese and Korean text. Selecting a Japanese face on Linux corrects the placement of Japanese commas and full stops. Of the ten prior Linux environment differences, two involving Arial remain.
+- We reduced repeated work in variable and array access and declared type resolution. Linux PyPy schedules image requests more promptly while a GUI frame with image updates awaits acknowledgment.
+- JSONL v2 encodes ordinary display patches once, keeping the same size limits and fallback paths.
+- The release suite covers 4,461 IDs, including 38 additions since 3.5.0. All applicable tests passed on Windows 10 and Alpine Linux under QEMU.
+- Game and debug windows now recover from saved positions outside the available desktop.
+
 ## 3.5.0
 
 - The standalone `PyEmuera.pyz` now includes the GUI and translation profile templates. An interactive launch without arguments opens the GUI and falls back to the CLI if Tk or a display is unavailable. Double-clicking the file in a game folder on Windows requires a .pyz association with a Python installation that has working Tk support.
@@ -12,8 +23,6 @@
 - The loader skips unnecessary tokenization when scanning for function calls. The runtime also does less repeated work when resolving local variables and evaluating expressions.
 - GUI image updates can negotiate `asset.delta` for RGBA8 spans and solid-color images. Optional `asset.zlib` compresses image-read chunks. The runtime checks image generations and CRC32, falls back to a full read when a delta cannot be applied, and the Tk client retains fewer images during continuous updates. Image-fetch and decompression work varies with image content and environment.
 - On Windows, incoming messages can wake the GUI, reducing the CPU time spent checking an empty queue. When two regions change far apart in an image, Tk can skip converting the rows between them. The transfer code now samples more parts of each large chunk before deciding whether to compress it.
-
-In a full RASTERB run with the same inputs on Windows 10 and CPython 3.12.10, the game reported 25.84 fps with the 3.2.0 reference GUI and 34.81 fps with the 3.5.0 GUI. These are single runs, not monitor refresh rates. Average GUI process CPU use went from 19.0% to 42.0% of one logical processor. Throughput and CPU use depend on the game and environment.
 
 ## 3.2.0
 

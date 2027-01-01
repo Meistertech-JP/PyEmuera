@@ -33,10 +33,15 @@ def matrix_values(vm, name, node):
     return [[var.get(key[:-2] + (y+i, x+j)) for j in range(5)] for i in range(5)]
 
 
+def image_backend():
+    """Which path a bitmap draw selects, without loading a native library."""
+    return "GDI+" if os.name == "nt" else "portable"
+
+
 def draw(dest, src, target, crop, matrix=None):
     if not target[2] or not target[3]:
         return
-    if os.name == 'nt':
+    if image_backend() == "GDI+":
         from .raster_windows import draw as native_draw
         native_draw(dest, src, target, crop, matrix)
         return

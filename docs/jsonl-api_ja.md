@@ -1,4 +1,4 @@
-# PyEmuera 3.5.0 JSONL API v1
+# PyEmuera 3.6.0 JSONL API v1
 
 [English](jsonl-api.md)
 
@@ -6,7 +6,7 @@
 
 ## 起動と通信
 
-3.5.0 開発版の単体 pyz では、`--jsonl-api` でランタイムだけを起動します。版の指定を省略した場合も `--jsonl-version 1` を付けた場合も v1 です。`--gui`、`--cli`、`--translation-jsonl` は併用できません。ゲームのパスだけを渡すと通常の CLI で起動します。
+3.6.0の単体 pyz では、`--jsonl-api` でランタイムだけを起動します。版の指定を省略した場合も `--jsonl-version 1` を付けた場合も v1 です。`--gui`、`--cli`、`--translation-jsonl` は併用できません。ゲームのパスだけを渡すと通常の CLI で起動します。
 
 ```sh
 python PyEmuera.pyz "variant-folder" --jsonl-api

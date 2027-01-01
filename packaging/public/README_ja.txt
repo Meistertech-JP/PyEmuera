@@ -1,11 +1,27 @@
-PyEmuera 3.5.0（ぱみゅーら）
+PyEmuera 3.6.0（ぱみゅーら）
 ==============================================================
 
 PyEmuera は Emuera 用のゲーム（バリアント）を Python で遊べる互換エンジンです。
 PyEmuera は Emuera 1.824+v24 を互換性の対象としています。EE・EM 固有の拡張機能は対象外です。
 英語版は README_en.txt です。
 
-3.5.0 では、ゲーム読込時の不要な字句解析、変数式の反復処理、GUI とランタイム間の同期通信を見直しました。画像差分と単色領域の転送、任意のチャンク圧縮、Tk 更新時の画像保持量削減にも対応しています。画像の更新量や形式によって処理負荷は変わり、差分取得・展開に追加時間がかかる場合があります。
+3.6.0 では、指定書体がないときにゲームの言語に合わせて代替フォントを選びます。
+Linux で日本語の句読点が中央に出る場合は、日本語向けの書体（Noto Sans CJK JP など）が
+利用できるか、PyEmuera メニューの「実行環境レポート」で確認してください。
+端末からは python PyEmuera.pyz --diagnose で環境情報を表示できます。
+
+Windows 10 と QEMU 上の Alpine Linux で GUI を確認しました。正式回帰 4,461 件のうち、
+各 OS で対象となる試験はすべて合格しました。
+
+「保存形式（次回起動）」でゲームごとに保存形式を選べます。既定は JSON です。
+設定を変えるだけでは、既存のセーブは移動も変換もされません。JSON は .pyemuera/saves、
+本家テキストとバイナリは共通の .pyemuera/native-saves に保存します。同じ保存先で
+同じ番号を使うと上書きされます。本家に移す前に、ゲームとセーブのコピーで試してください。
+SAVEDATA CHARADATA の独自変数にはバイナリが必要です。テキストでは SAVESTR 内の改行で
+読み込み時に要素がずれる場合があります。
+
+また、変数や配列の参照を高速化し、モニターの取り外しで画面外に残ったウィンドウが
+見える位置に戻るようにしました。
 
 Windows でゲームを始める
 
@@ -13,7 +29,7 @@ Windows でゲームを始める
      python -m tkinter を実行し、小さなウィンドウが開くことを確認します。
      導入手順は HOW_TO_USE_ja.txt の2章にあります。
      https://www.python.org/downloads/windows/
-  2. PyEmuera-3.5.0-runtime.zip を右クリックし、「すべて展開」を選びます。
+  2. PyEmuera-3.6.0-runtime.zip を右クリックし、「すべて展開」を選びます。
      ゲームの設定やマクロは本家 Emuera と共有するので、初めて試すときは
      ゲームのコピーを使うと安心です。
   3. PyEmuera.pyz だけをゲームのフォルダーにコピーします。GUI と翻訳用の
@@ -84,7 +100,7 @@ GUI と CLI の選び方
   原版の配布ページ https://github.com/Meistertech-JP/ZORKERB/releases/tag/r30
 
   zorkerb/ 内の原版文書は ZORKERB r30 単独配布用です。
-  PyEmuera 3.5.0 の同梱版では上記の手順で起動してください。
+  PyEmuera 3.6.0 の同梱版では上記の手順で起動してください。
   zorkerb/SHA256SUMS.txt は原版の PyEmuera-3.0.0.pyz とランチャーを
   含む r30 の記録です。この実行用 ZIP の内容は展開先直下の
   SHA256SUMS.txt で照合してください。
@@ -104,7 +120,7 @@ Linux・PyPy・スマートフォン
       pypy3 PyEmuera.pyz "variant-folder"
 
   スマートフォンで端末版を試す場合は、Python 3.10 以上の端末アプリで
-  ゲームとセーブ先を読み書きできる場所を使います。3.5.0 での動作は未確認です。
+  ゲームとセーブ先を読み書きできる場所を使います。3.6.0 での動作は未確認です。
 
 翻訳を使う
 
@@ -166,7 +182,7 @@ Linux・PyPy・スマートフォン
   保存されます。
 
   詳しくは HOW_TO_USE_ja.txt、KNOWN_ISSUES_ja.txt、CHANGELOG_ja.txt を
-  参照してください。ソースとテストは PyEmuera-3.5.0-source.zip にあります。
+  参照してください。ソースとテストは PyEmuera-3.6.0-source.zip にあります。
   https://github.com/Meistertech-JP/PyEmuera
 
   PyEmuera は MIT License（LICENSE.txt）に従います。

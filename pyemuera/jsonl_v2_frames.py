@@ -67,6 +67,7 @@ class Presented:
     first: int
     log_current: str
     history_size: int
+    image_update: bool = False
 
 
 class Frames:
@@ -184,6 +185,7 @@ class Frames:
                     and meta["asset_revision"] == delta["asset_revision"]):
                 replacements[meta["asset_id"]] = delta
             if previous != meta:
+                record.image_update = True
                 owner.event("asset.created" if previous is None else "asset.changed", **meta)
         for meta in prior_assets.values():
             owner.event("asset.deleted",asset_id=meta["asset_id"],asset_revision=meta["asset_revision"])
@@ -197,10 +199,9 @@ class Frames:
                     patch["view"]["scene"] = view["scene"]
                 if replacements:
                     patch["asset_deltas"] = replacements
-            if (len(encode(patch)) >= LINE - 1024
-                    and (not patch.pop("asset_deltas", None) or len(encode(patch)) >= LINE - 1024)):
-                patch = dict(header,operation="snapshot", base_frame_id=old.get("frame_id"))
-            owner.event("display.patch",**patch)
+            if (not owner.try_display_patch(patch)
+                    and (not patch.pop("asset_deltas", None) or not owner.try_display_patch(patch))):
+                owner.event("display.patch", **header, operation="snapshot", base_frame_id=old.get("frame_id"))
         # Keep frame commits small. The snapshot contains all viewport metadata
         # and immutable asset references, never image bytes.
         if not old and len(record.raw) < RESEND_THRESHOLD:

@@ -1,8 +1,8 @@
-# PyEmuera 3.5.0 features
+# PyEmuera 3.6.0 features
 
 [日本語](features_ja.md)
 
-PyEmuera 3.5.0 is a Python engine referencing Emuera1824+v24. Place the standalone `PyEmuera.pyz` beside the variant’s `ERB` and `CSV` directories and run `python PyEmuera.pyz` in an interactive terminal to open the GUI. Use `python PyEmuera.pyz --gui "variant-folder"` to open a game elsewhere. See the [GUI guide](gui-jsonl.md).
+PyEmuera 3.6.0 is a Python engine referencing Emuera1824+v24. Place the standalone `PyEmuera.pyz` beside the variant’s `ERB` and `CSV` directories and run `python PyEmuera.pyz` in an interactive terminal to open the GUI. Use `python PyEmuera.pyz --gui "variant-folder"` to open a game elsewhere. See the [GUI guide](gui-jsonl.md).
 
 | Area | Supported operations |
 | --- | --- |
@@ -15,6 +15,7 @@ PyEmuera 3.5.0 is a Python engine referencing Emuera1824+v24. Place the standalo
 | Development | `--check` checks loading and declarations. `--analysis` writes an analysis log. `--inputs` replays recorded inputs and `--record-inputs` records accepted inputs. |
 | JSONL v1 | `--jsonl-api` exposes text, state, choices and variables over local process pipes. A tool submits input for a specific wait revision. [v1 protocol](jsonl-api.md) |
 | JSONL v2 | `--jsonl-api --jsonl-version 2` publishes frames, text and image data over local process pipes. A graphical client measures fonts, draws the frame and sends keyboard or pointer input back to the game. [v2 protocol](gui-protocol.md) |
+| Image backend report | JSONL v2 hello may include `image_backend` (`GDI+` or `portable`), identifying the bitmap compositing path selected by the runtime. `--diagnose` reports this route separately from bitmap draw testing; route selection alone is not evidence that drawing works. |
 | Translation | Use the **Translation** menu to set up DeepL Free or Pro, OpenAI, LM Studio (including PLaMo Translate), or another OpenAI-compatible API. Show, hide, detach, reattach or resize the pane and change its font and colors. [Translation protocol](translation-jsonl.md) |
 
 The standalone pyz contains the GUI, runtime, translation service and sample profiles. The GUI launches the game runtime from the same archive. When you use translation, a separate child process sends eligible screen text to the selected endpoint. Interface preferences, translations and credentials stay out of game saves.
@@ -30,7 +31,11 @@ Workload varies with the amount and compressibility of image changes, OS, Python
 
 See the [CLI reference](cli.md) and `python PyEmuera.pyz --help` for launch options and save formats, [INPUTMOUSEKEY on the CLI](cli-inputmousekey.md) for terminal limitations and the [Emuera Compatibility Survey](https://github.com/Meistertech-JP/Emuera-Compatibility-Survey) for command-level observations.
 
-## Verification scope
+## 3.6.0 verification
+
+The release suite covers 4,461 IDs. We checked the GUI on Windows 10 and Alpine Linux under QEMU. See [Compatibility and measurements](validation.md) and [Platforms and fonts](platforms_en.md).
+
+## Previous results (3.5.0)
 
 The **4,423 release tests** for 3.5.0 include 4,290 from 3.2.0 and 133 additions. Another 22 tests characterize Python internals and are counted separately. Compatibility checks use observations from Emuera. Comparisons with 3.2.0 check for regressions. [Developer guide in Japanese](../README_DEVELOPERS_ja.md#製品の正式回帰)
 
@@ -50,7 +55,7 @@ We compared 3.2.0 with a development build of 3.5.0 on Windows 10 with CPython 3
 
 These measurements cover specific VM paths. We did not repeat these runs on the distribution files or time complete playthroughs. ZORKERB II had a small sample, and its PyPy results were inconclusive on both systems.
 
-In the GUI we ran the full RASTERB demo and played through dialogue and combat in 東方スペル紀行 with both normal and skipped effects. The number of frames shown and the last effect frame can vary with elapsed time. We evaluated fixed drawing sequences separately. High-entropy images may show no reduction in transfer size. Reusing rectangles gave inconsistent results, so we kept the existing drawing method. Compared with the preceding development build, some photo-like images took longer to update on Linux with PyPy, and some text-width requests took longer on Windows when limited to two logical processors.
+We checked continuous drawing and both normal and skipped effects in the GUI. The number of frames shown and the last effect frame can vary with elapsed time. We evaluated fixed drawing sequences separately. High-entropy images may show no reduction in transfer size. Reusing rectangles gave inconsistent results, so we kept the existing drawing method. Compared with the preceding development build, some photo-like images took longer to update on Linux with PyPy, and some text-width requests took longer on Windows when limited to two logical processors.
 
 On Windows, incoming messages can wake the GUI, reducing the CPU time spent checking an empty queue. When two regions change far apart in an image, Tk can skip converting the rows between them. The transfer code now samples more parts of each large chunk before deciding whether to compress it.
 

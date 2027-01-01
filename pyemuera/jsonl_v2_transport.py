@@ -34,7 +34,9 @@ class Writer:
         self.thread.start()
 
     def send(self, message, *, priority=False):
-        data = encode(message)
+        self.send_encoded(encode(message), priority=priority)
+
+    def send_encoded(self, data, *, priority=False):
         if len(data) > LINE:
             raise ProtocolError("line_too_large", "Response exceeds the negotiated line limit")
         with self.condition:

@@ -171,9 +171,9 @@ class MenuLanguageTest(unittest.TestCase):
     def test_version_label_and_menu_share_a_row(self):
         self.start(debug=True)
         label = self.app.version_label
-        self.assertEqual(label.cget("text"), "PyEmuera 3.5.0")
+        self.assertEqual(label.cget("text"), "PyEmuera 3.6.0")
         self.assertEqual(labels(self.app.menubar)[:3], ["ファイル", "デバッグ", "ヘルプ"])
-        self.assertNotIn("PyEmuera 3.5.0", labels(self.app.menubar))
+        self.assertNotIn("PyEmuera 3.6.0", labels(self.app.menubar))
         self.assertEqual(label.winfo_class(), "TLabel")
         self.assertFalse(label.bind("<ButtonPress-1>"))
         for language in ("ja", "en"):

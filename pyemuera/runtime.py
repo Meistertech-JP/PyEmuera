@@ -648,33 +648,18 @@ class VM:
             if name == 'PRINTCPERLINE':
                 return max(1, int(self.data.config.get('PRINTCを並べる数', '3')))
             return max(1, int(self.data.config.get('PRINTCの文字数', '25')))
+        # No index evaluation is needed for an ordinary scalar. Avoid a helper
+        # call and a transient binding pair for the common private variable.
+        # Resolve again on every read, including after a call or frame change.
         if not indices:
-            # Scalar reads need neither a Ref nor the resolver's return pair.
-            # Bindings and shape stay live, including zero-base REF aliases.
             var = self.data.variables.get(name)
-            if var is None:
-                var, alias = self._local_binding(name)
-            else:
-                if var.forbidden:
-                    raise EraError(
-                        f'Variable {name} is disabled by VariableSize.csv',
-                        code='E_VARIABLE_FORBIDDEN',
-                    )
-                alias = None
-            if var is not None and not var.character:
-                if alias is not None and isinstance(alias, Ref) and any(alias.key):
-                    raise Unsupported('REF with a nonzero base index')
-                rank = len(var.dims)
-                # Native Int1D/Str1D getters index array[0] directly (VariableToken.cs).
-                # Live rank1 and positive length make the builtin zero index valid.
-                # Empty/negative dimensions and other ranks keep original validation.
-                if rank == 1 and var.dims[0] > 0:
-                    return var.values.get((0,), var.default)
-                if rank > 1:
-                    raise MissingElementIndices(name)
-                key = (0,) if rank == 1 else (0,) * rank
-                var.validate(key)
-                return var.values.get(key, var.default)
+            if var is None and self.frames and not self.active_init and '@' not in name:
+                scope = self.frames[-1].scope
+                if type(scope) is dict:
+                    var = scope.get(name)
+            if (type(var) is Variable and not var.character and not var.forbidden
+                    and len(var.dims) == 1 and var.dims[0] > 0):
+                return var.values.get((0,), var.default)
         # A read has no Ref lifetime. Validate once, then read sparse storage.
         var, key = self._resolve_ref(node)
         return var.values.get(key, var.default)

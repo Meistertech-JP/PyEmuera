@@ -120,7 +120,11 @@ class MenuSetupTest(SetupCase):
         app.next_id = 0
         app.status, app.transcript, app.translation_pane, app.translation_menu = Mock(), Mock(), Mock(), Mock()
         app.ui_language = "ja"
-        app.gui_settings = {"translation_visible": True, "translation_detached": False}
+        from tools.reference_gui.ui_settings import DEFAULTS
+        app.gui_settings = dict(DEFAULTS, translation_visible=True, translation_detached=False)
+        app.translation_text_widget = Mock()
+        app.host = Mock()
+        app.host.selection.resolve.return_value = ("Test Sans", True)
         app.translation_split, app.translation_slot = Mock(), Mock()
         app.translation_split.panes.return_value = ()
         app.display_area = Mock()
@@ -147,6 +151,7 @@ class MenuSetupTest(SetupCase):
                 patch.object(self.client, "DiagnosticPanel"), \
                 patch.object(GameClient, "install_menubar") as install, \
                 patch.object(self.client, "Pipe") as pipe:
+            self.client.TkHost.return_value.selection.resolve.return_value = ("Test Sans", True)
             self.client.ttk.Frame.return_value.cget.return_value = 0
             app = GameClient(root, Mock(), game=self.folder)
         widgets.Menu.return_value.add_cascade.assert_called_once_with(label="翻訳", menu=app.translation_menu)
@@ -187,6 +192,9 @@ class MenuSetupTest(SetupCase):
                 self.assertNotIn("fake-selected", json.dumps(setup))
                 app.on_translation({"type":"hello", "profile_generation":"0"})
                 app.on_translation({"id":setup["id"], "ok":True, "result":{"profile_generation":"1"}})
+                target = setup["params"]["profile"].get("target_lang", "en")
+                app.host.selection.resolve.assert_called_with("", target)
+                self.assertEqual(app.translation_text_widget.configure.call_args.kwargs["font"][0], "Test Sans")
                 observe = app.translation.send.call_args.args[0]
                 self.assertEqual((observe["method"], observe["params"]["nodes"]), ("observe", list(app.nodes.values())))
                 app.translated["old"] = object()

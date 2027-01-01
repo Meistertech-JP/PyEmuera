@@ -167,7 +167,10 @@ class TranslationLayout:
     def _apply_translation_style(self):
         widget, prefs = self.translation_text_widget, self.gui_settings
         family = prefs["translation_font"]
-        if family == "TkDefaultFont":
+        if hasattr(self, "host"):
+            family, _ = self.host.selection.resolve(
+                "" if family == "TkDefaultFont" else family, self.translation_language)
+        elif family == "TkDefaultFont":
             family = self.root.tk.call("font", "actual", family, "-family")
         widget.configure(font=(family, prefs["translation_font_size"]),
                          foreground=prefs["translation_foreground"], background=prefs["translation_background"])

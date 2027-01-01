@@ -1,12 +1,12 @@
 # JSON Lines external API
 
-PyEmuera 3.5.0 · [日本語](jsonl-api_ja.md)
+PyEmuera 3.6.0 · [日本語](jsonl-api_ja.md)
 
 Protocol version: pyemuera.jsonl.1.
 
 For a graphical frontend, use [GUI protocol v2](gui-protocol.md). For translating displayed text, see the [translation service](translation-jsonl.md).
 
-In the 3.5.0 development build, start the standalone runtime service with `--jsonl-api`. Omitting the version or adding `--jsonl-version 1` selects v1. Do not combine it with `--gui`, `--cli` or `--translation-jsonl`. A game path alone starts the regular CLI. The process reads one JSON object per line from standard input and writes one JSON object per line to standard output. Game text, prompts, and diagnostics stay inside response fields.
+In the 3.6.0 build, start the standalone runtime service with `--jsonl-api`. Omitting the version or adding `--jsonl-version 1` selects v1. Do not combine it with `--gui`, `--cli` or `--translation-jsonl`. A game path alone starts the regular CLI. The process reads one JSON object per line from standard input and writes one JSON object per line to standard output. Game text, prompts, and diagnostics stay inside response fields.
 
 The API runs over local process pipes and uses the normal game loader, console, and VM.
 

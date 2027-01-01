@@ -56,9 +56,13 @@ assert hashlib.sha256(baseline_320.read_bytes()).hexdigest() == '021c74ba3713741
 added_320 = json.loads(baseline_320.read_bytes())
 assert len(added_320) == 365 and added_320 == sorted(set(added_320))
 additions_path = PUBLIC_SUITE / 'release-3.5.0-additions.json'
+assert hashlib.sha256(additions_path.read_bytes()).hexdigest() == 'b81ecbaf16fe97adbe1d3f9ef430b276317ec1b64f9fee230af49f16fd4ded33'
 added_350 = json.loads(additions_path.read_bytes())
 assert added_350 == sorted(set(added_350)) and not set(added_350).intersection(added_320)
-additions = added_320 + added_350
+current_additions = PUBLIC_SUITE / 'release-3.6.0-additions.json'
+added_360 = json.loads(current_additions.read_bytes())
+assert added_360 == sorted(set(added_360)) and not set(added_360).intersection(added_320 + added_350)
+additions = added_320 + added_350 + added_360
 assert not set(previous_ids).intersection(additions)
 assert sorted(ids) == sorted(previous_ids + additions), 'Exact test ID union mismatch'
 all_discovered_ids=ids[:]
@@ -74,6 +78,8 @@ assert release | char == set(previous_ids)
 release.update(added_320)
 assert len(release) == 4290
 release.update(added_350)
+assert len(release) == 4423
+release.update(added_360)
 assert len(ids) == len(discovered) == scope['all_count'] + len(additions)
 assert char=={entry['id'] for entry in scope['entries']} and char<=discovered
 assert not initial&char and initial<=release and not release&char and release|char==discovered
@@ -159,7 +165,8 @@ summary = {
     'all_discovered_test_ids': all_discovered_ids,
     'scope_manifest_sha256': hashlib.sha256(scope_path.read_bytes()).hexdigest(),
     'release_320_additions_sha256': hashlib.sha256(baseline_320.read_bytes()).hexdigest(),
-    'release_additions_sha256': hashlib.sha256(additions_path.read_bytes()).hexdigest(),
+    'release_350_additions_sha256': hashlib.sha256(additions_path.read_bytes()).hexdigest(),
+    'release_additions_sha256': hashlib.sha256(current_additions.read_bytes()).hexdigest(),
     'unique_passed': outcome_counts['PASS'],
     'version': pyemuera.__version__,
     'pyz_sha256': hashlib.sha256(pyz.read_bytes()).hexdigest(),
